@@ -4,3 +4,11 @@ shards:
     git: https://github.com/crystal-ameba/ameba.git
     version: 1.6.4
 
+  codespan:
+    git: https://github.com/dsisnero/codespan.git
+    version: 0.1.0+git.commit.e6f6b831e4db37ddc175bcbe52f0b9420f72c93a
+
+  logos:
+    git: https://github.com/dsisnero/logos.git
+    version: 0.1.0+git.commit.39abc7255014bd5e44d0cdd5b391eadcb8a275c9
+

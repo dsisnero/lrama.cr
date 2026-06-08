@@ -8,6 +8,12 @@ targets:
   lrama:
     main: src/lrama/main.cr
 
+dependencies:
+  logos:
+    github: dsisnero/logos
+  codespan:
+    github: dsisnero/codespan
+
 development_dependencies:
   ameba:
     github: crystal-ameba/ameba
