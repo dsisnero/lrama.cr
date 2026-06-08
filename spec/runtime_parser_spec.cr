@@ -114,12 +114,20 @@ private class RuntimeParser < Lrama::Runtime::Parser
     false
   end
 
+  def has_locations? : Bool
+    false
+  end
+
   def reduce(
     rule : Int32,
     values : Array(Lrama::Runtime::Value),
     locations : Array(Lrama::Runtime::Location?),
   ) : Lrama::Runtime::Value
     nil
+  end
+
+  protected def build_repair_token(sym : Int32) : Lrama::Runtime::Token
+    Lrama::Runtime::Token.new(sym)
   end
 end
 

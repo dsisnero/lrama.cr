@@ -76,6 +76,6 @@ describe Lrama::Generator::Crystal do
     generator.render(output)
 
     rendered = output.to_s
-    rendered.includes?("result = values[0]").should be_true
+    rendered.includes?("value_stack[stack_base + 0]").should be_true
   end
 end
