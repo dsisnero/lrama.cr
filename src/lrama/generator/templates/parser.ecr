@@ -93,9 +93,49 @@ class <%= @class_name %> < Lrama::Runtime::Parser
     ERROR_RECOVERY
   end
 
-  def has_locations? : Bool
-    HAS_LOCATIONS
+   def has_locations? : Bool
+     HAS_LOCATIONS
+    end
+
+    protected def predicate_rule?(rule : Int32) : Bool
+      case rule
+      <% @grammar.rules.each_with_index do |rule, index| %>
+      <% if code = rule.token_code %>
+      <% if predicate_rule?(rule, code) %>
+      when <%= index + 1 %>
+        true
+      <% end %>
+      <% end %>
+      <% end %>
+      else
+        false
+       end
+    end
+
+    protected def token_name(sym : Int32) : String
+    case sym
+    <% token_names.each do |num, name| %>
+    when <%= num %>
+      <%= name.inspect %>
+    <% end %>
+    else
+      "token##{sym}"
+    end
   end
+  <% if @cst %>
+
+  # CST support
+  CST_ENABLED = true
+
+  def parse_with_cst(lexer : Lexer, source : String) : Tuple(Int32, Lrama::Runtime::CstData?)
+    enable_cst(source)
+    result = parse(lexer)
+    {result, cst_data}
+  end
+  <% else %>
+
+  CST_ENABLED = false
+  <% end %>
 <% if parse_param = parse_param_decl %>
 
   def initialize(@<%= parse_param[:name] %> : <%= parse_param[:type] %>, @debug : Bool = false)
@@ -130,12 +170,24 @@ class <%= @class_name %> < Lrama::Runtime::Parser
   end
 end
 <% if lexer = lexer_tables %>
+{% if flag?(:use_logos_generated_lexer) %}
+require "logos"
+{% end %}
+{% if flag?(:use_logos_generated_lexer) %}
+Logos.define <%= @class_name %>LogosToken do
+  error_type Nil
+<%= logos_rule_def_lines %>
+end
+{% end %}
 
 class <%= @class_name %>Lexer
   include Lrama::Runtime::Lexer
 <% if lex_param = lex_param_decl %>
   getter <%= lex_param[:name] %> : <%= lex_param[:type] %>
 <% end %>
+{% if flag?(:use_logos_generated_lexer) %}
+  @logos_lexer : Logos::Lexer(<%= @class_name %>LogosToken, String, Logos::NoExtras, Nil)? = nil
+{% end %}
 
   YYLEX_TABLES = <%= format_flat_tables(lexer_tables_flat) %>
   YYLEX_ROW_WIDTH = 256
@@ -160,16 +212,44 @@ class <%= @class_name %>Lexer
     @bytes = @input.to_slice
     @length = @bytes.size
     @state = STATE_INITIAL
+{% if flag?(:use_logos_generated_lexer) %}
+    @logos_lexer = <%= @class_name %>LogosToken.lexer(@input)
+{% end %}
   end
 
   def begin(state : Int32)
+{% if flag?(:use_logos_generated_lexer) %}
+    raise "Logos generated lexer currently supports only INITIAL state" unless state == STATE_INITIAL
+    @state = state
+{% else %}
     if state < 0 || state >= YYLEX_STATE_COUNT
       raise "Unknown lexer state: #{state}"
     end
     @state = state
+{% end %}
   end
 
   def next_token : Lrama::Runtime::Token
+{% if flag?(:use_logos_generated_lexer) %}
+    lexer = @logos_lexer || <%= @class_name %>LogosToken.lexer(@input)
+    @logos_lexer = lexer
+    loop do
+      token = lexer.next
+      return Lrama::Runtime::Token.new(<%= @class_name %>::YYEOF) if token.is_a?(Iterator::Stop)
+
+      result = token.as(Logos::Result(<%= @class_name %>LogosToken, Nil))
+      unless result.ok?
+        bad = lexer.slice.to_slice.first?
+        raise "Unexpected character: #{bad || 0_u8}"
+      end
+
+      span = lexer.span
+      rule_index = logos_rule_index(result.unwrap)
+      raise "Unexpected token: #{lexer.slice}" if rule_index < 0
+      @index = span.end
+      return build_token(rule_index, span.begin, span.end - span.begin)
+    end
+{% else %}
     while @index < @length
       start = @index
       dfa_state = 0
@@ -208,7 +288,18 @@ class <%= @class_name %>Lexer
     end
 
     Lrama::Runtime::Token.new(<%= @class_name %>::YYEOF)
+{% end %}
   end
+
+{% if flag?(:use_logos_generated_lexer) %}
+  private def logos_rule_index(token : <%= @class_name %>LogosToken) : Int32
+    case token
+<%= logos_rule_case_lines %>
+    else
+      -1
+    end
+  end
+{% end %}
 
   private def build_token(rule_index : Int32, start : Int32, length : Int32)
     token_id = YYLEX_TOKEN[rule_index]

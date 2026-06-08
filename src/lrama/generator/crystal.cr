@@ -46,6 +46,7 @@ module Lrama
         @class_name : String = "Parser",
         @error_recovery : Bool = false,
         @skeleton : String = "crystal/parser.ecr",
+        @cst : Bool = false,
       )
       end
 
@@ -58,6 +59,26 @@ module Lrama
         raise "Custom skeletons are not supported for Crystal output. Use --skeleton=crystal/parser.ecr."
       end
 
+      # Helper method for ECR template
+      private def token_names : Hash(Int32, String)
+        names = {} of Int32 => String
+        @grammar.symbols.each do |sym|
+          number = sym.number
+          next unless number
+
+          if token_id = sym.token_id
+            names[number] = token_id.to_s
+          elsif sym.id && sym.id.s_value.starts_with?("'")
+            # Character literal token
+            names[number] = sym.id.s_value
+          else
+            # Default name
+            names[number] = sym.id.s_value
+          end
+        end
+        names
+      end
+
       private def reduce_case(rule : Grammar::Rule, rule_id : Int32)
         output = IO::Memory.new
         output.puts "    when #{rule_id}"
@@ -66,17 +87,37 @@ module Lrama
           if needs_lhs_location?(code)
             output.puts "      location = reduce_location(rule, locations)"
           end
-          output.puts "      result = #{default_result(rule)}"
-          translated = translate_action(rule, code)
-          translated.each_line do |line|
-            line = line.rstrip
-            if line.empty?
-              output.puts
-            else
-              output.puts "      #{line}"
+
+          # Check if this is a predicate rule
+          if predicate_rule?(rule, code)
+            output.puts "      # Predicate rule"
+            output.puts "      predicate_ok = -> do"
+            translated = translate_action(rule, code)
+            # For predicate rules, the action should return true/false
+            # We wrap it in a proc to capture the return value
+            translated.each_line do |line|
+              line = line.rstrip
+              if line.empty?
+                output.puts
+              else
+                output.puts "        #{line}"
+              end
             end
+            output.puts "      end.call"
+            output.puts "      predicate_ok"
+          else
+            output.puts "      result = #{default_result(rule)}"
+            translated = translate_action(rule, code)
+            translated.each_line do |line|
+              line = line.rstrip
+              if line.empty?
+                output.puts
+              else
+                output.puts "      #{line}"
+              end
+            end
+            output.puts "      result"
           end
-          output.puts "      result"
         else
           output.puts "      #{default_result(rule)}"
         end
@@ -105,6 +146,21 @@ module Lrama
           translated = replace_error_token_reference(translated, ref)
         end
         translated
+      end
+
+      # Check if a rule is a semantic predicate
+      # Simple heuristic: rule name contains "predicate" or action returns boolean
+      private def predicate_rule?(rule : Grammar::Rule, code : Lexer::Token::UserCode) : Bool
+        # Check rule name
+        lhs_name = rule.lhs.try(&.id.s_value) || ""
+        return true if lhs_name.downcase.includes?("predicate")
+
+        # Check action code for common predicate patterns
+        action = code.s_value.downcase
+        return true if action.includes?("return false") || action.includes?("return true")
+        return true if action.includes?("predicate")
+
+        false
       end
 
       private def replace_reference(code : String, rule : Grammar::Rule, ref : Grammar::Reference)
@@ -334,6 +390,44 @@ module Lrama
           return 4 if kind == LexerSpec::ValueKind::Symbol
           5
         end
+      end
+
+      private def logos_generated_supported?
+        states = lexer_states
+        return false unless states.size == 1 && states.first? == "INITIAL"
+        lexer_rules.all? { |rule| rule.states.size == 1 && rule.states.first? == "INITIAL" }
+      end
+
+      private def lexer_rule_literal?(rule : LexerSpec::Rule)
+        pattern = rule.pattern_source
+        pattern.starts_with?("\"") && pattern.ends_with?("\"")
+      end
+
+      private def lexer_rule_pattern_expr(rule : LexerSpec::Rule)
+        pattern = rule.pattern_source
+        return pattern if lexer_rule_literal?(rule)
+        pattern.inspect
+      end
+
+      private def logos_rule_def_lines
+        lines = [] of String
+        lexer_rules.each_with_index do |rule, index|
+          directive = if rule.skip?
+                        lexer_rule_literal?(rule) ? "skip_token" : "skip_regex"
+                      else
+                        lexer_rule_literal?(rule) ? "token" : "regex"
+                      end
+          lines << "  #{directive} #{lexer_rule_pattern_expr(rule)}, :R#{index}"
+        end
+        lines.join("\n")
+      end
+
+      private def logos_rule_case_lines
+        lines = [] of String
+        lexer_rules.each_with_index do |_, index|
+          lines << "    when .r#{index}?\n      #{index}"
+        end
+        lines.join("\n")
       end
 
       private def keyword_case_lines
