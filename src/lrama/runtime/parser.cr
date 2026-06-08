@@ -1,13 +1,22 @@
+require "codespan"
+
 module Lrama
   module Runtime
     abstract class Parser
+      include CstParser
+
       getter? debug : Bool
+      getter diagnostics : Array(Codespan::Reporting::Diagnostic)
 
       def initialize(@debug : Bool = false)
         @state_stack = [] of Int32
         @value_stack = [] of Value
         @location_stack = [] of Location?
         @error_status = 0
+        @in_error_state = false # Active error state to prevent cascading errors
+        @diagnostics = [] of Codespan::Reporting::Diagnostic
+        @lookahead_buffer = [] of Token
+        @lookahead_pos = 0
       end
 
       abstract def yypact : Array(Int32)
@@ -29,6 +38,56 @@ module Lrama
       abstract def error_recovery? : Bool
       abstract def has_locations? : Bool
 
+      # Get current lookahead token (for semantic predicates)
+      # Returns nil if no lookahead available
+      protected def lookahead_token : Token?
+        peek_token(1)
+      end
+
+      # Peek ahead N tokens (for semantic predicates)
+      # Returns nil if not enough lookahead available
+      protected def peek_token(n : Int32 = 1) : Token?
+        # Ensure we have enough tokens in buffer
+        while @lookahead_buffer.size < @lookahead_pos + n
+          # Fetch next token from lexer
+          if lexer = @current_lexer
+            token = lexer.next_token
+            @lookahead_buffer << token
+          else
+            return nil
+          end
+        end
+
+        @lookahead_buffer[@lookahead_pos + n - 1] if @lookahead_pos + n - 1 < @lookahead_buffer.size
+      end
+
+      # Consume lookahead token (advance buffer position)
+      protected def consume_lookahead : Token?
+        return nil if @lookahead_pos >= @lookahead_buffer.size
+        token = @lookahead_buffer[@lookahead_pos]
+        @lookahead_pos += 1
+        token
+      end
+
+      # Reset lookahead buffer (called at start of parse)
+      protected def reset_lookahead
+        @lookahead_buffer.clear
+        @lookahead_pos = 0
+      end
+
+      # Check if a rule is a semantic predicate
+      # Override in generated parser to return true for predicate rules
+      protected def predicate_rule?(rule : Int32) : Bool
+        false
+      end
+
+      # Handle predicate failure - treat as syntax error
+      protected def on_predicate_failure(rule : Int32, message : String? = nil)
+        @in_error_state = true
+        error_msg = message || "semantic predicate failed"
+        @diagnostics << Codespan::Reporting::Diagnostic.error.with_message(error_msg)
+      end
+
       protected def value_stack
         @value_stack
       end
@@ -37,11 +96,18 @@ module Lrama
         @location_stack
       end
 
+      # Lookahead buffer for semantic predicates
+      @lookahead_buffer : Array(Token)
+      @lookahead_pos : Int32
+      @current_lexer : Lexer?
+
       private EMPTY_LOCATIONS = [] of Location?
 
       # ameba:disable Metrics/CyclomaticComplexity
       def parse(lexer : Lexer) : Int32
         reset_stacks
+        reset_lookahead
+        @current_lexer = lexer
         state = 0
         lookahead = nil.as(Token?)
         repair_tokens = nil.as(Array(Token)?)
@@ -56,6 +122,10 @@ module Lrama
           when :syntax_error
             token = lookahead || Token.new(error_symbol)
             return 1 unless error_recovery?
+
+            # Set active error state
+            @in_error_state = true
+
             if lookahead && repair_tokens.nil?
               if terms = compute_repair_terms(lookahead.sym)
                 repair_tokens = terms.map { |sym| build_repair_token(sym) }
@@ -71,10 +141,11 @@ module Lrama
               lookahead = nil
             end
             if @error_status == 0
-              on_error(token)
+              expected = expected_tokens(state)
+              on_error(token, expected)
             end
             @error_status = 3
-            if recovered_state = recover_from_error(token)
+            if recovered_state = enhanced_recover_from_error(token, lookahead)
               state = recovered_state
               @value_stack << nil
               @location_stack << token.location if has_locations?
@@ -118,7 +189,18 @@ module Lrama
                 end
               end
             end
-            lookahead ||= lexer.next_token
+            lookahead ||= consume_lookahead
+            unless lookahead
+              # Fetch token if buffer is empty
+              lookahead = peek_token(1)
+              @lookahead_pos += 1 if lookahead
+            end
+
+            unless lookahead
+              parser_action = :syntax_error
+              next
+            end
+
             token_sym = lookahead.sym
             if token_sym == error_symbol
               parser_action = :syntax_error
@@ -158,6 +240,9 @@ module Lrama
             @location_stack << token.location if has_locations?
             @error_status -= 1 if @error_status > 0
 
+            # Clear active error state when we successfully consume a token
+            @in_error_state = false if @error_status == 0
+
             lookahead = nil
             state = next_state
             next_state = nil
@@ -175,7 +260,7 @@ module Lrama
             debug_print("reduce #{rule}")
 
             rhs_length = yyr2[rule]
-            stack_base = @value_stack.size - rhs_length
+            _stack_base = @value_stack.size - rhs_length
             rhs_locations = has_locations? ? pop_locations(rhs_length) : EMPTY_LOCATIONS
             @state_stack.pop(rhs_length)
             state = @state_stack.last? || raise "state stack is empty after reduce"
@@ -184,6 +269,20 @@ module Lrama
             lhs_nterm = lhs_symbol - yyntokens
 
             value = reduce(rule, @value_stack, rhs_locations)
+
+            # Check for predicate failure
+            if predicate_rule?(rule)
+              # Predicate rules should return boolean
+              # If false, treat as syntax error
+              if value == false || (value.responds_to?(:predicate_failed?) && value.predicate_failed?)
+                on_predicate_failure(rule)
+                parser_action = :syntax_error
+                next
+              end
+              # For successful predicates, value should be nil or ignored
+              value = nil
+            end
+
             location = has_locations? ? reduce_location(rule, rhs_locations) : nil
             @value_stack.pop(rhs_length)
 
@@ -226,6 +325,18 @@ module Lrama
       private def recover_from_error(token : Token)
         error_sym = error_symbol
 
+        # Strategy 1: Try error token in current state
+        if state = @state_stack.last?
+          offset = yypact[state]
+          if offset != yypact_ninf
+            idx = offset + error_sym
+            if idx >= 0 && idx <= yylast && yycheck[idx] == error_sym && (action = yytable[idx]) > 0
+              return action
+            end
+          end
+        end
+
+        # Strategy 2: Panic-mode recovery - pop states until we can shift error token
         loop do
           state = @state_stack.last?
           return unless state
@@ -242,6 +353,159 @@ module Lrama
           @value_stack.pop?
           @location_stack.pop? if has_locations?
         end
+      end
+
+      # Enhanced error recovery with multiple strategies
+      private def enhanced_recover_from_error(token : Token, lookahead : Token?) : Int32?
+        # Strategy 1: Try basic recovery first
+        if state = recover_from_error(token)
+          return state
+        end
+
+        # Strategy 2: Try synchronization recovery
+        if lookahead && lookahead.sym != eof_symbol
+          current_state = @state_stack.last?
+          if current_state
+            if state = sync_recovery(current_state, lookahead)
+              @diagnostics << Codespan::Reporting::Diagnostic.error
+                .with_message("Synchronizing on token: #{token_name(lookahead.sym)}")
+              return state
+            end
+          end
+        end
+
+        # Strategy 3: If we have lookahead, try skipping it
+        if lookahead && lookahead.sym != eof_symbol
+          # Try to recover after skipping the problematic token
+          # This simulates "advance input token" strategy
+          @diagnostics << Codespan::Reporting::Diagnostic.error
+            .with_message("Skipping unexpected token: #{token_name(lookahead.sym)}")
+
+          # Return current state (parser will consume lookahead as error)
+          return @state_stack.last?
+        end
+
+        # Strategy 4: Provide helpful error message
+        if current_state = @state_stack.last?
+          follow_tokens = compute_follow_tokens(current_state)
+          if !follow_tokens.empty?
+            @diagnostics << Codespan::Reporting::Diagnostic.error
+              .with_message("Expected one of: #{follow_tokens.join(", ")}")
+          end
+        end
+
+        nil
+      end
+
+      # Compute tokens that can follow current state (simplified)
+      private def compute_follow_tokens(state : Int32) : Array(String)
+        tokens = [] of String
+
+        # Strategy 1: Tokens that can be shifted in current state
+        offset = yypact[state]
+        if offset != yypact_ninf
+          limit = yyntokens
+          token = 0
+          while token < limit
+            if token != error_symbol && token != eof_symbol
+              idx = offset + token
+              if idx >= 0 && idx <= yylast && yycheck[idx] == token
+                action = yytable[idx]
+                if action != yytable_ninf && action > 0 # Valid shift
+                  tokens << token_name(token)
+                end
+              end
+            end
+            token += 1
+          end
+        end
+
+        # Strategy 2: If state has default reduction, tokens that can follow the reduced non-terminal
+        rule = yydefact[state]
+        if rule > 0
+          lhs = yyr1[rule]
+          if lhs >= yyntokens
+            # Non-terminal - tokens that can follow it in any state
+            # This is simplified - in full implementation we'd compute FOLLOW sets
+            nterm = lhs - yyntokens
+            # For now, just add common tokens that might follow
+            tokens << "';'" << "'}'" << "')'" if tokens.empty?
+          end
+        end
+
+        tokens.uniq
+      end
+
+      # Enhanced recovery: try to synchronize on common tokens
+      private def sync_recovery(current_state : Int32, lookahead : Token?) : Int32?
+        return unless lookahead
+
+        # Try to find a state where we can shift the lookahead
+        state_stack_copy = @state_stack.dup
+        value_stack_copy = @value_stack.dup
+        location_stack_copy = @location_stack.dup if has_locations?
+
+        while !state_stack_copy.empty?
+          state = state_stack_copy.last
+
+          # Check if we can shift lookahead from this state
+          offset = yypact[state]
+          if offset != yypact_ninf
+            idx = offset + lookahead.sym
+            if idx >= 0 && idx <= yylast && yycheck[idx] == lookahead.sym
+              action = yytable[idx]
+              if action != yytable_ninf && action > 0
+                # Found a state where we can shift lookahead
+                # Restore stacks to this point
+                @state_stack = state_stack_copy
+                @value_stack = value_stack_copy
+                if has_locations? && location_stack_copy
+                  @location_stack = location_stack_copy
+                end
+                return action
+              end
+            end
+          end
+
+          # Pop and try parent state
+          state_stack_copy.pop
+          value_stack_copy.pop?
+          if has_locations? && location_stack_copy
+            location_stack_copy.pop?
+          end
+        end
+
+        nil
+      end
+
+      # Compute expected tokens for current state
+      private def expected_tokens(state : Int32) : Array(String)
+        tokens = [] of String
+
+        offset = yypact[state]
+        return tokens if offset == yypact_ninf
+
+        limit = yyntokens
+        token = 0
+        while token < limit
+          if token != error_symbol && token != eof_symbol
+            idx = offset + token
+            if idx >= 0 && idx <= yylast && yycheck[idx] == token
+              # This token is valid in current state
+              tokens << token_name(token)
+            end
+          end
+          token += 1
+        end
+
+        tokens
+      end
+
+      # Get token name for error reporting
+      protected def token_name(sym : Int32) : String
+        # Default implementation returns symbol number
+        # Subclasses should override with actual token names
+        "token##{sym}"
       end
 
       private def compute_repair_terms(lookahead_sym : Int32) : Array(Int32)?
@@ -359,6 +623,38 @@ module Lrama
         @value_stack.clear
         @location_stack.clear
         @error_status = 0
+      end
+
+      # Check if parser is in active error state (no new errors should be reported)
+      protected def in_error_state? : Bool
+        @in_error_state
+      end
+
+      # Report syntax error using codespan diagnostics
+      protected def on_error(token : Token, expected_tokens : Array(String)? = nil)
+        return if in_error_state?
+
+        message = "syntax error"
+        if expected_tokens && !expected_tokens.empty?
+          if expected_tokens.size == 1
+            message = "syntax error, expected: #{expected_tokens.first}"
+          else
+            message = "syntax error, expected one of: #{expected_tokens.join(", ")}"
+          end
+        end
+
+        diagnostic = Codespan::Reporting::Diagnostic.error.with_message(message)
+
+        # TODO: Add location support when we have byte offsets
+        # For now, report error without location
+        # if location = token.location
+        #   # Add label with token location
+        #   range = location.start...location.end
+        #   label = Codespan::Reporting::Label.primary(0, range)
+        #   diagnostic = diagnostic.with_label(label)
+        # end
+
+        @diagnostics << diagnostic
       end
 
       private def debug_print(message : String)
