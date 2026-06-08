@@ -6,6 +6,7 @@ require "../src/lrama/runtime"
 
 class CalcParser < Lrama::Runtime::Parser
 
+
   YYSYMBOL_YYEOF = 0
 
   YYSYMBOL_YYerror = 1
@@ -66,6 +67,7 @@ class CalcParser < Lrama::Runtime::Parser
   YYTABLE_NINF = -1
   YYFINAL = 2
   ERROR_RECOVERY = false
+  HAS_LOCATIONS = false
 
   def yypact : Array(Int32)
     YYPACT
@@ -131,14 +133,76 @@ class CalcParser < Lrama::Runtime::Parser
     ERROR_RECOVERY
   end
 
+  def has_locations? : Bool
+    HAS_LOCATIONS
+  end
+
+  protected def token_name(sym : Int32) : String
+    case sym
+
+    when 0
+      "0"
+
+    when 1
+      "256"
+
+    when 2
+      "257"
+
+    when 3
+      "258"
+
+    when 4
+      "259"
+
+    when 5
+      "260"
+
+    when 6
+      "261"
+
+    when 7
+      "262"
+
+    when 8
+      "263"
+
+    when 9
+      "264"
+
+    when 10
+      "265"
+
+    when 11
+      "0"
+
+    when 12
+      "1"
+
+    when 13
+      "2"
+
+    else
+      "token##{sym}"
+    end
+  end
+
+
+  CST_ENABLED = false
+
+
+
+
+
   def reduce(rule : Int32, values : Array(Lrama::Runtime::Value), locations : Array(Lrama::Runtime::Location?)) : Lrama::Runtime::Value
+    stack_base = values.size - yyr2[rule]
     case rule
     when 0
       nil
 
     when 1
       # $accept -> list YYEOF
-      values.last?
+      value_stack[stack_base + 1]?
 
 
     when 2
@@ -148,53 +212,53 @@ class CalcParser < Lrama::Runtime::Parser
 
     when 3
       # list -> list LF
-      values.last?
+      value_stack[stack_base + 1]?
 
 
     when 4
       # list -> list expr LF
-      result = values.last?
-       results << (values[1]).as(Int32);
+      result = value_stack[stack_base + 2]?
+       results << (value_stack[stack_base + 1]).as(Int32);
       result
 
 
     when 5
       # expr -> NUM
-      values.last?
+      value_stack[stack_base + 0]?
 
 
     when 6
       # expr -> expr PLUS expr
-      result = values.last?
-       result = (values[0]).as(Int32) + (values[2]).as(Int32);
+      result = value_stack[stack_base + 2]?
+       result = (value_stack[stack_base + 0]).as(Int32) + (value_stack[stack_base + 2]).as(Int32);
       result
 
 
     when 7
       # expr -> expr MINUS expr
-      result = values.last?
-       result = (values[0]).as(Int32) - (values[2]).as(Int32);
+      result = value_stack[stack_base + 2]?
+       result = (value_stack[stack_base + 0]).as(Int32) - (value_stack[stack_base + 2]).as(Int32);
       result
 
 
     when 8
       # expr -> expr STAR expr
-      result = values.last?
-       result = (values[0]).as(Int32) * (values[2]).as(Int32);
+      result = value_stack[stack_base + 2]?
+       result = (value_stack[stack_base + 0]).as(Int32) * (value_stack[stack_base + 2]).as(Int32);
       result
 
 
     when 9
       # expr -> expr SLASH expr
-      result = values.last?
-       result = (values[0]).as(Int32) / (values[2]).as(Int32);
+      result = value_stack[stack_base + 2]?
+       result = (value_stack[stack_base + 0]).as(Int32) / (value_stack[stack_base + 2]).as(Int32);
       result
 
 
     when 10
       # expr -> LPAREN expr RPAREN
-      result = values.last?
-       result = (values[1]).as(Int32);
+      result = value_stack[stack_base + 2]?
+       result = (value_stack[stack_base + 1]).as(Int32);
       result
 
 
@@ -204,9 +268,30 @@ class CalcParser < Lrama::Runtime::Parser
   end
 end
 
+{% if flag?(:use_logos_generated_lexer) %}
+require "logos"
+{% end %}
+{% if flag?(:use_logos_generated_lexer) %}
+Logos.define CalcParserLogosToken do
+  error_type Nil
+  skip_regex "[ \\t]+", :R0
+  regex "[0-9]+", :R1
+  regex "\\n", :R2
+  token "+", :R3
+  token "-", :R4
+  token "*", :R5
+  token "/", :R6
+  token "(", :R7
+  token ")", :R8
+end
+{% end %}
 
 class CalcParserLexer
   include Lrama::Runtime::Lexer
+
+{% if flag?(:use_logos_generated_lexer) %}
+  @logos_lexer : Logos::Lexer(CalcParserLogosToken, String, Logos::NoExtras, Nil)? = nil
+{% end %}
 
   YYLEX_TABLES = [
     [
@@ -448,16 +533,44 @@ class CalcParserLexer
     @bytes = @input.to_slice
     @length = @bytes.size
     @state = STATE_INITIAL
+{% if flag?(:use_logos_generated_lexer) %}
+    @logos_lexer = CalcParserLogosToken.lexer(@input)
+{% end %}
   end
 
   def begin(state : Int32)
+{% if flag?(:use_logos_generated_lexer) %}
+    raise "Logos generated lexer currently supports only INITIAL state" unless state == STATE_INITIAL
+    @state = state
+{% else %}
     if state < 0 || state >= YYLEX_STATE_COUNT
       raise "Unknown lexer state: #{state}"
     end
     @state = state
+{% end %}
   end
 
   def next_token : Lrama::Runtime::Token
+{% if flag?(:use_logos_generated_lexer) %}
+    lexer = @logos_lexer || CalcParserLogosToken.lexer(@input)
+    @logos_lexer = lexer
+    loop do
+      token = lexer.next
+      return Lrama::Runtime::Token.new(CalcParser::YYEOF) if token.is_a?(Iterator::Stop)
+
+      result = token.as(Logos::Result(CalcParserLogosToken, Nil))
+      unless result.ok?
+        bad = lexer.slice.to_slice.first?
+        raise "Unexpected character: #{bad || 0_u8}"
+      end
+
+      span = lexer.span
+      rule_index = logos_rule_index(result.unwrap)
+      raise "Unexpected token: #{lexer.slice}" if rule_index < 0
+      @index = span.end
+      return build_token(rule_index, span.begin, span.end - span.begin)
+    end
+{% else %}
     while @index < @length
       start = @index
       dfa_state = 0
@@ -496,7 +609,35 @@ class CalcParserLexer
     end
 
     Lrama::Runtime::Token.new(CalcParser::YYEOF)
+{% end %}
   end
+
+{% if flag?(:use_logos_generated_lexer) %}
+  private def logos_rule_index(token : CalcParserLogosToken) : Int32
+    case token
+    when .r0?
+      0
+    when .r1?
+      1
+    when .r2?
+      2
+    when .r3?
+      3
+    when .r4?
+      4
+    when .r5?
+      5
+    when .r6?
+      6
+    when .r7?
+      7
+    when .r8?
+      8
+    else
+      -1
+    end
+  end
+{% end %}
 
   private def build_token(rule_index : Int32, start : Int32, length : Int32)
     token_id = YYLEX_TOKEN[rule_index]
@@ -515,6 +656,8 @@ class CalcParserLexer
         String.new(@bytes[start, length])
       when 4
         String.new(@bytes[start, length])
+      when 5
+        @bytes[start, length]
       else
         nil
       end

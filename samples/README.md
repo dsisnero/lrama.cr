@@ -56,6 +56,16 @@ cat samples/sql_input.sql | temp/sql_parser
 crystal run src/lrama/main.cr -- samples/parse.y -o samples/parse_parser.cr
 crystal build samples/parse_parser.cr -o temp/parse_parser
 printf "2+3*4" | temp/parse_parser
+
+# vcard
+crystal run src/lrama/main.cr -- samples/vcard.y -o samples/vcard_parser.cr
+crystal build samples/vcard_parser.cr -o temp/vcard_parser
+cat samples/vcard_input.vcf | temp/vcard_parser
+
+# vcard_rfc (RFC-style tokenization)
+crystal run src/lrama/main.cr -- samples/vcard_rfc.y -o samples/vcard_rfc_parser.cr
+crystal build samples/vcard_rfc_parser.cr -o temp/vcard_rfc_parser
+cat samples/vcard_input.vcf | temp/vcard_rfc_parser
 ```
 
 ## Expected outcomes

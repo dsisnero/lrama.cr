@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Ada Lovelace
+EMAIL:ada@example.com
+TEL:+1-555-123-4567
+ORG:Analytical Engines Ltd
+TITLE:Mathematician
+NOTE:First computer programmer
+END:VCARD
