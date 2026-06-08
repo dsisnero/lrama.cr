@@ -7,3 +7,6 @@
 [submodule "logos"]
 	path = logos
 	url = https://github.com/maciejhirsz/logos.git
+[submodule "vendor/lelwel"]
+	path = vendor/lelwel
+	url = https://github.com/0x2a-42/lelwel.git
