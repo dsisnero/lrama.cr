@@ -1,66 +1,42 @@
-# Lrama Crystal Port Architecture
+# Architecture
 
-## Goals
+`lrama` reads `.y` grammar files, analyzes LR/LALR state transitions, and emits Crystal parser source with runtime support under `Lrama::Runtime`.
 
-- Generate pure Crystal parsers (no C or Ruby extension runtime).
-- Preserve lrama grammar semantics and CLI behavior where practical.
-- Keep generated parsers performant via compact tables and tight hot loops.
-- Make the Crystal runtime reusable and stable across generated parsers.
+## Project Structure
 
-## Non-goals
-
-- Perfect feature parity on day one with every Ruby-specific integration.
-- Supporting Ruby C extension output or Ruby runtime hooks.
-
-## High-level Components
-
-1. CLI and Options
-   - Parse CLI args, load grammar file, drive pipeline.
-2. Grammar Frontend
-   - Lexer + parser for lrama grammar files.
-   - Build Grammar AST: symbols, rules, precedence, directives.
-3. Grammar Analysis
-   - Expand parameterized rules, resolve %inline, build symbol tables.
-4. LR State Construction
-   - Build LR(1)/LALR(1) automaton, compute lookaheads.
-   - Resolve conflicts using precedence and explicit directives.
-5. Code Generation
-   - Emit Crystal source with embedded tables and runtime hooks.
-6. Crystal Runtime
-   - Parser base class, lexer interface, error recovery utilities.
+```text
+src/lrama/
+  cli.cr                  # CLI entry + option plumbing
+  grammar*.cr             # Grammar model and parsing pipeline
+  states.cr, state/       # LR/LALR state machine construction and conflicts
+  generator/crystal.cr    # Crystal code generation
+  runtime/                # Generated parser runtime (parser, lexer, token, location)
+  reporter/               # Human-readable conflict/state/rule reports
+  warnings/               # Diagnostic warning emitters
+spec/
+  *_spec.cr               # Crystal spec suites
+  fixtures/               # Grammar fixtures and golden outputs
+examples/
+  *.y                     # Example grammars
+samples/
+  *.y, *.sql, *_input.txt # Sample grammars and benchmark inputs
+lrama/, racc/             # Upstream Ruby references (submodules)
+```
 
 ## Data Flow
 
-Grammar file -> Lexer/Parser -> Grammar AST -> Analysis -> LR States
--> Tables/Actions -> Crystal Codegen -> Generated Parser + Runtime
+1. CLI (`src/lrama/main.cr` and `src/lrama/cli.cr`) parses options and loads grammar input.
+2. `Lrama::Lexer` tokenizes grammar source and `Lrama::GrammarParser` builds grammar structures.
+3. Grammar normalization/analysis resolves bindings, precedence, parameterized rules, and diagnostics.
+4. State construction (`Lrama::States` and `src/lrama/state/`) computes parser actions and conflict metadata.
+5. `Lrama::Generator::Crystal` emits parser source from grammar and table data.
+6. Generated parser executes atop `Lrama::Runtime::Parser`, `Lexer`, `Token`, and `Location`.
 
-## Crystal Runtime Design
+## Package/Module Responsibilities
 
-- Base class `Lrama::Runtime::Parser(T)` where `T` is semantic value type.
-- Lexer interface yields token id + semantic value + location.
-- Parse loop uses precomputed action/goto tables and a value stack.
-- Error recovery modeled after lrama behavior (panic + expected tokens).
-- Hooks for user actions, typed semantic values, and locations.
-
-## Codegen Output Structure
-
-- Module with:
-  - Token id constants.
-  - Rule id constants and metadata (lhs, rhs length).
-  - Action table and goto table (Int32 arrays).
-  - Optional compressed tables for memory reduction.
-- Parser class extends runtime base and installs tables.
-- User action methods injected in a namespaced module.
-
-## Performance Strategy
-
-- Use `Int32` arrays and tight loops; avoid allocations in hot paths.
-- Store tables as `StaticArray` or `Slice` when size is fixed.
-- Optional table compression (row displacement or sparse encoding).
-- Provide `--release` benchmark guidance and microbench harness.
-
-## Compatibility Notes
-
-- Keep grammar directives aligned with lrama (`parser.y` semantics).
-- Maintain error messages/diagnostics format where possible.
-- Provide a migration guide for Ruby users moving to Crystal.
+- `Lrama::CLI`, `Lrama::OptionParser`, `Lrama::Options`: parse command-line flags and execution mode.
+- `Lrama::Grammar*` modules: hold symbols/rules, semantic actions, and directive metadata.
+- `Lrama::States` and `Lrama::State::*`: construct automata and resolve shift/reduce or reduce/reduce conflicts.
+- `Lrama::Reporter::*`: generate grammar, terms, rules, precedence, state, and conflict reports.
+- `Lrama::Warnings::*`: expose compatibility and quality warnings.
+- `Lrama::Runtime::*`: runtime interfaces for generated parsers.

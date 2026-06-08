@@ -1,0 +1,32 @@
+# Testing
+
+## Running Tests
+
+- Full suite:
+  ```bash
+  crystal spec
+  ```
+- Via Make:
+  ```bash
+  make spec
+  make spec-all
+  ```
+
+## Test Conventions
+
+- Test files are under `spec/` and use the `_spec.cr` suffix.
+- Fixtures live under `spec/fixtures/**`.
+- Golden reporter outputs are stored in `spec/fixtures/golden/*.output`.
+- Integration-style grammar cases are grouped in fixture subdirectories (for example `spec/fixtures/integration/`).
+
+## Writing Tests
+
+- Add focused specs for changed modules (`grammar`, `state`, `runtime`, `reporter`, `warnings`).
+- Prefer fixture-backed parser tests for grammar-level behavior changes.
+- Update golden outputs when reporter format intentionally changes.
+
+## Coverage
+
+- No repository coverage gate is configured.
+- Use targeted spec runs during development, then run full `crystal spec` before submitting changes.
+- <!-- TODO: define explicit coverage expectations if needed -->
