@@ -1,4 +1,7 @@
 require "string_scanner"
+{% if flag?(:use_logos_lexer) %}
+  require "logos"
+{% end %}
 
 require "./lexer/grammar_file"
 require "./lexer/location"
@@ -19,7 +22,7 @@ module Lrama
     getter head_line : Int32
     getter head_column : Int32
     getter line : Int32
-    property status : Symbol
+    getter status : Symbol
     property end_symbol : String?
 
     SYMBOLS        = ["%{", "%}", "%%", "{", "}", "[", "]", "(", ")", ",", ":", "|", ";"]
@@ -61,6 +64,9 @@ module Lrama
     @grammar_file : GrammarFile
     @scanner : StringScanner
     @head : Int32
+    {% if flag?(:use_logos_lexer) %}
+      @logos_offset : Int32 = 0
+    {% end %}
 
     def initialize(@grammar_file : GrammarFile)
       @scanner = StringScanner.new(grammar_file.text)
@@ -68,19 +74,39 @@ module Lrama
       @head_line = @line = 1
       @status = :initial
       @end_symbol = nil
+      {% if flag?(:use_logos_lexer) %}
+        @logos_offset = 0
+      {% end %}
     end
 
     def next_token : TokenValue?
       case status
       when :initial
-        lex_token
+        {% if flag?(:use_logos_lexer) %}
+          lex_token_with_logos
+        {% else %}
+          lex_token
+        {% end %}
       when :c_declaration
         lex_c_code
       end
     end
 
+    def status=(value : Symbol)
+      return if @status == value
+
+      {% if flag?(:use_logos_lexer) %}
+        if value == :c_declaration
+          @scanner.offset = @logos_offset
+        elsif value == :initial
+          @logos_offset = @scanner.offset
+        end
+      {% end %}
+      @status = value
+    end
+
     def column
-      @scanner.offset - @head
+      current_offset - @head
     end
 
     def location
@@ -134,6 +160,101 @@ module Lrama
 
       raise ParseError.new(location.generate_error_message("Unexpected code: #{code}"))
     end
+
+    {% if flag?(:use_logos_lexer) %}
+      Logos.define LogosToken do
+        error_type Nil
+
+        regex "%\\{|%\\}|%%|%[a-zA-Z][a-zA-Z\\-]*", :PercentToken
+
+        token "{", :LBrace
+        token "}", :RBrace
+        token "[", :LBracket
+        token "]", :RBracket
+        token "(", :LParen
+        token ")", :RParen
+        token ",", :Comma
+        token ":", :Colon
+        token "|", :Pipe
+        token ";", :Semi
+        token "?", :QMark
+        token "+", :Plus
+        token "*", :Star
+
+        regex "<\\w+>", :Tag
+        regex "'(?:\\\\\\\\|\\\\b|\\\\t|\\\\f|\\\\r|\\\\n|\\\\v|\\\\13|[^'])'", :Character
+        regex "\"(?:\\\\.|[^\"\\\\])*\"", :String
+        regex "[0-9]+", :Integer
+        regex "[a-zA-Z_.][-a-zA-Z0-9_.]*", :Identifier
+      end
+
+      private def lex_token_with_logos : LexerToken?
+        @scanner.offset = @logos_offset
+        consume_whitespace_and_comments
+        @logos_offset = @scanner.offset
+        return if @scanner.eos?
+
+        reset_first_position
+
+        source = @grammar_file.text.byte_slice(@logos_offset, @grammar_file.text.bytesize - @logos_offset)
+        lexer = LogosToken.lexer(source)
+        token = lexer.next
+        raise ParseError.new(location.generate_error_message("Unexpected token")) if token.is_a?(Iterator::Stop)
+
+        result = token.as(Logos::Result(LogosToken, Nil))
+        unless result.ok?
+          raise ParseError.new(location.generate_error_message("Unexpected token"))
+        end
+
+        lexeme = lexer.slice
+        token_end = @logos_offset + lexer.span.end
+        update_line_tracking_for(lexeme, @logos_offset)
+        @logos_offset = token_end
+        @scanner.offset = token_end
+
+        convert_logos_token(result.unwrap, lexeme, token_end)
+      end
+
+      private def convert_logos_token(token : LogosToken, lexeme : String, token_end : Int32) : LexerToken
+        case token
+        when .percent_token?, .l_brace?, .r_brace?, .l_bracket?, .r_bracket?,
+             .l_paren?, .r_paren?, .comma?, .colon?, .pipe?, .semi?,
+             .q_mark?, .plus?, .star?
+          {lexeme, Token::Token.new(lexeme, location: location)}
+        when .tag?
+          {:TAG, Token::Tag.new(lexeme, location: location)}
+        when .character?
+          {:CHARACTER, Token::Char.new(lexeme, location: location)}
+        when .string?
+          {:STRING, Token::Str.new(lexeme, location: location)}
+        when .integer?
+          {:INTEGER, Token::Int.new(lexeme, location: location)}
+        when .identifier?
+          type = if identifier_followed_by_colon?(token_end)
+                   :IDENT_COLON
+                 else
+                   :IDENTIFIER
+                 end
+          {type, Token::Ident.new(lexeme, location: location)}
+        else
+          raise ParseError.new(location.generate_error_message("Unexpected token"))
+        end
+      end
+
+      private def identifier_followed_by_colon?(offset : Int32) : Bool
+        remaining = @grammar_file.text.byte_slice(offset, @grammar_file.text.bytesize - offset)
+        !!(/\A\s*(\[\s*[a-zA-Z_.][-a-zA-Z0-9_.]*\s*\])?\s*:/.match(remaining))
+      end
+
+      private def update_line_tracking_for(text : String, token_start : Int32)
+        index = 0
+        while newline_index = text.index('\n', index)
+          @line += 1
+          @head = token_start + newline_index + 1
+          index = newline_index + 1
+        end
+      end
+    {% end %}
 
     private def lex_comment
       until @scanner.eos?
@@ -227,6 +348,13 @@ module Lrama
     private def newline
       @line += 1
       @head = @scanner.offset
+    end
+
+    private def current_offset
+      {% if flag?(:use_logos_lexer) %}
+        return @logos_offset if status == :initial
+      {% end %}
+      @scanner.offset
     end
 
     private def symbol_pattern

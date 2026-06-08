@@ -17,6 +17,7 @@ module Lrama
     struct Rule
       getter kind : Symbol
       getter name : String?
+      getter pattern_source : String
       getter pattern : RegexAst
       getter value_kind : ValueKind
       getter? keyword
@@ -26,6 +27,7 @@ module Lrama
       def initialize(
         @kind : Symbol,
         @name : String?,
+        @pattern_source : String,
         @pattern : RegexAst,
         @value_kind : ValueKind,
         @keyword : Bool,
@@ -184,7 +186,7 @@ module Lrama
           pattern_text, value_kind, keyword, states_override = split_pattern_and_kind(scanner, line_number)
           pattern = parse_pattern(pattern_text, line_number)
           rule_states = resolve_rule_states(states, states_override, line_number)
-          return Rule.new(:skip, nil, pattern, value_kind, keyword, rule_states, line_number)
+          return Rule.new(:skip, nil, pattern_text, pattern, value_kind, keyword, rule_states, line_number)
         end
 
         unless kind == "token"
@@ -195,7 +197,7 @@ module Lrama
         pattern_text, value_kind, keyword, states_override = split_pattern_and_kind(scanner, line_number)
         pattern = parse_pattern(pattern_text, line_number)
         rule_states = resolve_rule_states(states, states_override, line_number)
-        Rule.new(:token, name, pattern, value_kind, keyword, rule_states, line_number)
+        Rule.new(:token, name, pattern_text, pattern, value_kind, keyword, rule_states, line_number)
       end
 
       private def split_pattern_and_kind(scanner : StringScanner, line_number : Int32)
