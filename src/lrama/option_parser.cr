@@ -157,6 +157,10 @@ module Lrama
           @options.diagram = true
           @options.diagram_file = value unless value.empty?
         end
+        parser.on("--cst [FILE]", "generate Concrete Syntax Tree (CST) output") do |value|
+          @options.cst = true
+          @options.cst_file = value unless value.empty?
+        end
         parser.on("--profile=PROFILES", "profiles parser generation parts") { |value| @profile = parse_csv(value) }
         parser.separator ""
         parser.separator "PROFILES is a list of comma-separated words that can include:"

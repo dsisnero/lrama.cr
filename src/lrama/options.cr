@@ -17,6 +17,8 @@ module Lrama
     property? diagram : Bool
     property diagram_file : String
     property profile_opts : Hash(Symbol, Bool)?
+    property? cst : Bool
+    property cst_file : String?
 
     def initialize
       @skeleton = "crystal/parser.ecr"
@@ -36,6 +38,8 @@ module Lrama
       @diagram = false
       @diagram_file = "diagram.html"
       @profile_opts = nil
+      @cst = false
+      @cst_file = nil
     end
   end
 end

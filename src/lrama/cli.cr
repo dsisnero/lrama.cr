@@ -51,7 +51,8 @@ module Lrama
               tables,
               class_name,
               options.error_recovery?,
-              options.skeleton
+              options.skeleton,
+              options.cst?
             ).render(file)
           end
 
