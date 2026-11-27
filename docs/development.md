@@ -57,3 +57,31 @@
 - `make run-example EXAMPLE=<name>` - Run one example source file.
 - `make clean` - Remove temp/cache/build artifacts.
 - `make help` - Print Makefile target help.
+
+## Upstream references and parity tracking
+
+The primary reference is [ruby/lrama](https://github.com/ruby/lrama), checked
+out at `lrama/`: `v0.7.1-11-gb5eba1e`, commit
+`b5eba1e35c19ad0911b486fe31acf16f4217b7da`. `racc/` is a secondary reference.
+Keep these submodules unchanged during routine feature work. The explicit
+`make update_lrama`, `make update_racc`, and `make update_submodules` targets
+advance reference checkouts; they are not daily setup commands. An upstream
+bump requires a reviewed inventory rebase.
+
+Start multi-session work with [Resuming work](resuming.md). The curated
+[parity plan](../plans/parity.md) owns current status and feature order;
+[the original roadmap](../plan.md) retains detailed feature descriptions.
+The new inventory is an unaudited discovery baseline, not a measure of
+implemented behavior. See the plan before interpreting `missing` rows.
+
+Additional quality targets are `make lint`, `make test`, `make inventory`,
+and `make inventory-preflight`. `make inventory` checks existing manifests;
+it never refreshes them. Override `PARITY_SKILL_DIR` when the installed
+cross-language parity skill lives elsewhere. The ledger uses `PORT_PARSER=regex`.
+For an intentional upstream refresh, use the installed skill's
+`scripts/ensure_parity_plan.sh . lrama ruby regex 1`, review source/test
+manifest diffs, and reconcile the curated port inventory separately.
+
+Keep scratch files under `temp/`. `make format` and `make lint` target `src/`
+and `spec/`; API documentation uses `src/lrama.cr`. `make clean` removes
+`temp/*` along with the other build artifacts listed in the Makefile.

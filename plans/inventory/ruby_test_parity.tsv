@@ -1,0 +1,203 @@
+# baseline=ruby/lrama b5eba1e35c19ad0911b486fe31acf16f4217b7da (v0.7.1-11-gb5eba1e); parser=regex; scope=all Ruby under lrama/
+# source_test_id	status	crystal_refs	notes
+spec/lrama/bitmap_spec.rb::test::converts array of integer into bitmap integer	missing	-	baseline
+spec/lrama/bitmap_spec.rb::test::converts bitmap integer into array of boolean	missing	-	baseline
+spec/lrama/bitmap_spec.rb::test::converts bitmap integer into array of integer	missing	-	baseline
+spec/lrama/bitmap_spec.rb::test::converts integer into bitmap integer	missing	-	baseline
+spec/lrama/command_spec.rb::test::called Trace::Duration.enable	missing	-	baseline
+spec/lrama/command_spec.rb::test::create report file	missing	-	baseline
+spec/lrama/command_spec.rb::test::ends successfully	missing	-	baseline
+spec/lrama/command_spec.rb::test::print grammar rules	missing	-	baseline
+spec/lrama/command_spec.rb::test::print grammar rules with actions	missing	-	baseline
+spec/lrama/context_spec.rb::test::does not include shift into actions	missing	-	baseline
+spec/lrama/context_spec.rb::test::includes reduce into actions	missing	-	baseline
+spec/lrama/counterexamples/node_spec.rb::test::returns an array whose elements are same with the node	missing	-	baseline
+spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts	missing	-	baseline
+spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R and R/R conflicts	missing	-	baseline
+spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts	missing	-	baseline
+spec/lrama/diagram_spec.rb::test::renders a diagram	missing	-	baseline
+spec/lrama/diagram_spec.rb::test::requires railroad_diagrams	missing	-	baseline
+spec/lrama/diagram_spec.rb::test::returns diagrams	missing	-	baseline
+spec/lrama/diagram_spec.rb::test::returns the default style	missing	-	baseline
+spec/lrama/diagram_spec.rb::test::warns	missing	-	baseline
+spec/lrama/grammar/code_spec.rb::test::raises error	missing	-	baseline
+spec/lrama/grammar/code_spec.rb::test::raises error for 	missing	-	baseline
+spec/lrama/grammar/code_spec.rb::test::respects explicit tag in a rule	missing	-	baseline
+spec/lrama/grammar/code_spec.rb::test::translates 	missing	-	baseline
+spec/lrama/grammar/code_spec.rb::test::uses an explicit tag for type casting	missing	-	baseline
+spec/lrama/grammar/code_spec.rb::test::uses index on the original rule (-1)	missing	-	baseline
+spec/lrama/grammar/rule_builder_spec.rb::test::builds rules from midrule actions	missing	-	baseline
+spec/lrama/grammar/rule_builder_spec.rb::test::can not add rhs after #freeze_rhs is called	missing	-	baseline
+spec/lrama/grammar/rule_builder_spec.rb::test::doesn	missing	-	baseline
+spec/lrama/grammar/rule_builder_spec.rb::test::is a token list whose user codes are replaced with @n token	missing	-	baseline
+spec/lrama/grammar/rule_builder_spec.rb::test::raises error	missing	-	baseline
+spec/lrama/grammar/rule_builder_spec.rb::test::resolves index of references and fills its value with index	missing	-	baseline
+spec/lrama/grammar/rule_builder_spec.rb::test::sets @user_code and add previous user_code to rhs	missing	-	baseline
+spec/lrama/grammar/rule_builder_spec.rb::test::sets @user_code and doesn	missing	-	baseline
+spec/lrama/grammar/rule_builder_spec.rb::test::sets @user_code to be nil and add previous user_code to rhs	missing	-	baseline
+spec/lrama/grammar/rule_builder_spec.rb::test::sets rhs.line to @line	missing	-	baseline
+spec/lrama/grammar/symbol_spec.rb::test::returns 	missing	-	baseline
+spec/lrama/grammar/symbol_spec.rb::test::returns alias_name	missing	-	baseline
+spec/lrama/grammar/symbol_spec.rb::test::returns alias_name or s_value	missing	-	baseline
+spec/lrama/grammar/symbol_spec.rb::test::returns s_value	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::adds nterm	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::adds nterm with alias_name and tag	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::adds term	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::adds term with alias_name and tag	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::adds term with token_id	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::fills destructor	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::fills error token	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::fills nterm type	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::fills printer	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::fills symbol number	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by alias_name	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by id	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by number	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by s_value	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by token_id	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::replaces existing term	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::returns all symbols	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::returns existing nterm if nterm exists	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::returns existing term	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::returns nil if symbol not found	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::returns symbol	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::sorts symbols by number	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::validates alias_name uniqueness	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::validates number uniqueness	missing	-	baseline
+spec/lrama/grammar/symbols/resolver_spec.rb::test::validates symbols	missing	-	baseline
+spec/lrama/grammar_spec.rb::test::does not raise an error	missing	-	baseline
+spec/lrama/grammar_spec.rb::test::does not raise error	missing	-	baseline
+spec/lrama/grammar_spec.rb::test::only reports errors for duplicated tokens	missing	-	baseline
+spec/lrama/grammar_spec.rb::test::raises an error if start non-terminal is already set	missing	-	baseline
+spec/lrama/grammar_spec.rb::test::raises an error with all duplicate messages	missing	-	baseline
+spec/lrama/grammar_spec.rb::test::raises an error with messages for all duplicate tokens	missing	-	baseline
+spec/lrama/grammar_spec.rb::test::raises an error with the correct message	missing	-	baseline
+spec/lrama/grammar_spec.rb::test::raises error with all messages joined	missing	-	baseline
+spec/lrama/grammar_spec.rb::test::raises error with message	missing	-	baseline
+spec/lrama/grammar_spec.rb::test::sets the start non-terminal	missing	-	baseline
+spec/lrama/integration_spec.rb::test::contains at reference in action	missing	-	baseline
+spec/lrama/integration_spec.rb::test::prints line number of each place	missing	-	baseline
+spec/lrama/integration_spec.rb::test::prints messages	missing	-	baseline
+spec/lrama/integration_spec.rb::test::prints messages corresponding to rules	missing	-	baseline
+spec/lrama/integration_spec.rb::test::prints messages when symbol is discarded	missing	-	baseline
+spec/lrama/integration_spec.rb::test::prologue and epilogue are optional	missing	-	baseline
+spec/lrama/integration_spec.rb::test::returns 	missing	-	baseline
+spec/lrama/integration_spec.rb::test::returns 101 for 	missing	-	baseline
+spec/lrama/integration_spec.rb::test::returns 3 for 	missing	-	baseline
+spec/lrama/integration_spec.rb::test::returns 4 for 	missing	-	baseline
+spec/lrama/integration_spec.rb::test::returns 6 for 	missing	-	baseline
+spec/lrama/integration_spec.rb::test::returns 9 for 	missing	-	baseline
+spec/lrama/integration_spec.rb::test::test_parser	missing	-	baseline
+spec/lrama/integration_spec.rb::test::works without errors	missing	-	baseline
+spec/lrama/lexer/location_spec.rb::test::creates new partial location	missing	-	baseline
+spec/lrama/lexer/location_spec.rb::test::returns decorated error message	missing	-	baseline
+spec/lrama/lexer/location_spec.rb::test::returns line text with carets	missing	-	baseline
+spec/lrama/lexer/location_spec.rb::test::returns location information	missing	-	baseline
+spec/lrama/lexer/token/user_code_spec.rb::test::returns references in user code	missing	-	baseline
+spec/lrama/lexer_spec.rb::test::lex a line comment without newline	missing	-	baseline
+spec/lrama/lexer_spec.rb::test::lex a trailing space with newline	missing	-	baseline
+spec/lrama/logger_spec.rb::test::prints a line break	missing	-	baseline
+spec/lrama/logger_spec.rb::test::prints a trace message	missing	-	baseline
+spec/lrama/logger_spec.rb::test::prints a warning message	missing	-	baseline
+spec/lrama/logger_spec.rb::test::prints an error message	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::@grammar_file is file name	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::@header_file is same with passed value	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::@header_file is set based on outfile	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::@header_file is set based on outfile default value	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::@outfile is default value	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::@outfile is same with passed value	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::@report_file is same with passed value	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::@report_file is set based on grammar file name	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::print Lrama version and exit	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::print help and exit	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns empty hash	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns empty option hash	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns false	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns hash of define options	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns option hash	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns option hash counterexamples flag enabled	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns option hash with grammar flag enabled	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns stderr	missing	-	baseline
+spec/lrama/option_parser_spec.rb::test::returns true	missing	-	baseline
+spec/lrama/output_spec.rb::test::doesn	missing	-	baseline
+spec/lrama/output_spec.rb::test::renders C file and header file	missing	-	baseline
+spec/lrama/output_spec.rb::test::renders only C file	missing	-	baseline
+spec/lrama/output_spec.rb::test::returns blank	missing	-	baseline
+spec/lrama/output_spec.rb::test::returns declaration of parse param without blanks	missing	-	baseline
+spec/lrama/output_spec.rb::test::returns declaration of parse param without blanks with a leading comma	missing	-	baseline
+spec/lrama/output_spec.rb::test::returns name of lex param	missing	-	baseline
+spec/lrama/output_spec.rb::test::returns name of parse param	missing	-	baseline
+spec/lrama/output_spec.rb::test::returns name of parse param without blanks with a leading comma	missing	-	baseline
+spec/lrama/parser_spec.rb::test::; for rules is optional	missing	-	baseline
+spec/lrama/parser_spec.rb::test::@locations is false	missing	-	baseline
+spec/lrama/parser_spec.rb::test::@locations is true	missing	-	baseline
+spec/lrama/parser_spec.rb::test::@yydebug is false	missing	-	baseline
+spec/lrama/parser_spec.rb::test::@yydebug is true	missing	-	baseline
+spec/lrama/parser_spec.rb::test::action in the middle of RHS	missing	-	baseline
+spec/lrama/parser_spec.rb::test::basic	missing	-	baseline
+spec/lrama/parser_spec.rb::test::can parse	missing	-	baseline
+spec/lrama/parser_spec.rb::test::can parse action with %empty	missing	-	baseline
+spec/lrama/parser_spec.rb::test::contains line number and column	missing	-	baseline
+spec/lrama/parser_spec.rb::test::correctly mark the location of an error	missing	-	baseline
+spec/lrama/parser_spec.rb::test::does not raises error if %prec with %empty	missing	-	baseline
+spec/lrama/parser_spec.rb::test::does not raises error if char appears after %prec, unless it is intermediate	missing	-	baseline
+spec/lrama/parser_spec.rb::test::does not raises error if ident appears after %prec, unless it is intermediate	missing	-	baseline
+spec/lrama/parser_spec.rb::test::error token	missing	-	baseline
+spec/lrama/parser_spec.rb::test::expands inlining rules	missing	-	baseline
+spec/lrama/parser_spec.rb::test::expands parameterized rules	missing	-	baseline
+spec/lrama/parser_spec.rb::test::fills token_id of Token::Char	missing	-	baseline
+spec/lrama/parser_spec.rb::test::is not duplicated	missing	-	baseline
+spec/lrama/parser_spec.rb::test::no_union	missing	-	baseline
+spec/lrama/parser_spec.rb::test::no_union_with_type	missing	-	baseline
+spec/lrama/parser_spec.rb::test::nullable	missing	-	baseline
+spec/lrama/parser_spec.rb::test::precedence	missing	-	baseline
+spec/lrama/parser_spec.rb::test::raise an error	missing	-	baseline
+spec/lrama/parser_spec.rb::test::raises an error	missing	-	baseline
+spec/lrama/parser_spec.rb::test::raises error if char appears after %prec, and it is intermediate	missing	-	baseline
+spec/lrama/parser_spec.rb::test::raises error if code exists after %prec	missing	-	baseline
+spec/lrama/parser_spec.rb::test::raises error if ident appears after %prec, and it is intermediate	missing	-	baseline
+spec/lrama/parser_spec.rb::test::raises error if multiple %prec in a rule	missing	-	baseline
+spec/lrama/parser_spec.rb::test::start	missing	-	baseline
+spec/lrama/parser_spec.rb::test::tokens after precedence declarations have greater number than tokens defined by precedence declarations	missing	-	baseline
+spec/lrama/parser_spec.rb::test::uses a tag specified in code	missing	-	baseline
+spec/lrama/reporter/states_spec.rb::test::reports conflcts on states	missing	-	baseline
+spec/lrama/states_spec.rb::test::#State#accessing_symbol	missing	-	baseline
+spec/lrama/states_spec.rb::test::basic	missing	-	baseline
+spec/lrama/states_spec.rb::test::does not have default_reduction_rule if error token can be shifted	missing	-	baseline
+spec/lrama/states_spec.rb::test::does not set look_ahead_sets	missing	-	baseline
+spec/lrama/states_spec.rb::test::has errors for r/r conflicts	missing	-	baseline
+spec/lrama/states_spec.rb::test::has errors for s/r conflicts and r/r conflicts	missing	-	baseline
+spec/lrama/states_spec.rb::test::has warns for s/r conflicts and r/r conflicts	missing	-	baseline
+spec/lrama/states_spec.rb::test::inherits precedence from the last term in RHS	missing	-	baseline
+spec/lrama/states_spec.rb::test::recompute states	missing	-	baseline
+spec/lrama/states_spec.rb::test::recompute states for R/R conflicts	missing	-	baseline
+spec/lrama/states_spec.rb::test::resolved as 	missing	-	baseline
+spec/lrama/states_spec.rb::test::selects a rule having most lookahead as default reduction rule	missing	-	baseline
+spec/lrama/trace/actions_spec.rb::test::does not print anything	missing	-	baseline
+spec/lrama/trace/actions_spec.rb::test::prints the actions	missing	-	baseline
+spec/lrama/trace/closure_spec.rb::test::does not print anything	missing	-	baseline
+spec/lrama/trace/closure_spec.rb::test::prints the all rules	missing	-	baseline
+spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything	missing	-	baseline
+spec/lrama/trace/only_explicit_rules_spec.rb::test::prints the only explicit rules	missing	-	baseline
+spec/lrama/trace/rules_spec.rb::test::does not print anything	missing	-	baseline
+spec/lrama/trace/rules_spec.rb::test::prints the all rules	missing	-	baseline
+spec/lrama/trace/state_spec.rb::test::does not print anything	missing	-	baseline
+spec/lrama/trace/state_spec.rb::test::prints the all rules	missing	-	baseline
+spec/lrama/warnings/conflicts_spec.rb::test::has not warns for s/r conflicts and r/r conflicts	missing	-	baseline
+spec/lrama/warnings/conflicts_spec.rb::test::has warns for s/r conflicts and r/r conflicts	missing	-	baseline
+spec/lrama/warnings/implicit_empty_spec.rb::test::has not warns for parameterized rule redefined	missing	-	baseline
+spec/lrama/warnings/implicit_empty_spec.rb::test::has warns for parameterized rule redefined	missing	-	baseline
+spec/lrama/warnings/name_conflicts_spec.rb::test::does not warn	missing	-	baseline
+spec/lrama/warnings/name_conflicts_spec.rb::test::warns about all conflicts	missing	-	baseline
+spec/lrama/warnings/name_conflicts_spec.rb::test::warns about the conflict	missing	-	baseline
+spec/lrama/warnings/redefined_rules_spec.rb::test::has not warns for parameterized rule redefined	missing	-	baseline
+spec/lrama/warnings/redefined_rules_spec.rb::test::has warns for parameterized rule redefined	missing	-	baseline
+spec/lrama/warnings/required_spec.rb::test::has not warns for require is provided for compatibility with bison	missing	-	baseline
+spec/lrama/warnings/required_spec.rb::test::has warns for require is provided for compatibility with bison	missing	-	baseline
+spec/lrama/warnings/useless_precedence_spec.rb::test::has not warns for unused precedences	missing	-	baseline
+spec/lrama/warnings/useless_precedence_spec.rb::test::has warns for unused precedences	missing	-	baseline
+spec/lrama/warnings_spec.rb::test::has warns for parameterized rule redefined	missing	-	baseline
+spec/lrama/warnings_spec.rb::test::has warns for s/r conflicts and r/r conflicts	missing	-	baseline

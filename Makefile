@@ -1,8 +1,12 @@
-.PHONY: build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
+.PHONY: lint test inventory inventory-preflight update help build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
 
 # Crystal cache for faster builds
 export CRYSTAL_CACHE_DIR := $(PWD)/.crystal-cache
-export BEADS_DIR ?= $(PWD)/.beads
+
+# Canonical installed tooling; override for a different skill installation.
+PARITY_SKILL_DIR ?= $(HOME)/.agents/skills/cross-language-crystal-parity
+PORT_PARSER ?= regex
+export PORT_PARSER
 
 # Example source files and their output binaries
 EXAMPLE_SOURCES := $(shell find examples -name '*.cr')
@@ -40,6 +44,22 @@ update_racc:
 update_submodules:
 	git submodule update --remote --init lrama racc
 
+# Quality gates operate only on maintained Crystal source and specs.
+lint:
+	crystal tool format --check src spec
+	ameba src spec
+
+test: spec
+
+inventory-preflight:
+	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . ruby "$(PORT_PARSER)"
+
+# Check curated state without regenerating any manifests.
+inventory: inventory-preflight
+	"$(PARITY_SKILL_DIR)/scripts/check_port_inventory.sh" . plans/inventory/ruby_port_inventory.tsv lrama ruby
+	"$(PARITY_SKILL_DIR)/scripts/check_source_parity.sh" . plans/inventory/ruby_source_parity.tsv lrama ruby
+	"$(PARITY_SKILL_DIR)/scripts/check_test_parity.sh" . plans/inventory/ruby_test_parity.tsv lrama ruby
+
 # Run all tests (excluding interactive)
 spec:
 	crystal spec
@@ -50,11 +70,11 @@ spec-all:
 
 # Format all Crystal files
 format:
-	crystal tool format
+	crystal tool format src spec
 
 # Generate documentation
 docs:
-	crystal docs
+	crystal docs src/lrama.cr
 
 # Build all examples (output in examples/ directory)
 build-examples: $(EXAMPLE_BINARIES)
@@ -173,7 +193,7 @@ run-example:
 
 # Help
 help:
-	@echo "Term2 - Crystal Terminal Library"
+	@echo "lrama - Crystal parser generator"
 	@echo ""
 	@echo "Available targets:"
 	@echo "  build              - Build the library"
@@ -184,7 +204,11 @@ help:
 	@echo "  update_racc        - Update ruby racc submodule"
 	@echo "  update_submodules  - Update ruby lrama and racc submodules"
 	@echo "  spec               - Run tests (excluding interactive)"
-	@echo "  format             - Format Crystal files"
+	@echo "  lint               - Check source/spec formatting and Ameba"
+	@echo "  test               - Alias for spec"
+	@echo "  inventory          - Check pinned Ruby parity manifests and Crystal references"
+	@echo "  inventory-preflight - Verify installed parity tooling and parser backend"
+	@echo "  format             - Format src/ and spec/"
 	@echo "  docs               - Generate documentation"
 	@echo "  clean              - Clean temp/, log/, cache, and built examples"
 	@echo "  benchmark          - Run performance benchmarks"

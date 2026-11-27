@@ -2,7 +2,8 @@
 
 ## Commit Conventions
 
-Format: `<type>(<scope>): <description>`
+Follow the [canonical commit convention](../AGENTS.md#commits-and-session-completion):
+`<type>(<scope>): <description>`.
 
 Types: feat, fix, docs, refactor, test, chore, perf
 
@@ -33,7 +34,7 @@ Format: `<type>/<issue-number>-<short-kebab-description>`
 
 ## Review Process
 
-1. Start from a tracked issue (`bd ready`, `bd show <id>`, `bd update <id> --status in_progress`).
+1. Start from a scoped issue or the next feature in [the parity plan](../plans/parity.md).
 2. Keep changes scoped to one behavior or subsystem.
 3. Run Crystal quality gates locally before requesting review.
 4. Address feedback with follow-up commits and keep docs/tests synchronized with code changes.

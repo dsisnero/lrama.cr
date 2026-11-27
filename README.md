@@ -1,6 +1,6 @@
 <p align="center">
-  <strong>Crystal port of Ruby's lrama parser generator</strong><br>
-  Native Crystal parser generation with Ruby-reference parity goals.
+  <strong>Crystal parser generator</strong><br>
+  Generate native Crystal parsers from grammar files.
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 
 ---
 
-Like a lathe shaping raw metal into precise gears, `lrama` turns grammar rules into deterministic parser machinery. This Crystal port keeps the engineering intent of Ruby `lrama` while producing native Crystal output tuned for speed and memory efficiency.
+Like a lathe shaping raw metal into precise gears, `lrama` turns grammar rules into deterministic parser machinery. It produces native Crystal output for use in Crystal applications.
 
 ---
 
@@ -98,23 +98,12 @@ LRAMA_BENCH_GRAMMAR=path/to/grammar.y crystal run --release bench/bench.cr
 - `src/` - Crystal implementation
 - `spec/` - Crystal specs and fixtures
 - `docs/` - Architecture and workflow documentation
-- `lrama/` - Ruby lrama submodule for reference
-- `racc/` - Ruby racc submodule for reference
-
-## Submodules
-
-Update the Ruby submodules via Make targets:
-
-```bash
-make update_lrama
-make update_racc
-make update_submodules
-```
 
 ## Documentation
 
 | Document | Purpose |
 |----------|---------|
+| [Resuming work](docs/resuming.md) | Session checklist and parity gates |
 | [Architecture](docs/architecture.md) | System design and data flow |
 | [Development](docs/development.md) | Setup and daily workflow |
 | [Coding Guidelines](docs/coding-guidelines.md) | Code style and conventions |

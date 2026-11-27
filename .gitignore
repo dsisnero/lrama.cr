@@ -4,7 +4,6 @@ temp/
 bin/
 lib/
 samples/*_parser.cr
-.beads/export-state
 .claude/
 .DS_Store
 *.log
@@ -12,3 +11,4 @@ coverage/
 .shards/
 main
 main.dwarf
+._*

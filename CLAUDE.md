@@ -1,103 +1,105 @@
 # lrama
 
-Crystal port of Ruby's `lrama` parser generator.
+> **How to resume:** read [plans/parity.md](plans/parity.md), starting with its
+> **Where we are** block and ordered **Next up** list. Run `make lint`,
+> `make test`, and `make inventory`; compare failures with the recorded baseline.
+> Details: [docs/resuming.md](docs/resuming.md).
+
+Crystal port of [Ruby lrama](https://github.com/ruby/lrama), vendored at `lrama/`
+(`v0.7.1-11-gb5eba1e`, commit `b5eba1e35c19ad0911b486fe31acf16f4217b7da`).
 
 ## Commands
 
 ```bash
-# Dependencies
-shards install
-shards update
-
-# Build and run
-shards build
-crystal run src/lrama/main.cr -- --help
-crystal build --release -o bin/lrama src/lrama/main.cr
-
-# Quality
-crystal tool format src spec
-crystal tool format --check src spec
-ameba --fix src spec
-ameba src spec
-crystal spec
-
-# Makefile workflows
-make build
-make install
-make update
-make spec
-make spec-all
-make format
-make docs
-make build-examples
-make samples-crystal
-make samples-ruby
-make samples-all
-make run_benchmark
-make benchmark
-make clean
-make help
+make install   # shards install with isolated global git config
+make update    # shards update with isolated global git config
+make build     # shards build
+make format    # crystal tool format src spec
+make lint      # crystal tool format --check src spec; ameba src spec
+make test      # crystal spec (alias for make spec)
+make inventory # validate Ruby manifests and Crystal reference paths
+make clean     # remove temp/*, log/*, cache, and generated build artifacts
+make help      # additional sample, documentation, and benchmark commands
 ```
+
+Dependency/toolchain limitations and current gate results live in the plan.
+Do not run update targets just to resume work.
 
 ## Documentation
 
-| Document | Purpose |
-|----------|---------|
-| [Architecture](docs/architecture.md) | System design, data flow, and module responsibilities |
-| [Development](docs/development.md) | Prerequisites, setup, and daily workflow |
-| [Coding Guidelines](docs/coding-guidelines.md) | Crystal style, naming, and error handling conventions |
-| [Testing](docs/testing.md) | Spec commands, fixture patterns, and test expectations |
-| [PR Workflow](docs/pr-workflow.md) | Commit format, branch naming, and review checklist |
-| [Migration](docs/migration.md) | Ruby-to-Crystal migration notes and usage differences |
+- [Resuming work](docs/resuming.md)
+- [Architecture](docs/architecture.md)
+- [Development](docs/development.md)
+- [Coding Guidelines](docs/coding-guidelines.md)
+- [Testing](docs/testing.md)
+- [PR Workflow](docs/pr-workflow.md)
+- [Migration](docs/migration.md)
 
-## Core Principles
+## Principles and conventions
 
-1. Use Crystal idioms and the Crystal standard library as much as possible.
-2. <!-- TODO: add core principle -->
-3. <!-- TODO: add core principle -->
+1. Use Crystal idioms and the standard library while preserving upstream
+   behavior.
+2. Port upstream tests early; never weaken assertions to claim parity.
+3. Track feature order in `plans/parity.md` and symbol state in `plans/inventory/`.
+4. Prefer explicit `Lrama::...` namespaces for runtime, grammar, and reporters.
+5. Keep `lrama/` and `racc/` reference submodules unchanged during routine work.
+6. Keep generated scratch files in `temp/`.
 
-## Commits
+## Parity tooling
 
-Format: `<type>(<scope>): <description>`
-
-Types: feat, fix, docs, refactor, test, chore, perf
-
-Examples:
-- `feat(grammar): support parameterized rule expansion in parser generation`
-- `fix(runtime): correct location tracking in recoverable parse errors`
-- `test(reporter): add golden-output coverage for combined report rendering`
-
-## Crystal Code Gates
+The active canonical skill is `${HOME}/.agents/skills/cross-language-crystal-parity`.
+`make inventory` calls its installed scripts directly, never copied helpers.
+Override `PARITY_SKILL_DIR` for another installation. The curated ledger uses
+`regex` discovery; retain that vocabulary until a reviewed manifest/ID migration.
 
 ```bash
-crystal tool format --check src spec
-ameba src spec
-crystal spec
+make inventory-preflight
+PORT_PARSER=regex make inventory
 ```
 
-## Conventions
+Check `PARITY_DISCOVERY_BACKEND=regex` in output and `backend` in generated
+`plans/inventory/*.metadata.json`. A requested parser is not evidence of the
+backend. This gate detects drift and stale references; it does not prove behavior.
+The baseline scans all Ruby declarations/tests under `lrama/`, including examples
+and documentation code. Initial `missing` rows mean unaudited, not proven absent.
 
-- Prefer explicit module namespaces under `Lrama::...` for runtime, grammar, and reporter code.
-- Keep parser behavior parity-oriented with upstream Ruby `lrama` when implementing Crystal-native paths.
-- Treat `lrama/` and `racc/` as reference submodules; do not modify them as part of routine feature work.
+## Session continuity
 
-## Issue Tracking
+At the start of every session:
 
-This project uses `bd` (beads) for issue tracking.
+1. Read `plans/parity.md` → **Where we are** for focus, ordered next features,
+   area status, and known gate failures. Do not reconstruct progress from history.
+2. Skim `git log --oneline -10` and `git status` to confirm the working tree.
+3. Verify the installed scripts/parser with `make inventory-preflight`, then run
+   `make lint`, `make test`, and `make inventory` before changes.
 
-```bash
-bd ready
-bd show <id>
-bd update <id> --status in_progress
-bd close <id>
-bd sync
-```
+Refresh the plan after each feature. Per-symbol decisions belong in
+`plans/inventory/ruby_port_inventory.tsv`; feature-sized work belongs in the plan.
+Keep its `# baseline=` pin current. Rebase the ledger on an upstream bump;
+retain release history separately rather than appending different baselines.
+Split a large plan into linked `plans/<area>.md` files and name the active
+and next area.
 
-## Session Completion
+## Definition of done
 
-Before ending work in this repository:
+A ported feature is complete only when:
 
-1. File follow-up issues for any remaining work.
-2. Run quality gates for changed Crystal code.
-3. Update issue status in `bd`.
-4. Sync with remote: `git pull --rebase`, `bd sync`, `git push`, then verify `git status` is up to date.
+1. Its API and behavior are implemented.
+2. Upstream tests or equivalent characterization specs exist and pass.
+3. `make lint`, `make test`, and `make inventory` pass.
+4. Inventory rows have accurate status and existing `crystal_refs` evidence.
+5. `plans/parity.md` and its **Where we are** block reflect the completed work.
+6. Intentional divergences and their rationale are documented in the plan.
+7. The feature, tests, inventory, and plan are committed together before the next
+   feature starts.
+
+## Commits and session completion
+
+Use the established `<type>(<scope>): <description>` convention (types: feat,
+fix, docs, refactor, test, chore, perf). For porting features, include bullets for
+behavior, changed files, divergences, gate results, and the upstream pin
+`ruby/lrama v0.7.1-11-gb5eba1e (b5eba1e35c19ad0911b486fe31acf16f4217b7da)`.
+
+Before ending, record remaining work and gate failures in the plan, review the
+scoped diff, commit completed work, then `git pull --rebase` and `git push`.
+Verify `git status` is up to date; report any blocked sync explicitly.
