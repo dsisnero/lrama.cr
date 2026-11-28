@@ -54,7 +54,10 @@ Follow **Next up** in the plan. Read the pinned `lrama/` implementation and
 nearest upstream specs, add characterization tests, then implement the behavior.
 Use the [entrypoint's definition of done](../AGENTS.md#definition-of-done) and
 commit guidance. Update inventory evidence and refresh the plan before committing.
-If the plan is split, follow its links to the active area and next phase.
+Open only the active feature plan and the specific supporting evidence needed
+for that task. Leave completed history and other area plans unread unless needed;
+the main plan names the active area and what follows it. Planning conventions live
+in [Session continuity](../AGENTS.md#session-continuity).
 
 ## Reset notes
 

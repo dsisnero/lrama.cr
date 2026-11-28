@@ -2,7 +2,8 @@
 
 ## Where we are
 
-- **Status:** not started; the mismatch is reproduced by committed audit probes.
+- **Status:** active next feature; implementation not started. The mismatch
+  is reproduced by committed audit probes.
 - **Implementation checkpoint:** `48630e1` restored shared Reference mutation,
   parameterized renaming, and named-reference lookup. Those fixes are complete.
 - **Current focus:** usage collections and predicates only. Metadata writers and

@@ -77,8 +77,12 @@ Refresh the plan after each feature. Per-symbol decisions belong in
 `plans/inventory/ruby_port_inventory.tsv`; feature-sized work belongs in the plan.
 Keep its `# baseline=` pin current. Rebase the ledger on an upstream bump;
 retain release history separately rather than appending different baselines.
-Split a large plan into linked `plans/<area>.md` files and name the active
-and next area.
+Keep `plans/parity.md` compact: current status, ordered next steps, and links.
+Move detailed features, audits, and completed-work writeups into
+`plans/parity/<area>.md` before they make the main plan large. Mark each linked
+plan active or complete and name the active and next areas in the main plan.
+Read only the active linked plan and supporting evidence needed for the task;
+do not preload every linked file.
 
 ## Definition of done
 
