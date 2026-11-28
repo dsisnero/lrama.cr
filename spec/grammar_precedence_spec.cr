@@ -17,8 +17,7 @@ private def declaration_conflict(precedence : Lrama::Grammar::Precedence)
   Lrama::State::ResolvedConflict.new(state, precedence.symbol, reduce, :reduce, true)
 end
 
-# Common contracts from pinned grammar/precedence.rb. Collection mutation and
-# lazy-reader differences are tracked separately in the declaration audit.
+# Characterization of the pinned grammar/precedence.rb usage contract.
 describe Lrama::Grammar::Precedence do
   it "compares numeric precedence ranks" do
     low = declaration_precedence(1)
@@ -33,6 +32,10 @@ describe Lrama::Grammar::Precedence do
 
   it "starts with no LALR or IELR usage" do
     precedence = declaration_precedence
+    precedence.used_by_lalr.should be_nil
+    precedence.used_by_ielr.should be_nil
+    precedence.used_by_lalr_count.should eq(0)
+    precedence.used_by_ielr_count.should eq(0)
     precedence.used_by_lalr?.should be_false
     precedence.used_by_ielr?.should be_false
     precedence.used_by?.should be_false
@@ -41,8 +44,13 @@ describe Lrama::Grammar::Precedence do
   it "records repeated LALR uses in order without marking IELR" do
     precedence = declaration_precedence
     conflict = declaration_conflict(precedence)
-    2.times { precedence.mark_used_by_lalr(conflict) }
-    precedence.used_by_lalr.should eq([conflict, conflict])
+    other = declaration_conflict(precedence)
+    uses = precedence.mark_used_by_lalr(conflict)
+    uses.same?(precedence.used_by_lalr).should be_true
+    precedence.used_by_ielr.should be_nil
+    precedence.mark_used_by_lalr(other).same?(uses).should be_true
+    precedence.mark_used_by_lalr(conflict).same?(uses).should be_true
+    precedence.used_by_lalr.should eq([conflict, other, conflict])
     precedence.used_by_lalr?.should be_true
     precedence.used_by_ielr?.should be_false
     precedence.used_by?.should be_true
@@ -51,7 +59,9 @@ describe Lrama::Grammar::Precedence do
   it "keeps LALR and IELR usage separate" do
     precedence = declaration_precedence
     conflict = declaration_conflict(precedence)
-    precedence.mark_used_by_ielr(conflict)
+    uses = precedence.mark_used_by_ielr(conflict)
+    uses.same?(precedence.used_by_ielr).should be_true
+    precedence.used_by_lalr.should be_nil
     precedence.used_by_ielr.should eq([conflict])
     precedence.used_by_ielr?.should be_true
     precedence.used_by_lalr?.should be_false
@@ -59,5 +69,39 @@ describe Lrama::Grammar::Precedence do
     precedence.mark_used_by_lalr(conflict)
     precedence.used_by_lalr.should eq([conflict])
     precedence.used_by_ielr.should eq([conflict])
+  end
+
+  it "reflects direct mutation of both exposed usage lists" do
+    precedence = declaration_precedence
+    conflict = declaration_conflict(precedence)
+    lalr = precedence.mark_used_by_lalr(conflict)
+    ielr = precedence.mark_used_by_ielr(conflict)
+    precedence.mark_used_by_ielr(conflict).same?(ielr).should be_true
+    ielr.should eq([conflict, conflict])
+
+    lalr.clear
+    precedence.used_by_lalr?.should be_false
+    precedence.used_by_lalr_count.should eq(0)
+    precedence.used_by_ielr_count.should eq(2)
+    precedence.used_by?.should be_true
+    ielr.clear
+    precedence.used_by_ielr?.should be_false
+    precedence.used_by_ielr_count.should eq(0)
+    precedence.used_by?.should be_false
+
+    lalr << conflict
+    precedence.used_by_lalr?.should be_true
+    precedence.used_by_lalr_count.should eq(1)
+    precedence.used_by?.should be_true
+    lalr.pop.same?(conflict).should be_true
+    precedence.used_by?.should be_false
+    ielr << conflict
+    precedence.used_by_ielr?.should be_true
+    precedence.used_by_ielr_count.should eq(1)
+    precedence.used_by?.should be_true
+    ielr.pop.same?(conflict).should be_true
+    precedence.used_by?.should be_false
+    precedence.used_by_lalr.same?(lalr).should be_true
+    precedence.used_by_ielr.same?(ielr).should be_true
   end
 end

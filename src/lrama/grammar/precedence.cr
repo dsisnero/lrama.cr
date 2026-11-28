@@ -7,10 +7,8 @@ module Lrama
       getter type : ::Symbol
       getter precedence : Int32
       getter lineno : Int32
-      getter used_by_lalr_count : Int32
-      getter used_by_ielr_count : Int32
-      getter used_by_lalr : Array(State::ResolvedConflict)
-      getter used_by_ielr : Array(State::ResolvedConflict)
+      getter used_by_lalr : Array(State::ResolvedConflict)?
+      getter used_by_ielr : Array(State::ResolvedConflict)?
 
       def initialize(
         @symbol : Grammar::Symbol,
@@ -19,10 +17,6 @@ module Lrama
         @precedence : Int32,
         @lineno : Int32,
       )
-        @used_by_lalr_count = 0
-        @used_by_ielr_count = 0
-        @used_by_lalr = [] of State::ResolvedConflict
-        @used_by_ielr = [] of State::ResolvedConflict
       end
 
       def <=>(other : Precedence)
@@ -30,13 +24,21 @@ module Lrama
       end
 
       def mark_used_by_lalr(resolved_conflict : State::ResolvedConflict)
-        @used_by_lalr_count += 1
-        @used_by_lalr << resolved_conflict
+        uses = @used_by_lalr ||= [] of State::ResolvedConflict
+        uses << resolved_conflict
       end
 
       def mark_used_by_ielr(resolved_conflict : State::ResolvedConflict)
-        @used_by_ielr_count += 1
-        @used_by_ielr << resolved_conflict
+        uses = @used_by_ielr ||= [] of State::ResolvedConflict
+        uses << resolved_conflict
+      end
+
+      def used_by_lalr_count : Int32
+        @used_by_lalr.try(&.size) || 0
+      end
+
+      def used_by_ielr_count : Int32
+        @used_by_ielr.try(&.size) || 0
       end
 
       def used_by?
@@ -44,11 +46,11 @@ module Lrama
       end
 
       def used_by_lalr?
-        @used_by_lalr_count > 0
+        used_by_lalr_count > 0
       end
 
       def used_by_ielr?
-        @used_by_ielr_count > 0
+        used_by_ielr_count > 0
       end
     end
   end

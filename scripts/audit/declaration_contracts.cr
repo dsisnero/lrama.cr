@@ -12,7 +12,9 @@ puts "precedence.initial=#{precedence.used_by_lalr.inspect}"
 states = Lrama::States.new(grammar, Lrama::Tracer.new)
 states.compute
 puts "precedence.marked=#{precedence.used_by_lalr?}"
-precedence.used_by_lalr.clear
+uses = precedence.used_by_lalr
+raise "Expected LALR usage after conflict resolution" unless uses
+uses.clear
 puts "precedence.cleared=#{precedence.used_by_lalr?}"
 reference = Lrama::Grammar::Reference.new(:dollar, 0, 2, name: "X")
 other = reference

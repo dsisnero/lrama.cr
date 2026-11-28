@@ -1,15 +1,16 @@
-# Next feature — precedence usage parity
+# Completed feature — precedence usage parity
 
 ## Where we are
 
-- **Status:** active next feature; implementation not started. The mismatch
-  is reproduced by committed audit probes.
-- **Implementation checkpoint:** `48630e1` restored shared Reference mutation,
-  parameterized renaming, and named-reference lookup. Those fixes are complete.
-- **Current focus:** usage collections and predicates only. Metadata writers and
-  optional constructor fields are a separate subsequent feature.
-- **Next steps:** add failing usage regressions, implement lazy/content-based
-  tracking, adapt nullable-reader callers, then run the feature and repo gates.
+- **Status:** complete; lazy readers, append behavior, and content-based
+  predicates match the pinned Ruby implementation.
+- **Implementation checkpoint:** the precedence usage feature commit containing
+  this plan, the source/spec changes, and ledger update follows `07e73c0`.
+- **Validation:** all five precedence specs pass, including regressions first
+  observed failing on eager readers and stale predicates. The paired probes now
+  agree on usage; metadata setters and Counter overflow still differ.
+- **Next feature:** characterize metadata writers and optional constructors,
+  including comparisons with omitted fields, before changing their typed API.
 
 The [main plan](../parity.md) owns overall order and current gate results.
 
@@ -21,23 +22,23 @@ Upstream: `ruby/lrama v0.7.1-11-gb5eba1e`, commit
 | File | Why to read it |
 | --- | --- |
 | `lrama/lib/lrama/grammar/precedence.rb` | Normative lazy readers, append behavior, and predicates |
-| `src/lrama/grammar/precedence.cr` | Eager arrays and cached counters currently drift |
-| `spec/grammar_precedence_spec.cr` | Four passing common-contract specs and reusable conflict fixtures |
-| `src/lrama/reporter/precedences.cr` | Calls `uniq` on usage arrays; needs narrowing if readers become nullable |
+| `src/lrama/grammar/precedence.cr` | Lazy arrays and collection-derived counts/predicates |
+| `spec/grammar_precedence_spec.cr` | Five characterization specs and reusable conflict fixtures |
+| `src/lrama/reporter/precedences.cr` | Calls `uniq` on usage arrays; narrows nullable readers before reporting |
 | `src/lrama/states.cr` | Marks LALR/IELR usage during conflict resolution |
 | `src/lrama/warnings/useless_precedence.cr` | Consumes usage predicates for warnings |
 | `spec/reporter_precedences_spec.cr` | Reporter regression coverage |
 | `spec/ielr_states_spec.cr` | Real IELR usage coverage |
 | `spec/warnings_spec.cr` | Warning behavior coverage |
-| `scripts/audit/declaration_contracts.cr` | Direct reader mutation needs a nil-safe guard after the API change |
+| `scripts/audit/declaration_contracts.cr` | Direct reader mutation has an explicit post-mark nil guard |
 | `scripts/audit/declaration_contracts.rb` | Runs the pinned Ruby implementation as the comparison oracle |
 
 The [declaration audit](declaration-contracts.md) has the observed differences.
 Its table is historical at `8246457`; its Reference findings were fixed later.
 
-## First red tests
+## Regression coverage
 
-Extend `spec/grammar_precedence_spec.cr` using `declaration_precedence` and
+Implemented in `spec/grammar_precedence_spec.cr` using `declaration_precedence` and
 `declaration_conflict`. Assert upstream behavior, not the current counters:
 
 1. Both usage readers are `nil` before their first mark; all predicates are false.
@@ -52,11 +53,11 @@ Extend `spec/grammar_precedence_spec.cr` using `declaration_precedence` and
    derive their values from current collection size; no existing consumer outside
    this class currently uses them. Do not keep stale cached counts.
 
-The first and fourth tests fail today: native readers start as `[]`, and a list
-cleared after conflict marking still reports used. The committed probe reproduces
-both differences with a real computed expression grammar.
+Before the fix, four of five specs failed: native readers started as `[]`, and
+a list cleared after conflict marking still reported used. The committed probe
+now agrees with Ruby for both observations using a computed expression grammar.
 
-## Implementation and acceptance
+## Implemented contract and acceptance
 
 - Follow upstream's lazy list initialization and content-based predicates.
 - Preserve conflict object identity, append order, duplicates, and independent modes.

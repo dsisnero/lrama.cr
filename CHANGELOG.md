@@ -8,6 +8,9 @@ Changes are grouped by release date and category. Only user-facing changes are i
 
 ### Fixed
 
+- Precedence usage readers now start as `nil`; usage predicates and counts reflect
+  direct mutations of the exposed conflict lists.
+
 - Action references now retain parameterized renaming and named-symbol numbering;
   missing reference names report grammar errors.
 

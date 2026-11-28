@@ -14,17 +14,17 @@ module Lrama
         used_precedences.each do |precedence|
           io << "  precedence on #{precedence.symbol.display_name} is used to resolve conflict on\n"
 
-          if precedence.used_by_lalr?
+          if (uses = precedence.used_by_lalr) && !uses.empty?
             io << "    LALR\n"
-            precedence.used_by_lalr.uniq.sort_by!(&.state.id).each do |resolved|
+            uses.uniq.sort_by!(&.state.id).each do |resolved|
               io << "      state #{resolved.state.id}. #{resolved.report_precedences_message}\n"
             end
             io << "\n"
           end
 
-          if precedence.used_by_ielr?
+          if (uses = precedence.used_by_ielr) && !uses.empty?
             io << "    IELR\n"
-            precedence.used_by_ielr.uniq.sort_by!(&.state.id).each do |resolved|
+            uses.uniq.sort_by!(&.state.id).each do |resolved|
               io << "      state #{resolved.state.id}. #{resolved.report_precedences_message}\n"
             end
             io << "\n"

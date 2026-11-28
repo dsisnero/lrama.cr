@@ -2,22 +2,22 @@
 
 ## Where we are
 
-- **Current focus:** shared action references and named-reference lookup fixed;
-  precedence usage tracking is next, followed separately by metadata parity.
+- **Current focus:** precedence usage parity is complete; metadata writers and
+  optional constructor behavior are next.
 - **Next up:**
-  1. Implement [precedence usage parity](parity/precedence.md): lazy readers and
-     content-based predicates. The feature plan names the first red tests and callers.
-  2. Characterize and match precedence metadata writers/optional constructors.
-  3. Resolve Counter's Int32 overflow and supported integer-domain gap.
-  4. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
+  1. Characterize and match precedence metadata writers/optional constructors;
+     see [subsequent feature scope](parity/precedence.md#subsequent-features).
+  2. Resolve Counter's Int32 overflow and supported integer-domain gap.
+  3. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
      and CLI/reporting.
-  5. Repair native Ruby discovery/reconciliation coverage before a parser migration.
+  4. Repair native Ruby discovery/reconciliation coverage before a parser migration.
 - **Status by area:**
   - Tooling: resume checklist and inventory gates installed; Ameba 1.7.0 is
     built locally by `make lint`, with all findings resolved.
   - Grammar frontend: Type, Reference, and parameterized action binding have nine
     ported rows. Named-reference numbering is partial with regression coverage.
-    Precedence collection mutation and counter overflow remain confirmed gaps.
+    Precedence usage now matches lazy readers and direct collection mutation.
+    Metadata/constructor contracts and counter overflow remain confirmed gaps.
   - State analysis: bitmap conversion cases and ordering fixed; its six rows
     document the intentional Set representation. Digraph remains partial;
     LALR/IELR and counterexample behavior remain unaudited.
@@ -29,7 +29,7 @@
     (`b5eba1e35c19ad0911b486fe31acf16f4217b7da`) under `lrama/`.
   - Regex discovery covers the complete reference checkout, including Ruby code
     in docs/examples. It does not capture every grammar/template behavior.
-  - Ledger: nine `ported`, 25 `partial`, six `intentional_divergence`, and 1,019
+  - Ledger: 14 `ported`, 20 `partial`, six `intentional_divergence`, and 1,019
     `missing` declaration rows. The generated test snapshot retains 201 baseline
     rows; four bitmap cases have Crystal equivalents, and Type has eight
     characterization specs. Counts are not completion percentages. Earlier
@@ -38,20 +38,21 @@
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last implementation checkpoint:** `48630e1` (shared-reference fixes), pushed
-  to `origin/main`. Audit checkpoint: `8246457`. No implementation work is pending
-  in the working tree; subsequent changes only prepare the reset handoff.
-- **Gates (2026-11-28):** `make install`, `make lint` (137 files, zero findings),
-  `make test` (128 examples), and `make build` pass on Crystal 1.22.3.
-  `make inventory` passes (1,059 declarations, 201 tests; regex backend).
-  Reference-focused validation passes 18 examples. The paired probes now agree
-  on reference sharing and binding, while retaining precedence/counter findings.
-  `make spec-logos` passes (128 frontend specs and generated lexer contracts);
-  strict inventory checks pass with all current file references.
+- **Last implementation checkpoint:** the precedence usage feature commit
+  containing this plan follows `07e73c0`; Reference checkpoint `48630e1` remains
+  complete. Source, specs, inventory, and evidence are committed together.
+- **Gates (2026-11-28):** `make lint` (137 files, zero findings), `make test`
+  (129 examples), and `make inventory` pass (1,059 declarations, 201 tests;
+  regex backend). No-codegen library compilation and audit-probe lint pass.
+  Focused precedence/reporter/IELR/warnings/golden checks pass 16 examples.
+  Paired probes agree on usage and Reference behavior; only metadata setters
+  and Counter bounds differ. `make spec-logos` passes (129 frontend specs and
+  generated lexer contracts). Earlier `make install` and `make build` passed.
 - **Separate parity-signoff limitations:** native vocabulary audit previously
   dropped 109 interface declarations; cached structural reconciliation emitted
-  zero Ruby definitions. Upstream adversarial signoff remains unverified due to
-  missing Ruby dependencies and zero-item completion output. These are not
+  zero Ruby definitions. This session's adversarial rerun passes Crystal checks
+  but upstream `bundle exec rspec` cannot start: `memory_profiler` is missing.
+  Zero-item completion output remains unusable. These are not
   evidence of full behavioral parity; retain the regex ledger.
 
 ## Phase 1 — Restore gates and audit the existing port
@@ -62,7 +63,7 @@
 - [x] Implement Grammar::Type value equality with regression specs.
 - [x] Audit precedence, reference, and counter declaration contracts.
 - [x] Restore shared mutable references in action binding and rule construction.
-- [ ] Match precedence usage collections and predicates ([feature plan](parity/precedence.md)).
+- [x] Match precedence usage collections and predicates ([feature plan](parity/precedence.md)).
 - [ ] Match precedence metadata writers and constructor contracts.
 - [ ] Resolve counter overflow and integer-domain differences.
 - [ ] Map remaining grammar frontend behavior to upstream tests and ledger evidence.
@@ -77,8 +78,10 @@ from the roadmap or matching filenames.
 
 ## Linked plans and evidence
 
-- **Active next feature:** [precedence usage parity](parity/precedence.md).
-- **Next area:** precedence metadata/constructor parity, then counter bounds.
+- **Active next feature:** precedence metadata/constructor parity
+  ([scope](parity/precedence.md#subsequent-features)).
+- **Complete:** [precedence usage parity](parity/precedence.md).
+- **Next area:** counter bounds, then the remaining grammar frontend audit.
 - [Declaration contract audit](parity/declaration-contracts.md) records confirmed
   differences and the completed Reference follow-up.
 - [Initial audit](parity/initial-audit.md) records the earlier inventory review.

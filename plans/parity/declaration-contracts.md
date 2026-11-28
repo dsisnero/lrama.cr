@@ -28,8 +28,8 @@ below as desired behavior, and their success does not close those gaps.
 ## Differences recorded at the audit checkpoint
 
 The committed probes run the actual pinned Ruby classes and the native classes.
-The table records their outputs at `8246457`; rerunning now reflects the reference
-fix below. They build the same small expression grammar for precedence use and
+The table records their outputs at `8246457`; rerunning now reflects the Reference and precedence usage
+fixes below. They build the same small expression grammar for precedence use and
 bind the same parameterized action `$X` to argument `NUM`.
 
 | Observation | Pinned Ruby | Crystal at `8246457` |
@@ -65,16 +65,23 @@ array lookup rather than consuming a lazy iterator before reading its first item
 All four Reference declaration-file rows are now ported with code/spec evidence;
 `Rhs#resolve_user_code` is separately ported. Rule-builder numbering remains
 partial because its remaining midrule/ambiguity/forward-reference behavior has
-not been fully characterized. Precedence and counter differences remain open.
+not been fully characterized. Precedence metadata and Counter differences remain open.
 
-### Precedence readers and predicates remain partial
+### Precedence usage (fixed after the audit)
 
-Ruby creates its usage arrays lazily and derives predicates from their contents.
-Crystal initializes arrays eagerly and uses separate counters for predicates.
-Those counters become stale when callers mutate the exposed arrays. Ruby's
-Struct metadata writers and optional constructor fields are also broader than
-the current Crystal API. These differences remain open, not accepted divergences.
-The `<=>` operator is absent from regex discovery and is tested directly.
+Crystal now matches Ruby's lazy, independent usage arrays and content-based
+predicates. Marks return the shared list and retain conflict identity, insertion
+order, and duplicates. Direct clear/append/remove mutations update predicates
+and the port's extra count readers. Five characterization specs cover ordering
+and usage; reporter, warning, IELR, and golden-output regression coverage passes.
+The paired probes agree on initial `nil` readers and the cleared-list predicate.
+All five discovered mark/predicate methods are ported; the three class/namespace
+fragments remain partial. The `<=>` operator is absent from regex discovery and
+is tested directly.
+
+Ruby's Struct metadata writers and optional constructor fields remain broader
+than the current Crystal API. These differences remain open, not accepted
+divergences, and are the next feature. See [precedence usage](precedence.md).
 
 ### Counter bounds remain partial
 
