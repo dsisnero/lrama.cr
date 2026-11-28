@@ -11,7 +11,8 @@ Read the pinned `grammar/precedence.rb`, `grammar/reference.rb`, and
 There are no dedicated upstream specs for these three declaration classes.
 Existing upstream user-code and parser specs exercise them indirectly.
 
-The focused Crystal suite has 12 examples, including the previous counter test:
+At audit checkpoint `8246457`, the focused Crystal suite had 12 examples,
+including the previous counter test:
 
 - Four precedence examples cover numeric comparisons, initially unused predicates,
   repeated LALR uses, and independent LALR/IELR tracking through the mark methods.
@@ -24,13 +25,14 @@ The focused Crystal suite has 12 examples, including the previous counter test:
 These are common-contract tests. They do not assert the known incorrect behaviors
 below as desired behavior, and their success does not close those gaps.
 
-## Confirmed differences
+## Differences recorded at the audit checkpoint
 
-The committed probes run the actual pinned Ruby classes and the current native
-classes. They build the same small expression grammar for precedence use and
+The committed probes run the actual pinned Ruby classes and the native classes.
+The table records their outputs at `8246457`; rerunning now reflects the reference
+fix below. They build the same small expression grammar for precedence use and
 bind the same parameterized action `$X` to argument `NUM`.
 
-| Observation | Pinned Ruby | Current Crystal |
+| Observation | Pinned Ruby | Crystal at `8246457` |
 | --- | --- | --- |
 | Precedence rank setter exists | `true` | `false` |
 | Initial LALR usage reader | `nil` | `[]` |
@@ -44,22 +46,26 @@ bind the same parameterized action `$X` to argument `NUM`.
 The probes also agree on precedence ordering `[-1, 1, 0]`, reference values
 `[nil, "", 0, "expr"]`, and counter sequence `[-2, -1, 0, 1]`.
 
-### Reference mutation is the first implementation task
+### Reference mutation (fixed after the audit)
 
-Ruby Reference is a mutable Struct instance; Crystal Reference is a value struct.
-Assignment and array iteration copy the Crystal fields. Mutation performed by
-`Grammar::Parameterized::Rhs#resolve_user_code` therefore disappears from the
+Ruby Reference is a mutable Struct instance; at the audit checkpoint Crystal
+Reference was a value struct. Assignment and array iteration copied its fields.
+Mutation performed by
+`Grammar::Parameterized::Rhs#resolve_user_code` therefore disappeared from the
 cached reference array. `Grammar::RuleBuilder#numberize_references` uses the same
-mutation pattern and needs regression coverage during the fix.
+mutation pattern and now has regression coverage.
 
-Ruby also exposes writers for every Struct member. Crystal currently exposes
-writers only for `name`, `number`, and `index`; `type`, `ex_tag`, `first_column`,
-and `last_column` are getter-only. The fix must preserve value equality while
-restoring shared mutable references and the supported field API.
+Ruby exposes writers for every Struct member. The follow-up implementation now
+uses a shared mutable Crystal class with all seven typed member writers, explicit
+`dup` isolation, exact-class field equality, and consistent native hashing. The
+paired probes now agree for reference aliasing, writer availability, and binding.
+Named-reference candidate lookup was also made eager and nil-safe, matching Ruby
+array lookup rather than consuming a lazy iterator before reading its first item.
 
-`Reference#value` itself matches the typed name/number contract and has concrete
-spec evidence. Its ledger row is ported; the three enclosing file-fragment rows
-remain partial. That method status does not certify reference container semantics.
+All four Reference declaration-file rows are now ported with code/spec evidence;
+`Rhs#resolve_user_code` is separately ported. Rule-builder numbering remains
+partial because its remaining midrule/ambiguity/forward-reference behavior has
+not been fully characterized. Precedence and counter differences remain open.
 
 ### Precedence readers and predicates remain partial
 
@@ -94,9 +100,10 @@ The diff exits 1 while the documented differences remain. The ordinary specs run
 with `make test`; the probe can be linted with
 `./bin/ameba scripts/audit/declaration_contracts.cr`.
 
-## Inventory policy
+## Inventory at the audit checkpoint
 
 Reviewed 17 existing declaration rows: five Counter, eight Precedence, and four
-Reference. Sixteen remain partial with precise gap notes and current test refs;
-only Reference.value is ported. Namespace rows describe their source-file fragment.
+Reference. Sixteen remained partial with precise gap notes and test refs;
+only Reference.value was ported at that checkpoint. Namespace rows describe
+their source-file fragment.
 Generated discovery snapshots, IDs, parser mode, and upstream checkout are unchanged.

@@ -30,3 +30,47 @@ describe Lrama::Grammar::RuleBuilder do
     builder.rules.size.should eq 1
   end
 end
+
+describe Lrama::Grammar::RuleBuilder do
+  it "persists named reference numbering and lhs normalization in the action" do
+    location = rule_builder_location
+    builder = Lrama::Grammar::RuleBuilder.new(
+      Lrama::Grammar::Counter.new(0),
+      Lrama::Grammar::Counter.new(1),
+      Lrama::Grammar::Parameterized::Resolver.new
+    )
+    builder.lhs = Lrama::Lexer::Token::Ident.new("expr", location)
+    builder.add_rhs(Lrama::Lexer::Token::Ident.new("atom", location, alias_name: "item"))
+    code = Lrama::Lexer::Token::UserCode.new("$item + $expr", location)
+    builder.user_code = code
+    retained = code.references.first
+    builder.complete_input
+    builder.setup_rules
+
+    code.references.first.number.should eq(1)
+    code.references.first.index.should eq(1)
+    code.references.last.name.should eq("$")
+    retained.number.should eq(1)
+    retained.index.should eq(1)
+    builder.rhs.first.referred?.should be_true
+  end
+end
+
+describe Lrama::Grammar::RuleBuilder do
+  it "reports a missing reference name as a grammar error" do
+    file = Lrama::Lexer::GrammarFile.new("missing.y", "$missing")
+    location = Lrama::Lexer::Location.new(file, 1, 0, 1, 8)
+    builder = Lrama::Grammar::RuleBuilder.new(
+      Lrama::Grammar::Counter.new(0),
+      Lrama::Grammar::Counter.new(1),
+      Lrama::Grammar::Parameterized::Resolver.new
+    )
+    builder.lhs = Lrama::Lexer::Token::Ident.new("expr", location)
+    builder.add_rhs(Lrama::Lexer::Token::Ident.new("atom", location))
+    builder.user_code = Lrama::Lexer::Token::UserCode.new("$missing", location)
+    builder.complete_input
+    expect_raises(ParseError, "Referring symbol `missing` is not found.") do
+      builder.setup_rules
+    end
+  end
+end

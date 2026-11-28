@@ -78,3 +78,14 @@ The four examples in pinned upstream `lrama/spec/lrama/bitmap_spec.rb` are
 covered by `spec/bitmap_spec.cr`, with integer bitsets expressed as native sets.
 Additional cases cover negatives, duplicates, positions above one machine word,
 set algebra, bounds, and mutation isolation.
+
+## Mutable action references
+
+`Lrama::Grammar::Reference` is a shared mutable class, matching Ruby Struct
+instance behavior. Assignment and array iteration preserve reference identity,
+so parameter binding and rule construction retain their field updates. All seven
+declared members have typed readers and writers.
+
+Use `reference.dup` when independent field updates are needed. References retain
+field-based equality with an exact runtime-class check and consistent native
+hashing. Source token equality uses token class and text rather than location.

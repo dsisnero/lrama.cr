@@ -8,6 +8,9 @@ Changes are grouped by release date and category. Only user-facing changes are i
 
 ### Fixed
 
+- Action references now retain parameterized renaming and named-symbol numbering;
+  missing reference names report grammar errors.
+
 - Grammar type declarations now compare by runtime class, id, and tag values
   rather than object identity.
 

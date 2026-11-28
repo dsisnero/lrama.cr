@@ -197,13 +197,13 @@ module Lrama
               else
                 candidates = ([lhs] + rhs).each_with_index.select do |candidate, _|
                   candidate && candidate.referred_by?(ref_name)
-                end
+                end.to_a
 
                 if candidates.size >= 2
                   token.invalid_ref(ref, "Referring symbol `#{ref_name}` is duplicated.")
                 end
 
-                unless referring_symbol = candidates.first
+                unless referring_symbol = candidates.first?
                   token.invalid_ref(ref, "Referring symbol `#{ref_name}` is not found.")
                 end
 

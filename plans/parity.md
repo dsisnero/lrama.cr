@@ -2,23 +2,21 @@
 
 ## Where we are
 
-- **Current focus:** precedence/reference/counter contract audit recorded;
-  shared mutable action references are the next implementation feature.
+- **Current focus:** shared action references and named-reference lookup fixed;
+  precedence collection/metadata contracts are the next implementation feature.
 - **Next up:**
-  1. Restore shared Reference mutation and field writers; cover parameterized
-     action binding and rule-builder reference numbering before changing code.
-  2. Match precedence usage readers and predicates under collection mutation,
+  1. Match precedence usage readers and predicates under collection mutation,
      then characterize its remaining Struct metadata/constructor behavior.
-  3. Resolve Counter's Int32 overflow and supported integer-domain gap.
-  4. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
+  2. Resolve Counter's Int32 overflow and supported integer-domain gap.
+  3. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
      and CLI/reporting.
-  5. Repair native Ruby discovery/reconciliation coverage before a parser migration.
+  4. Repair native Ruby discovery/reconciliation coverage before a parser migration.
 - **Status by area:**
   - Tooling: resume checklist and inventory gates installed; Ameba 1.7.0 is
     built locally by `make lint`, with all findings resolved.
-  - Grammar frontend: Type and Reference.value characterized (five ported rows).
-    Reference sharing/binding, precedence collection mutation, and counter overflow
-    have confirmed gaps. Other declaration fragments remain partial.
+  - Grammar frontend: Type, Reference, and parameterized action binding have nine
+    ported rows. Named-reference numbering is partial with regression coverage.
+    Precedence collection mutation and counter overflow remain confirmed gaps.
   - State analysis: bitmap conversion cases and ordering fixed; its six rows
     document the intentional Set representation. Digraph remains partial;
     LALR/IELR and counterexample behavior remain unaudited.
@@ -30,7 +28,7 @@
     (`b5eba1e35c19ad0911b486fe31acf16f4217b7da`) under `lrama/`.
   - Regex discovery covers the complete reference checkout, including Ruby code
     in docs/examples. It does not capture every grammar/template behavior.
-  - Ledger: five `ported`, 27 `partial`, six `intentional_divergence`, and 1,021
+  - Ledger: nine `ported`, 25 `partial`, six `intentional_divergence`, and 1,019
     `missing` declaration rows. The generated test snapshot retains 201 baseline
     rows; four bitmap cases have Crystal equivalents, and Type has eight
     characterization specs. Counts are not completion percentages. Earlier
@@ -39,14 +37,15 @@
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last completed commit:** this refresh accompanies the declaration audit;
-  the prior checkpoint is `2855a21` (Type equality).
+- **Last completed commit:** this refresh accompanies shared-reference fixes;
+  the prior checkpoint is `8246457` (declaration contract audit).
 - **Gates (2026-11-28):** `make install`, `make lint` (137 files, zero findings),
-  `make test` (117 examples), and `make build` pass on Crystal 1.22.3.
+  `make test` (128 examples), and `make build` pass on Crystal 1.22.3.
   `make inventory` passes (1,059 declarations, 201 tests; regex backend).
-  The focused declaration suite passes 12 examples; committed paired probes
-  reproduce the open differences. `make spec-logos` passes (117 frontend specs
-  and generated lexer contracts); the native probe passes its separate lint check.
+  Reference-focused validation passes 18 examples. The paired probes now agree
+  on reference sharing and binding, while retaining precedence/counter findings.
+  `make spec-logos` passes (128 frontend specs and generated lexer contracts);
+  strict inventory checks pass with all current file references.
 - **Separate parity-signoff limitations:** native vocabulary audit previously
   dropped 109 interface declarations; cached structural reconciliation emitted
   zero Ruby definitions. Upstream adversarial signoff remains unverified due to
@@ -60,7 +59,7 @@
 - [x] Restore bitmap conversion/ordering parity with upstream characterization.
 - [x] Implement Grammar::Type value equality with regression specs.
 - [x] Audit precedence, reference, and counter declaration contracts.
-- [ ] Restore shared mutable references in action binding and rule construction.
+- [x] Restore shared mutable references in action binding and rule construction.
 - [ ] Match precedence collection/metadata contracts.
 - [ ] Resolve counter overflow and integer-domain differences.
 - [ ] Map remaining grammar frontend behavior to upstream tests and ledger evidence.
@@ -143,15 +142,19 @@ ruby -I lrama/lib -r lrama/bitmap -r rspec/autorun \
   rather than inventing a discovery ID. Namespace rows cover only this fragment.
 - Generated source/test snapshots and parser policy remain unchanged.
 
-## Declaration contract audit
+## Declaration contract audit and reference fix
 
-[Declaration audit](parity/declaration-contracts.md) records the common specs,
-paired Ruby/Crystal results, and affected consumers. The priority gap is lost
-parameterized action renaming (`X` remains `X` instead of becoming `NUM`).
-Precedence usage becomes stale after clearing its exposed collections, and the
-counter raises at Int32::MAX while Ruby continues. These remain open gaps.
-Sixteen of the 17 reviewed rows remain partial; Reference.value is independently
-characterized and ported. The audit is complete; the declaration features are not.
+[Declaration audit](parity/declaration-contracts.md) preserves the paired results
+from checkpoint `8246457`. The follow-up Reference fix restores shared mutations
+and every typed field writer, preserving value equality, duplication, and native
+hash consistency. Parameterized binding now changes `X` to `NUM`; rule-builder
+numbering persists in cached references. Candidate lookup is materialized before
+counting/reading it, and missing names raise a grammar error.
+
+Eighteen focused examples cover Reference, action binding, and numbering. The
+four Reference rows and `Rhs#resolve_user_code` are ported. Numbering stays partial
+until its remaining branches are audited. Precedence collection/metadata behavior
+and counter bounds remain open; the wider grammar audit is not complete.
 
 ## Audit evidence
 

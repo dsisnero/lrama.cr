@@ -319,7 +319,7 @@ lib/lrama/grammar/parameterized/resolver.rb::module::Lrama	module	missing	-	auto
 lib/lrama/grammar/parameterized/rhs.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/parameterized/rhs.rb::class::Parameterized	class	missing	-	auto-generated
 lib/lrama/grammar/parameterized/rhs.rb::class::Rhs	class	missing	-	auto-generated
-lib/lrama/grammar/parameterized/rhs.rb::method::Parameterized.resolve_user_code	method	missing	-	auto-generated
+lib/lrama/grammar/parameterized/rhs.rb::method::Parameterized.resolve_user_code	method	ported	src/lrama/grammar/parameterized/rhs.cr,spec/grammar_parameterized_resolver_spec.cr	Renames cached named references through shared objects, preserves source template and unrelated/numeric references, returns nil without user code; branch contracts characterized
 lib/lrama/grammar/parameterized/rhs.rb::method::Rhs.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/parameterized/rhs.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/grammar/parameterized/rule.rb::class::Grammar	class	missing	-	auto-generated
@@ -345,10 +345,10 @@ lib/lrama/grammar/printer.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::class::Printer	class	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::method::Printer.translated_code	method	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/reference.rb::class::Grammar	class	partial	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/lexer/token/user_code_spec.cr	Local field/value contracts characterized; copied structs lose alias/array updates and parameterized action renaming; several upstream member writers absent; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
-lib/lrama/grammar/reference.rb::class::Reference	class	partial	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/lexer/token/user_code_spec.cr	Local field/value contracts characterized; copied structs lose alias/array updates and parameterized action renaming; several upstream member writers absent; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
-lib/lrama/grammar/reference.rb::method::Reference.value	method	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/lexer/token/user_code_spec.cr	Name-before-number selection characterized, including empty name, zero, nil and local updates; shared reference mutation remains a separate class gap; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
-lib/lrama/grammar/reference.rb::module::Lrama	module	partial	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/lexer/token/user_code_spec.cr	Local field/value contracts characterized; copied structs lose alias/array updates and parameterized action renaming; several upstream member writers absent; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
+lib/lrama/grammar/reference.rb::class::Grammar	class	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
+lib/lrama/grammar/reference.rb::class::Reference	class	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
+lib/lrama/grammar/reference.rb::method::Reference.value	method	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
+lib/lrama/grammar/reference.rb::module::Lrama	module	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
 lib/lrama/grammar/rule.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/rule.rb::class::Rule	class	missing	-	auto-generated
 lib/lrama/grammar/rule.rb::method::Grammar.display_name	method	missing	-	auto-generated
@@ -373,7 +373,7 @@ lib/lrama/grammar/rule_builder.rb::method::complete_input	method	missing	-	auto-
 lib/lrama/grammar/rule_builder.rb::method::flush_user_code	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::freeze_rhs	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::has_inline_rules?	method	missing	-	auto-generated
-lib/lrama/grammar/rule_builder.rb::method::numberize_references	method	missing	-	auto-generated
+lib/lrama/grammar/rule_builder.rb::method::numberize_references	method	partial	src/lrama/grammar/rule_builder.cr,spec/grammar_rule_builder_spec.cr	Named numbering/lhs normalization retain shared mutations; candidate iterator materialized before size and lookup; absent names yield grammar errors; remaining midrule/ambiguity/forward-reference contracts unaudited
 lib/lrama/grammar/rule_builder.rb::method::precedence_sym=	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::preprocess_references	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::process_rhs	method	missing	-	auto-generated
