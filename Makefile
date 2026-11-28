@@ -1,4 +1,4 @@
-.PHONY: lint test spec-logos inventory inventory-preflight update help build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
+.PHONY: lint test spec-logos spec-alys inventory inventory-preflight update help build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
 
 # Crystal cache for faster builds
 export CRYSTAL_CACHE_DIR := $(PWD)/.crystal-cache
@@ -57,6 +57,9 @@ test: spec
 spec-logos:
 	crystal spec -Duse_logos_lexer
 	bash spec/integration/logos_generated_lexer.sh
+
+spec-alys:
+	bash spec/integration/alys_profile.sh
 
 inventory-preflight:
 	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . ruby "$(PORT_PARSER)"
@@ -214,6 +217,7 @@ help:
 	@echo "  lint               - Check source/spec formatting and Ameba"
 	@echo "  test               - Alias for spec"
 	@echo "  spec-logos         - Test Logos grammar and generated lexers"
+	@echo "  spec-alys          - Trace lrama allocations and verify converter output"
 	@echo "  inventory          - Check pinned Ruby parity manifests and Crystal references"
 	@echo "  inventory-preflight - Verify installed parity tooling and parser backend"
 	@echo "  format             - Format src/ and spec/"

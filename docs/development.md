@@ -28,6 +28,27 @@
    crystal spec
    ```
 
+## Alys development dependency
+
+Alys is pinned to the macOS compatibility commit
+[`f614736`](https://github.com/dsisnero/alys/commit/f614736f127f807e94f6df375f9b411c67da3f91)
+in [dsisnero/alys](https://github.com/dsisnero/alys), a fork of
+[refi64/alys](https://git.sr.ht/~refi64/alys). Development profiling requires
+Crystal 1.22.3 or newer; the application's runtime minimum remains unchanged.
+Normal `make install` now builds and installs `bin/alys_converter` on macOS.
+
+Run `make spec-alys` to trace a real grammar parse, preparation, validation, and
+state computation, then validate JSON, pprof, and folded-stack converter output.
+This integration check also requires Python 3. It writes scratch artifacts to
+`temp/alys-integration/`. The application does not load the profiler by default;
+the example entrypoint is `scripts/audit/alys_smoke.cr`. Configure Alys and enable
+tracing before starting workers.
+
+The [patch record](patches/alys-macos.md) describes the upstream reproduction,
+fixes, fork tests, platform coverage, and a submission draft. No upstream PR has
+been submitted. Do not restore the original v0.2.0 source without addressing its
+macOS postinstall and current-Crystal compatibility failures.
+
 ## Daily Workflow
 
 1. Implement under `src/lrama/**`.

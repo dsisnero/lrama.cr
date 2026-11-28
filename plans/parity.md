@@ -13,7 +13,11 @@
   4. Repair native Ruby discovery/reconciliation coverage before a parser migration.
 - **Status by area:**
   - Tooling: resume checklist and inventory gates installed; Ameba 1.7.0 is
-    built locally by `make lint`, with all findings resolved.
+    built locally by `make lint`, with all findings resolved. Alys is pinned to
+    the tested macOS compatibility fork (`f614736`); normal installation and
+    real allocation tracing work. The [patch record](../docs/patches/alys-macos.md)
+    also records sampled regex-automata DFA-construction allocation candidates;
+    no regex-automata implementation changes were made.
   - Grammar frontend: Type, Reference, and parameterized action binding have nine
     ported rows. Named-reference numbering is partial with regression coverage.
     Precedence usage now matches lazy readers and direct collection mutation.
@@ -46,7 +50,9 @@
   Focused precedence/reporter/IELR/warnings/golden checks pass 16 examples.
   Paired probes agree on usage and Reference behavior; only metadata setters
   and Counter bounds differ. `make spec-logos` passes (129 frontend specs and
-  generated lexer contracts). Earlier `make install` and `make build` passed.
+  generated lexer contracts). Earlier `make build` passed. Alys installation
+  and `make spec-alys` pass with the pinned compatibility fork on macOS arm64.
+  The fork's unit and recorder/converter integration checks also pass.
   With mise Ruby 4.0.10, upstream RSpec passes 344 examples and the adversarial
   wrapper exits successfully (completion caveat below).
 - **Separate parity-signoff limitations:** native vocabulary audit previously

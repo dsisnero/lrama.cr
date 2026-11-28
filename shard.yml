@@ -15,6 +15,9 @@ dependencies:
     github: dsisnero/codespan
 
 development_dependencies:
+  alys:
+    github: dsisnero/alys
+    commit: f614736f127f807e94f6df375f9b411c67da3f91
   ameba:
     github: crystal-ameba/ameba
     version: ~> 1.7.0
