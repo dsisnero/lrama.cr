@@ -2,20 +2,23 @@
 
 ## Where we are
 
-- **Current focus:** Grammar::Type equality restored and characterized; next
-  audit the remaining grammar declaration objects against upstream contracts.
+- **Current focus:** precedence/reference/counter contract audit recorded;
+  shared mutable action references are the next implementation feature.
 - **Next up:**
-  1. Audit precedence usage tracking, reference semantics, and counter bounds;
-     map existing declarations and tests before implementing further gaps.
-  2. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
+  1. Restore shared Reference mutation and field writers; cover parameterized
+     action binding and rule-builder reference numbering before changing code.
+  2. Match precedence usage readers and predicates under collection mutation,
+     then characterize its remaining Struct metadata/constructor behavior.
+  3. Resolve Counter's Int32 overflow and supported integer-domain gap.
+  4. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
      and CLI/reporting.
-  3. Repair native Ruby discovery/reconciliation coverage before a parser migration.
+  5. Repair native Ruby discovery/reconciliation coverage before a parser migration.
 - **Status by area:**
   - Tooling: resume checklist and inventory gates installed; Ameba 1.7.0 is
     built locally by `make lint`, with all findings resolved.
-  - Grammar frontend: Type constructor/getters/equality characterized; its four
-    declaration rows are ported. Counter, precedence, and reference fragments
-    remain partial; remaining frontend unaudited.
+  - Grammar frontend: Type and Reference.value characterized (five ported rows).
+    Reference sharing/binding, precedence collection mutation, and counter overflow
+    have confirmed gaps. Other declaration fragments remain partial.
   - State analysis: bitmap conversion cases and ordering fixed; its six rows
     document the intentional Set representation. Digraph remains partial;
     LALR/IELR and counterexample behavior remain unaudited.
@@ -27,7 +30,7 @@
     (`b5eba1e35c19ad0911b486fe31acf16f4217b7da`) under `lrama/`.
   - Regex discovery covers the complete reference checkout, including Ruby code
     in docs/examples. It does not capture every grammar/template behavior.
-  - Ledger: four `ported`, 28 `partial`, six `intentional_divergence`, and 1,021
+  - Ledger: five `ported`, 27 `partial`, six `intentional_divergence`, and 1,021
     `missing` declaration rows. The generated test snapshot retains 201 baseline
     rows; four bitmap cases have Crystal equivalents, and Type has eight
     characterization specs. Counts are not completion percentages. Earlier
@@ -36,14 +39,14 @@
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last completed commit:** this plan refresh accompanies Type equality;
-  the prior checkpoint is `61d0eba` (bitmap conversion parity).
-- **Gates (2026-11-28):** `make install`, `make lint` (135 files, zero findings),
-  `make test` (106 examples), and `make build` pass on Crystal 1.22.3.
+- **Last completed commit:** this refresh accompanies the declaration audit;
+  the prior checkpoint is `2855a21` (Type equality).
+- **Gates (2026-11-28):** `make install`, `make lint` (137 files, zero findings),
+  `make test` (117 examples), and `make build` pass on Crystal 1.22.3.
   `make inventory` passes (1,059 declarations, 201 tests; regex backend).
-  Eight Type specs and 12 pinned Ruby characterizations pass. `make spec-logos`
-  passes (106 frontend specs and generated lexer contracts). Previous bitmap
-  report provenance and upstream examples remain recorded below.
+  The focused declaration suite passes 12 examples; committed paired probes
+  reproduce the open differences. `make spec-logos` passes (117 frontend specs
+  and generated lexer contracts); the native probe passes its separate lint check.
 - **Separate parity-signoff limitations:** native vocabulary audit previously
   dropped 109 interface declarations; cached structural reconciliation emitted
   zero Ruby definitions. Upstream adversarial signoff remains unverified due to
@@ -56,6 +59,10 @@
 - [x] Fix existing lint findings and establish passing build/spec gates.
 - [x] Restore bitmap conversion/ordering parity with upstream characterization.
 - [x] Implement Grammar::Type value equality with regression specs.
+- [x] Audit precedence, reference, and counter declaration contracts.
+- [ ] Restore shared mutable references in action binding and rule construction.
+- [ ] Match precedence collection/metadata contracts.
+- [ ] Resolve counter overflow and integer-domain differences.
 - [ ] Map remaining grammar frontend behavior to upstream tests and ledger evidence.
 - [ ] Map state construction/conflict analysis behavior and evidence.
 - [ ] Map runtime/code generation and characterize Crystal-specific behavior.
@@ -135,6 +142,16 @@ ruby -I lrama/lib -r lrama/bitmap -r rspec/autorun \
   The regex vocabulary omits operator methods, so `==` is verified directly
   rather than inventing a discovery ID. Namespace rows cover only this fragment.
 - Generated source/test snapshots and parser policy remain unchanged.
+
+## Declaration contract audit
+
+[Declaration audit](parity/declaration-contracts.md) records the common specs,
+paired Ruby/Crystal results, and affected consumers. The priority gap is lost
+parameterized action renaming (`X` remains `X` instead of becoming `NUM`).
+Precedence usage becomes stale after clearing its exposed collections, and the
+counter raises at Int32::MAX while Ruby continues. These remain open gaps.
+Sixteen of the 17 reviewed rows remain partial; Reference.value is independently
+characterized and ported. The audit is complete; the declaration features are not.
 
 ## Audit evidence
 
