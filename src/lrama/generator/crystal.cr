@@ -417,7 +417,10 @@ module Lrama
                       else
                         lexer_rule_literal?(rule) ? "token" : "regex"
                       end
-          lines << "  #{directive} #{lexer_rule_pattern_expr(rule)}, :R#{index}"
+          # Lrama resolves equal-length matches by source rule order, including
+          # skip rules. Override Logos's pattern-derived default priorities.
+          priority = lexer_rules.size - index
+          lines << "  #{directive} #{lexer_rule_pattern_expr(rule)}, :R#{index}, priority: #{priority}"
         end
         lines.join("\n")
       end

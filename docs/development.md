@@ -11,14 +11,19 @@
 ## Setup
 
 1. Install dependencies:
+
    ```bash
    shards install
    ```
+
 2. Verify the CLI runs:
+
    ```bash
    crystal run src/lrama/main.cr -- --help
    ```
+
 3. Run specs:
+
    ```bash
    crystal spec
    ```
@@ -85,3 +90,37 @@ manifest diffs, and reconcile the curated port inventory separately.
 Keep scratch files under `temp/`. `make format` and `make lint` target `src/`
 and `spec/`; API documentation uses `src/lrama.cr`. `make clean` removes
 `temp/*` along with the other build artifacts listed in the Makefile.
+
+## Optional Logos lexer backends
+
+The Logos shard is locked to `705b2d2f38f97b0192280d85d2363d6c6a88c43d`, with
+regex-automata 0.2.1 and regex-syntax 0.5.0. Shards resolves these dependencies
+under `lib/`; custom `CRYSTAL_PATH` entries are unnecessary. The Logos dependency
+requires Crystal 1.19.1 or newer.
+
+The two compile flags select independent integrations:
+
+```bash
+# Use Logos while reading grammar files.
+crystal run -Duse_logos_lexer src/lrama/main.cr -- samples/sql.y -o temp/sql.cr
+
+# Use Logos in a generated parser's lexer.
+crystal build -Duse_logos_generated_lexer temp/sql.cr -o temp/sql
+
+# Test both integrations, including generated-source compilation.
+make spec-logos
+```
+
+The grammar frontend reuses one Logos cursor over the original source and
+synchronizes byte offsets with StringScanner's character-based positions when
+switching between grammar tokens and user code.
+
+Generated lexers preserve longest-match selection and Lrama's earlier-rule
+precedence for equal-length matches, including skip rules. Logos-backed generated
+lexers currently support only `INITIAL`; a grammar declaring other lexer states
+fails compilation with an explanation when the Logos flag is enabled. Compile
+without that flag to use the table-driven lexer for stateful grammars.
+
+The default backends remain available. No performance improvement is asserted
+without a separate benchmark. `make run_benchmark_sql_logos` compares generated
+SQL parser runtimes using normal shard resolution.

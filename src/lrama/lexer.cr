@@ -65,7 +65,7 @@ module Lrama
     @scanner : StringScanner
     @head : Int32
     {% if flag?(:use_logos_lexer) %}
-      @logos_offset : Int32 = 0
+      @logos_lexer : Logos::Lexer(LogosToken, String, Logos::NoExtras, Nil)?
     {% end %}
 
     def initialize(@grammar_file : GrammarFile)
@@ -74,9 +74,6 @@ module Lrama
       @head_line = @line = 1
       @status = :initial
       @end_symbol = nil
-      {% if flag?(:use_logos_lexer) %}
-        @logos_offset = 0
-      {% end %}
     end
 
     def next_token : TokenValue?
@@ -95,13 +92,6 @@ module Lrama
     def status=(value : Symbol)
       return if @status == value
 
-      {% if flag?(:use_logos_lexer) %}
-        if value == :c_declaration
-          @scanner.offset = @logos_offset
-        elsif value == :initial
-          @logos_offset = @scanner.offset
-        end
-      {% end %}
       @status = value
     end
 
@@ -189,15 +179,14 @@ module Lrama
       end
 
       private def lex_token_with_logos : LexerToken?
-        @scanner.offset = @logos_offset
         consume_whitespace_and_comments
-        @logos_offset = @scanner.offset
+        reset_first_position
         return if @scanner.eos?
 
-        reset_first_position
-
-        source = @grammar_file.text.byte_slice(@logos_offset, @grammar_file.text.bytesize - @logos_offset)
-        lexer = LogosToken.lexer(source)
+        # Keep one lexer over the original input. The scanner also consumes
+        # comments and user code, so synchronize before reading another token.
+        lexer = @logos_lexer ||= LogosToken.lexer(@grammar_file.text)
+        lexer.bump(@scanner.byte_offset - lexer.offset)
         token = lexer.next
         raise ParseError.new(location.generate_error_message("Unexpected token")) if token.is_a?(Iterator::Stop)
 
@@ -207,15 +196,13 @@ module Lrama
         end
 
         lexeme = lexer.slice
-        token_end = @logos_offset + lexer.span.end
-        update_line_tracking_for(lexeme, @logos_offset)
-        @logos_offset = token_end
-        @scanner.offset = token_end
+        update_line_tracking_for(lexeme, @scanner.offset)
+        @scanner.skip(lexeme.size)
 
-        convert_logos_token(result.unwrap, lexeme, token_end)
+        convert_logos_token(result.unwrap, lexeme)
       end
 
-      private def convert_logos_token(token : LogosToken, lexeme : String, token_end : Int32) : LexerToken
+      private def convert_logos_token(token : LogosToken, lexeme : String) : LexerToken
         case token
         when .percent_token?, .l_brace?, .r_brace?, .l_bracket?, .r_bracket?,
              .l_paren?, .r_paren?, .comma?, .colon?, .pipe?, .semi?,
@@ -230,7 +217,7 @@ module Lrama
         when .integer?
           {:INTEGER, Token::Int.new(lexeme, location: location)}
         when .identifier?
-          type = if identifier_followed_by_colon?(token_end)
+          type = if identifier_followed_by_colon?
                    :IDENT_COLON
                  else
                    :IDENTIFIER
@@ -241,17 +228,11 @@ module Lrama
         end
       end
 
-      private def identifier_followed_by_colon?(offset : Int32) : Bool
-        remaining = @grammar_file.text.byte_slice(offset, @grammar_file.text.bytesize - offset)
-        !!(/\A\s*(\[\s*[a-zA-Z_.][-a-zA-Z0-9_.]*\s*\])?\s*:/.match(remaining))
-      end
-
       private def update_line_tracking_for(text : String, token_start : Int32)
-        index = 0
-        while newline_index = text.index('\n', index)
+        text.each_char.with_index do |char, index|
+          next unless char == '\n'
           @line += 1
-          @head = token_start + newline_index + 1
-          index = newline_index + 1
+          @head = token_start + index + 1
         end
       end
     {% end %}
@@ -332,12 +313,16 @@ module Lrama
       matched = @scanner.scan(/([a-zA-Z_.][-a-zA-Z0-9_.]*)/)
       return unless matched
       token = Token::Ident.new(matched, location: location)
-      type = if @scanner.check(/\s*(\[\s*[a-zA-Z_.][-a-zA-Z0-9_.]*\s*\])?\s*:/)
+      type = if identifier_followed_by_colon?
                :IDENT_COLON
              else
                :IDENTIFIER
              end
       {type, token}
+    end
+
+    private def identifier_followed_by_colon? : Bool
+      !!@scanner.check(/\s*(\[\s*[a-zA-Z_.][-a-zA-Z0-9_.]*\s*\])?\s*:/)
     end
 
     private def reset_first_position
@@ -351,9 +336,6 @@ module Lrama
     end
 
     private def current_offset
-      {% if flag?(:use_logos_lexer) %}
-        return @logos_offset if status == :initial
-      {% end %}
       @scanner.offset
     end
 

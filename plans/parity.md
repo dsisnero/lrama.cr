@@ -2,8 +2,8 @@
 
 ## Where we are
 
-- **Current focus:** initial parity audit recorded; restore clean gates and
-  close confirmed behavioral gaps before claiming completed port features.
+- **Current focus:** Logos shard and both lexer integrations validated; return
+  next to the existing lint/toolchain and behavioral parity gaps.
 - **Next up:**
   1. Resolve pinned Ameba/compiler compatibility and existing lint findings.
   2. Add upstream bitmap characterization specs and restore ascending output
@@ -18,31 +18,32 @@
     as partial; confirmed Type equality gap. Remaining frontend unaudited.
   - State analysis: bitmap/digraph fragments audited as partial; confirmed bitmap
     ordering gap. LALR/IELR and counterexample behavior remain unaudited.
-  - Runtime/codegen: implementation and specs exist; parity unaudited.
+  - Runtime/codegen: Logos-generated lexers now explicitly preserve rule order
+    and reject unsupported states; broader runtime/codegen parity unaudited.
   - CLI/reporters: option and reporter specs exist; parity unaudited.
 - **Scoping notes / gotchas:**
   - Primary pin: `ruby/lrama v0.7.1-11-gb5eba1e`
     (`b5eba1e35c19ad0911b486fe31acf16f4217b7da`) under `lrama/`.
   - Regex discovery covers the complete reference checkout, including Ruby code
     in docs/examples. It does not capture every grammar/template behavior.
-  - Ledger: 32 `partial` rows across six audited source files, 1,027 unaudited
+  - Ledger: 38 `partial` rows across seven inspected source files, 1,021 unaudited
     `missing` rows. All 201 generated test rows remain unaudited. These are not
     completion percentages. Evidence: [initial audit](parity/initial-audit.md).
   - Native candidate audit drops 109 Ruby `interface` declarations; cached
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last completed commit:** `93bcee7` (resumable scaffolding). The initial
-  audit and its ledger decisions are recorded with this plan update.
+- **Last completed commit:** `3eded9c` (initial parity audit). The Logos
+  integration update and its regression results accompany this plan refresh.
 - **Gates (2026-11-27):** formatting passes; `ameba src spec` reports 14 existing
   findings in counterexamples, diagram, grammar parser, user code, and runtime
   parser. `make inventory` passes (1,059 declarations, 201 tests; backend regex).
   `make install` installs dependencies but its pinned Ameba 1.6.4 postinstall
   fails on Crystal 1.22.3: `Crystal::Lexer#next_string_array_token` is unavailable.
-  `make test` passes (81 examples). `make build` is blocked by a shard cache
-  fetch permission error (`FETCH_HEAD`); direct CLI compilation is checked
-  separately and passes. Native vocabulary audit fails (109 dropped interface
-  declarations); structural reconciliation is unusable (zero Ruby definitions).
+  `make test` passes (83 examples). `make build` now passes after updating the
+  Logos dependency graph; the earlier `FETCH_HEAD` failure is resolved. Native
+  vocabulary audit fails (109 dropped interface declarations); structural
+  reconciliation is unusable (zero Ruby definitions).
   Adversarial signoff fails: upstream Bundler lacks `memory_profiler`; dependency
   resolution cannot reach rubygems.org. Its completion stage reports zero analyzed
   items and is rejected as evidence. Strict file-reference gates pass, and a
@@ -63,6 +64,23 @@ The [original roadmap](../plan.md) retains detailed feature descriptions and
 source-module references. It is background, not a second current-status ledger.
 Break audited gaps into feature-sized next steps here; do not infer completion
 from the roadmap or matching filenames.
+
+## Logos integration update
+
+- Logos updated from `39abc72` to `705b2d2` with regex-automata 0.2.1 and
+  regex-syntax 0.5.0; unrelated locked shards remain unchanged.
+- Grammar frontend reuses a cursor over the full input, synchronizes scanner byte
+  positions, and avoids copying the remaining input for every token/lookahead.
+- Generated lexer rules receive descending explicit priorities to preserve
+  Lrama's earlier-rule tie-breaking, including skips. Table constants are excluded
+  from the Logos compilation branch. Unsupported lexer states fail at compile time.
+- `make spec-logos` covers both integrations using normal shard resolution.
+- Six upstream lexer method rows are conservatively marked partial with code/spec
+  evidence. Existing Crystal character-based columns remain a documented difference
+  from upstream Ruby byte columns for Unicode; no full lexer parity is claimed.
+- Current validation: default and Logos frontend suites pass (83 examples each);
+  generated-lexer contract checks pass for both backends, including state rejection.
+  Existing lint/toolchain failures above remain; no performance claim is made.
 
 ## Audit evidence
 

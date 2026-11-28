@@ -508,3 +508,38 @@ describe Lrama::Lexer do
     )
   end
 end
+
+describe Lrama::Lexer do
+  it "shares the cursor between direct and dispatched grammar token reads" do
+    file = Lrama::Lexer::GrammarFile.new("cursor.y", "alpha beta gamma")
+    lexer = Lrama::Lexer.new(file)
+    lexer.next_token.try(&.[1].s_value).should eq("alpha")
+    lexer.lex_token.try(&.[1].s_value).should eq("beta")
+    lexer.next_token.try(&.[1].s_value).should eq("gamma")
+    lexer.next_token.should be_nil
+  end
+
+  it "resumes after Unicode user code and comments with accurate locations" do
+    text = "{\nα();\n} /* β */ rule[label] : %token NAME // end\n"
+    file = Lrama::Lexer::GrammarFile.new("unicode.y", text)
+    lexer = Lrama::Lexer.new(file)
+    expect_token(lexer, "{", "{")
+    lexer.status = :c_declaration
+    lexer.end_symbol = "}"
+    expect_token(lexer, :C_DECLARATION, "\nα();\n")
+    lexer.status = :initial
+    expect_token(lexer, "}", "}")
+    token = expect_token(lexer, :IDENT_COLON, "rule")
+    token[1].location.first_line.should eq(3)
+    token[1].location.first_column.should eq("} /* β */ ".size)
+    token[1].location.last_column.should eq("} /* β */ rule".size)
+    expect_token(lexer, "[", "[")
+    expect_token(lexer, :IDENTIFIER, "label")
+    expect_token(lexer, "]", "]")
+    expect_token(lexer, ":", ":")
+    expect_token(lexer, "%token", "%token")
+    expect_token(lexer, :IDENTIFIER, "NAME")
+    lexer.next_token.should be_nil
+    lexer.next_token.should be_nil
+  end
+end

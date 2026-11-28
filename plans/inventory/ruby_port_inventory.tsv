@@ -439,13 +439,13 @@ lib/lrama/grammar/union.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/lexer.rb::class::Lexer	class	missing	-	auto-generated
 lib/lrama/lexer.rb::const::PERCENT_TOKENS	const	missing	-	auto-generated
 lib/lrama/lexer.rb::const::SYMBOLS	const	missing	-	auto-generated
-lib/lrama/lexer.rb::method::Lexer.initialize	method	missing	-	auto-generated
-lib/lrama/lexer.rb::method::Lrama.next_token	method	missing	-	auto-generated
-lib/lrama/lexer.rb::method::column	method	missing	-	auto-generated
-lib/lrama/lexer.rb::method::lex_c_code	method	missing	-	auto-generated
+lib/lrama/lexer.rb::method::Lexer.initialize	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
+lib/lrama/lexer.rb::method::Lrama.next_token	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
+lib/lrama/lexer.rb::method::column	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
+lib/lrama/lexer.rb::method::lex_c_code	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
 lib/lrama/lexer.rb::method::lex_comment	method	missing	-	auto-generated
-lib/lrama/lexer.rb::method::lex_token	method	missing	-	auto-generated
-lib/lrama/lexer.rb::method::location	method	missing	-	auto-generated
+lib/lrama/lexer.rb::method::lex_token	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
+lib/lrama/lexer.rb::method::location	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
 lib/lrama/lexer.rb::method::newline	method	missing	-	auto-generated
 lib/lrama/lexer.rb::method::reset_first_position	method	missing	-	auto-generated
 lib/lrama/lexer.rb::module::Lrama	module	missing	-	auto-generated

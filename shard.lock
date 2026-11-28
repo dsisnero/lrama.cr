@@ -10,5 +10,13 @@ shards:
 
   logos:
     git: https://github.com/dsisnero/logos.git
-    version: 0.1.0+git.commit.39abc7255014bd5e44d0cdd5b391eadcb8a275c9
+    version: 0.1.0+git.commit.705b2d2f38f97b0192280d85d2363d6c6a88c43d
+
+  regex-automata:
+    git: https://github.com/dsisnero/regex-automata.git
+    version: 0.2.1
+
+  regex-syntax:
+    git: https://github.com/dsisnero/regex-syntax.git
+    version: 0.5.0+git.commit.1623e24e374171bcc165e7ca7e82f5a9fd5336db
 

@@ -1,4 +1,4 @@
-.PHONY: lint test inventory inventory-preflight update help build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
+.PHONY: lint test spec-logos inventory inventory-preflight update help build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
 
 # Crystal cache for faster builds
 export CRYSTAL_CACHE_DIR := $(PWD)/.crystal-cache
@@ -17,8 +17,6 @@ RUBY_SAMPLE_DIR := lrama/sample
 TMP_DIR := temp
 BENCH_REPORT := benchmarks/perf_latest.md
 LOGOS_BENCH_REPORT := benchmarks/perf_sql_logos_latest.md
-BASE_CRYSTAL_PATH := $(shell crystal env | sed -n 's/^CRYSTAL_PATH=//p')
-LOGOS_CRYSTAL_PATH := lib:lib/logos/lib/regex-syntax/src:lib/logos/lib/regex-automata/src:$(BASE_CRYSTAL_PATH)
 
 CRYSTAL_SAMPLE_PARSERS := $(SAMPLES:%=$(CRYSTAL_SAMPLE_DIR)/%_parser.cr)
 CRYSTAL_SAMPLE_BINS := $(SAMPLES:%=$(TMP_DIR)/%_parser)
@@ -50,6 +48,11 @@ lint:
 	ameba src spec
 
 test: spec
+
+# Exercise both Logos integrations using normal shard dependency resolution.
+spec-logos:
+	crystal spec -Duse_logos_lexer
+	bash spec/integration/logos_generated_lexer.sh
 
 inventory-preflight:
 	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . ruby "$(PORT_PARSER)"
@@ -149,7 +152,7 @@ run_benchmark: $(TMP_DIR)
 run_benchmark_sql_logos: $(TMP_DIR)
 	@CRYSTAL_CACHE_DIR=$(CRYSTAL_CACHE_DIR) crystal run src/lrama/main.cr -- $(CRYSTAL_SAMPLE_DIR)/sql.y -o $(CRYSTAL_SAMPLE_DIR)/sql_parser.cr
 	@CRYSTAL_CACHE_DIR=$(CRYSTAL_CACHE_DIR) crystal build --release $(CRYSTAL_SAMPLE_DIR)/sql_parser.cr -o $(TMP_DIR)/sql_parser
-	@CRYSTAL_PATH="$(LOGOS_CRYSTAL_PATH)" CRYSTAL_CACHE_DIR=$(CRYSTAL_CACHE_DIR) crystal build --release -Duse_logos_generated_lexer $(CRYSTAL_SAMPLE_DIR)/sql_parser.cr -o $(TMP_DIR)/sql_parser_logos
+	@CRYSTAL_CACHE_DIR=$(CRYSTAL_CACHE_DIR) crystal build --release -Duse_logos_generated_lexer $(CRYSTAL_SAMPLE_DIR)/sql_parser.cr -o $(TMP_DIR)/sql_parser_logos
 	@if [ ! -f samples/sql_input_big.sql ]; then \
 		ruby -e 'src = File.read("samples/sql_input.sql"); File.write("samples/sql_input_big.sql", src * 200)'; \
 	fi
@@ -206,6 +209,7 @@ help:
 	@echo "  spec               - Run tests (excluding interactive)"
 	@echo "  lint               - Check source/spec formatting and Ameba"
 	@echo "  test               - Alias for spec"
+	@echo "  spec-logos         - Test Logos grammar and generated lexers"
 	@echo "  inventory          - Check pinned Ruby parity manifests and Crystal references"
 	@echo "  inventory-preflight - Verify installed parity tooling and parser backend"
 	@echo "  format             - Format src/ and spec/"

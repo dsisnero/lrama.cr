@@ -171,6 +171,9 @@ class <%= @class_name %> < Lrama::Runtime::Parser
 end
 <% if lexer = lexer_tables %>
 {% if flag?(:use_logos_generated_lexer) %}
+<% unless logos_generated_supported? %>
+{% raise "Logos generated lexer supports only INITIAL state; compile without -Duse_logos_generated_lexer for lexer states" %}
+<% end %>
 require "logos"
 {% end %}
 {% if flag?(:use_logos_generated_lexer) %}
@@ -189,10 +192,12 @@ class <%= @class_name %>Lexer
   @logos_lexer : Logos::Lexer(<%= @class_name %>LogosToken, String, Logos::NoExtras, Nil)? = nil
 {% end %}
 
+{% unless flag?(:use_logos_generated_lexer) %}
   YYLEX_TABLES = <%= format_flat_tables(lexer_tables_flat) %>
   YYLEX_ROW_WIDTH = 256
   YYLEX_ROW_MAP = <%= format_array_of_arrays(lexer_row_maps) %>
   YYLEX_ACCEPTS = <%= format_array_of_arrays(lexer.tables.map(&.accept)) %>
+{% end %}
   YYLEX_STATE_COUNT = <%= lexer.states.size %>
   YYLEX_KIND = [<%= lexer_rules.map { |rule| rule.skip? ? 0 : 1 }.join(", ") %>]
   YYLEX_TOKEN = [<%= lexer_rules.map { |rule| rule.token? ? "#{@class_name}::YYSYMBOL_#{rule.name}" : "-1" }.join(", ") %>]
@@ -212,9 +217,6 @@ class <%= @class_name %>Lexer
     @bytes = @input.to_slice
     @length = @bytes.size
     @state = STATE_INITIAL
-{% if flag?(:use_logos_generated_lexer) %}
-    @logos_lexer = <%= @class_name %>LogosToken.lexer(@input)
-{% end %}
   end
 
   def begin(state : Int32)
@@ -231,8 +233,7 @@ class <%= @class_name %>Lexer
 
   def next_token : Lrama::Runtime::Token
 {% if flag?(:use_logos_generated_lexer) %}
-    lexer = @logos_lexer || <%= @class_name %>LogosToken.lexer(@input)
-    @logos_lexer = lexer
+    lexer = @logos_lexer ||= <%= @class_name %>LogosToken.lexer(@input)
     loop do
       token = lexer.next
       return Lrama::Runtime::Token.new(<%= @class_name %>::YYEOF) if token.is_a?(Iterator::Stop)

@@ -3,3 +3,17 @@
 All notable user-facing changes to this project will be documented in this file.
 
 Changes are grouped by release date and category. Only user-facing changes are included - internal refactors, test updates, and CI changes are omitted.
+
+## Unreleased
+
+### Fixed
+
+- Logos grammar lexing now shares its cursor with direct token reads and resumes
+  correctly after Unicode user code and comments.
+- Logos-generated lexers preserve grammar rule precedence for equal-length
+  matches and reject unsupported lexer states during compilation.
+
+### Changed
+
+- Updated Logos and its regex dependencies; generated lexers use standard shard
+  resolution without custom search paths.

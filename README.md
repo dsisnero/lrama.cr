@@ -75,6 +75,9 @@ Error recovery is controlled at codegen time:
 crystal run src/lrama/main.cr -- -e sample/calc.y -o sample/calc_parser.cr
 ```
 
+Optional Logos grammar and generated lexer backends are described in the
+[Development Guide](docs/development.md#optional-logos-lexer-backends).
+
 ## Lexer Tuning
 
 By default the generated lexer uses fast tables and a byte-slice loop. For very large DFAs, you can opt into more compact tables or a keyword trie:
