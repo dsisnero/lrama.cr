@@ -38,9 +38,8 @@
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last implementation checkpoint:** the precedence usage feature commit
-  containing this plan follows `07e73c0`; Reference checkpoint `48630e1` remains
-  complete. Source, specs, inventory, and evidence are committed together.
+- **Last implementation checkpoint:** `650ed4e` (precedence usage tracking),
+  pushed to `origin/main`; Reference checkpoint `48630e1` remains complete.
 - **Gates (2026-11-28):** `make lint` (137 files, zero findings), `make test`
   (129 examples), and `make inventory` pass (1,059 declarations, 201 tests;
   regex backend). No-codegen library compilation and audit-probe lint pass.
@@ -48,12 +47,14 @@
   Paired probes agree on usage and Reference behavior; only metadata setters
   and Counter bounds differ. `make spec-logos` passes (129 frontend specs and
   generated lexer contracts). Earlier `make install` and `make build` passed.
+  With mise Ruby 4.0.10, upstream RSpec passes 344 examples and the adversarial
+  wrapper exits successfully (completion caveat below).
 - **Separate parity-signoff limitations:** native vocabulary audit previously
   dropped 109 interface declarations; cached structural reconciliation emitted
-  zero Ruby definitions. This session's adversarial rerun passes Crystal checks
-  but upstream `bundle exec rspec` cannot start: `memory_profiler` is missing.
-  Zero-item completion output remains unusable. These are not
-  evidence of full behavioral parity; retain the regex ledger.
+  zero Ruby definitions. Ruby dependencies are installed under mise Ruby, and
+  upstream `bundle exec rspec` now passes 344 examples. The adversarial wrapper
+  still emits `complete_count=0` and `incomplete_count=0`; its completion result
+  remains unusable as parity evidence. Retain the regex ledger.
 
 ## Phase 1 — Restore gates and audit the existing port
 

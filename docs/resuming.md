@@ -71,3 +71,20 @@ Use the locked local Ameba through `make lint`. Keep the regex inventory policy
 and reference submodule pins unchanged during routine feature work. Native
 reconciliation's zero-Ruby-facts result remains unusable as completion evidence;
 see the main plan's separate parity-signoff limitations.
+
+## Upstream Ruby test environment
+
+The upstream bundle is installed under mise Ruby, while the default tool shell
+selects Homebrew Ruby with a separate gem directory. Use the installed mise Ruby
+explicitly when running the reference suite:
+
+```bash
+cd lrama
+PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" bundle check
+PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" bundle exec rspec
+```
+
+Verified with mise Ruby 4.0.10: 344 examples, zero failures. The reference checkout
+remains pinned; dependency lockfiles and coverage outputs are local artifacts.
+The adversarial wrapper must inherit the same PATH to find this bundle. Its
+zero-item completion report still does not establish behavioral parity.
