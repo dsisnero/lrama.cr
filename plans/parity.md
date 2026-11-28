@@ -2,18 +2,18 @@
 
 ## Where we are
 
-- **Current focus:** Logos shard and both lexer integrations validated; return
-  next to the existing lint/toolchain and behavioral parity gaps.
+- **Current focus:** Logos integration and local quality gates validated;
+  bitmap conversion/ordering parity is the next behavioral feature.
 - **Next up:**
-  1. Resolve pinned Ameba/compiler compatibility and existing lint findings.
-  2. Add upstream bitmap characterization specs and restore ascending output
+  1. Add upstream bitmap characterization specs and restore ascending output
      order without losing the Crystal representation's semantics.
-  3. Add `Grammar::Type` equality specs and implement upstream value equality.
-  4. Audit the remaining grammar frontend, then state analysis, runtime/codegen,
+  2. Add `Grammar::Type` equality specs and implement upstream value equality.
+  3. Audit the remaining grammar frontend, then state analysis, runtime/codegen,
      and CLI/reporting; map existing behavior before planning implementations.
-  5. Repair native Ruby discovery/reconciliation coverage before a parser migration.
+  4. Repair native Ruby discovery/reconciliation coverage before a parser migration.
 - **Status by area:**
-  - Scaffolding: resume checklist, entrypoint, canonical inventory gates installed.
+  - Tooling: resume checklist and inventory gates installed; Ameba 1.7.0 is
+    built locally by `make lint`, with all findings resolved.
   - Grammar frontend: counter, precedence, reference, and type fragments audited
     as partial; confirmed Type equality gap. Remaining frontend unaudited.
   - State analysis: bitmap/digraph fragments audited as partial; confirmed bitmap
@@ -33,26 +33,23 @@
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last completed commit:** `3eded9c` (initial parity audit). The Logos
-  integration update and its regression results accompany this plan refresh.
-- **Gates (2026-11-27):** formatting passes; `ameba src spec` reports 14 existing
-  findings in counterexamples, diagram, grammar parser, user code, and runtime
-  parser. `make inventory` passes (1,059 declarations, 201 tests; backend regex).
-  `make install` installs dependencies but its pinned Ameba 1.6.4 postinstall
-  fails on Crystal 1.22.3: `Crystal::Lexer#next_string_array_token` is unavailable.
-  `make test` passes (83 examples). `make build` now passes after updating the
-  Logos dependency graph; the earlier `FETCH_HEAD` failure is resolved. Native
-  vocabulary audit fails (109 dropped interface declarations); structural
-  reconciliation is unusable (zero Ruby definitions).
-  Adversarial signoff fails: upstream Bundler lacks `memory_profiler`; dependency
-  resolution cannot reach rubygems.org. Its completion stage reports zero analyzed
-  items and is rejected as evidence. Strict file-reference gates pass, and a
-  deliberate stale-reference probe is correctly rejected.
+- **Last completed commit:** this plan refresh accompanies quality-gate
+  restoration; the prior checkpoint is `c7aac03` (Logos integration).
+- **Gates (2026-11-27):** `make install`, `make lint` (133 files, zero findings),
+  `make test` (90 examples), and `make build` pass on Crystal 1.22.3.
+  `make inventory` passes (1,059 declarations, 201 tests; regex backend).
+  The updated recovery contracts pass before and after refactoring.
+  `make spec-logos` passes (90 frontend specs plus generated backend contracts).
+- **Separate parity-signoff limitations:** native vocabulary audit previously
+  dropped 109 interface declarations; cached structural reconciliation emitted
+  zero Ruby definitions. Upstream adversarial signoff remains unverified due to
+  missing Ruby dependencies and zero-item completion output. These are not
+  evidence of full behavioral parity; retain the regex ledger.
 
 ## Phase 1 — Restore gates and audit the existing port
 
-- [ ] Resolve the pinned Ameba/compiler mismatch without weakening lint policy.
-- [ ] Fix existing lint findings and establish passing build/spec gates.
+- [x] Resolve the pinned Ameba/compiler mismatch without weakening lint policy.
+- [x] Fix existing lint findings and establish passing build/spec gates.
 - [ ] Restore bitmap conversion/ordering parity with upstream characterization.
 - [ ] Implement Grammar::Type value equality with regression specs.
 - [ ] Map remaining grammar frontend behavior to upstream tests and ledger evidence.
@@ -78,9 +75,22 @@ from the roadmap or matching filenames.
 - Six upstream lexer method rows are conservatively marked partial with code/spec
   evidence. Existing Crystal character-based columns remain a documented difference
   from upstream Ruby byte columns for Unicode; no full lexer parity is claimed.
-- Current validation: default and Logos frontend suites pass (83 examples each);
+- Current validation from the Logos commit: both frontend suites pass (83 examples);
   generated-lexer contract checks pass for both backends, including state rejection.
-  Existing lint/toolchain failures above remain; no performance claim is made.
+  The subsequent tooling update resolves the former lint/toolchain failures.
+
+## Quality tooling update
+
+- Ameba is locked to 1.7.0 and constrained to `~> 1.7.0`; `make lint` builds
+  `bin/ameba` from that dependency instead of using a global installation.
+- The declared Crystal minimum is 1.19.1, matching the existing Logos dependency.
+- Recovery tests characterize error shifts, panic-stack popping, synchronization,
+  follow-token fallback, direct/default-reduction repair simulation, and bounded
+  repair search. Table lookup is shared without changing those contracts.
+- Removed redundant returns/assignments and fixed style findings. Existing metric
+  exemptions remain unchanged; no new exclusions or raised thresholds were added.
+- This tooling/refactor task leaves curated ledger statuses unchanged. It does
+  not close an upstream behavioral parity feature.
 
 ## Audit evidence
 

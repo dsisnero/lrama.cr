@@ -15,5 +15,7 @@ Changes are grouped by release date and category. Only user-facing changes are i
 
 ### Changed
 
+- Declared Crystal minimum now matches the dependencies (1.19.1).
+
 - Updated Logos and its regex dependencies; generated lexers use standard shard
   resolution without custom search paths.

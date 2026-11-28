@@ -1165,12 +1165,12 @@ module Lrama
     private def symbol_token_from(token : Lexer::TokenValue)
       return token[1] if token[0] == :IDENTIFIER || token[0] == :CHARACTER
       if token[0] == :STRING
-        return Lexer::Token::Ident.new(token[1].s_value, token[1].location)
+        Lexer::Token::Ident.new(token[1].s_value, token[1].location)
       end
     end
 
     private def id_token_from(token : Lexer::TokenValue)
-      return token[1] if token[0] == :IDENTIFIER || token[0] == :CHARACTER
+      token[1] if token[0] == :IDENTIFIER || token[0] == :CHARACTER
     end
   end
 end

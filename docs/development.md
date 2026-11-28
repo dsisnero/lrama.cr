@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Crystal `>= 1.9.0` (from `shard.yml`)
+- Crystal `>= 1.19.1` (from `shard.yml`)
 - Shards package manager
 - Ruby (for Ruby sample parser generation targets)
 - C toolchain (`cc`) for building Ruby-generated C samples
@@ -44,8 +44,8 @@
 - `crystal spec` - Run Crystal specs.
 - `crystal tool format src spec` - Format source/spec files.
 - `crystal tool format --check src spec` - Check formatting only.
-- `ameba --fix src spec` - Auto-fix lint issues when possible.
-- `ameba src spec` - Run linter checks.
+- `./bin/ameba --fix src spec` - Auto-fix lint issues when possible.
+- `./bin/ameba src spec` - Run linter checks.
 - `make build` - Build via shards.
 - `make install` - Install dependencies with isolated git config.
 - `make update` - Update dependencies with isolated git config.
@@ -124,3 +124,10 @@ without that flag to use the table-driven lexer for stateful grammars.
 The default backends remain available. No performance improvement is asserted
 without a separate benchmark. `make run_benchmark_sql_logos` compares generated
 SQL parser runtimes using normal shard resolution.
+
+## Project-local lint tooling
+
+Ameba is constrained to `~> 1.7.0` for the current compiler API. `make lint`
+builds `bin/ameba` from the locked dependency when needed, then checks formatting
+and runs that executable. It does not depend on the Ameba version on `PATH`.
+Use `make bin/ameba` to build the tool without running lint.

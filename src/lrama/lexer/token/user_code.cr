@@ -110,7 +110,7 @@ module Lrama
           end
 
           if value = scanner[5]? # $[expr.right], $[expr-right], $<long>[expr.right]
-            return Grammar::Reference.new(
+            Grammar::Reference.new(
               type: :dollar,
               name: value,
               ex_tag: tag,
@@ -151,7 +151,7 @@ module Lrama
           end
 
           if value = scanner[9]? # @[expr.right], @[expr-right]
-            return Grammar::Reference.new(
+            Grammar::Reference.new(
               type: :at,
               name: value,
               first_column: start,
@@ -191,7 +191,7 @@ module Lrama
           end
 
           if value = scanner[13]? # $:[expr.right], $:[expr-right]
-            return Grammar::Reference.new(
+            Grammar::Reference.new(
               type: :index,
               name: value,
               first_column: start,

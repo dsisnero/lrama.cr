@@ -148,3 +148,108 @@ describe Lrama::Runtime::Parser do
     parser.parse(lexer).should eq 0
   end
 end
+
+# The calculator tables have no error-token shift. Add one in state zero so
+# recovery can be characterized independently of grammar generation.
+private class RecoveryParser < RuntimeParser
+  def yycheck : Array(Int32)
+    checks = super.dup
+    checks[7] = SYM_ERROR
+    checks
+  end
+
+  def error_recovery? : Bool
+    true
+  end
+
+  def has_locations? : Bool
+    true
+  end
+
+  def seed_stack(states : Array(Int32))
+    @state_stack = states.dup
+    @value_stack = Array(Lrama::Runtime::Value).new(states.size - 1, nil)
+    @location_stack = Array(Lrama::Runtime::Location?).new(states.size - 1, nil)
+  end
+
+  def stack_snapshot
+    {@state_stack.dup, @value_stack.size, @location_stack.size}
+  end
+
+  def recover_error
+    recover_from_error(Lrama::Runtime::Token.new(SYM_UNDEF))
+  end
+
+  def synchronize(sym : Int32)
+    sync_recovery(@state_stack.last, Lrama::Runtime::Token.new(sym))
+  end
+
+  def follow_tokens(state : Int32)
+    compute_follow_tokens(state)
+  end
+
+  def repair_terms(sym : Int32)
+    compute_repair_terms(sym)
+  end
+
+  def simulate_token?(states : Array(Int32), sym : Int32)
+    process_repairs(states, sym)
+  end
+end
+
+describe "runtime recovery contracts" do
+  it "shifts an error token without popping a recoverable state" do
+    parser = RecoveryParser.new
+    parser.seed_stack([0])
+    parser.recover_error.should eq(12)
+    parser.stack_snapshot.should eq({[0], 0, 0})
+  end
+
+  it "pops state, value, and location stacks together during panic recovery" do
+    parser = RecoveryParser.new
+    parser.seed_stack([0, 1])
+    parser.recover_error.should eq(12)
+    parser.stack_snapshot.should eq({[0], 0, 0})
+  end
+
+  it "exhausts unrecoverable stacks" do
+    parser = RecoveryParser.new
+    parser.seed_stack([1])
+    parser.recover_error.should be_nil
+    parser.stack_snapshot.should eq({[] of Int32, 0, 0})
+  end
+
+  it "commits stack truncation only when synchronization finds a shift" do
+    parser = RecoveryParser.new
+    parser.seed_stack([0, 1])
+    parser.synchronize(RuntimeParser::SYM_NUM).should eq(1)
+    parser.stack_snapshot.should eq({[0], 0, 0})
+
+    parser.seed_stack([0, 1])
+    parser.synchronize(100).should be_nil
+    parser.stack_snapshot.should eq({[0, 1], 1, 1})
+  end
+
+  it "reports shifts and the existing default-reduction follow fallback" do
+    parser = RecoveryParser.new
+    parser.follow_tokens(0).should eq(["token#4", "token#7"])
+    parser.follow_tokens(1).should eq(["';'", "'}'", "')'"])
+  end
+
+  it "simulates direct shifts and default reductions on a separate stack" do
+    parser = RecoveryParser.new
+    states = [0]
+    parser.simulate_token?(states, RuntimeParser::SYM_NUM).should be_true
+    states.should eq([0, 1])
+    parser.simulate_token?(states, RuntimeParser::SYM_PLUS).should be_true
+    states.should eq([0, 4, 8])
+  end
+
+  it "returns no insertions for a shiftable lookahead and bounds failed searches" do
+    parser = RecoveryParser.new
+    parser.seed_stack([0])
+    parser.repair_terms(RuntimeParser::SYM_NUM).should eq([] of Int32)
+    parser.repair_terms(100).should be_nil
+    parser.stack_snapshot.should eq({[0], 0, 0})
+  end
+end

@@ -41,15 +41,15 @@ Early scaffolding: lexer, fixtures, and specs are in place to validate token str
 
 Requirements:
 
-- Crystal 1.9+
+- Crystal 1.19.1+
 - Ameba (dev dependency)
 
 Useful commands:
 
 ```bash
-crystal tool format src spec
-ameba src spec
-crystal spec
+make format
+make lint
+make test
 ```
 
 See [Development Guide](docs/development.md) for full setup instructions.

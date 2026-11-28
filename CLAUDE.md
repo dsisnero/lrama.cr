@@ -15,7 +15,7 @@ make install   # shards install with isolated global git config
 make update    # shards update with isolated global git config
 make build     # shards build
 make format    # crystal tool format src spec
-make lint      # crystal tool format --check src spec; ameba src spec
+make lint      # crystal tool format --check src spec; ./bin/ameba src spec
 make test      # crystal spec (alias for make spec)
 make inventory # validate Ruby manifests and Crystal reference paths
 make clean     # remove temp/*, log/*, cache, and generated build artifacts

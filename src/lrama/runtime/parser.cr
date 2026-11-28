@@ -54,7 +54,7 @@ module Lrama
             token = lexer.next_token
             @lookahead_buffer << token
           else
-            return nil
+            return
           end
         end
 
@@ -63,7 +63,7 @@ module Lrama
 
       # Consume lookahead token (advance buffer position)
       protected def consume_lookahead : Token?
-        return nil if @lookahead_pos >= @lookahead_buffer.size
+        return if @lookahead_pos >= @lookahead_buffer.size
         token = @lookahead_buffer[@lookahead_pos]
         @lookahead_pos += 1
         token
@@ -322,31 +322,25 @@ module Lrama
         Token.new(sym)
       end
 
-      private def recover_from_error(token : Token)
-        error_sym = error_symbol
+      # Return an explicit table action without applying default reductions.
+      private def table_action(state : Int32, token : Int32) : Int32?
+        offset = yypact[state]
+        return if offset == yypact_ninf
 
-        # Strategy 1: Try error token in current state
-        if state = @state_stack.last?
-          offset = yypact[state]
-          if offset != yypact_ninf
-            idx = offset + error_sym
-            if idx >= 0 && idx <= yylast && yycheck[idx] == error_sym && (action = yytable[idx]) > 0
-              return action
-            end
-          end
-        end
+        index = offset + token
+        return if index < 0 || index > yylast || yycheck[index] != token
 
-        # Strategy 2: Panic-mode recovery - pop states until we can shift error token
+        yytable[index]
+      end
+
+      private def recover_from_error(_token : Token)
+        # Pop states until an error-token shift is possible.
         loop do
           state = @state_stack.last?
           return unless state
 
-          offset = yypact[state]
-          if offset != yypact_ninf
-            idx = offset + error_sym
-            if idx >= 0 && idx <= yylast && yycheck[idx] == error_sym && (action = yytable[idx]) > 0
-              return action
-            end
+          if action = table_action(state, error_symbol)
+            return action if action > 0
           end
 
           @state_stack.pop
@@ -400,37 +394,17 @@ module Lrama
       # Compute tokens that can follow current state (simplified)
       private def compute_follow_tokens(state : Int32) : Array(String)
         tokens = [] of String
-
-        # Strategy 1: Tokens that can be shifted in current state
-        offset = yypact[state]
-        if offset != yypact_ninf
-          limit = yyntokens
-          token = 0
-          while token < limit
-            if token != error_symbol && token != eof_symbol
-              idx = offset + token
-              if idx >= 0 && idx <= yylast && yycheck[idx] == token
-                action = yytable[idx]
-                if action != yytable_ninf && action > 0 # Valid shift
-                  tokens << token_name(token)
-                end
-              end
-            end
-            token += 1
-          end
+        yyntokens.times do |token|
+          next if token == error_symbol || token == eof_symbol
+          action = table_action(state, token)
+          next unless action && action != yytable_ninf && action > 0
+          tokens << token_name(token)
         end
 
-        # Strategy 2: If state has default reduction, tokens that can follow the reduced non-terminal
+        # Preserve the existing simplified nonterminal FOLLOW fallback.
         rule = yydefact[state]
-        if rule > 0
-          lhs = yyr1[rule]
-          if lhs >= yyntokens
-            # Non-terminal - tokens that can follow it in any state
-            # This is simplified - in full implementation we'd compute FOLLOW sets
-            nterm = lhs - yyntokens
-            # For now, just add common tokens that might follow
-            tokens << "';'" << "'}'" << "')'" if tokens.empty?
-          end
+        if rule > 0 && yyr1[rule] >= yyntokens && tokens.empty?
+          tokens << "';'" << "'}'" << "')'"
         end
 
         tokens.uniq
@@ -448,23 +422,14 @@ module Lrama
         while !state_stack_copy.empty?
           state = state_stack_copy.last
 
-          # Check if we can shift lookahead from this state
-          offset = yypact[state]
-          if offset != yypact_ninf
-            idx = offset + lookahead.sym
-            if idx >= 0 && idx <= yylast && yycheck[idx] == lookahead.sym
-              action = yytable[idx]
-              if action != yytable_ninf && action > 0
-                # Found a state where we can shift lookahead
-                # Restore stacks to this point
-                @state_stack = state_stack_copy
-                @value_stack = value_stack_copy
-                if has_locations? && location_stack_copy
-                  @location_stack = location_stack_copy
-                end
-                return action
-              end
+          action = table_action(state, lookahead.sym)
+          if action && action != yytable_ninf && action > 0
+            @state_stack = state_stack_copy
+            @value_stack = value_stack_copy
+            if has_locations? && location_stack_copy
+              @location_stack = location_stack_copy
             end
+            return action
           end
 
           # Pop and try parent state
@@ -509,7 +474,7 @@ module Lrama
       end
 
       private def compute_repair_terms(lookahead_sym : Int32) : Array(Int32)?
-        return nil unless error_recovery?
+        return unless error_recovery?
 
         max_repair = 3
         queue = [] of Tuple(Array(Int32), Array(Int32))
@@ -520,25 +485,14 @@ module Lrama
           state = state_stack.last?
           next unless state
 
-          offset = yypact[state]
-          next if offset == yypact_ninf
+          yyntokens.times do |token|
+            next if token == error_symbol || terms.size >= max_repair
+            next unless table_action(state, token)
 
-          limit = yyntokens
-          token = 0
-          while token < limit
-            if token != error_symbol
-              idx = offset + token
-              if idx >= 0 && idx <= yylast && yycheck[idx] == token
-                if terms.size + 1 <= max_repair
-                  new_stack = state_stack.dup
-                  if process_repairs(new_stack, token)
-                    return terms if token == lookahead_sym
-                    queue << {new_stack, terms + [token]}
-                  end
-                end
-              end
-            end
-            token += 1
+            new_stack = state_stack.dup
+            next unless process_repairs(new_stack, token)
+            return terms if token == lookahead_sym
+            queue << {new_stack, terms + [token]}
           end
         end
 
@@ -547,36 +501,20 @@ module Lrama
 
       private def process_repairs(state_stack : Array(Int32), token : Int32) : Bool
         yystate = state_stack.last? || return false
-        yytoken = token
 
         loop do
-          offset = yypact[yystate]
-          if offset == yypact_ninf
+          if action = table_action(yystate, token)
+            return false if action == yytable_ninf
+            if action > 0
+              state_stack << action
+              return true
+            end
+            rule = -action
+          else
             rule = yydefact[yystate]
             return false if rule == 0
-            yystate = reduce_state(state_stack, rule)
-            return false unless yystate
-            next
           end
 
-          idx = offset + yytoken
-          if idx < 0 || idx > yylast || yycheck[idx] != yytoken
-            rule = yydefact[yystate]
-            return false if rule == 0
-            yystate = reduce_state(state_stack, rule)
-            return false unless yystate
-            next
-          end
-
-          action = yytable[idx]
-          return false if action == yytable_ninf
-
-          if action > 0
-            state_stack << action
-            return true
-          end
-
-          rule = -action
           yystate = reduce_state(state_stack, rule)
           return false unless yystate
         end
@@ -586,7 +524,7 @@ module Lrama
         rhs_length = yyr2[rule]
         rhs_length.times { state_stack.pop? }
         prev_state = state_stack.last?
-        return nil unless prev_state
+        return unless prev_state
 
         lhs_symbol = yyr1[rule]
         lhs_nterm = lhs_symbol - yyntokens

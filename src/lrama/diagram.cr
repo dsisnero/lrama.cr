@@ -1,50 +1,47 @@
 module Lrama
   class Diagram
-    # ameba:disable Style/HeredocIndent
     DEFAULT_STYLE = <<-CSS
-    * {
-      color: #333333;
-    }
-    svg.railroad-diagram {
-      background-color: white;
-    }
-    svg.railroad-diagram path {
-      stroke-width: 3;
-      stroke: black;
-      fill: rgba(0, 0, 0, 0);
-    }
-    svg.railroad-diagram text {
-      font: bold 14px monospace;
-      text-anchor: middle;
-    }
-    svg.railroad-diagram text.label {
-      text-anchor: start;
-    }
-    svg.railroad-diagram text.comment {
-      font: italic 12px monospace;
-    }
-    svg.railroad-diagram rect {
-      stroke-width: 3;
-      stroke: #333333;
-      fill: hsl(120, 100%, 90%);
-    }
-    svg.railroad-diagram path {
-      stroke: #333333;
-    }
-    svg.railroad-diagram .terminal rect {
-      fill: hsl(190, 100%, 83%);
-    }
-    svg.railroad-diagram .non-terminal rect {
-      fill: hsl(223, 100%, 83%);
-    }
-    svg.railroad-diagram rect.group-box {
-      stroke: gray;
-      stroke-dasharray: 10 5;
-      fill: none;
-    }
-    CSS
-
-    # ameba:enable Style/HeredocIndent
+      * {
+        color: #333333;
+      }
+      svg.railroad-diagram {
+        background-color: white;
+      }
+      svg.railroad-diagram path {
+        stroke-width: 3;
+        stroke: black;
+        fill: rgba(0, 0, 0, 0);
+      }
+      svg.railroad-diagram text {
+        font: bold 14px monospace;
+        text-anchor: middle;
+      }
+      svg.railroad-diagram text.label {
+        text-anchor: start;
+      }
+      svg.railroad-diagram text.comment {
+        font: italic 12px monospace;
+      }
+      svg.railroad-diagram rect {
+        stroke-width: 3;
+        stroke: #333333;
+        fill: hsl(120, 100%, 90%);
+      }
+      svg.railroad-diagram path {
+        stroke: #333333;
+      }
+      svg.railroad-diagram .terminal rect {
+        fill: hsl(190, 100%, 83%);
+      }
+      svg.railroad-diagram .non-terminal rect {
+        fill: hsl(223, 100%, 83%);
+      }
+      svg.railroad-diagram rect.group-box {
+        stroke: gray;
+        stroke-dasharray: 10 5;
+        fill: none;
+      }
+      CSS
 
     def self.render(io : IO, grammar : Grammar, template_name : String = "diagram/diagram.html")
       new(io: io, grammar: grammar, template_name: template_name).render

@@ -372,11 +372,11 @@ module Lrama
     # ameba:enable Metrics/CyclomaticComplexity
 
     private def follow_l(item : State::Item, current_l : Bitmap::Bitmap)
+      return current_l if item.number_of_rest_symbols == 1
+      next_next = item.next_next_sym
+      return current_l unless next_next
+
       case
-      when item.number_of_rest_symbols == 1
-        current_l
-      when (next_next = item.next_next_sym).nil?
-        current_l
       when next_next.term?
         next_next.number_bitmap || Bitmap.from_array([] of Int32)
       when next_next.nullable == false
@@ -391,11 +391,9 @@ module Lrama
       error_channel = Channel(Exception).new
 
       spawn do
-        begin
-          result_channel.send(block.call)
-        rescue ex
-          error_channel.send(ex)
-        end
+        result_channel.send(block.call)
+      rescue ex
+        error_channel.send(ex)
       end
 
       select

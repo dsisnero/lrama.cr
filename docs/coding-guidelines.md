@@ -3,7 +3,7 @@
 ## Code Style
 
 - Format Crystal code with `crystal tool format src spec`.
-- Lint with `ameba src spec`; use `ameba --fix src spec` where safe.
+- Lint with `make lint`; use `./bin/ameba --fix src spec` where safe.
 - Keep code organized under existing namespaces (`Lrama::Grammar`, `Lrama::State`, `Lrama::Runtime`, `Lrama::Reporter`).
 
 ## Error Handling

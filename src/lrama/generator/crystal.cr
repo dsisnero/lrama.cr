@@ -467,7 +467,7 @@ module Lrama
 
       private def keyword_trie
         keywords = lexer_keywords
-        return nil if keywords.empty?
+        return if keywords.empty?
         nodes = [] of Hash(UInt8, Int32)
         tokens = [] of Int32
         nodes << {} of UInt8 => Int32

@@ -43,9 +43,13 @@ update_submodules:
 	git submodule update --remote --init lrama racc
 
 # Quality gates operate only on maintained Crystal source and specs.
-lint:
+bin/ameba: shard.lock lib/ameba/src/cli.cr
+	mkdir -p bin
+	crystal build lib/ameba/src/cli.cr -o $@
+
+lint: bin/ameba
 	crystal tool format --check src spec
-	ameba src spec
+	./bin/ameba src spec
 
 test: spec
 
