@@ -3,14 +3,15 @@
 ## Where we are
 
 - **Current focus:** shared action references and named-reference lookup fixed;
-  precedence collection/metadata contracts are the next implementation feature.
+  precedence usage tracking is next, followed separately by metadata parity.
 - **Next up:**
-  1. Match precedence usage readers and predicates under collection mutation,
-     then characterize its remaining Struct metadata/constructor behavior.
-  2. Resolve Counter's Int32 overflow and supported integer-domain gap.
-  3. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
+  1. Implement [precedence usage parity](parity/precedence.md): lazy readers and
+     content-based predicates. The feature plan names the first red tests and callers.
+  2. Characterize and match precedence metadata writers/optional constructors.
+  3. Resolve Counter's Int32 overflow and supported integer-domain gap.
+  4. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
      and CLI/reporting.
-  4. Repair native Ruby discovery/reconciliation coverage before a parser migration.
+  5. Repair native Ruby discovery/reconciliation coverage before a parser migration.
 - **Status by area:**
   - Tooling: resume checklist and inventory gates installed; Ameba 1.7.0 is
     built locally by `make lint`, with all findings resolved.
@@ -37,8 +38,9 @@
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last completed commit:** this refresh accompanies shared-reference fixes;
-  the prior checkpoint is `8246457` (declaration contract audit).
+- **Last implementation checkpoint:** `48630e1` (shared-reference fixes), pushed
+  to `origin/main`. Audit checkpoint: `8246457`. No implementation work is pending
+  in the working tree; subsequent changes only prepare the reset handoff.
 - **Gates (2026-11-28):** `make install`, `make lint` (137 files, zero findings),
   `make test` (128 examples), and `make build` pass on Crystal 1.22.3.
   `make inventory` passes (1,059 declarations, 201 tests; regex backend).
@@ -60,7 +62,8 @@
 - [x] Implement Grammar::Type value equality with regression specs.
 - [x] Audit precedence, reference, and counter declaration contracts.
 - [x] Restore shared mutable references in action binding and rule construction.
-- [ ] Match precedence collection/metadata contracts.
+- [ ] Match precedence usage collections and predicates ([feature plan](parity/precedence.md)).
+- [ ] Match precedence metadata writers and constructor contracts.
 - [ ] Resolve counter overflow and integer-domain differences.
 - [ ] Map remaining grammar frontend behavior to upstream tests and ledger evidence.
 - [ ] Map state construction/conflict analysis behavior and evidence.

@@ -3,8 +3,10 @@
 ## 1. Read where we are
 
 Start with [the parity plan](../plans/parity.md) → **Where we are** for focus,
-ordered next features, area status, and known gate failures. It is the current
-state; the [original roadmap](../plan.md) supplies detailed feature descriptions.
+ordered next features, area status, and known gate failures. Follow the first
+**Next up** link to its concrete feature plan (red tests, source files, consumers,
+and acceptance checks). It is the current state; the [original roadmap](../plan.md)
+supplies detailed feature descriptions.
 
 Use [the symbol ledger](../plans/inventory/ruby_port_inventory.tsv) for individual
 parity decisions. Its initial `missing` rows are unaudited discovery results.
@@ -53,3 +55,16 @@ nearest upstream specs, add characterization tests, then implement the behavior.
 Use the [entrypoint's definition of done](../AGENTS.md#definition-of-done) and
 commit guidance. Update inventory evidence and refresh the plan before committing.
 If the plan is split, follow its links to the active area and next phase.
+
+## Reset notes
+
+Current progress and the active feature link live only in the parity plan; this
+checklist does not duplicate its task status. Completed Reference fixes are
+already committed. Historical audit tables can show old failures: rerun the
+committed probes for current observations. Outputs and failing logs under `temp/`
+are scratch data, not the current baseline.
+
+Use the locked local Ameba through `make lint`. Keep the regex inventory policy
+and reference submodule pins unchanged during routine feature work. Native
+reconciliation's zero-Ruby-facts result remains unusable as completion evidence;
+see the main plan's separate parity-signoff limitations.
