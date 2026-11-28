@@ -2,18 +2,22 @@
 
 ## Where we are
 
-- **Current focus:** establish resumable scaffolding and an honest, pinned
-  inventory baseline; behavior mapping has not been audited.
+- **Current focus:** initial parity audit recorded; restore clean gates and
+  close confirmed behavioral gaps before claiming completed port features.
 - **Next up:**
-  1. Restore a clean local toolchain baseline: resolve pinned Ameba compatibility
-     and the existing lint findings, then rerun all gates.
-  2. Audit grammar frontend parity against upstream tests; map existing Crystal
-     implementations to inventory rows before scheduling missing behavior.
-  3. Audit state analysis, runtime/codegen, and CLI/reporting in that order.
+  1. Resolve pinned Ameba/compiler compatibility and existing lint findings.
+  2. Add upstream bitmap characterization specs and restore ascending output
+     order without losing the Crystal representation's semantics.
+  3. Add `Grammar::Type` equality specs and implement upstream value equality.
+  4. Audit the remaining grammar frontend, then state analysis, runtime/codegen,
+     and CLI/reporting; map existing behavior before planning implementations.
+  5. Repair native Ruby discovery/reconciliation coverage before a parser migration.
 - **Status by area:**
   - Scaffolding: resume checklist, entrypoint, canonical inventory gates installed.
-  - Grammar frontend: Crystal code/specs exist; symbol parity unaudited.
-  - State analysis: LALR/IELR and counterexample specs exist; parity unaudited.
+  - Grammar frontend: counter, precedence, reference, and type fragments audited
+    as partial; confirmed Type equality gap. Remaining frontend unaudited.
+  - State analysis: bitmap/digraph fragments audited as partial; confirmed bitmap
+    ordering gap. LALR/IELR and counterexample behavior remain unaudited.
   - Runtime/codegen: implementation and specs exist; parity unaudited.
   - CLI/reporters: option and reporter specs exist; parity unaudited.
 - **Scoping notes / gotchas:**
@@ -21,12 +25,15 @@
     (`b5eba1e35c19ad0911b486fe31acf16f4217b7da`) under `lrama/`.
   - Regex discovery covers the complete reference checkout, including Ruby code
     in docs/examples. It does not capture every grammar/template behavior.
-  - All 1,059 declaration and 201 test rows begin `missing`: this means
-    unaudited, not an assertion that the existing Crystal implementation is absent.
-    Do not use these counts as a completion percentage.
+  - Ledger: 32 `partial` rows across six audited source files, 1,027 unaudited
+    `missing` rows. All 201 generated test rows remain unaudited. These are not
+    completion percentages. Evidence: [initial audit](parity/initial-audit.md).
+  - Native candidate audit drops 109 Ruby `interface` declarations; cached
+    Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
+    133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last commit before scaffolding:** `4a016a8`
-  (`chore(release): bump version to 0.2.0`).
+- **Last completed commit:** `93bcee7` (resumable scaffolding). The initial
+  audit and its ledger decisions are recorded with this plan update.
 - **Gates (2026-11-27):** formatting passes; `ameba src spec` reports 14 existing
   findings in counterexamples, diagram, grammar parser, user code, and runtime
   parser. `make inventory` passes (1,059 declarations, 201 tests; backend regex).
@@ -34,13 +41,20 @@
   fails on Crystal 1.22.3: `Crystal::Lexer#next_string_array_token` is unavailable.
   `make test` passes (81 examples). `make build` is blocked by a shard cache
   fetch permission error (`FETCH_HEAD`); direct CLI compilation is checked
-  separately and passes.
+  separately and passes. Native vocabulary audit fails (109 dropped interface
+  declarations); structural reconciliation is unusable (zero Ruby definitions).
+  Adversarial signoff fails: upstream Bundler lacks `memory_profiler`; dependency
+  resolution cannot reach rubygems.org. Its completion stage reports zero analyzed
+  items and is rejected as evidence. Strict file-reference gates pass, and a
+  deliberate stale-reference probe is correctly rejected.
 
 ## Phase 1 — Restore gates and audit the existing port
 
 - [ ] Resolve the pinned Ameba/compiler mismatch without weakening lint policy.
 - [ ] Fix existing lint findings and establish passing build/spec gates.
-- [ ] Map grammar frontend behavior to upstream tests and ledger evidence.
+- [ ] Restore bitmap conversion/ordering parity with upstream characterization.
+- [ ] Implement Grammar::Type value equality with regression specs.
+- [ ] Map remaining grammar frontend behavior to upstream tests and ledger evidence.
 - [ ] Map state construction/conflict analysis behavior and evidence.
 - [ ] Map runtime/code generation and characterize Crystal-specific behavior.
 - [ ] Map CLI/reporters/diagnostics and identify concrete remaining gaps.
@@ -49,6 +63,14 @@ The [original roadmap](../plan.md) retains detailed feature descriptions and
 source-module references. It is background, not a second current-status ledger.
 Break audited gaps into feature-sized next steps here; do not infer completion
 from the roadmap or matching filenames.
+
+## Audit evidence
+
+[Initial audit](parity/initial-audit.md) records six inspected modules,
+reproducible paired Ruby/Crystal probes, confirmed differences, and rejected
+native reconciliation output. The audit is tracking work, not a completed
+behavioral feature; no feature is marked complete while gates fail.
+The [entrypoint](../AGENTS.md) defines repository gates and feature completion.
 
 ## Inventory policy
 

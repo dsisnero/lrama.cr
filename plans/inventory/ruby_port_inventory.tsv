@@ -42,12 +42,12 @@ doc/development/compressed_state_table/parser.rb::method::yypgoto	method	missing
 doc/development/compressed_state_table/parser.rb::method::yyr1	method	missing	-	auto-generated
 doc/development/compressed_state_table/parser.rb::method::yyr2	method	missing	-	auto-generated
 doc/development/compressed_state_table/parser.rb::method::yytable	method	missing	-	auto-generated
-lib/lrama/bitmap.rb::func::Bitmap.from_array	func	missing	-	auto-generated
-lib/lrama/bitmap.rb::func::from_integer	func	missing	-	auto-generated
-lib/lrama/bitmap.rb::func::to_array	func	missing	-	auto-generated
-lib/lrama/bitmap.rb::func::to_bool_array	func	missing	-	auto-generated
-lib/lrama/bitmap.rb::module::Bitmap	module	missing	-	auto-generated
-lib/lrama/bitmap.rb::module::Lrama	module	missing	-	auto-generated
+lib/lrama/bitmap.rb::func::Bitmap.from_array	func	partial	src/lrama/bitmap.cr	Set(Int32) replaces integer bitset; to_array preserves insertion order instead of upstream ascending order; no direct bitmap specs; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/bitmap.rb::func::from_integer	func	partial	src/lrama/bitmap.cr	Set(Int32) replaces integer bitset; to_array preserves insertion order instead of upstream ascending order; no direct bitmap specs; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/bitmap.rb::func::to_array	func	partial	src/lrama/bitmap.cr	Set(Int32) replaces integer bitset; to_array preserves insertion order instead of upstream ascending order; no direct bitmap specs; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/bitmap.rb::func::to_bool_array	func	partial	src/lrama/bitmap.cr	Set(Int32) replaces integer bitset; to_array preserves insertion order instead of upstream ascending order; no direct bitmap specs; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/bitmap.rb::module::Bitmap	module	partial	src/lrama/bitmap.cr	Set(Int32) replaces integer bitset; to_array preserves insertion order instead of upstream ascending order; no direct bitmap specs; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/bitmap.rb::module::Lrama	module	partial	src/lrama/bitmap.cr	Set(Int32) replaces integer bitset; to_array preserves insertion order instead of upstream ascending order; no direct bitmap specs; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
 lib/lrama/command.rb::class::Command	class	missing	-	auto-generated
 lib/lrama/command.rb::const::LRAMA_LIB	const	missing	-	auto-generated
 lib/lrama/command.rb::const::STDLIB_FILE_PATH	const	missing	-	auto-generated
@@ -167,11 +167,11 @@ lib/lrama/diagram.rb::method::render	method	missing	-	auto-generated
 lib/lrama/diagram.rb::method::template_dir	method	missing	-	auto-generated
 lib/lrama/diagram.rb::method::template_file	method	missing	-	auto-generated
 lib/lrama/diagram.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/digraph.rb::class::Digraph	class	missing	-	auto-generated
-lib/lrama/digraph.rb::method::Digraph.initialize	method	missing	-	auto-generated
-lib/lrama/digraph.rb::method::Lrama.compute	method	missing	-	auto-generated
-lib/lrama/digraph.rb::method::traverse	method	missing	-	auto-generated
-lib/lrama/digraph.rb::module::Lrama	module	missing	-	auto-generated
+lib/lrama/digraph.rb::class::Digraph	class	partial	src/lrama/digraph.cr	SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/digraph.rb::method::Digraph.initialize	method	partial	src/lrama/digraph.cr	SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/digraph.rb::method::Lrama.compute	method	partial	src/lrama/digraph.cr	SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/digraph.rb::method::traverse	method	partial	src/lrama/digraph.cr	SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/digraph.rb::module::Lrama	module	partial	src/lrama/digraph.cr	SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
 lib/lrama/erb.rb::class::ERB	class	missing	-	auto-generated
 lib/lrama/erb.rb::func::ERB.render	func	missing	-	auto-generated
 lib/lrama/erb.rb::method::Lrama.initialize	method	missing	-	auto-generated
@@ -279,11 +279,11 @@ lib/lrama/grammar/code/rule_action.rb::method::raise_tag_not_found_error	method	
 lib/lrama/grammar/code/rule_action.rb::method::rhs	method	missing	-	auto-generated
 lib/lrama/grammar/code/rule_action.rb::method::union_not_defined?	method	missing	-	auto-generated
 lib/lrama/grammar/code/rule_action.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/counter.rb::class::Counter	class	missing	-	auto-generated
-lib/lrama/grammar/counter.rb::class::Grammar	class	missing	-	auto-generated
-lib/lrama/grammar/counter.rb::method::Counter.initialize	method	missing	-	auto-generated
-lib/lrama/grammar/counter.rb::method::Grammar.increment	method	missing	-	auto-generated
-lib/lrama/grammar/counter.rb::module::Lrama	module	missing	-	auto-generated
+lib/lrama/grammar/counter.rb::class::Counter	class	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Increment probe agrees for 3 and 4; Crystal Int32 differs from Ruby arbitrary-precision Integer; boundary behavior unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/counter.rb::class::Grammar	class	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Increment probe agrees for 3 and 4; Crystal Int32 differs from Ruby arbitrary-precision Integer; boundary behavior unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/counter.rb::method::Counter.initialize	method	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Increment probe agrees for 3 and 4; Crystal Int32 differs from Ruby arbitrary-precision Integer; boundary behavior unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/counter.rb::method::Grammar.increment	method	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Increment probe agrees for 3 and 4; Crystal Int32 differs from Ruby arbitrary-precision Integer; boundary behavior unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/counter.rb::module::Lrama	module	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Increment probe agrees for 3 and 4; Crystal Int32 differs from Ruby arbitrary-precision Integer; boundary behavior unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
 lib/lrama/grammar/destructor.rb::class::Destructor	class	missing	-	auto-generated
 lib/lrama/grammar/destructor.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/destructor.rb::method::Destructor.initialize	method	missing	-	auto-generated
@@ -333,22 +333,22 @@ lib/lrama/grammar/percent_code.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::class::PercentCode	class	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::method::PercentCode.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::class::Grammar	class	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::class::Precedence	class	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::method::Grammar.mark_used_by_lalr	method	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_ielr	method	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::method::used_by?	method	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::method::used_by_ielr?	method	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::method::used_by_lalr?	method	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::module::Lrama	module	missing	-	auto-generated
+lib/lrama/grammar/precedence.rb::class::Grammar	class	partial	src/lrama/grammar/precedence.cr,spec/reporter_precedences_spec.cr	Comparable and usage tracking present; eager arrays versus upstream lazy nil; direct comparison and usage contracts unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/precedence.rb::class::Precedence	class	partial	src/lrama/grammar/precedence.cr,spec/reporter_precedences_spec.cr	Comparable and usage tracking present; eager arrays versus upstream lazy nil; direct comparison and usage contracts unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/precedence.rb::method::Grammar.mark_used_by_lalr	method	partial	src/lrama/grammar/precedence.cr,spec/reporter_precedences_spec.cr	Comparable and usage tracking present; eager arrays versus upstream lazy nil; direct comparison and usage contracts unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_ielr	method	partial	src/lrama/grammar/precedence.cr,spec/reporter_precedences_spec.cr	Comparable and usage tracking present; eager arrays versus upstream lazy nil; direct comparison and usage contracts unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/precedence.rb::method::used_by?	method	partial	src/lrama/grammar/precedence.cr,spec/reporter_precedences_spec.cr	Comparable and usage tracking present; eager arrays versus upstream lazy nil; direct comparison and usage contracts unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/precedence.rb::method::used_by_ielr?	method	partial	src/lrama/grammar/precedence.cr,spec/reporter_precedences_spec.cr	Comparable and usage tracking present; eager arrays versus upstream lazy nil; direct comparison and usage contracts unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/precedence.rb::method::used_by_lalr?	method	partial	src/lrama/grammar/precedence.cr,spec/reporter_precedences_spec.cr	Comparable and usage tracking present; eager arrays versus upstream lazy nil; direct comparison and usage contracts unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/precedence.rb::module::Lrama	module	partial	src/lrama/grammar/precedence.cr,spec/reporter_precedences_spec.cr	Comparable and usage tracking present; eager arrays versus upstream lazy nil; direct comparison and usage contracts unaudited; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
 lib/lrama/grammar/printer.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::class::Printer	class	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::method::Printer.translated_code	method	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/reference.rb::class::Grammar	class	missing	-	auto-generated
-lib/lrama/grammar/reference.rb::class::Reference	class	missing	-	auto-generated
-lib/lrama/grammar/reference.rb::method::Reference.value	method	missing	-	auto-generated
-lib/lrama/grammar/reference.rb::module::Lrama	module	missing	-	auto-generated
+lib/lrama/grammar/reference.rb::class::Grammar	class	partial	src/lrama/grammar/reference.cr,spec/lexer/token/user_code_spec.cr	Ruby Struct replaced by Crystal struct; value accessor present; mutation/copy behavior not established; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/reference.rb::class::Reference	class	partial	src/lrama/grammar/reference.cr,spec/lexer/token/user_code_spec.cr	Ruby Struct replaced by Crystal struct; value accessor present; mutation/copy behavior not established; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/reference.rb::method::Reference.value	method	partial	src/lrama/grammar/reference.cr,spec/lexer/token/user_code_spec.cr	Ruby Struct replaced by Crystal struct; value accessor present; mutation/copy behavior not established; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/reference.rb::module::Lrama	module	partial	src/lrama/grammar/reference.cr,spec/lexer/token/user_code_spec.cr	Ruby Struct replaced by Crystal struct; value accessor present; mutation/copy behavior not established; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
 lib/lrama/grammar/rule.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/rule.rb::class::Rule	class	missing	-	auto-generated
 lib/lrama/grammar/rule.rb::method::Grammar.display_name	method	missing	-	auto-generated
@@ -427,10 +427,10 @@ lib/lrama/grammar/symbols/resolver.rb::method::validate_alias_name_uniqueness!	m
 lib/lrama/grammar/symbols/resolver.rb::method::validate_number_uniqueness!	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::validate_symbols!	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/type.rb::class::Grammar	class	missing	-	auto-generated
-lib/lrama/grammar/type.rb::class::Type	class	missing	-	auto-generated
-lib/lrama/grammar/type.rb::method::Type.initialize	method	missing	-	auto-generated
-lib/lrama/grammar/type.rb::module::Lrama	module	missing	-	auto-generated
+lib/lrama/grammar/type.rb::class::Grammar	class	partial	src/lrama/grammar/type.cr	Constructor and getters present; upstream value equality absent (paired probe true in Ruby and false in Crystal); == absent from regex inventory; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/type.rb::class::Type	class	partial	src/lrama/grammar/type.cr	Constructor and getters present; upstream value equality absent (paired probe true in Ruby and false in Crystal); == absent from regex inventory; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/type.rb::method::Type.initialize	method	partial	src/lrama/grammar/type.cr	Constructor and getters present; upstream value equality absent (paired probe true in Ruby and false in Crystal); == absent from regex inventory; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/grammar/type.rb::module::Lrama	module	partial	src/lrama/grammar/type.cr	Constructor and getters present; upstream value equality absent (paired probe true in Ruby and false in Crystal); == absent from regex inventory; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
 lib/lrama/grammar/union.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/union.rb::class::Union	class	missing	-	auto-generated
 lib/lrama/grammar/union.rb::method::Grammar.braces_less_code	method	missing	-	auto-generated
