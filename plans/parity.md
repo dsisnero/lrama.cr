@@ -2,18 +2,20 @@
 
 ## Where we are
 
-- **Current focus:** bitmap conversion/ordering behavior restored with the
-  documented native representation; Grammar::Type value equality is next.
+- **Current focus:** Grammar::Type equality restored and characterized; next
+  audit the remaining grammar declaration objects against upstream contracts.
 - **Next up:**
-  1. Add `Grammar::Type` equality specs and implement upstream value equality.
-  2. Audit the remaining grammar frontend, then state analysis, runtime/codegen,
-     and CLI/reporting; map existing behavior before planning implementations.
+  1. Audit precedence usage tracking, reference semantics, and counter bounds;
+     map existing declarations and tests before implementing further gaps.
+  2. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
+     and CLI/reporting.
   3. Repair native Ruby discovery/reconciliation coverage before a parser migration.
 - **Status by area:**
   - Tooling: resume checklist and inventory gates installed; Ameba 1.7.0 is
     built locally by `make lint`, with all findings resolved.
-  - Grammar frontend: counter, precedence, reference, and type fragments audited
-    as partial; confirmed Type equality gap. Remaining frontend unaudited.
+  - Grammar frontend: Type constructor/getters/equality characterized; its four
+    declaration rows are ported. Counter, precedence, and reference fragments
+    remain partial; remaining frontend unaudited.
   - State analysis: bitmap conversion cases and ordering fixed; its six rows
     document the intentional Set representation. Digraph remains partial;
     LALR/IELR and counterexample behavior remain unaudited.
@@ -25,22 +27,23 @@
     (`b5eba1e35c19ad0911b486fe31acf16f4217b7da`) under `lrama/`.
   - Regex discovery covers the complete reference checkout, including Ruby code
     in docs/examples. It does not capture every grammar/template behavior.
-  - Ledger: 32 `partial`, six `intentional_divergence`, and 1,021 unaudited
+  - Ledger: four `ported`, 28 `partial`, six `intentional_divergence`, and 1,021
     `missing` declaration rows. The generated test snapshot retains 201 baseline
-    rows; four bitmap cases now have Crystal equivalents. Counts are not completion
-    percentages. Earlier evidence: [initial audit](parity/initial-audit.md).
+    rows; four bitmap cases have Crystal equivalents, and Type has eight
+    characterization specs. Counts are not completion percentages. Earlier
+    evidence: [initial audit](parity/initial-audit.md).
   - Native candidate audit drops 109 Ruby `interface` declarations; cached
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last completed commit:** this plan refresh accompanies bitmap parity;
-  the prior checkpoint is `f9bdd38` (quality-gate restoration).
-- **Gates (2026-11-27):** `make install`, `make lint` (134 files, zero findings),
-  `make test` (98 examples), and `make build` pass on Crystal 1.22.3.
+- **Last completed commit:** this plan refresh accompanies Type equality;
+  the prior checkpoint is `61d0eba` (bitmap conversion parity).
+- **Gates (2026-11-28):** `make install`, `make lint` (135 files, zero findings),
+  `make test` (106 examples), and `make build` pass on Crystal 1.22.3.
   `make inventory` passes (1,059 declarations, 201 tests; regex backend).
-  Eight bitmap specs pass; all five original Ruby bitmap/reporter examples pass
-  independently. `make spec-logos` passes (98 frontend specs and generated lexer
-  contracts). The combined report matches the pinned Ruby output byte for byte.
+  Eight Type specs and 12 pinned Ruby characterizations pass. `make spec-logos`
+  passes (106 frontend specs and generated lexer contracts). Previous bitmap
+  report provenance and upstream examples remain recorded below.
 - **Separate parity-signoff limitations:** native vocabulary audit previously
   dropped 109 interface declarations; cached structural reconciliation emitted
   zero Ruby definitions. Upstream adversarial signoff remains unverified due to
@@ -52,7 +55,7 @@
 - [x] Resolve the pinned Ameba/compiler mismatch without weakening lint policy.
 - [x] Fix existing lint findings and establish passing build/spec gates.
 - [x] Restore bitmap conversion/ordering parity with upstream characterization.
-- [ ] Implement Grammar::Type value equality with regression specs.
+- [x] Implement Grammar::Type value equality with regression specs.
 - [ ] Map remaining grammar frontend behavior to upstream tests and ledger evidence.
 - [ ] Map state construction/conflict analysis behavior and evidence.
 - [ ] Map runtime/code generation and characterize Crystal-specific behavior.
@@ -116,6 +119,22 @@ from the repo root:
 ruby -I lrama/lib -r lrama/bitmap -r rspec/autorun \
   -e 'load "lrama/spec/lrama/bitmap_spec.rb"'
 ```
+
+## Grammar::Type equality update
+
+- Equality now requires the same runtime class and equal `id` and `tag` tokens,
+  matching pinned `lrama/lib/lrama/grammar/type.rb`. Token equality ignores source
+  locations and preserves token-class distinctions.
+- Eight specs in `spec/grammar_type_spec.cr` characterize constructor/getters,
+  separate values, locations, differing ids/tags, token classes, subclasses,
+  unrelated values, and the parsed declaration array assertion used upstream.
+- There is no standalone upstream Type spec. Twelve checks run directly against
+  the pinned Ruby classes confirmed the characterization results; they do not
+  substitute for the still-unverified full upstream suite.
+- Four existing declaration rows for this file are ported with code/spec refs.
+  The regex vocabulary omits operator methods, so `==` is verified directly
+  rather than inventing a discovery ID. Namespace rows cover only this fragment.
+- Generated source/test snapshots and parser policy remain unchanged.
 
 ## Audit evidence
 

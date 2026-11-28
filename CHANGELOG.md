@@ -8,6 +8,9 @@ Changes are grouped by release date and category. Only user-facing changes are i
 
 ### Fixed
 
+- Grammar type declarations now compare by runtime class, id, and tag values
+  rather than object identity.
+
 - Bitmap array conversion now returns ascending positions, and constructors
   ignore negative positions to match upstream bit membership.
 
