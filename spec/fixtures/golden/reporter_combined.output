@@ -88,7 +88,7 @@ State 5
 State 6
 
     2 expr: expr • "plus" expr
-    2     | expr "plus" expr •  ["plus", "end of file"]
+    2     | expr "plus" expr •  ["end of file", "plus"]
 
     Conflict on "plus". shift/reduce(expr)
       "plus" comes from state 0 goto by expr

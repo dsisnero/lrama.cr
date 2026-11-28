@@ -61,3 +61,20 @@ printf "SELECT id, name FROM users WHERE age > 18 AND active = 1;\n" | temp/sql_
 Include the grammar file and the Crystal command used. If behavior differs
 from Ruby, note the Ruby version and provide any `.output` report for
 comparison.
+
+## Bitmap representation
+
+`Lrama::Bitmap::Bitmap` remains a `Set(Int32)` rather than Ruby's integer bitset.
+Use `from_integer` and `from_array` with bit positions, and pass the resulting
+set to `to_array` or `to_bool_array`. Raw Ruby integer bitmap arguments are not
+accepted, and positions are limited to Int32 rather than arbitrary-size Integers.
+
+The constructors ignore negative positions, matching Ruby's `1 << negative`
+behavior. `to_array` returns ascending positions in a fresh array without
+mutating set storage. Boolean conversion returns exactly the requested size,
+ignores higher positions, and rejects negative sizes with `ArgumentError`.
+
+The four examples in pinned upstream `lrama/spec/lrama/bitmap_spec.rb` are
+covered by `spec/bitmap_spec.cr`, with integer bitsets expressed as native sets.
+Additional cases cover negatives, duplicates, positions above one machine word,
+set algebra, bounds, and mutation isolation.

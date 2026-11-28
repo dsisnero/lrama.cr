@@ -8,6 +8,9 @@ Changes are grouped by release date and category. Only user-facing changes are i
 
 ### Fixed
 
+- Bitmap array conversion now returns ascending positions, and constructors
+  ignore negative positions to match upstream bit membership.
+
 - Logos grammar lexing now shares its cursor with direct token reads and resumes
   correctly after Unicode user code and comments.
 - Logos-generated lexers preserve grammar rule precedence for equal-length

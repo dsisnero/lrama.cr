@@ -1,0 +1,64 @@
+require "./spec_helper"
+
+# Ported from ruby/lrama spec/lrama/bitmap_spec.rb at b5eba1e.
+# Expected integer bitsets are expressed as their native Set(Int32) equivalents.
+describe Lrama::Bitmap do
+  it "converts arrays into native bitmaps with the upstream bit membership" do
+    Lrama::Bitmap.from_array([] of Int32).should eq(Set(Int32).new)
+    Lrama::Bitmap.from_array([0]).should eq(Set{0})
+    Lrama::Bitmap.from_array([1]).should eq(Set{1})
+    Lrama::Bitmap.from_array([2, 3]).should eq(Set{2, 3})
+    Lrama::Bitmap.from_array([6, 4]).should eq(Set{4, 6})
+  end
+
+  it "converts each integer position into a singleton bitmap" do
+    (0..6).each do |position|
+      Lrama::Bitmap.from_integer(position).should eq(Set{position})
+    end
+  end
+
+  it "converts bitmaps into ascending arrays" do
+    Lrama::Bitmap.to_array(Set(Int32).new).should eq([] of Int32)
+    Lrama::Bitmap.to_array(Set{0}).should eq([0])
+    Lrama::Bitmap.to_array(Set{1}).should eq([1])
+    Lrama::Bitmap.to_array(Set{2, 3}).should eq([2, 3])
+    Lrama::Bitmap.to_array(Set{6, 4}).should eq([4, 6])
+  end
+
+  it "converts bitmaps into the upstream boolean array cases" do
+    Lrama::Bitmap.to_bool_array(Set(Int32).new, 1).should eq([false])
+    Lrama::Bitmap.to_bool_array(Set{0}, 1).should eq([true])
+    Lrama::Bitmap.to_bool_array(Set{0}, 2).should eq([true, false])
+    Lrama::Bitmap.to_bool_array(Set{1}, 2).should eq([false, true])
+    Lrama::Bitmap.to_bool_array(Set{2, 3}, 4).should eq([false, false, true, true])
+    Lrama::Bitmap.to_bool_array(Set{2, 3}, 7).should eq([false, false, true, true, false, false, false])
+    Lrama::Bitmap.to_bool_array(Set{6, 4}, 7).should eq([false, false, false, false, true, false, true])
+  end
+
+  it "ignores negative positions as Ruby left shifts do" do
+    Lrama::Bitmap.from_integer(-1).should eq(Set(Int32).new)
+    Lrama::Bitmap.from_integer(Int32::MIN).should eq(Set(Int32).new)
+    Lrama::Bitmap.from_array([-4, 3, -1, 1]).should eq(Set{1, 3})
+  end
+
+  it "deduplicates and sorts positions beyond a machine-word bitmap" do
+    bitmap = Lrama::Bitmap.from_array([1000, 64, 6, 4, 6])
+    Lrama::Bitmap.to_array(bitmap).should eq([4, 6, 64, 1000])
+    Lrama::Bitmap.to_array(bitmap | Set{5, 4}).should eq([4, 5, 6, 64, 1000])
+    Lrama::Bitmap.to_array(bitmap & Set{64, 4}).should eq([4, 64])
+  end
+
+  it "does not mutate bitmap storage when ordering or returning an array" do
+    bitmap = Set{6, 4}
+    values = Lrama::Bitmap.to_array(bitmap)
+    values << 9
+    bitmap.to_a.should eq([6, 4])
+    Lrama::Bitmap.to_array(bitmap).should eq([4, 6])
+  end
+
+  it "honors boolean array bounds" do
+    Lrama::Bitmap.to_bool_array(Set{0, 3, 1000}, 2).should eq([true, false])
+    Lrama::Bitmap.to_bool_array(Set{0}, 0).should eq([] of Bool)
+    expect_raises(ArgumentError) { Lrama::Bitmap.to_bool_array(Set{0}, -1) }
+  end
+end

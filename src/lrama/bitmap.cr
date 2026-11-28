@@ -1,22 +1,30 @@
 require "set"
 
 module Lrama
+  # Native set representation of upstream integer bitsets. Constructor inputs
+  # are bit positions, and array conversions follow ascending bit order.
   module Bitmap
     alias Bitmap = Set(Int32)
 
-    def self.from_integer(number : Int32)
+    # Negative shifts of Ruby's singleton bit produce an empty bitmap.
+    def self.from_integer(number : Int32) : Bitmap
+      return Bitmap.new if number < 0
       Set{number}
     end
 
-    def self.from_array(numbers : Array(Int32))
-      numbers.to_set
+    def self.from_array(numbers : Array(Int32)) : Bitmap
+      bitmap = Bitmap.new
+      numbers.each do |number|
+        bitmap << number if number >= 0
+      end
+      bitmap
     end
 
-    def self.to_array(bitmap : Bitmap)
-      bitmap.to_a
+    def self.to_array(bitmap : Bitmap) : Array(Int32)
+      bitmap.to_a.sort!
     end
 
-    def self.to_bool_array(bitmap : Bitmap, size : Int32)
+    def self.to_bool_array(bitmap : Bitmap, size : Int32) : Array(Bool)
       Array.new(size) { |index| bitmap.includes?(index) }
     end
   end

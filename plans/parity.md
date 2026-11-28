@@ -2,22 +2,21 @@
 
 ## Where we are
 
-- **Current focus:** Logos integration and local quality gates validated;
-  bitmap conversion/ordering parity is the next behavioral feature.
+- **Current focus:** bitmap conversion/ordering behavior restored with the
+  documented native representation; Grammar::Type value equality is next.
 - **Next up:**
-  1. Add upstream bitmap characterization specs and restore ascending output
-     order without losing the Crystal representation's semantics.
-  2. Add `Grammar::Type` equality specs and implement upstream value equality.
-  3. Audit the remaining grammar frontend, then state analysis, runtime/codegen,
+  1. Add `Grammar::Type` equality specs and implement upstream value equality.
+  2. Audit the remaining grammar frontend, then state analysis, runtime/codegen,
      and CLI/reporting; map existing behavior before planning implementations.
-  4. Repair native Ruby discovery/reconciliation coverage before a parser migration.
+  3. Repair native Ruby discovery/reconciliation coverage before a parser migration.
 - **Status by area:**
   - Tooling: resume checklist and inventory gates installed; Ameba 1.7.0 is
     built locally by `make lint`, with all findings resolved.
   - Grammar frontend: counter, precedence, reference, and type fragments audited
     as partial; confirmed Type equality gap. Remaining frontend unaudited.
-  - State analysis: bitmap/digraph fragments audited as partial; confirmed bitmap
-    ordering gap. LALR/IELR and counterexample behavior remain unaudited.
+  - State analysis: bitmap conversion cases and ordering fixed; its six rows
+    document the intentional Set representation. Digraph remains partial;
+    LALR/IELR and counterexample behavior remain unaudited.
   - Runtime/codegen: Logos-generated lexers now explicitly preserve rule order
     and reject unsupported states; broader runtime/codegen parity unaudited.
   - CLI/reporters: option and reporter specs exist; parity unaudited.
@@ -26,20 +25,22 @@
     (`b5eba1e35c19ad0911b486fe31acf16f4217b7da`) under `lrama/`.
   - Regex discovery covers the complete reference checkout, including Ruby code
     in docs/examples. It does not capture every grammar/template behavior.
-  - Ledger: 38 `partial` rows across seven inspected source files, 1,021 unaudited
-    `missing` rows. All 201 generated test rows remain unaudited. These are not
-    completion percentages. Evidence: [initial audit](parity/initial-audit.md).
+  - Ledger: 32 `partial`, six `intentional_divergence`, and 1,021 unaudited
+    `missing` declaration rows. The generated test snapshot retains 201 baseline
+    rows; four bitmap cases now have Crystal equivalents. Counts are not completion
+    percentages. Earlier evidence: [initial audit](parity/initial-audit.md).
   - Native candidate audit drops 109 Ruby `interface` declarations; cached
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last completed commit:** this plan refresh accompanies quality-gate
-  restoration; the prior checkpoint is `c7aac03` (Logos integration).
-- **Gates (2026-11-27):** `make install`, `make lint` (133 files, zero findings),
-  `make test` (90 examples), and `make build` pass on Crystal 1.22.3.
+- **Last completed commit:** this plan refresh accompanies bitmap parity;
+  the prior checkpoint is `f9bdd38` (quality-gate restoration).
+- **Gates (2026-11-27):** `make install`, `make lint` (134 files, zero findings),
+  `make test` (98 examples), and `make build` pass on Crystal 1.22.3.
   `make inventory` passes (1,059 declarations, 201 tests; regex backend).
-  The updated recovery contracts pass before and after refactoring.
-  `make spec-logos` passes (90 frontend specs plus generated backend contracts).
+  Eight bitmap specs pass; all five original Ruby bitmap/reporter examples pass
+  independently. `make spec-logos` passes (98 frontend specs and generated lexer
+  contracts). The combined report matches the pinned Ruby output byte for byte.
 - **Separate parity-signoff limitations:** native vocabulary audit previously
   dropped 109 interface declarations; cached structural reconciliation emitted
   zero Ruby definitions. Upstream adversarial signoff remains unverified due to
@@ -50,7 +51,7 @@
 
 - [x] Resolve the pinned Ameba/compiler mismatch without weakening lint policy.
 - [x] Fix existing lint findings and establish passing build/spec gates.
-- [ ] Restore bitmap conversion/ordering parity with upstream characterization.
+- [x] Restore bitmap conversion/ordering parity with upstream characterization.
 - [ ] Implement Grammar::Type value equality with regression specs.
 - [ ] Map remaining grammar frontend behavior to upstream tests and ledger evidence.
 - [ ] Map state construction/conflict analysis behavior and evidence.
@@ -92,6 +93,30 @@ from the roadmap or matching filenames.
 - This tooling/refactor task leaves curated ledger statuses unchanged. It does
   not close an upstream behavioral parity feature.
 
+## Bitmap conversion update
+
+- All four upstream bitmap examples have Crystal equivalents in
+  `spec/bitmap_spec.cr`. Eight specs cover those cases plus negatives, duplicate
+  and high positions, set algebra, array bounds, and mutation isolation.
+- Constructors ignore negative bit positions, matching Ruby singleton shifts;
+  `to_array` sorts a fresh array without mutating the stored set.
+- The combined reporter golden changes one lookahead order. The updated entire
+  report matches the pinned Ruby implementation byte for byte for the same grammar
+  and reporting options; the previous golden preserved insertion order.
+- The six bitmap declaration rows are `intentional_divergence`: Set(Int32)
+  replaces raw integer bitsets, with an Int32 position domain. No claim of
+  interchangeable Ruby/Crystal signatures is made. See
+  [bitmap representation](../docs/migration.md#bitmap-representation).
+- Generated source/test snapshots remain unchanged.
+
+Run the original Ruby tests without the unrelated Bundler development dependencies
+from the repo root:
+
+```bash
+ruby -I lrama/lib -r lrama/bitmap -r rspec/autorun \
+  -e 'load "lrama/spec/lrama/bitmap_spec.rb"'
+```
+
 ## Audit evidence
 
 [Initial audit](parity/initial-audit.md) records six inspected modules,
@@ -114,3 +139,7 @@ not behavioral equivalence. Never regenerate the curated ledger over manual work
 - Crystal parser output and `Lrama::Runtime` replace upstream C-oriented output.
   This is the port's target; behavior differences still require characterization
   tests and explicit evidence before marking individual symbols complete.
+
+- Bitmap storage intentionally uses `Set(Int32)` rather than Ruby Integer;
+  constructors and conversion behavior are characterized over native bitmaps.
+  Raw integer bitmap arguments and arbitrary-size position values are not exposed.
