@@ -1,6 +1,6 @@
 # Alys macOS compatibility patch
 
-- Upstream: https://git.sr.ht/~refi64/alys, v0.2.0,
+- Upstream: [refi64/alys](https://git.sr.ht/~refi64/alys), v0.2.0,
   `bfe5e12783182b2ac72919e117289baade34aea6`.
 - Fork: [dsisnero/alys](https://github.com/dsisnero/alys), branch
   [`codex/macos-compatibility`](https://github.com/dsisnero/alys/tree/codex/macos-compatibility).
@@ -110,3 +110,17 @@ bin/alys_converter temp/lrama-logos-sampled.alys temp/lrama-logos-sampled.json
 The raw traces live under ignored `temp/`; the observations and commands above
 are the durable evidence. An earlier unsampled Logos run was interrupted due
 to profiling overhead and is not used for these counts.
+
+## Imported regex-automata fix
+
+The profile observations above describe the old v0.2.1 baseline. The subsequent
+upstream change `05d9cbf` reuses a build-local transition set and removes an
+unordered epsilon closure used only to check emptiness. Ordered closures and
+interned state ownership remain in the builder. Its follow-up `f950388` records
+upstream measurement evidence. lrama now selects
+`f9503880537e50b90b57148f15268c1f90faae39` via tracked `shard.override.yml`.
+
+This is an imported runtime DFA-construction fix, not a local regex-automata patch
+or a claim that all allocation candidates are resolved. The sampled counts above
+must not be presented as post-fix measurements. A fresh host performance comparison
+is separate work; correctness and integration gates validate the dependency update.

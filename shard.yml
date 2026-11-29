@@ -13,6 +13,8 @@ dependencies:
     github: dsisnero/logos
   codespan:
     github: dsisnero/codespan
+    # Newer c5006bf requires undeclared uniwidth; retain the passing revision.
+    commit: e6f6b831e4db37ddc175bcbe52f0b9420f72c93a
 
 development_dependencies:
   alys:

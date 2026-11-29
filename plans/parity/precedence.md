@@ -4,13 +4,12 @@
 
 - **Status:** complete; lazy readers, append behavior, and content-based
   predicates match the pinned Ruby implementation.
-- **Implementation checkpoint:** the precedence usage feature commit containing
-  this plan, the source/spec changes, and ledger update follows `07e73c0`.
+- **Implementation checkpoint:** `650ed4e` (precedence usage tracking).
 - **Validation:** all five precedence specs pass, including regressions first
   observed failing on eager readers and stale predicates. The paired probes now
   agree on usage; metadata setters and Counter overflow still differ.
-- **Next feature:** characterize metadata writers and optional constructors,
-  including comparisons with omitted fields, before changing their typed API.
+- **Next feature:** [metadata and constructors](precedence-metadata.md), with
+  concrete Ruby observations, first red tests, and nullable consumer guidance.
 
 The [main plan](../parity.md) owns overall order and current gate results.
 
@@ -38,8 +37,9 @@ Its table is historical at `8246457`; its Reference findings were fixed later.
 
 ## Regression coverage
 
-Implemented in `spec/grammar_precedence_spec.cr` using `declaration_precedence` and
-`declaration_conflict`. Assert upstream behavior, not the current counters:
+Implemented in `spec/grammar_precedence_spec.cr` using
+`declaration_precedence` and `declaration_conflict`. Assert upstream behavior,
+not the current counters:
 
 1. Both usage readers are `nil` before their first mark; all predicates are false.
 2. Marking LALR creates only its list, appends the supplied conflict, and returns

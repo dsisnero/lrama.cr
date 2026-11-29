@@ -1,0 +1,7 @@
+# Use the runtime DFA-allocation fix beyond the latest v0.2.1 tag.
+# Logos currently declares a wildcard release dependency; remove this override
+# after a compatible release contains f950388 and the lockfile is refreshed.
+dependencies:
+  regex-automata:
+    github: dsisnero/regex-automata
+    commit: f9503880537e50b90b57148f15268c1f90faae39

@@ -115,9 +115,23 @@ and `spec/`; API documentation uses `src/lrama.cr`. `make clean` removes
 ## Optional Logos lexer backends
 
 The Logos shard is locked to `705b2d2f38f97b0192280d85d2363d6c6a88c43d`, with
-regex-automata 0.2.1 and regex-syntax 0.5.0. Shards resolves these dependencies
-under `lib/`; custom `CRYSTAL_PATH` entries are unnecessary. The Logos dependency
-requires Crystal 1.19.1 or newer.
+regex-automata 0.2.1 plus the allocation fix at
+`f9503880537e50b90b57148f15268c1f90faae39`, and regex-syntax 0.5.0.
+Shards resolves these dependencies under `lib/`; custom `CRYSTAL_PATH` entries
+are unnecessary. The Logos dependency requires Crystal 1.19.1 or newer.
+
+The tracked `shard.override.yml` selects the untagged regex-automata fix because
+Logos' wildcard release constraint otherwise resolves to the older v0.2.1 tag.
+Shards supports this through its
+[dependency override mechanism](https://crystal-lang.org/reference/1.21/man/shards/index.html#fixing-dependency-version-conflicts).
+Keep the override with `shard.lock`; remove it only after a compatible release
+contains the fix and the full gates pass with that release. This changes runtime
+DFA construction, not Crystal compiler/macro allocation.
+
+Codespan stays pinned at `e6f6b831e4db37ddc175bcbe52f0b9420f72c93a`.
+The attempted update to `c5006bf` failed host compilation because its renderer
+requires `uniwidth` but the shard does not declare that runtime dependency.
+Revisit the pin after the upstream dependency metadata is repaired.
 
 The two compile flags select independent integrations:
 

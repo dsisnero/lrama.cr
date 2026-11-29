@@ -5,8 +5,8 @@
 - **Current focus:** precedence usage parity is complete; metadata writers and
   optional constructor behavior are next.
 - **Next up:**
-  1. Characterize and match precedence metadata writers/optional constructors;
-     see [subsequent feature scope](parity/precedence.md#subsequent-features).
+  1. Implement [precedence metadata/constructor parity](parity/precedence-metadata.md).
+     Start with its Ruby observations, first red tests, and nullable consumer list.
   2. Resolve Counter's Int32 overflow and supported integer-domain gap.
   3. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
      and CLI/reporting.
@@ -16,8 +16,9 @@
     built locally by `make lint`, with all findings resolved. Alys is pinned to
     the tested macOS compatibility fork (`f614736`); normal installation and
     real allocation tracing work. The [patch record](../docs/patches/alys-macos.md)
-    also records sampled regex-automata DFA-construction allocation candidates;
-    no regex-automata implementation changes were made.
+    records the old allocation profile and the imported regex-automata fix at
+    `f950388` (tracked shard override). Codespan remains pinned to avoid its
+    undeclared `uniwidth` dependency; see [Development](../docs/development.md).
   - Grammar frontend: Type, Reference, and parameterized action binding have nine
     ported rows. Named-reference numbering is partial with regression coverage.
     Precedence usage now matches lazy readers and direct collection mutation.
@@ -42,16 +43,19 @@
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last implementation checkpoint:** `650ed4e` (precedence usage tracking),
-  pushed to `origin/main`; Reference checkpoint `48630e1` remains complete.
+- **Last implementation checkpoints:** `650ed4e` (precedence usage), `6760494`
+  (working Alys fork/integration). This handoff adds the dependency refresh and
+  the concrete metadata feature plan; the next parity implementation is unstarted.
 - **Gates (2026-11-28):** `make lint` (137 files, zero findings), `make test`
   (129 examples), and `make inventory` pass (1,059 declarations, 201 tests;
   regex backend). No-codegen library compilation and audit-probe lint pass.
   Focused precedence/reporter/IELR/warnings/golden checks pass 16 examples.
   Paired probes agree on usage and Reference behavior; only metadata setters
   and Counter bounds differ. `make spec-logos` passes (129 frontend specs and
-  generated lexer contracts). Earlier `make build` passed. Alys installation
-  and `make spec-alys` pass with the pinned compatibility fork on macOS arm64.
+  generated lexer contracts). `make build`, frozen local dependency installation,
+  and `make spec-alys` pass after importing regex-automata `f950388`, retaining
+  the verified codespan pin, and repairing installed parity-script modes.
+  Alys remains pinned to its working macOS arm64 compatibility fork.
   The fork's unit and recorder/converter integration checks also pass.
   With mise Ruby 4.0.10, upstream RSpec passes 344 examples and the adversarial
   wrapper exits successfully (completion caveat below).
@@ -85,8 +89,7 @@ from the roadmap or matching filenames.
 
 ## Linked plans and evidence
 
-- **Active next feature:** precedence metadata/constructor parity
-  ([scope](parity/precedence.md#subsequent-features)).
+- **Active next feature:** [precedence metadata/constructor parity](parity/precedence-metadata.md).
 - **Complete:** [precedence usage parity](parity/precedence.md).
 - **Next area:** counter bounds, then the remaining grammar frontend audit.
 - [Declaration contract audit](parity/declaration-contracts.md) records confirmed

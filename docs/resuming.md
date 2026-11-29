@@ -65,7 +65,23 @@ Current progress and the active feature link live only in the parity plan; this
 checklist does not duplicate its task status. Completed Reference fixes are
 already committed. Historical audit tables can show old failures: rerun the
 committed probes for current observations. Outputs and failing logs under `temp/`
-are scratch data, not the current baseline.
+are scratch data, not the current baseline. The active metadata feature has not
+been implemented; its linked plan carries the Ruby observations and first red
+tests. Do not redo the completed Alys compatibility patch or precedence usage work.
+
+Keep `shard.override.yml` with the lockfile: it selects the untagged regex-automata
+allocation fix. Codespan is deliberately pinned around an upstream undeclared
+`uniwidth` dependency. Details are in [Development](development.md). If inventory
+fails with `Permission denied` before discovery, check installed helper modes
+against the canonical skill scripts; this session restored executable bits on
+23 byte-identical installed files. Do not mistake that installation fault for a
+Ruby inventory drift failure.
+
+The Alys patch is pushed to its fork; `temp/alys` and profiling traces are
+disposable. Source records live in [the patch note](patches/alys-macos.md).
+The sibling `../shards_issues/regex-automata.1.md` issue note and the separately
+edited `/Users/dominic/.agents/skills/crystal_forge` checkout are outside this
+repository; inspect their state separately if returning to profiling/skill work.
 
 Use the locked local Ameba through `make lint`. Keep the regex inventory policy
 and reference submodule pins unchanged during routine feature work. Native
