@@ -1,5 +1,8 @@
 # Initial parity audit
 
+**Archived b5eba1e baseline evidence.** The current vendor is `6e5d75d`;
+use [the upgrade plan](upstream-upgrade.md) for current contracts and ordering.
+
 Audited 2026-11-27 against `ruby/lrama`
 `b5eba1e35c19ad0911b486fe31acf16f4217b7da` (`v0.7.1-11-gb5eba1e`).
 This audit compares existing code; it does not certify a completed port feature.

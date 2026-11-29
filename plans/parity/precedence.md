@@ -1,5 +1,8 @@
 # Completed feature — precedence usage parity
 
+**Archived b5eba1e baseline evidence.** The current vendor is `6e5d75d`;
+use [the upgrade plan](upstream-upgrade.md) for current contracts and ordering.
+
 ## Where we are
 
 - **Status:** complete; lazy readers, append behavior, and content-based

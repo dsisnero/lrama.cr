@@ -1,8 +1,11 @@
 # Completed feature — precedence metadata and constructors
 
+**Archived b5eba1e baseline evidence.** The current vendor is `6e5d75d`;
+use [the upgrade plan](upstream-upgrade.md) for current contracts and ordering.
+
 ## Where we are
 
-- **Status:** complete within the typed metadata domain; no Counter work started.
+- **Status:** completed for b5eba1e only; current required constructors differ.
 - **Implementation checkpoint:** the metadata feature commit containing this
   plan follows `7f078e4`. Precedence usage remains committed in `650ed4e`.
 - **Implemented:** all five nullable metadata readers/writers, no-argument and

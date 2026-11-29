@@ -1,0 +1,39 @@
+{
+  "baseline": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "matching_keys": 14,
+  "differences": {
+    "binding.resolve_action": {
+      "ruby": "true",
+      "crystal": "false"
+    },
+    "binding.resolve_user_code": {
+      "ruby": "false",
+      "crystal": "true"
+    },
+    "counter.max": {
+      "ruby": "2147483647",
+      "crystal": "OverflowError"
+    },
+    "counter.next": {
+      "ruby": "2147483648",
+      "crystal": null
+    },
+    "precedence.empty_constructor": {
+      "ruby": "ArgumentError",
+      "crystal": "supported"
+    },
+    "precedence.rank_only_constructor": {
+      "ruby": "ArgumentError",
+      "crystal": "supported"
+    },
+    "precedence.s_value_reader": {
+      "ruby": "false",
+      "crystal": "true"
+    },
+    "precedence.s_value_writer": {
+      "ruby": "false",
+      "crystal": "true"
+    }
+  },
+  "interpretation": "Expected current capability/boundary gaps, not a complete behavioral comparison."
+}

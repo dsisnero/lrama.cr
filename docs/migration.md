@@ -92,6 +92,12 @@ hashing. Source token equality uses token class and text rather than location.
 
 ## Precedence metadata
 
+This describes the retained native b5eba1e compatibility surface. The current
+6e5d75d reference instead requires `type:`, `symbol:`, `precedence:`, and
+`lineno:` and has no `s_value`; alignment is the next feature in
+[the upgrade plan](../plans/parity/upstream-upgrade.md). The API below is not a
+claim of current upstream constructor parity.
+
 `Lrama::Grammar::Precedence.new` accepts omitted keyword fields; all five metadata
 members default to nil and have typed writers. The existing five-position
 constructor remains available. Getters now return nullable values, so callers

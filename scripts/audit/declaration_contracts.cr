@@ -1,4 +1,4 @@
-# Native implementation probe; differences are recorded in the parity audit.
+# Native capability/common-contract probe; differences are documented in the upgrade plan.
 require "../../src/lrama"
 text = "%token NUM\n%left '+'\n%%\nexpr: expr '+' expr | NUM ;\n%%\n"
 file = Lrama::Lexer::GrammarFile.new("audit.y", text)
@@ -6,8 +6,10 @@ grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(file)).parse
 grammar.prepare
 precedence = grammar.precedences.first
 puts "precedence.rank_setter=#{precedence.responds_to?(:precedence=)}"
+puts "precedence.s_value_reader=#{precedence.responds_to?(:s_value)}"
+puts "precedence.s_value_writer=#{precedence.responds_to?(:s_value=)}"
 rank = precedence.precedence || raise "Expected a rank in the prepared grammar"
-higher = Lrama::Grammar::Precedence.new(precedence: rank + 1)
+higher = Lrama::Grammar::Precedence.new(type: precedence.type, symbol: precedence.symbol, precedence: rank + 1, lineno: precedence.lineno)
 puts "precedence.order=#{[precedence <=> higher, higher <=> precedence, precedence <=> precedence].inspect}"
 puts "precedence.initial=#{precedence.used_by_lalr.inspect}"
 states = Lrama::States.new(grammar, Lrama::Tracer.new)
@@ -17,27 +19,28 @@ uses = precedence.used_by_lalr
 raise "Expected LALR usage after conflict resolution" unless uses
 uses.clear
 puts "precedence.cleared=#{precedence.used_by_lalr?}"
-empty = Lrama::Grammar::Precedence.new
-puts "precedence.defaults=#{[empty.type, empty.symbol, empty.precedence, empty.s_value, empty.lineno].inspect}"
-partial = Lrama::Grammar::Precedence.new(precedence: 1)
-puts "precedence.partial=#{[partial.type, partial.symbol, partial.precedence, partial.s_value, partial.lineno].inspect}"
-shared = empty
-shared.type = :right
-shared.symbol = precedence.symbol
-shared.precedence = 2
-shared.s_value = "PLUS"
-shared.lineno = 0
-puts "precedence.mutated=#{[empty.type, empty.symbol.same?(precedence.symbol), empty.precedence, empty.s_value, empty.lineno].inspect}"
-puts "precedence.ranks=#{[empty <=> partial, partial <=> empty].inspect}"
-shared.type = nil
-shared.symbol = nil
-shared.precedence = nil
-shared.s_value = nil
-shared.lineno = nil
-puts "precedence.reset=#{[empty.type, empty.symbol, empty.precedence, empty.s_value, empty.lineno].inspect}"
-puts "precedence.omitted_compare=#{[empty <=> Lrama::Grammar::Precedence.new, empty <=> partial, partial <=> empty].inspect}"
 begin
-  puts "precedence.omitted_order=#{empty < partial}"
+  Lrama::Grammar::Precedence.new
+  puts "precedence.empty_constructor=supported"
+rescue ArgumentError
+  puts "precedence.empty_constructor=ArgumentError"
+end
+begin
+  Lrama::Grammar::Precedence.new(precedence: 1)
+  puts "precedence.rank_only_constructor=supported"
+rescue ArgumentError
+  puts "precedence.rank_only_constructor=ArgumentError"
+end
+current = Lrama::Grammar::Precedence.new(type: :left, symbol: precedence.symbol, precedence: 1, lineno: 1)
+shared = current
+shared.type = :right
+shared.precedence = 2
+shared.lineno = 0
+puts "precedence.mutated=#{[current.type, current.precedence, current.lineno].inspect}"
+shared.precedence = nil
+puts "precedence.omitted_compare=#{[current <=> current, current <=> higher, higher <=> current].inspect}"
+begin
+  puts "precedence.omitted_order=#{current < higher}"
 rescue ArgumentError
   puts "precedence.omitted_order=ArgumentError"
 end
@@ -56,6 +59,8 @@ bindings = Lrama::Grammar::Binding.new([parameter] of Lrama::Lexer::Token::Base,
 if resolved = rhs.resolve_user_code(bindings)
   puts "reference.binding=#{resolved.references.first.name}"
 end
+puts "binding.resolve_action=#{rhs.responds_to?(:resolve_action)}"
+puts "binding.resolve_user_code=#{rhs.responds_to?(:resolve_user_code)}"
 values = [
   Lrama::Grammar::Reference.new(:dollar, 0, 2).value,
   Lrama::Grammar::Reference.new(:dollar, 0, 2, name: "", number: 1).value,
@@ -63,6 +68,7 @@ values = [
   Lrama::Grammar::Reference.new(:dollar, 0, 2, name: "expr", number: 1).value,
 ]
 puts "reference.values=#{values.inspect}"
+puts "bitmap.positions=#{Lrama::Bitmap.to_array(Lrama::Bitmap.from_array([6, 1, 6, -1])).inspect}"
 negative = Lrama::Grammar::Counter.new(-2)
 puts "counter.sequence=#{Array.new(4) { negative.increment }.inspect}"
 counter = Lrama::Grammar::Counter.new(Int32::MAX)

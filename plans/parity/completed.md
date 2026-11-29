@@ -1,5 +1,8 @@
 # Completed parity checkpoints
 
+**Archived b5eba1e baseline evidence.** The current vendor is `6e5d75d`;
+use [the upgrade plan](upstream-upgrade.md) for current contracts and ordering.
+
 > **Status: complete.** Historical implementation notes and validation results.
 > Return to [the main plan](../parity.md) for current status and the active task.
 > Read individual sections only when their provenance is needed.

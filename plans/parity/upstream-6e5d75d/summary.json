@@ -1,0 +1,20 @@
+{
+  "old": "b5eba1e35c19ad0911b486fe31acf16f4217b7da",
+  "new": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "old_source_rows": 1059,
+  "new_source_rows": 1294,
+  "new_test_rows": 453,
+  "commits": 205,
+  "changed_files": 214,
+  "reviewed_rows": 44,
+  "rebased_old_reviewed_rows": 43,
+  "new_ids": 276,
+  "new_unmapped_ids": 273,
+  "retired_ids": 41,
+  "status_counts": {
+    "missing": 1250,
+    "intentional_divergence": 6,
+    "partial": 29,
+    "ported": 9
+  }
+}

@@ -22,7 +22,9 @@ private def declaration_metadata(precedence : Lrama::Grammar::Precedence)
   {precedence.type, precedence.symbol, precedence.precedence, precedence.s_value, precedence.lineno}
 end
 
-# Characterization of pinned grammar/precedence.rb metadata and usage.
+# Old b5eba1e metadata compatibility plus unchanged usage contracts.
+# Current 6e5d75d requires metadata keywords and has no s_value. Keep these
+# assertions as regression evidence until the explicit contract migration.
 describe Lrama::Grammar::Precedence do
   it "exposes writers for every metadata member" do
     precedence = declaration_precedence

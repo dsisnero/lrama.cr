@@ -6,7 +6,7 @@
 > Details: [docs/resuming.md](docs/resuming.md).
 
 Crystal port of [Ruby lrama](https://github.com/ruby/lrama), vendored at `lrama/`
-(`v0.7.1-11-gb5eba1e`, commit `b5eba1e35c19ad0911b486fe31acf16f4217b7da`).
+(`v0.8.0-193-g6e5d75d9`, commit `6e5d75d9679195e0973e87b7d0736da0dfb6549c`).
 
 ## Commands
 
@@ -103,7 +103,7 @@ A ported feature is complete only when:
 Use the established `<type>(<scope>): <description>` convention (types: feat,
 fix, docs, refactor, test, chore, perf). For porting features, include bullets for
 behavior, changed files, divergences, gate results, and the upstream pin
-`ruby/lrama v0.7.1-11-gb5eba1e (b5eba1e35c19ad0911b486fe31acf16f4217b7da)`.
+`ruby/lrama v0.8.0-193-g6e5d75d9 (6e5d75d9679195e0973e87b7d0736da0dfb6549c)`.
 
 Before ending, record remaining work and gate failures in the plan, review the
 scoped diff, commit completed work, then `git pull --rebase` and `git push`.

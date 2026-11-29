@@ -6,6 +6,12 @@ Changes are grouped by release date and category. Only user-facing changes are i
 
 ## Unreleased
 
+### Reference baseline
+
+- Vendored Ruby lrama now targets `6e5d75d` (`v0.8.0-193-g6e5d75d9`). The parity
+  ledger is rebased with old evidence archived; changed constructor, identifier,
+  and action-node contracts remain explicit planned work.
+
 ### Fixed
 
 - Precedence declarations now support optional metadata and shared member writers;

@@ -1,10 +1,12 @@
-# Next feature — Counter bounds and integer domain
+# Queued feature — Counter bounds and integer domain
 
 ## Where we are
 
-- **Status:** active next feature; implementation has not started.
+- **Status:** queued after current-contract revalidation; implementation unstarted.
 - **Completed prerequisites:** shared Reference, precedence usage, and optional
-  precedence metadata are implemented. Their tests/probes must stay passing.
+  precedence metadata are implemented. Their native regression tests stay passing;
+  current frontend contract gaps are
+  listed in [the upgrade plan](upstream-upgrade.md).
 - **Confirmed gap:** `Counter.new(Int32::MAX).increment` raises before returning
   its saved value. Ruby returns that value and continues above the Int32 range.
 - **First action:** characterize boundary sequences and inspect the rule-ID
@@ -14,7 +16,8 @@
 ## Source and consumers
 
 The pinned oracle is `lrama/lib/lrama/grammar/counter.rb` at ruby/lrama
-`b5eba1e35c19ad0911b486fe31acf16f4217b7da` (`v0.7.1-11-gb5eba1e`).
+`6e5d75d9679195e0973e87b7d0736da0dfb6549c` (`v0.8.0-193-g6e5d75d9`).
+Counter source is byte-identical to b5eba1e; earlier boundary evidence carries.
 
 - Implementation and current specs: `src/lrama/grammar/counter.cr`,
   `spec/grammar_counter_spec.cr`.
@@ -46,7 +49,8 @@ native overflow as expected Ruby behavior.
 
 After focused red/green cycles, run `make lint`, `make test`, `make inventory`,
 `make build`, `make spec-logos`, and `make spec-alys`. Rerun the paired declaration
-probes; their Counter lines should agree for the supported contract. Update the
+probes; their Counter lines should agree for the supported contract; other current
+constructor/action capability differences are tracked separately. Update the
 five Counter ledger rows and keep any unresolved domain restrictions explicit.
 Follow the repository definition of done and commit the feature atomically.
 

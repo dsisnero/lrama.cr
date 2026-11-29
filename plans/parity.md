@@ -2,118 +2,93 @@
 
 ## Where we are
 
-- **Current focus:** precedence metadata/constructor parity is complete within
-  the typed domain. Counter bounds and the shared integer domain are next.
+- **Current focus:** the vendor transition is complete. Revalidate changed
+  contracts against the new pin before further porting. Native behavior has not
+  been rewritten to the new grammar-node architecture in this checkpoint.
 - **Next up:**
-  1. Implement [Counter bounds and integer-domain parity](parity/counter-bounds.md).
-     Start with boundary sequences and the rule-ID consumers before choosing types.
-  2. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
-     and CLI/reporting.
-  3. Repair native Ruby discovery/reconciliation coverage before a parser migration.
+  1. Align the current Precedence constructor/metadata contract using the
+     [upgrade plan's first feature](parity/upstream-upgrade.md#first-next-feature--current-precedence-contract).
+     Upstream requires four keywords and removes `s_value`; native compatibility
+     APIs still reflect the old baseline.
+  2. Align Symbol::Id and Type's nullable-tag domain, then implement
+     [Counter bounds](parity/counter-bounds.md); Counter source is unchanged.
+  3. Migrate grammar nodes/actions and re-audit frontend behavior, then state
+     analysis, runtime/codegen, and CLI/reporting in the upgrade plan's order.
+  4. Repair native Ruby discovery/reconciliation before a separate parser migration.
 - **Status by area:**
-  - Tooling: resume checklist and inventory gates installed; Ameba 1.7.0 is
-    built locally by `make lint`, with all findings resolved. Alys is pinned to
-    the tested macOS compatibility fork (`f614736`); normal installation and
-    real allocation tracing work. The [patch record](../docs/patches/alys-macos.md)
-    records the old allocation profile and the imported regex-automata fix at
-    `f950388` (tracked shard override). Codespan remains pinned to avoid its
-    undeclared `uniwidth` dependency; see [Development](../docs/development.md).
-  - Grammar frontend: Type, Reference, and parameterized action binding have nine
-    ported rows. Named-reference numbering is partial with regression coverage.
-    Precedence usage and nullable typed metadata/writers/comparisons now match
-    their scoped contracts. Counter overflow and broader Struct/integer domains
-    remain open; three Precedence class/namespace fragments remain partial.
-  - State analysis: bitmap conversion cases and ordering fixed; its six rows
-    document the intentional Set representation. Digraph remains partial;
-    LALR/IELR and counterexample behavior remain unaudited.
-  - Runtime/codegen: Logos-generated lexers now explicitly preserve rule order
-    and reject unsupported states; broader runtime/codegen parity unaudited.
-  - CLI/reporters: option and reporter specs exist; parity unaudited.
-- **Scoping notes / gotchas:**
-  - Primary pin: `ruby/lrama v0.7.1-11-gb5eba1e`
-    (`b5eba1e35c19ad0911b486fe31acf16f4217b7da`) under `lrama/`.
-  - Regex discovery covers the complete reference checkout, including Ruby code
-    in docs/examples. It does not capture every grammar/template behavior.
-  - Ledger: 14 `ported`, 23 `partial`, six `intentional_divergence`, and 1,016
-    `missing` declaration rows. The generated test snapshot retains 201 baseline
-    rows; four bitmap cases have Crystal equivalents, and Type has eight
-    characterization specs. Counts are not completion percentages. Earlier
-    evidence: [initial audit](parity/initial-audit.md).
-  - Native candidate audit drops 109 Ruby `interface` declarations; cached
-    Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
-    133 files. Its empty mapping output is unusable; retain the regex ledger.
-  - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last implementation checkpoint:** the metadata feature commit containing
-  this plan follows `7f078e4`; Alys and dependency updates are already complete.
-  Counter implementation has not started.
-- **Gates (2026-11-28):** `make lint` (137 files, zero findings), `make test`
-  (141 examples), and `make inventory` pass (1,059 declarations, 201 tests;
-  regex backend). Focused precedence/reporting/IELR/warnings/golden checks pass
-  28 examples. `make build`, `make spec-logos` (141 frontend specs and generated
-  lexer contracts), and `make spec-alys` pass. Audit-probe format/lint pass.
-  Expanded probes agree on metadata, Reference, and usage; only Counter differs.
-  With mise Ruby 4.0.10, upstream RSpec passes 344 examples and the adversarial
-  wrapper exits successfully (completion caveat below).
-- **Separate parity-signoff limitations:** native vocabulary audit previously
-  dropped 109 interface declarations; cached structural reconciliation emitted
-  zero Ruby definitions. Ruby dependencies are installed under mise Ruby, and
-  upstream `bundle exec rspec` now passes 344 examples. The adversarial wrapper
-  still emits `complete_count=0` and `incomplete_count=0`; its completion result
-  remains unusable as parity evidence. Retain the regex ledger.
+  - Tooling: regex inventory rebased; Alys fork and regex-automata allocation fix
+    remain installed. Codespan stays pinned around undeclared `uniwidth`.
+  - Grammar frontend: Reference source is unchanged; four rows retain ported
+    evidence. Five unchanged usage methods retain ported evidence. Type and the
+    action-binding replacement are partial again because their domains changed.
+    Old optional Precedence constructor specs are compatibility evidence only.
+  - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
+    LALR/IELR changes require current-baseline audits.
+  - Runtime/codegen: existing Logos paths pass; broader current parity unaudited.
+  - CLI/reporters: new warnings/IELR reporting and changed output remain unaudited.
+- **Pins and scope:**
+  - Current: `ruby/lrama v0.8.0-193-g6e5d75d9`, commit
+    `6e5d75d9679195e0973e87b7d0736da0dfb6549c` under `lrama/`.
+  - Previous: b5eba1e; [archived ledger/probes](parity/baselines/b5eba1e/README.md).
+    Old source/test snapshots are recoverable from host commit `4efdafa`.
+  - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
+    accounted for; five ported claims were downgraded. See
+    [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
+  - Current ledger: nine `ported`, 29 `partial`, six `intentional_divergence`,
+    and 1,250 `missing` declarations; 1,294 declarations and 453 test rows total.
+    Missing means unaudited, not proven absent. These are not completion percentages.
+  - Discovery remains regex over all Ruby under the reference checkout, including
+    documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
+- **Last checkpoints:** `4efdafa` completes old-baseline metadata work. The vendor
+  transition commit containing this plan follows it; no new-contract implementation
+  has started. The [upgrade plan](parity/upstream-upgrade.md) is the active guide.
+- **Gates (2026-11-28):** `make lint` (137 files), `make test` (141 examples),
+  `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
+  `make spec-logos`, and `make spec-alys` pass. These native results prove
+  regression integrity, not complete parity with the new reference.
+  Upstream RSpec passes 803 examples with mise Ruby 4.0.10 and isolated Git
+  configuration; no upstream tests were changed. Probe format/lint pass.
+- **Known differences:** the current paired probe reports obsolete native
+  `s_value`/optional constructors, the action API rename, and Counter overflow.
+  Shared Reference, usage, simple binding renaming, and positive bitmap probes
+  agree. Keep incompatible API evidence visible rather than forcing the diff green.
+- **Separate tooling limitations:** cached Chiasmus v0.3.4 emits zero Ruby
+  definition facts across 182 files; native discovery drops 195 `interface` rows.
+  Empty maps/zero-item completion are unusable signoff evidence. Retain regex.
 
-## Phase 1 — Restore gates and audit the existing port
+## Current work and evidence
 
-- [x] Resolve the pinned Ameba/compiler mismatch without weakening lint policy.
-- [x] Fix existing lint findings and establish passing build/spec gates.
-- [x] Restore bitmap conversion/ordering parity with upstream characterization.
-- [x] Implement Grammar::Type value equality with regression specs.
-- [x] Audit precedence, reference, and counter declaration contracts.
-- [x] Restore shared mutable references in action binding and rule construction.
-- [x] Match precedence usage collections and predicates ([feature plan](parity/precedence.md)).
-- [x] Match precedence metadata writers and constructor contracts ([scope](parity/precedence-metadata.md)).
-- [ ] Resolve counter overflow and integer-domain differences.
-- [ ] Map remaining grammar frontend behavior to upstream tests and ledger evidence.
-- [ ] Map state construction/conflict analysis behavior and evidence.
-- [ ] Map runtime/code generation and characterize Crystal-specific behavior.
-- [ ] Map CLI/reporters/diagnostics and identify concrete remaining gaps.
+- **Complete transition:** [audit, rebase, and checks](parity/upstream-upgrade.md).
+- **Active next feature:** current Precedence contract, followed by Symbol::Id/Type.
+- **Queued:** [Counter bounds and integer domain](parity/counter-bounds.md).
+- **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
+  [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
+  [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).
+- **Profiling/dependencies:** [Alys patch and allocation evidence](../docs/patches/alys-macos.md),
+  [dependency pins](../docs/development.md).
 
-The [original roadmap](../plan.md) retains detailed feature descriptions and
-source-module references. It is background, not a second current-status ledger.
-Break audited gaps into feature-sized next steps here; do not infer completion
-from the roadmap or matching filenames.
+## Historical baseline evidence
 
-## Linked plans and evidence
+The following completed/audit pages describe b5eba1e. They remain useful evidence,
+but are not current implementation instructions or current class-level signoff:
 
-- **Active next feature:** [Counter bounds and integer domain](parity/counter-bounds.md).
-- **Complete:** [precedence usage](parity/precedence.md) and
-  [metadata/constructor parity](parity/precedence-metadata.md).
-- **Next area:** the remaining grammar frontend audit.
-- [Declaration contract audit](parity/declaration-contracts.md) records confirmed
-  differences and the completed Reference follow-up.
-- [Initial audit](parity/initial-audit.md) records the earlier inventory review.
-- [Completed checkpoints](parity/completed.md) retains Logos, tooling, bitmap,
-  Type, and Reference implementation history. Open only when needed.
+- [Declaration contracts](parity/declaration-contracts.md).
+- [Precedence usage](parity/precedence.md) and
+  [old metadata/constructors](parity/precedence-metadata.md).
+- [Initial audit](parity/initial-audit.md) and [completed checkpoints](parity/completed.md).
+- [Original roadmap](../plan.md), retained as background only.
 
-## Inventory policy
+## Inventory policy and native choices
 
-[The curated port inventory](inventory/ruby_port_inventory.tsv) owns symbol
-status and evidence. Source/test manifests are pinned discovery snapshots; they
-remain unaudited reference lists. Keep `# baseline=` and `# kinds=` comments when
-editing. `make inventory` checks all three manifests and their reference paths
-using the installed canonical skill. Its success proves structural consistency,
-not behavioral equivalence. Never regenerate the curated ledger over manual work.
+The [curated ledger](inventory/ruby_port_inventory.tsv) owns current decisions.
+Keep one current `# baseline=` pin and the regex `# kinds=` vocabulary in each
+manifest. Rebase surviving IDs, preserve evidence separately, and audit changed
+claims; never regenerate over the curated ledger. `make inventory` checks scope,
+references, drift, and plan size, not behavioral equivalence.
 
-## Intentional divergences
-
-- Crystal parser output and `Lrama::Runtime` replace upstream C-oriented output.
-  This is the port's target; behavior differences still require characterization
-  tests and explicit evidence before marking individual symbols complete.
-
-- Bitmap storage intentionally uses `Set(Int32)` rather than Ruby Integer;
-  constructors and conversion behavior are characterized over native bitmaps.
-  Raw integer bitmap arguments and arbitrary-size position values are not exposed.
-
-- Precedence metadata stays typed and bounded (`Int32?` ranks/lines); generic Ruby
-  Struct operations are not signed off. Missing-symbol consumers use an explicit
-  native error instead of Ruby nil-dereference diagnostics. Rationale and limits:
-  [metadata boundaries](parity/precedence-metadata.md#remaining-boundaries-and-native-integration).
+Crystal parser output and `Lrama::Runtime` replace upstream C output. Bitmap
+storage intentionally uses `Set(Int32)`; raw integer bitmap arguments and
+arbitrary-size native positions are not exposed. Native integer/Struct/API limits
+need scoped evidence and explicit decisions before any whole-class parity claim.
+Old optional metadata and native diagnostics remain visible migration gaps;
+[the upgrade plan](parity/upstream-upgrade.md) owns their resolution order.

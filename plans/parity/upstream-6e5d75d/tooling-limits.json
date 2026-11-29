@@ -1,0 +1,10 @@
+{
+  "toolchain": "cached Chiasmus v0.3.4",
+  "source_files_scanned": 182,
+  "ruby_definition_facts": 0,
+  "native_vocabulary_dropped_kind": "interface",
+  "native_vocabulary_dropped_rows": 195,
+  "typed_ruby_sidecars": false,
+  "authoritative_discovery_backend": "regex",
+  "interpretation": "Native reconciliation and zero-item completion are not parity evidence. Keep regex vocabulary until a separately reviewed parser/ID migration."
+}

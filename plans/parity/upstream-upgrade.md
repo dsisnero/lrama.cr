@@ -1,0 +1,152 @@
+# Upstream transition and current-contract revalidation
+
+## Where we are
+
+- **Baseline transition:** complete. The vendor is pinned to
+  `6e5d75d9679195e0973e87b7d0736da0dfb6549c`
+  (`v0.8.0-193-g6e5d75d9`, master observed 2026-11-28).
+- **Current work:** revalidate changed contracts before further porting. This
+  checkpoint does not implement the new grammar architecture or claim full parity.
+- **First next feature:** Precedence's current required constructor and removal
+  of `s_value`; concrete source/spec work is listed below.
+- **Then:** Symbol::Id/Type domains, Counter bounds, grammar nodes/actions, state
+  analysis, and CLI/reporting. The main plan owns the live order.
+
+## Transition evidence
+
+Old pin: `b5eba1e35c19ad0911b486fe31acf16f4217b7da`
+(`v0.7.1-11-gb5eba1e`). Old host checkpoint: `4efdafa`.
+
+The delta has 205 commits and 214 changed files. It is an intake audit of changed
+files, previously reviewed rows, and focused contracts, not a behavioral audit of
+every commit. Exact reports live in [upstream-6e5d75d/](upstream-6e5d75d/):
+
+- [Summary](upstream-6e5d75d/summary.json) and
+  [changed files](upstream-6e5d75d/changed-files.tsv).
+- [Reviewed rows](upstream-6e5d75d/reviewed-rows.tsv): every one of the 43 old
+  non-missing rows is accounted for, plus the newly explicit Precedence initializer.
+- [Retired IDs](upstream-6e5d75d/retired-ids.tsv): all 41 old IDs absent from the
+  new vocabulary, with replacements where reviewed. These are not all deletions
+  of behavior: two usage IDs shifted regex owners and one action method changed.
+- [New unmapped IDs](upstream-6e5d75d/new-unmapped-ids.tsv): 273 new IDs without an
+  old mapping. There are 276 raw added IDs including the three mapped replacements.
+- [Tooling limits](upstream-6e5d75d/tooling-limits.json).
+- [Current Ruby probe](upstream-6e5d75d/declaration-ruby.txt) and
+  [native probe](upstream-6e5d75d/declaration-crystal.txt), with
+  [expected differences](upstream-6e5d75d/probe-differences.json).
+- [Old curated ledger and probe archive](baselines/b5eba1e/README.md).
+
+The current regex manifests contain 1,294 declarations and 453 discovered test
+rows. The curated ledger has nine ported, 29 partial, six intentional-divergence,
+and 1,250 unaudited/missing rows. Counts are not completion percentages.
+
+### Evidence carried forward
+
+- Four Reference rows retain ported status: their source file is unchanged and
+  shared mutation/value probes still agree.
+- Five Precedence usage methods retain ported status: their bodies are unchanged
+  and usage probes agree. Two IDs were rebased within the same file using unique
+  method names and source review, not a global bare-name join.
+- Four Type rows are downgraded from ported to partial because the identifier/tag
+  domain changed. A parameterized Rhs row is mapped to `resolve_action` and
+  downgraded to partial; basic `$X` to `NUM` renaming agrees, while the node API
+  remains unported.
+- Bitmap's six Set-representation divergences remain explicit. Positive-domain
+  conversion agrees; new `Bitmap.any?` remains unaudited/missing.
+- Changed files with old partial evidence stay partial with a re-audit note.
+  Historical optional constructors/Struct assumptions are not current signoff.
+
+Canonical manifests have one current baseline each. Their old generated snapshots
+are recoverable from Git; no ledger was regenerated over manual decisions.
+Only two upstream files were deleted, both InstantiateRule code/signature files.
+The `integration/ielr.y` fixture read by two native specs is byte-identical across
+pins, so no fixture relocation or assertion changes were needed.
+
+## First next feature — current Precedence contract
+
+Read `lrama/lib/lrama/grammar/precedence.rb` and current grammar/diagnostic callers.
+It is an ordinary class, not a Struct. `type:`, `symbol:`, `precedence:`, and
+`lineno:` are required keywords; `s_value` is absent. Usage semantics are unchanged.
+
+Native code currently accepts no-argument/rank-only construction and retains
+`s_value`. Existing tests intentionally preserve the old baseline's behavior;
+the paired probe now exposes these differences instead of failing on an invalid
+Ruby constructor.
+
+1. Characterize required/missing keywords and the four writers against the new
+   Ruby class. Add current-contract tests before changing native construction.
+2. Inspect `src/lrama/grammar/precedence.cr`, `src/lrama/grammar.cr`,
+   `src/lrama/warnings/useless_precedence.cr`, and precedence reporting. Replace
+   obsolete metadata-derived diagnostics with symbol-derived text as upstream does.
+3. Decide whether any native positional convenience API is retained explicitly;
+   do not silently advertise it as Ruby parity. Retire superseded old-baseline
+   expectations with provenance and add new oracle-backed assertions; do not
+   weaken assertions to fit the implementation.
+4. Keep the five usage methods, Reference sharing, normal conflict resolution,
+   diagnostics, and report goldens passing. Update the three class/namespace rows
+   and the new initializer row only as evidence justifies.
+
+The [metadata page](precedence-metadata.md) is an archived b5eba1e feature record,
+not the implementation contract for this pin.
+
+## Ordered subsequent areas
+
+1. **Symbol::Id and Type:** upstream separates symbol identity from source tokens
+   and locations. Type now takes `Grammar::Symbol::Id` and a nullable tag. Native
+   Type still takes a lexer token and non-null tag. Start with identity/equality,
+   locations, nullable tags, and resolver callers, not another equality-only fix.
+2. **Counter bounds:** [the queued feature](counter-bounds.md) remains valid;
+   `counter.rb` is unchanged across pins. Coordinate typed rule-ID boundaries.
+3. **Grammar nodes/actions:** upstream adds `Grammar::Node` declarations and RHS
+   wrappers; removes `Lexer::Token::InstantiateRule`; changes Binding, RuleBuilder,
+   inline/parameterized resolvers, lexer, and parser. Native already has declaration
+   structs, token wrappers, and resolver behavior. Scoped semantic search found
+   those paths in `grammar.cr`, `rule_builder.cr`, `rule.cr`, and inline resolver;
+   replace/adapt them deliberately instead of installing a second parallel model.
+   `resolve_action` returns an Action wrapper carrying code/alias/tag/location.
+4. **State analysis:** revisit Digraph, new bitmap iteration, LALR/IELR state
+   changes, conflict counts, and the added `spec/ielr` differential fixtures. Native
+   IELR logic exists; compare behavior before planning a replacement engine.
+5. **CLI/reporting:** new mixed-reference/token-redeclaration warnings and IELR
+   reports, changed conflict/context/output/option behavior. Inspect native
+   `warnings/`, reporters, and code generation first. C output remains outside
+   this port's chosen output target; verify relevant grammar semantics separately.
+
+## Gates and reproduction
+
+The new reference suite passes 803 examples with mise Ruby 4.0.10 and the updated
+bundle. Isolate Git configuration because its differential tests create temporary
+repositories with deliberately short commit messages; a global commit hook caused
+one failure in the first unisolated run. No upstream tests were modified.
+
+```bash
+(cd lrama && GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
+  PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" bundle exec rspec)
+export CRYSTAL_CACHE_DIR="$PWD/.crystal-cache"
+PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" \
+  ruby scripts/audit/declaration_contracts.rb > temp/declaration-ruby.txt
+crystal run scripts/audit/declaration_contracts.cr > temp/declaration-crystal.txt
+diff -u temp/declaration-ruby.txt temp/declaration-crystal.txt
+```
+
+The probe diff is expected to exit 1: it reports obsolete `s_value`, optional
+constructors, the renamed action API, and Counter overflow. Matching common
+outputs are not proof that the complete parser/state architecture is ported.
+Native 141-example green results are regression integrity, not new-baseline signoff.
+
+Use `make lint`, `make test`, `make inventory`, `make build`, `make spec-logos`,
+and `make spec-alys` for the host gates. Keep `shard.override.yml` and the codespan
+pin; this vendor transition does not update Crystal dependencies.
+
+## Separate tooling limitation
+
+Cached Chiasmus v0.3.4 still emits zero Ruby definition facts despite scanning 182
+files. Native discovery drops 195 `interface` declarations from its curated kind
+set. Reconciliation and zero-item completion output remain unusable. Retain regex
+vocabulary and ID scope; parser migration is a separately reviewed task.
+
+The first concurrent native gate batch also hit a missing Crystal ECR `macro_run`
+cache artifact during generated-lexer compilation. Repeating `make spec-logos`
+sequentially passes with the same sources and flags. Run compiler-heavy gates
+sequentially when sharing the project cache; this transient cache failure is not
+recorded as an upstream behavioral regression.

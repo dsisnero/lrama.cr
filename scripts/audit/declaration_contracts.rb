@@ -1,11 +1,14 @@
-# Reference implementation probe; run from the repository root.
+# Current upstream capability/common-contract probe; differences are documented in the upgrade plan.
 require_relative "../../lrama/lib/lrama"
 text = "%token NUM\n%left '+'\n%%\nexpr: expr '+' expr | NUM ;\n%%\n"
 grammar = Lrama::Parser.new(text, "audit.y").parse
 grammar.prepare
 precedence = grammar.precedences.first
 puts "precedence.rank_setter=#{precedence.respond_to?(:precedence=)}"
-higher = Lrama::Grammar::Precedence.new(precedence: precedence.precedence + 1)
+puts "precedence.s_value_reader=#{precedence.respond_to?(:s_value)}"
+puts "precedence.s_value_writer=#{precedence.respond_to?(:s_value=)}"
+rank = precedence.precedence
+higher = Lrama::Grammar::Precedence.new(type: precedence.type, symbol: precedence.symbol, precedence: rank + 1, lineno: precedence.lineno)
 puts "precedence.order=#{[precedence <=> higher, higher <=> precedence, precedence <=> precedence].inspect}"
 puts "precedence.initial=#{precedence.used_by_lalr.inspect}"
 states = Lrama::States.new(grammar, Lrama::Tracer.new(Lrama::Logger.new))
@@ -13,27 +16,28 @@ states.compute
 puts "precedence.marked=#{precedence.used_by_lalr?}"
 precedence.used_by_lalr.clear
 puts "precedence.cleared=#{precedence.used_by_lalr?}"
-empty = Lrama::Grammar::Precedence.new
-puts "precedence.defaults=#{[empty.type, empty.symbol, empty.precedence, empty.s_value, empty.lineno].inspect}"
-partial = Lrama::Grammar::Precedence.new(precedence: 1)
-puts "precedence.partial=#{[partial.type, partial.symbol, partial.precedence, partial.s_value, partial.lineno].inspect}"
-shared = empty
-shared.type = :right
-shared.symbol = precedence.symbol
-shared.precedence = 2
-shared.s_value = "PLUS"
-shared.lineno = 0
-puts "precedence.mutated=#{[empty.type, empty.symbol.equal?(precedence.symbol), empty.precedence, empty.s_value, empty.lineno].inspect}"
-puts "precedence.ranks=#{[empty <=> partial, partial <=> empty].inspect}"
-shared.type = nil
-shared.symbol = nil
-shared.precedence = nil
-shared.s_value = nil
-shared.lineno = nil
-puts "precedence.reset=#{[empty.type, empty.symbol, empty.precedence, empty.s_value, empty.lineno].inspect}"
-puts "precedence.omitted_compare=#{[empty <=> Lrama::Grammar::Precedence.new, empty <=> partial, partial <=> empty].inspect}"
 begin
-  puts "precedence.omitted_order=#{empty < partial}"
+  Lrama::Grammar::Precedence.new
+  puts "precedence.empty_constructor=supported"
+rescue ArgumentError
+  puts "precedence.empty_constructor=ArgumentError"
+end
+begin
+  Lrama::Grammar::Precedence.new(precedence: 1)
+  puts "precedence.rank_only_constructor=supported"
+rescue ArgumentError
+  puts "precedence.rank_only_constructor=ArgumentError"
+end
+current = Lrama::Grammar::Precedence.new(type: :left, symbol: precedence.symbol, precedence: 1, lineno: 1)
+shared = current
+shared.type = :right
+shared.precedence = 2
+shared.lineno = 0
+puts "precedence.mutated=#{[current.type, current.precedence, current.lineno].inspect}"
+shared.precedence = nil
+puts "precedence.omitted_compare=#{[current <=> current, current <=> higher, higher <=> current].inspect}"
+begin
+  puts "precedence.omitted_order=#{current < higher}"
 rescue ArgumentError
   puts "precedence.omitted_order=ArgumentError"
 end
@@ -42,13 +46,19 @@ other = reference
 other.name = "Y"
 puts "reference.alias=#{reference.value}"
 puts "reference.type_setter=#{reference.respond_to?(:type=)}"
-parameter = Lrama::Lexer::Token::Ident.new(s_value: "X")
-argument = Lrama::Lexer::Token::Ident.new(s_value: "NUM")
+file = Lrama::Lexer::GrammarFile.new("binding.y", "$X")
+location = Lrama::Lexer::Location.new(grammar_file: file, first_line: 1, first_column: 0, last_line: 1, last_column: 2)
+parameter = Lrama::Lexer::Token::Ident.new(s_value: "X", location: location)
+argument = Lrama::Lexer::Token::Ident.new(s_value: "NUM", location: location)
+parameter_node = Lrama::Grammar::Node::RuleRhs::Symbol.new(token: parameter, location: location)
+argument_node = Lrama::Grammar::Node::RuleRhs::Symbol.new(token: argument, location: location)
 rhs = Lrama::Grammar::Parameterized::Rhs.new
-rhs.symbols << parameter
-rhs.user_code = Lrama::Lexer::Token::UserCode.new(s_value: "$X")
-bindings = Lrama::Grammar::Binding.new([parameter], [argument])
-puts "reference.binding=#{rhs.resolve_user_code(bindings).references.first.name}"
+rhs.symbols << parameter_node
+rhs.action = Lrama::Grammar::Node::RuleRhs::Action.new(code: Lrama::Lexer::Token::UserCode.new(s_value: "$X", location: location), location: location)
+bindings = Lrama::Grammar::Binding.new([parameter], [argument_node])
+puts "reference.binding=#{rhs.resolve_action(bindings).code.references.first.name}"
+puts "binding.resolve_action=#{rhs.respond_to?(:resolve_action)}"
+puts "binding.resolve_user_code=#{rhs.respond_to?(:resolve_user_code)}"
 values = [
   Lrama::Grammar::Reference.new(type: :dollar).value,
   Lrama::Grammar::Reference.new(type: :dollar, name: "", number: 1).value,
@@ -56,6 +66,7 @@ values = [
   Lrama::Grammar::Reference.new(type: :dollar, name: "expr", number: 1).value
 ]
 puts "reference.values=#{values.inspect}"
+puts "bitmap.positions=#{Lrama::Bitmap.to_array(Lrama::Bitmap.from_array([6, 1, 6, -1])).inspect}"
 negative = Lrama::Grammar::Counter.new(-2)
 puts "counter.sequence=#{Array.new(4) { negative.increment }.inspect}"
 counter = Lrama::Grammar::Counter.new(2_147_483_647)

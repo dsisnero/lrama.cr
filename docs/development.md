@@ -87,8 +87,8 @@ macOS postinstall and current-Crystal compatibility failures.
 ## Upstream references and parity tracking
 
 The primary reference is [ruby/lrama](https://github.com/ruby/lrama), checked
-out at `lrama/`: `v0.7.1-11-gb5eba1e`, commit
-`b5eba1e35c19ad0911b486fe31acf16f4217b7da`. `racc/` is a secondary reference.
+out at `lrama/`: `v0.8.0-193-g6e5d75d9`, commit
+`6e5d75d9679195e0973e87b7d0736da0dfb6549c`. `racc/` is a secondary reference.
 Keep these submodules unchanged during routine feature work. The explicit
 `make update_lrama`, `make update_racc`, and `make update_submodules` targets
 advance reference checkouts; they are not daily setup commands. An upstream

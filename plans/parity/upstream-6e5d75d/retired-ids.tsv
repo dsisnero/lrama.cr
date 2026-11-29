@@ -1,0 +1,42 @@
+old_source_id	kind	old_status	replacement_id	disposition	crystal_refs	notes
+lib/lrama/diagram.rb::method::add_diagram	method	missing	-	retired-id	-	auto-generated
+lib/lrama/diagram.rb::method::diagrams	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar.rb::method::Lrama.create_rule_builder	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/binding.rb::method::Lrama.concatenated_args_str	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/binding.rb::method::token_to_args_s_values	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/inline/resolver.rb::method::replace_user_code	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/parameterized/rhs.rb::method::Parameterized.resolve_user_code	method	ported	lib/lrama/grammar/parameterized/rhs.rb::method::Parameterized.resolve_action	rebased-or-replaced	src/lrama/grammar/parameterized/rhs.cr,spec/grammar_parameterized_resolver_spec.cr	Renames cached named references through shared objects, preserves source template and unrelated/numeric references, returns nil without user code; branch contracts characterized
+lib/lrama/grammar/precedence.rb::method::Grammar.mark_used_by_lalr	method	ported	lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_lalr	rebased-or-replaced	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
+lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_ielr	method	ported	lib/lrama/grammar/precedence.rb::method::mark_used_by_ielr	rebased-or-replaced	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
+lib/lrama/grammar/rule.rb::method::Grammar.display_name	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/rule.rb::method::Lrama.display_name_without_action	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/rule_builder.rb::method::Lrama.user_code=	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/rule_builder.rb::method::flush_user_code	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/rule_builder.rb::method::precedence_sym=	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/symbol.rb::method::Grammar.number=	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/symbol.rb::method::Lrama.term?	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/symbol.rb::method::Symbol.initialize	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/symbols/resolver.rb::method::token_to_symbol	method	missing	-	retired-id	-	auto-generated
+lib/lrama/grammar/symbols/resolver.rb::method::validate_symbols!	method	missing	-	retired-id	-	auto-generated
+lib/lrama/lexer/token/base.rb::method::Lexer.referred_by?	method	missing	-	retired-id	-	auto-generated
+lib/lrama/lexer/token/base.rb::method::first_line	method	missing	-	retired-id	-	auto-generated
+lib/lrama/lexer/token/instantiate_rule.rb::class::InstantiateRule	class	missing	-	retired-id	-	auto-generated
+lib/lrama/lexer/token/instantiate_rule.rb::class::Lexer	class	missing	-	retired-id	-	auto-generated
+lib/lrama/lexer/token/instantiate_rule.rb::method::InstantiateRule.initialize	method	missing	-	retired-id	-	auto-generated
+lib/lrama/lexer/token/instantiate_rule.rb::method::Lexer.args_count	method	missing	-	retired-id	-	auto-generated
+lib/lrama/lexer/token/instantiate_rule.rb::method::Token.rule_name	method	missing	-	retired-id	-	auto-generated
+lib/lrama/lexer/token/instantiate_rule.rb::module::Lrama	module	missing	-	retired-id	-	auto-generated
+lib/lrama/lexer/token/instantiate_rule.rb::module::Token	module	missing	-	retired-id	-	auto-generated
+lib/lrama/parser.rb::method::_reduce_116	method	missing	-	retired-id	-	auto-generated
+lib/lrama/parser.rb::method::_reduce_117	method	missing	-	retired-id	-	auto-generated
+lib/lrama/parser.rb::method::_reduce_118	method	missing	-	retired-id	-	auto-generated
+lib/lrama/parser.rb::method::_reduce_135	method	missing	-	retired-id	-	auto-generated
+lib/lrama/parser.rb::method::_reduce_82	method	missing	-	retired-id	-	auto-generated
+lib/lrama/reporter/conflicts.rb::method::format_conflict_messages	method	missing	-	retired-id	-	auto-generated
+lib/lrama/state.rb::method::first_kernels	method	missing	-	retired-id	-	auto-generated
+lib/lrama/state/inadequacy_annotation.rb::method::Lrama.merge_matrix	method	missing	-	retired-id	-	auto-generated
+lib/lrama/state/inadequacy_annotation.rb::method::dominant_contribution	method	missing	-	retired-id	-	auto-generated
+lib/lrama/states.rb::method::compute_always_follows_bitmaps	method	missing	-	retired-id	-	auto-generated
+lib/lrama/states.rb::method::compute_includes_relation	method	missing	-	retired-id	-	auto-generated
+lib/lrama/states.rb::method::compute_lookback_relation	method	missing	-	retired-id	-	auto-generated
+lib/lrama/states.rb::method::transition	method	missing	-	retired-id	-	auto-generated

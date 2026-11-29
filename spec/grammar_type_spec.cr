@@ -16,7 +16,8 @@ private def grammar_type(id : String = "expr", tag : String = "<i>", path : Stri
   )
 end
 
-# Characterizes == from pinned ruby/lrama lib/lrama/grammar/type.rb (b5eba1e).
+# Old b5eba1e domain/equality characterization, retained as regression evidence.
+# Current 6e5d75d Type takes Symbol::Id and a nullable tag; revalidation is queued.
 describe Lrama::Grammar::Type do
   it "retains the id and tag supplied by the named constructor" do
     location = grammar_type_location

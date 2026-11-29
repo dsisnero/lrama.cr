@@ -98,10 +98,22 @@ explicitly when running the reference suite:
 ```bash
 cd lrama
 PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" bundle check
-PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" bundle exec rspec
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
+  PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" bundle exec rspec
 ```
 
-Verified with mise Ruby 4.0.10: 344 examples, zero failures. The reference checkout
+Verified at the current pin with mise Ruby 4.0.10: 803 examples, zero failures.
+The reference checkout
 remains pinned; dependency lockfiles and coverage outputs are local artifacts.
 The adversarial wrapper must inherit the same PATH to find this bundle. Its
 zero-item completion report still does not establish behavioral parity.
+
+The current reference's differential specs create Git repositories. Isolated Git
+configuration prevents personal commit hooks or templates from changing the
+fixture behavior. The first unisolated run hit a global minimum-message-length
+hook; the isolated full suite passes without changing tests. After a future
+vendor bump, rerun `bundle install` in `lrama/` when its Gemfile changes.
+
+For this transition, read [the upgrade plan](../plans/parity/upstream-upgrade.md).
+The old ledger/probes are archived; current native optional Precedence metadata
+and token-based action APIs are known differences, not current upstream contracts.

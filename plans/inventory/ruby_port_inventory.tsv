@@ -1,4 +1,4 @@
-# baseline=ruby/lrama b5eba1e35c19ad0911b486fe31acf16f4217b7da (v0.7.1-11-gb5eba1e); parser=regex; scope=all Ruby under lrama/
+# baseline=ruby/lrama 6e5d75d9679195e0973e87b7d0736da0dfb6549c (v0.8.0-193-g6e5d75d9); parser=regex; scope=all Ruby under lrama/
 # source_id	kind	status	crystal_refs	notes
 # kinds=class,const,func,method,module
 doc/development/compressed_state_table/parser.rb::class::Lexer	class	missing	-	auto-generated
@@ -42,12 +42,13 @@ doc/development/compressed_state_table/parser.rb::method::yypgoto	method	missing
 doc/development/compressed_state_table/parser.rb::method::yyr1	method	missing	-	auto-generated
 doc/development/compressed_state_table/parser.rb::method::yyr2	method	missing	-	auto-generated
 doc/development/compressed_state_table/parser.rb::method::yytable	method	missing	-	auto-generated
-lib/lrama/bitmap.rb::func::Bitmap.from_array	func	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
-lib/lrama/bitmap.rb::func::from_integer	func	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
-lib/lrama/bitmap.rb::func::to_array	func	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
-lib/lrama/bitmap.rb::func::to_bool_array	func	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
-lib/lrama/bitmap.rb::module::Bitmap	module	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
-lib/lrama/bitmap.rb::module::Lrama	module	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
+lib/lrama/bitmap.rb::func::Bitmap.from_array	func	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Upgrade 6e5d75d: Positive-domain conversion agrees; native Set representation retained. New any? remains unaudited. Previous evidence: Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
+lib/lrama/bitmap.rb::func::any?	func	missing	-	Unaudited current-baseline declaration; area=state-analysis
+lib/lrama/bitmap.rb::func::from_integer	func	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Upgrade 6e5d75d: Positive-domain conversion agrees; native Set representation retained. New any? remains unaudited. Previous evidence: Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
+lib/lrama/bitmap.rb::func::to_array	func	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Upgrade 6e5d75d: Positive-domain conversion agrees; native Set representation retained. New any? remains unaudited. Previous evidence: Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
+lib/lrama/bitmap.rb::func::to_bool_array	func	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Upgrade 6e5d75d: Positive-domain conversion agrees; native Set representation retained. New any? remains unaudited. Previous evidence: Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
+lib/lrama/bitmap.rb::module::Bitmap	module	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Upgrade 6e5d75d: Positive-domain conversion agrees; native Set representation retained. New any? remains unaudited. Previous evidence: Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
+lib/lrama/bitmap.rb::module::Lrama	module	intentional_divergence	src/lrama/bitmap.cr,spec/bitmap_spec.cr	Upgrade 6e5d75d: Positive-domain conversion agrees; native Set representation retained. New any? remains unaudited. Previous evidence: Native Set(Int32) representation instead of Ruby Integer; constructor membership, negative positions, ascending arrays and bounded boolean conversion characterized; raw integer bitmap API and unbounded indices not supported; namespace rows cover this file fragment only; docs/migration.md#bitmap-representation
 lib/lrama/command.rb::class::Command	class	missing	-	auto-generated
 lib/lrama/command.rb::const::LRAMA_LIB	const	missing	-	auto-generated
 lib/lrama/command.rb::const::STDLIB_FILE_PATH	const	missing	-	auto-generated
@@ -159,19 +160,18 @@ lib/lrama/counterexamples/triple.rb::module::Lrama	module	missing	-	auto-generat
 lib/lrama/diagram.rb::class::Diagram	class	missing	-	auto-generated
 lib/lrama/diagram.rb::method::Diagram.render	method	missing	-	auto-generated
 lib/lrama/diagram.rb::method::Lrama.require_railroad_diagrams	method	missing	-	auto-generated
-lib/lrama/diagram.rb::method::add_diagram	method	missing	-	auto-generated
 lib/lrama/diagram.rb::method::default_style	method	missing	-	auto-generated
-lib/lrama/diagram.rb::method::diagrams	method	missing	-	auto-generated
 lib/lrama/diagram.rb::method::initialize	method	missing	-	auto-generated
+lib/lrama/diagram.rb::method::linked_sections	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
 lib/lrama/diagram.rb::method::render	method	missing	-	auto-generated
 lib/lrama/diagram.rb::method::template_dir	method	missing	-	auto-generated
 lib/lrama/diagram.rb::method::template_file	method	missing	-	auto-generated
 lib/lrama/diagram.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/digraph.rb::class::Digraph	class	partial	src/lrama/digraph.cr	SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
-lib/lrama/digraph.rb::method::Digraph.initialize	method	partial	src/lrama/digraph.cr	SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
-lib/lrama/digraph.rb::method::Lrama.compute	method	partial	src/lrama/digraph.cr	SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
-lib/lrama/digraph.rb::method::traverse	method	partial	src/lrama/digraph.cr	SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
-lib/lrama/digraph.rb::module::Lrama	module	partial	src/lrama/digraph.cr	SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/digraph.rb::class::Digraph	class	partial	src/lrama/digraph.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/digraph.rb::method::Digraph.initialize	method	partial	src/lrama/digraph.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/digraph.rb::method::Lrama.compute	method	partial	src/lrama/digraph.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/digraph.rb::method::traverse	method	partial	src/lrama/digraph.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
+lib/lrama/digraph.rb::module::Lrama	module	partial	src/lrama/digraph.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: SCC propagation implementation present; two-node cycle probe agrees; dedicated upstream-equivalent specs absent; reviewed source-file fragment only; audit: plans/parity/initial-audit.md
 lib/lrama/erb.rb::class::ERB	class	missing	-	auto-generated
 lib/lrama/erb.rb::func::ERB.render	func	missing	-	auto-generated
 lib/lrama/erb.rb::method::Lrama.initialize	method	missing	-	auto-generated
@@ -179,7 +179,8 @@ lib/lrama/erb.rb::method::render	method	missing	-	auto-generated
 lib/lrama/erb.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/grammar.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar.rb::method::Grammar.initialize	method	missing	-	auto-generated
-lib/lrama/grammar.rb::method::Lrama.create_rule_builder	method	missing	-	auto-generated
+lib/lrama/grammar.rb::method::Lrama.evaluate_nodes	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar.rb::method::_evaluate_nodes	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar.rb::method::add_accept_rule	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::add_destructor	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::add_error_token	method	missing	-	auto-generated
@@ -196,6 +197,7 @@ lib/lrama/grammar.rb::method::append_special_symbols	method	missing	-	auto-gener
 lib/lrama/grammar.rb::method::collect_symbols	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::compute_first_set	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::compute_nullable	method	missing	-	auto-generated
+lib/lrama/grammar.rb::method::create_rule_builder	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar.rb::method::epilogue=	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::epilogue_first_lineno=	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::fill_default_precedence	method	missing	-	auto-generated
@@ -218,10 +220,14 @@ lib/lrama/grammar.rb::method::set_precedence	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::set_start_nterm	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::set_union	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::setup_rules	method	missing	-	auto-generated
-lib/lrama/grammar.rb::method::sort_precedence	method	partial	src/lrama/grammar.cr,spec/grammar_precedence_spec.cr	Missing-symbol guard and complete-grammar path characterized; native symbol-number fallback to zero and mutable precedence array differ from upstream sorting/freezing; plans/parity/precedence-metadata.md
+lib/lrama/grammar.rb::method::sort_precedence	method	partial	src/lrama/grammar.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Missing-symbol guard and complete-grammar path characterized; native symbol-number fallback to zero and mutable precedence array differ from upstream sorting/freezing; plans/parity/precedence-metadata.md
 lib/lrama/grammar.rb::method::unique_rule_s_values	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::validate!	method	missing	-	auto-generated
-lib/lrama/grammar.rb::method::validate_duplicated_precedence!	method	partial	src/lrama/grammar.cr,spec/grammar_precedence_spec.cr	Nil duplicate-name keys and diagnostics characterized with Ruby oracle; wider declaration/redeclaration combinations not signed off; plans/parity/precedence-metadata.md
+lib/lrama/grammar.rb::method::validate_character_literals_in	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar.rb::method::validate_character_token!	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar.rb::method::validate_duplicated_precedence!	method	partial	src/lrama/grammar.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Nil duplicate-name keys and diagnostics characterized with Ruby oracle; wider declaration/redeclaration combinations not signed off; plans/parity/precedence-metadata.md
+lib/lrama/grammar.rb::method::validate_inline_rule!	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar.rb::method::validate_inline_rules!	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar.rb::method::validate_no_precedence_for_nterm!	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::validate_rule_lhs_is_nterm!	method	missing	-	auto-generated
 lib/lrama/grammar.rb::module::Lrama	module	missing	-	auto-generated
@@ -232,13 +238,13 @@ lib/lrama/grammar/binding.rb::class::Binding	class	missing	-	auto-generated
 lib/lrama/grammar/binding.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/binding.rb::method::Binding.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/binding.rb::method::Grammar.resolve_symbol	method	missing	-	auto-generated
-lib/lrama/grammar/binding.rb::method::Lrama.concatenated_args_str	method	missing	-	auto-generated
 lib/lrama/grammar/binding.rb::method::build_param_to_arg	method	missing	-	auto-generated
+lib/lrama/grammar/binding.rb::method::concatenated_args_str	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/binding.rb::method::create_instantiate_rule	method	missing	-	auto-generated
 lib/lrama/grammar/binding.rb::method::find_arg_for_param	method	missing	-	auto-generated
 lib/lrama/grammar/binding.rb::method::format_args	method	missing	-	auto-generated
+lib/lrama/grammar/binding.rb::method::instantiate_rule_arg_names	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/binding.rb::method::resolve_args	method	missing	-	auto-generated
-lib/lrama/grammar/binding.rb::method::token_to_args_s_values	method	missing	-	auto-generated
 lib/lrama/grammar/binding.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/grammar/code.rb::class::Code	class	missing	-	auto-generated
 lib/lrama/grammar/code.rb::class::Grammar	class	missing	-	auto-generated
@@ -279,11 +285,11 @@ lib/lrama/grammar/code/rule_action.rb::method::raise_tag_not_found_error	method	
 lib/lrama/grammar/code/rule_action.rb::method::rhs	method	missing	-	auto-generated
 lib/lrama/grammar/code/rule_action.rb::method::union_not_defined?	method	missing	-	auto-generated
 lib/lrama/grammar/code/rule_action.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/counter.rb::class::Counter	class	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Small/negative increments and successful Int32 boundary cases characterized; increment at Int32::MAX raises before returning while Ruby grows; numeric-domain gap remains; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
-lib/lrama/grammar/counter.rb::class::Grammar	class	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Small/negative increments and successful Int32 boundary cases characterized; increment at Int32::MAX raises before returning while Ruby grows; numeric-domain gap remains; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
-lib/lrama/grammar/counter.rb::method::Counter.initialize	method	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Small/negative increments and successful Int32 boundary cases characterized; increment at Int32::MAX raises before returning while Ruby grows; numeric-domain gap remains; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
-lib/lrama/grammar/counter.rb::method::Grammar.increment	method	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Small/negative increments and successful Int32 boundary cases characterized; increment at Int32::MAX raises before returning while Ruby grows; numeric-domain gap remains; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
-lib/lrama/grammar/counter.rb::module::Lrama	module	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Small/negative increments and successful Int32 boundary cases characterized; increment at Int32::MAX raises before returning while Ruby grows; numeric-domain gap remains; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
+lib/lrama/grammar/counter.rb::class::Counter	class	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Upgrade 6e5d75d: Source file byte-identical; prior scoped evidence retained. Previous evidence: Small/negative increments and successful Int32 boundary cases characterized; increment at Int32::MAX raises before returning while Ruby grows; numeric-domain gap remains; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
+lib/lrama/grammar/counter.rb::class::Grammar	class	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Upgrade 6e5d75d: Source file byte-identical; prior scoped evidence retained. Previous evidence: Small/negative increments and successful Int32 boundary cases characterized; increment at Int32::MAX raises before returning while Ruby grows; numeric-domain gap remains; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
+lib/lrama/grammar/counter.rb::method::Counter.initialize	method	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Upgrade 6e5d75d: Source file byte-identical; prior scoped evidence retained. Previous evidence: Small/negative increments and successful Int32 boundary cases characterized; increment at Int32::MAX raises before returning while Ruby grows; numeric-domain gap remains; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
+lib/lrama/grammar/counter.rb::method::Grammar.increment	method	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Upgrade 6e5d75d: Source file byte-identical; prior scoped evidence retained. Previous evidence: Small/negative increments and successful Int32 boundary cases characterized; increment at Int32::MAX raises before returning while Ruby grows; numeric-domain gap remains; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
+lib/lrama/grammar/counter.rb::module::Lrama	module	partial	src/lrama/grammar/counter.cr,spec/grammar_counter_spec.cr	Upgrade 6e5d75d: Source file byte-identical; prior scoped evidence retained. Previous evidence: Small/negative increments and successful Int32 boundary cases characterized; increment at Int32::MAX raises before returning while Ruby grows; numeric-domain gap remains; namespace rows cover only this file fragment; plans/parity/declaration-contracts.md
 lib/lrama/grammar/destructor.rb::class::Destructor	class	missing	-	auto-generated
 lib/lrama/grammar/destructor.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/destructor.rb::method::Destructor.initialize	method	missing	-	auto-generated
@@ -300,9 +306,195 @@ lib/lrama/grammar/inline/resolver.rb::class::Resolver	class	missing	-	auto-gener
 lib/lrama/grammar/inline/resolver.rb::method::Inline.resolve	method	missing	-	auto-generated
 lib/lrama/grammar/inline/resolver.rb::method::Resolver.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/inline/resolver.rb::method::build_rule	method	missing	-	auto-generated
-lib/lrama/grammar/inline/resolver.rb::method::replace_user_code	method	missing	-	auto-generated
+lib/lrama/grammar/inline/resolver.rb::method::replace_action	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/inline/resolver.rb::method::resolve_rhs	method	missing	-	auto-generated
 lib/lrama/grammar/inline/resolver.rb::module::Lrama	module	missing	-	auto-generated
+lib/lrama/grammar/node/after_pop_stack_decl.rb::class::AfterPopStackDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_pop_stack_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_pop_stack_decl.rb::method::AfterPopStackDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_pop_stack_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_pop_stack_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_reduce_decl.rb::class::AfterReduceDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_reduce_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_reduce_decl.rb::method::AfterReduceDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_reduce_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_reduce_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_shift_decl.rb::class::AfterShiftDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_shift_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_shift_decl.rb::method::AfterShiftDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_shift_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_shift_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_shift_error_token_decl.rb::class::AfterShiftErrorTokenDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_shift_error_token_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_shift_error_token_decl.rb::method::AfterShiftErrorTokenDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_shift_error_token_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/after_shift_error_token_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/base.rb::class::Base	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/base.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/base.rb::method::Base.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/base.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/base.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/before_reduce_decl.rb::class::BeforeReduceDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/before_reduce_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/before_reduce_decl.rb::method::BeforeReduceDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/before_reduce_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/before_reduce_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/code_decl.rb::class::CodeDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/code_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/code_decl.rb::method::CodeDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/code_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/code_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/define_decl.rb::class::DefineDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/define_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/define_decl.rb::method::DefineDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/define_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/define_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/destructor_decl.rb::class::DestructorDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/destructor_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/destructor_decl.rb::method::DestructorDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/destructor_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/destructor_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/epilogue_decl.rb::class::EpilogueDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/epilogue_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/epilogue_decl.rb::method::EpilogueDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/epilogue_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/epilogue_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/error_token_decl.rb::class::ErrorTokenDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/error_token_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/error_token_decl.rb::method::ErrorTokenDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/error_token_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/error_token_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/expect_decl.rb::class::ExpectDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/expect_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/expect_decl.rb::method::ExpectDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/expect_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/expect_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/initial_action_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/initial_action_decl.rb::class::InitialActionDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/initial_action_decl.rb::method::InitialActionDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/initial_action_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/initial_action_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/lex_param_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/lex_param_decl.rb::class::LexParamDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/lex_param_decl.rb::method::LexParamDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/lex_param_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/lex_param_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/locations_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/locations_decl.rb::class::LocationsDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/locations_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/locations_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/no_stdlib_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/no_stdlib_decl.rb::class::NoStdlibDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/no_stdlib_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/no_stdlib_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/nterm_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/nterm_decl.rb::class::NtermDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/nterm_decl.rb::method::NtermDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/nterm_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/nterm_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/param_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/param_decl.rb::class::ParamDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/param_decl.rb::method::ParamDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/param_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/param_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/parameterized_rule.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/parameterized_rule.rb::class::ParameterizedRule	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/parameterized_rule.rb::method::ParameterizedRule.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/parameterized_rule.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/parameterized_rule.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/parse_param_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/parse_param_decl.rb::class::ParseParamDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/parse_param_decl.rb::method::ParseParamDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/parse_param_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/parse_param_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/precedence_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/precedence_decl.rb::class::PrecedenceDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/precedence_decl.rb::method::PrecedenceDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/precedence_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/precedence_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/printer_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/printer_decl.rb::class::PrinterDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/printer_decl.rb::method::PrinterDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/printer_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/printer_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/prologue_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/prologue_decl.rb::class::PrologueDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/prologue_decl.rb::method::PrologueDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/prologue_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/prologue_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/require_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/require_decl.rb::class::RequireDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/require_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/require_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule.rb::class::Rule	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule.rb::method::Rule.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs.rb::module::RuleRhs	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/action.rb::class::Action	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/action.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/action.rb::method::Action.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/action.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/action.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/action.rb::module::RuleRhs	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/empty.rb::class::Empty	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/empty.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/empty.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/empty.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/empty.rb::module::RuleRhs	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb::class::InstantiateRule	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb::method::InstantiateRule.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb::module::RuleRhs	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/prec.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/prec.rb::class::Prec	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/prec.rb::method::Prec.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/prec.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/prec.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/prec.rb::module::RuleRhs	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/symbol.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/symbol.rb::class::Symbol	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/symbol.rb::method::RuleRhs.name	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/symbol.rb::method::Symbol.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/symbol.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/symbol.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/rule_rhs/symbol.rb::module::RuleRhs	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/start_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/start_decl.rb::class::StartDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/start_decl.rb::method::StartDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/start_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/start_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/symbol.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/symbol.rb::class::Symbol	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/symbol.rb::method::Symbol.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/symbol.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/symbol.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/token.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/token.rb::class::Token	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/token.rb::method::Token.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/token.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/token.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/token_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/token_decl.rb::class::TokenDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/token_decl.rb::method::TokenDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/token_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/token_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/type_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/type_decl.rb::class::TypeDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/type_decl.rb::method::TypeDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/type_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/type_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/union_decl.rb::class::Grammar	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/union_decl.rb::class::UnionDecl	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/union_decl.rb::method::UnionDecl.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/union_decl.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/node/union_decl.rb::module::Node	module	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/parameterized/resolver.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/parameterized/resolver.rb::class::Parameterized	class	missing	-	auto-generated
 lib/lrama/grammar/parameterized/resolver.rb::class::Resolver	class	missing	-	auto-generated
@@ -319,7 +511,7 @@ lib/lrama/grammar/parameterized/resolver.rb::module::Lrama	module	missing	-	auto
 lib/lrama/grammar/parameterized/rhs.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/parameterized/rhs.rb::class::Parameterized	class	missing	-	auto-generated
 lib/lrama/grammar/parameterized/rhs.rb::class::Rhs	class	missing	-	auto-generated
-lib/lrama/grammar/parameterized/rhs.rb::method::Parameterized.resolve_user_code	method	ported	src/lrama/grammar/parameterized/rhs.cr,spec/grammar_parameterized_resolver_spec.cr	Renames cached named references through shared objects, preserves source template and unrelated/numeric references, returns nil without user code; branch contracts characterized
+lib/lrama/grammar/parameterized/rhs.rb::method::Parameterized.resolve_action	method	partial	src/lrama/grammar/parameterized/rhs.cr,spec/grammar_parameterized_resolver_spec.cr	Upgrade 6e5d75d: resolve_user_code replaced by resolve_action returning Node::RuleRhs::Action. Basic renaming still agrees; native node/action API is absent. Rebased ID: was lib/lrama/grammar/parameterized/rhs.rb::method::Parameterized.resolve_user_code. Previous evidence: resolve_user_code replaced by resolve_action returning Node::RuleRhs::Action. Basic renaming still agrees; native node/action API is absent.
 lib/lrama/grammar/parameterized/rhs.rb::method::Rhs.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/parameterized/rhs.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/grammar/parameterized/rule.rb::class::Grammar	class	missing	-	auto-generated
@@ -333,28 +525,30 @@ lib/lrama/grammar/percent_code.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::class::PercentCode	class	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::method::PercentCode.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::class::Grammar	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Optional typed metadata, shared writers, nil-rank comparison/ordering, and usage characterized; Int32 metadata bounds and generic Struct operations remain outside this signoff; namespace rows cover only this file fragment; plans/parity/precedence-metadata.md
-lib/lrama/grammar/precedence.rb::class::Precedence	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Optional typed metadata, shared writers, nil-rank comparison/ordering, and usage characterized; Int32 metadata bounds and generic Struct operations remain outside this signoff; namespace rows cover only this file fragment; plans/parity/precedence-metadata.md
-lib/lrama/grammar/precedence.rb::method::Grammar.mark_used_by_lalr	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
-lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_ielr	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
-lib/lrama/grammar/precedence.rb::method::used_by?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
-lib/lrama/grammar/precedence.rb::method::used_by_ielr?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
-lib/lrama/grammar/precedence.rb::method::used_by_lalr?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
-lib/lrama/grammar/precedence.rb::module::Lrama	module	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Optional typed metadata, shared writers, nil-rank comparison/ordering, and usage characterized; Int32 metadata bounds and generic Struct operations remain outside this signoff; namespace rows cover only this file fragment; plans/parity/precedence-metadata.md
+lib/lrama/grammar/precedence.rb::class::Grammar	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Required type/symbol/precedence/lineno keyword contract replaces Struct and removes s_value; native retains old optional constructors and s_value. See plans/parity/upstream-upgrade.md.
+lib/lrama/grammar/precedence.rb::class::Precedence	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Required type/symbol/precedence/lineno keyword contract replaces Struct and removes s_value; native retains old optional constructors and s_value. See plans/parity/upstream-upgrade.md.
+lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_lalr	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Usage method body unchanged and current Ruby/common native usage probes agree. Rebased ID: was lib/lrama/grammar/precedence.rb::method::Grammar.mark_used_by_lalr. Previous evidence: Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
+lib/lrama/grammar/precedence.rb::method::Precedence.initialize	method	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Current required keyword constructor audited: native accepts full keywords but also obsolete omitted/rank-only construction and s_value. Old constructor specs are compatibility evidence, not current parity. See plans/parity/upstream-upgrade.md.
+lib/lrama/grammar/precedence.rb::method::mark_used_by_ielr	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Usage method body unchanged and current Ruby/common native usage probes agree. Rebased ID: was lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_ielr. Previous evidence: Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
+lib/lrama/grammar/precedence.rb::method::used_by?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Usage method body unchanged and current Ruby/common native usage probes agree. Previous evidence: Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
+lib/lrama/grammar/precedence.rb::method::used_by_ielr?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Usage method body unchanged and current Ruby/common native usage probes agree. Previous evidence: Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
+lib/lrama/grammar/precedence.rb::method::used_by_lalr?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Usage method body unchanged and current Ruby/common native usage probes agree. Previous evidence: Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
+lib/lrama/grammar/precedence.rb::module::Lrama	module	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Required type/symbol/precedence/lineno keyword contract replaces Struct and removes s_value; native retains old optional constructors and s_value. See plans/parity/upstream-upgrade.md.
 lib/lrama/grammar/printer.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::class::Printer	class	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::method::Printer.translated_code	method	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/reference.rb::class::Grammar	class	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
-lib/lrama/grammar/reference.rb::class::Reference	class	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
-lib/lrama/grammar/reference.rb::method::Reference.value	method	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
-lib/lrama/grammar/reference.rb::module::Lrama	module	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
+lib/lrama/grammar/reference.rb::class::Grammar	class	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Upgrade 6e5d75d: Source file byte-identical; prior scoped evidence retained. Previous evidence: Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
+lib/lrama/grammar/reference.rb::class::Reference	class	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Upgrade 6e5d75d: Source file byte-identical; prior scoped evidence retained. Previous evidence: Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
+lib/lrama/grammar/reference.rb::method::Reference.value	method	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Upgrade 6e5d75d: Source file byte-identical; prior scoped evidence retained. Previous evidence: Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
+lib/lrama/grammar/reference.rb::module::Lrama	module	ported	src/lrama/grammar/reference.cr,spec/grammar_reference_spec.cr,spec/grammar_parameterized_resolver_spec.cr,spec/grammar_rule_builder_spec.cr	Upgrade 6e5d75d: Source file byte-identical; prior scoped evidence retained. Previous evidence: Shared mutable class with all typed field writers, value equality, explicit duplication and native hash consistency characterized; parameterized binding and numbering persist mutations; namespace rows cover this file fragment only
 lib/lrama/grammar/rule.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/rule.rb::class::Rule	class	missing	-	auto-generated
-lib/lrama/grammar/rule.rb::method::Grammar.display_name	method	missing	-	auto-generated
-lib/lrama/grammar/rule.rb::method::Lrama.display_name_without_action	method	missing	-	auto-generated
+lib/lrama/grammar/rule.rb::method::Lrama.display_name	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/rule.rb::method::Rule.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/rule.rb::method::as_comment	method	missing	-	auto-generated
 lib/lrama/grammar/rule.rb::method::contains_at_reference?	method	missing	-	auto-generated
+lib/lrama/grammar/rule.rb::method::display_name_without_action	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/rule.rb::method::empty_rule?	method	missing	-	auto-generated
 lib/lrama/grammar/rule.rb::method::initial_rule?	method	missing	-	auto-generated
 lib/lrama/grammar/rule.rb::method::precedence	method	missing	-	auto-generated
@@ -366,35 +560,43 @@ lib/lrama/grammar/rule.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::class::RuleBuilder	class	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::Grammar.add_rhs	method	missing	-	auto-generated
-lib/lrama/grammar/rule_builder.rb::method::Lrama.user_code=	method	missing	-	auto-generated
+lib/lrama/grammar/rule_builder.rb::method::Lrama.precedence_sym=	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/rule_builder.rb::method::RuleBuilder.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::build_rules	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::complete_input	method	missing	-	auto-generated
-lib/lrama/grammar/rule_builder.rb::method::flush_user_code	method	missing	-	auto-generated
+lib/lrama/grammar/rule_builder.rb::method::final_action	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/rule_builder.rb::method::freeze_rhs	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::has_inline_rules?	method	missing	-	auto-generated
-lib/lrama/grammar/rule_builder.rb::method::numberize_references	method	partial	src/lrama/grammar/rule_builder.cr,spec/grammar_rule_builder_spec.cr	Named numbering/lhs normalization retain shared mutations; candidate iterator materialized before size and lookup; absent names yield grammar errors; remaining midrule/ambiguity/forward-reference contracts unaudited
-lib/lrama/grammar/rule_builder.rb::method::precedence_sym=	method	missing	-	auto-generated
+lib/lrama/grammar/rule_builder.rb::method::mark_rhs_node_referred	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/rule_builder.rb::method::numberize_references	method	partial	src/lrama/grammar/rule_builder.cr,spec/grammar_rule_builder_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Named numbering/lhs normalization retain shared mutations; candidate iterator materialized before size and lookup; absent names yield grammar errors; remaining midrule/ambiguity/forward-reference contracts unaudited
 lib/lrama/grammar/rule_builder.rb::method::preprocess_references	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::process_rhs	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::resolve_inline_rules	method	missing	-	auto-generated
+lib/lrama/grammar/rule_builder.rb::method::rhs_node_referred_by?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/rule_builder.rb::method::rules	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::setup_rules	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::class::Grammar	class	missing	-	auto-generated
+lib/lrama/grammar/symbol.rb::class::Id	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/symbol.rb::class::Symbol	class	missing	-	auto-generated
-lib/lrama/grammar/symbol.rb::method::Grammar.number=	method	missing	-	auto-generated
-lib/lrama/grammar/symbol.rb::method::Lrama.term?	method	missing	-	auto-generated
-lib/lrama/grammar/symbol.rb::method::Symbol.initialize	method	missing	-	auto-generated
+lib/lrama/grammar/symbol.rb::func::Symbol.from_token	func	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/symbol.rb::method::Id.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/symbol.rb::method::accept_symbol?	method	missing	-	auto-generated
+lib/lrama/grammar/symbol.rb::method::c_identifier?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/symbol.rb::method::char?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/symbol.rb::method::character?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/symbol.rb::method::comment	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::display_name	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::enum_name	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::eof_symbol?	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::error_symbol?	method	missing	-	auto-generated
+lib/lrama/grammar/symbol.rb::method::ident?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/symbol.rb::method::initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/symbol.rb::method::midrule?	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::name	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::nterm?	method	missing	-	auto-generated
+lib/lrama/grammar/symbol.rb::method::number=	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/symbol.rb::method::term?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/symbol.rb::method::undef_symbol?	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::class::Grammar	class	missing	-	auto-generated
@@ -420,34 +622,39 @@ lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_s_value	method	mis
 lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_s_value!	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_token_id	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::find_term_by_s_value	method	missing	-	auto-generated
-lib/lrama/grammar/symbols/resolver.rb::method::token_to_symbol	method	missing	-	auto-generated
+lib/lrama/grammar/symbols/resolver.rb::method::nterm_location	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/symbols/resolver.rb::method::used_numbers	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::validate!	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::validate_alias_name_uniqueness!	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::validate_number_uniqueness!	method	missing	-	auto-generated
-lib/lrama/grammar/symbols/resolver.rb::method::validate_symbols!	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/type.rb::class::Grammar	class	ported	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Named constructor/getters and class/id/tag equality characterized, including token locations, subclasses, unrelated values and parsed declarations; == is omitted by regex discovery but verified directly; namespace rows cover this source-file fragment only
-lib/lrama/grammar/type.rb::class::Type	class	ported	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Named constructor/getters and class/id/tag equality characterized, including token locations, subclasses, unrelated values and parsed declarations; == is omitted by regex discovery but verified directly; namespace rows cover this source-file fragment only
-lib/lrama/grammar/type.rb::method::Type.initialize	method	ported	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Named constructor/getters and class/id/tag equality characterized, including token locations, subclasses, unrelated values and parsed declarations; == is omitted by regex discovery but verified directly; namespace rows cover this source-file fragment only
-lib/lrama/grammar/type.rb::module::Lrama	module	ported	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Named constructor/getters and class/id/tag equality characterized, including token locations, subclasses, unrelated values and parsed declarations; == is omitted by regex discovery but verified directly; namespace rows cover this source-file fragment only
+lib/lrama/grammar/type.rb::class::Grammar	class	partial	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Upgrade 6e5d75d: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag. Previous evidence: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag.
+lib/lrama/grammar/type.rb::class::Type	class	partial	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Upgrade 6e5d75d: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag. Previous evidence: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag.
+lib/lrama/grammar/type.rb::method::Type.initialize	method	partial	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Upgrade 6e5d75d: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag. Previous evidence: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag.
+lib/lrama/grammar/type.rb::module::Lrama	module	partial	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Upgrade 6e5d75d: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag. Previous evidence: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag.
 lib/lrama/grammar/union.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/union.rb::class::Union	class	missing	-	auto-generated
 lib/lrama/grammar/union.rb::method::Grammar.braces_less_code	method	missing	-	auto-generated
 lib/lrama/grammar/union.rb::method::Union.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/union.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/lexer.rb::class::Lexer	class	missing	-	auto-generated
+lib/lrama/lexer.rb::const::IDENTIFIER_PATTERN	const	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/lexer.rb::const::PERCENT_TOKENS	const	missing	-	auto-generated
+lib/lrama/lexer.rb::const::PERCENT_TOKEN_PATTERN	const	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/lexer.rb::const::SYMBOLS	const	missing	-	auto-generated
-lib/lrama/lexer.rb::method::Lexer.initialize	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
-lib/lrama/lexer.rb::method::Lrama.next_token	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
-lib/lrama/lexer.rb::method::column	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
-lib/lrama/lexer.rb::method::lex_c_code	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
+lib/lrama/lexer.rb::const::SYMBOL_PATTERN	const	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/lexer.rb::const::TAG_PATTERN	const	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/lexer.rb::method::Lexer.initialize	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
+lib/lrama/lexer.rb::method::Lrama.next_token	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
+lib/lrama/lexer.rb::method::column	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
+lib/lrama/lexer.rb::method::identifier_colon?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/lexer.rb::method::lex_c_code	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
 lib/lrama/lexer.rb::method::lex_comment	method	missing	-	auto-generated
-lib/lrama/lexer.rb::method::lex_token	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
-lib/lrama/lexer.rb::method::location	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
+lib/lrama/lexer.rb::method::lex_token	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
+lib/lrama/lexer.rb::method::location	method	partial	src/lrama/lexer.cr,spec/lexer_spec.cr	Upgrade 6e5d75d: Upstream file changed; historical evidence does not sign off the new contract. Previous evidence: Optional Logos frontend shares scanner cursor and synchronizes byte/character offsets; default and Logos regression specs; existing Crystal character columns differ from Ruby byte columns on Unicode; full upstream contract unaudited
 lib/lrama/lexer.rb::method::newline	method	missing	-	auto-generated
 lib/lrama/lexer.rb::method::reset_first_position	method	missing	-	auto-generated
+lib/lrama/lexer.rb::method::skip_trivia	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/lexer.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/lexer/grammar_file.rb::class::GrammarFile	class	missing	-	auto-generated
 lib/lrama/lexer/grammar_file.rb::class::Lexer	class	missing	-	auto-generated
@@ -479,10 +686,9 @@ lib/lrama/lexer/token.rb::module::Token	module	missing	-	auto-generated
 lib/lrama/lexer/token/base.rb::class::Base	class	missing	-	auto-generated
 lib/lrama/lexer/token/base.rb::class::Lexer	class	missing	-	auto-generated
 lib/lrama/lexer/token/base.rb::method::Base.initialize	method	missing	-	auto-generated
-lib/lrama/lexer/token/base.rb::method::Lexer.referred_by?	method	missing	-	auto-generated
+lib/lrama/lexer/token/base.rb::method::Lrama.first_line	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/lexer/token/base.rb::method::Token.to_s	method	missing	-	auto-generated
 lib/lrama/lexer/token/base.rb::method::first_column	method	missing	-	auto-generated
-lib/lrama/lexer/token/base.rb::method::first_line	method	missing	-	auto-generated
 lib/lrama/lexer/token/base.rb::method::invalid_ref	method	missing	-	auto-generated
 lib/lrama/lexer/token/base.rb::method::last_column	method	missing	-	auto-generated
 lib/lrama/lexer/token/base.rb::method::last_line	method	missing	-	auto-generated
@@ -504,13 +710,6 @@ lib/lrama/lexer/token/ident.rb::class::Ident	class	missing	-	auto-generated
 lib/lrama/lexer/token/ident.rb::class::Lexer	class	missing	-	auto-generated
 lib/lrama/lexer/token/ident.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/lexer/token/ident.rb::module::Token	module	missing	-	auto-generated
-lib/lrama/lexer/token/instantiate_rule.rb::class::InstantiateRule	class	missing	-	auto-generated
-lib/lrama/lexer/token/instantiate_rule.rb::class::Lexer	class	missing	-	auto-generated
-lib/lrama/lexer/token/instantiate_rule.rb::method::InstantiateRule.initialize	method	missing	-	auto-generated
-lib/lrama/lexer/token/instantiate_rule.rb::method::Lexer.args_count	method	missing	-	auto-generated
-lib/lrama/lexer/token/instantiate_rule.rb::method::Token.rule_name	method	missing	-	auto-generated
-lib/lrama/lexer/token/instantiate_rule.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/lexer/token/instantiate_rule.rb::module::Token	module	missing	-	auto-generated
 lib/lrama/lexer/token/int.rb::class::Int	class	missing	-	auto-generated
 lib/lrama/lexer/token/int.rb::class::Lexer	class	missing	-	auto-generated
 lib/lrama/lexer/token/int.rb::module::Lrama	module	missing	-	auto-generated
@@ -533,6 +732,7 @@ lib/lrama/lexer/token/user_code.rb::class::UserCode	class	missing	-	auto-generat
 lib/lrama/lexer/token/user_code.rb::method::Token._references	method	missing	-	auto-generated
 lib/lrama/lexer/token/user_code.rb::method::UserCode.references	method	missing	-	auto-generated
 lib/lrama/lexer/token/user_code.rb::method::scan_reference	method	missing	-	auto-generated
+lib/lrama/lexer/token/user_code.rb::method::skip_quoted_literal	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/lexer/token/user_code.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/lexer/token/user_code.rb::module::Token	module	missing	-	auto-generated
 lib/lrama/logger.rb::class::Logger	class	missing	-	auto-generated
@@ -575,6 +775,7 @@ lib/lrama/output.rb::method::before_reduce_function	method	missing	-	auto-genera
 lib/lrama/output.rb::method::eval_template	method	missing	-	auto-generated
 lib/lrama/output.rb::method::extract_param_name	method	missing	-	auto-generated
 lib/lrama/output.rb::method::header_template_file	method	missing	-	auto-generated
+lib/lrama/output.rb::method::include_header_path	method	missing	-	Unaudited current-baseline declaration; area=runtime-codegen
 lib/lrama/output.rb::method::int_array_to_string	method	missing	-	auto-generated
 lib/lrama/output.rb::method::int_type_for	method	missing	-	auto-generated
 lib/lrama/output.rb::method::lex_param	method	missing	-	auto-generated
@@ -636,10 +837,9 @@ lib/lrama/parser.rb::method::_reduce_112	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_113	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_114	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_115	method	missing	-	auto-generated
-lib/lrama/parser.rb::method::_reduce_116	method	missing	-	auto-generated
-lib/lrama/parser.rb::method::_reduce_117	method	missing	-	auto-generated
-lib/lrama/parser.rb::method::_reduce_118	method	missing	-	auto-generated
+lib/lrama/parser.rb::method::_reduce_119	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/parser.rb::method::_reduce_12	method	missing	-	auto-generated
+lib/lrama/parser.rb::method::_reduce_120	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/parser.rb::method::_reduce_121	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_122	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_123	method	missing	-	auto-generated
@@ -650,7 +850,6 @@ lib/lrama/parser.rb::method::_reduce_127	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_128	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_129	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_13	method	missing	-	auto-generated
-lib/lrama/parser.rb::method::_reduce_135	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_14	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_15	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_18	method	missing	-	auto-generated
@@ -659,6 +858,7 @@ lib/lrama/parser.rb::method::_reduce_2	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_20	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_21	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_22	method	missing	-	auto-generated
+lib/lrama/parser.rb::method::_reduce_23	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/parser.rb::method::_reduce_24	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_25	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_26	method	missing	-	auto-generated
@@ -680,6 +880,7 @@ lib/lrama/parser.rb::method::_reduce_42	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_43	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_44	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_45	method	missing	-	auto-generated
+lib/lrama/parser.rb::method::_reduce_46	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/parser.rb::method::_reduce_47	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_48	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_49	method	missing	-	auto-generated
@@ -707,12 +908,12 @@ lib/lrama/parser.rb::method::_reduce_76	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_77	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_78	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_79	method	missing	-	auto-generated
-lib/lrama/parser.rb::method::_reduce_82	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_83	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_84	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_85	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_86	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_89	method	missing	-	auto-generated
+lib/lrama/parser.rb::method::_reduce_9	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/parser.rb::method::_reduce_90	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_91	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::_reduce_92	method	missing	-	auto-generated
@@ -727,9 +928,11 @@ lib/lrama/parser.rb::method::_reduce_none	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::begin_c_declaration	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::do_parse	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::end_c_declaration	method	missing	-	auto-generated
+lib/lrama/parser.rb::method::merge_locations	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/parser.rb::method::next_token	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::on_action_error	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::on_error	method	missing	-	auto-generated
+lib/lrama/parser.rb::method::parameterized_rule_name	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/parser.rb::method::prec_seen?	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::racc_accept	method	missing	-	auto-generated
 lib/lrama/parser.rb::method::racc_e_pop	method	missing	-	auto-generated
@@ -757,17 +960,30 @@ lib/lrama/reporter/conflicts.rb::class::Conflicts	class	missing	-	auto-generated
 lib/lrama/reporter/conflicts.rb::class::Reporter	class	missing	-	auto-generated
 lib/lrama/reporter/conflicts.rb::method::Conflicts.report	method	missing	-	auto-generated
 lib/lrama/reporter/conflicts.rb::method::Reporter.report_conflicts	method	missing	-	auto-generated
-lib/lrama/reporter/conflicts.rb::method::format_conflict_messages	method	missing	-	auto-generated
 lib/lrama/reporter/conflicts.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/reporter/grammar.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/reporter/grammar.rb::class::Reporter	class	missing	-	auto-generated
 lib/lrama/reporter/grammar.rb::method::Grammar.initialize	method	missing	-	auto-generated
 lib/lrama/reporter/grammar.rb::method::Reporter.report	method	missing	-	auto-generated
 lib/lrama/reporter/grammar.rb::module::Lrama	module	missing	-	auto-generated
+lib/lrama/reporter/ielr.rb::class::Ielr	class	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::class::Reporter	class	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::Ielr.initialize	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::Reporter.report	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::build_incoming_transitions	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::format_action	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::format_dominant_contribution	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::isocore_label	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::lalr_isocores_with_splits	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::report_dominant_contributions	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::report_incoming_transitions	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::report_isocore_set	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::method::report_item_lookahead_differences	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/reporter/ielr.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=cli-reporting
 lib/lrama/reporter/precedences.rb::class::Precedences	class	missing	-	auto-generated
 lib/lrama/reporter/precedences.rb::class::Reporter	class	missing	-	auto-generated
 lib/lrama/reporter/precedences.rb::method::Precedences.report	method	missing	-	auto-generated
-lib/lrama/reporter/precedences.rb::method::Reporter.report_precedences	method	partial	src/lrama/reporter/precedences.cr,spec/reporter_precedences_spec.cr,spec/golden_output_spec.cr	Common report and missing-symbol failure covered; native missing-symbol diagnostic differs and full IELR/deduplication/state-order output not audited; plans/parity/precedence-metadata.md
+lib/lrama/reporter/precedences.rb::method::Reporter.report_precedences	method	partial	src/lrama/reporter/precedences.cr,spec/reporter_precedences_spec.cr,spec/golden_output_spec.cr	Upgrade 6e5d75d: Source file byte-identical; prior scoped evidence retained. Previous evidence: Common report and missing-symbol failure covered; native missing-symbol diagnostic differs and full IELR/deduplication/state-order output not audited; plans/parity/precedence-metadata.md
 lib/lrama/reporter/precedences.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/reporter/profile/call_stack.rb::class::Reporter	class	missing	-	auto-generated
 lib/lrama/reporter/profile/call_stack.rb::func::CallStack.report	func	missing	-	auto-generated
@@ -822,10 +1038,10 @@ lib/lrama/state.rb::method::append_annotation_list	method	missing	-	auto-generat
 lib/lrama/state.rb::method::append_predecessor	method	missing	-	auto-generated
 lib/lrama/state.rb::method::clear_conflicts	method	missing	-	auto-generated
 lib/lrama/state.rb::method::closure=	method	missing	-	auto-generated
+lib/lrama/state.rb::method::collect_item_lookahead_dependencies	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
 lib/lrama/state.rb::method::compute_transitions_and_reduces	method	missing	-	auto-generated
 lib/lrama/state.rb::method::default_reduction_rule=	method	missing	-	auto-generated
 lib/lrama/state.rb::method::find_reduce_by_item!	method	missing	-	auto-generated
-lib/lrama/state.rb::method::first_kernels	method	missing	-	auto-generated
 lib/lrama/state.rb::method::goto_follow_set	method	missing	-	auto-generated
 lib/lrama/state.rb::method::has_conflicts?	method	missing	-	auto-generated
 lib/lrama/state.rb::method::inadequacy_list	method	missing	-	auto-generated
@@ -833,6 +1049,9 @@ lib/lrama/state.rb::method::internal_dependencies	method	missing	-	auto-generate
 lib/lrama/state.rb::method::is_compatible?	method	missing	-	auto-generated
 lib/lrama/state.rb::method::item_lookahead_set	method	missing	-	auto-generated
 lib/lrama/state.rb::method::item_lookahead_set=	method	missing	-	auto-generated
+lib/lrama/state.rb::method::item_origins	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
+lib/lrama/state.rb::method::items_for_rule	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
+lib/lrama/state.rb::method::kernel_indices	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
 lib/lrama/state.rb::method::lhs_contributions	method	missing	-	auto-generated
 lib/lrama/state.rb::method::lookahead_set_filters	method	missing	-	auto-generated
 lib/lrama/state.rb::method::non_default_reduces	method	missing	-	auto-generated
@@ -841,6 +1060,7 @@ lib/lrama/state.rb::method::predecessor_dependencies	method	missing	-	auto-gener
 lib/lrama/state.rb::method::predecessors_with_item	method	missing	-	auto-generated
 lib/lrama/state.rb::method::propagate_lookaheads	method	missing	-	auto-generated
 lib/lrama/state.rb::method::rr_conflicts	method	missing	-	auto-generated
+lib/lrama/state.rb::method::rr_conflicts_count	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
 lib/lrama/state.rb::method::selected_term_transitions	method	missing	-	auto-generated
 lib/lrama/state.rb::method::set_items_to_state	method	missing	-	auto-generated
 lib/lrama/state.rb::method::set_lane_items	method	missing	-	auto-generated
@@ -848,10 +1068,12 @@ lib/lrama/state.rb::method::set_look_ahead	method	missing	-	auto-generated
 lib/lrama/state.rb::method::set_look_ahead_sources	method	missing	-	auto-generated
 lib/lrama/state.rb::method::split_state?	method	missing	-	auto-generated
 lib/lrama/state.rb::method::sr_conflicts	method	missing	-	auto-generated
+lib/lrama/state.rb::method::sr_conflicts_count	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
 lib/lrama/state.rb::method::successor_dependencies	method	missing	-	auto-generated
 lib/lrama/state.rb::method::term_transitions	method	missing	-	auto-generated
 lib/lrama/state.rb::method::transition	method	missing	-	auto-generated
 lib/lrama/state.rb::method::transitions	method	missing	-	auto-generated
+lib/lrama/state.rb::method::transitions_by_symbol_number	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
 lib/lrama/state.rb::method::update_transition	method	missing	-	auto-generated
 lib/lrama/state.rb::method::update_transitions_caches	method	missing	-	auto-generated
 lib/lrama/state.rb::module::Lrama	module	missing	-	auto-generated
@@ -880,11 +1102,10 @@ lib/lrama/state/action/shift.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/state/inadequacy_annotation.rb::class::InadequacyAnnotation	class	missing	-	auto-generated
 lib/lrama/state/inadequacy_annotation.rb::class::State	class	missing	-	auto-generated
 lib/lrama/state/inadequacy_annotation.rb::method::InadequacyAnnotation.initialize	method	missing	-	auto-generated
-lib/lrama/state/inadequacy_annotation.rb::method::Lrama.merge_matrix	method	missing	-	auto-generated
+lib/lrama/state/inadequacy_annotation.rb::method::Lrama.dominant_contribution	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
 lib/lrama/state/inadequacy_annotation.rb::method::State.contributed?	method	missing	-	auto-generated
 lib/lrama/state/inadequacy_annotation.rb::method::actions_to_s	method	missing	-	auto-generated
 lib/lrama/state/inadequacy_annotation.rb::method::contribution_matrix_to_s	method	missing	-	auto-generated
-lib/lrama/state/inadequacy_annotation.rb::method::dominant_contribution	method	missing	-	auto-generated
 lib/lrama/state/inadequacy_annotation.rb::method::resolve_conflict	method	missing	-	auto-generated
 lib/lrama/state/inadequacy_annotation.rb::method::to_s	method	missing	-	auto-generated
 lib/lrama/state/inadequacy_annotation.rb::module::Lrama	module	missing	-	auto-generated
@@ -933,7 +1154,6 @@ lib/lrama/states.rb::method::bitmap_to_terms	method	missing	-	auto-generated
 lib/lrama/states.rb::method::clear_conflicts	method	missing	-	auto-generated
 lib/lrama/states.rb::method::clear_look_ahead_sets	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_always_follows	method	missing	-	auto-generated
-lib/lrama/states.rb::method::compute_always_follows_bitmaps	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_conflicts	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_default_reduction	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_direct_read_sets	method	missing	-	auto-generated
@@ -946,11 +1166,10 @@ lib/lrama/states.rb::method::compute_goto_internal_relation	method	missing	-	aut
 lib/lrama/states.rb::method::compute_goto_successor_or_internal_relation	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_ielr	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_inadequacy_annotations	method	missing	-	auto-generated
-lib/lrama/states.rb::method::compute_includes_relation	method	missing	-	auto-generated
+lib/lrama/states.rb::method::compute_includes_and_lookback_relations	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
 lib/lrama/states.rb::method::compute_la	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_la_sources_for_conflicted_states	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_look_ahead_sets	method	missing	-	auto-generated
-lib/lrama/states.rb::method::compute_lookback_relation	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_lr0_states	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_predecessors	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_read_sets	method	missing	-	auto-generated
@@ -976,7 +1195,6 @@ lib/lrama/states.rb::method::split_states	method	missing	-	auto-generated
 lib/lrama/states.rb::method::sr_conflicts_count	method	missing	-	auto-generated
 lib/lrama/states.rb::method::sr_conflicts_within_threshold?	method	missing	-	auto-generated
 lib/lrama/states.rb::method::states_count	method	missing	-	auto-generated
-lib/lrama/states.rb::method::transition	method	missing	-	auto-generated
 lib/lrama/states.rb::method::validate!	method	missing	-	auto-generated
 lib/lrama/states.rb::method::validate_conflicts_within_threshold!	method	missing	-	auto-generated
 lib/lrama/states.rb::module::Lrama	module	missing	-	auto-generated
@@ -1036,6 +1254,18 @@ lib/lrama/warnings/implicit_empty.rb::class::Warnings	class	missing	-	auto-gener
 lib/lrama/warnings/implicit_empty.rb::method::ImplicitEmpty.initialize	method	missing	-	auto-generated
 lib/lrama/warnings/implicit_empty.rb::method::Warnings.warn	method	missing	-	auto-generated
 lib/lrama/warnings/implicit_empty.rb::module::Lrama	module	missing	-	auto-generated
+lib/lrama/warnings/mixed_references.rb::class::MixedReferences	class	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::class::Warnings	class	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::method::MixedReferences.initialize	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::method::Warnings.warn	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::method::build_grouped_usage	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::method::classify_references	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::method::lhs_alias_reference?	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::method::named_reference?	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::method::positional_reference?	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::method::reference_type_supported?	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::method::special_lhs_reference_lexeme?	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/mixed_references.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=cli-reporting
 lib/lrama/warnings/name_conflicts.rb::class::NameConflicts	class	missing	-	auto-generated
 lib/lrama/warnings/name_conflicts.rb::class::Warnings	class	missing	-	auto-generated
 lib/lrama/warnings/name_conflicts.rb::method::Lrama.collect_symbol_names	method	missing	-	auto-generated
@@ -1055,6 +1285,11 @@ lib/lrama/warnings/required.rb::class::Warnings	class	missing	-	auto-generated
 lib/lrama/warnings/required.rb::method::Required.initialize	method	missing	-	auto-generated
 lib/lrama/warnings/required.rb::method::Warnings.warn	method	missing	-	auto-generated
 lib/lrama/warnings/required.rb::module::Lrama	module	missing	-	auto-generated
+lib/lrama/warnings/token_redeclarations.rb::class::TokenRedeclarations	class	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/token_redeclarations.rb::class::Warnings	class	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/token_redeclarations.rb::method::TokenRedeclarations.initialize	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/token_redeclarations.rb::method::Warnings.warn	method	missing	-	Unaudited current-baseline declaration; area=cli-reporting
+lib/lrama/warnings/token_redeclarations.rb::module::Lrama	module	missing	-	Unaudited current-baseline declaration; area=cli-reporting
 lib/lrama/warnings/useless_precedence.rb::class::UselessPrecedence	class	missing	-	auto-generated
 lib/lrama/warnings/useless_precedence.rb::class::Warnings	class	missing	-	auto-generated
 lib/lrama/warnings/useless_precedence.rb::method::UselessPrecedence.initialize	method	missing	-	auto-generated
