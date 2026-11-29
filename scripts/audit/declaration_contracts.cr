@@ -19,18 +19,7 @@ uses = precedence.used_by_lalr
 raise "Expected LALR usage after conflict resolution" unless uses
 uses.clear
 puts "precedence.cleared=#{precedence.used_by_lalr?}"
-begin
-  Lrama::Grammar::Precedence.new
-  puts "precedence.empty_constructor=supported"
-rescue ArgumentError
-  puts "precedence.empty_constructor=ArgumentError"
-end
-begin
-  Lrama::Grammar::Precedence.new(precedence: 1)
-  puts "precedence.rank_only_constructor=supported"
-rescue ArgumentError
-  puts "precedence.rank_only_constructor=ArgumentError"
-end
+# Invalid constructors are checked separately by precedence_contracts.py.
 current = Lrama::Grammar::Precedence.new(type: :left, symbol: precedence.symbol, precedence: 1, lineno: 1)
 shared = current
 shared.type = :right
@@ -78,3 +67,23 @@ begin
 rescue OverflowError
   puts "counter.max=OverflowError"
 end
+
+identity_grammar = Lrama::Grammar.new
+first_symbol = Lrama::Grammar::Symbol.new(Lrama::Lexer::Token::Ident.new("SAME", location), term: true)
+second_symbol = Lrama::Grammar::Symbol.new(Lrama::Lexer::Token::Ident.new("SAME", location), term: true)
+first = Lrama::Grammar::Precedence.new(type: :left, symbol: first_symbol, precedence: 0, lineno: 1)
+second = Lrama::Grammar::Precedence.new(type: :left, symbol: second_symbol, precedence: 1, lineno: 2)
+
+identity_grammar.precedences.concat([first, second])
+identity_grammar.validate_duplicated_precedence!
+puts "precedence.distinct_symbols=accepted"
+first_symbol.id = Lrama::Lexer::Token::Ident.new("RENAMED", location)
+identity_grammar.precedences << Lrama::Grammar::Precedence.new(type: :right, symbol: first.symbol, precedence: 2, lineno: 3)
+begin
+  identity_grammar.validate_duplicated_precedence!
+rescue error : Exception
+  puts "precedence.duplicate=#{error.message}"
+end
+warning_output = IO::Memory.new
+Lrama::Warnings::UselessPrecedence.new(Lrama::Logger.new(warning_output), true).warn(identity_grammar, Lrama::States.new(identity_grammar))
+puts "precedence.warnings=#{warning_output.to_s.inspect}"

@@ -1,0 +1,12 @@
+python3 scripts/audit/precedence_contracts.py
+complete: Ruby=accept, Crystal=accept
+explicit_nil: Ruby=accept, Crystal=accept
+missing_type: Ruby=ArgumentError, Crystal=compile rejection
+missing_symbol: Ruby=ArgumentError, Crystal=compile rejection
+missing_precedence: Ruby=ArgumentError, Crystal=compile rejection
+missing_lineno: Ruby=ArgumentError, Crystal=compile rejection
+empty: Ruby=ArgumentError, Crystal=compile rejection
+rank_only: Ruby=ArgumentError, Crystal=compile rejection
+retired_text: Ruby=ArgumentError, Crystal=compile rejection
+old_positional: Ruby=ArgumentError, Crystal=compile rejection
+Runtime Precedence probe: 13 matching observations

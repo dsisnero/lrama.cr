@@ -16,18 +16,7 @@ states.compute
 puts "precedence.marked=#{precedence.used_by_lalr?}"
 precedence.used_by_lalr.clear
 puts "precedence.cleared=#{precedence.used_by_lalr?}"
-begin
-  Lrama::Grammar::Precedence.new
-  puts "precedence.empty_constructor=supported"
-rescue ArgumentError
-  puts "precedence.empty_constructor=ArgumentError"
-end
-begin
-  Lrama::Grammar::Precedence.new(precedence: 1)
-  puts "precedence.rank_only_constructor=supported"
-rescue ArgumentError
-  puts "precedence.rank_only_constructor=ArgumentError"
-end
+# Invalid constructors are checked separately by precedence_contracts.py.
 current = Lrama::Grammar::Precedence.new(type: :left, symbol: precedence.symbol, precedence: 1, lineno: 1)
 shared = current
 shared.type = :right
@@ -72,3 +61,24 @@ puts "counter.sequence=#{Array.new(4) { negative.increment }.inspect}"
 counter = Lrama::Grammar::Counter.new(2_147_483_647)
 puts "counter.max=#{counter.increment}"
 puts "counter.next=#{counter.increment}"
+
+require "stringio"
+identity_grammar = Lrama::Grammar.new(Lrama::Grammar::Counter.new(0), Lrama::Grammar::Counter.new(0), false)
+first_symbol = Lrama::Grammar::Symbol.new(id: Lrama::Grammar::Symbol::Id.new(name: "SAME", kind: :ident), term: true)
+second_symbol = Lrama::Grammar::Symbol.new(id: Lrama::Grammar::Symbol::Id.new(name: "SAME", kind: :ident), term: true)
+first = Lrama::Grammar::Precedence.new(type: :left, symbol: first_symbol, precedence: 0, lineno: 1)
+second = Lrama::Grammar::Precedence.new(type: :left, symbol: second_symbol, precedence: 1, lineno: 2)
+
+identity_grammar.precedences.concat([first, second])
+identity_grammar.send(:validate_duplicated_precedence!)
+puts "precedence.distinct_symbols=accepted"
+first_symbol.id = Lrama::Grammar::Symbol::Id.new(name: "RENAMED", kind: :ident)
+identity_grammar.precedences << Lrama::Grammar::Precedence.new(type: :right, symbol: first.symbol, precedence: 2, lineno: 3)
+begin
+  identity_grammar.send(:validate_duplicated_precedence!)
+rescue RuntimeError => error
+  puts "precedence.duplicate=#{error.message}"
+end
+warning_output = StringIO.new
+Lrama::Warnings::UselessPrecedence.new(Lrama::Logger.new(warning_output), true).warn(identity_grammar, Lrama::States.new(identity_grammar, Lrama::Tracer.new(Lrama::Logger.new)))
+puts "precedence.warnings=#{warning_output.string.inspect}"

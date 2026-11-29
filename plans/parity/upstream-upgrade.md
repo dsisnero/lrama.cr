@@ -7,8 +7,8 @@
   (`v0.8.0-193-g6e5d75d9`, master observed 2026-11-28).
 - **Current work:** revalidate changed contracts before further porting. This
   checkpoint does not implement the new grammar architecture or claim full parity.
-- **First next feature:** Precedence's current required constructor and removal
-  of `s_value`; concrete source/spec work is listed below.
+- **First feature:** complete — [current Precedence contract](precedence-current.md).
+  Next active area: [Symbol::Id/Type](symbol-id-type.md).
 - **Then:** Symbol::Id/Type domains, Counter bounds, grammar nodes/actions, state
   analysis, and CLI/reporting. The main plan owns the live order.
 
@@ -31,13 +31,13 @@ every commit. Exact reports live in [upstream-6e5d75d/](upstream-6e5d75d/):
 - [New unmapped IDs](upstream-6e5d75d/new-unmapped-ids.tsv): 273 new IDs without an
   old mapping. There are 276 raw added IDs including the three mapped replacements.
 - [Tooling limits](upstream-6e5d75d/tooling-limits.json).
-- [Current Ruby probe](upstream-6e5d75d/declaration-ruby.txt) and
-  [native probe](upstream-6e5d75d/declaration-crystal.txt), with
+- [Transition Ruby probe](upstream-6e5d75d/declaration-ruby.txt) and
+  [transition native probe](upstream-6e5d75d/declaration-crystal.txt), with
   [expected differences](upstream-6e5d75d/probe-differences.json).
 - [Old curated ledger and probe archive](baselines/b5eba1e/README.md).
 
-The current regex manifests contain 1,294 declarations and 453 discovered test
-rows. The curated ledger has nine ported, 29 partial, six intentional-divergence,
+At transition, the regex manifests contained 1,294 declarations and 453 discovered test
+rows. The transition ledger had nine ported, 29 partial, six intentional-divergence,
 and 1,250 unaudited/missing rows. Counts are not completion percentages.
 
 ### Evidence carried forward
@@ -63,6 +63,9 @@ The `integration/ielr.y` fixture read by two native specs is byte-identical acro
 pins, so no fixture relocation or assertion changes were needed.
 
 ## First next feature — current Precedence contract
+
+**Complete.** The following is the original intake checklist; current results and
+retired-expectation provenance live in [the feature record](precedence-current.md).
 
 Read `lrama/lib/lrama/grammar/precedence.rb` and current grammar/diagnostic callers.
 It is an ordinary class, not a Struct. `type:`, `symbol:`, `precedence:`, and
@@ -129,8 +132,9 @@ crystal run scripts/audit/declaration_contracts.cr > temp/declaration-crystal.tx
 diff -u temp/declaration-ruby.txt temp/declaration-crystal.txt
 ```
 
-The probe diff is expected to exit 1: it reports obsolete `s_value`, optional
-constructors, the renamed action API, and Counter overflow. Matching common
+The probe diff is expected to exit 1: after the Precedence feature it reports
+only the renamed action API and Counter overflow. The saved transition snapshot
+also reports obsolete `s_value` and optional constructors. Matching common
 outputs are not proof that the complete parser/state architecture is ported.
 Native 141-example green results are regression integrity, not new-baseline signoff.
 

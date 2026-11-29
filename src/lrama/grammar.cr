@@ -142,20 +142,20 @@ module Lrama
       @types << Type.new(id, tag)
     end
 
-    def add_left(sym : Grammar::Symbol, precedence : Int32, s_value : String, lineno : Int32)
-      set_precedence(sym, Precedence.new(sym, s_value, :left, precedence, lineno))
+    def add_left(sym : Grammar::Symbol, precedence : Int32, lineno : Int32)
+      set_precedence(sym, Precedence.new(type: :left, symbol: sym, precedence: precedence, lineno: lineno))
     end
 
-    def add_right(sym : Grammar::Symbol, precedence : Int32, s_value : String, lineno : Int32)
-      set_precedence(sym, Precedence.new(sym, s_value, :right, precedence, lineno))
+    def add_right(sym : Grammar::Symbol, precedence : Int32, lineno : Int32)
+      set_precedence(sym, Precedence.new(type: :right, symbol: sym, precedence: precedence, lineno: lineno))
     end
 
-    def add_precedence(sym : Grammar::Symbol, precedence : Int32, s_value : String, lineno : Int32)
-      set_precedence(sym, Precedence.new(sym, s_value, :precedence, precedence, lineno))
+    def add_precedence(sym : Grammar::Symbol, precedence : Int32, lineno : Int32)
+      set_precedence(sym, Precedence.new(type: :precedence, symbol: sym, precedence: precedence, lineno: lineno))
     end
 
-    def add_nonassoc(sym : Grammar::Symbol, precedence : Int32, s_value : String, lineno : Int32)
-      set_precedence(sym, Precedence.new(sym, s_value, :nonassoc, precedence, lineno))
+    def add_nonassoc(sym : Grammar::Symbol, precedence : Int32, lineno : Int32)
+      set_precedence(sym, Precedence.new(type: :nonassoc, symbol: sym, precedence: precedence, lineno: lineno))
     end
 
     private def set_precedence(sym : Grammar::Symbol, precedence : Precedence)
@@ -448,13 +448,13 @@ module Lrama
 
     def validate_duplicated_precedence!
       errors = [] of String
-      seen = {} of String? => Precedence
+      seen = {} of Grammar::Symbol? => Precedence
       precedences.each do |prec|
-        s_value = prec.s_value
-        if first = seen[s_value]?
-          errors << "%#{prec.type} redeclaration for #{s_value} (line: #{prec.lineno}) previous declaration was %#{first.type} (line: #{first.lineno})"
+        symbol = prec.symbol
+        if first = seen[symbol]?
+          errors << "%#{prec.type} redeclaration for #{(symbol || raise "Precedence symbol not initialized").name} (line: #{prec.lineno}) previous declaration was %#{first.type} (line: #{first.lineno})"
         else
-          seen[s_value] = prec
+          seen[symbol] = prec
         end
       end
       raise errors.join("\n") unless errors.empty?

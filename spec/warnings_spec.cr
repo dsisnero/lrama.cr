@@ -64,4 +64,14 @@ describe Lrama::Warnings do
 
     output.to_s.includes?("Precedence PLUS").should be_true
   end
+  it "uses the current symbol name in unused precedence warnings" do
+    grammar = parse_grammar("%left PLUS\n%%\nexpr: PLUS ;\n%%\n")
+    grammar.prepare
+    symbol = grammar.precedences.first.symbol || raise "Expected precedence symbol"
+    symbol.id = Lrama::Lexer::Token::Ident.new("RENAMED", symbol.id.location)
+    output = IO::Memory.new
+    warning = Lrama::Warnings::UselessPrecedence.new(Lrama::Logger.new(output), true)
+    warning.warn(grammar, Lrama::States.new(grammar))
+    output.to_s.should contain("Precedence RENAMED (line: 1) is defined but not used in any rule.")
+  end
 end

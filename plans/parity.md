@@ -2,16 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** the vendor transition is complete. Revalidate changed
-  contracts against the new pin before further porting. Native behavior has not
-  been rewritten to the new grammar-node architecture in this checkpoint.
+- **Current focus:** current Precedence contract is complete. Required keywords,
+  symbol-based duplicate validation and warning names now match the new pin.
+  [Evidence and remaining limits](parity/precedence-current.md).
 - **Next up:**
-  1. Align the current Precedence constructor/metadata contract using the
-     [upgrade plan's first feature](parity/upstream-upgrade.md#first-next-feature--current-precedence-contract).
-     Upstream requires four keywords and removes `s_value`; native compatibility
-     APIs still reflect the old baseline.
-  2. Align Symbol::Id and Type's nullable-tag domain, then implement
-     [Counter bounds](parity/counter-bounds.md); Counter source is unchanged.
+  1. Implement [Symbol::Id and Type's nullable-tag domain](parity/symbol-id-type.md).
+     Start with upstream identity/conversion tests and native token/location callers.
+  2. Implement [Counter bounds](parity/counter-bounds.md) after identity integration.
   3. Migrate grammar nodes/actions and re-audit frontend behavior, then state
      analysis, runtime/codegen, and CLI/reporting in the upgrade plan's order.
   4. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -21,7 +18,7 @@
   - Grammar frontend: Reference source is unchanged; four rows retain ported
     evidence. Five unchanged usage methods retain ported evidence. Type and the
     action-binding replacement are partial again because their domains changed.
-    Old optional Precedence constructor specs are compatibility evidence only.
+    Current Precedence constructor is aligned; old optional API specs are archived.
   - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
     LALR/IELR changes require current-baseline audits.
   - Runtime/codegen: existing Logos paths pass; broader current parity unaudited.
@@ -34,22 +31,24 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: nine `ported`, 29 `partial`, six `intentional_divergence`,
+  - Current ledger: ten `ported`, 28 `partial`, six `intentional_divergence`,
     and 1,250 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `4efdafa` completes old-baseline metadata work. The vendor
-  transition commit containing this plan follows it; no new-contract implementation
-  has started. The [upgrade plan](parity/upstream-upgrade.md) is the active guide.
+- **Last checkpoints:** `99926df` completed the vendor transition. The current
+  Precedence feature commit follows it. [Symbol::Id/Type](parity/symbol-id-type.md)
+  is the next active guide; [the upgrade plan](parity/upstream-upgrade.md) owns
+  subsequent area order.
 - **Gates (2026-11-28):** `make lint` (137 files), `make test` (141 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-precedence` checks ten constructor forms and paired runtime behavior.
   Upstream RSpec passes 803 examples with mise Ruby 4.0.10 and isolated Git
   configuration; no upstream tests were changed. Probe format/lint pass.
-- **Known differences:** the current paired probe reports obsolete native
-  `s_value`/optional constructors, the action API rename, and Counter overflow.
+- **Known differences:** the current paired probe reports the action API rename
+  and Counter overflow. Precedence observations now agree.
   Shared Reference, usage, simple binding renaming, and positive bitmap probes
   agree. Keep incompatible API evidence visible rather than forcing the diff green.
 - **Separate tooling limitations:** cached Chiasmus v0.3.4 emits zero Ruby
@@ -59,7 +58,8 @@
 ## Current work and evidence
 
 - **Complete transition:** [audit, rebase, and checks](parity/upstream-upgrade.md).
-- **Active next feature:** current Precedence contract, followed by Symbol::Id/Type.
+- **Complete feature:** [current Precedence contract](parity/precedence-current.md).
+- **Active next area:** [Symbol::Id/Type](parity/symbol-id-type.md).
 - **Queued:** [Counter bounds and integer domain](parity/counter-bounds.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
@@ -90,5 +90,5 @@ Crystal parser output and `Lrama::Runtime` replace upstream C output. Bitmap
 storage intentionally uses `Set(Int32)`; raw integer bitmap arguments and
 arbitrary-size native positions are not exposed. Native integer/Struct/API limits
 need scoped evidence and explicit decisions before any whole-class parity claim.
-Old optional metadata and native diagnostics remain visible migration gaps;
+Native integer domains, nil-symbol diagnostics and precedence sorting remain gaps;
 [the upgrade plan](parity/upstream-upgrade.md) owns their resolution order.

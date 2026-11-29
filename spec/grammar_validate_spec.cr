@@ -17,7 +17,7 @@ describe Lrama::Grammar do
       grammar = Lrama::Grammar.new
       location = build_location("valid_precedence.y")
       term = grammar.add_term(Lrama::Lexer::Token::Ident.new("expr", location: location))
-      grammar.add_precedence(term, 1, "tNUMBER", 10)
+      grammar.add_precedence(term, 1, 10)
       grammar.fill_symbol_number
 
       grammar.validate!.should be_nil
@@ -27,7 +27,7 @@ describe Lrama::Grammar do
       grammar = Lrama::Grammar.new
       location = build_location("invalid_precedence.y")
       nterm = grammar.add_nterm(Lrama::Lexer::Token::Ident.new("expression", location: location))
-      grammar.add_precedence(nterm, 1, "tNUMBER", 10)
+      grammar.add_precedence(nterm, 1, 10)
       grammar.fill_symbol_number
 
       expect_raises(Exception, "[BUG] Precedence expression (line: 10) is defined for nonterminal symbol (line: 1). Precedence can be defined for only terminal symbol.") do
@@ -41,8 +41,8 @@ describe Lrama::Grammar do
       location2 = build_location("invalid_precedence_multi.y", 2)
       nterm1 = grammar.add_nterm(Lrama::Lexer::Token::Ident.new("expression", location: location1))
       nterm2 = grammar.add_nterm(Lrama::Lexer::Token::Ident.new("statement", location: location2))
-      grammar.add_precedence(nterm1, 1, "tNUMBER", 10)
-      grammar.add_precedence(nterm2, 2, "tSTRING", 20)
+      grammar.add_precedence(nterm1, 1, 10)
+      grammar.add_precedence(nterm2, 2, 20)
       grammar.fill_symbol_number
 
       expected = "[BUG] Precedence expression (line: 10) is defined for nonterminal symbol (line: 1). Precedence can be defined for only terminal symbol.\n" \
@@ -128,9 +128,9 @@ describe Lrama::Grammar do
     it "raises for duplicated precedence declarations" do
       grammar = Lrama::Grammar.new
       location = build_location("dup_precedence.y")
-      term = grammar.add_term(Lrama::Lexer::Token::Ident.new("expr", location: location))
-      grammar.add_left(term, 0, "tSTRING", 7)
-      grammar.add_precedence(term, 1, "tSTRING", 8)
+      term = grammar.add_term(Lrama::Lexer::Token::Ident.new("tSTRING", location: location))
+      grammar.add_left(term, 0, 7)
+      grammar.add_precedence(term, 1, 8)
       grammar.fill_symbol_number
 
       expect_raises(Exception, "%precedence redeclaration for tSTRING (line: 8) previous declaration was %left (line: 7)") do
@@ -141,10 +141,10 @@ describe Lrama::Grammar do
     it "raises for multiple duplicated precedence declarations" do
       grammar = Lrama::Grammar.new
       location = build_location("dup_precedence_multi.y")
-      term = grammar.add_term(Lrama::Lexer::Token::Ident.new("expr", location: location))
-      grammar.add_left(term, 0, "tSTRING", 7)
-      grammar.add_precedence(term, 1, "tSTRING", 8)
-      grammar.add_nonassoc(term, 3, "tSTRING", 10)
+      term = grammar.add_term(Lrama::Lexer::Token::Ident.new("tSTRING", location: location))
+      grammar.add_left(term, 0, 7)
+      grammar.add_precedence(term, 1, 8)
+      grammar.add_nonassoc(term, 3, 10)
       grammar.fill_symbol_number
 
       expected = "%precedence redeclaration for tSTRING (line: 8) previous declaration was %left (line: 7)\n" \
@@ -158,11 +158,12 @@ describe Lrama::Grammar do
     it "raises for duplicated precedence across multiple tokens" do
       grammar = Lrama::Grammar.new
       location = build_location("dup_precedence_multi_token.y")
-      term = grammar.add_term(Lrama::Lexer::Token::Ident.new("expr", location: location))
-      grammar.add_left(term, 0, "tSTRING", 7)
-      grammar.add_precedence(term, 1, "tSTRING", 8)
-      grammar.add_left(term, 2, "tNUMBER", 9)
-      grammar.add_nonassoc(term, 3, "tNUMBER", 10)
+      term = grammar.add_term(Lrama::Lexer::Token::Ident.new("tSTRING", location: location))
+      number = grammar.add_term(Lrama::Lexer::Token::Ident.new("tNUMBER", location: location))
+      grammar.add_left(term, 0, 7)
+      grammar.add_precedence(term, 1, 8)
+      grammar.add_left(number, 2, 9)
+      grammar.add_nonassoc(number, 3, 10)
       grammar.fill_symbol_number
 
       error = expect_raises(Exception) do
@@ -177,13 +178,15 @@ describe Lrama::Grammar do
     it "only reports duplicated tokens when mixed with unique tokens" do
       grammar = Lrama::Grammar.new
       location = build_location("dup_precedence_mix.y")
-      term = grammar.add_term(Lrama::Lexer::Token::Ident.new("expr", location: location))
-      grammar.add_left(term, 0, "tSTRING", 7)
-      grammar.add_precedence(term, 1, "tSTRING", 8)
-      grammar.add_nonassoc(term, 2, "tSTRING", 10)
-      grammar.add_left(term, 3, "tNUMBER", 7)
-      grammar.add_nonassoc(term, 4, "tNUMBER", 10)
-      grammar.add_right(term, 5, "tIDENT", 9)
+      term = grammar.add_term(Lrama::Lexer::Token::Ident.new("tSTRING", location: location))
+      number = grammar.add_term(Lrama::Lexer::Token::Ident.new("tNUMBER", location: location))
+      ident = grammar.add_term(Lrama::Lexer::Token::Ident.new("tIDENT", location: location))
+      grammar.add_left(term, 0, 7)
+      grammar.add_precedence(term, 1, 8)
+      grammar.add_nonassoc(term, 2, 10)
+      grammar.add_left(number, 3, 7)
+      grammar.add_nonassoc(number, 4, 10)
+      grammar.add_right(ident, 5, 9)
       grammar.fill_symbol_number
 
       error = expect_raises(Exception) do

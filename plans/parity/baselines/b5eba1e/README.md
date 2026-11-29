@@ -15,8 +15,11 @@ It is not the current implementation queue or current-baseline parity signoff.
 - Old checkpoint gates: 141 Crystal examples, 344 upstream examples, lint, build,
   regex inventory (1,059 declarations / 201 tests), Logos, and Alys passed.
 
+- [Old Precedence specs](grammar_precedence_spec.cr.txt) preserve the exact
+  `4efdafa` source before the current constructor migration. Retirement rationale
+  is in [the current feature record](../../precedence-current.md).
+
 Current manifests and the ledger contain only the new baseline. The
 [upgrade plan](../../upstream-upgrade.md) links the per-row carry/demotion report
-and records current contract changes. Existing Crystal assertions remain in
-place as regression/compatibility evidence; they were not weakened to manufacture
-new-baseline parity.
+and records current contract changes. Superseded optional-constructor assertions are archived with provenance; current
+contract assertions use the new Ruby oracle.

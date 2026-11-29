@@ -3,30 +3,19 @@ module Lrama
     class Precedence
       include Comparable(Precedence)
       property symbol : Grammar::Symbol?
-      property s_value : String?
       property type : ::Symbol?
       property precedence : Int32?
       property lineno : Int32?
       getter used_by_lalr : Array(State::ResolvedConflict)?
       getter used_by_ielr : Array(State::ResolvedConflict)?
 
-      # Preserve the port's original five-position construction API.
-      def initialize(
-        @symbol : Grammar::Symbol,
-        @s_value : String,
-        @type : ::Symbol,
-        @precedence : Int32,
-        @lineno : Int32,
-      )
-      end
-
+      # Presence is required; explicit nil and later mutation match Ruby.
       def initialize(
         *,
-        @type : ::Symbol? = nil,
-        @symbol : Grammar::Symbol? = nil,
-        @precedence : Int32? = nil,
-        @s_value : String? = nil,
-        @lineno : Int32? = nil,
+        @type : ::Symbol?,
+        @symbol : Grammar::Symbol?,
+        @precedence : Int32?,
+        @lineno : Int32?,
       )
       end
 

@@ -9,7 +9,8 @@ module Lrama
 
         grammar.precedences.each do |precedence|
           next if precedence.used_by?
-          @logger.warn("Precedence #{precedence.s_value} (line: #{precedence.lineno}) is defined but not used in any rule.")
+          symbol = precedence.symbol || raise "Precedence symbol not initialized"
+          @logger.warn("Precedence #{symbol.name} (line: #{precedence.lineno}) is defined but not used in any rule.")
         end
       end
     end

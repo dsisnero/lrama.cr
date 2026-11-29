@@ -665,13 +665,13 @@ module Lrama
         sym = @grammar.add_term(id, nil, tag)
         case kind
         when :left
-          @grammar.add_left(sym, @precedence_number, id.s_value, id.first_line)
+          @grammar.add_left(sym, @precedence_number, id.first_line)
         when :right
-          @grammar.add_right(sym, @precedence_number, id.s_value, id.first_line)
+          @grammar.add_right(sym, @precedence_number, id.first_line)
         when :precedence
-          @grammar.add_precedence(sym, @precedence_number, id.s_value, id.first_line)
+          @grammar.add_precedence(sym, @precedence_number, id.first_line)
         else
-          @grammar.add_nonassoc(sym, @precedence_number, id.s_value, id.first_line)
+          @grammar.add_nonassoc(sym, @precedence_number, id.first_line)
         end
       end
       @precedence_number += 1
