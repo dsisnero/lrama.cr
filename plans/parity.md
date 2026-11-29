@@ -2,15 +2,14 @@
 
 ## Where we are
 
-- **Current focus:** precedence usage parity is complete; metadata writers and
-  optional constructor behavior are next.
+- **Current focus:** precedence metadata/constructor parity is complete within
+  the typed domain. Counter bounds and the shared integer domain are next.
 - **Next up:**
-  1. Implement [precedence metadata/constructor parity](parity/precedence-metadata.md).
-     Start with its Ruby observations, first red tests, and nullable consumer list.
-  2. Resolve Counter's Int32 overflow and supported integer-domain gap.
-  3. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
+  1. Implement [Counter bounds and integer-domain parity](parity/counter-bounds.md).
+     Start with boundary sequences and the rule-ID consumers before choosing types.
+  2. Audit remaining grammar frontend behavior, then state analysis, runtime/codegen,
      and CLI/reporting.
-  4. Repair native Ruby discovery/reconciliation coverage before a parser migration.
+  3. Repair native Ruby discovery/reconciliation coverage before a parser migration.
 - **Status by area:**
   - Tooling: resume checklist and inventory gates installed; Ameba 1.7.0 is
     built locally by `make lint`, with all findings resolved. Alys is pinned to
@@ -21,8 +20,9 @@
     undeclared `uniwidth` dependency; see [Development](../docs/development.md).
   - Grammar frontend: Type, Reference, and parameterized action binding have nine
     ported rows. Named-reference numbering is partial with regression coverage.
-    Precedence usage now matches lazy readers and direct collection mutation.
-    Metadata/constructor contracts and counter overflow remain confirmed gaps.
+    Precedence usage and nullable typed metadata/writers/comparisons now match
+    their scoped contracts. Counter overflow and broader Struct/integer domains
+    remain open; three Precedence class/namespace fragments remain partial.
   - State analysis: bitmap conversion cases and ordering fixed; its six rows
     document the intentional Set representation. Digraph remains partial;
     LALR/IELR and counterexample behavior remain unaudited.
@@ -34,7 +34,7 @@
     (`b5eba1e35c19ad0911b486fe31acf16f4217b7da`) under `lrama/`.
   - Regex discovery covers the complete reference checkout, including Ruby code
     in docs/examples. It does not capture every grammar/template behavior.
-  - Ledger: 14 `ported`, 20 `partial`, six `intentional_divergence`, and 1,019
+  - Ledger: 14 `ported`, 23 `partial`, six `intentional_divergence`, and 1,016
     `missing` declaration rows. The generated test snapshot retains 201 baseline
     rows; four bitmap cases have Crystal equivalents, and Type has eight
     characterization specs. Counts are not completion percentages. Earlier
@@ -43,20 +43,15 @@
     Chiasmus v0.3.4 reconciliation emits no Ruby definitions despite scanning
     133 files. Its empty mapping output is unusable; retain the regex ledger.
   - Preserve the generated regex vocabulary; review any parser or scope migration.
-- **Last implementation checkpoints:** `650ed4e` (precedence usage), `6760494`
-  (working Alys fork/integration). This handoff adds the dependency refresh and
-  the concrete metadata feature plan; the next parity implementation is unstarted.
+- **Last implementation checkpoint:** the metadata feature commit containing
+  this plan follows `7f078e4`; Alys and dependency updates are already complete.
+  Counter implementation has not started.
 - **Gates (2026-11-28):** `make lint` (137 files, zero findings), `make test`
-  (129 examples), and `make inventory` pass (1,059 declarations, 201 tests;
-  regex backend). No-codegen library compilation and audit-probe lint pass.
-  Focused precedence/reporter/IELR/warnings/golden checks pass 16 examples.
-  Paired probes agree on usage and Reference behavior; only metadata setters
-  and Counter bounds differ. `make spec-logos` passes (129 frontend specs and
-  generated lexer contracts). `make build`, frozen local dependency installation,
-  and `make spec-alys` pass after importing regex-automata `f950388`, retaining
-  the verified codespan pin, and repairing installed parity-script modes.
-  Alys remains pinned to its working macOS arm64 compatibility fork.
-  The fork's unit and recorder/converter integration checks also pass.
+  (141 examples), and `make inventory` pass (1,059 declarations, 201 tests;
+  regex backend). Focused precedence/reporting/IELR/warnings/golden checks pass
+  28 examples. `make build`, `make spec-logos` (141 frontend specs and generated
+  lexer contracts), and `make spec-alys` pass. Audit-probe format/lint pass.
+  Expanded probes agree on metadata, Reference, and usage; only Counter differs.
   With mise Ruby 4.0.10, upstream RSpec passes 344 examples and the adversarial
   wrapper exits successfully (completion caveat below).
 - **Separate parity-signoff limitations:** native vocabulary audit previously
@@ -75,7 +70,7 @@
 - [x] Audit precedence, reference, and counter declaration contracts.
 - [x] Restore shared mutable references in action binding and rule construction.
 - [x] Match precedence usage collections and predicates ([feature plan](parity/precedence.md)).
-- [ ] Match precedence metadata writers and constructor contracts.
+- [x] Match precedence metadata writers and constructor contracts ([scope](parity/precedence-metadata.md)).
 - [ ] Resolve counter overflow and integer-domain differences.
 - [ ] Map remaining grammar frontend behavior to upstream tests and ledger evidence.
 - [ ] Map state construction/conflict analysis behavior and evidence.
@@ -89,9 +84,10 @@ from the roadmap or matching filenames.
 
 ## Linked plans and evidence
 
-- **Active next feature:** [precedence metadata/constructor parity](parity/precedence-metadata.md).
-- **Complete:** [precedence usage parity](parity/precedence.md).
-- **Next area:** counter bounds, then the remaining grammar frontend audit.
+- **Active next feature:** [Counter bounds and integer domain](parity/counter-bounds.md).
+- **Complete:** [precedence usage](parity/precedence.md) and
+  [metadata/constructor parity](parity/precedence-metadata.md).
+- **Next area:** the remaining grammar frontend audit.
 - [Declaration contract audit](parity/declaration-contracts.md) records confirmed
   differences and the completed Reference follow-up.
 - [Initial audit](parity/initial-audit.md) records the earlier inventory review.
@@ -116,3 +112,8 @@ not behavioral equivalence. Never regenerate the curated ledger over manual work
 - Bitmap storage intentionally uses `Set(Int32)` rather than Ruby Integer;
   constructors and conversion behavior are characterized over native bitmaps.
   Raw integer bitmap arguments and arbitrary-size position values are not exposed.
+
+- Precedence metadata stays typed and bounded (`Int32?` ranks/lines); generic Ruby
+  Struct operations are not signed off. Missing-symbol consumers use an explicit
+  native error instead of Ruby nil-dereference diagnostics. Rationale and limits:
+  [metadata boundaries](parity/precedence-metadata.md#remaining-boundaries-and-native-integration).

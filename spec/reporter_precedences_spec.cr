@@ -30,4 +30,13 @@ describe Lrama::Reporter::Precedences do
     output.to_s.includes?("Precedences").should be_true
     output.to_s.includes?("resolve conflict").should be_true
   end
+
+  it "requires a symbol for a used precedence after metadata mutation" do
+    states = build_states("%token NUM\n%left '+'\n%%\nexpr: expr '+' expr | NUM ;\n%%\n")
+    precedence = states.precedences.find(&.used_by?) || raise "Expected a used precedence"
+    precedence.symbol = nil
+    expect_raises(Exception, "Precedence symbol not initialized") do
+      Lrama::Reporter::Precedences.new.report(IO::Memory.new, states)
+    end
+  end
 end

@@ -1,14 +1,17 @@
-# Next feature — precedence metadata and constructors
+# Completed feature — precedence metadata and constructors
 
 ## Where we are
 
-- **Status:** active next feature; implementation has not started.
-- **Completed prerequisite:** precedence usage tracking is committed in `650ed4e`.
-  Keep its five characterization specs and nullable usage readers passing.
-- **Current gap:** Crystal requires five positional, non-null metadata values and
-  exposes readers only. Ruby accepts omitted keyword members and exposes writers.
-- **First action:** after the baseline gates, add metadata characterization specs,
-  then implement the smallest compatible API and adapt nullable consumers.
+- **Status:** complete within the typed metadata domain; no Counter work started.
+- **Implementation checkpoint:** the metadata feature commit containing this
+  plan follows `7f078e4`. Precedence usage remains committed in `650ed4e`.
+- **Implemented:** all five nullable metadata readers/writers, no-argument and
+  optional keyword construction, current-rank comparisons, and ordering errors
+  for exactly one omitted rank. The original five-position API remains available.
+- **Validation:** 16 precedence specs and 28 focused integration examples pass.
+  Paired Ruby/Crystal probes agree on defaults, writers, alias mutation, nil
+  resets, partial construction, comparisons, and usage; only Counter differs.
+- **Next feature:** [Counter bounds and integer domain](counter-bounds.md).
 
 The [main plan](../parity.md) owns current gate results and subsequent work.
 
@@ -56,32 +59,26 @@ upstream RSpec and broader Ruby probes.
   helper currently dereference `precedence.symbol` directly.
 - Diagnostics: `src/lrama/grammar.cr` and
   `src/lrama/warnings/useless_precedence.cr` interpolate metadata.
-- Probe: `scripts/audit/declaration_contracts.cr` computes rank + 1 and constructs
-  a comparison object positionally; narrow nullable values explicitly if needed.
+- Probe: `scripts/audit/declaration_contracts.cr` narrows the prepared rank and
+  constructs a rank-only keyword comparison object, matching the Ruby probe.
 
-Search all callers again when implementing; this list is a starting point.
+These consumers were checked in the completed feature; rescan on future API changes.
 
-## First red tests and implementation order
+## Completed characterization coverage
 
-1. Assert all five writer APIs, then test visible mutation through a shared alias,
-   including replacement symbol/type/text/rank/line values. The initial
-   `responds_to?` assertions can expose the current missing writers without
-   attempting to call a nonexistent method first.
-2. Characterize no-argument, rank-only keyword, explicit-nil, and fully populated
-   construction. A compile failure is a valid red test for an absent constructor.
-3. Cover omission versus explicit nil for each metadata member. Preserve the
-   supported typed domain; do not use fabricated defaults to hide absence.
-4. Match rank comparisons for valid ranks, both omitted ranks, and one omitted
-   rank, including equality and ordering errors. Distinguish `<=>` returning nil
-   from ordering raising; do not turn incomparable values into equal rank zero.
-5. Prove metadata mutation does not clear, copy, or mark usage collections.
-6. Adapt the real constructors, state resolution, reporting, diagnostics, and
-   audit program. Use explicit nil narrowing rather than unsafe assertions.
+1. All five writer APIs, shared alias mutation, replacement values, and resetting
+   every member to nil.
+2. No-argument, individual keyword, explicit-nil, fully populated, and legacy
+   five-position construction. Zero and empty-string values remain present.
+3. Numeric, omitted/omitted, and omitted/present ranks; equality ignores unrelated
+   metadata, while all four ordering operators reject incomparable pairs.
+4. Metadata mutations retain usage-list identity, conflict contents, and counts.
+5. Nil duplicate-name keys match Ruby, and real grammar/reporter consumers reject
+   missing symbols through explicit native guards.
 
-Do not silently widen all grammar/state IDs or implement arbitrary Ruby-object
-fields in this feature. Any remaining numeric-domain or Struct-level behavior
-must stay documented as a gap rather than earning an unsupported class-level
-parity claim. Counter bounds remain the next separate feature.
+No grammar/state ID widening or arbitrary Ruby-object fields were added. The
+remaining domains are documented below instead of earning class-level signoff.
+Counter bounds remain the next separate feature.
 
 ## Acceptance and validation
 
@@ -99,13 +96,40 @@ crystal tool format --check scripts/audit/declaration_contracts.cr
 ./bin/ameba scripts/audit/declaration_contracts.cr
 ```
 
-After implementation, metadata observations should agree; Counter lines may still
-differ. Reference and usage observations must continue to agree. Expand probes
-when the existing rank-setter-only probe cannot demonstrate the new contracts.
+Expanded metadata, Reference, and usage observations agree. The probe diff now
+contains only the Counter overflow lines.
 
-Before completion, run `make lint`, `make test`, `make inventory`,
-`make spec-logos`, and `make spec-alys`. Review all eight existing Precedence ledger
-rows; its five mark/predicate rows are already ported, while three class/namespace
-fragments remain partial. Regex discovery omits `<=>`; retain IDs and backend.
-Update only justified statuses and references, refresh the plan/audit evidence,
-and commit the whole feature before starting Counter work.
+Completion gates are `make lint`, `make test`, `make inventory`,
+`make build`, `make spec-logos`, and `make spec-alys`. All eight Precedence ledger
+rows were reviewed: five mark/predicate rows remain ported and three
+class/namespace fragments remain partial. Regex discovery omits `<=>`; IDs and
+backend are unchanged.
+
+## Remaining boundaries and native integration
+
+This feature does not sign off arbitrary-precision rank/line values or generic
+Ruby Struct operations (including `eql?`/hash/container APIs). The three
+class/namespace inventory fragments remain partial; the five usage methods stay
+ported. The supported metadata types are `Symbol?`, `Grammar::Symbol?`, `Int32?`,
+`String?`, and `Int32?` respectively.
+
+Duplicate-name validation accepts nil keys, matching Ruby's Hash behavior.
+Grammar preparation and used-precedence reporting require a symbol and now raise
+an explicit native `Exception` with `Precedence symbol not initialized` if it is
+missing. Ruby instead fails through nil dereference with `NoMethodError`. This
+native diagnostic adaptation avoids unsafe assertions or silent omission;
+exact exception parity for invalid consumer objects is not claimed.
+
+The missing-writer spec failed before implementation, and constructor specs
+failed to compile against the original required five-argument signature. Crystal's
+Comparable source confirmed that nil ordering would otherwise return false;
+explicit overrides now raise Ruby-compatible `ArgumentError` for all four
+ordering operators. Existing usage identity/content assertions remain intact.
+
+Three touched consumer methods now have partial ledger entries rather than
+remaining unaudited/missing: sorting, duplicate validation, and report output.
+The existing sort also uses zero for an absent symbol number and retains a mutable
+precedence array, while Ruby sorts raw numbers and freezes the array. These
+pre-existing collection/number behaviors were not changed or signed off here;
+return to them in the remaining grammar frontend audit. Reporting's complete
+IELR/deduplication/order surface likewise remains outside this metadata feature.

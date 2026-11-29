@@ -12,7 +12,8 @@ module Lrama
         io << "Precedences\n\n"
 
         used_precedences.each do |precedence|
-          io << "  precedence on #{precedence.symbol.display_name} is used to resolve conflict on\n"
+          symbol = precedence.symbol || raise "Precedence symbol not initialized"
+          io << "  precedence on #{symbol.display_name} is used to resolve conflict on\n"
 
           if (uses = precedence.used_by_lalr) && !uses.empty?
             io << "    LALR\n"

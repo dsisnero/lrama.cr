@@ -28,9 +28,9 @@ below as desired behavior, and their success does not close those gaps.
 ## Differences recorded at the audit checkpoint
 
 The committed probes run the actual pinned Ruby classes and the native classes.
-The table records their outputs at `8246457`; rerunning now reflects the Reference and precedence usage
-fixes below. They build the same small expression grammar for precedence use and
-bind the same parameterized action `$X` to argument `NUM`.
+The table records their outputs at `8246457`; rerunning now reflects Reference,
+precedence usage, and metadata fixes below. They build the same small expression
+grammar for precedence use and bind parameterized action `$X` to argument `NUM`.
 
 | Observation | Pinned Ruby | Crystal at `8246457` |
 | --- | --- | --- |
@@ -65,7 +65,8 @@ array lookup rather than consuming a lazy iterator before reading its first item
 All four Reference declaration-file rows are now ported with code/spec evidence;
 `Rhs#resolve_user_code` is separately ported. Rule-builder numbering remains
 partial because its remaining midrule/ambiguity/forward-reference behavior has
-not been fully characterized. Precedence metadata and Counter differences remain open.
+not been fully characterized. Counter bounds and the additional typed/Struct
+boundaries described below remain open.
 
 ### Precedence usage (fixed after the audit)
 
@@ -79,9 +80,23 @@ All five discovered mark/predicate methods are ported; the three class/namespace
 fragments remain partial. The `<=>` operator is absent from regex discovery and
 is tested directly.
 
-Ruby's Struct metadata writers and optional constructor fields remain broader
-than the current Crystal API. These differences remain open, not accepted
-divergences, and are the next feature. See [precedence usage](precedence.md).
+### Precedence metadata (fixed after the audit)
+
+All five metadata members now accept nil defaults and shared typed writes.
+No-argument and optional keyword construction match the oracle; the port's
+five-position constructor remains supported. Comparison reads current ranks,
+returns zero for two omitted ranks, and nil for a mixed omitted/present pair.
+All four ordering operators raise `ArgumentError` for incomparable pairs rather
+than inheriting Crystal Comparable's false result. Equal ranks compare equal
+regardless of other metadata. Mutations do not replace or reset usage lists.
+
+Sixteen precedence specs plus real reporting/preparation regressions cover the
+new behavior; nil duplicate-name keys also match Ruby. Expanded paired probes
+now differ only at Counter overflow. Native missing-symbol consumer diagnostics,
+Int32 field limits, and the unaudited generic Struct surface are recorded in
+[the completed metadata plan](precedence-metadata.md); the three class/namespace
+rows remain partial. Three touched consumer methods also have partial ledger
+evidence. No generic Struct/hash or arbitrary-precision claim is made.
 
 ### Counter bounds remain partial
 

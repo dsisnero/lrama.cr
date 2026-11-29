@@ -218,10 +218,10 @@ lib/lrama/grammar.rb::method::set_precedence	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::set_start_nterm	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::set_union	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::setup_rules	method	missing	-	auto-generated
-lib/lrama/grammar.rb::method::sort_precedence	method	missing	-	auto-generated
+lib/lrama/grammar.rb::method::sort_precedence	method	partial	src/lrama/grammar.cr,spec/grammar_precedence_spec.cr	Missing-symbol guard and complete-grammar path characterized; native symbol-number fallback to zero and mutable precedence array differ from upstream sorting/freezing; plans/parity/precedence-metadata.md
 lib/lrama/grammar.rb::method::unique_rule_s_values	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::validate!	method	missing	-	auto-generated
-lib/lrama/grammar.rb::method::validate_duplicated_precedence!	method	missing	-	auto-generated
+lib/lrama/grammar.rb::method::validate_duplicated_precedence!	method	partial	src/lrama/grammar.cr,spec/grammar_precedence_spec.cr	Nil duplicate-name keys and diagnostics characterized with Ruby oracle; wider declaration/redeclaration combinations not signed off; plans/parity/precedence-metadata.md
 lib/lrama/grammar.rb::method::validate_no_precedence_for_nterm!	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::validate_rule_lhs_is_nterm!	method	missing	-	auto-generated
 lib/lrama/grammar.rb::module::Lrama	module	missing	-	auto-generated
@@ -333,14 +333,14 @@ lib/lrama/grammar/percent_code.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::class::PercentCode	class	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::method::PercentCode.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::class::Grammar	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Usage readers/marks/predicates and numeric ordering characterized; metadata writers and optional constructor fields remain open; namespace rows cover only this file fragment; plans/parity/precedence.md
-lib/lrama/grammar/precedence.rb::class::Precedence	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Usage readers/marks/predicates and numeric ordering characterized; metadata writers and optional constructor fields remain open; namespace rows cover only this file fragment; plans/parity/precedence.md
+lib/lrama/grammar/precedence.rb::class::Grammar	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Optional typed metadata, shared writers, nil-rank comparison/ordering, and usage characterized; Int32 metadata bounds and generic Struct operations remain outside this signoff; namespace rows cover only this file fragment; plans/parity/precedence-metadata.md
+lib/lrama/grammar/precedence.rb::class::Precedence	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Optional typed metadata, shared writers, nil-rank comparison/ordering, and usage characterized; Int32 metadata bounds and generic Struct operations remain outside this signoff; namespace rows cover only this file fragment; plans/parity/precedence-metadata.md
 lib/lrama/grammar/precedence.rb::method::Grammar.mark_used_by_lalr	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
 lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_ielr	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
 lib/lrama/grammar/precedence.rb::method::used_by?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
 lib/lrama/grammar/precedence.rb::method::used_by_ielr?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
 lib/lrama/grammar/precedence.rb::method::used_by_lalr?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
-lib/lrama/grammar/precedence.rb::module::Lrama	module	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Usage readers/marks/predicates and numeric ordering characterized; metadata writers and optional constructor fields remain open; namespace rows cover only this file fragment; plans/parity/precedence.md
+lib/lrama/grammar/precedence.rb::module::Lrama	module	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Optional typed metadata, shared writers, nil-rank comparison/ordering, and usage characterized; Int32 metadata bounds and generic Struct operations remain outside this signoff; namespace rows cover only this file fragment; plans/parity/precedence-metadata.md
 lib/lrama/grammar/printer.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::class::Printer	class	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::method::Printer.translated_code	method	missing	-	auto-generated
@@ -767,7 +767,7 @@ lib/lrama/reporter/grammar.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/reporter/precedences.rb::class::Precedences	class	missing	-	auto-generated
 lib/lrama/reporter/precedences.rb::class::Reporter	class	missing	-	auto-generated
 lib/lrama/reporter/precedences.rb::method::Precedences.report	method	missing	-	auto-generated
-lib/lrama/reporter/precedences.rb::method::Reporter.report_precedences	method	missing	-	auto-generated
+lib/lrama/reporter/precedences.rb::method::Reporter.report_precedences	method	partial	src/lrama/reporter/precedences.cr,spec/reporter_precedences_spec.cr,spec/golden_output_spec.cr	Common report and missing-symbol failure covered; native missing-symbol diagnostic differs and full IELR/deduplication/state-order output not audited; plans/parity/precedence-metadata.md
 lib/lrama/reporter/precedences.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/reporter/profile/call_stack.rb::class::Reporter	class	missing	-	auto-generated
 lib/lrama/reporter/profile/call_stack.rb::func::CallStack.report	func	missing	-	auto-generated

@@ -8,8 +8,8 @@
 - **Validation:** all five precedence specs pass, including regressions first
   observed failing on eager readers and stale predicates. The paired probes now
   agree on usage; metadata setters and Counter overflow still differ.
-- **Next feature:** [metadata and constructors](precedence-metadata.md), with
-  concrete Ruby observations, first red tests, and nullable consumer guidance.
+- **Completed follow-up:** [metadata and constructors](precedence-metadata.md).
+  Follow the main plan for live ordering; Counter bounds are next.
 
 The [main plan](../parity.md) owns overall order and current gate results.
 

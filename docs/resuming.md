@@ -6,7 +6,9 @@ Start with [the parity plan](../plans/parity.md) → **Where we are** for focus,
 ordered next features, area status, and known gate failures. Follow the first
 **Next up** link to its concrete feature plan (red tests, source files, consumers,
 and acceptance checks). It is the current state; the [original roadmap](../plan.md)
-supplies detailed feature descriptions.
+supplies detailed feature descriptions. Keep the live plan within 200 lines /
+16,000 UTF-8 bytes and load only the active feature page; `make inventory` checks
+this size budget before discovery.
 
 Use [the symbol ledger](../plans/inventory/ruby_port_inventory.tsv) for individual
 parity decisions. Its initial `missing` rows are unaudited discovery results.
@@ -65,9 +67,8 @@ Current progress and the active feature link live only in the parity plan; this
 checklist does not duplicate its task status. Completed Reference fixes are
 already committed. Historical audit tables can show old failures: rerun the
 committed probes for current observations. Outputs and failing logs under `temp/`
-are scratch data, not the current baseline. The active metadata feature has not
-been implemented; its linked plan carries the Ruby observations and first red
-tests. Do not redo the completed Alys compatibility patch or precedence usage work.
+are scratch data, not the current baseline. Completed feature pages are evidence,
+not the current queue; follow the active feature link in the main plan.
 
 Keep `shard.override.yml` with the lockfile: it selects the untagged regex-automata
 allocation fix. Codespan is deliberately pinned around an upstream undeclared

@@ -8,6 +8,9 @@ Changes are grouped by release date and category. Only user-facing changes are i
 
 ### Fixed
 
+- Precedence declarations now support optional metadata and shared member writers;
+  comparisons of one missing rank raise for ordering, matching upstream behavior.
+
 - Precedence usage readers now start as `nil`; usage predicates and counts reflect
   direct mutations of the exposed conflict lists.
 

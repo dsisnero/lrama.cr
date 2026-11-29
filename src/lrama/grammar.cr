@@ -448,7 +448,7 @@ module Lrama
 
     def validate_duplicated_precedence!
       errors = [] of String
-      seen = {} of String => Precedence
+      seen = {} of String? => Precedence
       precedences.each do |prec|
         s_value = prec.s_value
         if first = seen[s_value]?
@@ -484,7 +484,8 @@ module Lrama
 
     private def sort_precedence
       @precedences.sort_by! do |prec|
-        prec.symbol.number || 0
+        symbol = prec.symbol || raise "Precedence symbol not initialized"
+        symbol.number || 0
       end
     end
 

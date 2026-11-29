@@ -7,27 +7,27 @@ implemented today, and how to migrate from the Ruby version.
 
 Use Crystal to run the CLI directly from source:
 
-```
+```bash
 crystal run src/lrama/main.cr -- --help
 ```
 
 If you want a faster build for repeated runs:
 
-```
+```bash
 crystal build --release -o bin/lrama src/lrama/main.cr
 ./bin/lrama --help
 ```
 
 To generate a parser with the built binary:
 
-```
+```bash
 ./bin/lrama sample/calc.y -o sample/calc_parser.cr
 crystal build sample/calc_parser.cr -o calc_parser
 ```
 
 ### Example: SQL Grammar With Lexer DSL
 
-```
+```bash
 ./bin/lrama examples/sql.y -o examples/sql_parser.cr
 crystal build examples/sql_parser.cr -o temp/sql_parser
 printf "SELECT id, name FROM users WHERE age > 18 AND active = 1;\n" | temp/sql_parser
@@ -89,3 +89,21 @@ declared members have typed readers and writers.
 Use `reference.dup` when independent field updates are needed. References retain
 field-based equality with an exact runtime-class check and consistent native
 hashing. Source token equality uses token class and text rather than location.
+
+## Precedence metadata
+
+`Lrama::Grammar::Precedence.new` accepts omitted keyword fields; all five metadata
+members default to nil and have typed writers. The existing five-position
+constructor remains available. Getters now return nullable values, so callers
+must narrow fields before using their symbol, string, or integer operations.
+Valid grammar construction still supplies complete metadata.
+
+Comparisons use the current rank only. Two omitted ranks compare equal; exactly
+one omitted rank makes `<=>` return nil. Ordering (`<`, `<=`, `>`, `>=`) then
+raises `ArgumentError`, matching Ruby instead of Crystal's default false result.
+Mutation does not replace or clear the usage collections.
+
+Rank and line fields remain `Int32?`; arbitrary Ruby integers/objects and generic
+Struct APIs are not promised. Consumers that need a symbol (grammar preparation
+and used-precedence reporting) raise `Precedence symbol not initialized` if it
+is absent, rather than discarding the declaration.

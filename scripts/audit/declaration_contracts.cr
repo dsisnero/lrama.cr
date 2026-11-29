@@ -6,7 +6,8 @@ grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(file)).parse
 grammar.prepare
 precedence = grammar.precedences.first
 puts "precedence.rank_setter=#{precedence.responds_to?(:precedence=)}"
-higher = Lrama::Grammar::Precedence.new(precedence.symbol, precedence.s_value, precedence.type, precedence.precedence + 1, precedence.lineno)
+rank = precedence.precedence || raise "Expected a rank in the prepared grammar"
+higher = Lrama::Grammar::Precedence.new(precedence: rank + 1)
 puts "precedence.order=#{[precedence <=> higher, higher <=> precedence, precedence <=> precedence].inspect}"
 puts "precedence.initial=#{precedence.used_by_lalr.inspect}"
 states = Lrama::States.new(grammar, Lrama::Tracer.new)
@@ -16,6 +17,30 @@ uses = precedence.used_by_lalr
 raise "Expected LALR usage after conflict resolution" unless uses
 uses.clear
 puts "precedence.cleared=#{precedence.used_by_lalr?}"
+empty = Lrama::Grammar::Precedence.new
+puts "precedence.defaults=#{[empty.type, empty.symbol, empty.precedence, empty.s_value, empty.lineno].inspect}"
+partial = Lrama::Grammar::Precedence.new(precedence: 1)
+puts "precedence.partial=#{[partial.type, partial.symbol, partial.precedence, partial.s_value, partial.lineno].inspect}"
+shared = empty
+shared.type = :right
+shared.symbol = precedence.symbol
+shared.precedence = 2
+shared.s_value = "PLUS"
+shared.lineno = 0
+puts "precedence.mutated=#{[empty.type, empty.symbol.same?(precedence.symbol), empty.precedence, empty.s_value, empty.lineno].inspect}"
+puts "precedence.ranks=#{[empty <=> partial, partial <=> empty].inspect}"
+shared.type = nil
+shared.symbol = nil
+shared.precedence = nil
+shared.s_value = nil
+shared.lineno = nil
+puts "precedence.reset=#{[empty.type, empty.symbol, empty.precedence, empty.s_value, empty.lineno].inspect}"
+puts "precedence.omitted_compare=#{[empty <=> Lrama::Grammar::Precedence.new, empty <=> partial, partial <=> empty].inspect}"
+begin
+  puts "precedence.omitted_order=#{empty < partial}"
+rescue ArgumentError
+  puts "precedence.omitted_order=ArgumentError"
+end
 reference = Lrama::Grammar::Reference.new(:dollar, 0, 2, name: "X")
 other = reference
 other.name = "Y"
