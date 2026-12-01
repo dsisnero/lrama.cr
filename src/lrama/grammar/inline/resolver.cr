@@ -20,7 +20,7 @@ module Lrama
 
         private def build_rule(
           rhs : Grammar::Parameterized::Rhs,
-          token : Lexer::Token::Base,
+          token : Node::RuleRhs::Rhs,
           index : Int32,
           rule : Grammar::Parameterized::Rule,
         )
@@ -34,7 +34,10 @@ module Lrama
           builder.lhs = @rule_builder.lhs
           builder.line = @rule_builder.line
           builder.precedence_sym = @rule_builder.precedence_sym
-          builder.user_code = replace_user_code(rhs, index)
+          if action = replace_action(rhs, index)
+            builder.add_rhs(action)
+          end
+          builder.complete_input
           builder
         end
 
@@ -42,13 +45,13 @@ module Lrama
           builder : Grammar::RuleBuilder,
           rhs : Grammar::Parameterized::Rhs,
           index : Int32,
-          token : Lexer::Token::Base,
+          token : Node::RuleRhs::Rhs,
           rule : Grammar::Parameterized::Rule,
         )
           @rule_builder.rhs.each_with_index do |tok, idx|
             if idx == index
               rhs.symbols.each do |sym|
-                if token.is_a?(Lexer::Token::InstantiateRule)
+                if token.is_a?(Node::RuleRhs::InstantiateRule)
                   bindings = Grammar::Binding.new(rule.parameters, token.args)
                   builder.add_rhs(bindings.resolve_symbol(sym))
                 else
@@ -61,21 +64,26 @@ module Lrama
           end
         end
 
-        private def replace_user_code(rhs : Grammar::Parameterized::Rhs, index : Int32)
-          user_code = @rule_builder.user_code
-          rhs_code = rhs.user_code
-          return user_code unless user_code && rhs_code
-
-          code = user_code.s_value.gsub("$#{index + 1}", rhs_code.s_value)
-          user_code.references.each do |ref|
+        private def replace_action(rhs : Grammar::Parameterized::Rhs, index : Int32)
+          action = @rule_builder.action
+          rhs_action = rhs.action
+          return action unless action && rhs_action
+          inline_index = index + 1
+          offset = rhs.symbols.size - 1
+          code = action.code.s_value
+          action.code.references.reverse_each do |ref|
             ref_index = ref.index
-            next unless ref_index
-            next if ref_index <= index
-            offset = rhs.symbols.size - 1
-            code = code.gsub("$#{ref_index}", "$#{ref_index + offset}")
-            code = code.gsub("@#{ref_index}", "@#{ref_index + offset}")
+            next unless ref_index && ref_index >= inline_index
+            reference = code.byte_slice(ref.first_column, ref.last_column - ref.first_column)
+            replacement = if ref.type == :dollar && ref_index == inline_index
+                            rhs_action.code.s_value
+                          else
+                            reference.sub(/\d+\z/, (ref_index + offset).to_s)
+                          end
+            code = code.byte_slice(0, ref.first_column) + replacement + code.byte_slice(ref.last_column, code.bytesize - ref.last_column)
           end
-          Lexer::Token::UserCode.new(code, location: user_code.location)
+          resolved = Lexer::Token::UserCode.new(code, location: action.code.location)
+          Node::RuleRhs::Action.new(code: resolved, alias_name: action.alias_name, tag: action.tag, location: action.location)
         end
       end
     end

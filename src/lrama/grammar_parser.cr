@@ -387,7 +387,7 @@ module Lrama
       @opening_prec_seen || @trailing_prec_seen
     end
 
-    private def on_action_error(message : String, token : Lexer::Token::Base? = nil)
+    private def on_action_error(message : String, token : (Lexer::Token::Base | Grammar::Node::Base)? = nil)
       location = token ? token.location : @lexer.location
       raise ParseError.new(location.generate_error_message(message))
     end
@@ -830,8 +830,8 @@ module Lrama
       end
 
       list.each do |builder|
-        if builder.rhs.size > 1
-          empties = builder.rhs.select(Lexer::Token::Empty)
+        if builder.rhs.count { |node| !node.is_a?(Grammar::Node::RuleRhs::Action) } > 1
+          empties = builder.rhs.select(Grammar::Node::RuleRhs::Empty)
           empties.each do |empty|
             on_action_error("%empty on non-empty rule", empty)
           end
@@ -900,23 +900,24 @@ module Lrama
     end
 
     private def handle_parameterized_rhs_action(builder : Grammar::Parameterized::Rhs, token : Lexer::TokenValue)
-      on_action_error("intermediate %prec in a rule", token[1].as(Lexer::Token::Base)) if @trailing_prec_seen
       unread_token(token)
       user_code = parse_action
       named_ref = parse_named_ref
-      user_code.alias_name = named_ref if named_ref
-      builder.user_code = user_code
+      builder.action = Grammar::Node::RuleRhs::Action.new(code: user_code, alias_name: named_ref, location: user_code.location)
       true
     end
 
     private def handle_parameterized_rhs_instantiate(builder : Grammar::Parameterized::Rhs, ident : Lexer::Token::Ident)
+      on_action_error("intermediate %prec in a rule", ident) if @trailing_prec_seen
       expect_token("(")
       args = parse_parameterized_args
-      expect_token(")")
+      closing = expect_token(")")[1].as(Lexer::Token::Base)
+      named_ref = parse_named_ref
       tag = parse_optional_tag
-      builder.symbols << Lexer::Token::InstantiateRule.new(
-        ident.s_value,
-        location: ident.location,
+      builder.symbols << Grammar::Node::RuleRhs::InstantiateRule.new(
+        name: ident.s_value,
+        location: merge_rhs_locations(ident.location, tag.try(&.location) || closing.location),
+        alias_name: named_ref,
         args: args,
         lhs_tag: tag
       )
@@ -927,15 +928,14 @@ module Lrama
       on_action_error("intermediate %prec in a rule", symbol) if @trailing_prec_seen
       suffix = parse_parameterized_suffix
       if suffix
-        builder.symbols << Lexer::Token::InstantiateRule.new(
-          suffix,
+        builder.symbols << Grammar::Node::RuleRhs::InstantiateRule.new(
+          name: suffix[0],
           location: symbol.location,
-          args: [symbol]
+          args: [Grammar::Node::RuleRhs.symbol(symbol)] of Grammar::Node::RuleRhs::Value
         )
       else
         named_ref = parse_named_ref
-        symbol.alias_name = named_ref if named_ref
-        builder.symbols << symbol
+        builder.symbols << Grammar::Node::RuleRhs::Symbol.new(token: symbol, alias_name: named_ref, location: symbol.location)
       end
       true
     end
@@ -974,15 +974,12 @@ module Lrama
     end
 
     private def handle_rhs_action(builder : Grammar::RuleBuilder, token : Lexer::TokenValue)
-      on_action_error("intermediate %prec in a rule", token[1].as(Lexer::Token::Base)) if @trailing_prec_seen
       unread_token(token)
       user_code = parse_action
       named_ref = parse_named_ref
-      user_code.alias_name = named_ref if named_ref
       tag = parse_optional_tag
-      user_code.tag = tag if tag
       builder.line ||= user_code.first_line
-      builder.user_code = user_code
+      builder.add_rhs(Grammar::Node::RuleRhs::Action.new(code: user_code, alias_name: named_ref, tag: tag, location: user_code.location))
       true
     end
 
@@ -993,13 +990,13 @@ module Lrama
       expect_token(")")
       named_ref = parse_named_ref
       tag = parse_optional_tag
-      token = Lexer::Token::InstantiateRule.new(
-        ident.s_value,
-        location: ident.location,
+      token = Grammar::Node::RuleRhs::InstantiateRule.new(
+        name: ident.s_value,
+        location: merge_rhs_locations(ident.location, tag.try(&.location)),
         args: args,
-        lhs_tag: tag
+        lhs_tag: tag,
+        alias_name: named_ref
       )
-      token.alias_name = named_ref if named_ref
       builder.add_rhs(token)
       builder.line ||= ident.first_line
       true
@@ -1011,21 +1008,25 @@ module Lrama
       if suffix
         named_ref = parse_named_ref
         tag = parse_optional_tag
-        inst = Lexer::Token::InstantiateRule.new(
-          suffix,
-          location: symbol.location,
-          args: [symbol],
-          lhs_tag: tag
+        inst = Grammar::Node::RuleRhs::InstantiateRule.new(
+          name: suffix[0],
+          location: merge_rhs_locations(symbol.location, tag.try(&.location)),
+          args: [Grammar::Node::RuleRhs.symbol(symbol)] of Grammar::Node::RuleRhs::Value,
+          lhs_tag: tag,
+          alias_name: named_ref
         )
-        inst.alias_name = named_ref if named_ref
         builder.add_rhs(inst)
         builder.line ||= symbol.first_line
       else
         named_ref = parse_named_ref
-        symbol.alias_name = named_ref if named_ref
-        builder.add_rhs(symbol)
+        builder.add_rhs(Grammar::Node::RuleRhs::Symbol.new(token: symbol, alias_name: named_ref, location: symbol.location))
       end
       true
+    end
+
+    private def merge_rhs_locations(first : Lexer::Location, last : Lexer::Location?)
+      return first unless last
+      Lexer::Location.new(first.grammar_file, first.first_line, first.first_column, last.last_line, last.last_column)
     end
 
     private def parse_named_ref
@@ -1054,7 +1055,7 @@ module Lrama
     end
 
     private def parse_parameterized_args
-      args = [] of Lexer::Token::Base
+      args = [] of Grammar::Node::RuleRhs::Value
       args << parse_parameterized_arg
       loop do
         token = next_token
@@ -1077,10 +1078,10 @@ module Lrama
         ident = token[1].as(Lexer::Token::Ident)
         expect_token("(")
         args = parse_parameterized_args
-        expect_token(")")
-        return Lexer::Token::InstantiateRule.new(
-          ident.s_value,
-          location: ident.location,
+        closing = expect_token(")")[1].as(Lexer::Token::Base)
+        return Grammar::Node::RuleRhs::InstantiateRule.new(
+          name: ident.s_value,
+          location: merge_rhs_locations(ident.location, closing.location),
           args: args
         )
       end
@@ -1089,12 +1090,12 @@ module Lrama
       raise ParseError.new("Expected symbol in parameterized args") unless symbol
 
       suffix = parse_parameterized_suffix
-      return symbol unless suffix
+      return Grammar::Node::RuleRhs.symbol(symbol) unless suffix
 
-      Lexer::Token::InstantiateRule.new(
-        suffix,
-        location: symbol.location,
-        args: [symbol]
+      Grammar::Node::RuleRhs::InstantiateRule.new(
+        name: suffix[0],
+        location: merge_rhs_locations(symbol.location, suffix[1]),
+        args: [Grammar::Node::RuleRhs.symbol(symbol)] of Grammar::Node::RuleRhs::Value
       )
     end
 
@@ -1106,14 +1107,15 @@ module Lrama
         return
       end
 
-      case token[0]
-      when "?"
-        "option"
-      when "+"
-        "nonempty_list"
-      else
-        "list"
-      end
+      name = case token[0]
+             when "?"
+               "option"
+             when "+"
+               "nonempty_list"
+             else
+               "list"
+             end
+      {name, token[1].as(Lexer::Token::Base).location}
     end
 
     private def parse_optional_tag

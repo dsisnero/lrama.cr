@@ -82,5 +82,5 @@ without removing its equality or location-independence assertions.
 ## Next areas
 
 [Counter bounds](counter-bounds.md) is now complete with explicit checked rule-ID
-adapters. [Grammar nodes/actions](grammar-nodes-actions.md) is the active next
-area; declaration probes retain only the action API capability difference.
+adapters. [RHS nodes/actions](grammar-nodes-actions.md) is also complete; declaration
+probes now agree. [Rule identity/location lowering](rule-lowering.md) is next.

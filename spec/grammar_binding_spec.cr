@@ -18,19 +18,19 @@ describe Lrama::Grammar::Binding do
     params << Lrama::Lexer::Token::Ident.new("X", location: location)
     params << Lrama::Lexer::Token::Ident.new("Y", location: location)
 
-    args = [] of Lrama::Lexer::Token::Base
-    args << Lrama::Lexer::Token::Ident.new("left", location: location)
-    args << Lrama::Lexer::Token::Ident.new("right", location: location)
+    args = [] of Lrama::Grammar::Node::RuleRhs::Value
+    args << Lrama::Grammar::Node::RuleRhs.symbol(Lrama::Lexer::Token::Ident.new("left", location: location))
+    args << Lrama::Grammar::Node::RuleRhs.symbol(Lrama::Lexer::Token::Ident.new("right", location: location))
     binding = Lrama::Grammar::Binding.new(params, args)
 
-    token = Lrama::Lexer::Token::InstantiateRule.new(
-      "pair",
+    token = Lrama::Grammar::Node::RuleRhs::InstantiateRule.new(
+      name: "pair",
       location: location,
-      args: params
+      args: params.map { |param| Lrama::Grammar::Node::RuleRhs.symbol(param).as(Lrama::Grammar::Node::RuleRhs::Value) }
     )
 
     binding.concatenated_args_str(token).should eq "pair_left_right"
-    resolved = binding.resolve_symbol(token).as(Lrama::Lexer::Token::InstantiateRule)
-    resolved.args.map(&.s_value).should eq ["left", "right"]
+    resolved = binding.resolve_symbol(token).as(Lrama::Grammar::Node::RuleRhs::InstantiateRule)
+    resolved.args.map(&.name).should eq ["left", "right"]
   end
 end

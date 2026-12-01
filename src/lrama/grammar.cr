@@ -1,5 +1,6 @@
 require "set"
 require "./bitmap"
+require "./grammar/node"
 require "./grammar/binding"
 require "./grammar/counter"
 require "./grammar/auxiliary"

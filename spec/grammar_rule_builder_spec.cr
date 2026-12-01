@@ -12,7 +12,7 @@ private def rule_builder_location
 end
 
 describe Lrama::Grammar::RuleBuilder do
-  it "numbers references and marks referred rhs" do
+  it "numbers references without marking ordinary symbol tokens" do
     location = rule_builder_location
     resolver = Lrama::Grammar::Parameterized::Resolver.new
     rule_counter = Lrama::Grammar::Counter.new(0)
@@ -26,7 +26,7 @@ describe Lrama::Grammar::RuleBuilder do
     builder.complete_input
     builder.setup_rules
 
-    builder.rhs.first.referred?.should be_true
+    builder.rhs.first.as(Lrama::Grammar::Node::RuleRhs::Symbol).token.referred?.should be_false
     builder.rules.size.should eq 1
   end
 end
@@ -52,7 +52,7 @@ describe Lrama::Grammar::RuleBuilder do
     code.references.last.name.should eq("$")
     retained.number.should eq(1)
     retained.index.should eq(1)
-    builder.rhs.first.referred?.should be_true
+    builder.rhs.first.as(Lrama::Grammar::Node::RuleRhs::Symbol).token.referred?.should be_false
   end
 end
 

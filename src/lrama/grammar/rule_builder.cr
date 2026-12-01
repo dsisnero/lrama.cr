@@ -7,8 +7,9 @@ module Lrama
       getter midrule_action_counter : Counter
       getter parameterized_resolver : Grammar::Parameterized::Resolver
       getter lhs_tag : Lexer::Token::Tag?
-      getter rhs : Array(Lexer::Token::Base)
-      property user_code : Lexer::Token::UserCode?
+      getter rhs : Array(Node::RuleRhs::Rhs)
+      getter action : Node::RuleRhs::Action?
+      @trailing_precedence : Bool = false
       property precedence_sym : Grammar::Symbol?
       @replaced_rhs : Array(Lexer::Token::Base)?
       @rules : Array(Grammar::Rule)
@@ -26,8 +27,8 @@ module Lrama
         @skip_preprocess_references : Bool = false,
       )
         @lhs = nil
-        @rhs = [] of Lexer::Token::Base
-        @user_code = nil
+        @rhs = [] of Node::RuleRhs::Rhs
+        @action = nil
         @precedence_sym = nil
         @line = nil
         @rules = [] of Grammar::Rule
@@ -38,24 +39,35 @@ module Lrama
         @replaced_rhs = nil
       end
 
-      def add_rhs(token : Lexer::Token::Base)
-        @line ||= token.line
-        flush_user_code
-        @rhs << token
+      def add_rhs(node : Node::RuleRhs::Rhs)
+        @line ||= node.location.first_line
+        @rhs << node
+        @trailing_precedence = false
       end
 
-      def user_code=(user_code : Lexer::Token::UserCode?)
-        @line ||= user_code.try(&.line)
-        flush_user_code
-        @user_code = user_code
+      def add_rhs(token : Lexer::Token::Base)
+        add_rhs(Node::RuleRhs.from_token(token))
+      end
+
+      # Native convenience adapter; the model stores Action nodes only.
+      def user_code=(code : Lexer::Token::UserCode?)
+        add_rhs(Node::RuleRhs.from_token(code)) if code
+      end
+
+      def user_code
+        action.try(&.code)
       end
 
       def precedence_sym=(precedence_sym : Grammar::Symbol?)
-        flush_user_code
         @precedence_sym = precedence_sym
+        @trailing_precedence = !precedence_sym.nil?
       end
 
       def complete_input
+        if !@trailing_precedence && (last = @rhs.last?).is_a?(Node::RuleRhs::Action)
+          @action = last
+          @rhs.pop
+        end
         freeze_rhs
       end
 
@@ -83,7 +95,7 @@ module Lrama
 
       private def build_rules
         tokens = @replaced_rhs || [] of Lexer::Token::Base
-        return if tokens.any? { |token| @parameterized_resolver.find_inline(token) }
+        return if has_inline_rules?
 
         rule = Rule.new(
           id: @rule_counter.increment_rule_id,
@@ -108,11 +120,9 @@ module Lrama
 
         rhs.each_with_index do |token, index|
           case token
-          when Lexer::Token::Char
-            replaced_rhs << token
-          when Lexer::Token::Ident
-            replaced_rhs << token
-          when Lexer::Token::InstantiateRule
+          when Node::RuleRhs::Symbol
+            replaced_rhs << token.token
+          when Node::RuleRhs::InstantiateRule
             parameterized_rule = @parameterized_resolver.find_rule(token)
             raise "Unexpected token. #{token}" unless parameterized_rule
 
@@ -135,14 +145,16 @@ module Lrama
                 rhs.symbols.each { |sym| rule_builder.add_rhs(bindings.resolve_symbol(sym)) }
                 rule_builder.line = line
                 rule_builder.precedence_sym = rhs.precedence_sym
-                rule_builder.user_code = rhs.resolve_user_code(bindings)
+                if action = rhs.resolve_action(bindings)
+                  rule_builder.add_rhs(action)
+                end
                 rule_builder.complete_input
                 rule_builder.setup_rules
                 @rule_builders_for_parameterized << rule_builder
               end
             end
-          when Lexer::Token::UserCode
-            prefix = token.referred? ? "@" : "$@"
+          when Node::RuleRhs::Action
+            prefix = token.code.referred? ? "@" : "$@"
             tag = token.tag || lhs_tag
             new_token = Lexer::Token::Ident.new("#{prefix}#{@midrule_action_counter.increment}", location: token.location)
             replaced_rhs << new_token
@@ -156,12 +168,12 @@ module Lrama
               skip_preprocess_references: true
             )
             rule_builder.lhs = new_token
-            rule_builder.user_code = token
+            rule_builder.add_rhs(token)
             rule_builder.complete_input
             rule_builder.setup_rules
 
             @rule_builders_for_derived_rules << rule_builder
-          when Lexer::Token::Empty
+          when Node::RuleRhs::Empty
             # No-op
           else
             raise "Unexpected token. #{token}"
@@ -186,27 +198,21 @@ module Lrama
       end
 
       private def numberize_references
-        (rhs + [user_code]).compact.each_with_index(1) do |token, index|
-          next unless token.is_a?(Lexer::Token::UserCode)
-
+        (rhs + [action]).compact.each_with_index(1) do |node, index|
+          next unless node.is_a?(Node::RuleRhs::Action)
+          token = node.code
           token.references.each do |ref|
-            ref_name = ref.name
-            if ref_name
+            if ref_name = ref.name
               if ref_name == "$"
                 ref.name = "$"
               else
                 candidates = ([lhs] + rhs).each_with_index.select do |candidate, _|
-                  candidate && candidate.referred_by?(ref_name)
+                  referred_by?(candidate, ref_name)
                 end.to_a
-
-                if candidates.size >= 2
-                  token.invalid_ref(ref, "Referring symbol `#{ref_name}` is duplicated.")
-                end
-
+                token.invalid_ref(ref, "Referring symbol `#{ref_name}` is duplicated.") if candidates.size >= 2
                 unless referring_symbol = candidates.first?
                   token.invalid_ref(ref, "Referring symbol `#{ref_name}` is not found.")
                 end
-
                 if referring_symbol[1] == 0
                   ref.name = "$"
                 else
@@ -214,22 +220,30 @@ module Lrama
                 end
               end
             end
-
             ref.index = ref.number if ref.number
             next if ref.type == :at
-
             if ref_index = ref.index
               token.invalid_ref(ref, "Can not refer following component. #{ref.index} >= #{index}.") if ref_index >= index
-              rhs[ref_index - 1].referred = true
+              mark_rhs_node_referred(rhs[ref_index - 1])
             end
           end
         end
       end
 
-      private def flush_user_code
-        if code = @user_code
-          @rhs << code
-          @user_code = nil
+      private def mark_rhs_node_referred(node : Node::RuleRhs::Rhs)
+        node.code.referred = true if node.is_a?(Node::RuleRhs::Action)
+      end
+
+      private def referred_by?(node, name : String) : Bool
+        case node
+        when Lexer::Token::Base
+          node.referred_by?(name)
+        when Node::RuleRhs::Symbol, Node::RuleRhs::InstantiateRule
+          node.name == name || node.alias_name == name
+        when Node::RuleRhs::Action
+          node.code.s_value == name || node.alias_name == name
+        else
+          false
         end
       end
     end

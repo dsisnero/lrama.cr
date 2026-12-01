@@ -60,3 +60,8 @@ an interpreter path when needed. These supplement the native `make test` suite.
 Ruby class, covering machine integer boundaries and 101-digit positive/negative
 seeds. Native specs separately verify checked rule-ID consumption and large
 midrule names. Building Counter uses Crystal's standard `big` library and GMP.
+
+`make spec-actions` compares RHS/Binding/parameterized/inline Action metadata and
+parser source spans with Ruby, then compares the complete declaration probe.
+It uses the current checked-in upstream pin, accepts `RUBY`, and writes scratch
+output to `temp/actions/`. Historical probe snapshots retain their original gaps.

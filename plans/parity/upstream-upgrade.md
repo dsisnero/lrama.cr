@@ -9,7 +9,8 @@
   checkpoint does not implement the new grammar architecture or claim full parity.
 - **First feature:** complete — [current Precedence contract](precedence-current.md).
   [Symbol::Id/Type](symbol-id-type.md) and [Counter](counter-bounds.md) are also
-  complete; next is [grammar nodes/actions](grammar-nodes-actions.md).
+  complete. [RHS nodes/actions](grammar-nodes-actions.md) are now integrated;
+  next is [Rule identity/location lowering](rule-lowering.md).
 - **Then:** Symbol::Id/Type domains, Counter bounds, grammar nodes/actions, state
   analysis, and CLI/reporting. The main plan owns the live order.
 
@@ -98,7 +99,8 @@ not the implementation contract for this pin.
 1. **Symbol::Id and Type:** complete — [contract and integration evidence](symbol-id-type.md).
    Broader resolver/AST behavior remains in the following grammar-node area.
 2. **Counter bounds:** complete — [integer contract and checked ID adapters](counter-bounds.md).
-3. **Grammar nodes/actions:** upstream adds `Grammar::Node` declarations and RHS
+3. **Grammar nodes/actions:** [RHS/action integration is complete](grammar-nodes-actions.md);
+   [raw Rule lowering](rule-lowering.md) is next. Upstream adds `Grammar::Node` declarations and RHS
    wrappers; removes `Lexer::Token::InstantiateRule`; changes Binding, RuleBuilder,
    inline/parameterized resolvers, lexer, and parser. Native already has declaration
    structs, token wrappers, and resolver behavior. Scoped semantic search found
@@ -130,14 +132,13 @@ crystal run scripts/audit/declaration_contracts.cr > temp/declaration-crystal.tx
 diff -u temp/declaration-ruby.txt temp/declaration-crystal.txt
 ```
 
-The probe diff is expected to exit 1: after the Precedence feature it reports
-only the renamed action API (Counter bounds are now complete). The saved transition snapshot
-also reports obsolete `s_value` and optional constructors. Matching common
-outputs are not proof that the complete parser/state architecture is ported.
-Native 141-example green results are regression integrity, not new-baseline signoff.
+The current probe diff exits 0 after the RHS/action migration. Saved transition
+snapshots still show the original constructor, action and Counter differences;
+[current action evidence](grammar-nodes-actions.md) compares all outputs without
+filtering. These scoped observations do not sign off the whole parser/state model.
 
 Use `make lint`, `make test`, `make inventory`, `make build`, `make spec-logos`,
-and `make spec-alys` for the host gates. Keep `shard.override.yml` and the codespan
+`make spec-alys`, and `make spec-actions` for the host gates. Keep `shard.override.yml` and the codespan
 pin; this vendor transition does not update Crystal dependencies.
 
 ## Separate tooling limitation

@@ -32,8 +32,8 @@ describe Lrama::GrammarParser do
     rules = grammar.rule_builders.select { |builder| builder.lhs.try(&.s_value) == "program" }
     rules.size.should eq 2
     tagged = rules.find do |builder|
-      builder.rhs.first?.is_a?(Lrama::Lexer::Token::InstantiateRule) &&
-        builder.rhs.first.as(Lrama::Lexer::Token::InstantiateRule).lhs_tag.try(&.s_value) == "<s>"
+      builder.rhs.first?.is_a?(Lrama::Grammar::Node::RuleRhs::InstantiateRule) &&
+        builder.rhs.first.as(Lrama::Grammar::Node::RuleRhs::InstantiateRule).lhs_tag.try(&.s_value) == "<s>"
     end
     tagged.should_not be_nil
   end

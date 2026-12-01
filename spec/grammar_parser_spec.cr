@@ -102,13 +102,13 @@ describe Lrama::GrammarParser do
     first_rule.lhs.should_not be_nil
     first_rule.lhs.try(&.s_value).should eq "expr"
     first_rule.rhs.size.should eq 1
-    inst = first_rule.rhs.first.as(Lrama::Lexer::Token::InstantiateRule)
-    inst.rule_name.should eq "nonempty_list"
-    inst.args.first.s_value.should eq "term"
+    inst = first_rule.rhs.first.as(Lrama::Grammar::Node::RuleRhs::InstantiateRule)
+    inst.name.should eq "nonempty_list"
+    inst.args.first.name.should eq "term"
     inst.alias_name.should eq "t"
     inst.lhs_tag.should_not be_nil
     inst.lhs_tag.try(&.s_value).should eq "<tag>"
 
-    grammar.rule_builders.last.rhs.first.should be_a(Lrama::Lexer::Token::Empty)
+    grammar.rule_builders.last.rhs.first.should be_a(Lrama::Grammar::Node::RuleRhs::Empty)
   end
 end

@@ -42,11 +42,11 @@ location = Lrama::Lexer::Location.new(file, 1, 0, 1, 2)
 parameter = Lrama::Lexer::Token::Ident.new("X", location)
 argument = Lrama::Lexer::Token::Ident.new("NUM", location)
 rhs = Lrama::Grammar::Parameterized::Rhs.new
-rhs.symbols << parameter
-rhs.user_code = Lrama::Lexer::Token::UserCode.new("$X", location)
-bindings = Lrama::Grammar::Binding.new([parameter] of Lrama::Lexer::Token::Base, [argument] of Lrama::Lexer::Token::Base)
-if resolved = rhs.resolve_user_code(bindings)
-  puts "reference.binding=#{resolved.references.first.name}"
+rhs.symbols << Lrama::Grammar::Node::RuleRhs.symbol(parameter)
+rhs.action = Lrama::Grammar::Node::RuleRhs::Action.new(code: Lrama::Lexer::Token::UserCode.new("$X", location), location: location)
+bindings = Lrama::Grammar::Binding.new([parameter] of Lrama::Lexer::Token::Base, [Lrama::Grammar::Node::RuleRhs.symbol(argument)] of Lrama::Grammar::Node::RuleRhs::Value)
+if resolved = rhs.resolve_action(bindings)
+  puts "reference.binding=#{resolved.code.references.first.name}"
 end
 puts "binding.resolve_action=#{rhs.responds_to?(:resolve_action)}"
 puts "binding.resolve_user_code=#{rhs.responds_to?(:resolve_user_code)}"

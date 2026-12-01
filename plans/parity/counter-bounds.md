@@ -66,7 +66,9 @@ Saved [Ruby sequences](counter-bounds/ruby.txt) and
 [Crystal sequences](counter-bounds/crystal.txt) agree. The current paired
 [declaration Ruby probe](counter-bounds/declaration-ruby.txt) and
 [native probe](counter-bounds/declaration-crystal.txt) now agree on Counter too;
-the remaining differences are the two action API capability flags. Historical
+at this checkpoint the remaining differences were the two action API capability
+flags. The following [RHS/action feature](grammar-nodes-actions.md) resolves them
+and saves matching complete probe output; these Counter snapshots are historical. Historical
 transition and previous feature snapshots remain unchanged.
 
 `make spec-counter` runs the two checked-in audit scripts, uses `RUBY` when set,
@@ -74,10 +76,9 @@ and keeps scratch output in `temp/counter/`. It complements native boundary and
 consumer specs; a matching standalone Counter probe alone does not sign off the
 entire grammar integer domain.
 
-## Next active area
+## Following areas
 
-[Grammar nodes and actions](grammar-nodes-actions.md), starting with the actual
-RHS/Binding/parameterized action model and its tests. Avoid a method-name-only
-alias for resolve_action; upstream returns a wrapper carrying code, alias, tag
-and source location. Precedence sorting/freezing and broader frontend differences
-remain in the upgrade plan. Native Ruby discovery is a separate tooling issue.
+[RHS nodes/actions](grammar-nodes-actions.md) is now complete. The active next
+feature is [Rule identity/location lowering](rule-lowering.md), retaining this
+checked counter adapter and arbitrary-size midrule names. Broader parser/state
+work and native Ruby discovery remain separate.

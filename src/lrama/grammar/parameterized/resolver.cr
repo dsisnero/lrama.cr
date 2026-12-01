@@ -14,12 +14,13 @@ module Lrama
           @rules << rule
         end
 
-        def find_rule(token : Lexer::Token::InstantiateRule)
+        def find_rule(token : Node::RuleRhs::InstantiateRule)
           select_rules(@rules, token).last
         end
 
-        def find_inline(token : Lexer::Token::Base)
-          @rules.reverse.find { |rule| rule.name == token.s_value && rule.inline? }
+        def find_inline(token : Node::RuleRhs::Rhs)
+          return unless token.is_a?(Node::RuleRhs::Symbol) || token.is_a?(Node::RuleRhs::InstantiateRule)
+          @rules.reverse.find { |rule| rule.name == token.name && rule.inline? }
         end
 
         def created_lhs(lhs_s_value : String)
@@ -34,11 +35,11 @@ module Lrama
           end
         end
 
-        private def select_rules(rules : Array(Rule), token : Lexer::Token::InstantiateRule)
+        private def select_rules(rules : Array(Rule), token : Node::RuleRhs::InstantiateRule)
           rules = reject_inline_rules(rules)
-          rules = select_rules_by_name(rules, token.rule_name)
-          rules = rules.select { |rule| rule.required_parameters_count == token.args_count }
-          raise "Invalid number of arguments. `#{token.rule_name}`" if rules.empty?
+          rules = select_rules_by_name(rules, token.name)
+          rules = rules.select { |rule| rule.required_parameters_count == token.args.size }
+          raise "Invalid number of arguments. `#{token.name}`" if rules.empty?
           rules
         end
 
