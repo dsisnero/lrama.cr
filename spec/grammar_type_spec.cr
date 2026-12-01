@@ -11,21 +11,20 @@ end
 private def grammar_type(id : String = "expr", tag : String = "<i>", path : String = "type.y")
   location = grammar_type_location(path)
   Lrama::Grammar::Type.new(
-    id: Lrama::Lexer::Token::Ident.new(id, location),
+    id: Lrama::Grammar::Symbol::Id.new(name: id, kind: :ident),
     tag: Lrama::Lexer::Token::Tag.new(tag, location)
   )
 end
 
-# Old b5eba1e domain/equality characterization, retained as regression evidence.
-# Current 6e5d75d Type takes Symbol::Id and a nullable tag; revalidation is queued.
+# Current 6e5d75d identity/equality and nullable-tag characterization.
 describe Lrama::Grammar::Type do
   it "retains the id and tag supplied by the named constructor" do
     location = grammar_type_location
-    id = Lrama::Lexer::Token::Ident.new("expr", location)
+    id = Lrama::Grammar::Symbol::Id.new(name: "expr", kind: :ident)
     tag = Lrama::Lexer::Token::Tag.new("<i>", location)
     value = Lrama::Grammar::Type.new(id: id, tag: tag)
     value.id.same?(id).should be_true
-    value.tag.same?(tag).should be_true
+    value.tag.try(&.same?(tag)).should be_true
     value.should eq(value)
   end
 
@@ -37,7 +36,7 @@ describe Lrama::Grammar::Type do
     right.should eq(left)
   end
 
-  it "ignores token locations just as token equality does" do
+  it "ignores tag token locations" do
     grammar_type(path: "first.y").should eq(grammar_type(path: "second.y"))
   end
 
@@ -46,11 +45,11 @@ describe Lrama::Grammar::Type do
     grammar_type.should_not eq(grammar_type(tag: "<other>"))
   end
 
-  it "preserves id token class distinctions" do
+  it "preserves symbol identity kind distinctions" do
     location = grammar_type_location
     value = Lrama::Grammar::Type.new(
-      Lrama::Lexer::Token::Str.new("expr", location),
-      Lrama::Lexer::Token::Tag.new("<i>", location)
+      id: Lrama::Grammar::Symbol::Id.new(name: "expr", kind: :string),
+      tag: Lrama::Lexer::Token::Tag.new("<i>", location)
     )
     grammar_type.should_not eq(value)
   end
@@ -58,10 +57,10 @@ describe Lrama::Grammar::Type do
   it "requires the same runtime type while allowing equal subclass instances" do
     location = grammar_type_location
     first = SpecializedGrammarType.new(
-      Lrama::Lexer::Token::Ident.new("expr", location),
-      Lrama::Lexer::Token::Tag.new("<i>", location)
+      id: Lrama::Grammar::Symbol::Id.new(name: "expr", kind: :ident),
+      tag: Lrama::Lexer::Token::Tag.new("<i>", location)
     )
-    second = SpecializedGrammarType.new(first.id, first.tag)
+    second = SpecializedGrammarType.new(id: first.id, tag: first.tag)
     grammar_type.should_not eq(first)
     first.should_not eq(grammar_type)
     first.should eq(second)
@@ -78,5 +77,26 @@ describe Lrama::Grammar::Type do
     file = Lrama::Lexer::GrammarFile.new("parsed.y", text)
     grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(file)).parse
     grammar.types.should eq([grammar_type])
+  end
+
+  it "retains nullable tags and compares them by value" do
+    id = Lrama::Grammar::Symbol::Id.new(name: "expr", kind: :ident)
+    first = Lrama::Grammar::Type.new(id: id, tag: nil)
+    first.id.same?(id).should be_true
+    first.tag.should be_nil
+    first.should eq(Lrama::Grammar::Type.new(id: id, tag: nil))
+    first.should_not eq(grammar_type)
+  end
+
+  it "retains untagged parsed declarations and clears an earlier tag during resolution" do
+    ["type", "nterm"].each do |directive|
+      text = "%#{directive} <i> expr\n%#{directive} expr\n%%\nexpr: ;\n%%\n"
+      file = Lrama::Lexer::GrammarFile.new("nullable.y", text)
+      grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(file)).parse
+      grammar.types.size.should eq(2)
+      grammar.types.last.tag.should be_nil
+      grammar.prepare
+      grammar.find_symbol_by_s_value!("expr").tag.should be_nil
+    end
   end
 end

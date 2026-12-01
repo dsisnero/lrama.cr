@@ -68,12 +68,12 @@ module Lrama
 
           if token_id = sym.token_id
             names[number] = token_id.to_s
-          elsif sym.id && sym.id.s_value.starts_with?("'")
+          elsif sym.id && sym.name.starts_with?("'")
             # Character literal token
-            names[number] = sym.id.s_value
+            names[number] = sym.name
           else
             # Default name
-            names[number] = sym.id.s_value
+            names[number] = sym.name
           end
         end
         names
@@ -152,7 +152,7 @@ module Lrama
       # Simple heuristic: rule name contains "predicate" or action returns boolean
       private def predicate_rule?(rule : Grammar::Rule, code : Lexer::Token::UserCode) : Bool
         # Check rule name
-        lhs_name = rule.lhs.try(&.id.s_value) || ""
+        lhs_name = rule.lhs.try(&.name) || ""
         return true if lhs_name.downcase.includes?("predicate")
 
         # Check action code for common predicate patterns

@@ -1,10 +1,10 @@
 module Lrama
   class Grammar
     class Type
-      getter id : Lexer::Token::Base
-      getter tag : Lexer::Token::Tag
+      getter id : Symbol::Id
+      getter tag : Lexer::Token::Tag?
 
-      def initialize(@id : Lexer::Token::Base, @tag : Lexer::Token::Tag)
+      def initialize(*, @id : Symbol::Id, @tag : Lexer::Token::Tag?)
       end
 
       # Match upstream declaration equality, including the runtime class guard.

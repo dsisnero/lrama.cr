@@ -68,7 +68,7 @@ describe Lrama::Warnings do
     grammar = parse_grammar("%left PLUS\n%%\nexpr: PLUS ;\n%%\n")
     grammar.prepare
     symbol = grammar.precedences.first.symbol || raise "Expected precedence symbol"
-    symbol.id = Lrama::Lexer::Token::Ident.new("RENAMED", symbol.id.location)
+    symbol.id = Lrama::Grammar::Symbol::Id.new(name: "RENAMED", kind: :ident)
     output = IO::Memory.new
     warning = Lrama::Warnings::UselessPrecedence.new(Lrama::Logger.new(output), true)
     warning.warn(grammar, Lrama::States.new(grammar))

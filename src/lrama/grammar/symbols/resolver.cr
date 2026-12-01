@@ -7,6 +7,7 @@ module Lrama
         getter terms : Array(Grammar::Symbol)
         getter nterms : Array(Grammar::Symbol)
         @symbols : Array(Grammar::Symbol)?
+        @nterm_locations = {} of Grammar::Symbol => Lexer::Location
         @number : Int32
         @used_numbers : Hash(Int32, Bool)
 
@@ -27,12 +28,13 @@ module Lrama
         end
 
         def add_term(
-          id : Lexer::Token::Base,
+          id : Grammar::Symbol::Id | Lexer::Token::Base,
           alias_name : String? = nil,
           tag : Lexer::Token::Tag? = nil,
           token_id : Int32? = nil,
           replace : Bool = false,
         )
+          id = id.is_a?(Grammar::Symbol::Id) ? id : Grammar::Symbol::Id.from_token(id)
           if token_id && (sym = find_symbol_by_token_id(token_id))
             if replace
               sym.id = id
@@ -60,8 +62,13 @@ module Lrama
           term
         end
 
-        def add_nterm(id : Lexer::Token::Base, alias_name : String? = nil, tag : Lexer::Token::Tag? = nil)
+        def add_nterm(id : Grammar::Symbol::Id | Lexer::Token::Base, alias_name : String? = nil, tag : Lexer::Token::Tag? = nil, *, location : Lexer::Location? = nil)
+          if id.is_a?(Lexer::Token::Base)
+            location ||= id.location
+            id = Grammar::Symbol::Id.from_token(id)
+          end
           if sym = find_symbol_by_id(id)
+            @nterm_locations[sym] ||= location if location
             return sym
           end
 
@@ -75,29 +82,35 @@ module Lrama
             token_id: nil,
             nullable: nil
           )
+          @nterm_locations[nterm] = location if location
           @nterms << nterm
           nterm
         end
 
+        def nterm_location(symbol : Grammar::Symbol) : Lexer::Location?
+          @nterm_locations[symbol]?
+        end
+
         def find_term_by_s_value(s_value : String)
-          terms.find { |sym| sym.id.s_value == s_value }
+          terms.find { |sym| sym.name == s_value }
         end
 
         def find_symbol_by_s_value(s_value : String)
-          symbols.find { |sym| sym.id.s_value == s_value }
+          symbols.find { |sym| sym.name == s_value }
         end
 
         def find_symbol_by_s_value!(s_value : String)
           find_symbol_by_s_value(s_value) || raise "Symbol not found. value: `#{s_value}`"
         end
 
-        def find_symbol_by_id(id : Lexer::Token::Base)
+        def find_symbol_by_id(id : Grammar::Symbol::Id | Lexer::Token::Base)
+          id = id.is_a?(Grammar::Symbol::Id) ? id : Grammar::Symbol::Id.from_token(id)
           symbols.find do |sym|
-            sym.id == id || sym.alias_name == id.s_value
+            sym.id == id || sym.alias_name == id.name
           end
         end
 
-        def find_symbol_by_id!(id : Lexer::Token::Base)
+        def find_symbol_by_id!(id : Grammar::Symbol::Id | Lexer::Token::Base)
           find_symbol_by_id(id) || raise "Symbol not found. #{id}"
         end
 
@@ -131,7 +144,7 @@ module Lrama
               printer.ident_or_tags.each do |ident_or_tag|
                 case ident_or_tag
                 when Lexer::Token::Ident
-                  sym.printer = printer if sym.id == ident_or_tag
+                  sym.printer = printer if sym.id.ident? && sym.name == ident_or_tag.s_value
                 when Lexer::Token::Tag
                   sym.printer = printer if sym.tag == ident_or_tag
                 else
@@ -148,7 +161,7 @@ module Lrama
               destructor.ident_or_tags.each do |ident_or_tag|
                 case ident_or_tag
                 when Lexer::Token::Ident
-                  sym.destructor = destructor if sym.id == ident_or_tag
+                  sym.destructor = destructor if sym.id.ident? && sym.name == ident_or_tag.s_value
                 when Lexer::Token::Tag
                   sym.destructor = destructor if sym.tag == ident_or_tag
                 else
@@ -165,7 +178,7 @@ module Lrama
               token.ident_or_tags.each do |ident_or_tag|
                 case ident_or_tag
                 when Lexer::Token::Ident
-                  sym.error_token = token if sym.id == ident_or_tag
+                  sym.error_token = token if sym.id.ident? && sym.name == ident_or_tag.s_value
                 when Lexer::Token::Tag
                   sym.error_token = token if sym.tag == ident_or_tag
                 else
@@ -186,7 +199,8 @@ module Lrama
           validate_symbols!
         end
 
-        private def find_nterm_by_id!(id : Lexer::Token::Base)
+        private def find_nterm_by_id!(id : Grammar::Symbol::Id | Lexer::Token::Base)
+          id = id.is_a?(Grammar::Symbol::Id) ? id : Grammar::Symbol::Id.from_token(id)
           @nterms.find { |sym| sym.id == id } || raise "Symbol not found. #{id}"
         end
 
@@ -206,7 +220,7 @@ module Lrama
 
             next unless sym.token_id.nil?
 
-            if sym.id.is_a?(Lexer::Token::Char)
+            if sym.id.char?
               sym.token_id = token_id_from_char(sym)
             else
               sym.token_id = token_id
@@ -216,7 +230,7 @@ module Lrama
         end
 
         private def token_id_from_char(sym : Grammar::Symbol)
-          value = sym.id.s_value[1..-2]
+          value = sym.name[1..-2]
           escape_map = {
             "\\b"  => 8,
             "\\f"  => 12,
@@ -283,8 +297,10 @@ module Lrama
         end
 
         private def validate_symbols!
-          symbols.each(&.id.validate)
-          errors = symbols.flat_map(&.id.errors)
+          # Retain the existing frontend's ASCII validation until node migration.
+          errors = symbols.select { |symbol| symbol.id.char? && !symbol.name.ascii_only? }.map do |symbol|
+            "Invalid character: `#{symbol.name}`. Only ASCII characters are allowed."
+          end
           return if errors.empty?
           raise errors.join("\n")
         end

@@ -3,7 +3,39 @@ require "set"
 module Lrama
   class Grammar
     class Symbol
-      property id : Lexer::Token::Base
+      # Identity has no source location; resolver definition sites are separate.
+      class Id
+        getter name : String
+        getter kind : ::Symbol
+
+        def initialize(*, @name : String, @kind : ::Symbol)
+        end
+
+        def self.from_token(token : Lexer::Token::Base) : Id
+          kind = case token
+                 when Lexer::Token::Ident then :ident
+                 when Lexer::Token::Char  then :char
+                 when Lexer::Token::Str   then :string
+                 else
+                   raise "Unexpected symbol token: #{token.class}"
+                 end
+          new(name: token.s_value, kind: kind)
+        end
+
+        def ==(other : Id) : Bool
+          self.class == other.class && kind == other.kind && name == other.name
+        end
+
+        def char? : Bool
+          kind == :char
+        end
+
+        def ident? : Bool
+          kind == :ident
+        end
+      end
+
+      property id : Id
       property alias_name : String?
       getter number : Int32?
       property number_bitmap : Bitmap::Bitmap?
@@ -24,7 +56,7 @@ module Lrama
       @accept_symbol : Bool = false
 
       def initialize(
-        @id : Lexer::Token::Base,
+        id : Id | Lexer::Token::Base,
         @term : Bool,
         @alias_name : String? = nil,
         @number : Int32? = nil,
@@ -36,6 +68,7 @@ module Lrama
         @destructor : Destructor? = nil,
         @error_token : ErrorToken? = nil,
       )
+        @id = id.is_a?(Id) ? id : Id.from_token(id)
         @first_set = Set(Grammar::Symbol).new
         @number_bitmap = @number.try { |value| Bitmap.from_integer(value) }
         @first_set_bitmap = nil
@@ -88,7 +121,7 @@ module Lrama
       end
 
       def name
-        id.s_value
+        id.name
       end
 
       def display_name
@@ -101,9 +134,9 @@ module Lrama
             "YYACCEPT"
           elsif eof_symbol?
             "YYEOF"
-          elsif term? && id.is_a?(Lexer::Token::Char)
+          elsif term? && id.char?
             "#{number}#{display_name}"
-          elsif term? && id.is_a?(Lexer::Token::Ident)
+          elsif term? && id.ident?
             name
           elsif midrule?
             "#{number}#{name}"

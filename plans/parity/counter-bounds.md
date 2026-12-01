@@ -1,12 +1,11 @@
-# Queued feature — Counter bounds and integer domain
+# Active next feature — Counter bounds and integer domain
 
 ## Where we are
 
-- **Status:** queued after current-contract revalidation; implementation unstarted.
-- **Completed prerequisites:** shared Reference, precedence usage, and optional
-  precedence metadata are implemented. Their native regression tests stay passing;
-  current frontend contract gaps are
-  listed in [the upgrade plan](upstream-upgrade.md).
+- **Status:** next active feature after Symbol::Id/Type; implementation unstarted.
+- **Completed prerequisites:** shared Reference, current Precedence metadata and
+  usage, and [Symbol::Id/nullable Type](symbol-id-type.md). Normal grammar/report
+  regressions pass; broader frontend gaps remain in the upgrade plan.
 - **Confirmed gap:** `Counter.new(Int32::MAX).increment` raises before returning
   its saved value. Ruby returns that value and continues above the Int32 range.
 - **First action:** characterize boundary sequences and inspect the rule-ID
@@ -48,9 +47,11 @@ native overflow as expected Ruby behavior.
    coverage at changed ID consumers, not just the isolated helper.
 
 After focused red/green cycles, run `make lint`, `make test`, `make inventory`,
-`make build`, `make spec-logos`, and `make spec-alys`. Rerun the paired declaration
-probes; their Counter lines should agree for the supported contract; other current
-constructor/action capability differences are tracked separately. Update the
+`make build`, `make spec-identity`, `make spec-precedence`, `make spec-logos`,
+and `make spec-alys`. Rerun the paired declaration
+probes; their Counter lines should agree for the supported contract; the remaining
+action capability difference is tracked separately. Constructors, Id and Type
+contracts now have separate passing Ruby/native oracle checks. Update the
 five Counter ledger rows and keep any unresolved domain restrictions explicit.
 Follow the repository definition of done and commit the feature atomically.
 

@@ -192,7 +192,7 @@ lib/lrama/grammar.rb::method::add_precedence	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::add_printer	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::add_right	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::add_rule_builder	method	missing	-	auto-generated
-lib/lrama/grammar.rb::method::add_type	method	missing	-	auto-generated
+lib/lrama/grammar.rb::method::add_type	method	partial	src/lrama/grammar.cr,spec/grammar_type_spec.cr	Records Id and nullable tag instead of dropping nil declarations. Native positional and Id/token convenience adapters retained for existing parser; current upstream keyword-only signature is not claimed.
 lib/lrama/grammar.rb::method::append_special_symbols	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::collect_symbols	method	missing	-	auto-generated
 lib/lrama/grammar.rb::method::compute_first_set	method	missing	-	auto-generated
@@ -525,15 +525,15 @@ lib/lrama/grammar/percent_code.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::class::PercentCode	class	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::method::PercentCode.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/percent_code.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/precedence.rb::class::Grammar	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Current four-keyword metadata, writers, nil comparisons and lazy usage characterized. Aggregate remains partial for Symbol::Id integration and Ruby Integer versus Int32 domain; no remaining optional/s_value API. See plans/parity/precedence-current.md.
-lib/lrama/grammar/precedence.rb::class::Precedence	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Current four-keyword metadata, writers, nil comparisons and lazy usage characterized. Aggregate remains partial for Symbol::Id integration and Ruby Integer versus Int32 domain; no remaining optional/s_value API. See plans/parity/precedence-current.md.
+lib/lrama/grammar/precedence.rb::class::Grammar	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Current four-keyword metadata, writers, nil comparisons and lazy usage characterized. Aggregate remains partial for Ruby Integer versus Int32 domain (Symbol::Id integration is now complete); no remaining optional/s_value API. See plans/parity/precedence-current.md.
+lib/lrama/grammar/precedence.rb::class::Precedence	class	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Current four-keyword metadata, writers, nil comparisons and lazy usage characterized. Aggregate remains partial for Ruby Integer versus Int32 domain (Symbol::Id integration is now complete); no remaining optional/s_value API. See plans/parity/precedence-current.md.
 lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_lalr	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Usage method body unchanged and current Ruby/common native usage probes agree. Rebased ID: was lib/lrama/grammar/precedence.rb::method::Grammar.mark_used_by_lalr. Previous evidence: Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
 lib/lrama/grammar/precedence.rb::method::Precedence.initialize	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr,scripts/audit/precedence_contracts.py	Required four keywords; ten Ruby/native constructor acceptance cases including each omitted key, explicit nil, retired s_value and positional rejection. Crystal rejects invalid calls at compile time; declared Symbol/Int32 domains retained. See plans/parity/precedence-current.md.
 lib/lrama/grammar/precedence.rb::method::mark_used_by_ielr	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Usage method body unchanged and current Ruby/common native usage probes agree. Rebased ID: was lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_ielr. Previous evidence: Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
 lib/lrama/grammar/precedence.rb::method::used_by?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Usage method body unchanged and current Ruby/common native usage probes agree. Previous evidence: Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
 lib/lrama/grammar/precedence.rb::method::used_by_ielr?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Usage method body unchanged and current Ruby/common native usage probes agree. Previous evidence: Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
 lib/lrama/grammar/precedence.rb::method::used_by_lalr?	method	ported	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Upgrade 6e5d75d: Usage method body unchanged and current Ruby/common native usage probes agree. Previous evidence: Lazy independent usage lists preserve conflict identity/order/duplicates and return the shared list; predicates reflect direct clear/append/remove mutations; characterization in spec/grammar_precedence_spec.cr; plans/parity/precedence.md
-lib/lrama/grammar/precedence.rb::module::Lrama	module	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Current four-keyword metadata, writers, nil comparisons and lazy usage characterized. Aggregate remains partial for Symbol::Id integration and Ruby Integer versus Int32 domain; no remaining optional/s_value API. See plans/parity/precedence-current.md.
+lib/lrama/grammar/precedence.rb::module::Lrama	module	partial	src/lrama/grammar/precedence.cr,spec/grammar_precedence_spec.cr	Current four-keyword metadata, writers, nil comparisons and lazy usage characterized. Aggregate remains partial for Ruby Integer versus Int32 domain (Symbol::Id integration is now complete); no remaining optional/s_value API. See plans/parity/precedence-current.md.
 lib/lrama/grammar/printer.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::class::Printer	class	missing	-	auto-generated
 lib/lrama/grammar/printer.rb::method::Printer.translated_code	method	missing	-	auto-generated
@@ -577,23 +577,23 @@ lib/lrama/grammar/rule_builder.rb::method::rules	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::method::setup_rules	method	missing	-	auto-generated
 lib/lrama/grammar/rule_builder.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::class::Grammar	class	missing	-	auto-generated
-lib/lrama/grammar/symbol.rb::class::Id	class	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
-lib/lrama/grammar/symbol.rb::class::Symbol	class	missing	-	auto-generated
-lib/lrama/grammar/symbol.rb::func::Symbol.from_token	func	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
-lib/lrama/grammar/symbol.rb::method::Id.initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/symbol.rb::class::Id	class	ported	src/lrama/grammar/symbol.cr,spec/grammar_symbol_id_spec.cr,scripts/audit/symbol_identity.cr	Current Symbol::Id name/kind identity, exact-class equality, all three token conversions and invalid-token error characterized against Ruby; source locations excluded. Regex func owner Symbol.from_token denotes nested Id.from_token. See plans/parity/symbol-id-type.md.
+lib/lrama/grammar/symbol.rb::class::Symbol	class	partial	src/lrama/grammar/symbol.cr,spec/grammar_symbol_id_spec.cr,spec/grammar_symbols_spec.cr	Stores current Symbol::Id; native token/positional construction adapters retained. Other Symbol behavior not signed off by identity-only evidence. See plans/parity/symbol-id-type.md.
+lib/lrama/grammar/symbol.rb::func::Symbol.from_token	func	ported	src/lrama/grammar/symbol.cr,spec/grammar_symbol_id_spec.cr,scripts/audit/symbol_identity.cr	Current Symbol::Id name/kind identity, exact-class equality, all three token conversions and invalid-token error characterized against Ruby; source locations excluded. Regex func owner Symbol.from_token denotes nested Id.from_token. See plans/parity/symbol-id-type.md.
+lib/lrama/grammar/symbol.rb::method::Id.initialize	method	ported	src/lrama/grammar/symbol.cr,spec/grammar_symbol_id_spec.cr,scripts/audit/symbol_identity.cr	Current Symbol::Id name/kind identity, exact-class equality, all three token conversions and invalid-token error characterized against Ruby; source locations excluded. Regex func owner Symbol.from_token denotes nested Id.from_token. See plans/parity/symbol-id-type.md.
 lib/lrama/grammar/symbol.rb::method::accept_symbol?	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::c_identifier?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
-lib/lrama/grammar/symbol.rb::method::char?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/symbol.rb::method::char?	method	ported	src/lrama/grammar/symbol.cr,spec/grammar_symbol_id_spec.cr,scripts/audit/symbol_identity.cr	Current Symbol::Id name/kind identity, exact-class equality, all three token conversions and invalid-token error characterized against Ruby; source locations excluded. Regex func owner Symbol.from_token denotes nested Id.from_token. See plans/parity/symbol-id-type.md.
 lib/lrama/grammar/symbol.rb::method::character?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/symbol.rb::method::comment	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::display_name	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::enum_name	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::eof_symbol?	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::error_symbol?	method	missing	-	auto-generated
-lib/lrama/grammar/symbol.rb::method::ident?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
-lib/lrama/grammar/symbol.rb::method::initialize	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/symbol.rb::method::ident?	method	ported	src/lrama/grammar/symbol.cr,spec/grammar_symbol_id_spec.cr,scripts/audit/symbol_identity.cr	Current Symbol::Id name/kind identity, exact-class equality, all three token conversions and invalid-token error characterized against Ruby; source locations excluded. Regex func owner Symbol.from_token denotes nested Id.from_token. See plans/parity/symbol-id-type.md.
+lib/lrama/grammar/symbol.rb::method::initialize	method	partial	src/lrama/grammar/symbol.cr,spec/grammar_symbol_id_spec.cr,spec/grammar_symbols_spec.cr	Stores current Symbol::Id; native token/positional construction adapters retained. Other Symbol behavior not signed off by identity-only evidence. See plans/parity/symbol-id-type.md.
 lib/lrama/grammar/symbol.rb::method::midrule?	method	missing	-	auto-generated
-lib/lrama/grammar/symbol.rb::method::name	method	missing	-	auto-generated
+lib/lrama/grammar/symbol.rb::method::name	method	ported	src/lrama/grammar/symbol.cr,scripts/audit/symbol_identity.cr,spec/grammar_precedence_spec.cr	Delegates to Id.name; symbol replacement, parser-to-resolver and precedence diagnostics retain current names.
 lib/lrama/grammar/symbol.rb::method::nterm?	method	missing	-	auto-generated
 lib/lrama/grammar/symbol.rb::method::number=	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
 lib/lrama/grammar/symbol.rb::method::term?	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
@@ -606,10 +606,10 @@ lib/lrama/grammar/symbols/resolver.rb::method::Grammar.sort_by_number!	method	mi
 lib/lrama/grammar/symbols/resolver.rb::method::Lrama.add_term	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::Resolver.initialize	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::Symbols.symbols	method	missing	-	auto-generated
-lib/lrama/grammar/symbols/resolver.rb::method::add_nterm	method	missing	-	auto-generated
+lib/lrama/grammar/symbols/resolver.rb::method::add_nterm	method	partial	src/lrama/grammar/symbols/resolver.cr,spec/grammar_symbols_spec.cr	Current Id identity and first definition location map characterized; native token/positional adapters remain. Aggregate resolver migration not signed off.
 lib/lrama/grammar/symbols/resolver.rb::method::fill_destructor	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::fill_error_token	method	missing	-	auto-generated
-lib/lrama/grammar/symbols/resolver.rb::method::fill_nterm_type	method	missing	-	auto-generated
+lib/lrama/grammar/symbols/resolver.rb::method::fill_nterm_type	method	ported	src/lrama/grammar/symbols/resolver.cr,spec/grammar_type_spec.cr,scripts/audit/symbol_identity.cr	Resolve Id values and assign tags in declaration order, including clearing with nil; parser-to-resolver behavior agrees with current Ruby oracle.
 lib/lrama/grammar/symbols/resolver.rb::method::fill_nterms_number	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::fill_printer	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::fill_symbol_number	method	missing	-	auto-generated
@@ -622,16 +622,16 @@ lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_s_value	method	mis
 lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_s_value!	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_token_id	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::find_term_by_s_value	method	missing	-	auto-generated
-lib/lrama/grammar/symbols/resolver.rb::method::nterm_location	method	missing	-	Unaudited current-baseline declaration; area=grammar-frontend
+lib/lrama/grammar/symbols/resolver.rb::method::nterm_location	method	ported	src/lrama/grammar/symbols/resolver.cr,spec/grammar_symbols_spec.cr,scripts/audit/symbol_identity.cr	Location map is independent of Symbol::Id; absent locations and first available definition retained across repeated identity lookups. Paired Ruby probe and exact nonterminal precedence line regressions pass.
 lib/lrama/grammar/symbols/resolver.rb::method::used_numbers	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::validate!	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::validate_alias_name_uniqueness!	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::method::validate_number_uniqueness!	method	missing	-	auto-generated
 lib/lrama/grammar/symbols/resolver.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/grammar/type.rb::class::Grammar	class	partial	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Upgrade 6e5d75d: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag. Previous evidence: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag.
-lib/lrama/grammar/type.rb::class::Type	class	partial	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Upgrade 6e5d75d: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag. Previous evidence: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag.
-lib/lrama/grammar/type.rb::method::Type.initialize	method	partial	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Upgrade 6e5d75d: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag. Previous evidence: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag.
-lib/lrama/grammar/type.rb::module::Lrama	module	partial	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr	Upgrade 6e5d75d: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag. Previous evidence: Current id is Grammar::Symbol::Id and tag may be nil; native still takes Lexer::Token::Base/non-null tag.
+lib/lrama/grammar/type.rb::class::Grammar	class	ported	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr,scripts/audit/symbol_identity.cr	Current Id domain and nullable tag; required keywords, retained object identity, exact-class/id/tag equality, nil/unrelated values, and parser/resolver clearing match Ruby characterization. See plans/parity/symbol-id-type.md.
+lib/lrama/grammar/type.rb::class::Type	class	ported	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr,scripts/audit/symbol_identity.cr	Current Id domain and nullable tag; required keywords, retained object identity, exact-class/id/tag equality, nil/unrelated values, and parser/resolver clearing match Ruby characterization. See plans/parity/symbol-id-type.md.
+lib/lrama/grammar/type.rb::method::Type.initialize	method	ported	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr,scripts/audit/symbol_identity.cr	Current Id domain and nullable tag; required keywords, retained object identity, exact-class/id/tag equality, nil/unrelated values, and parser/resolver clearing match Ruby characterization. See plans/parity/symbol-id-type.md.
+lib/lrama/grammar/type.rb::module::Lrama	module	ported	src/lrama/grammar/type.cr,spec/grammar_type_spec.cr,scripts/audit/symbol_identity.cr	Current Id domain and nullable tag; required keywords, retained object identity, exact-class/id/tag equality, nil/unrelated values, and parser/resolver clearing match Ruby characterization. See plans/parity/symbol-id-type.md.
 lib/lrama/grammar/union.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/grammar/union.rb::class::Union	class	missing	-	auto-generated
 lib/lrama/grammar/union.rb::method::Grammar.braces_less_code	method	missing	-	auto-generated

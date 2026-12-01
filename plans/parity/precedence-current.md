@@ -61,7 +61,8 @@ and retain the same diagnostic assertions.
 ## Limits retained visibly
 
 Precedence's three aggregate class/namespace inventory rows remain partial:
-Symbol::Id integration is queued; rank/line domains remain Int32 rather than
+Symbol::Id integration was queued here and is now complete in the following
+feature; rank/line domains remain Int32 rather than
 Ruby Integer. The initializer is ported within those declared native domains.
 Duplicate validation remains partial for invalid nil-symbol exception behavior
 (native explicit missing-symbol error versus Ruby NoMethodError). Sorting retains
@@ -70,4 +71,5 @@ These are not new constructor gaps and are not silently signed off here.
 
 ## Next
 
-[Symbol identity and nullable Type tags](symbol-id-type.md) is the next feature.
+[Symbol identity and nullable Type tags](symbol-id-type.md) is now complete.
+The active next feature is [Counter bounds](counter-bounds.md).

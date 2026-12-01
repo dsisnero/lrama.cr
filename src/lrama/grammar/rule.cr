@@ -31,29 +31,29 @@ module Lrama
       end
 
       def display_name
-        lhs_name = lhs.try(&.id.s_value) || _lhs.try(&.s_value) || ""
+        lhs_name = lhs.try(&.name) || _lhs.try(&.s_value) || ""
         rhs_names =
           if empty_rule?
             "%empty"
           else
-            rhs.map(&.id.s_value).join(" ")
+            rhs.map(&.name).join(" ")
           end
         "#{lhs_name} -> #{rhs_names}"
       end
 
       def display_name_without_action
-        lhs_name = lhs.try(&.id.s_value) || _lhs.try(&.s_value) || ""
+        lhs_name = lhs.try(&.name) || _lhs.try(&.s_value) || ""
         rhs_names =
           if empty_rule?
             "%empty"
           else
-            rhs.compact_map { |sym| sym.first_set.empty? ? nil : sym.id.s_value }.join(" ")
+            rhs.compact_map { |sym| sym.first_set.empty? ? nil : sym.name }.join(" ")
           end
         "#{lhs_name} -> #{rhs_names}"
       end
 
       def as_comment
-        lhs_name = lhs.try(&.id.s_value) || _lhs.try(&.s_value) || ""
+        lhs_name = lhs.try(&.name) || _lhs.try(&.s_value) || ""
         rhs_names =
           if empty_rule?
             "%empty"

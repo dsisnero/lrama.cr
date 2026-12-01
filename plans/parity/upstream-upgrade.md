@@ -8,7 +8,7 @@
 - **Current work:** revalidate changed contracts before further porting. This
   checkpoint does not implement the new grammar architecture or claim full parity.
 - **First feature:** complete — [current Precedence contract](precedence-current.md).
-  Next active area: [Symbol::Id/Type](symbol-id-type.md).
+  [Symbol::Id/Type](symbol-id-type.md) is also complete; next is Counter bounds.
 - **Then:** Symbol::Id/Type domains, Counter bounds, grammar nodes/actions, state
   analysis, and CLI/reporting. The main plan owns the live order.
 
@@ -94,10 +94,8 @@ not the implementation contract for this pin.
 
 ## Ordered subsequent areas
 
-1. **Symbol::Id and Type:** upstream separates symbol identity from source tokens
-   and locations. Type now takes `Grammar::Symbol::Id` and a nullable tag. Native
-   Type still takes a lexer token and non-null tag. Start with identity/equality,
-   locations, nullable tags, and resolver callers, not another equality-only fix.
+1. **Symbol::Id and Type:** complete — [contract and integration evidence](symbol-id-type.md).
+   Broader resolver/AST behavior remains in the following grammar-node area.
 2. **Counter bounds:** [the queued feature](counter-bounds.md) remains valid;
    `counter.rb` is unchanged across pins. Coordinate typed rule-ID boundaries.
 3. **Grammar nodes/actions:** upstream adds `Grammar::Node` declarations and RHS

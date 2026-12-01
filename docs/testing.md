@@ -47,3 +47,11 @@ Its generated source and binaries stay under `temp/logos-integration/`.
 
 Run `make test` as well to cover the default grammar frontend. See
 [Development](development.md#optional-logos-lexer-backends) for the flags.
+
+## Current upstream contract checks
+
+`make spec-identity` compares Symbol::Id, nullable Type, source locations and
+parser/resolver behavior with the pinned Ruby source. `make spec-precedence`
+checks required constructor acceptance (including negative Crystal compilation)
+and paired runtime behavior. Both keep scratch output in `temp/`; set `RUBY` to
+an interpreter path when needed. These supplement the native `make test` suite.

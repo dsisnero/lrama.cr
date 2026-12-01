@@ -451,7 +451,7 @@ module Lrama
       groups = parse_symbol_declarations(@grammar.type_declarations)
       groups.each do |group|
         group.tokens.each do |id|
-          @grammar.add_type(id, group.tag) if group.tag
+          @grammar.add_type(id, group.tag)
         end
       end
     end
@@ -460,7 +460,7 @@ module Lrama
       groups = parse_symbol_declarations(@grammar.nterm_declarations)
       groups.each do |group|
         group.tokens.each do |id|
-          @grammar.add_type(id, group.tag) if group.tag
+          @grammar.add_type(id, group.tag)
         end
       end
     end

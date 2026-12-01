@@ -77,7 +77,7 @@ second = Lrama::Grammar::Precedence.new(type: :left, symbol: second_symbol, prec
 identity_grammar.precedences.concat([first, second])
 identity_grammar.validate_duplicated_precedence!
 puts "precedence.distinct_symbols=accepted"
-first_symbol.id = Lrama::Lexer::Token::Ident.new("RENAMED", location)
+first_symbol.id = Lrama::Grammar::Symbol::Id.new(name: "RENAMED", kind: :ident)
 identity_grammar.precedences << Lrama::Grammar::Precedence.new(type: :right, symbol: first.symbol, precedence: 2, lineno: 3)
 begin
   identity_grammar.validate_duplicated_precedence!

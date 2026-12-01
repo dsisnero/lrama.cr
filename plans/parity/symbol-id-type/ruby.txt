@@ -1,0 +1,16 @@
+id.names=["term", "'t'", "\"term\""]
+id.kinds=["ident", "char", "string"]
+id.ident=[true, false, false]
+id.char=[false, true, false]
+id.equal=[true, false, false, false, true, false, false]
+id.invalid=Unexpected symbol token: Lrama::Lexer::Token::Tag
+type.sharing=[true, true]
+type.equal=[true, false, true, false, false, true, false, false]
+location.initial=nil
+location.first=3
+resolver.identity=true
+resolver.cleared_tag=nil
+parser.type.types=[["expr", "<i>"], ["expr", nil]]
+parser.type.resolved_tag=nil
+parser.nterm.types=[["expr", "<i>"], ["expr", nil]]
+parser.nterm.resolved_tag=nil

@@ -20,13 +20,13 @@ module Lrama
       private def collect_symbol_names(grammar : Grammar)
         names = Set(String).new
         grammar.terms.each do |term|
-          names << term.id.s_value
+          names << term.name
           if alias_name = term.alias_name
             names << alias_name
           end
         end
         grammar.nterms.each do |nterm|
-          names << nterm.id.s_value
+          names << nterm.name
         end
         names
       end

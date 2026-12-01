@@ -137,9 +137,9 @@ module Lrama
       RuleBuilder.new(rule_counter, midrule_action_counter, @parameterized_resolver)
     end
 
-    def add_type(id : Lexer::Token::Base, tag : Lexer::Token::Tag?)
-      return unless tag
-      @types << Type.new(id, tag)
+    def add_type(id : Grammar::Symbol::Id | Lexer::Token::Base, tag : Lexer::Token::Tag?)
+      id = id.is_a?(Grammar::Symbol::Id) ? id : Grammar::Symbol::Id.from_token(id)
+      @types << Type.new(id: id, tag: tag)
     end
 
     def add_left(sym : Grammar::Symbol, precedence : Int32, lineno : Int32)
@@ -188,12 +188,12 @@ module Lrama
       symbols_resolver.terms
     end
 
-    def add_nterm(id : Lexer::Token::Base, alias_name : String? = nil, tag : Lexer::Token::Tag? = nil)
-      symbols_resolver.add_nterm(id, alias_name, tag)
+    def add_nterm(id : Grammar::Symbol::Id | Lexer::Token::Base, alias_name : String? = nil, tag : Lexer::Token::Tag? = nil, *, location : Lexer::Location? = nil)
+      symbols_resolver.add_nterm(id, alias_name, tag, location: location)
     end
 
     def add_term(
-      id : Lexer::Token::Base,
+      id : Grammar::Symbol::Id | Lexer::Token::Base,
       alias_name : String? = nil,
       tag : Lexer::Token::Tag? = nil,
       token_id : Int32? = nil,
@@ -210,7 +210,7 @@ module Lrama
       symbols_resolver.find_symbol_by_s_value!(s_value)
     end
 
-    def find_symbol_by_id!(id : Lexer::Token::Base)
+    def find_symbol_by_id!(id : Grammar::Symbol::Id | Lexer::Token::Base)
       symbols_resolver.find_symbol_by_id!(id)
     end
 
@@ -315,8 +315,8 @@ module Lrama
       raise "Special symbols not initialized" unless accept && eof
       @rules << Rule.new(
         id: @rule_counter.increment,
-        _lhs: accept.id,
-        _rhs: [start, eof.id],
+        _lhs: Lexer::Token::Ident.new(accept.name, internal_location),
+        _rhs: [start, Lexer::Token::Ident.new(eof.name, internal_location)],
         token_code: nil,
         lineno: lineno
       )
@@ -401,11 +401,11 @@ module Lrama
     end
 
     def select_rules_by_s_value(value : String)
-      @rules.select { |rule| rule.lhs.try(&.id.s_value) == value }
+      @rules.select { |rule| rule.lhs.try(&.name) == value }
     end
 
     def unique_rule_s_values
-      values = @rules.compact_map { |rule| rule.lhs.try(&.id.s_value) }
+      values = @rules.compact_map { |rule| rule.lhs.try(&.name) }
       values.uniq!
       values
     end
@@ -430,7 +430,7 @@ module Lrama
       nterms.each do |nterm|
         precedence = nterm.precedence
         next unless precedence
-        errors << "[BUG] Precedence #{nterm.name} (line: #{precedence.lineno}) is defined for nonterminal symbol (line: #{nterm.id.first_line}). Precedence can be defined for only terminal symbol."
+        errors << "[BUG] Precedence #{nterm.name} (line: #{precedence.lineno}) is defined for nonterminal symbol (line: #{symbols_resolver.nterm_location(nterm).try(&.first_line)}). Precedence can be defined for only terminal symbol."
       end
       raise errors.join("\n") unless errors.empty?
     end

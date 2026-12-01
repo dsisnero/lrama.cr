@@ -142,7 +142,7 @@ describe Lrama::Grammar::Precedence do
     grammar.precedences.concat([first, distinct])
     grammar.validate_duplicated_precedence!
     symbol = first.symbol || raise "Expected fixture symbol"
-    symbol.id = Lrama::Lexer::Token::Ident.new("RENAMED", symbol.id.location)
+    symbol.id = Lrama::Grammar::Symbol::Id.new(name: "RENAMED", kind: :ident)
     grammar.precedences << Lrama::Grammar::Precedence.new(
       type: :right, symbol: symbol, precedence: 3, lineno: 4
     )

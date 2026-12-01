@@ -56,9 +56,9 @@ module Lrama
           rhs = "ε •" if item.empty_rule?
           label =
             if lhs == last_lhs
-              " " * lhs.id.s_value.size + "|"
+              " " * lhs.name.size + "|"
             else
-              "#{lhs.id.s_value}:"
+              "#{lhs.name}:"
             end
 
           la = ""
@@ -193,9 +193,9 @@ module Lrama
         return if state.nterm_transitions.empty?
 
         goto_transitions = state.nterm_transitions.sort_by { |goto| goto.next_sym.number || 0 }
-        max_len = goto_transitions.max_of(&.next_sym.id.s_value.size)
+        max_len = goto_transitions.max_of(&.next_sym.name.size)
         goto_transitions.each do |goto|
-          io << "    #{goto.next_sym.id.s_value.ljust(max_len)}  go to state #{goto.to_state.id}\n"
+          io << "    #{goto.next_sym.name.ljust(max_len)}  go to state #{goto.to_state.id}\n"
         end
 
         io << "\n"
@@ -221,7 +221,7 @@ module Lrama
           label1 = is_shift_reduce ? "Shift derivation" : "First Reduce derivation"
           label2 = is_shift_reduce ? "Reduce derivation" : "Second Reduce derivation"
 
-          io << "    #{label0} conflict on token #{example.conflict_symbol.id.s_value}:\n"
+          io << "    #{label0} conflict on token #{example.conflict_symbol.name}:\n"
           io << "        #{example.path1_item}\n"
           io << "        #{example.path2_item}\n"
           io << "      #{label1}\n"
@@ -252,8 +252,8 @@ module Lrama
           terms = direct_read_sets[goto]?
           next if terms.nil? || terms.empty?
 
-          str = terms.map(&.id.s_value).join(", ")
-          io << "    read #{goto.next_sym.id.s_value}  shift #{str}\n"
+          str = terms.map(&.name).join(", ")
+          io << "    read #{goto.next_sym.name}  shift #{str}\n"
         end
         io << "\n"
       end
@@ -264,7 +264,7 @@ module Lrama
           gotos = states.reads_relation[goto]?
           next unless gotos
           gotos.each do |goto2|
-            io << "    (State #{goto2.from_state.id}, #{goto2.next_sym.id.s_value})\n"
+            io << "    (State #{goto2.from_state.id}, #{goto2.next_sym.name})\n"
           end
         end
         io << "\n"
@@ -276,7 +276,7 @@ module Lrama
         state.nterm_transitions.each do |goto|
           terms = read_sets[goto]?
           next if terms.nil? || terms.empty?
-          terms.each { |sym| io << "    #{sym.id.s_value}\n" }
+          terms.each { |sym| io << "    #{sym.name}\n" }
         end
         io << "\n"
       end
@@ -287,7 +287,7 @@ module Lrama
           gotos = states.includes_relation[goto]?
           next unless gotos
           gotos.each do |goto2|
-            io << "    (State #{state.id}, #{goto.next_sym.id.s_value}) -> (State #{goto2.from_state.id}, #{goto2.next_sym.id.s_value})\n"
+            io << "    (State #{state.id}, #{goto.next_sym.name}) -> (State #{goto2.from_state.id}, #{goto2.next_sym.name})\n"
           end
         end
         io << "\n"
@@ -300,7 +300,7 @@ module Lrama
           gotos = states.lookback_relation.dig?(state.id, rule_id)
           next unless gotos
           gotos.each do |goto|
-            io << "    (Rule: #{rule.display_name}) -> (State #{goto.from_state.id}, #{goto.next_sym.id.s_value})\n"
+            io << "    (Rule: #{rule.display_name}) -> (State #{goto.from_state.id}, #{goto.next_sym.name})\n"
           end
         end
         io << "\n"
@@ -313,7 +313,7 @@ module Lrama
           terms = follow_sets[goto]?
           next unless terms
           terms.each do |sym|
-            io << "    #{goto.next_sym.id.s_value} -> #{sym.id.s_value}\n"
+            io << "    #{goto.next_sym.name} -> #{sym.name}\n"
           end
         end
         io << "\n"
@@ -332,12 +332,12 @@ module Lrama
         return if look_ahead_rules.empty?
 
         symbols = look_ahead_rules.flat_map { |_, syms| syms }
-        max_len = symbols.max_of(&.id.s_value.size)
+        max_len = symbols.max_of(&.name.size)
         look_ahead_rules.each do |rule, syms|
           syms.each do |sym|
             lhs = rule.lhs || raise "Rule lhs missing"
             rule_id = rule.id || 0
-            io << "    #{sym.id.s_value.ljust(max_len)}  reduce using rule #{rule_id} (#{lhs.id.s_value})\n"
+            io << "    #{sym.name.ljust(max_len)}  reduce using rule #{rule_id} (#{lhs.name})\n"
           end
         end
 
