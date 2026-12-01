@@ -1,63 +1,83 @@
-# Active next feature — Counter bounds and integer domain
+# Counter bounds and integer domain — complete
 
-## Where we are
+Baseline: ruby/lrama `v0.8.0-193-g6e5d75d9`,
+`6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 
-- **Status:** next active feature after Symbol::Id/Type; implementation unstarted.
-- **Completed prerequisites:** shared Reference, current Precedence metadata and
-  usage, and [Symbol::Id/nullable Type](symbol-id-type.md). Normal grammar/report
-  regressions pass; broader frontend gaps remain in the upgrade plan.
-- **Confirmed gap:** `Counter.new(Int32::MAX).increment` raises before returning
-  its saved value. Ruby returns that value and continues above the Int32 range.
-- **First action:** characterize boundary sequences and inspect the rule-ID
-  consumers before choosing storage/return types. Do not merely move overflow
-  from Int32::MAX to Int64::MAX and call it arbitrary-precision parity.
+## Counter contract
 
-## Source and consumers
+Counter accepts native primitive integers and BigInt and returns the previous
+value before each increment, matching Ruby Integer sequences without a fixed
+upper bound. In-range construction stores Int32; increment promotes at Int32::MAX
+to the standard library's GMP-backed BigInt. Already-large positive or negative
+seeds retain arbitrary precision. Previously returned values and shared seeds
+are not mutated. Ordinary small counters retain primitive addition; no performance
+speedup is claimed.
 
-The pinned oracle is `lrama/lib/lrama/grammar/counter.rb` at ruby/lrama
-`6e5d75d9679195e0973e87b7d0736da0dfb6549c` (`v0.8.0-193-g6e5d75d9`).
-Counter source is byte-identical to b5eba1e; earlier boundary evidence carries.
+The first boundary regression reproduced overflow while incrementing from
+Int32::MAX - 1. Current specs cover that boundary, Int128::MIN, UInt128::MAX,
+101-digit positive/negative seeds, independent counters, and retained return values.
+`make spec-counter` compares nine four-value sequences directly with the pinned
+Ruby class (36 returned values). Inputs live in `spec/fixtures/counter_seeds.txt`.
 
-- Implementation and current specs: `src/lrama/grammar/counter.cr`,
-  `spec/grammar_counter_spec.cr`.
-- `src/lrama/grammar.cr` constructs rule and midrule counters and passes rule
-  increments to `Grammar::Rule.new`.
-- `src/lrama/grammar/rule_builder.cr` passes increments to rule IDs and interpolates
-  midrule values into symbol names.
-- `src/lrama/grammar/rule.cr` and state/codegen consumers currently expect Int32
-  IDs. Trace those boundaries before widening public return types.
-- `scripts/audit/declaration_contracts.{rb,cr}` already demonstrate the maximum
-  boundary; metadata, Reference, and usage lines now agree across languages.
+## Explicit bounded consumer adapter
 
-Existing specs cover previous-value returns, negative/zero sequences, independent
-instances, and increments up to Int32::MAX - 1. They intentionally do not enshrine
-native overflow as expected Ruby behavior.
+Rule IDs in Grammar::Rule, state analysis, tables and code generation remain
+Int32. Both numeric consumers (`Grammar#add_accept_rule` and
+`RuleBuilder#build_rules`) use `Counter#increment_rule_id`. It checks the current
+value before consuming it, returns Int32 on success, and raises OverflowError
+with the offending value outside Int32's range. It does not wrap, truncate, skip
+values or silently widen the rest of the grammar model.
 
-## First red tests and acceptance
+The adapter accepts Int32::MAX, then rejects the following value while leaving it
+available to ordinary `increment`. Lower-bound checks are covered too. RuleBuilder
+specs exercise the real construction path, verify no failed rule is installed,
+and preserve the rejected value. Midrule counters remain unbounded because their
+values enter symbol names; a real midrule expansion above UInt128::MAX preserves
+its full decimal name while generated rule IDs remain 0 and 1.
 
-1. From Int32::MAX - 1, expect that value, Int32::MAX, then Int32::MAX + 1.
-2. Characterize construction outside Int32, negative boundaries, and repeated
-   increments beyond the selected machine width using the actual Ruby oracle.
-3. Preserve independent instances and previous-value return order.
-4. If standalone counters support arbitrary precision while grammar/state IDs
-   remain bounded, use explicit checked boundary adapters and test them. Never
-   silently truncate/wrap IDs, skip large values, or pretend the entire grammar
-   domain widened because the Counter helper did.
-5. Preserve normal rule-building and generated midrule names. Add regression
-   coverage at changed ID consumers, not just the isolated helper.
+This adapter is a native extension and an explicit grammar-domain restriction,
+not a claim that upstream Ruby grammar IDs are bounded. The five Counter rows
+are ported within their intended integer contract; wider grammar/RuleBuilder rows
+remain partial or unaudited.
 
-After focused red/green cycles, run `make lint`, `make test`, `make inventory`,
-`make build`, `make spec-identity`, `make spec-precedence`, `make spec-logos`,
-and `make spec-alys`. Rerun the paired declaration
-probes; their Counter lines should agree for the supported contract; the remaining
-action capability difference is tracked separately. Constructors, Id and Type
-contracts now have separate passing Ruby/native oracle checks. Update the
-five Counter ledger rows and keep any unresolved domain restrictions explicit.
-Follow the repository definition of done and commit the feature atomically.
+## Verification and evidence
 
-## Following work
+```bash
+make lint
+make test
+make inventory
+make build
+make spec-counter
+make spec-identity
+make spec-precedence
+make spec-logos
+make spec-alys
+(cd lrama && GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
+  PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" \
+  bundle exec rspec spec/lrama/grammar/rule_builder_spec.rb)
+```
 
-Return to the remaining grammar frontend audit, especially rule-builder midrule,
-ambiguity, and forward-reference branches, plus `sort_precedence` array freezing
-and absent-number behavior. Native Ruby discovery/reconciliation
-remains a separate tooling limitation, not behavioral signoff evidence.
+Native and Logos suites pass 154 examples; focused upstream RuleBuilder RSpec
+passes 17 examples. Lint covers 138 maintained files. Inventory remains regex,
+1,294 declarations / 453 test rows; reference and dependency pins are unchanged.
+Building now links GMP via Crystal's standard `big` library; no shard was added.
+
+Saved [Ruby sequences](counter-bounds/ruby.txt) and
+[Crystal sequences](counter-bounds/crystal.txt) agree. The current paired
+[declaration Ruby probe](counter-bounds/declaration-ruby.txt) and
+[native probe](counter-bounds/declaration-crystal.txt) now agree on Counter too;
+the remaining differences are the two action API capability flags. Historical
+transition and previous feature snapshots remain unchanged.
+
+`make spec-counter` runs the two checked-in audit scripts, uses `RUBY` when set,
+and keeps scratch output in `temp/counter/`. It complements native boundary and
+consumer specs; a matching standalone Counter probe alone does not sign off the
+entire grammar integer domain.
+
+## Next active area
+
+[Grammar nodes and actions](grammar-nodes-actions.md), starting with the actual
+RHS/Binding/parameterized action model and its tests. Avoid a method-name-only
+alias for resolve_action; upstream returns a wrapper carrying code, alias, tag
+and source location. Precedence sorting/freezing and broader frontend differences
+remain in the upgrade plan. Native Ruby discovery is a separate tooling issue.

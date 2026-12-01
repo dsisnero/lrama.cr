@@ -79,9 +79,8 @@ without removing its equality or location-independence assertions.
 - New grammar nodes/actions and stricter current resolver behavior are queued;
   there is one resolver and one symbol identity system, not parallel replacements.
 
-## Next active feature
+## Next areas
 
-[Counter bounds and integer domains](counter-bounds.md). Characterize Ruby's
-Int32 and wider boundaries first, audit rule-ID consumers, and use checked
-adapters if standalone arbitrary-precision counters feed bounded grammar IDs.
-The declaration probe still exposes Counter overflow and the action API rename.
+[Counter bounds](counter-bounds.md) is now complete with explicit checked rule-ID
+adapters. [Grammar nodes/actions](grammar-nodes-actions.md) is the active next
+area; declaration probes retain only the action API capability difference.

@@ -8,7 +8,8 @@
 - **Current work:** revalidate changed contracts before further porting. This
   checkpoint does not implement the new grammar architecture or claim full parity.
 - **First feature:** complete — [current Precedence contract](precedence-current.md).
-  [Symbol::Id/Type](symbol-id-type.md) is also complete; next is Counter bounds.
+  [Symbol::Id/Type](symbol-id-type.md) and [Counter](counter-bounds.md) are also
+  complete; next is [grammar nodes/actions](grammar-nodes-actions.md).
 - **Then:** Symbol::Id/Type domains, Counter bounds, grammar nodes/actions, state
   analysis, and CLI/reporting. The main plan owns the live order.
 
@@ -96,8 +97,7 @@ not the implementation contract for this pin.
 
 1. **Symbol::Id and Type:** complete — [contract and integration evidence](symbol-id-type.md).
    Broader resolver/AST behavior remains in the following grammar-node area.
-2. **Counter bounds:** [the queued feature](counter-bounds.md) remains valid;
-   `counter.rb` is unchanged across pins. Coordinate typed rule-ID boundaries.
+2. **Counter bounds:** complete — [integer contract and checked ID adapters](counter-bounds.md).
 3. **Grammar nodes/actions:** upstream adds `Grammar::Node` declarations and RHS
    wrappers; removes `Lexer::Token::InstantiateRule`; changes Binding, RuleBuilder,
    inline/parameterized resolvers, lexer, and parser. Native already has declaration
@@ -131,7 +131,7 @@ diff -u temp/declaration-ruby.txt temp/declaration-crystal.txt
 ```
 
 The probe diff is expected to exit 1: after the Precedence feature it reports
-only the renamed action API and Counter overflow. The saved transition snapshot
+only the renamed action API (Counter bounds are now complete). The saved transition snapshot
 also reports obsolete `s_value` and optional constructors. Matching common
 outputs are not proof that the complete parser/state architecture is ported.
 Native 141-example green results are regression integrity, not new-baseline signoff.

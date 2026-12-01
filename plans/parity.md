@@ -2,14 +2,15 @@
 
 ## Where we are
 
-- **Current focus:** Symbol::Id and nullable Type tags are complete. Identity is
-  separate from source locations; untagged declarations now reach the resolver.
-  [Evidence, adapters and remaining limits](parity/symbol-id-type.md).
+- **Current focus:** Counter integer parity is complete with BigInt promotion;
+  native numeric rule IDs use explicit checked Int32 adapters. Large midrule names
+  retain their full value. [Evidence and limits](parity/counter-bounds.md).
 - **Next up:**
-  1. Implement [Counter bounds](parity/counter-bounds.md). Characterize Ruby's
-     wide-integer sequences and audit checked rule-ID boundaries first.
-  2. Migrate grammar nodes/actions and re-audit frontend behavior, then state
-     analysis, runtime/codegen, and CLI/reporting in the upgrade plan's order.
+  1. Implement the [current RHS/action model](parity/grammar-nodes-actions.md)
+     through Binding, parameterized/inline expansion, RuleBuilder and parser.
+     Preserve action metadata and locations; resolve_action needs the wrapper API.
+  2. Continue declaration/parser/resolver parity, then state analysis,
+     runtime/codegen and CLI/reporting in the upgrade plan's order.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
 - **Status by area:**
   - Tooling: regex inventory rebased; Alys fork and regex-automata allocation fix
@@ -30,26 +31,27 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 22 `ported`, 28 `partial`, six `intentional_divergence`,
-    and 1,238 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 27 `ported`, 25 `partial`, six `intentional_divergence`,
+    and 1,236 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `99926df` completed the vendor transition and `0ed4e77`
-  aligned Precedence. The Symbol::Id/Type feature commit follows them.
-  [Counter bounds](parity/counter-bounds.md) is the next active guide;
+- **Last checkpoints:** `1e354bb` completed Symbol::Id/Type after `0ed4e77`
+  Precedence and `99926df` vendor intake. The Counter feature commit follows them.
+  [Grammar nodes/actions](parity/grammar-nodes-actions.md) is the next active guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-- **Gates (2026-12-01):** `make lint` (138 files), `make test` (148 examples),
+- **Gates (2026-12-01):** `make lint` (138 files), `make test` (154 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
   `make spec-precedence` checks ten constructor forms and paired runtime behavior;
   `make spec-identity` compares all 16 identity/Type/location/parser observations.
-  Focused current upstream Symbol/Grammar RSpec passes 28 examples with mise
+  `make spec-counter` compares 36 values across nine integer boundary sequences.
+  Focused current upstream RuleBuilder RSpec passes 17 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
   Reference tests were unchanged. Probe format/lint pass.
-- **Known differences:** the current paired probe reports the action API rename
-  and Counter overflow. Precedence observations now agree.
+- **Known differences:** the current paired probe reports only the action API
+  capability rename; Counter and Precedence observations now agree.
   Shared Reference, usage, simple binding renaming, and positive bitmap probes
   agree. Keep incompatible API evidence visible rather than forcing the diff green.
 - **Separate tooling limitations:** cached Chiasmus v0.3.4 emits zero Ruby
@@ -61,7 +63,8 @@
 - **Complete transition:** [audit, rebase, and checks](parity/upstream-upgrade.md).
 - **Complete feature:** [current Precedence contract](parity/precedence-current.md).
 - **Complete feature:** [Symbol::Id/Type](parity/symbol-id-type.md).
-- **Active next area:** [Counter bounds and integer domain](parity/counter-bounds.md).
+- **Complete feature:** [Counter bounds and integer domain](parity/counter-bounds.md).
+- **Active next area:** [Grammar nodes/actions](parity/grammar-nodes-actions.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).

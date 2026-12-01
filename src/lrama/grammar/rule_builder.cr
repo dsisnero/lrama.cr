@@ -86,7 +86,7 @@ module Lrama
         return if tokens.any? { |token| @parameterized_resolver.find_inline(token) }
 
         rule = Rule.new(
-          id: @rule_counter.increment,
+          id: @rule_counter.increment_rule_id,
           _lhs: lhs,
           _rhs: tokens,
           lhs_tag: lhs_tag,

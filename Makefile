@@ -68,6 +68,10 @@ spec-precedence:
 spec-identity:
 	bash spec/integration/symbol_identity.sh
 
+.PHONY: spec-counter
+spec-counter:
+	bash spec/integration/counter_bounds.sh
+
 inventory-preflight:
 	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . ruby "$(PORT_PARSER)"
 
@@ -227,6 +231,7 @@ help:
 	@echo "  spec-alys          - Trace lrama allocations and verify converter output"
 	@echo "  spec-precedence    - Compare required constructors with the Ruby oracle"
 	@echo "  spec-identity      - Compare Symbol identity and nullable Type with Ruby"
+	@echo "  spec-counter       - Compare arbitrary-size Counter sequences with Ruby"
 	@echo "  inventory          - Check pinned Ruby parity manifests and Crystal references"
 	@echo "  inventory-preflight - Verify installed parity tooling and parser backend"
 	@echo "  format             - Format src/ and spec/"

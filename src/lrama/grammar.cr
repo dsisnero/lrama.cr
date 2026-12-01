@@ -314,7 +314,7 @@ module Lrama
       eof = @eof_symbol
       raise "Special symbols not initialized" unless accept && eof
       @rules << Rule.new(
-        id: @rule_counter.increment,
+        id: @rule_counter.increment_rule_id,
         _lhs: Lexer::Token::Ident.new(accept.name, internal_location),
         _rhs: [start, Lexer::Token::Ident.new(eof.name, internal_location)],
         token_code: nil,

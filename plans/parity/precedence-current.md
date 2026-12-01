@@ -45,7 +45,8 @@ and diagnostics live in `temp/precedence-contracts/`.
 [Constructor results](precedence-current/constructors.txt),
 [current Ruby output](precedence-current/declaration-ruby.txt) and
 [native output](precedence-current/declaration-crystal.txt) agree on Precedence.
-Whole-probe differences remain the action API rename and Counter overflow.
+At this checkpoint whole-probe differences were the action API rename and
+Counter overflow. Counter is now resolved in the following feature.
 [Transition outputs](upstream-6e5d75d/) remain historical snapshots, not rewritten
 signoff results. The new constructor/runtime target is separate from fast native
 `make test` because negative compilation and a Ruby oracle are required.
@@ -72,4 +73,5 @@ These are not new constructor gaps and are not silently signed off here.
 ## Next
 
 [Symbol identity and nullable Type tags](symbol-id-type.md) is now complete.
-The active next feature is [Counter bounds](counter-bounds.md).
+[Counter bounds](counter-bounds.md) is now complete; the active next area is
+[grammar nodes/actions](grammar-nodes-actions.md).

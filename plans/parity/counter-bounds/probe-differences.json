@@ -1,0 +1,13 @@
+{
+  "baseline": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "differences": {
+    "binding.resolve_action": {
+      "ruby": "true",
+      "crystal": "false"
+    },
+    "binding.resolve_user_code": {
+      "ruby": "false",
+      "crystal": "true"
+    }
+  }
+}

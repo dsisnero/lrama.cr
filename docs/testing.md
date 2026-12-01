@@ -55,3 +55,8 @@ parser/resolver behavior with the pinned Ruby source. `make spec-precedence`
 checks required constructor acceptance (including negative Crystal compilation)
 and paired runtime behavior. Both keep scratch output in `temp/`; set `RUBY` to
 an interpreter path when needed. These supplement the native `make test` suite.
+
+`make spec-counter` compares nine four-value Counter sequences with the pinned
+Ruby class, covering machine integer boundaries and 101-digit positive/negative
+seeds. Native specs separately verify checked rule-ID consumption and large
+midrule names. Building Counter uses Crystal's standard `big` library and GMP.

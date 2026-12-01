@@ -61,12 +61,8 @@ puts "bitmap.positions=#{Lrama::Bitmap.to_array(Lrama::Bitmap.from_array([6, 1, 
 negative = Lrama::Grammar::Counter.new(-2)
 puts "counter.sequence=#{Array.new(4) { negative.increment }.inspect}"
 counter = Lrama::Grammar::Counter.new(Int32::MAX)
-begin
-  puts "counter.max=#{counter.increment}"
-  puts "counter.next=#{counter.increment}"
-rescue OverflowError
-  puts "counter.max=OverflowError"
-end
+puts "counter.max=#{counter.increment}"
+puts "counter.next=#{counter.increment}"
 
 identity_grammar = Lrama::Grammar.new
 first_symbol = Lrama::Grammar::Symbol.new(Lrama::Lexer::Token::Ident.new("SAME", location), term: true)

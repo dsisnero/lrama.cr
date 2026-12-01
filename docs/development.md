@@ -4,6 +4,8 @@
 
 - Crystal `>= 1.19.1` (from `shard.yml`)
 - Shards package manager
+- GMP library (`libgmp`), used by Crystal's standard `big` library for Counter
+  values beyond Int32
 - Ruby (for Ruby sample parser generation targets)
 - C toolchain (`cc`) for building Ruby-generated C samples
 - `hyperfine` (only for `make run_benchmark`)
