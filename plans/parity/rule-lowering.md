@@ -74,8 +74,9 @@ interpreter. Existing action/declaration, Counter and Id/Type oracles also pass.
 The [initial Ruby](rule-lowering/intake-ruby.txt) and
 [native probe](rule-lowering/intake-crystal.txt) record two diagnostic newline
 mismatches (now fixed) and a pre-existing syntax mismatch for `%%\n%%\n`.
-Ruby rejects the second delimiter during parsing; native currently accepts the
-empty rule section and fails at the no-rules normalization guard. The exact
+Ruby rejects the second delimiter during parsing; native at intake accepted the
+empty rule section and failed at the no-rules normalization guard. This syntax
+gap is now resolved by declaration evaluation work. The exact
 [input and messages](rule-lowering/parser-empty-input.json) remain visible for
 [declaration/parser work](declaration-evaluation.md). The current lowering oracle
 checks the corresponding normalization guard directly instead of conflating

@@ -2,14 +2,14 @@
 
 ## Where we are
 
-- **Current focus:** raw Rule/RuleBuilder identities and generated-rule cache now
-  use Symbol::Id, with independent locations and LHS aliases. Reused calls and
-  synthetic sites match the [current lowering evidence](parity/rule-lowering.md).
+- **Current focus:** declaration nodes and ordered evaluation are implemented;
+  the parser emits one stream and evaluates it after syntax succeeds. Node spans,
+  effects and empty-section errors agree with the [current oracle](parity/declaration-evaluation.md).
 - **Next up:**
-  1. Implement [declaration nodes and ordered evaluation](parity/declaration-evaluation.md)
-     using one node stream. Include the recorded empty-rule-section parser
-     validation mismatch and preserve the current Id/action/location model.
-  2. Continue parser/resolver audits, then state analysis, runtime/codegen and
+  1. Implement [terminal declaration resolution](parity/terminal-resolution.md):
+     characterize repeated IDs, aliases, tags, token-ID conflicts and diagnostics
+     before changing the existing resolver.
+  2. Finish scoped parser/resolver audits, then state analysis, runtime/codegen and
      CLI/reporting in the upgrade plan's order.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
 - **Status by area:**
@@ -18,8 +18,8 @@
   - Grammar frontend: Reference source is unchanged; four rows retain ported
     evidence. Precedence and Id/Type contracts have current oracle evidence;
     action binding returns Node::RuleRhs::Action and raw Rule lowering uses Ids.
-    Ordered declaration evaluation, mutable arrays and broader frontend differences
-    remain explicit in the active guide.
+    Ordered declarations now retain source nodes; mutable arrays, Root code/hook
+    projections and broader resolver differences remain explicit in the completed guide.
   - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
     LALR/IELR changes require current-baseline audits.
   - Runtime/codegen: existing Logos paths pass; broader current parity unaudited.
@@ -32,34 +32,33 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 90 `ported`, 45 `partial`, six `intentional_divergence`,
-    and 1,153 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 90 `ported`, 106 `partial`, six `intentional_divergence`,
+    and 1,092 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `50f240c` completed RHS/actions after `da1ef99` Counter
-  and `1e354bb` Symbol::Id/Type. The raw lowering feature commit follows.
-  [Declaration/evaluation](parity/declaration-evaluation.md) is the next active guide;
+- **Last checkpoints:** `8aeae4b` completed raw Id/location lowering after
+  `50f240c` RHS/actions. The declaration/evaluation feature commit follows.
+  [Terminal resolution](parity/terminal-resolution.md) is the active next guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-- **Gates (2026-12-01):** `make lint` (140 files), `make test` (171 examples),
+- **Gates (2026-12-02):** `make lint` (143 files), `make test` (177 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
-  `make spec-precedence` checks ten constructor forms and paired runtime behavior;
-  `make spec-identity` compares all 16 identity/Type/location/parser observations.
-  `make spec-counter` compares 36 values across nine integer boundary sequences.
-  `make spec-actions` compares 26 action observations and the full 23-line
-  declaration probe without filtering differences. `make spec-lowering` compares
-  21 raw identity/location/reference/diagnostic observations, including the direct
-  no-rules normalization guard (distinct from parser syntax validation).
-  Focused current upstream RuleBuilder/Grammar RSpec passes 30 examples with mise
+  `make spec-declarations` compares the ordered declaration stream, spans/effects,
+  four epilogue endings and nine syntax/semantic cases without filtering.
+  Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
+  `spec-lowering` paired oracles pass. The last includes the direct no-rules
+  normalization guard, separately from the now-correct parser syntax errors.
+  Focused current upstream parser/grammar RSpec passes 196 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
   Reference tests were unchanged. Probe format/lint pass.
-- **Known differences:** current scoped API probes agree. The lowering intake
-  records an empty-rule-section syntax gap: Ruby rejects during parsing, native
-  reaches the normalization guard. Resolve it in declaration/parser work. Raw
-  Rule defaults, array freezing and broader resolver/state behavior remain partial
-  or unaudited; probe agreement is not whole-frontend signoff.
+- **Known differences:** declaration/evaluator rows remain partial for native
+  numeric domains and Root code/hook projections. Plural params are retained,
+  but native generation still consumes last-param compatibility views. Raw Rule
+  defaults, array freezing and broader resolver/state behavior remain partial
+  or unaudited. The historical empty-rule-section parsing gap is resolved;
+  its intake snapshots remain linked from the completed declaration guide.
 - **Separate tooling limitations:** cached Chiasmus v0.3.4 emits zero Ruby
   definition facts across 182 files; native discovery drops 195 `interface` rows.
   Empty maps/zero-item completion are unusable signoff evidence. Retain regex.
@@ -72,7 +71,8 @@
 - **Complete feature:** [Counter bounds and integer domain](parity/counter-bounds.md).
 - **Complete feature:** [RHS nodes/actions](parity/grammar-nodes-actions.md).
 - **Complete feature:** [Rule identity/location lowering](parity/rule-lowering.md).
-- **Active next area:** [Declaration nodes/evaluation](parity/declaration-evaluation.md).
+- **Complete feature:** [Declaration nodes/evaluation](parity/declaration-evaluation.md).
+- **Active next area:** [Terminal resolution](parity/terminal-resolution.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).

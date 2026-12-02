@@ -1,49 +1,80 @@
-# Declaration nodes and ordered evaluation — next active area
+# Declaration nodes and ordered evaluation — complete
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
-RHS/action nodes and raw Id/location lowering are complete. Native parsing still
-mutates Grammar eagerly and maintains old declaration records alongside tokens.
-Current upstream parsing produces Grammar.nodes and then calls evaluate_nodes.
 
-## First feature and source
+## Implemented boundary
 
-Read lrama/parser.y's parse entrypoint, Grammar#evaluate_nodes/_evaluate_nodes,
-Node::Rule/ParameterizedRule, Token/Symbol and declaration node classes, and the
-nearest parser/grammar fixtures. Compare native GrammarParser, Grammar's
-TokenDeclaration/SymbolGroup/PrecedenceDeclaration records and declaration/code
-helpers before introducing anything. Replace the existing path rather than
-maintaining two evaluators, node streams or resolvers.
+GrammarParser now builds one ordered Grammar.nodes stream, then calls
+Grammar#evaluate_nodes after syntax parsing succeeds. The evaluator handles
+configuration, hooks/code, prologue/epilogue, params, symbols, precedence,
+ordinary rules and parameterized rules. Rule lowering retains Symbol::Id,
+independent locations/aliases and current RHS/action nodes. Normalization does
+not evaluate the stream again.
 
-1. Characterize declaration order, source locations and observable parse/evaluate
-   timing. Begin with TokenDecl, TypeDecl, NtermDecl, StartDecl, precedence and
-   Rule/ParameterizedRule paths, then account for every supported configuration,
-   hook/code, prologue/epilogue and extension declaration before feature closeout.
-2. Emit one ordered node stream and evaluate it using the existing symbols,
-   Ids, builders and resolvers. Remove eager side effects and superseded record
-   storage where replaced. Native convenience readers should derive from the
-   canonical model. Keep Crystal lexer extensions explicit.
-3. Preserve aliases/tags, named/typed actions, reference caches, LHS/RHS sites,
-   literal validation, reused parameterized identities, midrules and checked
-   rule-ID consumption. Evaluate nodes once in the parser's normal flow; do not
-   accidentally duplicate declarations or start guards while adapting callers.
-4. Reproduce the known no-rule input `%%\n%%\n` from
-   rule-lowering/parser-empty-input.json. Upstream rejects it during parsing;
-   native currently reaches normalization. Add source-backed syntax/phase tests
-   alongside the direct normalization guard. Characterize EOF and missing-rule
-   variants rather than only special-casing the recorded second delimiter.
-5. Keep token redeclarations, character-code allocation, array freezing and full
-   parser/Rule equality claims partial until their actual behaviors are checked.
-   Split a further coherent feature when needed, recording the completed node/
-   evaluator boundary rather than marking all declarations ported from metadata.
+The three obsolete parser-input records (TokenDeclaration, SymbolGroup and
+PrecedenceDeclaration) and their storage were removed. Convenience readers now
+derive from declaration nodes. Crystal lexer declarations and retained lexical
+history use explicit NativeLexerDecl/NativeToken extensions in that stream;
+there is no parallel parser evaluator. Materialized runtime code records remain.
 
-## Gates and following work
+Token/Symbol tags are mutable and share their token payloads. Precedence rank
+increments once per directive, including mixed-tag directives. Every parameter
+block is collected; %param appends to both lex_params and parse_params.
+%nterm rejects an already declared terminal during evaluation. Recursive literal
+validation retains source sites before conversion to location-free Id values.
 
-Run lint/test/inventory/build, spec-lowering, spec-actions (unfiltered declaration
-probe), spec-counter, spec-identity, spec-precedence, Logos/generated lexers and
-Alys, plus focused current upstream parser/grammar specs. Preserve intake
-snapshots and update known differences as they are actually resolved. Refresh
-Where we are, commit and sync before starting the next feature.
+## Source-backed corrections and evidence
 
-Then finish scoped resolver/parser audits (redeclarations, characters, precedence
-sorting/freezing), state/IELR and output areas in the upgrade plan. Keep the
-current reference pin, regex vocabulary and current manifest scope.
+`make spec-declarations` runs scripts/audit/declaration_nodes.{rb,cr} against
+spec/fixtures/declarations/ordered.y and compares all output without filtering:
+node kinds/order/spans, token fields and tags, options, repeated define effects,
+plural/common parameters, hooks/code, precedence, parameterized/ordinary rule
+builders and counts before/after prepare. Four epilogue endings cover no body,
+no newline, one final newline and two final newlines. Nine syntax/semantic cases
+cover EOF, missing delimiters, empty sections, rule-section declaration
+terminators, implicit empty RHS, terminal/nonterminal collision and non-ASCII
+literals. Native specs also exercise manual nodes and shared mutable tags.
+
+The historical empty-rule-section mismatch in
+[parser-empty-input.json](rule-lowering/parser-empty-input.json) is resolved:
+`%%\n%%\n` now rejects during parsing, as do related missing-rule/EOF cases.
+The direct no-rules normalization guard remains separately tested. Intake
+snapshots are unchanged.
+
+Three old parser assertions from host commit 8aeae4b were corrected using the
+current reference: prologue handling no longer leaves fake empty-code/closing
+marker tokens in lexical history; epilogue first line is delimiter line + 1;
+Ruby's end-of-input marker excludes one final newline from epilogue text and its
+span. The complete paired oracle records these behaviors, including empty
+parameterized RHS locations ending at the colon.
+
+## Deliberate remaining boundaries
+
+The ledger keeps these declaration classes/evaluator rows partial. This change
+characterizes the ordered model, not every constructor domain or Root API:
+
+- Numeric metadata uses native Int32; arbitrary Ruby Integer/object inputs are
+  not fully covered. Native arrays remain mutable and Rule equality/defaults
+  remain partial.
+- Root callback fields project tokens to String, and initial/union/code fields
+  retain native code wrappers. Canonical nodes retain source token payloads.
+- Native generation still consumes singular last-param compatibility readers;
+  multiple params are preserved in the new arrays but broader generated APIs
+  need a dedicated codegen feature.
+- Terminal redeclarations, alias/code allocation, resolver source diagnostics,
+  character-code assignment and precedence sorting/freezing remain unaudited
+  or partial. The evaluator delegates to the existing resolver.
+- Native fallback lexical-history nodes and lexer directives are extensions;
+  successful corpus comparison does not establish whole-parser parity.
+
+## Verification and next area
+
+Native lint/test/inventory/build, declaration and prior scoped oracles, Logos
+(including generated lexer) and Alys are required closeout gates. Focused current
+upstream parser/grammar RSpec passes 196 examples; reference tests are unchanged.
+Gate counts and the current checkpoint live in [the entrypoint](../parity.md).
+Scratch reports live under temp/declarations and are reproducible with make.
+No dependency/reference update or new regex-automata runtime issue was needed.
+
+Next: [terminal declaration resolution](terminal-resolution.md), then the
+remaining parser/resolver and state/output areas in the upgrade plan.

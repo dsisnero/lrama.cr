@@ -41,6 +41,7 @@ module Lrama
       "%destructor",
       "%lex-param",
       "%parse-param",
+      "%param",
       "%initial-action",
       "%precedence",
       "%prec",
@@ -133,6 +134,10 @@ module Lrama
       io = String::Builder.new
 
       until @scanner.eos?
+        # Ruby's \Z stops before a final newline as well as at end of input.
+        if end_sym == "\\Z" && @scanner.check(/\n\z/)
+          return {:C_DECLARATION, Token::UserCode.new(io.to_s, location: location)}
+        end
         if end_sym == "}" && nested == 0 && @scanner.check(/}/)
           return {:C_DECLARATION, Token::UserCode.new(io.to_s, location: location)}
         end

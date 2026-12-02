@@ -87,3 +87,5 @@ module Lrama
     end
   end
 end
+
+require "./node/declarations"

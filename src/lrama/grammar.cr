@@ -1,6 +1,7 @@
 require "set"
 require "./bitmap"
 require "./grammar/node"
+require "./grammar/evaluation"
 require "./grammar/binding"
 require "./grammar/counter"
 require "./grammar/auxiliary"
@@ -20,14 +21,15 @@ require "./grammar/symbols"
 
 module Lrama
   class Grammar
+    property nodes : Array(Node::Base) = [] of Node::Base
+    getter lex_params = [] of String
+    getter parse_params = [] of String
+
     @start_nterm : Lexer::Token::Base?
     @eof_symbol : Grammar::Symbol?
     @error_symbol : Grammar::Symbol?
     @undef_symbol : Grammar::Symbol?
     @accept_symbol : Grammar::Symbol?
-    getter declarations_tokens : Array(Lexer::TokenValue)
-    getter rules_tokens : Array(Lexer::TokenValue)
-    getter epilogue_tokens : Array(Lexer::TokenValue)
     property prologue : String?
     property prologue_first_lineno : Int32?
     property? required : Bool
@@ -35,15 +37,9 @@ module Lrama
     property expect : Int32?
     property? no_stdlib : Bool
     property? locations : Bool
-    getter token_declarations : Array(TokenDeclaration)
-    getter type_declarations : Array(SymbolGroup)
-    getter nterm_declarations : Array(SymbolGroup)
-    getter precedence_declarations : Array(PrecedenceDeclaration)
     getter types : Array(Type)
     getter precedences : Array(Precedence)
     property union_code : Lexer::Token::UserCode?
-    property lex_param : String?
-    property parse_param : String?
     property initial_action : Lexer::Token::UserCode?
     getter percent_codes : Array(PercentCode)
     getter printers : Array(CodeDeclaration)
@@ -73,9 +69,6 @@ module Lrama
     getter accept_symbol : Grammar::Symbol?
 
     def initialize
-      @declarations_tokens = [] of Lexer::TokenValue
-      @rules_tokens = [] of Lexer::TokenValue
-      @epilogue_tokens = [] of Lexer::TokenValue
       @prologue = nil
       @prologue_first_lineno = nil
       @required = false
@@ -83,16 +76,10 @@ module Lrama
       @expect = nil
       @no_stdlib = false
       @locations = false
-      @token_declarations = [] of TokenDeclaration
-      @type_declarations = [] of SymbolGroup
-      @nterm_declarations = [] of SymbolGroup
-      @precedence_declarations = [] of PrecedenceDeclaration
       @types = [] of Type
       @precedences = [] of Precedence
       @start_nterm = nil
       @union_code = nil
-      @lex_param = nil
-      @parse_param = nil
       @initial_action = nil
       @percent_codes = [] of PercentCode
       @printers = [] of CodeDeclaration
@@ -176,16 +163,43 @@ module Lrama
     end
 
     def tokens_for(section : ::Symbol)
-      case section
-      when :declarations
-        declarations_tokens
-      when :rules
-        rules_tokens
-      when :epilogue
-        epilogue_tokens
-      else
-        raise "Unknown section: #{section}"
-      end
+      nodes.select(Node::NativeToken).select { |node| node.section == section }.map(&.token)
+    end
+
+    def declarations_tokens
+      tokens_for(:declarations)
+    end
+
+    def rules_tokens
+      tokens_for(:rules)
+    end
+
+    def epilogue_tokens
+      tokens_for(:epilogue)
+    end
+
+    def token_declarations
+      nodes.select(Node::TokenDecl).flat_map(&.tokens)
+    end
+
+    def type_declarations
+      nodes.select(Node::TypeDecl)
+    end
+
+    def nterm_declarations
+      nodes.select(Node::NtermDecl)
+    end
+
+    def precedence_declarations
+      nodes.select(Node::PrecedenceDecl)
+    end
+
+    def lex_param
+      lex_params.last?
+    end
+
+    def parse_param
+      parse_params.last?
     end
 
     def symbols
@@ -482,19 +496,19 @@ module Lrama
 
     private def build_printers
       @printers.map do |decl|
-        Printer.new(decl.targets, decl.code, decl.code.line)
+        Printer.new(decl.targets, decl.code, decl.lineno)
       end
     end
 
     private def build_destructors
       @destructors.map do |decl|
-        Destructor.new(decl.targets, decl.code, decl.code.line)
+        Destructor.new(decl.targets, decl.code, decl.lineno)
       end
     end
 
     private def build_error_tokens
       @error_tokens.map do |decl|
-        ErrorToken.new(decl.targets, decl.code, decl.code.line)
+        ErrorToken.new(decl.targets, decl.code, decl.lineno)
       end
     end
 
@@ -580,38 +594,6 @@ module Lrama
       end
     end
 
-    struct TokenDeclaration
-      getter id : Lexer::Token::Base
-      getter token_id : Int32?
-      getter alias_name : String?
-      getter tag : Lexer::Token::Tag?
-
-      def initialize(
-        @id : Lexer::Token::Base,
-        @token_id : Int32? = nil,
-        @alias_name : String? = nil,
-        @tag : Lexer::Token::Tag? = nil,
-      )
-      end
-    end
-
-    struct SymbolGroup
-      getter tag : Lexer::Token::Tag?
-      getter tokens : Array(Lexer::Token::Base)
-
-      def initialize(@tag : Lexer::Token::Tag?, @tokens : Array(Lexer::Token::Base))
-      end
-    end
-
-    struct PrecedenceDeclaration
-      getter kind : ::Symbol
-      getter tag : Lexer::Token::Tag?
-      getter tokens : Array(Lexer::Token::Base)
-
-      def initialize(@kind : ::Symbol, @tag : Lexer::Token::Tag?, @tokens : Array(Lexer::Token::Base))
-      end
-    end
-
     struct PercentCode
       getter id : String
       getter code : Lexer::Token::UserCode
@@ -623,8 +605,10 @@ module Lrama
     struct CodeDeclaration
       getter targets : Array(Lexer::Token::Base)
       getter code : Lexer::Token::UserCode
+      getter lineno : Int32
 
-      def initialize(@targets : Array(Lexer::Token::Base), @code : Lexer::Token::UserCode)
+      def initialize(@targets : Array(Lexer::Token::Base), @code : Lexer::Token::UserCode, lineno : Int32? = nil)
+        @lineno = lineno || code.line
       end
     end
   end

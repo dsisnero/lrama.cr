@@ -33,7 +33,7 @@ describe Lrama::GrammarParser do
     initial_action.should_not be_nil
     initial_action.try(&.code.includes?("initial_action_func")).should be_true
     grammar.printers.size.should eq 2
-    grammar.declarations_tokens.should_not be_empty
+    grammar.declarations_tokens.should be_empty
     grammar.rule_builders.should_not be_empty
     grammar.epilogue_tokens.should be_empty
     grammar.aux.prologue.should eq grammar.prologue
@@ -74,8 +74,8 @@ describe Lrama::GrammarParser do
     grammar.after_reduce.should eq "after_reduce_cb"
     grammar.after_shift_error_token.should eq "after_shift_error_cb"
     grammar.after_pop_stack.should eq "after_pop_cb"
-    grammar.epilogue.should eq "\nepilogue code\n"
-    grammar.epilogue_first_lineno.should eq 8
+    grammar.epilogue.should eq "\nepilogue code"
+    grammar.epilogue_first_lineno.should eq 9
   end
 
   it "parses parameterized rules and rule rhs variants" do
