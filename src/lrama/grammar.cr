@@ -515,10 +515,25 @@ module Lrama
     end
 
     private def sort_precedence
-      @precedences.sort_by! do |prec|
+      # Compute every key before sorting; failed comparisons leave the canonical
+      # array untouched, and equal (including nil) keys retain declaration order.
+      sorted = @precedences.map do |prec|
         symbol = prec.symbol || raise "Precedence symbol not initialized"
-        symbol.number || 0
+        {prec, symbol.number}
       end
+      sorted.sort! do |left, right|
+        first = left[1]
+        second = right[1]
+        if first && second
+          first <=> second
+        elsif first.nil? && second.nil?
+          0
+        else
+          raise ArgumentError.new("Precedence symbol numbers are not comparable")
+        end
+      end
+      sorted.each_with_index { |entry, index| @precedences[index] = entry[0] }
+      @precedences
     end
 
     private def compute_nullable

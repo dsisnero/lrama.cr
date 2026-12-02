@@ -2,13 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** character escapes, character/code collisions and automatic
-  token allocation now agree with Ruby in both lexer backends. Reserved numbering
-  and failure phases have [current oracle evidence](parity/character-codes.md).
+- **Current focus:** precedence normalization now rejects mixed numbered/nil
+  sort keys and preserves canonical order on failure. Ordering and collection
+  contracts have [current evidence](parity/precedence-normalization.md); native arrays remain mutable.
 - **Next up:**
-  1. Implement [precedence normalization and collection contracts](parity/precedence-normalization.md):
-     characterize ordering, missing metadata and post-prepare collection behavior
-     before changing Grammar normalization.
+  1. Implement [plural generated parameters](parity/generator-params.md): replace
+     last-param consumption with ordered parser/lexer fields and constructors,
+     then compile and execute fixtures with multiple/common parameters.
   2. Finish scoped parser/resolver audits, then state analysis, runtime/codegen and
      CLI/reporting in the upgrade plan's order.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -38,14 +38,16 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `abea2ea` completed terminal resolution after `42017db`
-  ordered declarations. The character/code-allocation feature commit follows.
-  [Precedence normalization](parity/precedence-normalization.md) is the active next guide;
+- **Last checkpoints:** `8bc24b7` completed character/code allocation after
+  `abea2ea` terminal resolution. The precedence-normalization feature commit follows.
+  [Generated plural params](parity/generator-params.md) is the active next guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-- **Gates (2026-12-02):** `make lint` (145 files), `make test` (235 examples),
+- **Gates (2026-12-02):** `make lint` (146 files), `make test` (242 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-normalization` compares 29 ordering/outcome/state snapshots and
+  independently verifies source frozen versus native mutable collection contracts.
   `make spec-characters` compares 97 complete snapshots in both lexer backends:
   64 parsed cases and eleven resolver sequences over three allocation passes.
   `make spec-terminals` compares 69 identity/metadata/cache/diagnostic and failure-state
@@ -55,14 +57,14 @@
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
   `spec-lowering` paired oracles pass. The last includes the direct no-rules
   normalization guard, separately from the now-correct parser syntax errors.
-  Focused current upstream resolver/parser RSpec passes 219 examples with mise
+  Focused current upstream Grammar/parser RSpec passes 196 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
   Reference tests were unchanged. Probe format/lint pass.
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and Root code/hook projections. Plural params are retained,
   but native generation still consumes last-param compatibility views. Raw Rule
-  defaults, array freezing and broader resolver/state behavior remain partial
+  defaults, collection freezing and broader resolver/state behavior remain partial
   or unaudited. The historical empty-rule-section parsing gap is resolved;
   its intake snapshots remain linked from the completed declaration guide.
 - **Separate tooling limitations:** cached Chiasmus v0.3.4 emits zero Ruby
@@ -80,7 +82,8 @@
 - **Complete feature:** [Declaration nodes/evaluation](parity/declaration-evaluation.md).
 - **Complete feature:** [Terminal resolution](parity/terminal-resolution.md).
 - **Complete feature:** [Character/code allocation](parity/character-codes.md).
-- **Active next area:** [Precedence normalization](parity/precedence-normalization.md).
+- **Complete feature:** [Precedence normalization](parity/precedence-normalization.md).
+- **Active next area:** [Plural generated params](parity/generator-params.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).
@@ -110,5 +113,5 @@ Crystal parser output and `Lrama::Runtime` replace upstream C output. Bitmap
 storage intentionally uses `Set(Int32)`; raw integer bitmap arguments and
 arbitrary-size native positions are not exposed. Native integer/Struct/API limits
 need scoped evidence and explicit decisions before any whole-class parity claim.
-Wider integer domains, nil-symbol diagnostics and precedence normalization remain gaps;
+Wider integer domains, nil-symbol diagnostics and collection freezing remain gaps;
 [the upgrade plan](parity/upstream-upgrade.md) owns their resolution order.

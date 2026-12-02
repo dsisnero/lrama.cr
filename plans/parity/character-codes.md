@@ -69,5 +69,5 @@ duplicate numbers; initial reservations and ordinary append allocation are
 separately covered. Broader resolver validation, unlocated/native object-domain
 APIs, Unicode column conventions and array freezing remain outside this signoff.
 
-Next: [precedence normalization and collections](precedence-normalization.md),
+Following feature (now complete): [precedence normalization and collections](precedence-normalization.md),
 then remaining parser/runtime/state/output work in the upgrade plan's order.

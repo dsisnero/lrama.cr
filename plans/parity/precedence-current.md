@@ -67,7 +67,9 @@ feature; rank/line domains remain Int32 rather than
 Ruby Integer. The initializer is ported within those declared native domains.
 Duplicate validation remains partial for invalid nil-symbol exception behavior
 (native explicit missing-symbol error versus Ruby NoMethodError). Sorting retains
-the native missing-number fallback and mutable array, unlike upstream freezing.
+a mutable native array, unlike upstream freezing. The missing-number fallback is
+now removed; [normalization evidence](precedence-normalization.md) covers nil-key
+comparisons, stable ordering and the explicit native collection contract.
 These are not new constructor gaps and are not silently signed off here.
 
 ## Next
