@@ -88,6 +88,10 @@ spec-declarations:
 spec-terminals:
 	bash spec/integration/terminal_resolution.sh
 
+.PHONY: spec-characters
+spec-characters:
+	bash spec/integration/character_codes.sh
+
 inventory-preflight:
 	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . ruby "$(PORT_PARSER)"
 
@@ -252,6 +256,7 @@ help:
 	@echo "  spec-lowering      - Compare raw rule identities, locations and diagnostics"
 	@echo "  spec-declarations  - Compare ordered declaration nodes and evaluation with Ruby"
 	@echo "  spec-terminals     - Compare terminal redeclarations and resolver effects with Ruby"
+	@echo "  spec-characters    - Compare character codes and allocation with Ruby (both lexers)"
 	@echo "  inventory          - Check pinned Ruby parity manifests and Crystal references"
 	@echo "  inventory-preflight - Verify installed parity tooling and parser backend"
 	@echo "  format             - Format src/ and spec/"

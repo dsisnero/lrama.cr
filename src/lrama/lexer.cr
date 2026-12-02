@@ -124,7 +124,7 @@ module Lrama
         scan_string ||
         scan_integer ||
         scan_identifier ||
-        raise ParseError.new(location.generate_error_message("Unexpected token"))
+        raise ParseError.new("#{location.generate_error_message("Unexpected token")}\n")
     end
 
     def lex_c_code : CToken
@@ -177,7 +177,7 @@ module Lrama
         token "*", :Star
 
         regex "<\\w+>", :Tag
-        regex "'(?:\\\\\\\\|\\\\b|\\\\t|\\\\f|\\\\r|\\\\n|\\\\v|\\\\13|[^'])'", :Character
+        regex "'(?:[^'\\\\\\n]|\\\\(?:['\"?\\\\abfnrtv]|[0-7]{1,3}|x[0-9a-fA-F]+|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))'", :Character
         regex "\"(?:\\\\.|[^\"\\\\])*\"", :String
         regex "[0-9]+", :Integer
         regex "[a-zA-Z_.][-a-zA-Z0-9_.]*", :Identifier
@@ -193,11 +193,11 @@ module Lrama
         lexer = @logos_lexer ||= LogosToken.lexer(@grammar_file.text)
         lexer.bump(@scanner.byte_offset - lexer.offset)
         token = lexer.next
-        raise ParseError.new(location.generate_error_message("Unexpected token")) if token.is_a?(Iterator::Stop)
+        raise ParseError.new("#{location.generate_error_message("Unexpected token")}\n") if token.is_a?(Iterator::Stop)
 
         result = token.as(Logos::Result(LogosToken, Nil))
         unless result.ok?
-          raise ParseError.new(location.generate_error_message("Unexpected token"))
+          raise ParseError.new("#{location.generate_error_message("Unexpected token")}\n")
         end
 
         lexeme = lexer.slice
@@ -229,7 +229,7 @@ module Lrama
                  end
           {type, Token::Ident.new(lexeme, location: location)}
         else
-          raise ParseError.new(location.generate_error_message("Unexpected token"))
+          raise ParseError.new("#{location.generate_error_message("Unexpected token")}\n")
         end
       end
 
@@ -298,7 +298,7 @@ module Lrama
     end
 
     private def scan_character
-      matched = @scanner.scan(/'.'/) || @scanner.scan(/'\\\\'|'\\b'|'\\t'|'\\f'|'\\r'|'\\n'|'\\v'|'\\13'/)
+      matched = @scanner.scan(/'(?:[^'\\\n]|\\(?:['"?\\abfnrtv]|[0-7]{1,3}|x[0-9a-fA-F]+|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))'/)
       return {:CHARACTER, Token::Char.new(matched, location: location)} if matched
     end
 

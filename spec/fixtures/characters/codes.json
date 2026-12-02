@@ -1,0 +1,495 @@
+{
+  "parsed": [
+    {
+      "name": "literal 'a'",
+      "text": "%token 'a'\n%%\nstart: 'a';\n",
+      "literal": "'a'",
+      "code": 97
+    },
+    {
+      "name": "literal '\"'",
+      "text": "%token '\"'\n%%\nstart: '\"';\n",
+      "literal": "'\"'",
+      "code": 34
+    },
+    {
+      "name": "literal '\\\\'",
+      "text": "%token '\\\\'\n%%\nstart: '\\\\';\n",
+      "literal": "'\\\\'",
+      "code": 92
+    },
+    {
+      "name": "literal '\\''",
+      "text": "%token '\\''\n%%\nstart: '\\'';\n",
+      "literal": "'\\''",
+      "code": 39
+    },
+    {
+      "name": "literal '\\\"'",
+      "text": "%token '\\\"'\n%%\nstart: '\\\"';\n",
+      "literal": "'\\\"'",
+      "code": 34
+    },
+    {
+      "name": "literal '\\?'",
+      "text": "%token '\\?'\n%%\nstart: '\\?';\n",
+      "literal": "'\\?'",
+      "code": 63
+    },
+    {
+      "name": "literal '\\a'",
+      "text": "%token '\\a'\n%%\nstart: '\\a';\n",
+      "literal": "'\\a'",
+      "code": 7
+    },
+    {
+      "name": "literal '\\b'",
+      "text": "%token '\\b'\n%%\nstart: '\\b';\n",
+      "literal": "'\\b'",
+      "code": 8
+    },
+    {
+      "name": "literal '\\t'",
+      "text": "%token '\\t'\n%%\nstart: '\\t';\n",
+      "literal": "'\\t'",
+      "code": 9
+    },
+    {
+      "name": "literal '\\n'",
+      "text": "%token '\\n'\n%%\nstart: '\\n';\n",
+      "literal": "'\\n'",
+      "code": 10
+    },
+    {
+      "name": "literal '\\v'",
+      "text": "%token '\\v'\n%%\nstart: '\\v';\n",
+      "literal": "'\\v'",
+      "code": 11
+    },
+    {
+      "name": "literal '\\f'",
+      "text": "%token '\\f'\n%%\nstart: '\\f';\n",
+      "literal": "'\\f'",
+      "code": 12
+    },
+    {
+      "name": "literal '\\r'",
+      "text": "%token '\\r'\n%%\nstart: '\\r';\n",
+      "literal": "'\\r'",
+      "code": 13
+    },
+    {
+      "name": "literal '\\1'",
+      "text": "%token '\\1'\n%%\nstart: '\\1';\n",
+      "literal": "'\\1'",
+      "code": 1
+    },
+    {
+      "name": "literal '\\12'",
+      "text": "%token '\\12'\n%%\nstart: '\\12';\n",
+      "literal": "'\\12'",
+      "code": 10
+    },
+    {
+      "name": "literal '\\13'",
+      "text": "%token '\\13'\n%%\nstart: '\\13';\n",
+      "literal": "'\\13'",
+      "code": 11
+    },
+    {
+      "name": "literal '\\101'",
+      "text": "%token '\\101'\n%%\nstart: '\\101';\n",
+      "literal": "'\\101'",
+      "code": 65
+    },
+    {
+      "name": "literal '\\377'",
+      "text": "%token '\\377'\n%%\nstart: '\\377';\n",
+      "literal": "'\\377'",
+      "code": 255
+    },
+    {
+      "name": "literal '\\x41'",
+      "text": "%token '\\x41'\n%%\nstart: '\\x41';\n",
+      "literal": "'\\x41'",
+      "code": 65
+    },
+    {
+      "name": "literal '\\x0041'",
+      "text": "%token '\\x0041'\n%%\nstart: '\\x0041';\n",
+      "literal": "'\\x0041'",
+      "code": 65
+    },
+    {
+      "name": "literal '\\xff'",
+      "text": "%token '\\xff'\n%%\nstart: '\\xff';\n",
+      "literal": "'\\xff'",
+      "code": 255
+    },
+    {
+      "name": "literal '\\u0041'",
+      "text": "%token '\\u0041'\n%%\nstart: '\\u0041';\n",
+      "literal": "'\\u0041'",
+      "code": 65
+    },
+    {
+      "name": "literal '\\U000000FF'",
+      "text": "%token '\\U000000FF'\n%%\nstart: '\\U000000FF';\n",
+      "literal": "'\\U000000FF'",
+      "code": 255
+    },
+    {
+      "name": "range '\\0' explicit=False",
+      "text": "%%\nstart: '\\0';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\0' explicit=True",
+      "text": "%token '\\0' 300\n%%\nstart: '\\0';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\00' explicit=False",
+      "text": "%%\nstart: '\\00';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\00' explicit=True",
+      "text": "%token '\\00' 300\n%%\nstart: '\\00';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\000' explicit=False",
+      "text": "%%\nstart: '\\000';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\000' explicit=True",
+      "text": "%token '\\000' 300\n%%\nstart: '\\000';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\x00' explicit=False",
+      "text": "%%\nstart: '\\x00';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\x00' explicit=True",
+      "text": "%token '\\x00' 300\n%%\nstart: '\\x00';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\u0000' explicit=False",
+      "text": "%%\nstart: '\\u0000';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\u0000' explicit=True",
+      "text": "%token '\\u0000' 300\n%%\nstart: '\\u0000';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\400' explicit=False",
+      "text": "%%\nstart: '\\400';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\400' explicit=True",
+      "text": "%token '\\400' 300\n%%\nstart: '\\400';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\777' explicit=False",
+      "text": "%%\nstart: '\\777';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\777' explicit=True",
+      "text": "%token '\\777' 300\n%%\nstart: '\\777';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\x100' explicit=False",
+      "text": "%%\nstart: '\\x100';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\x100' explicit=True",
+      "text": "%token '\\x100' 300\n%%\nstart: '\\x100';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\U00000100' explicit=False",
+      "text": "%%\nstart: '\\U00000100';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\U00000100' explicit=True",
+      "text": "%token '\\U00000100' 300\n%%\nstart: '\\U00000100';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\xFFFFFFFFFFFFFFFFFFFFFFFFFFFF' explicit=False",
+      "text": "%%\nstart: '\\xFFFFFFFFFFFFFFFFFFFFFFFFFFFF';\n",
+      "range_error": true
+    },
+    {
+      "name": "range '\\xFFFFFFFFFFFFFFFFFFFFFFFFFFFF' explicit=True",
+      "text": "%token '\\xFFFFFFFFFFFFFFFFFFFFFFFFFFFF' 300\n%%\nstart: '\\xFFFFFFFFFFFFFFFFFFFFFFFFFFFF';\n",
+      "range_error": true
+    },
+    {
+      "name": "malformed '\\q'",
+      "text": "%%\nstart: '\\q';\n"
+    },
+    {
+      "name": "malformed '\\8'",
+      "text": "%%\nstart: '\\8';\n"
+    },
+    {
+      "name": "malformed '\\x'",
+      "text": "%%\nstart: '\\x';\n"
+    },
+    {
+      "name": "malformed '\\u041'",
+      "text": "%%\nstart: '\\u041';\n"
+    },
+    {
+      "name": "malformed '\\U000000041'",
+      "text": "%%\nstart: '\\U000000041';\n"
+    },
+    {
+      "name": "malformed '\\1234'",
+      "text": "%%\nstart: '\\1234';\n"
+    },
+    {
+      "name": "malformed 'ab'",
+      "text": "%%\nstart: 'ab';\n"
+    },
+    {
+      "name": "malformed '\n'",
+      "text": "%%\nstart: '\n';\n"
+    },
+    {
+      "name": "non-ascii 51",
+      "text": "%%\nstart: 'é';\n"
+    },
+    {
+      "name": "non-ascii 52",
+      "text": "%token '🦙'\n%%\nstart: 'a';\n"
+    },
+    {
+      "name": "non-ascii 53",
+      "text": "%rule wrap(X): X;\n%%\nstart: wrap('é');\n"
+    },
+    {
+      "name": "collision 'A'",
+      "text": "%token A 65\n%%\nstart: 'A';\n"
+    },
+    {
+      "name": "collision '\\101'",
+      "text": "%token A 65\n%%\nstart: '\\101';\n"
+    },
+    {
+      "name": "collision '\\x41'",
+      "text": "%token A 65\n%%\nstart: '\\x41';\n"
+    },
+    {
+      "name": "allocation %token 'A'\n%token A 65",
+      "text": "%token 'A'\n%token A 65\n%%\nstart: A 'A';\n"
+    },
+    {
+      "name": "allocation %token A 65\n%token 'A'",
+      "text": "%token A 65\n%token 'A'\n%%\nstart: A 'A';\n"
+    },
+    {
+      "name": "allocation %token '\\x41' 300",
+      "text": "%token '\\x41' 300\n%%\nstart: 'A' '\\101' '\\x41';\n"
+    },
+    {
+      "name": "allocation %token A 65",
+      "text": "%token A 65\n%%\nstart: A 'B';\n"
+    },
+    {
+      "name": "allocation %token 'A' 65",
+      "text": "%token 'A' 65\n%%\nstart: 'A' '\\101' '\\x41';\n"
+    },
+    {
+      "name": "allocation %token HIGH 1000\n%token AUTO",
+      "text": "%token HIGH 1000\n%token AUTO\n%%\nstart: AUTO;\n"
+    },
+    {
+      "name": "allocation %token OCCUPIED 256\n%token AUTO",
+      "text": "%token OCCUPIED 256\n%token AUTO\n%%\nstart: AUTO;\n"
+    }
+  ],
+  "direct": {
+    "basic": {
+      "initial": [
+        {
+          "name": "A"
+        },
+        {
+          "name": "B"
+        },
+        {
+          "name": "root",
+          "term": false
+        }
+      ]
+    },
+    "preassigned": {
+      "initial": [
+        {
+          "name": "A",
+          "number": 4
+        },
+        {
+          "name": "B"
+        },
+        {
+          "name": "C",
+          "number": 8
+        },
+        {
+          "name": "root",
+          "term": false,
+          "number": 6
+        },
+        {
+          "name": "tail",
+          "term": false
+        }
+      ],
+      "append": [
+        {
+          "name": "NEXT"
+        },
+        {
+          "name": "last",
+          "term": false
+        }
+      ]
+    },
+    "max_explicit": {
+      "initial": [
+        {
+          "name": "HIGH",
+          "code": 1000
+        },
+        {
+          "name": "LOW",
+          "code": 300
+        },
+        {
+          "name": "AUTO"
+        }
+      ]
+    },
+    "error_free": {
+      "initial": [
+        {
+          "name": "error",
+          "error": true
+        },
+        {
+          "name": "A"
+        }
+      ]
+    },
+    "error_occupied": {
+      "initial": [
+        {
+          "name": "error",
+          "error": true
+        },
+        {
+          "name": "occupied",
+          "code": 256
+        },
+        {
+          "name": "A"
+        }
+      ]
+    },
+    "characters_share": {
+      "initial": [
+        {
+          "name": "'A'",
+          "kind": "char"
+        },
+        {
+          "name": "'\\101'",
+          "kind": "char"
+        },
+        {
+          "name": "'\\x41'",
+          "kind": "char"
+        },
+        {
+          "name": "A"
+        }
+      ]
+    },
+    "explicit_override": {
+      "initial": [
+        {
+          "name": "'\\x41'",
+          "kind": "char",
+          "code": 300
+        },
+        {
+          "name": "A"
+        }
+      ]
+    },
+    "int32_last": {
+      "initial": [
+        {
+          "name": "MAX",
+          "code": 2147483646
+        },
+        {
+          "name": "LAST"
+        }
+      ]
+    },
+    "named_collision": {
+      "initial": [
+        {
+          "name": "A",
+          "code": 65
+        },
+        {
+          "name": "'A'",
+          "kind": "char"
+        }
+      ]
+    },
+    "invalid_override": {
+      "initial": [
+        {
+          "name": "'\\0'",
+          "kind": "char",
+          "code": 300
+        }
+      ]
+    },
+    "append_reserved": {
+      "initial": [
+        {
+          "name": "A"
+        }
+      ],
+      "append": [
+        {
+          "name": "B",
+          "number": 4
+        },
+        {
+          "name": "C"
+        }
+      ]
+    }
+  }
+}

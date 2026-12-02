@@ -9,14 +9,14 @@ module Lrama
         @symbols : Array(Grammar::Symbol)?
         @nterm_locations = {} of Grammar::Symbol => Lexer::Location
         @number : Int32
-        @used_numbers : Hash(Int32, Bool)
+        @used_numbers : Hash(Int32, Bool)?
 
         def initialize
           @terms = [] of Grammar::Symbol
           @nterms = [] of Grammar::Symbol
           @symbols = nil
           @number = 0
-          @used_numbers = {} of Int32 => Bool
+          @used_numbers = nil
         end
 
         def symbols
@@ -256,7 +256,9 @@ module Lrama
         end
 
         private def fill_terms_number
-          token_id = 256
+          token_ids = @terms.compact_map(&.token_id)
+          token_id = Math.max(256_i64, (token_ids.max? || 0).to_i64) + 1
+          named_token_ids = @terms.reject(&.id.char?).compact_map(&.token_id).to_set
 
           @terms.each do |sym|
             while used_numbers[@number]?
@@ -268,41 +270,63 @@ module Lrama
               used_numbers[@number] = true
               @number += 1
             end
+            token_id = fill_terminal_code(sym, token_id, token_ids, named_token_ids)
+          end
+        end
 
-            next unless sym.token_id.nil?
-
-            if sym.id.char?
-              sym.token_id = token_id_from_char(sym)
+        private def fill_terminal_code(sym, token_id, token_ids, named_token_ids)
+          if sym.id.char?
+            code = token_id_from_char(sym)
+            invalid_character_code(sym) unless (1..255).includes?(code)
+            if sym.token_id.nil? && named_token_ids.includes?(code)
+              raise "code #{code} reassigned to token #{sym.name}"
+            end
+            sym.token_id ||= code
+          elsif sym.token_id.nil?
+            if sym.error_symbol? && !token_ids.includes?(256)
+              sym.token_id = 256
             else
-              sym.token_id = token_id
+              raise OverflowError.new("Token code exceeds native Int32 range: #{token_id}") if token_id > Int32::MAX
+              sym.token_id = token_id.to_i32
               token_id += 1
             end
           end
+          token_id
         end
 
         private def token_id_from_char(sym : Grammar::Symbol)
           value = sym.name[1..-2]
-          escape_map = {
-            "\\b"  => 8,
-            "\\f"  => 12,
-            "\\n"  => 10,
-            "\\r"  => 13,
-            "\\t"  => 9,
-            "\\v"  => 11,
-            "\""   => 34,
-            "'"    => 39,
-            "\\\\" => 92,
-          }
-          if escaped = escape_map[value]?
-            return escaped
+          if code = character_escape_code(value)
+            return code
           end
-
-          if match = value.match(/\A\\(\d+)\z/)
-            return match[1].to_i(8)
+          if match = value.match(/\A\\([0-7]{1,3})\z/)
+            return match[1].to_i?(8) || invalid_character_code(sym)
           end
-
+          if match = value.match(/\A\\[xuU]([0-9a-fA-F]+)\z/)
+            return match[1].to_i?(16) || invalid_character_code(sym)
+          end
           return value.bytes.first.to_i if value.size == 1
           raise "Unknown Char s_value #{sym}"
+        end
+
+        private def character_escape_code(value : String) : Int32?
+          case value
+          when "\\a"  then 7
+          when "\\b"  then 8
+          when "\\f"  then 12
+          when "\\n"  then 10
+          when "\\r"  then 13
+          when "\\t"  then 9
+          when "\\v"  then 11
+          when "\\\"" then 34
+          when "\\'"  then 39
+          when "\\?"  then 63
+          when "\\\\" then 92
+          end
+        end
+
+        private def invalid_character_code(sym : Grammar::Symbol) : NoReturn
+          raise "Invalid character: `#{sym.name}`. Character code must be between 1 and 255."
         end
 
         private def fill_nterms_number
@@ -327,12 +351,7 @@ module Lrama
         end
 
         private def used_numbers
-          return @used_numbers unless @used_numbers.empty?
-
-          symbols.compact_map(&.number).each do |number|
-            @used_numbers[number] = true
-          end
-          @used_numbers
+          @used_numbers ||= symbols.compact_map(&.number).to_h { |number| {number, true} }
         end
 
         private def validate_number_uniqueness!

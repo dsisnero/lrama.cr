@@ -2,13 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** terminal declaration resolution now merges metadata, resolves
-  extra string aliases and preserves EOF identity. Code/type conflicts and source
-  diagnostics agree with the [current terminal oracle](parity/terminal-resolution.md).
+- **Current focus:** character escapes, character/code collisions and automatic
+  token allocation now agree with Ruby in both lexer backends. Reserved numbering
+  and failure phases have [current oracle evidence](parity/character-codes.md).
 - **Next up:**
-  1. Implement [character codes and symbol-number allocation](parity/character-codes.md):
-     compare escapes, collisions, explicit/automatic codes and reserved numbering
-     before changing allocation in the existing resolver.
+  1. Implement [precedence normalization and collection contracts](parity/precedence-normalization.md):
+     characterize ordering, missing metadata and post-prepare collection behavior
+     before changing Grammar normalization.
   2. Finish scoped parser/resolver audits, then state analysis, runtime/codegen and
      CLI/reporting in the upgrade plan's order.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -19,7 +19,8 @@
     evidence. Precedence and Id/Type contracts have current oracle evidence;
     action binding returns Node::RuleRhs::Action and raw Rule lowering uses Ids.
     Ordered declarations retain source nodes; terminal redeclarations have current
-    evidence. Character/code allocation, mutable arrays and Root projections remain partial.
+    evidence. Character/code allocation agrees in the native numeric domain; wider
+    integer domains, mutable arrays and Root projections remain partial.
   - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
     LALR/IELR changes require current-baseline audits.
   - Runtime/codegen: existing Logos paths pass; broader current parity unaudited.
@@ -32,19 +33,21 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 90 `ported`, 107 `partial`, six `intentional_divergence`,
-    and 1,091 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 90 `ported`, 114 `partial`, six `intentional_divergence`,
+    and 1,084 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `42017db` completed ordered declarations after `8aeae4b`
-  raw Id/location lowering. The terminal-resolution feature commit follows.
-  [Character/code allocation](parity/character-codes.md) is the active next guide;
+- **Last checkpoints:** `abea2ea` completed terminal resolution after `42017db`
+  ordered declarations. The character/code-allocation feature commit follows.
+  [Precedence normalization](parity/precedence-normalization.md) is the active next guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-- **Gates (2026-12-02):** `make lint` (144 files), `make test` (186 examples),
+- **Gates (2026-12-02):** `make lint` (145 files), `make test` (235 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-characters` compares 97 complete snapshots in both lexer backends:
+  64 parsed cases and eleven resolver sequences over three allocation passes.
   `make spec-terminals` compares 69 identity/metadata/cache/diagnostic and failure-state
   observations from 20 direct sequences and 20 parsed cases.
   `make spec-declarations` compares the ordered declaration stream, spans/effects,
@@ -55,7 +58,8 @@
   Focused current upstream resolver/parser RSpec passes 219 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
   Reference tests were unchanged. Probe format/lint pass.
-- **Known differences:** declaration/evaluator rows remain partial for native
+- **Known differences:** automatic token codes beyond Int32 raise a checked
+  OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and Root code/hook projections. Plural params are retained,
   but native generation still consumes last-param compatibility views. Raw Rule
   defaults, array freezing and broader resolver/state behavior remain partial
@@ -75,7 +79,8 @@
 - **Complete feature:** [Rule identity/location lowering](parity/rule-lowering.md).
 - **Complete feature:** [Declaration nodes/evaluation](parity/declaration-evaluation.md).
 - **Complete feature:** [Terminal resolution](parity/terminal-resolution.md).
-- **Active next area:** [Character/code allocation](parity/character-codes.md).
+- **Complete feature:** [Character/code allocation](parity/character-codes.md).
+- **Active next area:** [Precedence normalization](parity/precedence-normalization.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).
@@ -105,5 +110,5 @@ Crystal parser output and `Lrama::Runtime` replace upstream C output. Bitmap
 storage intentionally uses `Set(Int32)`; raw integer bitmap arguments and
 arbitrary-size native positions are not exposed. Native integer/Struct/API limits
 need scoped evidence and explicit decisions before any whole-class parity claim.
-Native integer domains, nil-symbol diagnostics and precedence sorting remain gaps;
+Wider integer domains, nil-symbol diagnostics and precedence normalization remain gaps;
 [the upgrade plan](parity/upstream-upgrade.md) owns their resolution order.

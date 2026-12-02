@@ -78,3 +78,8 @@ effects and parser syntax/semantic errors. `make spec-terminals` compares 69
 terminal redeclaration observations, including symbol reuse, metadata merging,
 string aliases, code conflicts, EOF replacement and complete diagnostics. Both
 use the pinned Ruby source and accept `RUBY`; scratch reports stay under `temp/`.
+
+`make spec-characters` compares 97 exact character/code allocation snapshots with
+Ruby using both default and Logos frontends. It checks escapes, collision errors,
+parse/prepare phases, reserved numbering and repeated allocation. Native specs
+separately verify checked Int32 overflow. Reports stay in `temp/character-codes/`.

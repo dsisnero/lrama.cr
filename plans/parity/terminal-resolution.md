@@ -66,6 +66,6 @@ messages and effects, not language-specific class names. Resolver aggregate
 status remains partial; allocation, sorting/freezing, other helper contracts
 and broader parser behavior are not signed off by this feature.
 
-Next: [character codes and allocation](character-codes.md). Plural-param native
+Following feature (now complete): [character codes and allocation](character-codes.md). Plural-param native
 codegen and remaining parser/array contracts stay separate work; subsequent
 state/output ordering remains in [the upgrade plan](upstream-upgrade.md).

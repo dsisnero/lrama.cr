@@ -101,9 +101,12 @@ not the implementation contract for this pin.
    Broader resolver/AST behavior remains in the following grammar-node area.
 2. **Counter bounds:** complete — [integer contract and checked ID adapters](counter-bounds.md).
 3. **Grammar nodes/actions:** [RHS/action integration is complete](grammar-nodes-actions.md);
-   [raw Rule lowering](rule-lowering.md) is complete; declaration/evaluation is next. Upstream adds `Grammar::Node` declarations and RHS
+   [raw Rule lowering](rule-lowering.md), [declarations](declaration-evaluation.md),
+   [terminal resolution](terminal-resolution.md) and [character codes](character-codes.md)
+   are complete at their scoped boundaries. [Precedence normalization](precedence-normalization.md)
+   is next. The following is historical intake context: upstream adds `Grammar::Node` declarations and RHS
    wrappers; removes `Lexer::Token::InstantiateRule`; changes Binding, RuleBuilder,
-   inline/parameterized resolvers, lexer, and parser. Native already has declaration
+   inline/parameterized resolvers, lexer, and parser. At intake native already had declaration
    structs, token wrappers, and resolver behavior. Scoped semantic search found
    those paths in `grammar.cr`, `rule_builder.cr`, `rule.cr`, and inline resolver;
    replace/adapt them deliberately instead of installing a second parallel model.
@@ -137,8 +140,8 @@ The current probe diff exits 0 after the RHS/action migration. Saved transition
 snapshots still show the original constructor, action and Counter differences;
 [current action evidence](grammar-nodes-actions.md) compares all outputs without
 filtering. These scoped observations do not sign off the whole parser/state model. The
-lowering intake records a known empty-rule-section parser discrepancy for the
-next declaration/evaluation feature.
+lowering intake preserves the original empty-rule-section parser discrepancy,
+now resolved by [declaration/evaluation](declaration-evaluation.md).
 
 Use `make lint`, `make test`, `make inventory`, `make build`, `make spec-logos`,
 `make spec-alys`, `make spec-actions`, and `make spec-lowering` for the host gates. Keep `shard.override.yml` and the codespan
