@@ -93,3 +93,9 @@ exception text is retained separately in `temp/precedence-normalization/` logs.
 compiles/runs ten generated programs across default and Logos lexers. Fixtures
 verify constructor order, getters, parser action values and common reference
 identity. Scratch source, executables and output stay in `temp/generator-params/`.
+
+`make spec-strings` compares 61 exact lexical/parser/reference snapshots with Ruby
+in both grammar frontends, then generates, compiles and executes an escaped-alias
+parser. It covers raw strings, tag paths and typed refs; broader action literal/
+line-comment exclusion remains separate work. Reports stay in
+`temp/lexer-strings-tags/`.

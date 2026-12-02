@@ -1,0 +1,296 @@
+{
+  "lexical": [
+    {
+      "name": "string 0",
+      "text": "%token QUOTE \"\" NEXT",
+      "kind": "STRING",
+      "literal": "\"\""
+    },
+    {
+      "name": "string 1",
+      "text": "%token QUOTE \"hello\" NEXT",
+      "kind": "STRING",
+      "literal": "\"hello\""
+    },
+    {
+      "name": "string 2",
+      "text": "%token QUOTE \"\\\"\" NEXT",
+      "kind": "STRING",
+      "literal": "\"\\\"\""
+    },
+    {
+      "name": "string 3",
+      "text": "%token QUOTE \"a\\\"b\" NEXT",
+      "kind": "STRING",
+      "literal": "\"a\\\"b\""
+    },
+    {
+      "name": "string 4",
+      "text": "%token QUOTE \"\\\\\" NEXT",
+      "kind": "STRING",
+      "literal": "\"\\\\\""
+    },
+    {
+      "name": "string 5",
+      "text": "%token QUOTE \"\\n\" NEXT",
+      "kind": "STRING",
+      "literal": "\"\\n\""
+    },
+    {
+      "name": "string 6",
+      "text": "%token QUOTE \"\\q\" NEXT",
+      "kind": "STRING",
+      "literal": "\"\\q\""
+    },
+    {
+      "name": "string 7",
+      "text": "%token QUOTE \"\\x41\" NEXT",
+      "kind": "STRING",
+      "literal": "\"\\x41\""
+    },
+    {
+      "name": "string 8",
+      "text": "%token QUOTE \"a\tb\" NEXT",
+      "kind": "STRING",
+      "literal": "\"a\tb\""
+    },
+    {
+      "name": "string 9",
+      "text": "%token QUOTE \"a\rb\" NEXT",
+      "kind": "STRING",
+      "literal": "\"a\rb\""
+    },
+    {
+      "name": "string 10",
+      "text": "%token QUOTE \"a\\\\\\\"b\" NEXT",
+      "kind": "STRING",
+      "literal": "\"a\\\\\\\"b\""
+    },
+    {
+      "name": "string 11",
+      "text": "%token QUOTE \"/*comment*/\" NEXT",
+      "kind": "STRING",
+      "literal": "\"/*comment*/\""
+    },
+    {
+      "name": "bad string 0",
+      "text": "\"",
+      "reject": true
+    },
+    {
+      "name": "bad string 1",
+      "text": "\"unfinished",
+      "reject": true
+    },
+    {
+      "name": "bad string 2",
+      "text": "\"\\\"",
+      "reject": true
+    },
+    {
+      "name": "bad string 3",
+      "text": "\"a\nb\"",
+      "reject": true
+    },
+    {
+      "name": "bad string 4",
+      "text": "\"a\\\nb\"",
+      "reject": true
+    },
+    {
+      "name": "tag 0",
+      "text": "%token<value>A",
+      "kind": "TAG",
+      "literal": "<value>"
+    },
+    {
+      "name": "tag 1",
+      "text": "%token<value.integer>A",
+      "kind": "TAG",
+      "literal": "<value.integer>"
+    },
+    {
+      "name": "tag 2",
+      "text": "%token<value.pointer->integer>A",
+      "kind": "TAG",
+      "literal": "<value.pointer->integer>"
+    },
+    {
+      "name": "tag 3",
+      "text": "%token<_root.member_2->Leaf3>A",
+      "kind": "TAG",
+      "literal": "<_root.member_2->Leaf3>"
+    },
+    {
+      "name": "tag 4",
+      "text": "%token<A1>A",
+      "kind": "TAG",
+      "literal": "<A1>"
+    },
+    {
+      "name": "tag 5",
+      "text": "%token<a.b.c->d>A",
+      "kind": "TAG",
+      "literal": "<a.b.c->d>"
+    },
+    {
+      "name": "tag 6",
+      "text": "%token<a->b->c.d>A",
+      "kind": "TAG",
+      "literal": "<a->b->c.d>"
+    },
+    {
+      "name": "tag 7",
+      "text": "%token<a._b>A",
+      "kind": "TAG",
+      "literal": "<a._b>"
+    },
+    {
+      "name": "bad tag 0",
+      "text": "<1>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 1",
+      "text": "<>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 2",
+      "text": "<*>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 3",
+      "text": "<int *>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 4",
+      "text": "<std::vector<int>>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 5",
+      "text": "<a..b>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 6",
+      "text": "<a->>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 7",
+      "text": "<a.1b>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 8",
+      "text": "<a->1>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 9",
+      "text": "< a>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 10",
+      "text": "<a >",
+      "reject": true
+    },
+    {
+      "name": "bad tag 11",
+      "text": "<a.>",
+      "reject": true
+    },
+    {
+      "name": "bad tag 12",
+      "text": "<a->b.>",
+      "reject": true
+    },
+    {
+      "name": "suffix failure",
+      "text": "\"first\" <bad..tag>",
+      "reject": true
+    },
+    {
+      "name": "adjacent",
+      "text": "\"a\"\"b\"<x.y><x->z>"
+    }
+  ],
+  "parsed": [
+    {
+      "name": "alias 0",
+      "text": "%token QUOTE \"\"\n%%\nstart: \"\";\n"
+    },
+    {
+      "name": "alias 1",
+      "text": "%token QUOTE \"hello\"\n%%\nstart: \"hello\";\n"
+    },
+    {
+      "name": "alias 2",
+      "text": "%token QUOTE \"\\\"\"\n%%\nstart: \"\\\"\";\n"
+    },
+    {
+      "name": "alias 3",
+      "text": "%token QUOTE \"a\\\"b\"\n%%\nstart: \"a\\\"b\";\n"
+    },
+    {
+      "name": "alias 4",
+      "text": "%token QUOTE \"\\\\\"\n%%\nstart: \"\\\\\";\n"
+    },
+    {
+      "name": "alias 5",
+      "text": "%token QUOTE \"\\n\"\n%%\nstart: \"\\n\";\n"
+    },
+    {
+      "name": "alias 6",
+      "text": "%token QUOTE \"\\q\"\n%%\nstart: \"\\q\";\n"
+    },
+    {
+      "name": "alias 7",
+      "text": "%token QUOTE \"\\x41\"\n%%\nstart: \"\\x41\";\n"
+    },
+    {
+      "name": "typed <value>",
+      "text": "%token <value> NUM\n%type <value> start\n%%\nstart: NUM { $<value>$ = $<value>1; };\n"
+    },
+    {
+      "name": "typed <value.integer>",
+      "text": "%token <value.integer> NUM\n%type <value.integer> start\n%%\nstart: NUM { $<value.integer>$ = $<value.integer>1; };\n"
+    },
+    {
+      "name": "typed <value.pointer->integer>",
+      "text": "%token <value.pointer->integer> NUM\n%type <value.pointer->integer> start\n%%\nstart: NUM { $<value.pointer->integer>$ = $<value.pointer->integer>1; };\n"
+    },
+    {
+      "name": "typed <_root.member_2->Leaf3>",
+      "text": "%token <_root.member_2->Leaf3> NUM\n%type <_root.member_2->Leaf3> start\n%%\nstart: NUM { $<_root.member_2->Leaf3>$ = $<_root.member_2->Leaf3>1; };\n"
+    },
+    {
+      "name": "typed <A1>",
+      "text": "%token <A1> NUM\n%type <A1> start\n%%\nstart: NUM { $<A1>$ = $<A1>1; };\n"
+    },
+    {
+      "name": "typed <a.b.c->d>",
+      "text": "%token <a.b.c->d> NUM\n%type <a.b.c->d> start\n%%\nstart: NUM { $<a.b.c->d>$ = $<a.b.c->d>1; };\n"
+    },
+    {
+      "name": "typed <a->b->c.d>",
+      "text": "%token <a->b->c.d> NUM\n%type <a->b->c.d> start\n%%\nstart: NUM { $<a->b->c.d>$ = $<a->b->c.d>1; };\n"
+    },
+    {
+      "name": "typed <a._b>",
+      "text": "%token <a._b> NUM\n%type <a._b> start\n%%\nstart: NUM { $<a._b>$ = $<a._b>1; };\n"
+    }
+  ],
+  "references": [
+    " $<value.integer>1 ",
+    " $<value.pointer->integer>$ + $<a.b->c>[expr.right] ",
+    " $<1>1 $<a..b>1 $<a->1>1 ",
+    "/* $<a.b>1 */ $<a.b>foo @$ $:1",
+    " $<a->b>1 + $1 + $<a->b>1 "
+  ]
+}

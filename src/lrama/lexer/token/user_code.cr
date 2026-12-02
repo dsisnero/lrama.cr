@@ -4,6 +4,33 @@ module Lrama
       class UserCode < Base
         property tag : Tag?
 
+        REFERENCE_PATTERN = /
+            # $ references
+            \$(#{Lexer::TAG_PATTERN})?(?:
+              (\$)                            # $$, $<long>$
+            | (\d+)                           # $1, $2, $<long>1
+            | ([a-zA-Z_][a-zA-Z0-9_]*)        # $foo, $expr, $<long>program
+            | \[([a-zA-Z_.][-a-zA-Z0-9_.]*)\] # $[expr.right], $[expr-right]
+            )
+          |
+            # @ references
+            @(?:
+              (\$)                            # @$
+            | (\d+)                           # @1
+            | ([a-zA-Z_][a-zA-Z0-9_]*)        # @foo, @expr
+            | \[([a-zA-Z_.][-a-zA-Z0-9_.]*)\] # @[expr.right], @[expr-right]
+            )
+          |
+            # $: references
+            \$:
+            (?:
+              (\$)                            # $:$
+            | (\d+)                           # $:1
+            | ([a-zA-Z_][a-zA-Z0-9_]*)        # $:foo, $:expr
+            | \[([a-zA-Z_.][-a-zA-Z0-9_.]*)\] # $:[expr.right], $:[expr-right]
+            )
+        /x
+
         @references : Array(Grammar::Reference)?
 
         def references
@@ -37,32 +64,7 @@ module Lrama
 
         private def scan_reference(scanner : StringScanner)
           start = scanner.offset
-          return unless scanner.scan(/
-            # $ references
-            \$(<[a-zA-Z0-9_]+>)?(?:
-              (\$)                            # $$, $<long>$
-            | (\d+)                           # $1, $2, $<long>1
-            | ([a-zA-Z_][a-zA-Z0-9_]*)        # $foo, $expr, $<long>program
-            | \[([a-zA-Z_.][-a-zA-Z0-9_.]*)\] # $[expr.right], $[expr-right]
-            )
-          |
-            # @ references
-            @(?:
-              (\$)                            # @$
-            | (\d+)                           # @1
-            | ([a-zA-Z_][a-zA-Z0-9_]*)        # @foo, @expr
-            | \[([a-zA-Z_.][-a-zA-Z0-9_.]*)\] # @[expr.right], @[expr-right]
-            )
-          |
-            # $: references
-            \$:
-            (?:
-              (\$)                            # $:$
-            | (\d+)                           # $:1
-            | ([a-zA-Z_][a-zA-Z0-9_]*)        # $:foo, $:expr
-            | \[([a-zA-Z_.][-a-zA-Z0-9_.]*)\] # $:[expr.right], $:[expr-right]
-            )
-          /x)
+          return unless scanner.scan(REFERENCE_PATTERN)
 
           build_dollar_reference(scanner, start) ||
             build_at_reference(scanner, start) ||

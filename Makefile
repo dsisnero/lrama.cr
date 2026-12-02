@@ -100,6 +100,10 @@ spec-normalization:
 spec-params:
 	bash spec/integration/generator_params.sh
 
+.PHONY: spec-strings
+spec-strings:
+	bash spec/integration/lexer_strings_tags.sh
+
 inventory-preflight:
 	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . ruby "$(PORT_PARSER)"
 
@@ -267,6 +271,7 @@ help:
 	@echo "  spec-characters    - Compare character codes and allocation with Ruby (both lexers)"
 	@echo "  spec-normalization - Compare precedence normalization and check collection contracts"
 	@echo "  spec-params        - Compare parameter order and execute generated APIs (both lexers)"
+	@echo "  spec-strings       - Compare escaped aliases, tag paths and typed action references"
 	@echo "  inventory          - Check pinned Ruby parity manifests and Crystal references"
 	@echo "  inventory-preflight - Verify installed parity tooling and parser backend"
 	@echo "  format             - Format src/ and spec/"

@@ -105,7 +105,8 @@ not the implementation contract for this pin.
    [terminal resolution](terminal-resolution.md) and [character codes](character-codes.md)
    and [precedence normalization](precedence-normalization.md) are complete at their
    scoped boundaries. [Plural generated params](generator-params.md) is complete
-   for the native target; [quoted aliases/tags](lexer-strings-tags.md) is next. The following is historical intake context: upstream adds `Grammar::Node` declarations and RHS
+   for the native target; [quoted aliases/tags](lexer-strings-tags.md) is complete.
+   [Action quote/comment reference isolation](action-reference-quoting.md) is next. The following is historical intake context: upstream adds `Grammar::Node` declarations and RHS
    wrappers; removes `Lexer::Token::InstantiateRule`; changes Binding, RuleBuilder,
    inline/parameterized resolvers, lexer, and parser. At intake native already had declaration
    structs, token wrappers, and resolver behavior. Scoped semantic search found

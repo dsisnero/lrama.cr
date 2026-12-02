@@ -67,5 +67,5 @@ generated parameter programs, generated lexer contracts and Alys. Relevant
 upstream parser/Output RSpec passes 206 examples with mise Ruby 4.0.10. Reference
 and shard pins are unchanged; no regex-automata runtime allocation issue surfaced.
 
-Next: [quoted aliases and tag paths](lexer-strings-tags.md), then remaining
+Following feature (now complete): [quoted aliases and tag paths](lexer-strings-tags.md), then remaining
 frontend/Rule contracts and state/output work in the upgrade plan's order.

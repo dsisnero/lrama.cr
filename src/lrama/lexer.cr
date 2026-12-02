@@ -62,6 +62,9 @@ module Lrama
       "%lexer",
     ]
 
+    TAG_PATTERN    = /<[a-zA-Z_][a-zA-Z0-9_]*(?:(?:\.|->)[a-zA-Z_][a-zA-Z0-9_]*)*>/
+    STRING_PATTERN = /"(?:\\.|[^"\\\n])*"/
+
     @grammar_file : GrammarFile
     @scanner : StringScanner
     @head : Int32
@@ -176,9 +179,9 @@ module Lrama
         token "+", :Plus
         token "*", :Star
 
-        regex "<\\w+>", :Tag
+        regex "<[a-zA-Z_][a-zA-Z0-9_]*(?:(?:\\.|->)[a-zA-Z_][a-zA-Z0-9_]*)*>", :Tag
         regex "'(?:[^'\\\\\\n]|\\\\(?:['\"?\\\\abfnrtv]|[0-7]{1,3}|x[0-9a-fA-F]+|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}))'", :Character
-        regex "\"(?:\\\\.|[^\"\\\\])*\"", :String
+        regex "\"(?:\\\\.|[^\"\\\\\\n])*\"", :String
         regex "[0-9]+", :Integer
         regex "[a-zA-Z_.][-a-zA-Z0-9_.]*", :Identifier
       end
@@ -292,7 +295,7 @@ module Lrama
     end
 
     private def scan_tag
-      matched = @scanner.scan(/<\w+>/)
+      matched = @scanner.scan(TAG_PATTERN)
       return unless matched
       {:TAG, Token::Tag.new(matched, location: location)}
     end
@@ -303,7 +306,7 @@ module Lrama
     end
 
     private def scan_string
-      matched = @scanner.scan(/".*?"/)
+      matched = @scanner.scan(STRING_PATTERN)
       return unless matched
       {:STRING, Token::Str.new(matched, location: location)}
     end
