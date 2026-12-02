@@ -168,3 +168,25 @@ Ameba is constrained to `~> 1.7.0` for the current compiler API. `make lint`
 builds `bin/ameba` from the locked dependency when needed, then checks formatting
 and runs that executable. It does not depend on the Ameba version on `PATH`.
 Use `make bin/ameba` to build the tool without running lint.
+
+## Generated Crystal parameters
+
+Use native `name : Type` declarations. Every block is emitted in source order:
+
+```text
+%param {context : Array(Int32)}
+%parse-param {factor : Int32} {bias : Int32}
+%lex-param {prefix : String}
+```
+
+The parser constructor takes `(context, factor, bias, debug = false)`; the
+generated lexer takes `(input, context, prefix)`. Each parameter has a getter.
+Common `%param` values are supplied to both constructors; passing the same Array
+retains shared identity. Empty blocks are ignored. Duplicate names, keywords and
+reserved runtime-field names (including parser `debug` and lexer `input`) fail
+during generation. Type resolution remains the Crystal compiler's job.
+
+`make spec-params` compares ordered declaration payloads with Ruby, then compiles
+and executes zero/single/plural/common/empty fixtures with both generated lexer
+backends. This is the native Crystal output contract; C declarator syntax and
+C signatures remain outside this output target.

@@ -88,3 +88,8 @@ separately verify checked Int32 overflow. Reports stay in `temp/character-codes/
 with Ruby, then independently asserts Ruby's frozen-array and native mutable-Array
 contracts. Exact duplicate diagnostics are compared; malformed manual-metadata
 exception text is retained separately in `temp/precedence-normalization/` logs.
+
+`make spec-params` compares five raw parameter-array observations with Ruby and
+compiles/runs ten generated programs across default and Logos lexers. Fixtures
+verify constructor order, getters, parser action values and common reference
+identity. Scratch source, executables and output stay in `temp/generator-params/`.

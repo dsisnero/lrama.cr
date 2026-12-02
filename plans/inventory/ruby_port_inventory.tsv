@@ -778,10 +778,10 @@ lib/lrama/output.rb::method::header_template_file	method	missing	-	auto-generate
 lib/lrama/output.rb::method::include_header_path	method	missing	-	Unaudited current-baseline declaration; area=runtime-codegen
 lib/lrama/output.rb::method::int_array_to_string	method	missing	-	auto-generated
 lib/lrama/output.rb::method::int_type_for	method	missing	-	auto-generated
-lib/lrama/output.rb::method::lex_param	method	missing	-	auto-generated
+lib/lrama/output.rb::method::lex_param	method	partial	src/lrama/generator/crystal.cr,src/lrama/generator/templates/parser.ecr,spec/generator_params_spec.cr,scripts/audit/generator_params.cr,spec/integration/generator_params.sh	Crystal-target replacement consumes all ordered parameter blocks and emits typed getters/constructors. Five raw param-array observations agree with Ruby; ten generated executions cover both lexer backends. C formal strings and Ruby Output public API are not ported. See plans/parity/generator-params.md.
 lib/lrama/output.rb::method::lex_param_name	method	missing	-	auto-generated
 lib/lrama/output.rb::method::omit_blanks	method	missing	-	auto-generated
-lib/lrama/output.rb::method::parse_param	method	missing	-	auto-generated
+lib/lrama/output.rb::method::parse_param	method	partial	src/lrama/generator/crystal.cr,src/lrama/generator/templates/parser.ecr,spec/generator_params_spec.cr,scripts/audit/generator_params.cr,spec/integration/generator_params.sh	Crystal-target replacement consumes all ordered parameter blocks and emits typed getters/constructors. Five raw param-array observations agree with Ruby; ten generated executions cover both lexer backends. C formal strings and Ruby Output public API are not ported. See plans/parity/generator-params.md.
 lib/lrama/output.rb::method::parse_param_name	method	missing	-	auto-generated
 lib/lrama/output.rb::method::parse_param_use	method	missing	-	auto-generated
 lib/lrama/output.rb::method::partial_file	method	missing	-	auto-generated

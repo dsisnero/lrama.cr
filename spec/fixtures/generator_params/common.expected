@@ -1,0 +1,6 @@
+shared=true
+parser=[10, 5]
+lexer=["left", "right"]
+action=22
+status=0
+values=[22]

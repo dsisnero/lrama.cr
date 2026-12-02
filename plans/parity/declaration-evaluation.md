@@ -58,9 +58,9 @@ characterizes the ordered model, not every constructor domain or Root API:
   remain partial.
 - Root callback fields project tokens to String, and initial/union/code fields
   retain native code wrappers. Canonical nodes retain source token payloads.
-- Native generation still consumes singular last-param compatibility readers;
-  multiple params are preserved in the new arrays but broader generated APIs
-  need a dedicated codegen feature.
+- [Plural generated params](generator-params.md) now consume the ordered arrays.
+  Singular readers remain compatibility views; native type syntax and the C
+  output/public Output API remain distinct.
 - Terminal redeclarations, alias reconciliation and resolver source diagnostics
   are now characterized in [terminal resolution](terminal-resolution.md). Character
   code assignment and precedence sorting/freezing remain partial or unaudited.

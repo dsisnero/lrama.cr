@@ -1,0 +1,4 @@
+parser=[3, 4]
+lexer=["left", "right"]
+action=25
+status=0

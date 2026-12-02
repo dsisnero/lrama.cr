@@ -1,4 +1,5 @@
 require "ecr"
+require "set"
 
 module Lrama
   module Generator
@@ -283,21 +284,38 @@ module Lrama
         cases
       end
 
-      private def parse_param_decl
-        build_param_decl(@grammar.parse_param, "%parse-param")
+      PARSER_PARAM_RESERVED_NAMES = %w[debug state_stack value_stack location_stack error_status in_error_state diagnostics lookahead_buffer lookahead_pos current_lexer cst_data cst_markers cst_stack]
+      LEXER_PARAM_RESERVED_NAMES  = %w[input index bytes length state logos_lexer]
+      PARAM_KEYWORDS              = %w[_ abstract alias alignof annotation as asm begin break case class def do else elsif end ensure enum extend false for fun if in include instance_alignof instance_sizeof lib macro module next nil of offsetof out pointerof private protected require rescue return select self sizeof struct super then true type typeof uninitialized union unless until verbatim when while with yield]
+
+      private def parse_param_decls
+        build_param_decls(@grammar.parse_params, "%parse-param", PARSER_PARAM_RESERVED_NAMES)
       end
 
-      private def lex_param_decl
-        build_param_decl(@grammar.lex_param, "%lex-param")
+      private def lex_param_decls
+        build_param_decls(@grammar.lex_params, "%lex-param", LEXER_PARAM_RESERVED_NAMES)
       end
 
-      private def build_param_decl(param : String?, label : String)
-        return unless param
+      private def build_param_decls(params : Array(String), label : String, reserved_names : Array(String))
+        names = Set(String).new
+        params.compact_map do |param|
+          declaration = build_param_decl(param, label)
+          next unless declaration
+          name = declaration[:name]
+          if reserved_names.includes?(name) || PARAM_KEYWORDS.includes?(name)
+            raise ArgumentError.new("Reserved #{label} name: #{name}.")
+          end
+          raise ArgumentError.new("Duplicate #{label} name: #{name}.") unless names.add?(name)
+          declaration
+        end
+      end
+
+      private def build_param_decl(param : String, label : String)
         stripped = param.strip
         return if stripped.empty?
 
-        match = stripped.match(/\A([A-Za-z_]\w*)\s*:\s*(.+)\z/)
-        raise "Invalid #{label} format. Expected \"name : Type\"." unless match
+        match = stripped.match(/\A([a-z_]\w*)\s*:\s*(.+)\z/)
+        raise ArgumentError.new("Invalid #{label} format. Expected \"name : Type\".") unless match
 
         {name: match[1], type: match[2].strip}
       end

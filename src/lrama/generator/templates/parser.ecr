@@ -1,9 +1,11 @@
+<% parse_params = parse_param_decls %>
+<% lex_params = lex_param_decls %>
 <% if prologue = @grammar.prologue %>
 <%= prologue %>
 <% end %>
 
 class <%= @class_name %> < Lrama::Runtime::Parser
-<% if parse_param = parse_param_decl %>
+<% parse_params.each do |parse_param| %>
   getter <%= parse_param[:name] %> : <%= parse_param[:type] %>
 <% end %>
 <% @grammar.symbols.sort_by { |sym| sym.number || 0 }.each do |sym| %>
@@ -136,9 +138,9 @@ class <%= @class_name %> < Lrama::Runtime::Parser
 
   CST_ENABLED = false
   <% end %>
-<% if parse_param = parse_param_decl %>
+<% unless parse_params.empty? %>
 
-  def initialize(@<%= parse_param[:name] %> : <%= parse_param[:type] %>, @debug : Bool = false)
+  def initialize(<% parse_params.each do |parse_param| %>@<%= parse_param[:name] %> : <%= parse_param[:type] %>, <% end %>@debug : Bool = false)
     super(@debug)
   end
 <% end %>
@@ -185,7 +187,7 @@ end
 
 class <%= @class_name %>Lexer
   include Lrama::Runtime::Lexer
-<% if lex_param = lex_param_decl %>
+<% lex_params.each do |lex_param| %>
   getter <%= lex_param[:name] %> : <%= lex_param[:type] %>
 <% end %>
 {% if flag?(:use_logos_generated_lexer) %}
@@ -212,7 +214,7 @@ class <%= @class_name %>Lexer
   STATE_<%= state_const_name(name) %> = <%= index %>
   <% end %>
 
-  def initialize(@input : String<% if lex_param = lex_param_decl %>, @<%= lex_param[:name] %> : <%= lex_param[:type] %><% end %>)
+  def initialize(@input : String<% lex_params.each do |lex_param| %>, @<%= lex_param[:name] %> : <%= lex_param[:type] %><% end %>)
     @index = 0
     @bytes = @input.to_slice
     @length = @bytes.size

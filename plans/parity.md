@@ -2,13 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** precedence normalization now rejects mixed numbered/nil
-  sort keys and preserves canonical order on failure. Ordering and collection
-  contracts have [current evidence](parity/precedence-normalization.md); native arrays remain mutable.
+- **Current focus:** generated Crystal parser/lexer APIs now consume every
+  parameter block in order, including common params. Constructor/action/runtime
+  evidence lives in [the completed generator feature](parity/generator-params.md).
 - **Next up:**
-  1. Implement [plural generated parameters](parity/generator-params.md): replace
-     last-param consumption with ordered parser/lexer fields and constructors,
-     then compile and execute fixtures with multiple/common parameters.
+  1. Implement [quoted aliases and tag paths](parity/lexer-strings-tags.md):
+     characterize escaped strings and member tags against Ruby in both lexer
+     backends, then fix the existing patterns and parser alias integration.
   2. Finish scoped parser/resolver audits, then state analysis, runtime/codegen and
      CLI/reporting in the upgrade plan's order.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -23,7 +23,8 @@
     integer domains, mutable arrays and Root projections remain partial.
   - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
     LALR/IELR changes require current-baseline audits.
-  - Runtime/codegen: existing Logos paths pass; broader current parity unaudited.
+  - Runtime/codegen: plural native parameter APIs compile and execute in default/
+    Logos lexers. C signatures remain outside the target; broader parity unaudited.
   - CLI/reporters: new warnings/IELR reporting and changed output remain unaudited.
 - **Pins and scope:**
   - Current: `ruby/lrama v0.8.0-193-g6e5d75d9`, commit
@@ -33,19 +34,21 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 90 `ported`, 114 `partial`, six `intentional_divergence`,
-    and 1,084 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 90 `ported`, 116 `partial`, six `intentional_divergence`,
+    and 1,082 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `8bc24b7` completed character/code allocation after
-  `abea2ea` terminal resolution. The precedence-normalization feature commit follows.
-  [Generated plural params](parity/generator-params.md) is the active next guide;
+- **Last checkpoints:** `27dc4e4` completed precedence normalization after
+  `8bc24b7` character/code allocation. The generated-params feature commit follows.
+  [Strings/tags](parity/lexer-strings-tags.md) is the active next guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-- **Gates (2026-12-02):** `make lint` (146 files), `make test` (242 examples),
+- **Gates (2026-12-02):** `make lint` (147 files), `make test` (260 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  The `spec-params` integration compares five raw parameter-list observations
+  with Ruby and executes ten generated programs across both lexer backends.
   `make spec-normalization` compares 29 ordering/outcome/state snapshots and
   independently verifies source frozen versus native mutable collection contracts.
   `make spec-characters` compares 97 complete snapshots in both lexer backends:
@@ -57,13 +60,13 @@
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
   `spec-lowering` paired oracles pass. The last includes the direct no-rules
   normalization guard, separately from the now-correct parser syntax errors.
-  Focused current upstream Grammar/parser RSpec passes 196 examples with mise
+  Focused current upstream parser/Output RSpec passes 206 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
   Reference tests were unchanged. Probe format/lint pass.
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
-  numeric domains and Root code/hook projections. Plural params are retained,
-  but native generation still consumes last-param compatibility views. Raw Rule
+  numeric domains and Root code/hook projections. Generated params now preserve
+  all blocks; native name/type syntax differs from C signatures. Raw Rule
   defaults, collection freezing and broader resolver/state behavior remain partial
   or unaudited. The historical empty-rule-section parsing gap is resolved;
   its intake snapshots remain linked from the completed declaration guide.
@@ -83,7 +86,8 @@
 - **Complete feature:** [Terminal resolution](parity/terminal-resolution.md).
 - **Complete feature:** [Character/code allocation](parity/character-codes.md).
 - **Complete feature:** [Precedence normalization](parity/precedence-normalization.md).
-- **Active next area:** [Plural generated params](parity/generator-params.md).
+- **Complete feature:** [Plural generated params](parity/generator-params.md).
+- **Active next area:** [Quoted aliases/tags](parity/lexer-strings-tags.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).

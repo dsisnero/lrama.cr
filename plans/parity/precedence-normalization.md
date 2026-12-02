@@ -67,5 +67,5 @@ generated lexers and Alys. Current upstream Grammar/parser RSpec passes 196
 examples with mise Ruby 4.0.10. Reference and dependency pins are unchanged.
 No regex-automata runtime allocation issue surfaced.
 
-Next: [plural parameters in generated Crystal APIs](generator-params.md), followed
+Following feature (now complete): [plural parameters in generated Crystal APIs](generator-params.md), followed
 by remaining frontend/Rule collections and state/output work in the upgrade plan.
