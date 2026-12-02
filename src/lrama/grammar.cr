@@ -224,8 +224,10 @@ module Lrama
       tag : Lexer::Token::Tag? = nil,
       token_id : Int32? = nil,
       replace : Bool = false,
+      *,
+      location : Lexer::Location? = nil,
     )
-      symbols_resolver.add_term(id, alias_name, tag, token_id, replace)
+      symbols_resolver.add_term(id, alias_name, tag, token_id, replace, location: location)
     end
 
     def find_term_by_s_value(s_value : String)

@@ -68,6 +68,13 @@ output to `temp/actions/`. Historical probe snapshots retain their original gaps
 
 `make spec-lowering` compares raw Rule/RuleBuilder Ids, per-occurrence locations,
 LHS aliases, generated identity reuse and complete diagnostics against Ruby.
-It checks the private upstream no-rules normalization guard directly; the known
-empty-rule-section parser discrepancy remains recorded in the lowering intake.
+It checks the private upstream no-rules normalization guard directly; the historical
+empty-rule-section parser discrepancy is resolved by `spec-declarations`, with
+its original lowering intake preserved.
 Scratch output is under `temp/lowering/`; set `RUBY` to choose an interpreter.
+
+`make spec-declarations` compares ordered declaration nodes, spans, evaluated
+effects and parser syntax/semantic errors. `make spec-terminals` compares 69
+terminal redeclaration observations, including symbol reuse, metadata merging,
+string aliases, code conflicts, EOF replacement and complete diagnostics. Both
+use the pinned Ruby source and accept `RUBY`; scratch reports stay under `temp/`.

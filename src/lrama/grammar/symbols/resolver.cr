@@ -33,18 +33,25 @@ module Lrama
           tag : Lexer::Token::Tag? = nil,
           token_id : Int32? = nil,
           replace : Bool = false,
+          *,
+          location : Lexer::Location? = nil,
         )
-          id = id.is_a?(Grammar::Symbol::Id) ? id : Grammar::Symbol::Id.from_token(id)
+          if id.is_a?(Lexer::Token::Base)
+            location ||= id.location
+            id = Grammar::Symbol::Id.from_token(id)
+          end
+          sym = reconcile_literal_alias(id, alias_name, token_id, find_symbol_by_id(id))
+          if token_id && token_id != 0 && (sym.nil? || sym.token_id.nil?) && find_symbol_by_token_id(token_id)
+            raise terminal_error("code #{token_id} reassigned to token #{id.name}", location)
+          end
+          return merge_term(sym, id, alias_name, tag, token_id, location) if sym
+
           if token_id && (sym = find_symbol_by_token_id(token_id))
             if replace
               sym.id = id
               sym.alias_name = alias_name
               sym.tag = tag
             end
-            return sym
-          end
-
-          if sym = find_symbol_by_id(id)
             return sym
           end
 
@@ -60,6 +67,41 @@ module Lrama
           )
           @terms << term
           term
+        end
+
+        private def reconcile_literal_alias(id, alias_name, token_id, sym)
+          if alias_name && alias_name.starts_with?('"') && (!sym || !sym.alias_name) && (literal = find_term_by_s_value(alias_name))
+            if sym || (token_id && find_symbol_by_token_id(token_id))
+              @terms.delete(literal)
+              @symbols = nil
+            else
+              sym = literal
+              sym.id = id
+            end
+          end
+          sym
+        end
+
+        private def merge_term(sym, id, alias_name, tag, token_id, location)
+          if tag && (previous_tag = sym.tag)
+            message = terminal_error("%type redeclaration for #{id.name}", location)
+            message += "\n" + previous_tag.location.generate_error_message("previous declaration") + "\n"
+            raise message
+          end
+          if token_id && sym.token_id && sym.token_id != token_id
+            raise terminal_error("redefining code of token #{id.name}", location)
+          end
+          if alias_name && sym.alias_name && sym.alias_name != alias_name
+            add_term(Grammar::Symbol::Id.new(name: alias_name, kind: :string), location: location)
+          end
+          sym.alias_name ||= alias_name
+          sym.tag ||= tag
+          sym.token_id = token_id if token_id
+          sym
+        end
+
+        private def terminal_error(message : String, location : Lexer::Location?)
+          location ? "#{location.generate_error_message(message)}\n" : message
         end
 
         def add_nterm(id : Grammar::Symbol::Id | Lexer::Token::Base, alias_name : String? = nil, tag : Lexer::Token::Tag? = nil, *, location : Lexer::Location? = nil)

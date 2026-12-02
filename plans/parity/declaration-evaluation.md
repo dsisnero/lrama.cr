@@ -61,9 +61,9 @@ characterizes the ordered model, not every constructor domain or Root API:
 - Native generation still consumes singular last-param compatibility readers;
   multiple params are preserved in the new arrays but broader generated APIs
   need a dedicated codegen feature.
-- Terminal redeclarations, alias/code allocation, resolver source diagnostics,
-  character-code assignment and precedence sorting/freezing remain unaudited
-  or partial. The evaluator delegates to the existing resolver.
+- Terminal redeclarations, alias reconciliation and resolver source diagnostics
+  are now characterized in [terminal resolution](terminal-resolution.md). Character
+  code assignment and precedence sorting/freezing remain partial or unaudited.
 - Native fallback lexical-history nodes and lexer directives are extensions;
   successful corpus comparison does not establish whole-parser parity.
 
@@ -76,5 +76,5 @@ Gate counts and the current checkpoint live in [the entrypoint](../parity.md).
 Scratch reports live under temp/declarations and are reproducible with make.
 No dependency/reference update or new regex-automata runtime issue was needed.
 
-Next: [terminal declaration resolution](terminal-resolution.md), then the
+Following feature (now complete): [terminal declaration resolution](terminal-resolution.md), then the
 remaining parser/resolver and state/output areas in the upgrade plan.

@@ -1,0 +1,274 @@
+{
+  "direct": {
+    "merge": [
+      {
+        "name": "A"
+      },
+      {
+        "name": "A",
+        "alias": "\"a\"",
+        "tag": "<i>",
+        "code": 300
+      },
+      {
+        "name": "A",
+        "code": 300
+      }
+    ],
+    "same_tag": [
+      {
+        "name": "A",
+        "tag": "<i>"
+      },
+      {
+        "name": "A",
+        "tag": "<i>"
+      }
+    ],
+    "different_tag": [
+      {
+        "name": "A",
+        "tag": "<i>",
+        "code": 300
+      },
+      {
+        "name": "A",
+        "tag": "<j>",
+        "code": 301,
+        "alias": "\"a\""
+      }
+    ],
+    "code_change": [
+      {
+        "name": "A",
+        "code": 300
+      },
+      {
+        "name": "A",
+        "code": 301
+      }
+    ],
+    "occupied_new": [
+      {
+        "name": "A",
+        "code": 300
+      },
+      {
+        "name": "B",
+        "code": 300
+      }
+    ],
+    "occupied_replace": [
+      {
+        "name": "A",
+        "code": 300
+      },
+      {
+        "name": "B",
+        "code": 300,
+        "replace": true
+      }
+    ],
+    "occupied_existing": [
+      {
+        "name": "A",
+        "code": 300
+      },
+      {
+        "name": "B"
+      },
+      {
+        "name": "B",
+        "code": 300
+      }
+    ],
+    "zero_keep": [
+      {
+        "name": "A",
+        "code": 0,
+        "alias": "old",
+        "tag": "<i>"
+      },
+      {
+        "name": "END",
+        "code": 0
+      }
+    ],
+    "zero_replace": [
+      {
+        "name": "A",
+        "code": 0,
+        "alias": "old",
+        "tag": "<i>"
+      },
+      {
+        "name": "END",
+        "code": 0,
+        "alias": "\"end\"",
+        "replace": true
+      }
+    ],
+    "zero_existing": [
+      {
+        "name": "A",
+        "code": 0
+      },
+      {
+        "name": "B"
+      },
+      {
+        "name": "B",
+        "code": 0,
+        "replace": true
+      }
+    ],
+    "extra_alias": [
+      {
+        "name": "A",
+        "alias": "\"a\""
+      },
+      {
+        "name": "A",
+        "alias": "\"b\""
+      },
+      {
+        "name": "B",
+        "alias": "\"b\""
+      }
+    ],
+    "extra_alias_existing": [
+      {
+        "name": "A",
+        "alias": "\"a\""
+      },
+      {
+        "name": "A",
+        "alias": "\"b\""
+      },
+      {
+        "name": "B"
+      },
+      {
+        "name": "B",
+        "alias": "\"b\""
+      }
+    ],
+    "literal_rename": [
+      {
+        "name": "\"a\"",
+        "kind": "string",
+        "tag": "<i>"
+      },
+      {
+        "name": "A",
+        "alias": "\"a\""
+      }
+    ],
+    "literal_merge": [
+      {
+        "name": "\"a\"",
+        "kind": "string"
+      },
+      {
+        "name": "A",
+        "code": 300
+      },
+      {
+        "name": "A",
+        "alias": "\"a\""
+      }
+    ],
+    "literal_occupied": [
+      {
+        "name": "\"a\"",
+        "kind": "string"
+      },
+      {
+        "name": "A",
+        "code": 300
+      },
+      {
+        "name": "B",
+        "alias": "\"a\"",
+        "code": 300
+      }
+    ],
+    "lookup_alias": [
+      {
+        "name": "A",
+        "alias": "\"a\""
+      },
+      {
+        "name": "\"a\"",
+        "kind": "string",
+        "code": 301
+      }
+    ],
+    "plain_alias": [
+      {
+        "name": "literal"
+      },
+      {
+        "name": "A",
+        "alias": "literal"
+      }
+    ],
+    "no_site_error": [
+      {
+        "name": "A",
+        "code": 300
+      },
+      {
+        "name": "B",
+        "code": 300,
+        "site": false
+      }
+    ],
+    "tag_then_alias": [
+      {
+        "name": "A",
+        "tag": "<i>"
+      },
+      {
+        "name": "A",
+        "alias": "\"a\""
+      }
+    ],
+    "code_then_occupied": [
+      {
+        "name": "A",
+        "code": 300
+      },
+      {
+        "name": "B",
+        "code": 301
+      },
+      {
+        "name": "B",
+        "code": 300
+      }
+    ]
+  },
+  "parsed": [
+    "%left PLUS\n%token <i> PLUS \"+\"",
+    "%token PLUS \"+\"\n%left <i> PLUS",
+    "%left <i> PLUS\n%token PLUS \"+\"",
+    "%token <i> PLUS \"+\"\n%left PLUS",
+    "%token <i> PLUS\n%token <i> PLUS",
+    "%token <i> PLUS\n%token <j> PLUS",
+    "%token <i> PLUS\n%left <i> PLUS",
+    "%left <i> PLUS\n%token <j> PLUS",
+    "%token <i> PLUS 300\n%token <i> PLUS 300",
+    "%token <i> PLUS 300 \"+\"\n%token PLUS 300",
+    "%token PLUS 300\n%token PLUS 301",
+    "%token A 300\n%token B 300",
+    "%token A 300\n%token B\n%token B 300",
+    "%token A 300\n%left B\n%token B 300",
+    "%token A 300 \"a\"\n%token B 300 \"b\"",
+    "%token END 0",
+    "%token END 0 \"end\"",
+    "%token A \"a\"\n%token A \"b\"\n%token B \"b\"",
+    "%token A \"a\"\n%token A \"b\"\n%token B\n%token B \"b\"",
+    "%token A \"a\"\n%token A \"b\"\n%token END 0 \"b\""
+  ]
+}

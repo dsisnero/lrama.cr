@@ -127,7 +127,7 @@ module Lrama
     private def evaluate_symbol_node(node : Node::Base) : Bool
       case node
       when Node::TokenDecl
-        node.tokens.each { |token| add_term(Symbol::Id.from_token(token.id), token.alias_name, token.tag, token.token_id, true) }
+        node.tokens.each { |token| add_term(Symbol::Id.from_token(token.id), token.alias_name, token.tag, token.token_id, true, location: token.id.location) }
       when Node::TypeDecl, Node::NtermDecl
         node.symbols.each do |symbol|
           if node.is_a?(Node::NtermDecl) && find_term_by_s_value(symbol.id.s_value)
@@ -145,7 +145,7 @@ module Lrama
 
     private def evaluate_precedence_node(node : Node::PrecedenceDecl)
       node.tokens.each do |token|
-        symbol = add_term(Symbol::Id.from_token(token.id), nil, token.tag)
+        symbol = add_term(Symbol::Id.from_token(token.id), nil, token.tag, location: token.id.location)
         case node.type
         when :left       then add_left(symbol, node.number, token.location.first_line)
         when :right      then add_right(symbol, node.number, token.location.first_line)

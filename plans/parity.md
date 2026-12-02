@@ -2,13 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** declaration nodes and ordered evaluation are implemented;
-  the parser emits one stream and evaluates it after syntax succeeds. Node spans,
-  effects and empty-section errors agree with the [current oracle](parity/declaration-evaluation.md).
+- **Current focus:** terminal declaration resolution now merges metadata, resolves
+  extra string aliases and preserves EOF identity. Code/type conflicts and source
+  diagnostics agree with the [current terminal oracle](parity/terminal-resolution.md).
 - **Next up:**
-  1. Implement [terminal declaration resolution](parity/terminal-resolution.md):
-     characterize repeated IDs, aliases, tags, token-ID conflicts and diagnostics
-     before changing the existing resolver.
+  1. Implement [character codes and symbol-number allocation](parity/character-codes.md):
+     compare escapes, collisions, explicit/automatic codes and reserved numbering
+     before changing allocation in the existing resolver.
   2. Finish scoped parser/resolver audits, then state analysis, runtime/codegen and
      CLI/reporting in the upgrade plan's order.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -18,8 +18,8 @@
   - Grammar frontend: Reference source is unchanged; four rows retain ported
     evidence. Precedence and Id/Type contracts have current oracle evidence;
     action binding returns Node::RuleRhs::Action and raw Rule lowering uses Ids.
-    Ordered declarations now retain source nodes; mutable arrays, Root code/hook
-    projections and broader resolver differences remain explicit in the completed guide.
+    Ordered declarations retain source nodes; terminal redeclarations have current
+    evidence. Character/code allocation, mutable arrays and Root projections remain partial.
   - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
     LALR/IELR changes require current-baseline audits.
   - Runtime/codegen: existing Logos paths pass; broader current parity unaudited.
@@ -32,25 +32,27 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 90 `ported`, 106 `partial`, six `intentional_divergence`,
-    and 1,092 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 90 `ported`, 107 `partial`, six `intentional_divergence`,
+    and 1,091 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `8aeae4b` completed raw Id/location lowering after
-  `50f240c` RHS/actions. The declaration/evaluation feature commit follows.
-  [Terminal resolution](parity/terminal-resolution.md) is the active next guide;
+- **Last checkpoints:** `42017db` completed ordered declarations after `8aeae4b`
+  raw Id/location lowering. The terminal-resolution feature commit follows.
+  [Character/code allocation](parity/character-codes.md) is the active next guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-- **Gates (2026-12-02):** `make lint` (143 files), `make test` (177 examples),
+- **Gates (2026-12-02):** `make lint` (144 files), `make test` (186 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-terminals` compares 69 identity/metadata/cache/diagnostic and failure-state
+  observations from 20 direct sequences and 20 parsed cases.
   `make spec-declarations` compares the ordered declaration stream, spans/effects,
   four epilogue endings and nine syntax/semantic cases without filtering.
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
   `spec-lowering` paired oracles pass. The last includes the direct no-rules
   normalization guard, separately from the now-correct parser syntax errors.
-  Focused current upstream parser/grammar RSpec passes 196 examples with mise
+  Focused current upstream resolver/parser RSpec passes 219 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
   Reference tests were unchanged. Probe format/lint pass.
 - **Known differences:** declaration/evaluator rows remain partial for native
@@ -72,7 +74,8 @@
 - **Complete feature:** [RHS nodes/actions](parity/grammar-nodes-actions.md).
 - **Complete feature:** [Rule identity/location lowering](parity/rule-lowering.md).
 - **Complete feature:** [Declaration nodes/evaluation](parity/declaration-evaluation.md).
-- **Active next area:** [Terminal resolution](parity/terminal-resolution.md).
+- **Complete feature:** [Terminal resolution](parity/terminal-resolution.md).
+- **Active next area:** [Character/code allocation](parity/character-codes.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).
