@@ -1,7 +1,9 @@
 module Lrama
   class Grammar
     class RuleBuilder
-      property lhs : Lexer::Token::Base?
+      property lhs : Symbol::Id?
+      property lhs_location : Lexer::Location?
+      property lhs_alias_name : String?
       property line : Int32?
       getter rule_counter : Counter
       getter midrule_action_counter : Counter
@@ -11,7 +13,8 @@ module Lrama
       getter action : Node::RuleRhs::Action?
       @trailing_precedence : Bool = false
       property precedence_sym : Grammar::Symbol?
-      @replaced_rhs : Array(Lexer::Token::Base)?
+      @replaced_rhs : Array(Symbol::Id)?
+      @replaced_rhs_locations : Array(Lexer::Location?)?
       @rules : Array(Grammar::Rule)
       @rule_builders_for_parameterized : Array(RuleBuilder)
       @rule_builders_for_derived_rules : Array(RuleBuilder)
@@ -27,6 +30,8 @@ module Lrama
         @skip_preprocess_references : Bool = false,
       )
         @lhs = nil
+        @lhs_location = nil
+        @lhs_alias_name = nil
         @rhs = [] of Node::RuleRhs::Rhs
         @action = nil
         @precedence_sym = nil
@@ -37,6 +42,14 @@ module Lrama
         @parameterized_rules = [] of Grammar::Rule
         @midrule_action_rules = [] of Grammar::Rule
         @replaced_rhs = nil
+        @replaced_rhs_locations = nil
+      end
+
+      # Native input adapter; stored identity and source metadata are separate.
+      def lhs=(token : Lexer::Token::Base)
+        @lhs = Symbol::Id.from_token(token)
+        @lhs_location = token.location
+        @lhs_alias_name = token.alias_name
       end
 
       def add_rhs(node : Node::RuleRhs::Rhs)
@@ -94,13 +107,15 @@ module Lrama
       end
 
       private def build_rules
-        tokens = @replaced_rhs || [] of Lexer::Token::Base
+        ids = @replaced_rhs || [] of Symbol::Id
         return if has_inline_rules?
 
         rule = Rule.new(
           id: @rule_counter.increment_rule_id,
           _lhs: lhs,
-          _rhs: tokens,
+          _rhs: ids,
+          _lhs_location: lhs_location,
+          _rhs_locations: @replaced_rhs_locations,
           lhs_tag: lhs_tag,
           token_code: user_code,
           position_in_original_rule_rhs: @position_in_original_rule_rhs,
@@ -116,12 +131,14 @@ module Lrama
       private def process_rhs
         return if @replaced_rhs
 
-        replaced_rhs = [] of Lexer::Token::Base
+        replaced_rhs = [] of Symbol::Id
+        replaced_rhs_locations = [] of Lexer::Location?
 
         rhs.each_with_index do |token, index|
           case token
           when Node::RuleRhs::Symbol
-            replaced_rhs << token.token
+            replaced_rhs << Symbol::Id.from_token(token.token)
+            replaced_rhs_locations << token.token.location
           when Node::RuleRhs::InstantiateRule
             parameterized_rule = @parameterized_resolver.find_rule(token)
             raise "Unexpected token. #{token}" unless parameterized_rule
@@ -131,9 +148,9 @@ module Lrama
             if created_lhs = @parameterized_resolver.created_lhs(lhs_s_value)
               replaced_rhs << created_lhs
             else
-              lhs_token = Lexer::Token::Ident.new(lhs_s_value, location: token.location)
-              replaced_rhs << lhs_token
-              @parameterized_resolver.created_lhs_list << lhs_token
+              lhs_id = Symbol::Id.new(name: lhs_s_value, kind: :ident)
+              replaced_rhs << lhs_id
+              @parameterized_resolver.created_lhs_list << lhs_id
               parameterized_rule.rhs.each do |rhs|
                 rule_builder = RuleBuilder.new(
                   @rule_counter,
@@ -141,7 +158,8 @@ module Lrama
                   @parameterized_resolver,
                   lhs_tag: token.lhs_tag || parameterized_rule.tag
                 )
-                rule_builder.lhs = lhs_token
+                rule_builder.lhs = lhs_id
+                rule_builder.lhs_location = token.location
                 rhs.symbols.each { |sym| rule_builder.add_rhs(bindings.resolve_symbol(sym)) }
                 rule_builder.line = line
                 rule_builder.precedence_sym = rhs.precedence_sym
@@ -153,11 +171,13 @@ module Lrama
                 @rule_builders_for_parameterized << rule_builder
               end
             end
+            replaced_rhs_locations << token.location
           when Node::RuleRhs::Action
             prefix = token.code.referred? ? "@" : "$@"
             tag = token.tag || lhs_tag
-            new_token = Lexer::Token::Ident.new("#{prefix}#{@midrule_action_counter.increment}", location: token.location)
+            new_token = Symbol::Id.new(name: "#{prefix}#{@midrule_action_counter.increment}", kind: :ident)
             replaced_rhs << new_token
+            replaced_rhs_locations << nil
 
             rule_builder = RuleBuilder.new(
               @rule_counter,
@@ -181,6 +201,7 @@ module Lrama
         end
 
         @replaced_rhs = replaced_rhs
+        @replaced_rhs_locations = replaced_rhs_locations
       end
 
       private def resolve_inline_rules
@@ -236,8 +257,8 @@ module Lrama
 
       private def referred_by?(node, name : String) : Bool
         case node
-        when Lexer::Token::Base
-          node.referred_by?(name)
+        when Symbol::Id
+          node.name == name || lhs_alias_name == name
         when Node::RuleRhs::Symbol, Node::RuleRhs::InstantiateRule
           node.name == name || node.alias_name == name
         when Node::RuleRhs::Action

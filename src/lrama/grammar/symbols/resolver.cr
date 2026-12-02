@@ -110,8 +110,17 @@ module Lrama
           end
         end
 
-        def find_symbol_by_id!(id : Grammar::Symbol::Id | Lexer::Token::Base)
-          find_symbol_by_id(id) || raise "Symbol not found. #{id}"
+        def find_symbol_by_id!(id : Grammar::Symbol::Id | Lexer::Token::Base, *, location : Lexer::Location? = nil)
+          if id.is_a?(Lexer::Token::Base)
+            location ||= id.location
+            id = Grammar::Symbol::Id.from_token(id)
+          end
+          if symbol = find_symbol_by_id(id)
+            return symbol
+          end
+          message = "symbol #{id.name} is used, but is not defined as a token and has no rules"
+          raise "#{location.generate_error_message(message)}\n" if location
+          raise message
         end
 
         def find_symbol_by_token_id(token_id : Int32)

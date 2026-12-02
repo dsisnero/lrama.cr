@@ -29,7 +29,7 @@ describe Lrama::GrammarParser do
     path = File.join(__DIR__, "fixtures", "parameterized", "user_defined", "with_tag.y")
     grammar = parse_fixture(path)
 
-    rules = grammar.rule_builders.select { |builder| builder.lhs.try(&.s_value) == "program" }
+    rules = grammar.rule_builders.select { |builder| builder.lhs.try(&.name) == "program" }
     rules.size.should eq 2
     tagged = rules.find do |builder|
       builder.rhs.first?.is_a?(Lrama::Grammar::Node::RuleRhs::InstantiateRule) &&

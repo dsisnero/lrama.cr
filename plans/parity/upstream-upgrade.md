@@ -10,7 +10,8 @@
 - **First feature:** complete — [current Precedence contract](precedence-current.md).
   [Symbol::Id/Type](symbol-id-type.md) and [Counter](counter-bounds.md) are also
   complete. [RHS nodes/actions](grammar-nodes-actions.md) are now integrated;
-  next is [Rule identity/location lowering](rule-lowering.md).
+  [Rule identity/location lowering](rule-lowering.md) is also complete; next
+  is [declaration nodes/evaluation](declaration-evaluation.md).
 - **Then:** Symbol::Id/Type domains, Counter bounds, grammar nodes/actions, state
   analysis, and CLI/reporting. The main plan owns the live order.
 
@@ -100,7 +101,7 @@ not the implementation contract for this pin.
    Broader resolver/AST behavior remains in the following grammar-node area.
 2. **Counter bounds:** complete — [integer contract and checked ID adapters](counter-bounds.md).
 3. **Grammar nodes/actions:** [RHS/action integration is complete](grammar-nodes-actions.md);
-   [raw Rule lowering](rule-lowering.md) is next. Upstream adds `Grammar::Node` declarations and RHS
+   [raw Rule lowering](rule-lowering.md) is complete; declaration/evaluation is next. Upstream adds `Grammar::Node` declarations and RHS
    wrappers; removes `Lexer::Token::InstantiateRule`; changes Binding, RuleBuilder,
    inline/parameterized resolvers, lexer, and parser. Native already has declaration
    structs, token wrappers, and resolver behavior. Scoped semantic search found
@@ -135,10 +136,12 @@ diff -u temp/declaration-ruby.txt temp/declaration-crystal.txt
 The current probe diff exits 0 after the RHS/action migration. Saved transition
 snapshots still show the original constructor, action and Counter differences;
 [current action evidence](grammar-nodes-actions.md) compares all outputs without
-filtering. These scoped observations do not sign off the whole parser/state model.
+filtering. These scoped observations do not sign off the whole parser/state model. The
+lowering intake records a known empty-rule-section parser discrepancy for the
+next declaration/evaluation feature.
 
 Use `make lint`, `make test`, `make inventory`, `make build`, `make spec-logos`,
-`make spec-alys`, and `make spec-actions` for the host gates. Keep `shard.override.yml` and the codespan
+`make spec-alys`, `make spec-actions`, and `make spec-lowering` for the host gates. Keep `shard.override.yml` and the codespan
 pin; this vendor transition does not update Crystal dependencies.
 
 ## Separate tooling limitation

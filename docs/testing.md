@@ -65,3 +65,9 @@ midrule names. Building Counter uses Crystal's standard `big` library and GMP.
 parser source spans with Ruby, then compares the complete declaration probe.
 It uses the current checked-in upstream pin, accepts `RUBY`, and writes scratch
 output to `temp/actions/`. Historical probe snapshots retain their original gaps.
+
+`make spec-lowering` compares raw Rule/RuleBuilder Ids, per-occurrence locations,
+LHS aliases, generated identity reuse and complete diagnostics against Ruby.
+It checks the private upstream no-rules normalization guard directly; the known
+empty-rule-section parser discrepancy remains recorded in the lowering intake.
+Scratch output is under `temp/lowering/`; set `RUBY` to choose an interpreter.

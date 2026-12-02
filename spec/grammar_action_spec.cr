@@ -117,7 +117,7 @@ describe Lrama::GrammarParser do
     action.tag.try(&.s_value).should eq("<i>")
     grammar.prepare
     derived = grammar.rules.find { |rule| rule.position_in_original_rule_rhs == 1 } || raise "Expected midrule"
-    derived._lhs.try(&.s_value).should eq("@1")
+    derived._lhs.try(&.name).should eq("@1")
     derived.lhs_tag.try(&.s_value).should eq("<i>")
     action.code.referred?.should be_true
   end

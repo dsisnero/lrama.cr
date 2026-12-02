@@ -61,7 +61,7 @@ describe Lrama::Grammar do
       )
       rule = Lrama::Grammar::Rule.new(
         id: 1,
-        _lhs: Lrama::Lexer::Token::Ident.new("+", location: build_location("term_lhs.y")),
+        _lhs: Lrama::Grammar::Symbol::Id.from_token(Lrama::Lexer::Token::Ident.new("+", location: build_location("term_lhs.y"))),
         rhs: [] of Lrama::Grammar::Symbol,
         token_code: nil,
         lineno: 15
@@ -92,21 +92,21 @@ describe Lrama::Grammar do
 
       rule1 = Lrama::Grammar::Rule.new(
         id: 1,
-        _lhs: Lrama::Lexer::Token::Ident.new("+", location: build_location("multi_term_lhs.y", 1)),
+        _lhs: Lrama::Grammar::Symbol::Id.from_token(Lrama::Lexer::Token::Ident.new("+", location: build_location("multi_term_lhs.y", 1))),
         rhs: [] of Lrama::Grammar::Symbol,
         token_code: nil,
         lineno: 15
       )
       rule2 = Lrama::Grammar::Rule.new(
         id: 2,
-        _lhs: Lrama::Lexer::Token::Ident.new("expr", location: build_location("multi_term_lhs.y", 2)),
+        _lhs: Lrama::Grammar::Symbol::Id.from_token(Lrama::Lexer::Token::Ident.new("expr", location: build_location("multi_term_lhs.y", 2))),
         rhs: [] of Lrama::Grammar::Symbol,
         token_code: nil,
         lineno: 20
       )
       rule3 = Lrama::Grammar::Rule.new(
         id: 3,
-        _lhs: Lrama::Lexer::Token::Ident.new("-", location: build_location("multi_term_lhs.y", 3)),
+        _lhs: Lrama::Grammar::Symbol::Id.from_token(Lrama::Lexer::Token::Ident.new("-", location: build_location("multi_term_lhs.y", 3))),
         rhs: [] of Lrama::Grammar::Symbol,
         token_code: nil,
         lineno: 25

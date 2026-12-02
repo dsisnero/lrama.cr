@@ -76,6 +76,10 @@ spec-counter:
 spec-actions:
 	bash spec/integration/action_contracts.sh
 
+.PHONY: spec-lowering
+spec-lowering:
+	bash spec/integration/rule_lowering.sh
+
 inventory-preflight:
 	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . ruby "$(PORT_PARSER)"
 
@@ -237,6 +241,7 @@ help:
 	@echo "  spec-identity      - Compare Symbol identity and nullable Type with Ruby"
 	@echo "  spec-counter       - Compare arbitrary-size Counter sequences with Ruby"
 	@echo "  spec-actions       - Compare RHS/action and full declaration probes with Ruby"
+	@echo "  spec-lowering      - Compare raw rule identities, locations and diagnostics"
 	@echo "  inventory          - Check pinned Ruby parity manifests and Crystal references"
 	@echo "  inventory-preflight - Verify installed parity tooling and parser backend"
 	@echo "  format             - Format src/ and spec/"

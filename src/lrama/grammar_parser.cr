@@ -357,7 +357,7 @@ module Lrama
 
     private def parse_start
       token = expect_token(:IDENTIFIER)
-      @grammar.start_symbol = token[1].s_value
+      @grammar.set_start_nterm(token[1].as(Lexer::Token::Base))
     end
 
     private def parse_after_hook(kind : Symbol)
@@ -763,12 +763,13 @@ module Lrama
 
     private def parse_rule(lhs_token : Lexer::Token::Ident)
       alias_name = parse_named_ref
-      lhs_token.alias_name = alias_name if alias_name
-      @grammar.add_nterm(lhs_token, lhs_token.alias_name)
       expect_token(":")
       builders = parse_rhs_list
       builders.each do |builder|
-        builder.lhs = lhs_token
+        builder.lhs = Grammar::Symbol::Id.from_token(lhs_token)
+        builder.lhs_location = lhs_token.location
+        builder.lhs_alias_name = alias_name
+        builder.line ||= lhs_token.first_line
         builder.complete_input
         @grammar.add_rule_builder(builder)
       end
@@ -836,7 +837,6 @@ module Lrama
             on_action_error("%empty on non-empty rule", empty)
           end
         end
-        builder.line ||= @lexer.line - 1
       end
 
       list
@@ -963,6 +963,7 @@ module Lrama
 
     private def handle_rhs_prec(builder : Grammar::RuleBuilder, token : Lexer::TokenValue)
       on_action_error("multiple %prec in a rule", token[1].as(Lexer::Token::Base)) if prec_seen?
+      builder.line ||= token[1].as(Lexer::Token::Base).first_line
       sym = parse_symbol_required
       if builder.rhs.empty?
         @opening_prec_seen = true
@@ -998,7 +999,7 @@ module Lrama
         alias_name: named_ref
       )
       builder.add_rhs(token)
-      builder.line ||= ident.first_line
+      builder.line = ident.first_line
       true
     end
 
@@ -1016,7 +1017,7 @@ module Lrama
           alias_name: named_ref
         )
         builder.add_rhs(inst)
-        builder.line ||= symbol.first_line
+        builder.line = symbol.first_line
       else
         named_ref = parse_named_ref
         builder.add_rhs(Grammar::Node::RuleRhs::Symbol.new(token: symbol, alias_name: named_ref, location: symbol.location))

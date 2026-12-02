@@ -82,24 +82,20 @@ Lint covers 139 maintained files; focused upstream RuleBuilder RSpec passes 17
 examples. The reference/dependency pins and regex scope are unchanged. Scratch
 output lives in temp/actions; set RUBY for a different oracle interpreter.
 
-## Explicit boundary and remaining work
+## Boundary at this checkpoint and following work
 
-RuleBuilder's LHS and final Rule._lhs/_rhs still use native source tokens. The
-current RHS nodes lower to that existing rule/state boundary; replacing it with
-Symbol::Id and separate source-location fields is the next coherent feature.
-The generated-rule cache also still stores tokens. This boundary is visible in
-partial RuleBuilder/resolver inventory rows, not hidden by probe agreement.
+At host `50f240c`, RuleBuilder LHS and Rule._lhs/_rhs still used tokens, with a
+native generated-token cache. [Raw Id/location lowering](rule-lowering.md) is now
+complete and removes that boundary. Source tokens remain on node/declaration
+paths; native builder token adapters translate into canonical fields.
 
-Native RuleBuilder retains add_rhs(token) and user_code getter/setter adapters
-for existing callers. They translate into nodes rather than storing another
-model. LHS aliases/locations remain on the old LHS token until that boundary
-moves. Native arrays are not frozen on complete_input. General RuleBuilder,
-parser, inline/Unicode-reference contexts and resolver semantics are not signed
-off by this scoped metadata work. Node metadata and typed Binding/Rhs contracts
-have their own evidence; aggregate frontend claims remain partial/unaudited.
+Mutable arrays, native Rule defaults, broader RuleBuilder/reference-index and
+inline/Unicode contexts remain partial. This scoped metadata feature did not
+sign off the whole parser or resolver. Historical probe snapshots above retain
+their original shape; current checks continue to compare the complete output.
 
-## Next active feature
+## Next active area
 
-[Rule identity and source-location lowering](rule-lowering.md), followed by
-broader declaration nodes/parser/resolver behavior, state/IELR, runtime/codegen,
-and CLI/reporting in the upgrade plan. Native Ruby discovery remains separate.
+[Declaration nodes and ordered evaluation](declaration-evaluation.md), including
+the lowering intake's empty-rule-section syntax discrepancy. Then audit broader
+parser/resolver, state/IELR, runtime/codegen and CLI/reporting behavior.

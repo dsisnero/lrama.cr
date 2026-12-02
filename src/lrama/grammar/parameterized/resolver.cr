@@ -3,11 +3,11 @@ module Lrama
     module Parameterized
       class Resolver
         property rules : Array(Rule)
-        property created_lhs_list : Array(Lexer::Token::Base)
+        property created_lhs_list : Array(Grammar::Symbol::Id)
 
         def initialize
           @rules = [] of Rule
-          @created_lhs_list = [] of Lexer::Token::Base
+          @created_lhs_list = [] of Grammar::Symbol::Id
         end
 
         def add_rule(rule : Rule)
@@ -24,7 +24,7 @@ module Lrama
         end
 
         def created_lhs(lhs_s_value : String)
-          @created_lhs_list.reverse.find { |created_lhs| created_lhs.s_value == lhs_s_value }
+          @created_lhs_list.reverse.find { |created_lhs| created_lhs.name == lhs_s_value }
         end
 
         def redefined_rules

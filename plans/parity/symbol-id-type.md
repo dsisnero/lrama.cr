@@ -83,4 +83,5 @@ without removing its equality or location-independence assertions.
 
 [Counter bounds](counter-bounds.md) is now complete with explicit checked rule-ID
 adapters. [RHS nodes/actions](grammar-nodes-actions.md) is also complete; declaration
-probes now agree. [Rule identity/location lowering](rule-lowering.md) is next.
+probes now agree. [Rule identity/location lowering](rule-lowering.md) is also complete;
+[declaration/evaluation](declaration-evaluation.md) is next.

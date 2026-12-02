@@ -100,7 +100,7 @@ describe Lrama::GrammarParser do
     grammar.rule_builders.size.should eq 2
     first_rule = grammar.rule_builders.first
     first_rule.lhs.should_not be_nil
-    first_rule.lhs.try(&.s_value).should eq "expr"
+    first_rule.lhs.try(&.name).should eq "expr"
     first_rule.rhs.size.should eq 1
     inst = first_rule.rhs.first.as(Lrama::Grammar::Node::RuleRhs::InstantiateRule)
     inst.name.should eq "nonempty_list"

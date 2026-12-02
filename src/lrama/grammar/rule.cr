@@ -2,10 +2,12 @@ module Lrama
   class Grammar
     class Rule
       property id : Int32?
-      property _lhs : Lexer::Token::Base?
+      property _lhs : Symbol::Id?
+      property _lhs_location : Lexer::Location?
+      property _rhs_locations : Array(Lexer::Location?)?
       property lhs : Grammar::Symbol?
       property lhs_tag : Lexer::Token::Tag?
-      property _rhs : Array(Lexer::Token::Base)
+      property _rhs : Array(Symbol::Id)
       property rhs : Array(Grammar::Symbol)
       property token_code : Lexer::Token::UserCode?
       property position_in_original_rule_rhs : Int32?
@@ -16,22 +18,24 @@ module Lrama
 
       def initialize(
         @id : Int32? = nil,
-        @_lhs : Lexer::Token::Base? = nil,
+        @_lhs : Symbol::Id? = nil,
         @lhs : Grammar::Symbol? = nil,
         @lhs_tag : Lexer::Token::Tag? = nil,
-        @_rhs : Array(Lexer::Token::Base) = [] of Lexer::Token::Base,
+        @_rhs : Array(Symbol::Id) = [] of Symbol::Id,
         @rhs : Array(Grammar::Symbol) = [] of Grammar::Symbol,
         @token_code : Lexer::Token::UserCode? = nil,
         @position_in_original_rule_rhs : Int32? = nil,
         @nullable : Bool? = nil,
         @precedence_sym : Grammar::Symbol? = nil,
         @lineno : Int32? = nil,
+        @_lhs_location : Lexer::Location? = nil,
+        @_rhs_locations : Array(Lexer::Location?)? = nil,
       )
         @original_rule = nil
       end
 
       def display_name
-        lhs_name = lhs.try(&.name) || _lhs.try(&.s_value) || ""
+        lhs_name = lhs.try(&.name) || _lhs.try(&.name) || ""
         rhs_names =
           if empty_rule?
             "%empty"
@@ -42,7 +46,7 @@ module Lrama
       end
 
       def display_name_without_action
-        lhs_name = lhs.try(&.name) || _lhs.try(&.s_value) || ""
+        lhs_name = lhs.try(&.name) || _lhs.try(&.name) || ""
         rhs_names =
           if empty_rule?
             "%empty"
@@ -53,7 +57,7 @@ module Lrama
       end
 
       def as_comment
-        lhs_name = lhs.try(&.name) || _lhs.try(&.s_value) || ""
+        lhs_name = lhs.try(&.name) || _lhs.try(&.name) || ""
         rhs_names =
           if empty_rule?
             "%empty"

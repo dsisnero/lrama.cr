@@ -74,4 +74,5 @@ These are not new constructor gaps and are not silently signed off here.
 
 [Symbol identity and nullable Type tags](symbol-id-type.md) is now complete.
 [Counter bounds](counter-bounds.md) and [RHS nodes/actions](grammar-nodes-actions.md)
-are now complete; [Rule identity/location lowering](rule-lowering.md) is next.
+are now complete; [Rule identity/location lowering](rule-lowering.md) is also complete;
+[declaration/evaluation](declaration-evaluation.md) is next.

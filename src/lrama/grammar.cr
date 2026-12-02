@@ -20,7 +20,7 @@ require "./grammar/symbols"
 
 module Lrama
   class Grammar
-    @internal_location : Lexer::Location?
+    @start_nterm : Lexer::Token::Base?
     @eof_symbol : Grammar::Symbol?
     @error_symbol : Grammar::Symbol?
     @undef_symbol : Grammar::Symbol?
@@ -41,7 +41,6 @@ module Lrama
     getter precedence_declarations : Array(PrecedenceDeclaration)
     getter types : Array(Type)
     getter precedences : Array(Precedence)
-    property start_symbol : String?
     property union_code : Lexer::Token::UserCode?
     property lex_param : String?
     property parse_param : String?
@@ -90,7 +89,7 @@ module Lrama
       @precedence_declarations = [] of PrecedenceDeclaration
       @types = [] of Type
       @precedences = [] of Precedence
-      @start_symbol = nil
+      @start_nterm = nil
       @union_code = nil
       @lex_param = nil
       @parse_param = nil
@@ -117,7 +116,6 @@ module Lrama
       @sym_to_rules = {} of Int32 => Array(Grammar::Rule)
       @rule_counter = Grammar::Counter.new(0)
       @midrule_action_counter = Grammar::Counter.new(1)
-      @internal_location = nil
       @eof_symbol = nil
       @error_symbol = nil
       @undef_symbol = nil
@@ -136,6 +134,19 @@ module Lrama
 
     def create_rule_builder(rule_counter : Grammar::Counter, midrule_action_counter : Grammar::Counter)
       RuleBuilder.new(rule_counter, midrule_action_counter, @parameterized_resolver)
+    end
+
+    def start_symbol : String?
+      @start_nterm.try(&.s_value)
+    end
+
+    # Keep the upstream API name; duplicate directives are rejected.
+    # ameba:disable Naming/AccessorMethodName
+    def set_start_nterm(id : Lexer::Token::Base)
+      if start = @start_nterm
+        raise "Start non-terminal is already set to #{start.s_value} (line: #{start.first_line}). Cannot set to #{id.s_value} (line: #{id.first_line})."
+      end
+      @start_nterm = id
     end
 
     def add_type(id : Grammar::Symbol::Id | Lexer::Token::Base, tag : Lexer::Token::Tag?)
@@ -211,8 +222,8 @@ module Lrama
       symbols_resolver.find_symbol_by_s_value!(s_value)
     end
 
-    def find_symbol_by_id!(id : Grammar::Symbol::Id | Lexer::Token::Base)
-      symbols_resolver.find_symbol_by_id!(id)
+    def find_symbol_by_id!(id : Grammar::Symbol::Id | Lexer::Token::Base, *, location : Lexer::Location? = nil)
+      symbols_resolver.find_symbol_by_id!(id, location: location)
     end
 
     def find_symbol_by_number!(number : Int32)
@@ -233,7 +244,7 @@ module Lrama
 
     def append_special_symbols
       term = add_term(
-        Lexer::Token::Ident.new("YYEOF", location: internal_location),
+        Grammar::Symbol::Id.new(name: "YYEOF", kind: :ident),
         "\"end of file\"",
         nil,
         0
@@ -243,7 +254,7 @@ module Lrama
       @eof_symbol = term
 
       term = add_term(
-        Lexer::Token::Ident.new("YYerror", location: internal_location),
+        Grammar::Symbol::Id.new(name: "YYerror", kind: :ident),
         "error"
       )
       term.number = 1
@@ -251,14 +262,14 @@ module Lrama
       @error_symbol = term
 
       term = add_term(
-        Lexer::Token::Ident.new("YYUNDEF", location: internal_location),
+        Grammar::Symbol::Id.new(name: "YYUNDEF", kind: :ident),
         "\"invalid token\""
       )
       term.number = 2
       term.undef_symbol = true
       @undef_symbol = term
 
-      term = add_nterm(Lexer::Token::Ident.new("$accept", location: internal_location))
+      term = add_nterm(Grammar::Symbol::Id.new(name: "$accept", kind: :ident))
       term.accept_symbol = true
       @accept_symbol = term
     end
@@ -296,8 +307,8 @@ module Lrama
       setup_rules
       @rule_builders.each do |builder|
         builder.rules.each do |rule|
-          lhs_token = rule._lhs
-          add_nterm(lhs_token, nil, rule.lhs_tag) if lhs_token
+          lhs_id = rule._lhs
+          add_nterm(lhs_id, nil, rule.lhs_tag, location: rule._lhs_location) if lhs_id
           @rules << rule
         end
       end
@@ -309,39 +320,43 @@ module Lrama
     end
 
     def add_accept_rule
-      start = start_rule_token
-      lineno = start.try(&.line) || 0
-      accept = @accept_symbol
-      eof = @eof_symbol
-      raise "Special symbols not initialized" unless accept && eof
+      raise "no rules in the input grammar" if @rule_builders.empty?
+      accept = @accept_symbol || raise "Accept symbol not initialized"
+      eof = @eof_symbol || raise "EOF symbol not initialized"
+      if start = @start_nterm
+        start_id = Grammar::Symbol::Id.from_token(start)
+        start_location = start.location
+        lineno = start.line
+      else
+        builder = @rule_builders.first
+        start_id = builder.lhs || raise "Rule LHS not initialized"
+        start_location = builder.lhs_location
+        lineno = builder.line
+      end
       @rules << Rule.new(
         id: @rule_counter.increment_rule_id,
-        _lhs: Lexer::Token::Ident.new(accept.name, internal_location),
-        _rhs: [start, Lexer::Token::Ident.new(eof.name, internal_location)],
-        token_code: nil,
+        _lhs: accept.id,
+        _rhs: [start_id, eof.id],
+        _rhs_locations: [start_location, nil] of Lexer::Location?,
         lineno: lineno
       )
     end
 
     def collect_symbols
-      @rules.flat_map(&._rhs).each do |token|
-        case token
-        when Lexer::Token::Char
-          add_term(token)
-        when Lexer::Token::Base
-          # skip
-        else
-          raise "Unknown class: #{token}"
-        end
+      @rules.flat_map(&._rhs).each do |id|
+        add_term(id) if id.char?
       end
     end
 
     def set_lhs_and_rhs
       @rules.each do |rule|
-        lhs_token = rule._lhs
-        next unless lhs_token
-        rule.lhs = token_to_symbol(lhs_token)
-        rule.rhs = rule._rhs.map { |token| token_to_symbol(token) }
+        if lhs_id = rule._lhs
+          rule.lhs = find_symbol_by_id!(lhs_id, location: rule._lhs_location)
+        end
+        rule.rhs = rule._rhs.map_with_index do |id, index|
+          location = rule._rhs_locations.try { |locations| locations[index]? }
+          find_symbol_by_id!(id, location: location)
+        end
       end
     end
 
@@ -563,41 +578,6 @@ module Lrama
           find_symbol_by_number!(number)
         end.to_set
       end
-    end
-
-    private def start_rule_token : Lexer::Token::Base
-      if value = start_symbol
-        return find_rule_lhs_by_s_value(value)
-      end
-      first_builder = @rule_builders.first?
-      if first_builder && (lhs = first_builder.lhs)
-        return lhs
-      end
-      Lexer::Token::Ident.new("$accept", location: internal_location)
-    end
-
-    private def find_rule_lhs_by_s_value(value : String) : Lexer::Token::Base
-      if builder = @rule_builders.find { |rule_builder| rule_builder.lhs.try(&.s_value) == value }
-        lhs = builder.lhs
-        return lhs if lhs
-      end
-      Lexer::Token::Ident.new(value, location: internal_location)
-    end
-
-    private def internal_location
-      if location = @internal_location
-        return location
-      end
-      file = Lexer::GrammarFile.new("<internal>", "")
-      location = Lexer::Location.new(
-        grammar_file: file,
-        first_line: 1,
-        first_column: 0,
-        last_line: 1,
-        last_column: 0
-      )
-      @internal_location = location
-      location
     end
 
     struct TokenDeclaration

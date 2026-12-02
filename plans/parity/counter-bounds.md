@@ -78,7 +78,6 @@ entire grammar integer domain.
 
 ## Following areas
 
-[RHS nodes/actions](grammar-nodes-actions.md) is now complete. The active next
-feature is [Rule identity/location lowering](rule-lowering.md), retaining this
-checked counter adapter and arbitrary-size midrule names. Broader parser/state
+[RHS nodes/actions](grammar-nodes-actions.md) is now complete. [Rule identity/location lowering](rule-lowering.md) is complete, retaining this
+checked adapter. [Declaration/evaluation](declaration-evaluation.md) is next. Broader parser/state
 work and native Ruby discovery remain separate.

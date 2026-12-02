@@ -1,0 +1,7 @@
+{
+  "baseline": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "input": "%%\n%%\n",
+  "ruby_message": "lowering_probe.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n",
+  "crystal_message": "no rules in the input grammar",
+  "status": "Known parser syntax/phase mismatch; deferred to declaration/parser evaluation. Direct no-rules normalization guard is tested separately."
+}

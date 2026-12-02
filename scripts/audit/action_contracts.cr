@@ -1,4 +1,4 @@
-# Paired current-baseline action contracts; helper adapters isolate the old Rule boundary.
+# Paired current-baseline action contracts.
 require "../../src/lrama"
 
 def contract_location(line = 1)
@@ -17,7 +17,8 @@ def contract_parse(text)
 end
 
 def contract_lhs(builder, location)
-  builder.lhs = Lrama::Lexer::Token::Ident.new(s_value: "expr", location: location)
+  builder.lhs = Lrama::Grammar::Symbol::Id.new(name: "expr", kind: :ident)
+  builder.lhs_location = location
 end
 
 location = contract_location
