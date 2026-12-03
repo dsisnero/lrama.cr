@@ -24,6 +24,7 @@ module Lrama
     getter line : Int32
     getter status : Symbol
     property end_symbol : String?
+    property? lexer_spec_body : Bool = false
 
     SYMBOLS        = ["%{", "%}", "%%", "{", "}", "[", "]", "(", ")", ",", ":", "|", ";"]
     PERCENT_TOKENS = [
@@ -132,7 +133,7 @@ module Lrama
 
     def lex_c_code : CToken
       nested = 0
-      end_sym = end_symbol
+      end_sym = end_symbol || raise "end_symbol is not set"
       reset_first_position
       io = String::Builder.new
 
@@ -144,10 +145,10 @@ module Lrama
         if end_sym == "}" && nested == 0 && @scanner.check(/}/)
           return {:C_DECLARATION, Token::UserCode.new(io.to_s, location: location)}
         end
-        if end_sym && end_sym != "}" && @scanner.check(/#{Regex.escape(end_sym)}/)
+        if end_sym != "}" && end_sym != "\\Z" && @scanner.check(end_sym)
           return {:C_DECLARATION, Token::UserCode.new(io.to_s, location: location)}
         end
-        nested = scan_c_code_chunk(io, end_sym, nested)
+        nested = scan_c_code_chunk(io, nested)
       end
 
       code = io.to_s
@@ -156,7 +157,7 @@ module Lrama
         return {:C_DECLARATION, Token::UserCode.new(code, location: location)}
       end
 
-      raise ParseError.new(location.generate_error_message("Unexpected code: #{code}"))
+      raise ParseError.new("#{location.generate_error_message("Unexpected code: #{code}")}\n")
     end
 
     {% if flag?(:use_logos_lexer) %}
@@ -355,41 +356,111 @@ module Lrama
       @percent_pattern ||= Regex.new(PERCENT_TOKENS.map { |token| Regex.escape(token) }.join("|"))
     end
 
-    private def scan_c_code_chunk(io : String::Builder, end_sym : String?, nested : Int32)
-      if matched = @scanner.scan(/{/)
-        io << matched
+    private def scan_c_code_chunk(io : String::Builder, nested : Int32)
+      if @scanner.skip('{')
+        io << '{'
         return nested + 1
       end
-      if matched = @scanner.scan(/}/)
-        io << matched
+      if @scanner.skip('}')
+        io << '}'
         return nested - 1
       end
-      if matched = @scanner.scan(/\n/)
-        io << matched
-        newline
-        return nested
-      end
-      if matched = @scanner.scan(/".*?"/)
-        io << matched
-        @line += matched.count('\n')
-        return nested
-      end
-      if matched = @scanner.scan(/'.*?'/)
-        io << matched
-        return nested
-      end
-      if matched = @scanner.scan(/[^\"'\{\}\n]+/)
-        io << matched
-        return nested
-      end
-      if end_sym && (matched = @scanner.scan(/#{Regex.escape(end_sym)}/))
-        io << matched
-        return nested
-      end
-      if matched = @scanner.scan(/./m)
-        io << matched
+      return nested if capture_code_fragment(io)
+      if fragment = @scanner.scan(/[^"'{}\n\/%#]+/)
+        append_code_fragment(io, fragment)
+      else
+        consume_code_char(io)
       end
       nested
+    end
+
+    private def capture_code_fragment(io : String::Builder) : Bool
+      # The embedded lexer DSL owns slash-delimited regexes and literal strings.
+      if @lexer_spec_body && (pattern = @scanner.scan(/\/(?:\\.|[^\/\\\n])*\//))
+        append_code_fragment(io, pattern)
+        return true
+      end
+      if @scanner.skip("/*")
+        io << "/*"
+        comment = @scanner.scan_until("*/")
+        raise ParseError.new("#{location.generate_error_message("Unterminated comment")}\n") unless comment
+        append_code_fragment(io, comment)
+        return true
+      end
+      if comment = @scanner.scan(/\/\/(?:\\\r?\n|[^\n])*/)
+        append_code_fragment(io, comment)
+        return true
+      end
+      # Native actions/prologues use Crystal hash comments as well as C comments.
+      if comment = @scanner.scan(/\#[^\n]*/)
+        append_code_fragment(io, comment)
+        return true
+      end
+      capture_code_literal(io)
+    end
+
+    private def capture_code_literal(io : String::Builder) : Bool
+      if literal = @scanner.check(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/m)
+        if !@lexer_spec_body && literal.starts_with?('"') && literal.includes?(%q(#{))
+          capture_interpolated_literal(io)
+        else
+          @scanner.skip(literal.size)
+          append_code_fragment(io, literal)
+        end
+        return true
+      end
+      false
+    end
+
+    private def capture_interpolated_literal(io : String::Builder) : Nil
+      consume_code_char(io) # opening quote
+      until @scanner.eos?
+        case @scanner.current_char
+        when '\\'
+          consume_code_char(io)
+          consume_code_char(io) unless @scanner.eos?
+        when '"'
+          consume_code_char(io)
+          return
+        else
+          if @scanner.skip(%q(#{))
+            io << %q(#{)
+            capture_interpolation_code(io)
+          else
+            consume_code_char(io)
+          end
+        end
+      end
+    end
+
+    private def capture_interpolation_code(io : String::Builder) : Nil
+      depth = 1
+      until @scanner.eos?
+        next if capture_code_fragment(io)
+        case consume_code_char(io)
+        when '{'
+          depth += 1
+        when '}'
+          depth -= 1
+          return if depth == 0
+        end
+      end
+    end
+
+    private def append_code_fragment(io : String::Builder, fragment : String)
+      io << fragment
+      @line += fragment.count('\n')
+      if last_newline = fragment.rindex('\n')
+        @head = @scanner.offset - fragment.size + last_newline + 1
+      end
+    end
+
+    private def consume_code_char(io : String::Builder) : ::Char
+      char = @scanner.current_char
+      @scanner.skip(1)
+      io << char
+      newline if char == '\n'
+      char
     end
   end
 end

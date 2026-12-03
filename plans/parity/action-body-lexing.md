@@ -1,47 +1,76 @@
-# Action-body literal and comment lexing — active next area
+# Action-body literal and comment lexing — complete
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
-Resume AGENTS.md gates before starting a separate atomic feature.
 
-## Surfaced phase boundary
+## Implemented boundary
 
-UserCode reference exclusion/interpolation is complete at its recorded scope.
-Lexer#lex_c_code runs first and still uses lazy quote patterns and ordinary
-chunks that do not protect comment contents. The nested-brace terminator guard
-is now fixed; remaining failures must be reproduced at body capture, not worked
-around in reference binding.
+Lexer#lex_c_code now captures complete protected fragments before considering
+terminators: escaped double/character literals, block comments and line comments
+with LF/CRLF continuations. Braces and `%}` inside those fragments remain payload.
+Nested ordinary braces still terminate only at the outer delimiter. Unterminated
+block comments and missing delimiters report source-backed errors; absent end
+mode fails immediately rather than scanning unrelated input.
 
-Construct a Lexer over `body + "};"`, set status to :c_declaration and end_symbol
-to "}", then inspect next_token's code/site and the still-unconsumed delimiter:
+Protected fragments update both line count and the head of the final line.
+ASCII-domain spans and multibyte prefixes before a newline agree with source.
+EOF mode retains the source's boundary behavior: one final newline is normally
+excluded, but a continued line-comment fragment can consume and retain that
+newline atomically. Literal end-marker checks replace dynamic regex construction
+inside the loop for the parser's fixed modes (`}`, `%}`, EOF).
 
-| Body | Ruby | Native at intake |
-| --- | --- | --- |
-| `printf("escaped \"} text"); $1;` | full body | truncates at literal `}` |
-| `/* } $9 */ $1;` | full body | truncates at comment `}` |
+Native Crystal hash comments and interpolation are explicit extensions. Capture
+protects braces in hash comments, nested interpolation expressions and their
+quoted/hash contents. Ordinary strings use whole fragments; interpolation uses
+recursive capture in the same scanner/builder, with every path advancing or
+raising. This does not add a second retained body or lexer.
 
-Reproduction scripts/results live under temp/action-reference-quoting/body-intake*.
-Put durable failing fixtures/specs in the repo before changes.
+## Embedded lexer DSL boundary
 
-## First feature
+The first protected-fragment implementation exposed a shared-path interaction:
+`%lexer` has slash regexes and literal strings, not Crystal expressions. Three
+additional tests errored for hash regexes, literal braces and interpolation-looking
+strings. GrammarParser now scopes/restores a lexer-spec-body flag around that
+capture, including error exits. Regex literals protect their own contents;
+`"#{literal"` stays a literal pattern. Four native DSL regression cases cover
+hashes, closing braces, repetition braces and literal interpolation markers.
 
-1. Read current upstream Lexer#lex_c_code and nearest lexer action-string/comment
-   specs, plus native lex_c_code/scan_c_code_chunk and position tracking. Compare
-   escaped quote/backslash and character literals, braces/end markers inside
-   literals/comments, LF/CRLF continuations and unterminated comments. Compare
-   exact payloads, spans, errors and following tokens in both grammar frontends.
-2. Preserve ordinary nested braces and distinct end modes (`}`, `%}`, EOF). Track
-   newlines inside a whole protected fragment correctly, not only its line count.
-   Keep the existing EOF final-newline behavior and prologue close consumption.
-3. Keep native Crystal hash comments and interpolation explicit. Add cases with
-   braces inside hash comments and nested interpolation strings; source C and
-   native extension assertions need separate expected contracts. Reuse the
-   existing scanner path, with progress guaranteed on malformed input. Do not
-   install a second lexer or silently accept truncated code.
-4. Port failing source specs, then fix capture and exercise parse/prepare/binding
-   and generated execution. Run lint/test/inventory/build, all scoped oracles,
-   generated params, both lexer paths and Alys plus relevant upstream specs.
-   Refresh inventory/plan, commit and sync before another feature.
+## Characterization and verification
 
-Then complete remaining parser/Rule/default/collection audits and state analysis
-(Digraph/bitmap iteration/LALR/IELR), CLI/reporting and broader codegen in the
-upgrade plan. Preserve native output/collection decisions and current pins.
+`make spec-bodies` runs scripts/audit/action_body_lexing.{rb,cr} and compares all
+38 shared observations in both grammar frontends without filtering. Snapshots
+include prefix token, entire body, source span, following tokens, failure phase
+and complete diagnostic text. Cases cover actions/prologues/EOF, escaped quotes,
+comments/continuations, nested braces, arithmetic slash/percent text, missing
+modes/terminators and multiline tracking (including a multibyte escaped string).
+
+Six native-only body cases independently assert hash comments and interpolation.
+The protected.y program includes fake prologue/action terminators in native
+comments, escaped delimiter text, literal fake refs and nested interpolation.
+Both grammar frontends generate identical source; default and Logos generated
+lexers compile and execute exact expected output.
+
+At host b03ecac, the first 42 specs had 15 failures and ten errors; the initial
+37-observation default oracle had 25 differences. After added boundary/DSL cases,
+48 final specs pass. Scratch intake, source/native outputs, generated code and
+executables live under temp/action-body-lexing. No old assertions were weakened.
+
+Closeout gates: lint (150 files), native/Logos suites (387 examples each), build,
+inventory (1,294 declarations / 453 tests; regex), all scoped oracles, generated
+params/lexers and Alys. Focused upstream lexer/parser RSpec passes 268 examples
+with mise Ruby 4.0.10. Reference and shard pins are unchanged; no regex-automata
+runtime allocation issue surfaced.
+
+## Retained scope and next area
+
+This is the parser's three fixed body modes, not arbitrary Ruby regexp end-mode
+semantics or full Crystal literal syntax (percent literals, heredocs and regex
+expressions in actions remain outside scope). General grammar-file Unicode byte
+versus character column conventions remain partial. Capture does not validate
+embedded C/Crystal source syntax; source fallback behavior for malformed quoted
+fragments is not replaced with a separate compiler.
+
+The original escaped-literal/comment truncation reproductions now capture in
+full. A separate top-level trivia intake found an unterminated-comment hang and
+comment-aware rule-lookahead mismatch, outside C-declaration mode. Continue with
+[lexer trivia and rule lookahead](lexer-trivia.md); its timeout-guarded evidence
+must become durable failing tests before changes.

@@ -410,7 +410,13 @@ module Lrama
     end
 
     private def parse_lexer_spec
-      code = parse_param_block
+      previous_mode = @lexer.lexer_spec_body?
+      @lexer.lexer_spec_body = true
+      begin
+        code = parse_param_block
+      ensure
+        @lexer.lexer_spec_body = previous_mode
+      end
       @grammar.nodes << Grammar::Node::NativeLexerDecl.new(code: code, location: merge_rhs_locations(@declaration_location, code.location))
     end
 

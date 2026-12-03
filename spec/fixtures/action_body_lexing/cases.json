@@ -1,0 +1,358 @@
+{
+  "common": [
+    {
+      "name": "action 0",
+      "body": " int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " int x; "
+    },
+    {
+      "name": "action 1",
+      "body": " printf(\"\\\"}\"); ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " printf(\"\\\"}\"); "
+    },
+    {
+      "name": "action 2",
+      "body": " printf(\"\\\"{\"); ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " printf(\"\\\"{\"); "
+    },
+    {
+      "name": "action 3",
+      "body": " printf(\"\\\\\"); { int x; } ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " printf(\"\\\\\"); { int x; } "
+    },
+    {
+      "name": "action 4",
+      "body": " char c = '\\''; $1; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " char c = '\\''; $1; "
+    },
+    {
+      "name": "action 5",
+      "body": " /* } */ { int x; } ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " /* } */ { int x; } "
+    },
+    {
+      "name": "action 6",
+      "body": " /* { */ int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " /* { */ int x; "
+    },
+    {
+      "name": "action 7",
+      "body": " // don't {\n int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " // don't {\n int x; "
+    },
+    {
+      "name": "action 8",
+      "body": " // }\n int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " // }\n int x; "
+    },
+    {
+      "name": "action 9",
+      "body": " // comment\\\n } ignored\n int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " // comment\\\n } ignored\n int x; "
+    },
+    {
+      "name": "action 10",
+      "body": " // comment\\\r\n } ignored\r\n int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " // comment\\\r\n } ignored\r\n int x; "
+    },
+    {
+      "name": "action 11",
+      "body": " /* あ\n } */ int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " /* あ\n } */ int x; "
+    },
+    {
+      "name": "action 12",
+      "body": " const char *s = \"\\\"//\"; int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " const char *s = \"\\\"//\"; int x; "
+    },
+    {
+      "name": "action 13",
+      "body": " /* quote \" and }\n protected { */\n int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " /* quote \" and }\n protected { */\n int x; "
+    },
+    {
+      "name": "action 14",
+      "body": " const char *s = \"first\n} second\";\n int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " const char *s = \"first\n} second\";\n int x; "
+    },
+    {
+      "name": "action 15",
+      "body": " { $1; { $2; } } ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " { $1; { $2; } } "
+    },
+    {
+      "name": "action 16",
+      "body": " int x = 12 / 3 % 2; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " int x = 12 / 3 % 2; "
+    },
+    {
+      "name": "prologue 0",
+      "body": " int x; ",
+      "end": "%}",
+      "prefix": "%{",
+      "suffix": "%} NEXT",
+      "expected": " int x; "
+    },
+    {
+      "name": "prologue 1",
+      "body": " int x = 5 % 2; ",
+      "end": "%}",
+      "prefix": "%{",
+      "suffix": "%} NEXT",
+      "expected": " int x = 5 % 2; "
+    },
+    {
+      "name": "prologue 2",
+      "body": " int x = 12 / 3 % 2;/* %} */",
+      "end": "%}",
+      "prefix": "%{",
+      "suffix": "%} NEXT",
+      "expected": " int x = 12 / 3 % 2;/* %} */"
+    },
+    {
+      "name": "prologue 3",
+      "body": " int x = 12/3; const char *s = \"%}\"; ",
+      "end": "%}",
+      "prefix": "%{",
+      "suffix": "%} NEXT",
+      "expected": " int x = 12/3; const char *s = \"%}\"; "
+    },
+    {
+      "name": "prologue 4",
+      "body": " const char *s = \"\\\" a%}\"; char c = '\\''; ",
+      "end": "%}",
+      "prefix": "%{",
+      "suffix": "%} NEXT",
+      "expected": " const char *s = \"\\\" a%}\"; char c = '\\''; "
+    },
+    {
+      "name": "prologue 5",
+      "body": " /* %} */ int x; ",
+      "end": "%}",
+      "prefix": "%{",
+      "suffix": "%} NEXT",
+      "expected": " /* %} */ int x; "
+    },
+    {
+      "name": "prologue 6",
+      "body": "\n// %}\n/*\n%} */ int x; ",
+      "end": "%}",
+      "prefix": "%{",
+      "suffix": "%} NEXT",
+      "expected": "\n// %}\n/*\n%} */ int x; "
+    },
+    {
+      "name": "EOF 0",
+      "body": "",
+      "end": "\\Z",
+      "prefix": "",
+      "suffix": "",
+      "expected": ""
+    },
+    {
+      "name": "EOF 1",
+      "body": "tail",
+      "end": "\\Z",
+      "prefix": "",
+      "suffix": "",
+      "expected": "tail"
+    },
+    {
+      "name": "EOF 2",
+      "body": "tail\n",
+      "end": "\\Z",
+      "prefix": "",
+      "suffix": "",
+      "expected": "tail"
+    },
+    {
+      "name": "EOF 3",
+      "body": "tail\n\n",
+      "end": "\\Z",
+      "prefix": "",
+      "suffix": "",
+      "expected": "tail\n"
+    },
+    {
+      "name": "EOF 4",
+      "body": "printf(\"}%}\");\n",
+      "end": "\\Z",
+      "prefix": "",
+      "suffix": "",
+      "expected": "printf(\"}%}\");"
+    },
+    {
+      "name": "EOF 5",
+      "body": "literal \\Z text\n",
+      "end": "\\Z",
+      "prefix": "",
+      "suffix": "",
+      "expected": "literal \\Z text"
+    },
+    {
+      "name": "unterminated action comment",
+      "body": " /* missing }",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "error": "Unterminated comment"
+    },
+    {
+      "name": "unterminated prologue comment",
+      "body": " /* missing %}",
+      "end": "%}",
+      "prefix": "%{",
+      "suffix": "%} NEXT",
+      "error": "Unterminated comment"
+    },
+    {
+      "name": "missing action delimiter",
+      "body": " int x; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "",
+      "error": "Unexpected code"
+    },
+    {
+      "name": "missing prologue delimiter",
+      "body": " int x; ",
+      "end": "%}",
+      "prefix": "%{",
+      "suffix": "",
+      "error": "Unexpected code"
+    },
+    {
+      "name": "comment consumes delimiter",
+      "body": " // comment",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "error": "Unexpected code"
+    },
+    {
+      "name": "missing end mode",
+      "prefix": "",
+      "body": " int x; ",
+      "suffix": "",
+      "end": null,
+      "error": "end_symbol is not set"
+    },
+    {
+      "name": "EOF continued comment",
+      "prefix": "",
+      "body": "// line\\\n",
+      "end": "\\Z",
+      "suffix": "",
+      "expected": "// line\\\n"
+    },
+    {
+      "name": "escaped multiline unicode prefix",
+      "prefix": "{",
+      "body": " printf(\"あ\\\n\\\"}\"); ",
+      "end": "}",
+      "suffix": "}; NEXT",
+      "expected": " printf(\"あ\\\n\\\"}\"); "
+    }
+  ],
+  "native": [
+    {
+      "name": "hash action",
+      "body": " # ignored } { \"\n $1; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " # ignored } { \"\n $1; "
+    },
+    {
+      "name": "hash prologue",
+      "body": " # ignored %} \"\n require \"runtime\"; ",
+      "end": "%}",
+      "prefix": "%{",
+      "suffix": "%} NEXT",
+      "expected": " # ignored %} \"\n require \"runtime\"; "
+    },
+    {
+      "name": "interpolation",
+      "body": " puts \"#{ {\"key\" => \"#{ $1 }\"}[\"key\"] }\"; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " puts \"#{ {\"key\" => \"#{ $1 }\"}[\"key\"] }\"; "
+    },
+    {
+      "name": "interpolation literal brace",
+      "body": " puts \"#{ \"literal } $99\"; $1 }\"; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " puts \"#{ \"literal } $99\"; $1 }\"; "
+    },
+    {
+      "name": "interpolation hash comment",
+      "body": " puts \"#{ $1; # ignored } {\n $2 }\"; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " puts \"#{ $1; # ignored } {\n $2 }\"; "
+    },
+    {
+      "name": "escaped interpolation",
+      "body": " puts \"\\#{literal } $99}\"; $1; ",
+      "end": "}",
+      "prefix": "{",
+      "suffix": "}; NEXT",
+      "expected": " puts \"\\#{literal } $99}\"; $1; "
+    }
+  ]
+}

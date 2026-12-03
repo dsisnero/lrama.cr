@@ -106,3 +106,9 @@ Crystal interpolation/hash-comment cases are asserted separately. Generated
 programs execute literal/escaped/nested interpolation and Unicode through both
 generated lexers. Reports stay in `temp/action-reference-quoting/`. Earlier
 action-body delimiter protection remains the next separate feature.
+
+`make spec-bodies` compares 38 complete action/prologue/EOF capture snapshots
+with Ruby in both frontends, asserts six native extension cases and executes
+protected/interpolated generated programs with both generated lexers. Native
+specs also guard lexer-DSL regex/literal capture. Reports stay under
+`temp/action-body-lexing/`. Top-level grammar trivia remains a separate audit.

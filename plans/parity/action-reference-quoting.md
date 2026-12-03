@@ -66,9 +66,8 @@ Ruby arbitrary numeric/object domains and invalid mutable reference metadata
 remain partial. General grammar-file Unicode column conventions are separate
 from the now-tested character coordinates inside UserCode.
 
-Reference exclusion happens after body capture. The existing action lexer can
-still truncate a body when an escaped quote or comment contains `}`. Direct
-intakes reproduce this separately; the next [action-body lexing](action-body-lexing.md)
-feature protects literal/comment contents and tracks their source spans before
-reference binding. Do not weaken the completed reference or generated-program
-fixtures to hide that earlier-phase gap.
+Reference exclusion happens after body capture. The following
+[action-body lexing](action-body-lexing.md) feature is now complete at its scoped
+boundary: escaped literals/comments no longer truncate supported body modes.
+Its guide records protected fragment spans, native extensions and remaining
+trivia/lookahead work. Original intake reproductions remain documented there.
