@@ -2,13 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** both frontends reject unknown or suffixed directive names
-  with source-backed errors while preserving native `%lexer` syntax. See
-  [the completed directive feature](parity/lexer-directive-boundaries.md).
+- **Current focus:** Rule semantic equality and epsilon displays match source;
+  native hashing, constructor defaults and Item identity have explicit coverage.
+  See [the completed Rule feature](parity/rule-values.md).
 - **Next up:**
-  1. Audit [Rule value/display contracts](parity/rule-values.md): characterize
-     semantic equality, empty-rule displays and constructor defaults before
-     changing native APIs or generated/reporting consumers.
+  1. Audit [resolver lookup/validation](parity/resolver-lookup-validation.md):
+     compare lookup identity, failure ordering and native ASCII validation before
+     changing supported input or diagnostic formats.
   2. Finish scoped parser/resolver audits, then state analysis, runtime/codegen and
      CLI/reporting in the upgrade plan's order.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -24,7 +24,8 @@
     aliases/tag paths and reference quote/comment exclusions have current evidence;
     body literal/comment capture agrees in supported modes; top-level trivia
     and comment-aware lookahead have bounded paired evidence. Complete directive
-    names, suffixes and diagnostics now agree across both frontends.
+    names, suffixes and diagnostics agree across both frontends. Rule equality
+    and resolved displays have current evidence; native default arrays remain.
   - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
     LALR/IELR changes require current-baseline audits.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
@@ -38,19 +39,23 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 93 `ported`, 129 `partial`, six `intentional_divergence`,
-    and 1,066 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 93 `ported`, 134 `partial`, six `intentional_divergence`,
+    and 1,061 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `2e0d8f8` completed bounded trivia/lookahead after
-  `75b7971` protected bodies. The directive-boundary feature commit follows.
-  [Rule value/display contracts](parity/rule-values.md) is the active next guide;
+- **Last checkpoints:** `ab40519` completed directive boundaries after
+  `2e0d8f8` bounded trivia. The Rule value/display feature commit follows.
+  [Resolver lookup/validation](parity/resolver-lookup-validation.md) is the active next guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-- **Gates (2026-12-02):** `make lint` (152 files), `make test` (857 examples),
+- **Gates (2026-12-03):** `make lint` (154 files), `make test` (889 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-rule-values` compares 41 complete equality/display, prepared rule,
+  trace and diagnostic observations with Ruby in both frontends. Native hashing,
+  Item identity and default arrays are separately asserted; source grammar/trace
+  RSpec passes 24 focused examples.
   `make spec-directives` compares 426 complete observations with Ruby in both
   frontends, checks eight native `%lexer` cases and executes generated programs.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
@@ -84,9 +89,10 @@
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and Root code/hook projections. Generated params now preserve
-  all blocks; native name/type syntax differs from C signatures. Raw Rule
-  defaults, collection freezing and broader resolver/state behavior remain partial
-  or unaudited. Reference literal/comment exclusion is complete at its scoped
+  all blocks; native name/type syntax differs from C signatures. Native Rule
+  default arrays and unresolved-LHS displays are explicit extensions; its Hash
+  follows Crystal value equality. Collection freezing, remaining Rule queries
+  and broader resolver/state behavior remain partial or unaudited. Reference literal/comment exclusion is complete at its scoped
   boundary; fixed-mode action-body protection now has paired evidence. Top-level
   unterminated trivia and commented rule lookahead now match the pinned source.
   The empty-rule-section gap is resolved; its intake snapshots remain linked
@@ -113,7 +119,8 @@
 - **Complete feature:** [Action-body lexing](parity/action-body-lexing.md).
 - **Complete feature:** [Lexer trivia/lookahead](parity/lexer-trivia.md).
 - **Complete feature:** [Directive boundaries](parity/lexer-directive-boundaries.md).
-- **Active next area:** [Rule value/display contracts](parity/rule-values.md).
+- **Complete feature:** [Rule value/display contracts](parity/rule-values.md).
+- **Active next area:** [Resolver lookup/validation](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).

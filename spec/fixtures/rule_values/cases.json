@@ -1,0 +1,148 @@
+{
+  "equality": [
+    {
+      "name": "copy",
+      "equal": true
+    },
+    {
+      "name": "rhs_copy",
+      "equal": true
+    },
+    {
+      "name": "equal_tags",
+      "equal": true
+    },
+    {
+      "name": "equal_code",
+      "equal": true
+    },
+    {
+      "name": "id",
+      "equal": true
+    },
+    {
+      "name": "raw_lhs",
+      "equal": true
+    },
+    {
+      "name": "raw_rhs",
+      "equal": true
+    },
+    {
+      "name": "lhs_location",
+      "equal": true
+    },
+    {
+      "name": "rhs_locations",
+      "equal": true
+    },
+    {
+      "name": "original",
+      "equal": true
+    },
+    {
+      "name": "two_subclasses",
+      "equal": true
+    },
+    {
+      "name": "lhs",
+      "equal": false
+    },
+    {
+      "name": "lhs_tag",
+      "equal": false
+    },
+    {
+      "name": "rhs",
+      "equal": false
+    },
+    {
+      "name": "rhs_order",
+      "equal": false
+    },
+    {
+      "name": "code",
+      "equal": false
+    },
+    {
+      "name": "position",
+      "equal": false
+    },
+    {
+      "name": "nullable",
+      "equal": false
+    },
+    {
+      "name": "precedence",
+      "equal": false
+    },
+    {
+      "name": "line",
+      "equal": false
+    },
+    {
+      "name": "subclass",
+      "equal": false
+    },
+    {
+      "name": "nil",
+      "equal": false
+    },
+    {
+      "name": "unrelated",
+      "equal": false
+    }
+  ],
+  "display": [
+    {
+      "name": "empty",
+      "expected": [
+        "expr -> \u03b5",
+        "expr -> \u03b5",
+        "expr: %empty",
+        "expr -> \u03b5 {}",
+        true
+      ]
+    },
+    {
+      "name": "nonempty",
+      "expected": [
+        "expr -> NUM",
+        "expr -> NUM",
+        "expr: number",
+        "expr -> NUM {}",
+        false
+      ]
+    },
+    {
+      "name": "filtered",
+      "expected": [
+        "expr -> $@1 NUM $@2",
+        "expr -> NUM",
+        "expr: $@1 number $@2",
+        "expr -> $@1 NUM $@2 {}",
+        false
+      ]
+    },
+    {
+      "name": "all_filtered",
+      "expected": [
+        "expr -> $@1",
+        "expr -> ",
+        "expr: $@1",
+        "expr -> $@1 {}",
+        false
+      ]
+    },
+    {
+      "name": "action",
+      "expected": [
+        "expr -> NUM",
+        "expr -> NUM",
+        "expr: number",
+        "expr -> NUM { $$ = $1; }",
+        false
+      ]
+    }
+  ]
+}

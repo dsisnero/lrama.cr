@@ -124,3 +124,9 @@ child executable so a regression fails instead of hanging the suite.
 with Ruby in both grammar frontends, compares eight native `%lexer` cases, and
 executes the no-whitespace/comment-separated directive grammar with both
 generated lexer backends. Reports stay under `temp/lexer-directives/`.
+
+`make spec-rule-values` compares 41 complete Rule equality/display, prepared
+rule, trace and diagnostic observations against Ruby in both frontends. Native
+specs separately assert consistent hashing, default arrays and state Item
+identity. Ruby's nil defaults and identity-based Hash contract are separately
+asserted by the source adapter. Reports stay under `temp/rule-values/`.

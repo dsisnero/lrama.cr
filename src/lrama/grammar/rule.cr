@@ -34,11 +34,27 @@ module Lrama
         @original_rule = nil
       end
 
+      def ==(other : Rule) : Bool
+        self.class == other.class && lhs == other.lhs && lhs_tag == other.lhs_tag &&
+          rhs == other.rhs && token_code == other.token_code &&
+          position_in_original_rule_rhs == other.position_in_original_rule_rhs &&
+          nullable == other.nullable && precedence_sym == other.precedence_sym && lineno == other.lineno
+      end
+
+      def hash(hasher)
+        tag = lhs_tag
+        code = token_code
+        # Token equality uses runtime class and text; ignore raw lowering metadata.
+        {self.class, lhs, tag.try(&.class), tag.try(&.s_value), rhs,
+         code.try(&.class), code.try(&.s_value), position_in_original_rule_rhs,
+         nullable, precedence_sym, lineno}.hash(hasher)
+      end
+
       def display_name
         lhs_name = lhs.try(&.name) || _lhs.try(&.name) || ""
         rhs_names =
           if empty_rule?
-            "%empty"
+            "ε"
           else
             rhs.map(&.name).join(" ")
           end
@@ -49,7 +65,7 @@ module Lrama
         lhs_name = lhs.try(&.name) || _lhs.try(&.name) || ""
         rhs_names =
           if empty_rule?
-            "%empty"
+            "ε"
           else
             rhs.compact_map { |sym| sym.first_set.empty? ? nil : sym.name }.join(" ")
           end

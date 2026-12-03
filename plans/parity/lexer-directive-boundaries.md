@@ -45,7 +45,6 @@ directive arrays remain outside whole-constant parity signoff.
 
 ## Next area
 
-Continue with [Rule value/display contracts](rule-values.md), then broader
-Rule/default/collection and resolver audits before state analysis. The source
-and native implementations have inspected differences; characterize behavior
-before making the next atomic change.
+[Rule value/display contracts](rule-values.md) are now complete at their
+scoped boundary. Continue [resolver lookup and validation](resolver-lookup-validation.md)
+before state analysis; remaining Rule queries/diagrams remain unaudited.

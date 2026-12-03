@@ -70,7 +70,7 @@ describe Lrama::Grammar do
       grammar.rules << rule
       grammar.fill_symbol_number
 
-      expect_raises(Exception, "[BUG] LHS of + -> %empty (line: 15) is terminal symbol. It should be nonterminal symbol.") do
+      expect_raises(Exception, "[BUG] LHS of + -> ε (line: 15) is terminal symbol. It should be nonterminal symbol.") do
         grammar.validate!
       end
     end
@@ -117,8 +117,8 @@ describe Lrama::Grammar do
       grammar.rules.concat([rule1, rule2, rule3])
       grammar.fill_symbol_number
 
-      expected = "[BUG] LHS of + -> %empty (line: 15) is terminal symbol. It should be nonterminal symbol.\n" \
-                 "[BUG] LHS of - -> %empty (line: 25) is terminal symbol. It should be nonterminal symbol."
+      expected = "[BUG] LHS of + -> ε (line: 15) is terminal symbol. It should be nonterminal symbol.\n" \
+                 "[BUG] LHS of - -> ε (line: 25) is terminal symbol. It should be nonterminal symbol."
 
       expect_raises(Exception, expected) do
         grammar.validate!
