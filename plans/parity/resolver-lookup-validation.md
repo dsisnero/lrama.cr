@@ -1,4 +1,8 @@
-# Resolver lookup and validation — active next area
+# Resolver lookup and validation — deferred re-audit
+
+Deferred at user request on 2026-12-03: use existing evidence and continue actual
+porting. This intake remains available; it is not the next implementation task.
+Destructor priority was ported separately in [destructor binding](destructor-binding.md).
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Resume AGENTS.md gates before beginning a separate atomic feature.

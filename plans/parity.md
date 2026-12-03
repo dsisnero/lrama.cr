@@ -2,15 +2,15 @@
 
 ## Where we are
 
-- **Current focus:** Rule semantic equality and epsilon displays match source;
-  native hashing, constructor defaults and Item identity have explicit coverage.
-  See [the completed Rule feature](parity/rule-values.md).
+- **Current focus:** porting forward using existing evidence, per user direction.
+  Named destructor bindings now take priority over tag defaults in either order;
+  see [the completed resolver fix](parity/destructor-binding.md).
 - **Next up:**
-  1. Audit [resolver lookup/validation](parity/resolver-lookup-validation.md):
-     compare lookup identity, failure ordering and native ASCII validation before
-     changing supported input or diagnostic formats.
-  2. Finish scoped parser/resolver audits, then state analysis, runtime/codegen and
-     CLI/reporting in the upgrade plan's order.
+  1. Port `Bitmap.any?`, preserving ascending iteration and short-circuiting
+     with the established native Set representation.
+  2. Continue Digraph and LALR/IELR state features, then runtime/codegen and
+     CLI/reporting in the upgrade plan's order. Resolver re-audit is deferred;
+     retain existing evidence and native validation/diagnostic behavior.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
 - **Status by area:**
   - Tooling: regex inventory rebased; Alys fork and regex-automata allocation fix
@@ -26,6 +26,7 @@
     and comment-aware lookahead have bounded paired evidence. Complete directive
     names, suffixes and diagnostics agree across both frontends. Rule equality
     and resolved displays have current evidence; native default arrays remain.
+    Destructor binding now gives named selectors priority over tag defaults.
   - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
     LALR/IELR changes require current-baseline audits.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
@@ -39,19 +40,18 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 93 `ported`, 134 `partial`, six `intentional_divergence`,
-    and 1,061 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 94 `ported`, 134 `partial`, six `intentional_divergence`,
+    and 1,060 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `acb0e6a` completed Rule equality/displays; `ab40519`
-  completed directive boundaries; `2e0d8f8` completed bounded trivia.
-  [Resolver lookup/validation](parity/resolver-lookup-validation.md) is the active next guide;
-  [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-  No implementation is pending locally. The resolver feature has only inspected
-  intake: start with paired characterization tests, not an assumed fix. Committed
-  fixtures/probes are durable; `temp/` logs and executables are disposable.
-- **Gates (2026-12-03):** `make lint` (154 files), `make test` (889 examples),
+- **Last checkpoints:** this feature completes destructor binding precedence;
+  `83d3f2b` records discovery blockers; `acb0e6a` completed Rule equality/displays.
+  [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
+  active state-analysis area and subsequent order. The resolver re-audit guide
+  is deferred at user request; existing evidence is retained without new claims.
+  Committed specs are durable; `temp/` artifacts are disposable.
+- **Gates (2026-12-03):** `make lint` (155 files), `make test` (897 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -86,6 +86,8 @@
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
   `spec-lowering` paired oracles pass. The last includes the direct no-rules
   normalization guard, separately from the now-correct parser syntax errors.
+  Current upstream resolver RSpec passes 36 examples; eight native destructor
+  specs cover direct selection/failure state and parsed prepare in both frontends.
   Focused current upstream lexer/parser RSpec passes 268 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
   Reference tests were unchanged. Probe format/lint pass.
@@ -127,7 +129,10 @@
 - **Complete feature:** [Lexer trivia/lookahead](parity/lexer-trivia.md).
 - **Complete feature:** [Directive boundaries](parity/lexer-directive-boundaries.md).
 - **Complete feature:** [Rule value/display contracts](parity/rule-values.md).
-- **Active next area:** [Resolver lookup/validation](parity/resolver-lookup-validation.md).
+- **Complete feature:** [Destructor binding precedence](parity/destructor-binding.md).
+- **Active next area:** state analysis, starting with `Bitmap.any?`; see
+  [the upgrade order](parity/upstream-upgrade.md#ordered-subsequent-areas).
+- **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).
