@@ -15,19 +15,36 @@ module Lrama
     end
 
     private def traverse(node : TNode)
-      @stack << node
-      depth = @stack.size
-      @index[node] = depth
-      @result[node] = @base[node]
+      # Traversal frames are separate from the stack of unfinished components.
+      frames = [{node, 0, 0}]
+      while frame = frames.last?
+        current, depth, offset = frame
+        if depth == 0
+          @stack << current
+          depth = @stack.size
+          frames[-1] = {current, depth, offset}
+          @index[current] = depth
+          @result[current] = @base[current]
+        end
 
-      @relation[node]?.try do |neighbors|
-        neighbors.each do |neighbor|
-          traverse(neighbor) if @index[neighbor] == 0
-          @index[node] = {@index[node], @index[neighbor]}.min
-          @result[node] = @result[node] | @result[neighbor]
+        neighbors = @relation[current]?
+        if neighbors && offset < neighbors.size
+          neighbor = neighbors[offset]
+          if @index[neighbor] == 0
+            frames << {neighbor, 0, 0}
+            next
+          end
+          @index[current] = {@index[current], @index[neighbor]}.min
+          @result[current] = @result[current] | @result[neighbor]
+          frames[-1] = {current, depth, offset + 1}
+        else
+          finish_component(current, depth)
+          frames.pop
         end
       end
+    end
 
+    private def finish_component(node : TNode, depth : Int32)
       return unless @index[node] == depth
 
       while item = @stack.pop?
