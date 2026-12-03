@@ -2,13 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** top-level comments terminate with located errors; trivia
-  spans and comment-aware rule lookahead agree with the unchanged vendor. See
-  [the completed trivia feature](parity/lexer-trivia.md).
+- **Current focus:** both frontends reject unknown or suffixed directive names
+  with source-backed errors while preserving native `%lexer` syntax. See
+  [the completed directive feature](parity/lexer-directive-boundaries.md).
 - **Next up:**
-  1. Audit [directive token boundaries](parity/lexer-directive-boundaries.md):
-     source rejects identifier suffixes after known directives; characterize and
-     fix both frontends while retaining native `%lexer` support.
+  1. Audit [Rule value/display contracts](parity/rule-values.md): characterize
+     semantic equality, empty-rule displays and constructor defaults before
+     changing native APIs or generated/reporting consumers.
   2. Finish scoped parser/resolver audits, then state analysis, runtime/codegen and
      CLI/reporting in the upgrade plan's order.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -23,7 +23,8 @@
     integer domains, mutable arrays and Root projections remain partial. Escaped
     aliases/tag paths and reference quote/comment exclusions have current evidence;
     body literal/comment capture agrees in supported modes; top-level trivia
-    and comment-aware lookahead now have bounded paired evidence.
+    and comment-aware lookahead have bounded paired evidence. Complete directive
+    names, suffixes and diagnostics now agree across both frontends.
   - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
     LALR/IELR changes require current-baseline audits.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
@@ -37,19 +38,21 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 93 `ported`, 127 `partial`, six `intentional_divergence`,
-    and 1,068 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 93 `ported`, 129 `partial`, six `intentional_divergence`,
+    and 1,066 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `75b7971` completed protected action bodies after
-  `b03ecac` reference isolation. The bounded trivia/lookahead commit follows.
-  [Directive boundaries](parity/lexer-directive-boundaries.md) is the active next guide;
+- **Last checkpoints:** `2e0d8f8` completed bounded trivia/lookahead after
+  `75b7971` protected bodies. The directive-boundary feature commit follows.
+  [Rule value/display contracts](parity/rule-values.md) is the active next guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-- **Gates (2026-12-02):** `make lint` (151 files), `make test` (423 examples),
+- **Gates (2026-12-02):** `make lint` (152 files), `make test` (857 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-directives` compares 426 complete observations with Ruby in both
+  frontends, checks eight native `%lexer` cases and executes generated programs.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
   bounds seven malformed comments and executes generated commented-LHS programs.
   Normal specs require Python 3 for the subprocess timeout guard. Vendor Ruby
@@ -109,7 +112,8 @@
 - **Complete feature:** [Action refs/quoting](parity/action-reference-quoting.md).
 - **Complete feature:** [Action-body lexing](parity/action-body-lexing.md).
 - **Complete feature:** [Lexer trivia/lookahead](parity/lexer-trivia.md).
-- **Active next area:** [Directive boundaries](parity/lexer-directive-boundaries.md).
+- **Complete feature:** [Directive boundaries](parity/lexer-directive-boundaries.md).
+- **Active next area:** [Rule value/display contracts](parity/rule-values.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).

@@ -116,6 +116,10 @@ spec-bodies:
 spec-trivia:
 	bash spec/integration/lexer_trivia.sh
 
+.PHONY: spec-directives
+spec-directives:
+	bash spec/integration/lexer_directives.sh
+
 inventory-preflight:
 	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . ruby "$(PORT_PARSER)"
 
@@ -285,6 +289,7 @@ help:
 	@echo "  spec-params        - Compare parameter order and execute generated APIs (both lexers)"
 	@echo "  spec-strings       - Compare escaped aliases, tag paths and typed action references"
 	@echo "  spec-quoting       - Compare action quote/comment scanning and execute native interpolation"
+	@echo "  spec-directives    - Compare complete directive names, boundaries and diagnostics"
 	@echo "  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers"
 	@echo "  spec-bodies        - Compare protected action/prologue/EOF captures and generated programs"
 	@echo "  inventory          - Check pinned Ruby parity manifests and Crystal references"

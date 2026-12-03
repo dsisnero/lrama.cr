@@ -206,6 +206,11 @@ module Lrama
         end
 
         lexeme = lexer.slice
+        # Logos matches candidate names; validate the shared directive boundary
+        # before advancing the grammar scanner or exposing a prefix token.
+        if result.unwrap.percent_token? && !SYMBOLS.includes?(lexeme) && !@scanner.check(percent_pattern)
+          raise ParseError.new("#{location.generate_error_message("Unexpected token")}\n")
+        end
         update_line_tracking_for(lexeme, @scanner.offset)
         @scanner.skip(lexeme.size)
 
@@ -366,7 +371,7 @@ module Lrama
     end
 
     private def percent_pattern
-      @percent_pattern ||= Regex.new(PERCENT_TOKENS.map { |token| Regex.escape(token) }.join("|"))
+      @percent_pattern ||= Regex.new("(?:#{PERCENT_TOKENS.map { |token| Regex.escape(token) }.join("|")})(?![-a-zA-Z0-9_.])")
     end
 
     private def scan_c_code_chunk(io : String::Builder, nested : Int32)

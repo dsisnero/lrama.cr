@@ -58,6 +58,7 @@ was demonstrated; dependency and vendor pins are unchanged.
 
 ## Next area
 
-Audit [directive token boundaries](lexer-directive-boundaries.md) before the
-remaining Rule/default/collection and resolver audits in the upgrade plan.
+[Directive token boundaries](lexer-directive-boundaries.md) are now complete.
+Continue with [Rule value/display contracts](rule-values.md), then the remaining
+Rule/default/collection and resolver audits in the upgrade plan.
 EOF/action-body capture retains its separate native literal/DSL boundaries.

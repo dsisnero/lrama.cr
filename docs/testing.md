@@ -119,3 +119,8 @@ commented-LHS parser with both generated lexers. Scratch output stays under
 `temp/lexer-trivia/`. Python 3 (standard library only) is also required by
 `make test` and `make spec-logos`: malformed-comment specs run in a guarded
 child executable so a regression fails instead of hanging the suite.
+
+`make spec-directives` compares 426 complete directive token/error observations
+with Ruby in both grammar frontends, compares eight native `%lexer` cases, and
+executes the no-whitespace/comment-separated directive grammar with both
+generated lexer backends. Reports stay under `temp/lexer-directives/`.

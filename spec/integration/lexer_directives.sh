@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export CRYSTAL_CACHE_DIR="${CRYSTAL_CACHE_DIR:-$PWD/.crystal-cache}"
+scratch="$PWD/temp/lexer-directives"
+mkdir -p "$scratch"
+"${RUBY:-ruby}" scripts/audit/lexer_directives.rb > "$scratch/ruby.jsonl"
+crystal run scripts/audit/lexer_directives.cr > "$scratch/default.jsonl"
+diff -u "$scratch/ruby.jsonl" "$scratch/default.jsonl"
+crystal run -Duse_logos_lexer scripts/audit/lexer_directives.cr > "$scratch/logos.jsonl"
+diff -u "$scratch/ruby.jsonl" "$scratch/logos.jsonl"
+crystal run scripts/audit/lexer_directives.cr -- --native > "$scratch/native-default.jsonl"
+crystal run -Duse_logos_lexer scripts/audit/lexer_directives.cr -- --native > "$scratch/native-logos.jsonl"
+diff -u "$scratch/native-default.jsonl" "$scratch/native-logos.jsonl"
+crystal run src/lrama/main.cr -- spec/fixtures/lexer_directives/commented.y -o "$scratch/parser.cr"
+cp "$scratch/parser.cr" "$scratch/parser-default.cr"
+crystal run -Duse_logos_lexer src/lrama/main.cr -- spec/fixtures/lexer_directives/commented.y -o "$scratch/parser.cr"
+diff -u "$scratch/parser-default.cr" "$scratch/parser.cr"
+crystal build "$scratch/parser.cr" -o "$scratch/default"
+crystal build -Duse_logos_generated_lexer "$scratch/parser.cr" -o "$scratch/logos"
+for backend in default logos; do
+  "$scratch/$backend" > "$scratch/$backend.txt"
+  diff -u spec/fixtures/lexer_trivia/commented.expected "$scratch/$backend.txt"
+done
+echo "426 directive observations match Ruby; eight native cases and generated lexers pass"
