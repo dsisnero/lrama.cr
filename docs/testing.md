@@ -105,10 +105,17 @@ and nested-body observations with Ruby in both frontends. Twelve native-only
 Crystal interpolation/hash-comment cases are asserted separately. Generated
 programs execute literal/escaped/nested interpolation and Unicode through both
 generated lexers. Reports stay in `temp/action-reference-quoting/`. Earlier
-action-body delimiter protection remains the next separate feature.
+action-body delimiter protection is covered by `spec-bodies`.
 
 `make spec-bodies` compares 38 complete action/prologue/EOF capture snapshots
 with Ruby in both frontends, asserts six native extension cases and executes
 protected/interpolated generated programs with both generated lexers. Native
 specs also guard lexer-DSL regex/literal capture. Reports stay under
-`temp/action-body-lexing/`. Top-level grammar trivia remains a separate audit.
+`temp/action-body-lexing/`. Top-level grammar trivia is covered by `spec-trivia`.
+
+`make spec-trivia` compares 41 trivia/lookahead observations with the pinned
+Ruby lexer under five-second subprocess guards, then executes a generated
+commented-LHS parser with both generated lexers. Scratch output stays under
+`temp/lexer-trivia/`. Python 3 (standard library only) is also required by
+`make test` and `make spec-logos`: malformed-comment specs run in a guarded
+child executable so a regression fails instead of hanging the suite.

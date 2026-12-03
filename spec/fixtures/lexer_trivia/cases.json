@@ -1,0 +1,206 @@
+{
+  "lexical": [
+    {
+      "name": "0",
+      "text": "",
+      "first": null
+    },
+    {
+      "name": "1",
+      "text": " \t\r\n ",
+      "first": null
+    },
+    {
+      "name": "2",
+      "text": "// eof",
+      "first": null
+    },
+    {
+      "name": "3",
+      "text": "/* closed */",
+      "first": null
+    },
+    {
+      "name": "4",
+      "text": " /* a\n tail */ expr : TOKEN;",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "5",
+      "text": " \t\n  expr : TOKEN;",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "6",
+      "text": "\u000b\f\r\n \t expr:",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "7",
+      "text": "/* 日本 */ expr: TOKEN;",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "8",
+      "text": "prefix\nstmt /* 日本 */ [lhs]\n // between\n : VALUE[ref] next\n",
+      "first": "IDENTIFIER"
+    },
+    {
+      "name": "9",
+      "text": "stmt:",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "10",
+      "text": "stmt :",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "11",
+      "text": "stmt /* note */ :",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "12",
+      "text": "stmt // line\n :",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "13",
+      "text": "stmt /*a*/ [lhs] :",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "14",
+      "text": "stmt [ /* a */ lhs /* b */ ] /* c */ :",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "15",
+      "text": "stmt [lhs]\n// c\n:",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "16",
+      "text": "stmt[expr.right]:",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "17",
+      "text": "stmt[expr-right]:",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "18",
+      "text": "stmt[.root]:",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "19",
+      "text": "stmt",
+      "first": "IDENTIFIER"
+    },
+    {
+      "name": "20",
+      "text": "stmt [",
+      "first": "IDENTIFIER"
+    },
+    {
+      "name": "21",
+      "text": "stmt []:",
+      "first": "IDENTIFIER"
+    },
+    {
+      "name": "22",
+      "text": "stmt [lhs :",
+      "first": "IDENTIFIER"
+    },
+    {
+      "name": "23",
+      "text": "stmt [lhs] value",
+      "first": "IDENTIFIER"
+    },
+    {
+      "name": "24",
+      "text": "stmt /* closed */ VALUE",
+      "first": "IDENTIFIER"
+    },
+    {
+      "name": "25",
+      "text": "stmt // line",
+      "first": "IDENTIFIER"
+    },
+    {
+      "name": "26",
+      "text": "stmt [lhs /* closed */ ] next",
+      "first": "IDENTIFIER"
+    },
+    {
+      "name": "27",
+      "text": "stmt [1] :",
+      "first": "IDENTIFIER"
+    },
+    {
+      "name": "28",
+      "text": "stmt /*closed*/ :name",
+      "first": "IDENT_COLON"
+    },
+    {
+      "name": "malformed 29",
+      "text": "/*",
+      "malformed": true
+    },
+    {
+      "name": "malformed 30",
+      "text": "/* missing",
+      "malformed": true
+    },
+    {
+      "name": "malformed 31",
+      "text": "/* unterminated\n%%\nprogram: ;",
+      "malformed": true
+    },
+    {
+      "name": "malformed 32",
+      "text": "/* unterminated\n%%\nprogram: ;\n",
+      "malformed": true
+    },
+    {
+      "name": "malformed 33",
+      "text": "stmt /* missing",
+      "malformed": true
+    },
+    {
+      "name": "malformed 34",
+      "text": "\n /* missing",
+      "malformed": true
+    },
+    {
+      "name": "malformed 35",
+      "text": "stmt [lhs /* missing",
+      "malformed": true
+    }
+  ],
+  "parsed": [
+    {
+      "name": "0",
+      "text": "%%\nexpr /* note */ : ;\n"
+    },
+    {
+      "name": "1",
+      "text": "%%\nexpr // note\n : ;\n"
+    },
+    {
+      "name": "2",
+      "text": "%%\nexpr /* a */ [ /* b */ lhs /* c */ ] /* d */ : ;\n"
+    },
+    {
+      "name": "3",
+      "text": "%%\nexpr\n/* comment */\n: ;\n"
+    },
+    {
+      "name": "4",
+      "text": "%%\nexpr [lhs] //comment\n : ;\n"
+    }
+  ]
+}

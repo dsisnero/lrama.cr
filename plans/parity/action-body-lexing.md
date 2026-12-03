@@ -64,13 +64,13 @@ runtime allocation issue surfaced.
 
 This is the parser's three fixed body modes, not arbitrary Ruby regexp end-mode
 semantics or full Crystal literal syntax (percent literals, heredocs and regex
-expressions in actions remain outside scope). General grammar-file Unicode byte
-versus character column conventions remain partial. Capture does not validate
+expressions in actions remain outside scope). Broader Unicode/invalid-byte
+scanner domains remain partial. Capture does not validate
 embedded C/Crystal source syntax; source fallback behavior for malformed quoted
 fragments is not replaced with a separate compiler.
 
 The original escaped-literal/comment truncation reproductions now capture in
 full. A separate top-level trivia intake found an unterminated-comment hang and
-comment-aware rule-lookahead mismatch, outside C-declaration mode. Continue with
-[lexer trivia and rule lookahead](lexer-trivia.md); its timeout-guarded evidence
-must become durable failing tests before changes.
+comment-aware rule-lookahead mismatch, outside C-declaration mode. The
+[completed trivia feature](lexer-trivia.md) now fixes both with durable
+timeout-guarded tests; [directive boundaries](lexer-directive-boundaries.md) are next.

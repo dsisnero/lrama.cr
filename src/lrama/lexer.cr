@@ -63,8 +63,9 @@ module Lrama
       "%lexer",
     ]
 
-    TAG_PATTERN    = /<[a-zA-Z_][a-zA-Z0-9_]*(?:(?:\.|->)[a-zA-Z_][a-zA-Z0-9_]*)*>/
-    STRING_PATTERN = /"(?:\\.|[^"\\\n])*"/
+    IDENTIFIER_PATTERN = /[a-zA-Z_.][-a-zA-Z0-9_.]*/
+    TAG_PATTERN        = /<[a-zA-Z_][a-zA-Z0-9_]*(?:(?:\.|->)[a-zA-Z_][a-zA-Z0-9_]*)*>/
+    STRING_PATTERN     = /"(?:\\.|[^"\\\n])*"/
 
     @grammar_file : GrammarFile
     @scanner : StringScanner
@@ -247,15 +248,9 @@ module Lrama
     {% end %}
 
     private def lex_comment
-      until @scanner.eos?
-        case
-        when (matched = @scanner.scan_until(/[\s\S]*?\*\//))
-          matched.count('\n').times { newline }
-          return
-        when @scanner.scan_until(/\n/)
-          newline
-        end
-      end
+      matched = @scanner.scan_until(/[\s\S]*?\*\//)
+      raise ParseError.new("#{location.generate_error_message("Unterminated comment")}\n") unless matched
+      matched.count('\n').times { newline }
     end
 
     private def consume_whitespace_and_comments
@@ -263,14 +258,11 @@ module Lrama
         case
         when @scanner.scan(/\n/)
           newline
-        when (matched = @scanner.scan(/\s+/))
-          matched.count('\n').times { newline }
+        when @scanner.scan(/[^\S\n]+/)
         when @scanner.scan(/\/\*/)
           lex_comment
-        when @scanner.scan(/\/\/.*\n/)
-          newline
-        when @scanner.scan(/\/\/.*/)
-          break
+        when @scanner.scan(/\/\/.*(?<newline>\n)?/)
+          newline if @scanner["newline"]?
         else
           break
         end
@@ -319,7 +311,7 @@ module Lrama
     end
 
     private def scan_identifier
-      matched = @scanner.scan(/([a-zA-Z_.][-a-zA-Z0-9_.]*)/)
+      matched = @scanner.scan(IDENTIFIER_PATTERN)
       return unless matched
       token = Token::Ident.new(matched, location: location)
       type = if identifier_followed_by_colon?
@@ -331,7 +323,28 @@ module Lrama
     end
 
     private def identifier_followed_by_colon? : Bool
-      !!@scanner.check(/\s*(\[\s*[a-zA-Z_.][-a-zA-Z0-9_.]*\s*\])?\s*:/)
+      scanner = @scanner.dup
+      skip_trivia(scanner)
+      if scanner.skip('[')
+        skip_trivia(scanner)
+        return false unless scanner.skip(IDENTIFIER_PATTERN)
+        skip_trivia(scanner)
+        return false unless scanner.skip(']')
+      end
+      skip_trivia(scanner)
+      !!scanner.skip(':')
+    end
+
+    private def skip_trivia(scanner : StringScanner)
+      loop do
+        case
+        when scanner.skip(/\s+/)
+        when scanner.skip(/\/\*[\s\S]*?\*\//)
+        when scanner.skip(/\/\/.*(?:\n|$)/)
+        else
+          return
+        end
+      end
     end
 
     private def reset_first_position

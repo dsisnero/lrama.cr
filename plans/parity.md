@@ -2,13 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** action/prologue/EOF body capture protects escaped literals,
-  comments and native interpolation, with scoped lexer-DSL capture. See
-  [the completed body feature](parity/action-body-lexing.md).
+- **Current focus:** top-level comments terminate with located errors; trivia
+  spans and comment-aware rule lookahead agree with the unchanged vendor. See
+  [the completed trivia feature](parity/lexer-trivia.md).
 - **Next up:**
-  1. Fix [lexer trivia and rule lookahead](parity/lexer-trivia.md): guard against
-     unterminated top-level comment loops and classify commented rule headers
-     without consuming lookahead. Keep timeout protection on malformed probes.
+  1. Audit [directive token boundaries](parity/lexer-directive-boundaries.md):
+     source rejects identifier suffixes after known directives; characterize and
+     fix both frontends while retaining native `%lexer` support.
   2. Finish scoped parser/resolver audits, then state analysis, runtime/codegen and
      CLI/reporting in the upgrade plan's order.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -22,8 +22,8 @@
     evidence. Character/code allocation agrees in the native numeric domain; wider
     integer domains, mutable arrays and Root projections remain partial. Escaped
     aliases/tag paths and reference quote/comment exclusions have current evidence;
-    body literal/comment capture now agrees in supported modes; top-level trivia
-    and comment-aware rule lookahead are next.
+    body literal/comment capture agrees in supported modes; top-level trivia
+    and comment-aware lookahead now have bounded paired evidence.
   - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
     LALR/IELR changes require current-baseline audits.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
@@ -37,19 +37,23 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 90 `ported`, 126 `partial`, six `intentional_divergence`,
-    and 1,072 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 93 `ported`, 127 `partial`, six `intentional_divergence`,
+    and 1,068 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `b03ecac` completed action-reference isolation after
-  `777a6b9` aliases/tags. The protected action-body feature commit follows.
-  [Lexer trivia/lookahead](parity/lexer-trivia.md) is the active next guide;
+- **Last checkpoints:** `75b7971` completed protected action bodies after
+  `b03ecac` reference isolation. The bounded trivia/lookahead commit follows.
+  [Directive boundaries](parity/lexer-directive-boundaries.md) is the active next guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-- **Gates (2026-12-02):** `make lint` (150 files), `make test` (387 examples),
+- **Gates (2026-12-02):** `make lint` (151 files), `make test` (423 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
+  bounds seven malformed comments and executes generated commented-LHS programs.
+  Normal specs require Python 3 for the subprocess timeout guard. Vendor Ruby
+  does not hang; its scan-or-error implementation is the native fix contract.
   `make spec-bodies` compares 38 complete capture observations in both frontends,
   asserts six native extension bodies and executes protected generated programs.
   Native specs separately guard four lexer-DSL pattern contexts.
@@ -81,8 +85,9 @@
   defaults, collection freezing and broader resolver/state behavior remain partial
   or unaudited. Reference literal/comment exclusion is complete at its scoped
   boundary; fixed-mode action-body protection now has paired evidence. Top-level
-  unterminated trivia and commented rule lookahead remain pending. The empty-rule-section gap is resolved;
-  its intake snapshots remain linked from the completed declaration guide.
+  unterminated trivia and commented rule lookahead now match the pinned source.
+  The empty-rule-section gap is resolved; its intake snapshots remain linked
+  from the completed declaration guide.
 - **Separate tooling limitations:** cached Chiasmus v0.3.4 emits zero Ruby
   definition facts across 182 files; native discovery drops 195 `interface` rows.
   Empty maps/zero-item completion are unusable signoff evidence. Retain regex.
@@ -103,7 +108,8 @@
 - **Complete feature:** [Quoted aliases/tags](parity/lexer-strings-tags.md).
 - **Complete feature:** [Action refs/quoting](parity/action-reference-quoting.md).
 - **Complete feature:** [Action-body lexing](parity/action-body-lexing.md).
-- **Active next area:** [Lexer trivia/lookahead](parity/lexer-trivia.md).
+- **Complete feature:** [Lexer trivia/lookahead](parity/lexer-trivia.md).
+- **Active next area:** [Directive boundaries](parity/lexer-directive-boundaries.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).

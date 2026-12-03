@@ -1,44 +1,63 @@
-# Lexer trivia and rule lookahead — active next area
+# Lexer trivia and rule lookahead — complete
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
-Resume AGENTS.md gates before starting a separate atomic feature.
 
-## Verified intake
+## Hang and vendor verification
 
-These are top-level grammar tokens, separate from the completed action-body
-capture feature. Native consume_whitespace_and_comments/lex_comment and
-identifier_followed_by_colon? still differ from current source:
+The vendored Ruby lexer does not hang: Lexer#lex_comment scans for the closing
+marker once and raises a located `Unterminated comment` error if absent. All
+seven malformed cases finish under the same five-second subprocess guard used
+for native probes. The reference checkout remains unchanged.
 
-- Input `/* missing`: Ruby raises `Unterminated comment`. Native CLI exceeded a
-  two-second subprocess timeout and was killed by the harness. The native comment
-  loop does not advance when neither a closing marker nor newline is found.
-  Never run this reproduction without a process timeout until it is fixed.
-- Input `expr /* note */ :`: Ruby's next token is IDENT_COLON. Native uses only
-  whitespace in its lookahead. The complete grammar `%%\nexpr /* note */ : ;\n`
-  fails in native parsing at EOF instead of producing the empty rule.
+The Crystal port previously repeated a loop without advancing when neither a
+closing marker nor a newline remained. Input `/* missing` exceeded the initial
+two-second CLI guard and the subsequent compiled audit's five-second guard.
+Input `/*` silently succeeded. Native lex_comment now follows the source's
+scan-or-error behavior; both cases raise immediately. Multiline tracking retains
+the source's comment-head convention rather than inventing new positions.
 
-Intake files/results are under temp/action-body-lexing/trivia-intake* and
-lookahead-intake*. Rebuild a durable paired corpus and failing specs first.
+## Lookahead and positions
 
-## First feature
+Rule-header lookahead duplicates the scanner and skips whitespace, closed block
+comments and line comments around the optional named-LHS brackets and colon.
+Incomplete/invalid brackets remain ordinary tokens for later consumption.
+Lookahead uses the shared identifier pattern and does not materialize the
+remaining input. A scanner subclass that rejects `rest` guards this property.
 
-1. Read current Lexer#lex_token/#lex_comment/#identifier_colon?/#skip_trivia and
-   nearest lexer/parser specs, plus native trivia consumption and lookahead.
-   Preserve source pin/regex inventory and the new C-body/DSL mode boundaries.
-2. Characterize whitespace, closed/unterminated block comments, line comments at
-   LF/CRLF/EOF, and exact token/error spans. Compare identifiers with comments
-   before colon and around optional named-reference brackets. Include non-rule
-   identifiers and malformed bracket/EOF cases so lookahead does not consume or
-   misclassify input. Use actual pinned source trivia semantics; do not assume
-   action-body continuation rules also apply to grammar trivia.
-3. Fix progress/error handling in the existing scanner and use comment-aware
-   non-consuming lookahead. Add timeout-guarded subprocess coverage for malformed
-   input so regressions fail instead of hanging the suite. Preserve actual
-   consumption/location state and both default/Logos frontends.
-4. Exercise parser rule construction, then run lint/test/inventory/build, all
-   scoped oracles, generated programs and Alys plus relevant source specs.
-   Refresh inventory/plan, commit and sync before the next feature.
+Actual trivia consumption distinguishes newlines from other whitespace, and
+recognizes line comments with LF, CRLF or EOF endings. The exact source example
+with Japanese comments and indented tokens now preserves token spans. Current
+Ruby column calculation counts characters in a byte slice; the old blanket claim
+that it always reports byte columns was incorrect. Wider Unicode/invalid-byte
+scanner domains remain unaudited.
 
-Then finish remaining parser/Rule/default/collection audits and state analysis
-(Digraph/bitmap iteration/LALR/IELR), CLI/reporting and broader codegen in the
-upgrade plan. Keep native interpolation, output and collection decisions explicit.
+## Durable verification
+
+`spec/lexer_trivia_spec.cr` adds 36 specs. Before the fix these had seven failures
+and five errors; the separately bounded compiled audit timed out. The ordinary
+suite invokes its malformed-comment example in a child spec executable using
+scripts/audit/trivia_timeout.py, so a future loop fails within five seconds.
+Python 3 is required for this guard; it uses only the standard library. The child
+is killed and reaped on timeout, and diagnostics/partial output are retained.
+
+`make spec-trivia` builds probes before applying the timeout and compares 41
+complete observations against the vendored Ruby source in both grammar
+frontends: 36 lexical cases (seven malformed) and five parsed rule builders.
+It compares token kinds, semantic payloads, spans and complete diagnostics.
+The INTEGER case uses native Token::Int#value against Ruby's integer s_value;
+the native raw-string storage API is outside this feature's signoff. No rows or
+error text are filtered. Closed/malformed trivia, aliases, non-rule identifiers,
+incomplete brackets and following tokens are covered. The generated commented-LHS
+parser has identical source from both frontends and executes through both
+generated lexer backends. Scratch evidence stays under temp/lexer-trivia/.
+
+Closeout: lint (151 files), native/Logos suites (423 examples each), build,
+regex inventory (1,294 declarations / 453 tests), all existing scoped paired
+oracles, generated lexer/parameter checks and Alys. No shard allocation defect
+was demonstrated; dependency and vendor pins are unchanged.
+
+## Next area
+
+Audit [directive token boundaries](lexer-directive-boundaries.md) before the
+remaining Rule/default/collection and resolver audits in the upgrade plan.
+EOF/action-body capture retains its separate native literal/DSL boundaries.
