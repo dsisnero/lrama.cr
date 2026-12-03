@@ -3,12 +3,11 @@
 ## Where we are
 
 - **Current focus:** porting forward using existing evidence, per user direction.
-  Named destructor bindings now take priority over tag defaults in either order;
-  see [the completed resolver fix](parity/destructor-binding.md).
+  Named destructor priority and `Bitmap.any?` are implemented; see
+  [destructor binding](parity/destructor-binding.md) and [bitmap iteration](parity/bitmap-any.md).
 - **Next up:**
-  1. Port `Bitmap.any?`, preserving ascending iteration and short-circuiting
-     with the established native Set representation.
-  2. Continue Digraph and LALR/IELR state features, then runtime/codegen and
+  1. Port Digraph's explicit traversal frames for deep chains and cycles.
+  2. Continue LALR/IELR state features, then runtime/codegen and
      CLI/reporting in the upgrade plan's order. Resolver re-audit is deferred;
      retain existing evidence and native validation/diagnostic behavior.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -27,8 +26,8 @@
     names, suffixes and diagnostics agree across both frontends. Rule equality
     and resolved displays have current evidence; native default arrays remain.
     Destructor binding now gives named selectors priority over tag defaults.
-  - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
-    LALR/IELR changes require current-baseline audits.
+  - State analysis: Set bitmap divergence retained; `any?` now supports ordered,
+    short-circuit predicate iteration. Digraph and LALR/IELR changes remain next.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
     Logos lexers. C signatures remain outside the target; broader parity unaudited.
   - CLI/reporters: new warnings/IELR reporting and changed output remain unaudited.
@@ -40,18 +39,18 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 94 `ported`, 134 `partial`, six `intentional_divergence`,
-    and 1,060 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 94 `ported`, 134 `partial`, seven `intentional_divergence`,
+    and 1,059 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** this feature completes destructor binding precedence;
-  `83d3f2b` records discovery blockers; `acb0e6a` completed Rule equality/displays.
+- **Last checkpoints:** this feature implements `Bitmap.any?`; `0f513cc` completes
+  destructor binding precedence; `83d3f2b` records discovery blockers.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
   Committed specs are durable; `temp/` artifacts are disposable.
-- **Gates (2026-12-03):** `make lint` (155 files), `make test` (897 examples),
+- **Gates (2026-12-03):** `make lint` (155 files), `make test` (901 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -86,6 +85,8 @@
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
   `spec-lowering` paired oracles pass. The last includes the direct no-rules
   normalization guard, separately from the now-correct parser syntax errors.
+  Current upstream Bitmap RSpec passes nine examples; four new native specs cover
+  ordered/short-circuit iteration, truthiness, exceptions and storage preservation.
   Current upstream resolver RSpec passes 36 examples; eight native destructor
   specs cover direct selection/failure state and parsed prepare in both frontends.
   Focused current upstream lexer/parser RSpec passes 268 examples with mise
@@ -130,7 +131,8 @@
 - **Complete feature:** [Directive boundaries](parity/lexer-directive-boundaries.md).
 - **Complete feature:** [Rule value/display contracts](parity/rule-values.md).
 - **Complete feature:** [Destructor binding precedence](parity/destructor-binding.md).
-- **Active next area:** state analysis, starting with `Bitmap.any?`; see
+- **Complete feature:** [Bitmap predicate iteration](parity/bitmap-any.md).
+- **Active next area:** state analysis, starting with iterative Digraph; see
   [the upgrade order](parity/upstream-upgrade.md#ordered-subsequent-areas).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),

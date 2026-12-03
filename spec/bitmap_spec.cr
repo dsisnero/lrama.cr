@@ -61,4 +61,41 @@ describe Lrama::Bitmap do
     Lrama::Bitmap.to_bool_array(Set{0}, 0).should eq([] of Bool)
     expect_raises(ArgumentError) { Lrama::Bitmap.to_bool_array(Set{0}, -1) }
   end
+
+  # Current upstream bitmap_spec.rb .any? cases, using native bitmap storage.
+  it "returns false without yielding for an empty bitmap" do
+    Lrama::Bitmap.any?(Lrama::Bitmap.from_array([] of Int32)) { raise "unexpected bit" }.should be_false
+  end
+
+  it "stops at the first matching bit across integer word boundaries" do
+    visited = [] of Int32
+    bitmap = Lrama::Bitmap.from_array([130, 64, 0])
+    result = Lrama::Bitmap.any?(bitmap) do |index|
+      visited << index
+      index == 64
+    end
+    result.should be_true
+    visited.should eq([0, 64])
+    bitmap.to_a.should eq([130, 64, 0])
+  end
+
+  it "returns false after testing every set bit when none match" do
+    visited = [] of Int32
+    result = Lrama::Bitmap.any?(Lrama::Bitmap.from_array([130, 0])) do |index|
+      visited << index
+      index == 129
+    end
+    result.should be_false
+    visited.should eq([0, 130])
+  end
+
+  it "preserves truthy block results and propagates exceptions" do
+    bitmap = Lrama::Bitmap.from_array([4, 6])
+    Lrama::Bitmap.any?(bitmap) { 0 }.should be_true
+    Lrama::Bitmap.any?(bitmap) { nil }.should be_false
+    expect_raises(Exception, "predicate failed") do
+      Lrama::Bitmap.any?(bitmap) { raise "predicate failed" }
+    end
+    Lrama::Bitmap.to_array(bitmap).should eq([4, 6])
+  end
 end

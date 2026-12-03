@@ -74,8 +74,11 @@ behavior. `to_array` returns ascending positions in a fresh array without
 mutating set storage. Boolean conversion returns exactly the requested size,
 ignores higher positions, and rejects negative sizes with `ArgumentError`.
 
-The four examples in pinned upstream `lrama/spec/lrama/bitmap_spec.rb` are
-covered by `spec/bitmap_spec.cr`, with integer bitsets expressed as native sets.
+The current upstream conversion and `any?` cases are covered by
+`spec/bitmap_spec.cr`, with integer bitsets expressed as native sets. `any?`
+visits positions in ascending order and stops at the first truthy predicate
+result; empty sets do not yield. It preserves the input Set and propagates
+predicate exceptions. Raw integer bitmaps remain outside the native API.
 Additional cases cover negatives, duplicates, positions above one machine word,
 set algebra, bounds, and mutation isolation.
 

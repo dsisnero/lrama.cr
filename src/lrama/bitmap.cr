@@ -24,6 +24,11 @@ module Lrama
       bitmap.to_a.sort!
     end
 
+    # Visit positions in ascending order and stop at the first truthy result.
+    def self.any?(bitmap : Bitmap, & : Int32 ->) : Bool
+      to_array(bitmap).any? { |position| yield position }
+    end
+
     def self.to_bool_array(bitmap : Bitmap, size : Int32) : Array(Bool)
       Array.new(size) { |index| bitmap.includes?(index) }
     end
