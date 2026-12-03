@@ -153,10 +153,12 @@ pin; this vendor transition does not update Crystal dependencies.
 
 ## Separate tooling limitation
 
-Cached Chiasmus v0.3.4 still emits zero Ruby definition facts despite scanning 182
-files. Native discovery drops 195 `interface` declarations from its curated kind
-set. Reconciliation and zero-item completion output remain unusable. Retain regex
-vocabulary and ID scope; parser migration is a separately reviewed task.
+The [2026-12-03 discovery recheck](chiasmus-discovery.md) confirms Chiasmus v0.3.4
+still emits zero Ruby definition facts despite scanning 182 files. The installed
+skill now retains all 195 native `interface` declarations; that filtering defect
+is resolved. Native discovery still emits no RSpec `test` rows. Reconciliation
+and zero-item completion output remain unusable. Retain regex vocabulary and ID
+scope; parser migration is a separately reviewed task.
 
 The first concurrent native gate batch also hit a missing Crystal ECR `macro_run`
 cache artifact during generated-lexer compilation. Repeating `make spec-logos`

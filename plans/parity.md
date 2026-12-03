@@ -101,9 +101,12 @@
   unterminated trivia and commented rule lookahead now match the pinned source.
   The empty-rule-section gap is resolved; its intake snapshots remain linked
   from the completed declaration guide.
-- **Separate tooling limitations:** cached Chiasmus v0.3.4 emits zero Ruby
-  definition facts across 182 files; native discovery drops 195 `interface` rows.
-  Empty maps/zero-item completion are unusable signoff evidence. Retain regex.
+- **Separate tooling limitations (rechecked 2026-12-03):** online resolution still
+  selects Chiasmus v0.3.4. Strict Tree-sitter discovery works and the installed
+  skill now retains Ruby `interface` rows, but emits no RSpec `test` rows;
+  Ruby facts still contain zero definitions across 182 files. Retain regex.
+  See the [completed discovery check](parity/chiasmus-discovery.md) for counts,
+  reproduction commands and migration blockers.
 
 ## Current work and evidence
 
