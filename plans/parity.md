@@ -2,13 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** escaped aliases, member-path tags and typed action refs
-  agree with Ruby in both grammar frontends; a generated escaped-alias parser
-  executes successfully. See [current evidence](parity/lexer-strings-tags.md).
+- **Current focus:** action refs now exclude quoted/comment text, preserve
+  explicit native interpolation/hash comments and use character-based splices.
+  See [the completed reference feature](parity/action-reference-quoting.md).
 - **Next up:**
-  1. Implement [action reference quoting/comments](parity/action-reference-quoting.md):
-     exclude ordinary quoted/comment text while preserving explicit native Crystal
-     interpolation, with source and generated-program evidence kept distinct.
+  1. Implement [action-body literal/comment lexing](parity/action-body-lexing.md):
+     protect escaped literal and comment delimiters during body capture, then
+     verify spans and generated execution before reference binding.
   2. Finish scoped parser/resolver audits, then state analysis, runtime/codegen and
      CLI/reporting in the upgrade plan's order.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -21,7 +21,8 @@
     Ordered declarations retain source nodes; terminal redeclarations have current
     evidence. Character/code allocation agrees in the native numeric domain; wider
     integer domains, mutable arrays and Root projections remain partial. Escaped
-    aliases/tag paths now have current evidence; action quote/comment scanning is next.
+    aliases/tag paths and reference quote/comment exclusions have current evidence;
+    earlier action-body literal/comment capture is next.
   - State analysis: Set bitmap divergence retained; new `any?`, Digraph, and
     LALR/IELR changes require current-baseline audits.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
@@ -35,19 +36,22 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 90 `ported`, 123 `partial`, six `intentional_divergence`,
-    and 1,075 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 90 `ported`, 126 `partial`, six `intentional_divergence`,
+    and 1,072 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `78c96ad` completed plural generated params after
-  `27dc4e4` precedence normalization. The strings/tags feature commit follows.
-  [Action reference quoting](parity/action-reference-quoting.md) is the active next guide;
+- **Last checkpoints:** `777a6b9` completed aliases/tags after `78c96ad`
+  generated params. The action-reference quoting feature commit follows.
+  [Action-body lexing](parity/action-body-lexing.md) is the active next guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
-- **Gates (2026-12-02):** `make lint` (148 files), `make test` (303 examples),
+- **Gates (2026-12-02):** `make lint` (149 files), `make test` (339 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-quoting` compares 25 full shared observations in both frontends,
+  asserts twelve native extension selections separately and executes generated
+  nested/escaped/Unicode interpolation programs with both generated lexers.
   The `spec-strings` integration compares 61 complete observations with Ruby in
   both grammar frontends and executes a generated escaped-alias parser.
   The `spec-params` integration compares five raw parameter-list observations
@@ -63,7 +67,7 @@
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
   `spec-lowering` paired oracles pass. The last includes the direct no-rules
   normalization guard, separately from the now-correct parser syntax errors.
-  Focused current upstream lexer/UserCode/parser RSpec passes 273 examples with mise
+  Focused current upstream UserCode/lexer/Code RSpec passes 132 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
   Reference tests were unchanged. Probe format/lint pass.
 - **Known differences:** automatic token codes beyond Int32 raise a checked
@@ -71,8 +75,8 @@
   numeric domains and Root code/hook projections. Generated params now preserve
   all blocks; native name/type syntax differs from C signatures. Raw Rule
   defaults, collection freezing and broader resolver/state behavior remain partial
-  or unaudited. Plain quoted/line-comment reference exclusion is pending; native
-  Crystal interpolation must remain supported. The empty-rule-section gap is resolved;
+  or unaudited. Reference literal/comment exclusion is complete at its scoped
+  boundary; earlier action-body delimiter protection remains partial. The empty-rule-section gap is resolved;
   its intake snapshots remain linked from the completed declaration guide.
 - **Separate tooling limitations:** cached Chiasmus v0.3.4 emits zero Ruby
   definition facts across 182 files; native discovery drops 195 `interface` rows.
@@ -92,7 +96,8 @@
 - **Complete feature:** [Precedence normalization](parity/precedence-normalization.md).
 - **Complete feature:** [Plural generated params](parity/generator-params.md).
 - **Complete feature:** [Quoted aliases/tags](parity/lexer-strings-tags.md).
-- **Active next area:** [Action refs/quoting](parity/action-reference-quoting.md).
+- **Complete feature:** [Action refs/quoting](parity/action-reference-quoting.md).
+- **Active next area:** [Action-body lexing](parity/action-body-lexing.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
   [retired IDs](parity/upstream-6e5d75d/retired-ids.tsv).

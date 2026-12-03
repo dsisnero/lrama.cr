@@ -99,3 +99,10 @@ in both grammar frontends, then generates, compiles and executes an escaped-alia
 parser. It covers raw strings, tag paths and typed refs; broader action literal/
 line-comment exclusion remains separate work. Reports stay in
 `temp/lexer-strings-tags/`.
+
+`make spec-quoting` compares 25 quote/comment/reference, multibyte translation
+and nested-body observations with Ruby in both frontends. Twelve native-only
+Crystal interpolation/hash-comment cases are asserted separately. Generated
+programs execute literal/escaped/nested interpolation and Unicode through both
+generated lexers. Reports stay in `temp/action-reference-quoting/`. Earlier
+action-body delimiter protection remains the next separate feature.

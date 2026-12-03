@@ -168,9 +168,8 @@ module Lrama
         start = ref.first_column
         finish = ref.last_column
         replacement = reference_to_crystal(rule, ref)
-        head = start > 0 ? (code.byte_slice(0, start) || "") : ""
-        tail_len = code.bytesize - finish
-        tail = tail_len > 0 ? (code.byte_slice(finish, tail_len) || "") : ""
+        head = start > 0 ? (code[0, start]? || "") : ""
+        tail = code[finish..]? || ""
         "#{head}#{replacement}#{tail}"
       end
 
@@ -178,9 +177,8 @@ module Lrama
         start = ref.first_column
         finish = ref.last_column
         replacement = error_token_reference_to_crystal(ref)
-        head = start > 0 ? (code.byte_slice(0, start) || "") : ""
-        tail_len = code.bytesize - finish
-        tail = tail_len > 0 ? (code.byte_slice(finish, tail_len) || "") : ""
+        head = start > 0 ? (code[0, start]? || "") : ""
+        tail = code[finish..]? || ""
         "#{head}#{replacement}#{tail}"
       end
 

@@ -44,22 +44,59 @@ module Lrama
         private def build_references
           scanner = StringScanner.new(s_value)
           references = [] of Grammar::Reference
+          scan_reference_code(scanner, references)
+          references
+        end
 
+        private def scan_reference_code(scanner : StringScanner, references : Array(Grammar::Reference), interpolation : Bool = false)
+          depth = 1
           until scanner.eos?
             if reference = scan_reference(scanner)
               references << reference
-              next
+            elsif skip_reference_comment(scanner)
+              # Comments cannot contribute references or interpolation braces.
+            elsif scanner.skip('"')
+              scan_quoted_references(scanner, '"', references)
+            elsif scanner.skip('\'')
+              scan_quoted_references(scanner, '\'', references)
+            elsif interpolation && scanner.skip('{')
+              depth += 1
+            elsif interpolation && scanner.skip('}')
+              depth -= 1
+              return if depth == 0
+            else
+              scanner.skip(1)
             end
-
-            if scanner.scan(/\/\*/)
-              scanner.scan_until(/\*\//)
-              next
-            end
-
-            scanner.scan(/./m)
           end
+        end
 
-          references
+        private def skip_reference_comment(scanner : StringScanner) : Bool
+          if scanner.skip("/*")
+            scanner.skip_until("*/") || scanner.terminate
+            return true
+          end
+          return true if scanner.skip(/\/\/(?:\\\r?\n|[^\n])*/)
+          # Native Crystal actions also use hash comments. Interpolation markers
+          # are handled inside double-quoted text before entering this scanner.
+          if scanner.skip('#')
+            scanner.skip_until('\n') || scanner.terminate
+            return true
+          end
+          false
+        end
+
+        private def scan_quoted_references(scanner : StringScanner, quote : ::Char, references : Array(Grammar::Reference))
+          until scanner.eos?
+            if scanner.skip('\\')
+              scanner.skip(1)
+            elsif scanner.skip(quote)
+              return
+            elsif quote == '"' && scanner.skip(%q(#{))
+              scan_reference_code(scanner, references, interpolation: true)
+            else
+              scanner.skip(1)
+            end
+          end
         end
 
         private def scan_reference(scanner : StringScanner)

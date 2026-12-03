@@ -42,9 +42,8 @@ module Lrama
         finish = ref.last_column
         replacement = reference_to_c(ref)
 
-        head = start > 0 ? (code.byte_slice(0, start) || "") : ""
-        tail_len = code.bytesize - finish
-        tail = tail_len > 0 ? (code.byte_slice(finish, tail_len) || "") : ""
+        head = start > 0 ? (code[0, start]? || "") : ""
+        tail = code[finish..]? || ""
 
         "#{head}#{replacement}#{tail}"
       end

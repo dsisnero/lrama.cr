@@ -1,0 +1,5 @@
+literal $99 @99 $:99
+escaped=#{literal $99}
+unicode=é7
+nested=8
+status=0

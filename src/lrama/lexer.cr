@@ -144,7 +144,7 @@ module Lrama
         if end_sym == "}" && nested == 0 && @scanner.check(/}/)
           return {:C_DECLARATION, Token::UserCode.new(io.to_s, location: location)}
         end
-        if end_sym && @scanner.check(/#{Regex.escape(end_sym)}/)
+        if end_sym && end_sym != "}" && @scanner.check(/#{Regex.escape(end_sym)}/)
           return {:C_DECLARATION, Token::UserCode.new(io.to_s, location: location)}
         end
         nested = scan_c_code_chunk(io, end_sym, nested)

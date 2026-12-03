@@ -12,7 +12,7 @@ module Lrama
           when ref.type == :dollar && ref.name == "$"
             tag = ref.ex_tag || lhs.tag
             raise_tag_not_found_error(ref) unless tag
-            "(yyval.#{tag.member})"
+            "(yyval.#{tag.as(Lexer::Token::Tag).member})"
           when ref.type == :at && ref.name == "$"
             "(yyloc)"
           when ref.type == :index && ref.name == "$"
@@ -22,7 +22,7 @@ module Lrama
             i = -position_in_rhs + index
             tag = ref.ex_tag || rhs[index - 1].tag
             raise_tag_not_found_error(ref) unless tag
-            "(yyvsp[#{i}].#{tag.member})"
+            "(yyvsp[#{i}].#{tag.as(Lexer::Token::Tag).member})"
           when ref.type == :at
             index = ref.index || raise "Reference index missing. #{ref}"
             i = -position_in_rhs + index

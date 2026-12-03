@@ -63,9 +63,9 @@ Ruby arbitrary-object/numeric domains and C code-generation semantics remain
 partial. Tags in action references retain native located-token projections.
 
 Source UserCode also excludes references inside ordinary quoted literals and
-line comments. Native scanning still counts them, while existing native Crystal
-interpolation intentionally needs references inside interpolation expressions.
+line comments. The completed action-reference feature now excludes them, while native Crystal
+interpolation retains references inside interpolation expressions.
 The direct reference corpus above characterizes unquoted typed references and
-block comments; it does not sign off literal/comment exclusion. The next
-[action reference quoting](action-reference-quoting.md) feature must distinguish
-those cases and preserve the generated-param fixtures' interpolation behavior.
+block comments; it does not itself sign off literal/comment exclusion. The completed
+[action reference quoting](action-reference-quoting.md) feature records that
+boundary and preserves the generated-param fixtures' interpolation behavior.
