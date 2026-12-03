@@ -33,9 +33,9 @@ into a feature commit.
 ## 3. Check the baseline
 
 ```bash
+make inventory-preflight
 make lint
 make test
-make inventory-preflight
 PORT_PARSER=regex make inventory
 ```
 
@@ -114,6 +114,7 @@ fixture behavior. The first unisolated run hit a global minimum-message-length
 hook; the isolated full suite passes without changing tests. After a future
 vendor bump, rerun `bundle install` in `lrama/` when its Gemfile changes.
 
-For this transition, read [the upgrade plan](../plans/parity/upstream-upgrade.md).
-The old ledger/probes are archived; current native optional Precedence metadata
-and token-based action APIs are known differences, not current upstream contracts.
+For transition evidence, use [the upgrade plan](../plans/parity/upstream-upgrade.md)
+only when needed. The old ledger/probes are archived. Current contracts and
+remaining native differences live in the parity plan and active feature guide;
+historical optional-Precedence/token-action intake is not the current baseline.

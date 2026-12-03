@@ -3,6 +3,26 @@
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Resume AGENTS.md gates before beginning a separate atomic feature.
 
+## Start here after reset
+
+1. Read plans/parity.md → Where we are, inspect git status/log, then run
+   `make inventory-preflight`, `make lint`, `make test`, `make inventory`.
+   Compare with the recorded baseline; no dependency/vendor update is needed.
+2. Read only the two resolver implementations, spec/grammar_symbols_spec.cr,
+   and the nearest source specs. Keep completed feature pages closed unless a
+   specific regression needs their evidence.
+3. Build a durable paired fixture/probe and failing native specs for these
+   first cases: same Id lookup retains Symbol identity; string-name versus alias
+   lookup; absent optional/bang lookup with and without a location; lookup after
+   adding a term/nonterminal to an already warmed symbols cache. Extend to the
+   ordered validation cases below once that foundation is reproducible.
+
+No resolver fix or new failing runtime reproduction has been established yet.
+Do not delete validate_symbols! based on inspection alone. Preserve the source
+pin, regex IDs, shard.override.yml and current native Rule/default/hash decisions.
+The preceding feature is committed and pushed as acb0e6a; there is no unfinished
+implementation to recover from temp/ or chat history.
+
 ## Source-backed intake
 
 Terminal redeclaration, identity/location and character/code allocation already

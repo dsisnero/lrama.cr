@@ -44,10 +44,13 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `ab40519` completed directive boundaries after
-  `2e0d8f8` bounded trivia. The Rule value/display feature commit follows.
+- **Last checkpoints:** `acb0e6a` completed Rule equality/displays; `ab40519`
+  completed directive boundaries; `2e0d8f8` completed bounded trivia.
   [Resolver lookup/validation](parity/resolver-lookup-validation.md) is the active next guide;
   [the upgrade plan](parity/upstream-upgrade.md) owns subsequent area order.
+  No implementation is pending locally. The resolver feature has only inspected
+  intake: start with paired characterization tests, not an assumed fix. Committed
+  fixtures/probes are durable; `temp/` logs and executables are disposable.
 - **Gates (2026-12-03):** `make lint` (154 files), `make test` (889 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
@@ -92,8 +95,9 @@
   all blocks; native name/type syntax differs from C signatures. Native Rule
   default arrays and unresolved-LHS displays are explicit extensions; its Hash
   follows Crystal value equality. Collection freezing, remaining Rule queries
-  and broader resolver/state behavior remain partial or unaudited. Reference literal/comment exclusion is complete at its scoped
-  boundary; fixed-mode action-body protection now has paired evidence. Top-level
+  and broader resolver/state behavior remain partial or unaudited. Reference
+  literal/comment exclusion is complete at its scoped boundary; fixed-mode
+  action-body protection now has paired evidence. Top-level
   unterminated trivia and commented rule lookahead now match the pinned source.
   The empty-rule-section gap is resolved; its intake snapshots remain linked
   from the completed declaration guide.
