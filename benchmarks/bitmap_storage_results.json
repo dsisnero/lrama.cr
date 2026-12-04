@@ -1,0 +1,491 @@
+{
+  "baseline_ref": "f8107e9",
+  "platform": "Darwin arm64",
+  "compiler": "Crystal 1.22.3 (2026-11-13)\n\nLLVM: 23.1.7\nDefault target: aarch64-apple-darwin27.0.0",
+  "workers": 1,
+  "runs": {
+    "set": [
+      {
+        "label": "set",
+        "scenario": "dense1024",
+        "run": 0,
+        "count": 1000,
+        "milliseconds": 11.196875,
+        "allocated_bytes": 24944720,
+        "checksum": 1024000
+      },
+      {
+        "label": "set",
+        "scenario": "dense1024",
+        "run": 1,
+        "count": 1000,
+        "milliseconds": 8.627375,
+        "allocated_bytes": 24935328,
+        "checksum": 1024000
+      },
+      {
+        "label": "set",
+        "scenario": "dense1024",
+        "run": 2,
+        "count": 1000,
+        "milliseconds": 7.731583,
+        "allocated_bytes": 24936272,
+        "checksum": 1024000
+      },
+      {
+        "label": "set",
+        "scenario": "dense1024",
+        "run": 3,
+        "count": 1000,
+        "milliseconds": 7.593791,
+        "allocated_bytes": 24937056,
+        "checksum": 1024000
+      },
+      {
+        "label": "set",
+        "scenario": "sparse1024",
+        "run": 0,
+        "count": 1000,
+        "milliseconds": 0.041667,
+        "allocated_bytes": 198992,
+        "checksum": 5000
+      },
+      {
+        "label": "set",
+        "scenario": "sparse1024",
+        "run": 1,
+        "count": 1000,
+        "milliseconds": 0.041542,
+        "allocated_bytes": 202048,
+        "checksum": 5000
+      },
+      {
+        "label": "set",
+        "scenario": "sparse1024",
+        "run": 2,
+        "count": 1000,
+        "milliseconds": 0.040041,
+        "allocated_bytes": 202976,
+        "checksum": 5000
+      },
+      {
+        "label": "set",
+        "scenario": "sparse1024",
+        "run": 3,
+        "count": 1000,
+        "milliseconds": 0.040292,
+        "allocated_bytes": 200496,
+        "checksum": 5000
+      },
+      {
+        "label": "set",
+        "scenario": "singleton100000",
+        "run": 0,
+        "count": 1000,
+        "milliseconds": 0.012458,
+        "allocated_bytes": 117552,
+        "checksum": 1000
+      },
+      {
+        "label": "set",
+        "scenario": "singleton100000",
+        "run": 1,
+        "count": 1000,
+        "milliseconds": 0.012291,
+        "allocated_bytes": 117248,
+        "checksum": 1000
+      },
+      {
+        "label": "set",
+        "scenario": "singleton100000",
+        "run": 2,
+        "count": 1000,
+        "milliseconds": 0.011542,
+        "allocated_bytes": 119904,
+        "checksum": 1000
+      },
+      {
+        "label": "set",
+        "scenario": "singleton100000",
+        "run": 3,
+        "count": 1000,
+        "milliseconds": 0.01225,
+        "allocated_bytes": 120416,
+        "checksum": 1000
+      },
+      {
+        "label": "set",
+        "scenario": "samples/json.y",
+        "run": 0,
+        "iterations": 50,
+        "milliseconds": 3.223284999999999,
+        "allocated_bytes": 10464272,
+        "states": 30,
+        "fingerprint": "c8b17f58315f9cde780de87158ffa21438a5e04884cbea46e7e8d7395b5b06cc"
+      },
+      {
+        "label": "set",
+        "scenario": "samples/json.y",
+        "run": 1,
+        "iterations": 50,
+        "milliseconds": 2.5768359999999992,
+        "allocated_bytes": 10488416,
+        "states": 30,
+        "fingerprint": "c8b17f58315f9cde780de87158ffa21438a5e04884cbea46e7e8d7395b5b06cc"
+      },
+      {
+        "label": "set",
+        "scenario": "samples/json.y",
+        "run": 2,
+        "iterations": 50,
+        "milliseconds": 2.5216200000000004,
+        "allocated_bytes": 10502688,
+        "states": 30,
+        "fingerprint": "c8b17f58315f9cde780de87158ffa21438a5e04884cbea46e7e8d7395b5b06cc"
+      },
+      {
+        "label": "set",
+        "scenario": "samples/json.y",
+        "run": 3,
+        "iterations": 50,
+        "milliseconds": 2.5185020000000002,
+        "allocated_bytes": 10477264,
+        "states": 30,
+        "fingerprint": "c8b17f58315f9cde780de87158ffa21438a5e04884cbea46e7e8d7395b5b06cc"
+      },
+      {
+        "label": "set",
+        "scenario": "samples/sql.y",
+        "run": 0,
+        "iterations": 50,
+        "milliseconds": 22.856123999999998,
+        "allocated_bytes": 33758000,
+        "states": 86,
+        "fingerprint": "057ff00a2addb7ef984e2af0b883295da89cdf4259a72908808a2077e63226c3"
+      },
+      {
+        "label": "set",
+        "scenario": "samples/sql.y",
+        "run": 1,
+        "iterations": 50,
+        "milliseconds": 21.986663999999998,
+        "allocated_bytes": 33603488,
+        "states": 86,
+        "fingerprint": "057ff00a2addb7ef984e2af0b883295da89cdf4259a72908808a2077e63226c3"
+      },
+      {
+        "label": "set",
+        "scenario": "samples/sql.y",
+        "run": 2,
+        "iterations": 50,
+        "milliseconds": 22.214291999999997,
+        "allocated_bytes": 33546080,
+        "states": 86,
+        "fingerprint": "057ff00a2addb7ef984e2af0b883295da89cdf4259a72908808a2077e63226c3"
+      },
+      {
+        "label": "set",
+        "scenario": "samples/sql.y",
+        "run": 3,
+        "iterations": 50,
+        "milliseconds": 22.682043999999998,
+        "allocated_bytes": 33610272,
+        "states": 86,
+        "fingerprint": "057ff00a2addb7ef984e2af0b883295da89cdf4259a72908808a2077e63226c3"
+      },
+      {
+        "label": "set",
+        "scenario": "lrama/spec/fixtures/integration/ielr.y",
+        "run": 0,
+        "iterations": 50,
+        "milliseconds": 2.776499,
+        "allocated_bytes": 10027840,
+        "states": 22,
+        "fingerprint": "0efcf0f62ca83a7f76c6b03ed9425118cfcafeb5f05e39a5cce546d3accfd64a"
+      },
+      {
+        "label": "set",
+        "scenario": "lrama/spec/fixtures/integration/ielr.y",
+        "run": 1,
+        "iterations": 50,
+        "milliseconds": 2.454998,
+        "allocated_bytes": 10127088,
+        "states": 22,
+        "fingerprint": "0efcf0f62ca83a7f76c6b03ed9425118cfcafeb5f05e39a5cce546d3accfd64a"
+      },
+      {
+        "label": "set",
+        "scenario": "lrama/spec/fixtures/integration/ielr.y",
+        "run": 2,
+        "iterations": 50,
+        "milliseconds": 2.404042,
+        "allocated_bytes": 10124352,
+        "states": 22,
+        "fingerprint": "0efcf0f62ca83a7f76c6b03ed9425118cfcafeb5f05e39a5cce546d3accfd64a"
+      },
+      {
+        "label": "set",
+        "scenario": "lrama/spec/fixtures/integration/ielr.y",
+        "run": 3,
+        "iterations": 50,
+        "milliseconds": 2.354328000000001,
+        "allocated_bytes": 10116896,
+        "states": 22,
+        "fingerprint": "0efcf0f62ca83a7f76c6b03ed9425118cfcafeb5f05e39a5cce546d3accfd64a"
+      }
+    ],
+    "packed": [
+      {
+        "label": "packed",
+        "scenario": "dense1024",
+        "run": 0,
+        "count": 1000,
+        "milliseconds": 3.838916,
+        "allocated_bytes": 217744,
+        "checksum": 1024000
+      },
+      {
+        "label": "packed",
+        "scenario": "dense1024",
+        "run": 1,
+        "count": 1000,
+        "milliseconds": 3.467334,
+        "allocated_bytes": 212960,
+        "checksum": 1024000
+      },
+      {
+        "label": "packed",
+        "scenario": "dense1024",
+        "run": 2,
+        "count": 1000,
+        "milliseconds": 3.19025,
+        "allocated_bytes": 216224,
+        "checksum": 1024000
+      },
+      {
+        "label": "packed",
+        "scenario": "dense1024",
+        "run": 3,
+        "count": 1000,
+        "milliseconds": 3.110208,
+        "allocated_bytes": 216224,
+        "checksum": 1024000
+      },
+      {
+        "label": "packed",
+        "scenario": "sparse1024",
+        "run": 0,
+        "count": 1000,
+        "milliseconds": 0.02975,
+        "allocated_bytes": 216224,
+        "checksum": 5000
+      },
+      {
+        "label": "packed",
+        "scenario": "sparse1024",
+        "run": 1,
+        "count": 1000,
+        "milliseconds": 0.029625,
+        "allocated_bytes": 216224,
+        "checksum": 5000
+      },
+      {
+        "label": "packed",
+        "scenario": "sparse1024",
+        "run": 2,
+        "count": 1000,
+        "milliseconds": 0.029583,
+        "allocated_bytes": 216272,
+        "checksum": 5000
+      },
+      {
+        "label": "packed",
+        "scenario": "sparse1024",
+        "run": 3,
+        "count": 1000,
+        "milliseconds": 0.029666,
+        "allocated_bytes": 215248,
+        "checksum": 5000
+      },
+      {
+        "label": "packed",
+        "scenario": "singleton100000",
+        "run": 0,
+        "count": 1000,
+        "milliseconds": 2.435584,
+        "allocated_bytes": 12588144,
+        "checksum": 1000
+      },
+      {
+        "label": "packed",
+        "scenario": "singleton100000",
+        "run": 1,
+        "count": 1000,
+        "milliseconds": 0.577125,
+        "allocated_bytes": 12580016,
+        "checksum": 1000
+      },
+      {
+        "label": "packed",
+        "scenario": "singleton100000",
+        "run": 2,
+        "count": 1000,
+        "milliseconds": 0.442333,
+        "allocated_bytes": 12584080,
+        "checksum": 1000
+      },
+      {
+        "label": "packed",
+        "scenario": "singleton100000",
+        "run": 3,
+        "count": 1000,
+        "milliseconds": 0.490917,
+        "allocated_bytes": 12584080,
+        "checksum": 1000
+      },
+      {
+        "label": "packed",
+        "scenario": "samples/json.y",
+        "run": 0,
+        "iterations": 50,
+        "milliseconds": 3.637463000000001,
+        "allocated_bytes": 10189840,
+        "states": 30,
+        "fingerprint": "c8b17f58315f9cde780de87158ffa21438a5e04884cbea46e7e8d7395b5b06cc"
+      },
+      {
+        "label": "packed",
+        "scenario": "samples/json.y",
+        "run": 1,
+        "iterations": 50,
+        "milliseconds": 2.613705,
+        "allocated_bytes": 10137424,
+        "states": 30,
+        "fingerprint": "c8b17f58315f9cde780de87158ffa21438a5e04884cbea46e7e8d7395b5b06cc"
+      },
+      {
+        "label": "packed",
+        "scenario": "samples/json.y",
+        "run": 2,
+        "iterations": 50,
+        "milliseconds": 2.6915020000000007,
+        "allocated_bytes": 10142256,
+        "states": 30,
+        "fingerprint": "c8b17f58315f9cde780de87158ffa21438a5e04884cbea46e7e8d7395b5b06cc"
+      },
+      {
+        "label": "packed",
+        "scenario": "samples/json.y",
+        "run": 3,
+        "iterations": 50,
+        "milliseconds": 2.583506999999999,
+        "allocated_bytes": 10128016,
+        "states": 30,
+        "fingerprint": "c8b17f58315f9cde780de87158ffa21438a5e04884cbea46e7e8d7395b5b06cc"
+      },
+      {
+        "label": "packed",
+        "scenario": "samples/sql.y",
+        "run": 0,
+        "iterations": 50,
+        "milliseconds": 22.202749000000004,
+        "allocated_bytes": 32374736,
+        "states": 86,
+        "fingerprint": "057ff00a2addb7ef984e2af0b883295da89cdf4259a72908808a2077e63226c3"
+      },
+      {
+        "label": "packed",
+        "scenario": "samples/sql.y",
+        "run": 1,
+        "iterations": 50,
+        "milliseconds": 21.907958999999998,
+        "allocated_bytes": 32235216,
+        "states": 86,
+        "fingerprint": "057ff00a2addb7ef984e2af0b883295da89cdf4259a72908808a2077e63226c3"
+      },
+      {
+        "label": "packed",
+        "scenario": "samples/sql.y",
+        "run": 2,
+        "iterations": 50,
+        "milliseconds": 23.461996999999997,
+        "allocated_bytes": 32135872,
+        "states": 86,
+        "fingerprint": "057ff00a2addb7ef984e2af0b883295da89cdf4259a72908808a2077e63226c3"
+      },
+      {
+        "label": "packed",
+        "scenario": "samples/sql.y",
+        "run": 3,
+        "iterations": 50,
+        "milliseconds": 24.698624999999996,
+        "allocated_bytes": 32190784,
+        "states": 86,
+        "fingerprint": "057ff00a2addb7ef984e2af0b883295da89cdf4259a72908808a2077e63226c3"
+      },
+      {
+        "label": "packed",
+        "scenario": "lrama/spec/fixtures/integration/ielr.y",
+        "run": 0,
+        "iterations": 50,
+        "milliseconds": 3.032619,
+        "allocated_bytes": 10045680,
+        "states": 22,
+        "fingerprint": "0efcf0f62ca83a7f76c6b03ed9425118cfcafeb5f05e39a5cce546d3accfd64a"
+      },
+      {
+        "label": "packed",
+        "scenario": "lrama/spec/fixtures/integration/ielr.y",
+        "run": 1,
+        "iterations": 50,
+        "milliseconds": 2.5582489999999996,
+        "allocated_bytes": 10065536,
+        "states": 22,
+        "fingerprint": "0efcf0f62ca83a7f76c6b03ed9425118cfcafeb5f05e39a5cce546d3accfd64a"
+      },
+      {
+        "label": "packed",
+        "scenario": "lrama/spec/fixtures/integration/ielr.y",
+        "run": 2,
+        "iterations": 50,
+        "milliseconds": 2.531079,
+        "allocated_bytes": 10062144,
+        "states": 22,
+        "fingerprint": "0efcf0f62ca83a7f76c6b03ed9425118cfcafeb5f05e39a5cce546d3accfd64a"
+      },
+      {
+        "label": "packed",
+        "scenario": "lrama/spec/fixtures/integration/ielr.y",
+        "run": 3,
+        "iterations": 50,
+        "milliseconds": 4.305042,
+        "allocated_bytes": 10163072,
+        "states": 22,
+        "fingerprint": "0efcf0f62ca83a7f76c6b03ed9425118cfcafeb5f05e39a5cce546d3accfd64a"
+      }
+    ]
+  },
+  "retained_storage": [
+    {
+      "scenario": "dense1024",
+      "members": 1024,
+      "set_bytes": 12384,
+      "packed_bytes": 208,
+      "bit_array_buffer_bytes": 144
+    },
+    {
+      "scenario": "sparse1024",
+      "members": 5,
+      "set_bytes": 144,
+      "packed_bytes": 208,
+      "bit_array_buffer_bytes": 144
+    },
+    {
+      "scenario": "singleton100000",
+      "members": 1,
+      "set_bytes": 112,
+      "packed_bytes": 12576,
+      "bit_array_buffer_bytes": 12512
+    }
+  ]
+}

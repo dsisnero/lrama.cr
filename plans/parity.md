@@ -3,9 +3,9 @@
 ## Where we are
 
 - **Current focus:** porting forward using existing evidence, per user direction.
-  Named destructor priority, `Bitmap.any?` and iterative Digraph are implemented.
-  See [destructor binding](parity/destructor-binding.md),
-  [bitmap iteration](parity/bitmap-any.md) and [Digraph](parity/digraph-iterative.md).
+  Bitmap storage now uses packed words with set/clear/test operations;
+  [implementation and compatibility](parity/packed-bitmaps.md) and
+  [memory/allocation measurements](../benchmarks/bitmap_storage.md) are complete.
 - **Next up:**
   1. Continue LALR/IELR state features from the existing upgrade evidence; retain
      the native engine and port changed behavior with upstream specs.
@@ -28,8 +28,9 @@
     names, suffixes and diagnostics agree across both frontends. Rule equality
     and resolved displays have current evidence; native default arrays remain.
     Destructor binding now gives named selectors priority over tag defaults.
-  - State analysis: Set bitmap divergence retained; `any?` now supports ordered,
-    short-circuit predicate iteration. Digraph now uses explicit traversal frames
+  - State analysis: packed bitmap objects replace Sets; dense storage improves
+    with explicit sparse-memory/timing tradeoffs. Predicate iteration, content
+    hashing and state lookaheads are preserved. Digraph uses explicit frames
     and handles a 100,000-node chain; LALR/IELR changes remain next.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
     Logos lexers. C signatures remain outside the target; broader parity unaudited.
@@ -47,13 +48,13 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** this feature ports iterative Digraph; `7c53870` implements
-  `Bitmap.any?`; `0f513cc` completes destructor binding precedence.
+- **Last checkpoints:** this feature migrates packed bitmap storage; `f8107e9`
+  ports iterative Digraph and is the measured Set baseline; `7c53870` adds `any?`.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
   Committed specs are durable; `temp/` artifacts are disposable.
-- **Gates (2026-12-03):** `make lint` (156 files), `make test` (907 examples),
+- **Gates (2026-12-03):** `make lint` (157 files), `make test` (913 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -88,6 +89,10 @@
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
   `spec-lowering` paired oracles pass. The last includes the direct no-rules
   normalization guard, separately from the now-correct parser syntax errors.
+  Packed bitmap specs cover word boundaries, mutation, algebra, copy/hash
+  identity, snapshot predicates, SCC propagation and a 500-step Set comparison.
+  Four-run release benchmarks retain cold/warm and sparse-regression results;
+  JSON/SQL/IELR state/lookahead fingerprints match the Set baseline.
   Six native Digraph specs cover source traversal/union order, 10,000-node chain
   and cycle, 100,000-node chain and native Set identity; source Digraph RSpec
   passes four examples. The old recursion overflowed on the 100,000-node case.
@@ -139,6 +144,7 @@
 - **Complete feature:** [Destructor binding precedence](parity/destructor-binding.md).
 - **Complete feature:** [Bitmap predicate iteration](parity/bitmap-any.md).
 - **Complete feature:** [Iterative Digraph traversal](parity/digraph-iterative.md).
+- **Complete feature:** [Packed bitmap storage](parity/packed-bitmaps.md).
 - **Active next area:** LALR/IELR state features; see
   [the upgrade order](parity/upstream-upgrade.md#ordered-subsequent-areas).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
@@ -168,7 +174,7 @@ claims; never regenerate over the curated ledger. `make inventory` checks scope,
 references, drift, and plan size, not behavioral equivalence.
 
 Crystal parser output and `Lrama::Runtime` replace upstream C output. Bitmap
-storage intentionally uses `Set(Int32)`; raw integer bitmap arguments and
+storage uses packed native objects; raw integer bitmap arguments and
 arbitrary-size native positions are not exposed. Native integer/Struct/API limits
 need scoped evidence and explicit decisions before any whole-class parity claim.
 Wider integer domains, nil-symbol diagnostics and collection freezing remain gaps;

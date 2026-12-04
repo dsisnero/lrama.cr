@@ -31,3 +31,6 @@ Next implementation area: LALR/IELR changes from the existing upgrade evidence.
 Use the current engine, port changed behavior and upstream specs, and keep the
 resolver re-audit deferred as requested. Bitmap storage is a separate question:
 current Set membership/union behavior is retained by this port.
+
+Subsequent storage change: [packed bitmaps](packed-bitmaps.md) replace the native
+state bitmap backing while keeping this generic Digraph API and its Set tests.

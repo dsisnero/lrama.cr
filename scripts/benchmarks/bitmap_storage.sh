@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export CRYSTAL_CACHE_DIR="${CRYSTAL_CACHE_DIR:-$PWD/.crystal-cache}"
+scratch="$PWD/temp/bitmap-storage"
+baseline_ref="${BITMAP_BASELINE_REF:-f8107e9}"
+mkdir -p "$scratch/baseline-source/scripts/benchmarks"
+git archive --format=tar "$baseline_ref" src | tar -xf - -C "$scratch/baseline-source"
+cp scripts/benchmarks/bitmap_storage.cr "$scratch/baseline-source/scripts/benchmarks/bitmap_storage.cr"
+crystal build --release "$scratch/baseline-source/scripts/benchmarks/bitmap_storage.cr" -o "$scratch/set-baseline"
+crystal build --release scripts/benchmarks/bitmap_storage.cr -o "$scratch/packed"
+"$scratch/set-baseline" set > "$scratch/set.jsonl"
+"$scratch/packed" packed > "$scratch/packed.jsonl"
+crystal run --release scripts/benchmarks/bitmap_memory.cr > "$scratch/memory.jsonl"
+crystal --version > "$scratch/compiler.txt"
+uname -sm > "$scratch/platform.txt"
+python3 scripts/benchmarks/summarize_bitmap_storage.py "$scratch" "$baseline_ref"

@@ -1,5 +1,8 @@
 # Bitmap predicate iteration — complete
 
+Storage note: the later [packed bitmap migration](packed-bitmaps.md) replaces
+the Set backing described in this completed feature; predicate behavior remains.
+
 Baseline: ruby/lrama v0.8.0-193-g6e5d75d9
 (`6e5d75d9679195e0973e87b7d0736da0dfb6549c`).
 
