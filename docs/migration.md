@@ -64,40 +64,38 @@ comparison.
 
 ## Bitmap representation
 
-`Lrama::Bitmap::Bitmap` now stores packed UInt64 words instead of `Set(Int32)`.
-Use `Bitmap.from_integer(position)` and `Bitmap.from_array(positions)` to create
-bitmaps. Raw Ruby integer bitsets and arbitrary-size positions remain unsupported;
-positions use Int32. No external bitmap dependency is required.
+`Lrama::Bitmap::Bitmap` uses `Set(Int32)`, restored after the packed-word
+experiment because runtime speed and correctness are the current priorities.
+The recorded grammar timings did not establish a speed benefit for packed
+storage. [Measurements](../benchmarks/bitmap_storage.md) retain its memory wins
+and timing/sparse-storage regressions; the packed implementation remains in Git.
+No new dependency is required.
 
 ```crystal
 bits = Lrama::Bitmap.from_array([0, 64])
-bits[128] = true       # set (also: bits << 128)
-bits[64]              # test (also: bits.includes?(64))
-bits[64] = false      # clear (also: bits.delete(64))
+bits << 128           # set
+bits.includes?(64)    # test
+bits.delete(64)       # clear
 other = Lrama::Bitmap.from_array([0, 256])
 combined = bits | other
 shared = bits & other
 ```
 
-Union, intersection and `dup` create independent storage. Equality and hashing
-compare contents, including after high bits are removed; this supports
-counterexample cache keys. As with mutable Sets, do not mutate a bitmap while
-using it as a Hash key. Enumeration and `to_a` now return ascending positions,
-replacing the old Set insertion order. Pass bitmaps to the conversion helpers;
-plain Sets are no longer bitmap arguments.
+Union, intersection and `dup` produce independent sets; equality and hashing
+compare contents. Do not mutate a bitmap while it is used as a Hash key.
+Use `Bitmap.to_array` for ascending bit positions: raw Set enumeration follows
+insertion order. `Bitmap.any?` visits a sorted snapshot and stops at the first
+truthy result, even if the predicate mutates the original bitmap. Exceptions
+propagate. `clear` empties storage, and `delete` reports whether a bit was present.
+The experimental packed class's Boolean `[]`/`[]=` API is retired; use the Set
+operations above to set, clear and test membership.
 
-Constructors still ignore negative positions as Ruby's singleton shifts do.
-Membership outside the nonnegative stored range is false; mutations with a
-negative position raise ArgumentError. `delete` reports whether a bit was set;
-`clear` empties the bitmap. Boolean conversion retains its requested-size and
-negative-size contracts. `Bitmap.any?` visits a snapshot of set positions in
-ascending order and stops at the first truthy result; exceptions propagate.
-
-Packed storage substantially reduces dense bitmap memory, but sparse high-index
-sets can use more memory. Array capacity may be retained after clearing bits.
-See [measured storage and allocation tradeoffs](../benchmarks/bitmap_storage.md).
-Native specs retain the upstream conversion/predicate cases and independently
-compare mutation, membership and algebra with Set across 500 deterministic steps.
+`from_integer` and `from_array` accept Int32 bit positions and ignore negatives,
+matching Ruby's singleton shift behavior. Boolean conversion returns exactly
+the requested size, ignores higher positions and rejects negative sizes.
+Raw Ruby integer bitset arguments and arbitrary-size positions remain unsupported.
+Native specs retain the upstream conversion/predicate cases and check independent
+membership/algebra expectations over 500 deterministic Boolean-array model steps.
 
 ## Mutable action references
 

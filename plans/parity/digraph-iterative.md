@@ -32,5 +32,6 @@ Use the current engine, port changed behavior and upstream specs, and keep the
 resolver re-audit deferred as requested. Bitmap storage is a separate question:
 current Set membership/union behavior is retained by this port.
 
-Subsequent storage change: [packed bitmaps](packed-bitmaps.md) replace the native
-state bitmap backing while keeping this generic Digraph API and its Set tests.
+Subsequent storage changes: the [packed experiment](packed-bitmaps.md) was
+[reverted for runtime priority](bitmap-speed-priority.md). The current backend
+is Set(Int32); generic Digraph behavior is unchanged.

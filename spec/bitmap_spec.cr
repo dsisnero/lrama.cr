@@ -4,16 +4,16 @@ require "./spec_helper"
 # Expected integer bitsets are expressed as ascending native bit positions.
 describe Lrama::Bitmap do
   it "converts arrays into native bitmaps with the upstream bit membership" do
-    Lrama::Bitmap.from_array([] of Int32).to_a.should eq([] of Int32)
-    Lrama::Bitmap.from_array([0]).to_a.should eq([0])
-    Lrama::Bitmap.from_array([1]).to_a.should eq([1])
-    Lrama::Bitmap.from_array([2, 3]).to_a.should eq([2, 3])
-    Lrama::Bitmap.from_array([6, 4]).to_a.should eq([4, 6])
+    Lrama::Bitmap.to_array(Lrama::Bitmap.from_array([] of Int32)).should eq([] of Int32)
+    Lrama::Bitmap.to_array(Lrama::Bitmap.from_array([0])).should eq([0])
+    Lrama::Bitmap.to_array(Lrama::Bitmap.from_array([1])).should eq([1])
+    Lrama::Bitmap.to_array(Lrama::Bitmap.from_array([2, 3])).should eq([2, 3])
+    Lrama::Bitmap.to_array(Lrama::Bitmap.from_array([6, 4])).should eq([4, 6])
   end
 
   it "converts each integer position into a singleton bitmap" do
     (0..6).each do |position|
-      Lrama::Bitmap.from_integer(position).to_a.should eq([position])
+      Lrama::Bitmap.to_array(Lrama::Bitmap.from_integer(position)).should eq([position])
     end
   end
 
@@ -38,7 +38,7 @@ describe Lrama::Bitmap do
   it "ignores negative positions as Ruby left shifts do" do
     Lrama::Bitmap.from_integer(-1).should be_empty
     Lrama::Bitmap.from_integer(Int32::MIN).should be_empty
-    Lrama::Bitmap.from_array([-4, 3, -1, 1]).to_a.should eq([1, 3])
+    Lrama::Bitmap.to_array(Lrama::Bitmap.from_array([-4, 3, -1, 1])).should eq([1, 3])
   end
 
   it "deduplicates and sorts positions beyond a machine-word bitmap" do
@@ -52,7 +52,7 @@ describe Lrama::Bitmap do
     bitmap = Lrama::Bitmap.from_array([6, 4])
     values = Lrama::Bitmap.to_array(bitmap)
     values << 9
-    bitmap.to_a.should eq([4, 6])
+    Lrama::Bitmap.to_array(bitmap).should eq([4, 6])
     Lrama::Bitmap.to_array(bitmap).should eq([4, 6])
   end
 
@@ -76,7 +76,7 @@ describe Lrama::Bitmap do
     end
     result.should be_true
     visited.should eq([0, 64])
-    bitmap.to_a.should eq([0, 64, 130])
+    Lrama::Bitmap.to_array(bitmap).should eq([0, 64, 130])
   end
 
   it "returns false after testing every set bit when none match" do

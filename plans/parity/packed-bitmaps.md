@@ -1,4 +1,9 @@
-# Packed bitmap storage — complete
+# Packed bitmap storage — archived experiment
+
+Reverted on 2026-12-05 for the user's runtime-speed/correctness priority.
+The current backend is Set(Int32); see [the restoration](bitmap-speed-priority.md).
+The following implementation/measurement record describes commit `2e86a4a`,
+not the current runtime. Its concrete packed API/specs are recoverable there.
 
 Baseline: ruby/lrama v0.8.0-193-g6e5d75d9
 (`6e5d75d9679195e0973e87b7d0736da0dfb6549c`).

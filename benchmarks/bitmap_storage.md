@@ -1,5 +1,10 @@
 # Packed bitmap storage measurements
 
+**Current decision (2026-12-05): restore Set(Int32).** Runtime speed and
+correctness take priority over memory; the packed experiment did not establish
+a grammar runtime win. Keep these results as evidence, not a recommendation
+to adopt the packed backend. See [restoration](../plans/parity/bitmap-speed-priority.md).
+
 Measured 2026-12-03 on Darwin arm64, Crystal 1.22.3 / LLVM 23.1.7.
 Baseline: `f8107e9` (`Set(Int32)`); comparison: growable packed UInt64 words.
 No new dependencies. [Raw samples](bitmap_storage_results.json) retain all runs.
@@ -10,12 +15,14 @@ No new dependencies. [Raw samples](bitmap_storage_results.json) retain all runs.
 bash scripts/benchmarks/bitmap_storage.sh
 ```
 
-The runner archives only baseline `src/` into `temp/bitmap-storage/`, builds
-both backends in release mode with the same current harness and installed
-lockfile, then verifies matching checksums/state fingerprints. It does not
+The runner now archives baseline `f8107e9` and packed comparison `2e86a4a`
+`src/` trees into `temp/bitmap-storage/`, builds both in release mode with the
+same current harness and installed lockfile, then verifies matching
+checksums/state fingerprints. The memory probe compiles within the packed
+snapshot; it does not require the current runtime to use packed storage. It does not
 checkout or modify the working tree's source. Controls: `BITMAP_RUNS=4`,
 `BITMAP_COUNT=1000`, `BITMAP_GRAMMAR_ITERATIONS=50`, and
-`BITMAP_BASELINE_REF=f8107e9`. One worker; no concurrency or Alys tracing.
+`BITMAP_BASELINE_REF=f8107e9`, `BITMAP_COMPARISON_REF=2e86a4a`. One worker; no concurrency or Alys tracing.
 Run zero is cold and excluded from the mean of three warm runs.
 
 Micro rows construct and retain 1,000 bitmaps. Dense input contains positions
@@ -69,9 +76,9 @@ run inside the executable, not compiler time or end-to-end command startup.
 | packed | samples/sql.y | 22.203 | 23.356 | 32187291 |
 | packed | lrama/spec/fixtures/integration/ielr.y | 3.033 | 3.131 | 10096917 |
 
-## Decision
+## Original memory-focused decision (superseded)
 
-Keep packed storage for the requested dense bitmap representation and word-wise
+The original decision was to keep packed storage for the requested dense bitmap representation and word-wise
 union/intersection. JSON preparation/state allocations decrease 3.4%, SQL 4.2%,
 and the small IELR fixture 0.3%. These are fixture-specific allocation deltas,
 not whole-application resident memory savings.

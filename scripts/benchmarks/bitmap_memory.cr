@@ -1,3 +1,4 @@
+# The runner copies this probe into the archived packed revision before compiling.
 # Boehm allocator block sizes owned by each container; excludes shared metadata,
 # GC bookkeeping, and the common outer array retaining the containers.
 require "json"

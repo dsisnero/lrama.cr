@@ -18,6 +18,7 @@ for before, after in zip(rows["set"], rows["packed"]):
 
 results = {
     "baseline_ref": sys.argv[2],
+    "comparison_ref": sys.argv[3],
     "platform": (scratch / "platform.txt").read_text().strip(),
     "compiler": (scratch / "compiler.txt").read_text().strip(),
     "workers": 1,
