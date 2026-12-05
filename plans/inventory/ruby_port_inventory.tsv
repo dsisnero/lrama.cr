@@ -958,8 +958,8 @@ lib/lrama/reporter.rb::method::Reporter.initialize	method	missing	-	auto-generat
 lib/lrama/reporter.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/reporter/conflicts.rb::class::Conflicts	class	missing	-	auto-generated
 lib/lrama/reporter/conflicts.rb::class::Reporter	class	missing	-	auto-generated
-lib/lrama/reporter/conflicts.rb::method::Conflicts.report	method	missing	-	auto-generated
-lib/lrama/reporter/conflicts.rb::method::Reporter.report_conflicts	method	missing	-	auto-generated
+lib/lrama/reporter/conflicts.rb::method::Conflicts.report	method	ported	src/lrama/reporter/conflicts.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Report per-state token counts rather than pairwise conflict record totals, preserving exact spacing and empty reports. 42 paired observations agree in both frontends. See plans/parity/state-conflicts.md.
+lib/lrama/reporter/conflicts.rb::method::Reporter.report_conflicts	method	ported	src/lrama/reporter/conflicts.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Report per-state token counts rather than pairwise conflict record totals, preserving exact spacing and empty reports. 42 paired observations agree in both frontends. See plans/parity/state-conflicts.md.
 lib/lrama/reporter/conflicts.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/reporter/grammar.rb::class::Grammar	class	missing	-	auto-generated
 lib/lrama/reporter/grammar.rb::class::Reporter	class	missing	-	auto-generated
@@ -1038,7 +1038,7 @@ lib/lrama/state.rb::method::append_annotation_list	method	missing	-	auto-generat
 lib/lrama/state.rb::method::append_predecessor	method	missing	-	auto-generated
 lib/lrama/state.rb::method::clear_conflicts	method	missing	-	auto-generated
 lib/lrama/state.rb::method::closure=	method	missing	-	auto-generated
-lib/lrama/state.rb::method::collect_item_lookahead_dependencies	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
+lib/lrama/state.rb::method::collect_item_lookahead_dependencies	method	partial	src/lrama/state.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current iterative dependency collection/dot-position evaluation ported to prevent recursive IELR overflow and union all position-one predecessor contributions. 42 paired state/action observations agree; native Array(Symbol) lookaheads, Item value keys and linear goto lookup remain instead of source bitmaps/identity maps/indexed transitions. See plans/parity/state-conflicts.md.
 lib/lrama/state.rb::method::compute_transitions_and_reduces	method	missing	-	auto-generated
 lib/lrama/state.rb::method::default_reduction_rule=	method	missing	-	auto-generated
 lib/lrama/state.rb::method::find_reduce_by_item!	method	missing	-	auto-generated
@@ -1047,7 +1047,7 @@ lib/lrama/state.rb::method::has_conflicts?	method	missing	-	auto-generated
 lib/lrama/state.rb::method::inadequacy_list	method	missing	-	auto-generated
 lib/lrama/state.rb::method::internal_dependencies	method	missing	-	auto-generated
 lib/lrama/state.rb::method::is_compatible?	method	missing	-	auto-generated
-lib/lrama/state.rb::method::item_lookahead_set	method	missing	-	auto-generated
+lib/lrama/state.rb::method::item_lookahead_set	method	partial	src/lrama/state.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current iterative dependency collection/dot-position evaluation ported to prevent recursive IELR overflow and union all position-one predecessor contributions. 42 paired state/action observations agree; native Array(Symbol) lookaheads, Item value keys and linear goto lookup remain instead of source bitmaps/identity maps/indexed transitions. See plans/parity/state-conflicts.md.
 lib/lrama/state.rb::method::item_lookahead_set=	method	missing	-	auto-generated
 lib/lrama/state.rb::method::item_origins	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
 lib/lrama/state.rb::method::items_for_rule	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
@@ -1060,15 +1060,15 @@ lib/lrama/state.rb::method::predecessor_dependencies	method	missing	-	auto-gener
 lib/lrama/state.rb::method::predecessors_with_item	method	missing	-	auto-generated
 lib/lrama/state.rb::method::propagate_lookaheads	method	missing	-	auto-generated
 lib/lrama/state.rb::method::rr_conflicts	method	missing	-	auto-generated
-lib/lrama/state.rb::method::rr_conflicts_count	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
+lib/lrama/state.rb::method::rr_conflicts_count	method	ported	src/lrama/state.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current per-state lookahead-token conflict counts ported, including unique additional reductions, duplicate rules and recomputation; counts use current conflict contents without memoization. See plans/parity/state-conflicts.md.
 lib/lrama/state.rb::method::selected_term_transitions	method	missing	-	auto-generated
 lib/lrama/state.rb::method::set_items_to_state	method	missing	-	auto-generated
 lib/lrama/state.rb::method::set_lane_items	method	missing	-	auto-generated
-lib/lrama/state.rb::method::set_look_ahead	method	missing	-	auto-generated
-lib/lrama/state.rb::method::set_look_ahead_sources	method	missing	-	auto-generated
+lib/lrama/state.rb::method::set_look_ahead	method	partial	src/lrama/state.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Assignments now match rule IDs rather than semantic Rule equality, preserving duplicate-production lookaheads/sources. Native no-match try behavior and wider manual rule domains remain outside this feature. See plans/parity/state-conflicts.md.
+lib/lrama/state.rb::method::set_look_ahead_sources	method	partial	src/lrama/state.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Assignments now match rule IDs rather than semantic Rule equality, preserving duplicate-production lookaheads/sources. Native no-match try behavior and wider manual rule domains remain outside this feature. See plans/parity/state-conflicts.md.
 lib/lrama/state.rb::method::split_state?	method	missing	-	auto-generated
 lib/lrama/state.rb::method::sr_conflicts	method	missing	-	auto-generated
-lib/lrama/state.rb::method::sr_conflicts_count	method	missing	-	Unaudited current-baseline declaration; area=state-analysis
+lib/lrama/state.rb::method::sr_conflicts_count	method	ported	src/lrama/state.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current per-state lookahead-token conflict counts ported, including unique additional reductions, duplicate rules and recomputation; counts use current conflict contents without memoization. See plans/parity/state-conflicts.md.
 lib/lrama/state.rb::method::successor_dependencies	method	missing	-	auto-generated
 lib/lrama/state.rb::method::term_transitions	method	missing	-	auto-generated
 lib/lrama/state.rb::method::transition	method	missing	-	auto-generated
@@ -1154,7 +1154,7 @@ lib/lrama/states.rb::method::bitmap_to_terms	method	missing	-	auto-generated
 lib/lrama/states.rb::method::clear_conflicts	method	missing	-	auto-generated
 lib/lrama/states.rb::method::clear_look_ahead_sets	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_always_follows	method	missing	-	auto-generated
-lib/lrama/states.rb::method::compute_conflicts	method	missing	-	auto-generated
+lib/lrama/states.rb::method::compute_conflicts	method	ported	src/lrama/states.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current source conflict selection/counting and %expect predicates ported: rule-ID-ordered resolution, discarded shift removal, selected-reduction intersections, per-state aggregation and both ordered diagnostics. 42 complete paired LALR/IELR observations agree in both frontends. See plans/parity/state-conflicts.md.
 lib/lrama/states.rb::method::compute_default_reduction	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_direct_read_sets	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_follow_kernel_items	method	missing	-	auto-generated
@@ -1174,11 +1174,11 @@ lib/lrama/states.rb::method::compute_lr0_states	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_predecessors	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_read_sets	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_reads_relation	method	missing	-	auto-generated
-lib/lrama/states.rb::method::compute_reduce_reduce_conflicts	method	missing	-	auto-generated
-lib/lrama/states.rb::method::compute_shift_reduce_conflicts	method	missing	-	auto-generated
+lib/lrama/states.rb::method::compute_reduce_reduce_conflicts	method	ported	src/lrama/states.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current source conflict selection/counting and %expect predicates ported: rule-ID-ordered resolution, discarded shift removal, selected-reduction intersections, per-state aggregation and both ordered diagnostics. 42 complete paired LALR/IELR observations agree in both frontends. See plans/parity/state-conflicts.md.
+lib/lrama/states.rb::method::compute_shift_reduce_conflicts	method	ported	src/lrama/states.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current source conflict selection/counting and %expect predicates ported: rule-ID-ordered resolution, discarded shift removal, selected-reduction intersections, per-state aggregation and both ordered diagnostics. 42 complete paired LALR/IELR observations agree in both frontends. See plans/parity/state-conflicts.md.
 lib/lrama/states.rb::method::compute_state	method	missing	-	auto-generated
 lib/lrama/states.rb::method::compute_transition_bitmaps	method	missing	-	auto-generated
-lib/lrama/states.rb::method::conflicts_within_threshold?	method	missing	-	auto-generated
+lib/lrama/states.rb::method::conflicts_within_threshold?	method	ported	src/lrama/states.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current source conflict selection/counting and %expect predicates ported: rule-ID-ordered resolution, discarded shift removal, selected-reduction intersections, per-state aggregation and both ordered diagnostics. 42 complete paired LALR/IELR observations agree in both frontends. See plans/parity/state-conflicts.md.
 lib/lrama/states.rb::method::create_state	method	missing	-	auto-generated
 lib/lrama/states.rb::method::direct_read_sets	method	missing	-	auto-generated
 lib/lrama/states.rb::method::enqueue_state	method	missing	-	auto-generated
@@ -1188,15 +1188,15 @@ lib/lrama/states.rb::method::mark_precedences_used	method	missing	-	auto-generat
 lib/lrama/states.rb::method::merge_lookaheads	method	missing	-	auto-generated
 lib/lrama/states.rb::method::nterm_transitions	method	missing	-	auto-generated
 lib/lrama/states.rb::method::read_sets	method	missing	-	auto-generated
-lib/lrama/states.rb::method::rr_conflicts_count	method	missing	-	auto-generated
-lib/lrama/states.rb::method::rr_conflicts_within_threshold?	method	missing	-	auto-generated
+lib/lrama/states.rb::method::rr_conflicts_count	method	ported	src/lrama/states.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current source conflict selection/counting and %expect predicates ported: rule-ID-ordered resolution, discarded shift removal, selected-reduction intersections, per-state aggregation and both ordered diagnostics. 42 complete paired LALR/IELR observations agree in both frontends. See plans/parity/state-conflicts.md.
+lib/lrama/states.rb::method::rr_conflicts_within_threshold?	method	ported	src/lrama/states.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current source conflict selection/counting and %expect predicates ported: rule-ID-ordered resolution, discarded shift removal, selected-reduction intersections, per-state aggregation and both ordered diagnostics. 42 complete paired LALR/IELR observations agree in both frontends. See plans/parity/state-conflicts.md.
 lib/lrama/states.rb::method::setup_state	method	missing	-	auto-generated
 lib/lrama/states.rb::method::split_states	method	missing	-	auto-generated
-lib/lrama/states.rb::method::sr_conflicts_count	method	missing	-	auto-generated
-lib/lrama/states.rb::method::sr_conflicts_within_threshold?	method	missing	-	auto-generated
+lib/lrama/states.rb::method::sr_conflicts_count	method	ported	src/lrama/states.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current source conflict selection/counting and %expect predicates ported: rule-ID-ordered resolution, discarded shift removal, selected-reduction intersections, per-state aggregation and both ordered diagnostics. 42 complete paired LALR/IELR observations agree in both frontends. See plans/parity/state-conflicts.md.
+lib/lrama/states.rb::method::sr_conflicts_within_threshold?	method	ported	src/lrama/states.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Current source conflict selection/counting and %expect predicates ported: rule-ID-ordered resolution, discarded shift removal, selected-reduction intersections, per-state aggregation and both ordered diagnostics. 42 complete paired LALR/IELR observations agree in both frontends. See plans/parity/state-conflicts.md.
 lib/lrama/states.rb::method::states_count	method	missing	-	auto-generated
-lib/lrama/states.rb::method::validate!	method	missing	-	auto-generated
-lib/lrama/states.rb::method::validate_conflicts_within_threshold!	method	missing	-	auto-generated
+lib/lrama/states.rb::method::validate!	method	intentional_divergence	src/lrama/states.cr,src/lrama/cli.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Same %expect decisions and ordered diagnostic text; native library raises States::ConflictError rather than Ruby SystemExit. CLI catches it and returns status 1 without overwriting generated output, after reports and final IELR computation. See plans/parity/state-conflicts.md.
+lib/lrama/states.rb::method::validate_conflicts_within_threshold!	method	intentional_divergence	src/lrama/states.cr,src/lrama/cli.cr,spec/conflict_counts_spec.cr,spec/cli_conflict_counts_spec.cr,scripts/audit/conflict_counts.cr	Same %expect decisions and ordered diagnostic text; native library raises States::ConflictError rather than Ruby SystemExit. CLI catches it and returns status 1 without overwriting generated output, after reports and final IELR computation. See plans/parity/state-conflicts.md.
 lib/lrama/states.rb::module::Lrama	module	missing	-	auto-generated
 lib/lrama/tracer.rb::class::Tracer	class	missing	-	auto-generated
 lib/lrama/tracer.rb::method::Lrama.trace	method	missing	-	auto-generated

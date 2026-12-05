@@ -97,6 +97,24 @@ Raw Ruby integer bitset arguments and arbitrary-size positions remain unsupporte
 Native specs retain the upstream conversion/predicate cases and check independent
 membership/algebra expectations over 500 deterministic Boolean-array model steps.
 
+## Conflict counts and expectations
+
+Conflict counts follow the pinned Ruby behavior: shift/reduce counts unique
+lookahead tokens per state; reduce/reduce counts each additional reduction per
+token. They are not counts of pairwise conflict records. Precedence-discarded
+shifts/reductions do not contribute unresolved conflicts. Reports and warnings
+use the same state counts.
+
+When `%expect N` is present, the final automaton must have exactly N shift/reduce
+conflicts and zero reduce/reduce conflicts. Without `%expect`, validation allows
+conflicts. The CLI validates after IELR recomputation and reporting, before
+replacing generated parser output; mismatches log both error categories and
+return status 1. Warnings and errors use the caller's supplied error stream.
+
+Native library `States.validate!(logger)` raises `States::ConflictError` on a
+mismatch, allowing the caller to recover. Ruby terminates via SystemExit instead;
+this is an intentional native library divergence. CLI error text/status agree.
+
 ## Mutable action references
 
 `Lrama::Grammar::Reference` is a shared mutable class, matching Ruby Struct

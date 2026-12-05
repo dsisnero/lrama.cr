@@ -130,3 +130,10 @@ rule, trace and diagnostic observations against Ruby in both frontends. Native
 specs separately assert consistent hashing, default arrays and state Item
 identity. Ruby's nil defaults and identity-based Hash contract are separately
 asserted by the source adapter. Reports stay under `temp/rule-values/`.
+
+`make spec-conflicts` compares 42 complete LALR/IELR observations with pinned
+Ruby in both grammar frontends: per-state and total counts, raw conflict records,
+selected reductions/shifts, resolved actions, exact reports/warnings and `%expect`
+errors/status. Native specs also cover CLI generation gating, error-stream routing,
+duplicate-rule lookahead sources, count invalidation and recursive IELR termination.
+Scratch output stays in `temp/conflict-counts/`; select Ruby via `RUBY` if needed.

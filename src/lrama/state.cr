@@ -8,6 +8,7 @@ require "./state/item"
 module Lrama
   class State
     alias Transition = Action::Shift | Action::Goto
+    alias ItemLookaheadDependency = Tuple(State, Item, Array(Tuple(State, Item)))
 
     getter id : Int32
     getter accessing_symbol : Grammar::Symbol
@@ -133,12 +134,12 @@ module Lrama
     end
 
     def set_look_ahead(rule : Grammar::Rule, look_ahead : Array(Grammar::Symbol))
-      reduce_action = reduces.find { |action| action.rule == rule }
+      reduce_action = reduces.find { |action| action.rule.id == rule.id }
       reduce_action.try(&.look_ahead=(look_ahead))
     end
 
     def set_look_ahead_sources(rule : Grammar::Rule, sources : Hash(Grammar::Symbol, Array(Action::Goto)))
-      reduce_action = reduces.find { |action| action.rule == rule }
+      reduce_action = reduces.find { |action| action.rule.id == rule.id }
       reduce_action.try(&.look_ahead_sources=(sources))
     end
 
@@ -218,6 +219,26 @@ module Lrama
 
     def rr_conflicts
       @conflicts.select { |conflict| conflict.type == :reduce_reduce }
+    end
+
+    def sr_conflicts_count : Int32
+      return 0 if @conflicts.empty?
+      symbols = Set(Grammar::Symbol).new
+      @conflicts.each do |conflict|
+        next unless conflict.is_a?(ShiftReduceConflict)
+        conflict.symbols.each { |symbol| symbols << symbol }
+      end
+      symbols.size
+    end
+
+    def rr_conflicts_count : Int32
+      return 0 if @conflicts.empty?
+      contributions = Set(Tuple(Grammar::Symbol, Action::Reduce)).new
+      @conflicts.each do |conflict|
+        next unless conflict.is_a?(ReduceReduceConflict)
+        conflict.symbols.each { |symbol| contributions << {symbol, conflict.reduce2} }
+      end
+      contributions.size
     end
 
     def clear_conflicts
@@ -372,27 +393,40 @@ module Lrama
     def item_lookahead_set : Hash(Item, Array(Grammar::Symbol))
       cached = @item_lookahead_set
       return cached if cached
-
-      result = kernels.map do |kernel|
-        value =
-          if kernel.rule.lhs.try(&.accept_symbol?)
-            [] of Grammar::Symbol
-          elsif kernel.position > 1
-            prev_items = predecessors_with_item(kernel)
-            prev_items.map { |state, item| state.item_lookahead_set[item] }.reduce([] of Grammar::Symbol) { |acc, syms| acc | syms }
-          elsif kernel.position == 1
-            prev_state = @predecessors.find { |pred| pred.transitions.any? { |transition| transition.next_sym == kernel.rule.lhs } }
-            raise "Previous state not found for kernel #{kernel.display_name}" unless prev_state
-            goto_action = prev_state.nterm_transitions.find { |goto_entry| goto_entry.next_sym == kernel.rule.lhs }
-            raise "Goto not found for #{kernel.rule.lhs} on state #{prev_state.id}" unless goto_action
-            prev_state.goto_follows[goto_action]
-          else
-            [] of Grammar::Symbol
+      pending = [self]
+      dependencies = {} of Int32 => Array(ItemLookaheadDependency)
+      while state = pending.pop?
+        state.collect_item_lookahead_dependencies(pending, dependencies)
+      end
+      dependencies.keys.sort!.each do |position|
+        dependencies[position].each do |dependency_state, item, predecessors|
+          dependency_state.item_lookahead_set[item] = predecessors.reduce([] of Grammar::Symbol) do |symbols, pair|
+            symbols | pair[0].item_lookahead_set[pair[1]]
           end
-        {kernel, value}
-      end.to_h
-      @item_lookahead_set = result
-      result
+        end
+      end
+      @item_lookahead_set || raise "Missing item lookahead set"
+    end
+
+    protected def collect_item_lookahead_dependencies(pending : Array(State), dependencies : Hash(Int32, Array(ItemLookaheadDependency))) : Nil
+      return if @item_lookahead_set
+      lookaheads = {} of Item => Array(Grammar::Symbol)
+      @item_lookahead_set = lookaheads
+      kernels.each do |item|
+        if item.rule.lhs.try(&.accept_symbol?)
+          lookaheads[item] = [] of Grammar::Symbol
+        elsif item.position == 1
+          lookaheads[item] = @predecessors.reduce([] of Grammar::Symbol) do |symbols, predecessor|
+            transition = predecessor.nterm_transitions.find { |entry| entry.next_sym == item.rule.lhs }
+            raise "Missing goto action" unless transition
+            symbols | predecessor.goto_follows[transition]
+          end
+        else
+          predecessors = predecessors_with_item(item)
+          (dependencies[item.position] ||= [] of ItemLookaheadDependency) << {self, item, predecessors}
+          predecessors.each { |predecessor, _| pending << predecessor }
+        end
+      end
     end
 
     def item_lookahead_set=(set : Hash(Item, Array(Grammar::Symbol)))

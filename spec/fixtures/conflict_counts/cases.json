@@ -1,0 +1,150 @@
+{
+  "counts": [
+    {
+      "name": "multiple reductions on one shifted token",
+      "text": "%%\nstart: 'a' 'b' | first 'b' | second 'b';\nfirst: 'a';\nsecond: 'a';\n",
+      "sr": 1,
+      "rr": 1,
+      "sr_pairs": 2,
+      "rr_pairs": 1
+    },
+    {
+      "name": "multiple shifted tokens",
+      "text": "%%\nstart: 'a' 'b' | 'a' 'c' | first 'b' | first 'c';\nfirst: 'a';\n",
+      "sr": 2,
+      "rr": 0,
+      "sr_pairs": 2,
+      "rr_pairs": 0
+    },
+    {
+      "name": "multiple lookaheads for a reduction pair",
+      "text": "%%\nstart: first 'b' | first 'c' | second 'b' | second 'c';\nfirst: 'a';\nsecond: 'a';\n",
+      "sr": 0,
+      "rr": 2,
+      "sr_pairs": 0,
+      "rr_pairs": 1
+    },
+    {
+      "name": "three reductions on one token",
+      "text": "%%\nstart: first 'b' | second 'b' | third 'b';\nfirst: 'a';\nsecond: 'a';\nthird: 'a';\n",
+      "sr": 0,
+      "rr": 2,
+      "sr_pairs": 0,
+      "rr_pairs": 3
+    },
+    {
+      "name": "partially overlapping reduction lookaheads",
+      "text": "%%\nstart: first 'b' | first 'c' | first 'd' | second 'b' | second 'c' | second 'd' | third 'c';\nfirst: 'a';\nsecond: 'a';\nthird: 'a';\n",
+      "sr": 0,
+      "rr": 4,
+      "sr_pairs": 0,
+      "rr_pairs": 3
+    },
+    {
+      "name": "duplicate rules at the same source location",
+      "text": "%%\nstart: expr 'b';\nexpr: 'a' | 'a' | 'a';\n",
+      "sr": 0,
+      "rr": 2,
+      "sr_pairs": 0,
+      "rr_pairs": 3
+    },
+    {
+      "name": "the same lookahead in different states",
+      "text": "%%\nstart: first 'b' | second 'b';\nfirst: 'a' | 'c';\nsecond: 'a' | 'c';\n",
+      "sr": 0,
+      "rr": 2,
+      "sr_pairs": 0,
+      "rr_pairs": 2
+    }
+  ],
+  "resolution": [
+    {
+      "name": "higher precedence",
+      "text": "%precedence 'b'\n%precedence HIGH\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z' | 'a' empty 'c' | 'a' 'c' 'w';\nempty: %empty %prec 'b';\ndirect: 'a' %prec HIGH;\n",
+      "unresolved": [
+        "'c'"
+      ],
+      "rr_pairs": 1
+    },
+    {
+      "name": "left associativity",
+      "text": "%left 'b'\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z' | 'a' empty 'c' | 'a' 'c' 'w';\nempty: %empty ;\ndirect: 'a' %prec 'b';\n",
+      "unresolved": [
+        "'c'"
+      ],
+      "rr_pairs": 1
+    },
+    {
+      "name": "nonassociativity",
+      "text": "%nonassoc 'b'\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z' | 'a' empty 'c' | 'a' 'c' 'w';\nempty: %empty ;\ndirect: 'a' %prec 'b';\n",
+      "unresolved": [
+        "'c'"
+      ],
+      "rr_pairs": 0
+    },
+    {
+      "name": "equal precedence",
+      "text": "%precedence 'b'\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z' | 'a' empty 'c' | 'a' 'c' 'w';\nempty: %empty %prec 'b';\ndirect: 'a' %prec 'b';\n",
+      "unresolved": [
+        "'b'",
+        "'b'",
+        "'c'"
+      ],
+      "rr_pairs": 1
+    }
+  ],
+  "discarded": [
+    {
+      "name": "higher precedence",
+      "text": "%nonassoc 'b'\n%precedence HIGH\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z';\nempty: %empty %prec HIGH;\ndirect: 'a' %prec 'b';\n",
+      "resolution": "reduce"
+    },
+    {
+      "name": "nonassociativity before higher precedence",
+      "text": "%nonassoc 'b'\n%precedence HIGH\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z';\ndirect: 'a' %prec 'b';\nempty: %empty %prec HIGH;\n",
+      "resolution": "error"
+    },
+    {
+      "name": "left associativity",
+      "text": "%precedence LOW\n%left 'b'\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z';\nempty: %empty %prec 'b';\ndirect: 'a' %prec LOW;\n",
+      "resolution": "reduce"
+    },
+    {
+      "name": "nonassociativity",
+      "text": "%precedence LOW\n%nonassoc 'b'\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z';\nempty: %empty %prec 'b';\ndirect: 'a' %prec LOW;\n",
+      "resolution": "error"
+    }
+  ],
+  "selected": [
+    {
+      "name": "shared token False",
+      "text": "%precedence LOW\n%precedence 'b'\n%precedence HIGH\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z' | 'a' empty 'c';\nempty: %empty %prec LOW;\ndirect: 'a' %prec HIGH;\n",
+      "rr_symbols": []
+    },
+    {
+      "name": "shared token True",
+      "text": "%precedence LOW\n%precedence 'b'\n%precedence HIGH\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z' | 'a' empty 'c' | direct 'c';\nempty: %empty %prec LOW;\ndirect: 'a' %prec HIGH;\n",
+      "rr_symbols": [
+        "'c'"
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "name": "matching shift/reduce count",
+      "text": "%expect 1\n%%\nstart: start start | 'a';\n"
+    },
+    {
+      "name": "mismatching shift/reduce count",
+      "text": "%expect 0\n%%\nstart: start start | 'a';\n"
+    },
+    {
+      "name": "multiple reductions and both mismatches",
+      "text": "%expect 0\n%%\nstart: 'a' 'b' | first 'b' | second 'b' | third 'b';\nfirst: 'a';\nsecond: 'a';\nthird: 'a';\n"
+    },
+    {
+      "name": "absent expectation permits conflicts",
+      "text": "%%\nstart: first 'b' | second 'b';\nfirst: 'a';\nsecond: 'a';\n"
+    }
+  ]
+}

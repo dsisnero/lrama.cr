@@ -9,7 +9,11 @@ module Lrama
         has_conflict = false
 
         states.states.each do |state|
-          messages = format_conflict_messages(state.conflicts)
+          messages = [] of String
+          sr_count = state.sr_conflicts_count
+          rr_count = state.rr_conflicts_count
+          messages << "#{sr_count} shift/reduce" if sr_count > 0
+          messages << "#{rr_count} reduce/reduce" if rr_count > 0
           next if messages.empty?
 
           has_conflict = true
@@ -17,19 +21,6 @@ module Lrama
         end
 
         io << "\n\n" if has_conflict
-      end
-
-      private def format_conflict_messages(conflicts)
-        conflict_types = {
-          shift_reduce:  "shift/reduce",
-          reduce_reduce: "reduce/reduce",
-        }
-
-        conflict_types.keys.compact_map do |type|
-          type_conflicts = conflicts.select { |conflict| conflict.type == type }
-          next if type_conflicts.empty?
-          "#{type_conflicts.size} #{conflict_types[type]}"
-        end
       end
     end
   end

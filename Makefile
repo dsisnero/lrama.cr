@@ -120,6 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
+.PHONY: spec-conflicts
+spec-conflicts:
+	bash spec/integration/conflict_counts.sh
+
 .PHONY: spec-rule-values
 spec-rule-values:
 	bash spec/integration/rule_values.sh
@@ -294,6 +298,7 @@ help:
 	@echo "  spec-strings       - Compare escaped aliases, tag paths and typed action references"
 	@echo "  spec-quoting       - Compare action quote/comment scanning and execute native interpolation"
 	@echo "  spec-rule-values   - Compare Rule equality, displays, traces and diagnostics"
+	@echo "  spec-conflicts     - Compare LALR/IELR conflict selection, counts and expectations"
 	@echo "  spec-directives    - Compare complete directive names, boundaries and diagnostics"
 	@echo "  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers"
 	@echo "  spec-bodies        - Compare protected action/prologue/EOF captures and generated programs"

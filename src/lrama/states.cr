@@ -4,6 +4,10 @@ module Lrama
   class States
     include Tracer::Duration
 
+    # Native library validation raises; CLI converts this to failure status 1.
+    class ConflictError < Exception
+    end
+
     getter states : Array(State)
 
     def initialize(@grammar : Grammar, @tracer : Tracer = Tracer.new)
@@ -43,11 +47,41 @@ module Lrama
     end
 
     def sr_conflicts_count
-      @states.flat_map(&.sr_conflicts).size
+      @states.sum(&.sr_conflicts_count)
     end
 
     def rr_conflicts_count
-      @states.flat_map(&.rr_conflicts).size
+      @states.sum(&.rr_conflicts_count)
+    end
+
+    def validate!(logger : Logger) : Nil
+      validate_conflicts_within_threshold!(logger)
+    end
+
+    private def validate_conflicts_within_threshold!(logger : Logger) : Nil
+      return if conflicts_within_threshold?(logger)
+      raise ConflictError.new("Conflict counts do not match %expect")
+    end
+
+    private def conflicts_within_threshold?(logger : Logger) : Bool
+      return true unless @grammar.expect
+      sr_valid = sr_conflicts_within_threshold?(logger)
+      rr_valid = rr_conflicts_within_threshold?(logger)
+      sr_valid && rr_valid
+    end
+
+    private def sr_conflicts_within_threshold?(logger : Logger) : Bool
+      count = sr_conflicts_count
+      return true if @grammar.expect == count
+      logger.error("shift/reduce conflicts: #{count} found, #{@grammar.expect} expected")
+      false
+    end
+
+    private def rr_conflicts_within_threshold?(logger : Logger, expected : Int32 = 0) : Bool
+      count = rr_conflicts_count
+      return true if expected == count
+      logger.error("reduce/reduce conflicts: #{count} found, #{expected} expected")
+      false
     end
 
     def symbols
@@ -352,12 +386,12 @@ module Lrama
 
     private def compute_shift_reduce_conflicts(lr_type : Symbol)
       @states.each do |state|
+        reduces = state.reduces.sort_by { |reduce| reduce.rule.id || -1 }
         state.term_transitions.each do |shift|
-          state.reduces.each do |reduce|
+          reduces.each do |reduce|
+            break if shift.not_selected
             sym = shift.next_sym
-            lookahead = reduce.look_ahead
-            next unless lookahead
-            next unless lookahead.includes?(sym)
+            next unless reduce.look_ahead.try(&.includes?(sym))
 
             shift_prec = sym.precedence
             reduce_prec = reduce.item.rule.precedence
@@ -404,6 +438,13 @@ module Lrama
             end
           end
         end
+        discard_resolved_shift_conflicts(state)
+      end
+    end
+
+    private def discard_resolved_shift_conflicts(state : State)
+      state.conflicts.reject! do |conflict|
+        conflict.is_a?(State::ShiftReduceConflict) && conflict.shift.not_selected
       end
     end
 
@@ -433,7 +474,7 @@ module Lrama
             la1 = reduce1.look_ahead
             la2 = reduce2.look_ahead
             next unless la1 && la2
-            intersection = la1 & la2
+            intersection = reduce1.selected_look_ahead & reduce2.selected_look_ahead
             next if intersection.empty?
             state.conflicts << State::ReduceReduceConflict.new(intersection, reduce1, reduce2)
           end

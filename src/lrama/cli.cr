@@ -43,6 +43,9 @@ module Lrama
             end
           end
 
+          logger = Logger.new(err)
+          states.validate!(logger)
+
           tables = TableBuilder.new(states, grammar).to_tables
           class_name = parser_class_name(options.outfile)
           File.open(options.outfile, "w+") do |file|
@@ -56,9 +59,11 @@ module Lrama
             ).render(file)
           end
 
-          warnings = Warnings.new(Logger.new, options.warnings?)
+          warnings = Warnings.new(logger, options.warnings?)
           warnings.warn(grammar, states)
         end
+      rescue States::ConflictError
+        return 1
       rescue ex
         err.puts ex.message
         return 1
