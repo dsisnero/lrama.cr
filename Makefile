@@ -120,6 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
+.PHONY: spec-annotations
+spec-annotations:
+	bash spec/integration/annotation_paths.sh
+
 .PHONY: spec-transitions
 spec-transitions:
 	bash spec/integration/state_transitions.sh
@@ -303,6 +307,7 @@ help:
 	@echo "  spec-quoting       - Compare action quote/comment scanning and execute native interpolation"
 	@echo "  spec-rule-values   - Compare Rule equality, displays, traces and diagnostics"
 	@echo "  spec-conflicts     - Compare LALR/IELR conflict selection, counts and expectations"
+	@echo "  spec-annotations   - Compare distinct IELR annotation paths, caches and split graphs"
 	@echo "  spec-transitions   - Compare state transition caches and includes/lookback relations"
 	@echo "  spec-directives    - Compare complete directive names, boundaries and diagnostics"
 	@echo "  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers"

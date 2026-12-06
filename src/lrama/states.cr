@@ -588,11 +588,20 @@ module Lrama
       @states.each(&.annotate_manifestation)
 
       queue = @states.reject(&.annotation_list.empty?)
-      while curr = queue.shift?
-        curr.predecessors.each do |pred|
-          cache = pred.annotation_list.dup
-          curr.annotate_predecessor(pred)
-          queue << pred if cache != pred.annotation_list && !queue.includes?(pred)
+      queued = queue.map(&.id).to_set
+      propagated = {} of State::InadequacyAnnotation => State::InadequacyAnnotation::ContributionMatrix
+      indexes = State::AnnotationIndexes.new
+      while current = queue.shift?
+        queued.delete(current.id)
+        annotations = current.annotation_list.select do |entry|
+          matrix = entry.contribution_matrix
+          next false if propagated[entry]? == matrix
+          propagated[entry] = matrix.transform_values { |bits| bits.try(&.dup) }
+          true
+        end
+        current.predecessors.each do |predecessor|
+          changed = current.annotate_predecessor(predecessor, annotations, indexes)
+          queue << predecessor if changed && queued.add?(predecessor.id)
         end
       end
     end
@@ -604,14 +613,23 @@ module Lrama
         existing | added
       end
       state.transitions.each do |transition|
-        next if transition.to_state.lookaheads_recomputed?
+        break unless transition.to_state.lookaheads_recomputed?
         compute_state(state, transition, transition.to_state)
       end
     end
 
     private def compute_state(state : State, transition : State::Transition, next_state : State)
+      if next_state.lalr_isocore.annotation_list.empty?
+        unless next_state.lookaheads_recomputed?
+          next_state.lookaheads_recomputed = true
+          next_state.item_lookahead_set = next_state.kernels.to_h { |kernel| {kernel, [] of Grammar::Symbol} }
+        end
+        return
+      end
+
       propagating_lookaheads = state.propagate_lookaheads(next_state)
-      split_state = next_state.ielr_isocores.find(&.compatible?(propagating_lookaheads))
+      incoming = State::DominantContributions.new
+      split_state = next_state.ielr_isocores.find { |candidate| candidate.compatible?(propagating_lookaheads, incoming) }
 
       if split_state.nil?
         split_state = next_state.lalr_isocore

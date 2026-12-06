@@ -2,13 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** transition lookup is indexed by symbol number; live/stale
-  replacements preserve traversal order and goto metadata. Includes/lookback
-  construction and split/unsplit lookahead caches follow the current source.
-  See [completed transitions and caches](parity/ielr-state-transitions.md).
+- **Current focus:** distinct annotation paths, containing-kernel contributions,
+  predecessor propagation and cached compatibility follow the pinned source.
+  Full annotation/split graphs match in both frontends; native Item/lookahead
+  boundaries remain. See [completed annotations](parity/ielr-annotation-paths.md).
 - **Next up:**
-  1. Port [IELR contribution paths and compatibility](parity/ielr-annotation-paths.md):
-     preserve distinct incoming matrices and use the containing state's kernels.
+  1. Port [predecessor origins/dependencies](parity/ielr-predecessor-origins.md):
+     share iterative origin caches during pre-split dependency construction.
   2. Finish remaining LALR/IELR changes, then runtime/codegen and CLI/reporting.
      Correctness and runtime remain the priorities; Set storage is retained and
      resolver re-audit stays deferred. Use existing evidence for completed work.
@@ -33,7 +33,8 @@
     content hashes and state lookaheads are preserved. Digraph uses explicit frames
     and handles a 100,000-node chain. Conflict selection/counts and expectation
     diagnostics match scoped Ruby cases. Indexed transitions, stable cache moves
-    and single-pass relations are integrated; annotation propagation remains next.
+    and single-pass relations are integrated. Distinct annotation paths, indexed
+    contributions and compatibility caches are ported; predecessor origins are next.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
     Logos lexers. C signatures remain outside the target; broader parity unaudited.
   - CLI/reporters: new warnings/IELR reporting and changed output remain unaudited.
@@ -45,21 +46,24 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 119 `ported`, 144 `partial`, 9 `intentional_divergence`,
-    and 1,022 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 123 `ported`, 157 `partial`, 9 `intentional_divergence`,
+    and 1,005 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** this feature completes transition/cache behavior;
-  `f2a8cb2` ports conflict handling; `94e16d6` restores Set storage.
+- **Last checkpoints:** this feature completes annotation paths/compatibility;
+  `30f9890` ports transitions/caches; `f2a8cb2` ports conflict handling.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
   Committed specs are durable; `temp/` artifacts are disposable.
-- **Gates (2026-12-05):** `make lint` (161 files), `make test` (969 examples),
+- **Gates (2026-12-06):** `make lint` (163 files), `make test` (1,001 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-annotations` matches 26 full API/cache/propagation and IELR graph
+  observations in both frontends; 32 native cases and 45 focused source RSpec
+  examples cover kernel order, out-of-lane contributions, cycles and cache reuse.
   `make spec-transitions` compares 14 transition/cache and full graph/relation
   observations with Ruby in both frontends. Twelve native cases include cache
   invalidation, stale handles and split/unsplit metadata; source RSpec passes
@@ -159,7 +163,8 @@
 - **Complete change:** [Restore bitmap runtime baseline](parity/bitmap-speed-priority.md).
 - **Complete feature:** [LALR/IELR conflict handling](parity/state-conflicts.md).
 - **Complete feature:** [IELR transitions and caches](parity/ielr-state-transitions.md).
-- **Active next area:** [Contribution paths and compatibility](parity/ielr-annotation-paths.md).
+- **Complete feature:** [Contribution paths and compatibility](parity/ielr-annotation-paths.md).
+- **Active next area:** [Predecessor origins/dependencies](parity/ielr-predecessor-origins.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),

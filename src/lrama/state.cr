@@ -8,6 +8,9 @@ require "./state/item"
 module Lrama
   class State
     alias Transition = Action::Shift | Action::Goto
+    alias AnnotationKey = Tuple(Int32, Grammar::Symbol, Array(InadequacyAnnotation::Action), InadequacyAnnotation::ContributionMatrix)
+    alias AnnotationIndexes = Hash(Int32, Set(AnnotationKey))
+    alias DominantContributions = Hash(InadequacyAnnotation, Array(InadequacyAnnotation::Action)?)
     alias ItemLookaheadDependency = Tuple(State, Item, Array(Tuple(State, Item)))
 
     getter id : Int32
@@ -44,6 +47,8 @@ module Lrama
     @lookahead_set_filters : Hash(Item, Array(Grammar::Symbol))?
     @inadequacy_list : Hash(Grammar::Symbol, Array(Action::Shift | Action::Reduce))?
     @item_lookahead_set : Hash(Item, Array(Grammar::Symbol))?
+    @kernel_indices : Hash(Item, Int32)?
+    @dominant_contributions : DominantContributions?
     @lalr_isocore : State?
     @lhs_contributions : Hash(Grammar::Symbol, Hash(Grammar::Symbol, Hash(Item, Bool))) = {} of Grammar::Symbol => Hash(Grammar::Symbol, Hash(Item, Bool))
 
@@ -269,31 +274,61 @@ module Lrama
       lalr_isocore != self
     end
 
-    def propagate_lookaheads(next_state : State)
-      next_state.kernels.map do |next_kernel|
-        lookahead_sets =
-          if next_kernel.position > 1
-            kernel = kernels.find(&.predecessor_item_of?(next_kernel))
-            item_lookahead_set[kernel]
-          else
-            goto_follow_set(next_kernel.rule.lhs || raise "Rule lhs missing")
-          end
-        {next_kernel, lookahead_sets & next_state.lookahead_set_filters[next_kernel]}
-      end.to_h
+    def kernel_indices : Hash(Item, Int32)
+      @kernel_indices ||= kernels.map_with_index { |kernel, index| {kernel, index} }.to_h
     end
 
-    def compatible?(filtered_lookahead : Hash(Item, Array(Grammar::Symbol)))
-      !lookaheads_recomputed? || lalr_isocore.annotation_list.all? do |ann|
-        a = ann.dominant_contribution(item_lookahead_set)
-        b = ann.dominant_contribution(filtered_lookahead)
-        a.nil? || b.nil? || a == b
+    def propagate_lookaheads(next_state : State)
+      filters = next_state.lookahead_set_filters
+      next_state.kernels.to_h do |next_kernel|
+        filter = filters[next_kernel]
+        if filter.empty?
+          {next_kernel, [] of Grammar::Symbol}
+        else
+          lookahead_sets =
+            if next_kernel.position > 1
+              kernel = kernels.find(&.predecessor_item_of?(next_kernel))
+              item_lookahead_set[kernel]
+            else
+              goto_follow_set(next_kernel.rule.lhs || raise "Rule lhs missing")
+            end
+          {next_kernel, lookahead_sets & filter}
+        end
+      end
+    end
+
+    def compatible?(filtered_lookahead : Hash(Item, Array(Grammar::Symbol)), incoming_contributions : DominantContributions = DominantContributions.new) : Bool
+      return true if !lookaheads_recomputed? || filtered_lookahead == item_lookahead_set
+
+      stored = (@dominant_contributions ||= DominantContributions.new)
+      lalr_isocore.annotation_list.all? do |entry|
+        current = stored.fetch(entry) do
+          stored[entry] = entry.dominant_contribution(item_lookahead_set, kernels)
+        end
+        next true if current.nil?
+        incoming = incoming_contributions.fetch(entry) do
+          incoming_contributions[entry] = entry.dominant_contribution(filtered_lookahead, kernels)
+        end
+        incoming.nil? || current == incoming
       end
     end
 
     def lookahead_set_filters
-      @lookahead_set_filters ||= kernels.map do |kernel|
-        {kernel, lalr_isocore.annotation_list.select(&.contributed?(kernel)).map(&.token)}
-      end.to_h
+      return lalr_isocore.lookahead_set_filters if split_state?
+      @lookahead_set_filters ||= begin
+        filters = kernels.to_h { |kernel| {kernel, [] of Grammar::Symbol} }
+        annotation_list.each do |entry|
+          entry.contribution_matrix.each_value do |contributions|
+            next unless contributions
+            contributions.each do |index|
+              tokens = filters[kernels[index]]
+              tokens << entry.token unless tokens.includes?(entry.token)
+            end
+          end
+        end
+        filters.each_value { |tokens| tokens.sort_by! { |token| token.number || raise "Symbol number missing" } }
+        filters
+      end
     end
 
     def inadequacy_list : Hash(Grammar::Symbol, Array(Action::Shift | Action::Reduce))
@@ -303,14 +338,14 @@ module Lrama
       list = {} of Grammar::Symbol => Array(Action::Shift | Action::Reduce)
       term_transitions.each do |shift|
         list[shift.next_sym] ||= [] of Action::Shift | Action::Reduce
-        list[shift.next_sym] << shift
+        list[shift.next_sym] << shift.dup
       end
       reduces.each do |reduce|
         lookahead = reduce.look_ahead
         next unless lookahead
         lookahead.each do |token|
           list[token] ||= [] of Action::Shift | Action::Reduce
-          list[token] << reduce
+          list[token] << reduce.dup
         end
       end
 
@@ -321,71 +356,82 @@ module Lrama
 
     def annotate_manifestation
       inadequacy_list.each do |token, actions|
-        matrix = actions.map do |action|
+        matrix = InadequacyAnnotation::ContributionMatrix.new
+        actions.each do |action|
           if action.is_a?(Action::Shift)
-            {action, nil}
+            matrix[action] = nil
           else
             rule = action.item.rule
-            contributions =
-              if rule.empty_rule?
-                lhs = rule.lhs || raise "Rule lhs missing"
-                lhs_contributions(lhs, token)
-              else
-                kernels.map { |kernel| {kernel, kernel.rule == rule && kernel.end_of_rule?} }.to_h
+            contributions = Bitmap::Bitmap.new
+            if rule.empty_rule?
+              lhs = lhs_contributions(rule.lhs || raise("Rule lhs missing"), token)
+              kernels.each_with_index { |kernel, index| contributions << index if lhs[kernel]? }
+            else
+              kernels.each_with_index do |kernel, index|
+                contributions << index if kernel.rule == rule && kernel.end_of_rule?
               end
-            {action, contributions}
+            end
+            matrix[action] = contributions
           end
-        end.to_h
+        end
         @annotation_list << InadequacyAnnotation.new(self, token, actions, matrix)
       end
     end
 
-    def annotate_predecessor(predecessor : State)
-      propagating_list = annotation_list.compact_map do |ann|
-        matrix = ann.contribution_matrix.map do |action, contributions|
+    def annotate_predecessor(predecessor : State, annotations : Array(InadequacyAnnotation) = annotation_list, indexes : AnnotationIndexes = AnnotationIndexes.new) : Bool
+      always_contributions = {} of Grammar::Symbol => Hash(Item, Bool)
+      propagating = [] of InadequacyAnnotation
+      annotations.each do |entry|
+        always_by_kernel = (always_contributions[entry.token] ||= {} of Item => Bool)
+        matrix = InadequacyAnnotation::ContributionMatrix.new
+        propagates = false
+        entry.contribution_matrix.each do |action, contributions|
           if contributions.nil?
-            {action, nil}
-          elsif first_kernels.any? do |kernel|
-                  lhs = kernel.rule.lhs || raise "Rule lhs missing"
-                  contributions[kernel]? && predecessor.lhs_contributions(lhs, ann.token).empty?
+            matrix[action] = nil
+          elsif Bitmap.any?(contributions) do |index|
+                  kernel = kernels[index]
+                  kernel.position == 1 && always_by_kernel.fetch(kernel) do
+                    always_by_kernel[kernel] = predecessor.lhs_contributions(kernel.rule.lhs || raise("Rule lhs missing"), entry.token).empty?
+                  end
                 end
-            {action, nil}
+            matrix[action] = nil
           else
-            cs = predecessor.lane_items[self].map do |pred_kernel, kernel|
-              lhs = kernel.rule.lhs || raise "Rule lhs missing"
-              kernel_contribution = contributions[kernel]?
-              contributed =
-                if kernel_contribution
-                  (kernel.position > 1 && predecessor.item_lookahead_set[pred_kernel].includes?(ann.token)) ||
-                    (kernel.position == 1 && predecessor.lhs_contributions(lhs, ann.token)[pred_kernel]? == true)
-                else
-                  false
-                end
-              {pred_kernel, contributed}
-            end.to_h
-            {action, cs}
+            bits = predecessor_contributions(predecessor, entry.token, contributions)
+            propagates ||= !bits.empty?
+            matrix[action] = bits
           end
-        end.to_h
-
-        next if matrix.all? { |_, contributions| contributions.nil? || contributions.all? { |_, contributed| !contributed } }
-        InadequacyAnnotation.new(ann.state, ann.token, ann.actions, matrix)
+        end
+        next unless propagates
+        propagating << InadequacyAnnotation.new(entry.state, entry.token, entry.actions, matrix)
       end
-
-      predecessor.append_annotation_list(propagating_list)
+      predecessor.append_annotation_list(propagating, indexes)
     end
 
-    def append_annotation_list(propagating_list : Array(InadequacyAnnotation))
-      return if propagating_list.empty?
-
-      annotation_list.each do |ann|
-        merging_list = propagating_list.select do |incoming|
-          incoming.state == ann.state && incoming.token == ann.token && incoming.actions == ann.actions
+    private def predecessor_contributions(predecessor : State, token : Grammar::Symbol, contributions : Bitmap::Bitmap) : Bitmap::Bitmap
+      bits = Bitmap::Bitmap.new
+      predecessor.lane_items[self].each do |pred_kernel, kernel|
+        next unless contributions.includes?(kernel_indices[kernel])
+        if kernel.position == 1
+          predecessor.lhs_contributions(kernel.rule.lhs || raise("Rule lhs missing"), token).each do |contributing_kernel, contributes|
+            bits << predecessor.kernel_indices[contributing_kernel] if contributes
+          end
+        elsif index = predecessor.kernel_indices[pred_kernel]?
+          bits << index if predecessor.item_lookahead_set[pred_kernel].includes?(token)
         end
-        ann.merge_matrix(merging_list.map(&.contribution_matrix))
-        propagating_list -= merging_list
       end
+      bits
+    end
 
-      @annotation_list += propagating_list
+    def append_annotation_list(propagating_list : Array(InadequacyAnnotation), indexes : AnnotationIndexes = AnnotationIndexes.new) : Bool
+      return false if propagating_list.empty?
+      keys = indexes[id] ||= annotation_list.map { |entry| annotation_key(entry) }.to_set
+      appending = propagating_list.select { |entry| keys.add?(annotation_key(entry)) }
+      @annotation_list.concat(appending)
+      !appending.empty?
+    end
+
+    private def annotation_key(entry : InadequacyAnnotation) : AnnotationKey
+      {entry.state.id, entry.token, entry.actions, entry.contribution_matrix}
     end
 
     def first_kernels
@@ -410,7 +456,7 @@ module Lrama
     def item_lookahead_set : Hash(Item, Array(Grammar::Symbol))
       cached = @item_lookahead_set
       return cached if cached
-      pending = [self]
+      pending = [self] of State
       dependencies = {} of Int32 => Array(ItemLookaheadDependency)
       while state = pending.pop?
         state.collect_item_lookahead_dependencies(pending, dependencies)
@@ -448,6 +494,7 @@ module Lrama
 
     def item_lookahead_set=(set : Hash(Item, Array(Grammar::Symbol)))
       @item_lookahead_set = set
+      @dominant_contributions = nil
     end
 
     def predecessors_with_item(item : Item)

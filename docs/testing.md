@@ -145,3 +145,13 @@ and reduce rows, and includes/lookback/read/follow relations across seven gramma
 Native specs separately retain goto-follow metadata and transition rebuild behavior.
 The IELR split case checks fresh reduction metadata; unsplit cases retain existing
 lookahead arrays. Scratch output stays under `temp/state-transitions/`.
+
+`make spec-annotations` compares 26 complete observations with pinned Ruby in
+both frontends: distinct matrices and identity keys, shared insertion indexes,
+stored/incoming dominance caches (including nil), local kernel order, wide kernel
+indices and predecessor propagation. Ten IELR grammars compare every annotation
+matrix, filter, kernel, transition and reduction, including nested rules, recursive
+rules, precedence/nonassoc and token numbers above a machine word. Native specs
+also check cyclic work-queue retries, mutation snapshots and split-state cache reuse.
+The graph fixtures derive from the pinned `ielr/` and integration IELR examples;
+C scaffolding is omitted. Scratch output stays under `temp/annotation-paths/`.

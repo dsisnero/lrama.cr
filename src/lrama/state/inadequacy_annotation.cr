@@ -3,43 +3,30 @@ module Lrama
     class InadequacyAnnotation
       alias Action = State::Action::Shift | State::Action::Reduce
 
+      alias ContributionMatrix = Hash(Action, Bitmap::Bitmap?)
+
       getter state : State
       getter token : Grammar::Symbol
       getter actions : Array(Action)
-      getter contribution_matrix : Hash(Action, Hash(Item, Bool)?)
+      getter contribution_matrix : ContributionMatrix
 
       def initialize(
         @state : State,
         @token : Grammar::Symbol,
         @actions : Array(Action),
-        @contribution_matrix : Hash(Action, Hash(Item, Bool)?),
+        @contribution_matrix : ContributionMatrix,
       )
       end
 
-      def contributed?(item : Item)
-        @contribution_matrix.any? { |_, contributions| contributions && contributions[item]? }
+      # Positions refer to the containing state's kernels, not the origin state's.
+      def contributed?(kernel_index : Int32) : Bool
+        @contribution_matrix.any? { |_, contributions| contributions && contributions.includes?(kernel_index) }
       end
 
-      def merge_matrix(another_matrixes : Array(Hash(Action, Hash(Item, Bool)?)))
-        another_matrixes.each do |another_matrix|
-          another_matrix.each do |action, another_contributions|
-            contributions = @contribution_matrix[action]?
-            if contributions && another_contributions
-              another_contributions.each do |item, contributed|
-                contributions[item] = contributed || contributions[item]? == true
-              end
-              @contribution_matrix[action] = contributions
-            elsif contributions.nil?
-              @contribution_matrix[action] = another_contributions
-            end
-          end
-        end
-      end
-
-      def dominant_contribution(lookaheads : Hash(Item, Array(Grammar::Symbol)))
+      def dominant_contribution(lookaheads : Hash(Item, Array(Grammar::Symbol)), kernels : Array(Item)) : Array(Action)?
         actions = @actions.select do |action|
           contributions = contribution_matrix[action]?
-          contributions.nil? || contributions.any? { |item, contributed| contributed && lookaheads[item].includes?(token) }
+          contributions.nil? || Bitmap.any?(contributions) { |index| lookaheads[kernels[index]].includes?(token) }
         end
         return if actions.empty?
 

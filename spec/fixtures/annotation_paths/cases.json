@@ -1,0 +1,42 @@
+[
+  {
+    "name": "multiple-1",
+    "text": "%%\n\nstart: 'a' left 'd' | 'a' right 'e'\n     | 'b' left 'e' | 'b' right 'd';\nleft: 'x';\nright: 'x';\n"
+  },
+  {
+    "name": "multiple-2",
+    "text": "%%\n\nstart: 'a' left 'd' | 'a' right 'e'\n     | 'b' left 'e' | 'b' right 'd';\nleft: 'x' 'y';\nright: 'x' 'y';\n"
+  },
+  {
+    "name": "multiple-3",
+    "text": "%%\n\nstart: 'a' left 'd' | 'a' right 'e'\n     | 'b' left 'e' | 'b' right 'd';\nleft: 'x' 'y' 'z';\nright: 'x' 'y' 'z';\n"
+  },
+  {
+    "name": "nested-1",
+    "text": "%%\n\nstart: 'a' left 'd' | 'a' right 'e'\n     | 'b' left 'e' | 'b' right 'd';\nleft: 'x' left_tail;\nright: 'x' right_tail;\nleft_tail: 'y';\nright_tail: 'y';\n"
+  },
+  {
+    "name": "nested-2",
+    "text": "%%\n\nstart: 'a' left 'd' | 'a' right 'e'\n     | 'b' left 'e' | 'b' right 'd';\nleft: 'x' left_tail;\nright: 'x' right_tail;\nleft_tail: 'y' 'z';\nright_tail: 'y' 'z';\n"
+  },
+  {
+    "name": "nested-3",
+    "text": "%%\n\nstart: 'a' left 'd' | 'a' right 'e'\n     | 'b' left 'e' | 'b' right 'd';\nleft: 'x' left_tail;\nright: 'x' right_tail;\nleft_tail: 'y' 'z' 'w';\nright_tail: 'y' 'z' 'w';\n"
+  },
+  {
+    "name": "fig5",
+    "text": "%token a b c\n%precedence tLOWEST\n%precedence a\n%precedence tHIGHEST\n%%\nS: a A B a | b A B b;\nA: a C D E;\nB: c | %empty;\nC: D;\nD: a;\nE: a | %prec tHIGHEST;\n"
+  },
+  {
+    "name": "recursive",
+    "text": "%%\nlist: %empty | list 'x' list;\n"
+  },
+  {
+    "name": "nonassoc",
+    "text": "%nonassoc '+'\n%%\nexpr: expr '+' expr | 'n';\n"
+  },
+  {
+    "name": "high-token",
+    "text": "%token PAD0 PAD1 PAD2 PAD3 PAD4 PAD5 PAD6 PAD7 PAD8 PAD9 PAD10 PAD11 PAD12 PAD13 PAD14 PAD15 PAD16 PAD17 PAD18 PAD19 PAD20 PAD21 PAD22 PAD23 PAD24 PAD25 PAD26 PAD27 PAD28 PAD29 PAD30 PAD31 PAD32 PAD33 PAD34 PAD35 PAD36 PAD37 PAD38 PAD39 PAD40 PAD41 PAD42 PAD43 PAD44 PAD45 PAD46 PAD47 PAD48 PAD49 PAD50 PAD51 PAD52 PAD53 PAD54 PAD55 PAD56 PAD57 PAD58 PAD59 PAD60 PAD61 PAD62 PAD63 PAD64 PAD65 PAD66 PAD67 PAD68 PAD69 PAD70 PAD71 PAD72 PAD73 PAD74 PAD75 PAD76 PAD77 PAD78 PAD79 PAD80 PAD81 PAD82 PAD83 PAD84 PAD85 PAD86 PAD87 PAD88 PAD89 PAD90 PAD91 PAD92 PAD93 PAD94 PAD95 PAD96 PAD97 PAD98 PAD99 PAD100 PAD101 PAD102 PAD103 PAD104 PAD105 PAD106 PAD107 PAD108 PAD109 PAD110 PAD111 PAD112 PAD113 PAD114 PAD115 PAD116 PAD117 PAD118 PAD119 PAD120 PAD121 PAD122 PAD123 PAD124 PAD125 PAD126 PAD127 PAD128 PAD129 PAD130\n%%\n\nstart: 'a' left 'd' | 'a' right 'e'\n     | 'b' left 'e' | 'b' right 'd';\nleft: 'x' left_tail;\nright: 'x' right_tail;\nleft_tail: 'y';\nright_tail: 'y';\n"
+  }
+]
