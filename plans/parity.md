@@ -2,16 +2,16 @@
 
 ## Where we are
 
-- **Current focus:** current LALR/IELR conflict selection, counting, reports and
-  `%expect` validation are implemented; recursive IELR lookahead evaluation uses
-  an iterative dependency pass. See [completed conflict handling](parity/state-conflicts.md).
-  Correctness and runtime remain the priorities; Set bitmap storage is retained.
+- **Current focus:** transition lookup is indexed by symbol number; live/stale
+  replacements preserve traversal order and goto metadata. Includes/lookback
+  construction and split/unsplit lookahead caches follow the current source.
+  See [completed transitions and caches](parity/ielr-state-transitions.md).
 - **Next up:**
-  1. Port [IELR transition lookup/cache updates](parity/ielr-state-transitions.md):
-     preserve traversal order and move live goto metadata when a state splits.
-  2. Then port contribution-path identity/propagation and remaining LALR/IELR
-     changes, followed by runtime/codegen and CLI/reporting. Resolver re-audit
-     remains deferred; retain existing evidence and native diagnostic choices.
+  1. Port [IELR contribution paths and compatibility](parity/ielr-annotation-paths.md):
+     preserve distinct incoming matrices and use the containing state's kernels.
+  2. Finish remaining LALR/IELR changes, then runtime/codegen and CLI/reporting.
+     Correctness and runtime remain the priorities; Set storage is retained and
+     resolver re-audit stays deferred. Use existing evidence for completed work.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
 - **Status by area:**
   - Tooling: regex inventory rebased; Alys fork and regex-automata allocation fix
@@ -32,7 +32,8 @@
     experiment without an established grammar runtime win. Snapshot predicates,
     content hashes and state lookaheads are preserved. Digraph uses explicit frames
     and handles a 100,000-node chain. Conflict selection/counts and expectation
-    diagnostics now match scoped Ruby cases; transition/annotation changes remain.
+    diagnostics match scoped Ruby cases. Indexed transitions, stable cache moves
+    and single-pass relations are integrated; annotation propagation remains next.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
     Logos lexers. C signatures remain outside the target; broader parity unaudited.
   - CLI/reporters: new warnings/IELR reporting and changed output remain unaudited.
@@ -44,21 +45,25 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 109 `ported`, 135 `partial`, 9 `intentional_divergence`,
-    and 1,041 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 119 `ported`, 144 `partial`, 9 `intentional_divergence`,
+    and 1,022 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** this feature completes conflict handling; `94e16d6`
-  restores Set storage; `f8107e9` ports iterative Digraph.
+- **Last checkpoints:** this feature completes transition/cache behavior;
+  `f2a8cb2` ports conflict handling; `94e16d6` restores Set storage.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
   Committed specs are durable; `temp/` artifacts are disposable.
-- **Gates (2026-12-05):** `make lint` (160 files), `make test` (957 examples),
+- **Gates (2026-12-05):** `make lint` (161 files), `make test` (969 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-transitions` compares 14 transition/cache and full graph/relation
+  observations with Ruby in both frontends. Twelve native cases include cache
+  invalidation, stale handles and split/unsplit metadata; source RSpec passes
+  21 focused examples.
   `make spec-conflicts` compares 42 complete LALR/IELR count, action-selection,
   report/warning and expectation observations with Ruby in both frontends.
   Native CLI generation gating/error routing and recursive IELR are covered;
@@ -153,7 +158,8 @@
 - **Archived experiment:** [Packed bitmap storage](parity/packed-bitmaps.md).
 - **Complete change:** [Restore bitmap runtime baseline](parity/bitmap-speed-priority.md).
 - **Complete feature:** [LALR/IELR conflict handling](parity/state-conflicts.md).
-- **Active next area:** [IELR transitions and caches](parity/ielr-state-transitions.md).
+- **Complete feature:** [IELR transitions and caches](parity/ielr-state-transitions.md).
+- **Active next area:** [Contribution paths and compatibility](parity/ielr-annotation-paths.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),

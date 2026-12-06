@@ -35,9 +35,12 @@ module Lrama
       report_duration(:compute_always_follows) { compute_always_follows }
       report_duration(:compute_goto_follows) { compute_goto_follows }
       report_duration(:compute_inadequacy_annotations) { compute_inadequacy_annotations }
+      states_count_before_split = @states.size
       report_duration(:split_states) { split_states }
-      report_duration(:clear_look_ahead_sets) { clear_look_ahead_sets }
-      report_duration(:compute_look_ahead_sets) { compute_look_ahead_sets }
+      if @states.size != states_count_before_split
+        report_duration(:clear_look_ahead_sets) { clear_look_ahead_sets }
+        report_duration(:compute_look_ahead_sets) { compute_look_ahead_sets }
+      end
       report_duration(:compute_conflicts) { compute_conflicts(:ielr) }
       report_duration(:compute_default_reduction) { compute_default_reduction }
     end
@@ -269,8 +272,7 @@ module Lrama
       compute_direct_read_sets
       compute_reads_relation
       compute_read_sets
-      compute_includes_relation
-      compute_lookback_relation
+      compute_includes_and_lookback_relations
       compute_follow_sets
       compute_la
     end
@@ -303,44 +305,24 @@ module Lrama
       @read_sets = Digraph(State::Action::Goto, Bitmap::Bitmap).new(nterm_transitions, @reads_relation, base).compute
     end
 
-    private def transition(state : State, symbols : Array(Grammar::Symbol))
-      symbols.each do |sym|
-        state = state.transition(sym)
-      end
-      state
-    end
-
-    private def compute_includes_relation
+    private def compute_includes_and_lookback_relations
       @states.each do |state|
         state.nterm_transitions.each do |goto|
-          nterm = goto.next_sym
-          @grammar.find_rules_by_symbol!(nterm).each do |rule|
-            index = rule.rhs.size - 1
-            while index > -1
-              sym = rule.rhs[index]
-              break if sym.term?
-              state2 = transition(state, rule.rhs[0...index])
-              key = state2.nterm_transitions.find { |goto2| goto2.next_sym.token_id == sym.token_id }
-              raise "Goto by #{sym.name} on state #{state2.id} is not found" unless key
-              @includes_relation[key] ||= [] of State::Action::Goto
-              @includes_relation[key] << goto
-              break unless sym.nullable == true
-              index -= 1
+          @grammar.find_rules_by_symbol!(goto.next_sym).each do |rule|
+            includes = [] of State::Action::Goto
+            current = state
+            rule.rhs.each do |symbol|
+              step = current.transitions_by_symbol_number[symbol.number]?
+              raise "Can not transit by #{symbol} #{current}" unless step
+              includes.clear unless symbol.nullable
+              includes << step if step.is_a?(State::Action::Goto)
+              current = step.to_state
             end
-          end
-        end
-      end
-    end
-
-    private def compute_lookback_relation
-      @states.each do |state|
-        state.nterm_transitions.each do |goto|
-          nterm = goto.next_sym
-          @grammar.find_rules_by_symbol!(nterm).each do |rule|
-            state2 = transition(state, rule.rhs)
-            @lookback_relation[state2.id] ||= {} of Int32 => Array(State::Action::Goto)
-            @lookback_relation[state2.id][rule.id || 0] ||= [] of State::Action::Goto
-            @lookback_relation[state2.id][rule.id || 0] << goto
+            @lookback_relation[current.id] ||= {} of Int32 => Array(State::Action::Goto)
+            (@lookback_relation[current.id][rule.id || 0] ||= [] of State::Action::Goto) << goto
+            includes.reverse_each do |key|
+              (@includes_relation[key] ||= [] of State::Action::Goto) << goto
+            end
           end
         end
       end
@@ -660,6 +642,12 @@ module Lrama
     end
 
     private def clear_look_ahead_sets
+      @states.each do |state|
+        state.reduces.each do |reduce|
+          reduce.look_ahead = [] of Grammar::Symbol
+          reduce.look_ahead_sources = {} of Grammar::Symbol => Array(State::Action::Goto)
+        end
+      end
       @direct_read_sets.clear
       @reads_relation.clear
       @read_sets.clear

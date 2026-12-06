@@ -137,3 +137,11 @@ selected reductions/shifts, resolved actions, exact reports/warnings and `%expec
 errors/status. Native specs also cover CLI generation gating, error-stream routing,
 duplicate-rule lookahead sources, count invalidation and recursive IELR termination.
 Scratch output stays in `temp/conflict-counts/`; select Ruby via `RUBY` if needed.
+
+`make spec-transitions` compares 14 complete observations with pinned Ruby in
+both frontends: symbol-number lookup, live/stale transition replacement, cached
+metadata identity, predecessor identity, closure invalidation, full transition
+and reduce rows, and includes/lookback/read/follow relations across seven grammars.
+Native specs separately retain goto-follow metadata and transition rebuild behavior.
+The IELR split case checks fresh reduction metadata; unsplit cases retain existing
+lookahead arrays. Scratch output stays under `temp/state-transitions/`.

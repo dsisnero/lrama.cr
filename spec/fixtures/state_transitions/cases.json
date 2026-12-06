@@ -1,0 +1,37 @@
+[
+  {
+    "name": "overlap",
+    "text": "%token A 1\n%%\nstart: A;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "visit",
+    "text": "%%\nstart: 'a' 'b' | 'a' 'c' | 'a' 'd';\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "stale",
+    "text": "%%\nstart: 'a';\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "internal",
+    "text": "%%\nstart: x | y;\nx: target optional | target | %empty;\ny: target 'z';\ntarget: 't';\noptional: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "nullable",
+    "text": "%%\nstart: maybe required maybe;\nmaybe: %empty | 'a';\nrequired: 'b';\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "long_nullable",
+    "text": "%%\nstart: n0 n1 n2 n3 n4 n5 n6 n7 n8 n9 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19;\nn0: %empty | 'a';\nn1: %empty | 'a';\nn2: %empty | 'a';\nn3: %empty | 'a';\nn4: %empty | 'a';\nn5: %empty | 'a';\nn6: %empty | 'a';\nn7: %empty | 'a';\nn8: %empty | 'a';\nn9: %empty | 'a';\nn10: %empty | 'a';\nn11: %empty | 'a';\nn12: %empty | 'a';\nn13: %empty | 'a';\nn14: %empty | 'a';\nn15: %empty | 'a';\nn16: %empty | 'a';\nn17: %empty | 'a';\nn18: %empty | 'a';\nn19: %empty | 'a';\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "split",
+    "text": "%%\nstart: 'a' first 'd' | 'b' first 'e' | 'a' second 'e' | 'b' second 'd';\nfirst: 'c';\nsecond: 'c';\n",
+    "mode": "ielr"
+  }
+]

@@ -33,6 +33,10 @@ module Lrama
 
     @lane_items_by_symbol : Hash(Grammar::Symbol, Array(Tuple(Item, Item)))
     @transitions_cache : Array(Transition)?
+    @transitions_by_symbol_number_cache : Hash(Int32?, Transition)?
+    @item_index : Hash(Tuple(Grammar::Symbol?, Int32?, Int32), Array(Item))?
+    @internal_dependency_symbols : Hash(Grammar::Symbol, Set(Grammar::Symbol))?
+    @predecessor_set : Set(State)?
     @nterm_transitions_cache : Array(Action::Goto)?
     @term_transitions_cache : Array(Action::Shift)?
     @internal_dependencies : Hash(Action::Goto, Array(Action::Goto))
@@ -53,6 +57,7 @@ module Lrama
       @lane_items = {} of State => Array(Tuple(Item, Item))
       @lane_items_by_symbol = {} of Grammar::Symbol => Array(Tuple(Item, Item))
       @transitions_cache = nil
+      @transitions_by_symbol_number_cache = nil
       @nterm_transitions_cache = nil
       @term_transitions_cache = nil
       @conflicts = [] of ShiftReduceConflict | ReduceReduceConflict
@@ -84,6 +89,9 @@ module Lrama
     def closure=(closure : Array(Item))
       @closure = closure
       @items = @kernels + @closure
+      @item_index = nil
+      @internal_dependency_symbols = nil
+      @internal_dependencies.clear
     end
 
     def non_default_reduces
@@ -121,6 +129,7 @@ module Lrama
       end
       @reduces = reduces
       @transitions_cache = nil
+      @transitions_by_symbol_number_cache = nil
       @nterm_transitions_cache = nil
       @term_transitions_cache = nil
     end
@@ -144,11 +153,11 @@ module Lrama
     end
 
     def nterm_transitions
-      @nterm_transitions_cache ||= transitions.select(Action::Goto).map(&.as(Action::Goto))
+      @nterm_transitions_cache ||= transitions.select(Action::Goto)
     end
 
     def term_transitions
-      @term_transitions_cache ||= transitions.select(Action::Shift).map(&.as(Action::Shift))
+      @term_transitions_cache ||= transitions.select(Action::Shift)
     end
 
     def selected_term_transitions
@@ -166,12 +175,12 @@ module Lrama
       end
     end
 
+    def transitions_by_symbol_number : Hash(Int32?, Transition)
+      @transitions_by_symbol_number_cache ||= transitions.to_h { |entry| {entry.next_sym.number, entry} }
+    end
+
     def transition(sym : Grammar::Symbol)
-      if sym.term?
-        term_transitions.find(&.next_sym.==(sym)).try(&.to_state) || raise "Can not transit by #{sym} #{self}"
-      else
-        nterm_transitions.find(&.next_sym.==(sym)).try(&.to_state) || raise "Can not transit by #{sym} #{self}"
-      end
+      transitions_by_symbol_number[sym.number]?.try(&.to_state) || raise "Can not transit by #{sym} #{self}"
     end
 
     def find_reduce_by_item!(item : Item)
@@ -192,20 +201,27 @@ module Lrama
           Action::Goto.new(self, transition.next_sym, transition.to_items, @items_to_state[transition.to_items])
         end
 
-      transitions.delete(transition)
-      transitions << new_transition
+      transitions.map! do |current|
+        next current unless current.next_sym == transition.next_sym
+        if new_transition.is_a?(Action::Goto) && current.is_a?(Action::Goto)
+          transfer_goto_metadata(current, new_transition)
+        end
+        new_transition
+      end
       @nterm_transitions_cache = nil
       @term_transitions_cache = nil
-      if new_transition.is_a?(Action::Goto) && transition.is_a?(Action::Goto)
-        if follow_items = @follow_kernel_items.delete(transition)
-          @follow_kernel_items[new_transition] = follow_items
-        end
-        if always_terms = @always_follows.delete(transition)
-          @always_follows[new_transition] = always_terms
-        end
-        if goto_terms = @goto_follows.delete(transition)
-          @goto_follows[new_transition] = goto_terms
-        end
+      @transitions_by_symbol_number_cache = nil
+    end
+
+    private def transfer_goto_metadata(current : Action::Goto, replacement : Action::Goto)
+      if follow_items = @follow_kernel_items.delete(current)
+        @follow_kernel_items[replacement] = follow_items
+      end
+      if always_terms = @always_follows.delete(current)
+        @always_follows[replacement] = always_terms
+      end
+      if goto_terms = @goto_follows.delete(current)
+        @goto_follows[replacement] = goto_terms
       end
     end
 
@@ -379,7 +395,8 @@ module Lrama
     def lhs_contributions(sym : Grammar::Symbol, token : Grammar::Symbol)
       return @lhs_contributions[sym][token] if @lhs_contributions[sym]? && @lhs_contributions[sym][token]?
 
-      transition = nterm_transitions.find { |goto| goto.next_sym == sym }
+      transition = transitions_by_symbol_number[sym.number]?.as?(Action::Goto)
+      raise "Goto not found for #{sym} on state #{id}" unless transition
       @lhs_contributions[sym] ||= {} of Grammar::Symbol => Hash(Item, Bool)
       @lhs_contributions[sym][token] =
         if always_follows[transition].includes?(token)
@@ -417,7 +434,7 @@ module Lrama
           lookaheads[item] = [] of Grammar::Symbol
         elsif item.position == 1
           lookaheads[item] = @predecessors.reduce([] of Grammar::Symbol) do |symbols, predecessor|
-            transition = predecessor.nterm_transitions.find { |entry| entry.next_sym == item.rule.lhs }
+            transition = predecessor.transitions_by_symbol_number[item.rule.lhs.try(&.number)]?.as?(Action::Goto)
             raise "Missing goto action" unless transition
             symbols | predecessor.goto_follows[transition]
           end
@@ -436,17 +453,23 @@ module Lrama
     def predecessors_with_item(item : Item)
       result = [] of Tuple(State, Item)
       @predecessors.each do |pre|
-        pre.items.each do |candidate|
-          result << {pre, candidate} if candidate.predecessor_item_of?(item)
+        pre.items_for_rule(item.rule, item.position - 1).each do |candidate|
+          result << {pre, candidate}
         end
       end
       result
     end
 
+    def items_for_rule(rule : Grammar::Rule, position : Int32) : Array(Item)
+      index = (@item_index ||= @items.group_by { |item| {item.rule.lhs, item.rule.lineno, item.position} })
+      candidates = index[{rule.lhs, rule.lineno, position}]? || [] of Item
+      candidates.select { |item| item.rule == rule }
+    end
+
     def goto_follow_set(nterm_token : Grammar::Symbol)
       return [] of Grammar::Symbol if nterm_token.accept_symbol?
       core = lalr_isocore
-      goto_action = core.nterm_transitions.find { |goto_entry| goto_entry.next_sym == nterm_token }
+      goto_action = core.transitions_by_symbol_number[nterm_token.number]?.as?(Action::Goto)
       raise "Goto not found for #{nterm_token} on state #{core.id}" unless goto_action
       @kernels
         .select { |kernel| core.follow_kernel_items[goto_action][kernel] }
@@ -457,11 +480,23 @@ module Lrama
     def internal_dependencies(goto : Action::Goto)
       return @internal_dependencies[goto] if @internal_dependencies[goto]?
 
-      syms = @items.select do |item|
-        item.next_sym == goto.next_sym && item.symbols_after_transition.all?(&.nullable) && item.position == 0
-      end.compact_map(&.rule.lhs)
-      syms.uniq!
-      @internal_dependencies[goto] = nterm_transitions.select { |goto2| syms.includes?(goto2.next_sym) }
+      symbols = internal_dependency_symbols[goto.next_sym]?
+      @internal_dependencies[goto] = nterm_transitions.select { |entry| symbols.try(&.includes?(entry.next_sym)) }
+    end
+
+    private def internal_dependency_symbols
+      @internal_dependency_symbols ||= begin
+        symbols = {} of Grammar::Symbol => Set(Grammar::Symbol)
+        @items.each do |item|
+          next unless item.position == 0
+          next_sym = item.next_sym
+          next unless next_sym && item.symbols_after_transition.all?(&.nullable)
+          lhs = item.rule.lhs
+          next unless lhs
+          (symbols[next_sym] ||= Set(Grammar::Symbol).new) << lhs
+        end
+        symbols
+      end
     end
 
     def successor_dependencies(goto : Action::Goto)
@@ -487,13 +522,13 @@ module Lrama
       end
 
       state_items.compact_map do |state, item|
-        state.nterm_transitions.find { |goto_entry| goto_entry.next_sym == item.rule.lhs }
+        state.transitions_by_symbol_number[item.rule.lhs.try(&.number)]?.as?(Action::Goto)
       end
     end
 
     def append_predecessor(prev_state : State)
-      @predecessors << prev_state
-      @predecessors.uniq!
+      seen = (@predecessor_set ||= Set(State).new.compare_by_identity)
+      @predecessors << prev_state if seen.add?(prev_state)
     end
   end
 end
