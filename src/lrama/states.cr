@@ -10,6 +10,8 @@ module Lrama
 
     getter states : Array(State)
 
+    @nterm_transitions : Array(State::Action::Goto)?
+
     def initialize(@grammar : Grammar, @tracer : Tracer = Tracer.new)
       @states = [] of State
       @direct_read_sets = {} of State::Action::Goto => Bitmap::Bitmap
@@ -234,6 +236,7 @@ module Lrama
     end
 
     private def compute_lr0_states
+      @nterm_transitions = nil
       queue = [] of State
       states_created = {} of Array(State::Item) => State
 
@@ -259,13 +262,7 @@ module Lrama
     end
 
     private def nterm_transitions
-      transitions = [] of State::Action::Goto
-      @states.each do |state|
-        state.nterm_transitions.each do |goto|
-          transitions << goto
-        end
-      end
-      transitions
+      @nterm_transitions ||= @states.flat_map(&.nterm_transitions)
     end
 
     private def compute_look_ahead_sets
@@ -561,9 +558,11 @@ module Lrama
 
     private def compute_goto_internal_or_predecessor_dependencies
       relations = {} of State::Action::Goto => Array(State::Action::Goto)
+      # Origins are valid only until splitting changes predecessor relationships.
+      cache = State::ItemOriginsCache.new
       @states.each do |state|
         state.nterm_transitions.each do |goto|
-          relations[goto] = state.internal_dependencies(goto) + state.predecessor_dependencies(goto)
+          relations[goto] = state.internal_dependencies(goto) + state.predecessor_dependencies(goto, cache)
         end
       end
       relations
@@ -582,6 +581,7 @@ module Lrama
           compute_state(state, transition, transition.to_state)
         end
       end
+      @nterm_transitions = nil
     end
 
     private def compute_inadequacy_annotations

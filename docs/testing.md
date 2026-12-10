@@ -155,3 +155,12 @@ rules, precedence/nonassoc and token numbers above a machine word. Native specs
 also check cyclic work-queue retries, mutation snapshots and split-state cache reuse.
 The graph fixtures derive from the pinned `ielr/` and integration IELR examples;
 C scaffolding is omitted. Scratch output stays under `temp/annotation-paths/`.
+
+`make spec-origins` compares 28 complete observations with pinned Ruby in both
+frontends: ordered/deduplicated origins and dependencies, shared cache reuse,
+independent reconstruction, distinct equal-ID state objects, a 2,000-position
+chain, converging layers and transition-list invalidation. Ten existing annotation
+fixtures compare every pre-split kernel's origins, ordered dependency relations,
+final transitions/reductions and nonterminal enumeration. Native specs additionally
+verify query counts, positive-dot/suffix filters and cache identity across passes.
+Scratch output stays under `temp/item-origins/`.

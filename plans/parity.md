@@ -2,13 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** distinct annotation paths, containing-kernel contributions,
-  predecessor propagation and cached compatibility follow the pinned source.
-  Full annotation/split graphs match in both frontends; native Item/lookahead
-  boundaries remain. See [completed annotations](parity/ielr-annotation-paths.md).
+- **Current focus:** predecessor origins are memoized per dependency construction,
+  preserving order and State identity; nonterminal enumeration follows graph
+  lifecycle. See [completed origins](parity/ielr-predecessor-origins.md).
 - **Next up:**
-  1. Port [predecessor origins/dependencies](parity/ielr-predecessor-origins.md):
-     share iterative origin caches during pre-split dependency construction.
+  1. Port [lookahead materialization](parity/state-lookahead-materialization.md):
+     preserve symbol order and isolate mutable arrays/bitmap cache keys.
   2. Finish remaining LALR/IELR changes, then runtime/codegen and CLI/reporting.
      Correctness and runtime remain the priorities; Set storage is retained and
      resolver re-audit stays deferred. Use existing evidence for completed work.
@@ -34,7 +33,7 @@
     and handles a 100,000-node chain. Conflict selection/counts and expectation
     diagnostics match scoped Ruby cases. Indexed transitions, stable cache moves
     and single-pass relations are integrated. Distinct annotation paths, indexed
-    contributions and compatibility caches are ported; predecessor origins are next.
+    contributions, compatibility and origin caches are ported; materialization is next.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
     Logos lexers. C signatures remain outside the target; broader parity unaudited.
   - CLI/reporters: new warnings/IELR reporting and changed output remain unaudited.
@@ -46,21 +45,23 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 123 `ported`, 157 `partial`, 9 `intentional_divergence`,
-    and 1,005 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 125 `ported`, 160 `partial`, 9 `intentional_divergence`,
+    and 1,000 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** this feature completes annotation paths/compatibility;
-  `30f9890` ports transitions/caches; `f2a8cb2` ports conflict handling.
+- **Last checkpoints:** this feature completes predecessor origins/dependencies;
+  `c76b5ff` ports annotation paths; `30f9890` ports transitions/caches.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-  Committed specs are durable; `temp/` artifacts are disposable.
-- **Gates (2026-12-06):** `make lint` (163 files), `make test` (1,001 examples),
+- **Gates (2026-12-10):** `make lint` (165 files), `make test` (1,013 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-origins` matches 28 full origin/cache/dependency and graph observations
+  in both frontends; 12 native cases cover convergence, 2,000 positions and lifecycle.
+  Eight focused upstream tests pass directly; locked bundle lacks gems (see origins).
   `make spec-annotations` matches 26 full API/cache/propagation and IELR graph
   observations in both frontends; 32 native cases and 45 focused source RSpec
   examples cover kernel order, out-of-lane contributions, cycles and cache reuse.
@@ -164,7 +165,8 @@
 - **Complete feature:** [LALR/IELR conflict handling](parity/state-conflicts.md).
 - **Complete feature:** [IELR transitions and caches](parity/ielr-state-transitions.md).
 - **Complete feature:** [Contribution paths and compatibility](parity/ielr-annotation-paths.md).
-- **Active next area:** [Predecessor origins/dependencies](parity/ielr-predecessor-origins.md).
+- **Complete feature:** [Predecessor origins/dependencies](parity/ielr-predecessor-origins.md).
+- **Active next area:** [Lookahead materialization](parity/state-lookahead-materialization.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
@@ -174,8 +176,7 @@
 
 ## Historical baseline evidence
 
-The following completed/audit pages describe b5eba1e. They remain useful evidence,
-but are not current implementation instructions or current class-level signoff:
+These b5eba1e snapshots are historical evidence, not current class-level signoff:
 
 - [Declaration contracts](parity/declaration-contracts.md).
 - [Precedence usage](parity/precedence.md) and

@@ -11,6 +11,20 @@ module Lrama
     alias AnnotationKey = Tuple(Int32, Grammar::Symbol, Array(InadequacyAnnotation::Action), InadequacyAnnotation::ContributionMatrix)
     alias AnnotationIndexes = Hash(Int32, Set(AnnotationKey))
     alias DominantContributions = Hash(InadequacyAnnotation, Array(InadequacyAnnotation::Action)?)
+    alias ItemPair = Tuple(State, Item)
+    alias ItemOriginsCache = Hash(ItemOriginKey, Array(ItemPair))
+
+    # State identity is independent of its display ID; Items retain native value semantics.
+    record ItemOriginKey, state : State, item : Item do
+      def ==(other : self) : Bool
+        state.same?(other.state) && item == other.item
+      end
+
+      def hash(hasher)
+        {state.object_id, item.rule_id, item.position}.hash(hasher)
+      end
+    end
+
     alias ItemLookaheadDependency = Tuple(State, Item, Array(Tuple(State, Item)))
 
     getter id : Int32
@@ -552,25 +566,48 @@ module Lrama
       @successor_dependencies[goto] = goto.to_state.nterm_transitions.select { |next_goto| next_goto.next_sym.nullable == true }
     end
 
-    def predecessor_dependencies(goto : Action::Goto)
-      state_items = [] of Tuple(State, Item)
-      @kernels.select do |kernel|
-        kernel.next_sym == goto.next_sym && kernel.symbols_after_transition.all?(&.nullable)
-      end.each do |item|
-        queue = predecessors_with_item(item)
-        until queue.empty?
-          st, it = queue.pop
-          if it.position == 0
-            state_items << {st, it}
-          else
-            st.predecessors_with_item(it).each { |pair| queue << pair }
-          end
-        end
+    def predecessor_dependencies(goto : Action::Goto, cache : ItemOriginsCache = ItemOriginsCache.new)
+      state_items = [] of ItemPair
+      @kernels.each do |kernel|
+        next unless kernel.position > 0 && kernel.next_sym == goto.next_sym && kernel.symbols_after_transition.all?(&.nullable)
+        state_items.concat(item_origins(kernel, cache))
       end
 
       state_items.compact_map do |state, item|
         state.transitions_by_symbol_number[item.rule.lhs.try(&.number)]?.as?(Action::Goto)
+      end.uniq!
+    end
+
+    def item_origins(item : Item, cache : ItemOriginsCache) : Array(ItemPair)
+      key = ItemOriginKey.new(self, item)
+      stack = [key]
+      while current_key = stack.last?
+        state = current_key.state
+        current = current_key.item
+        if cache.has_key?(current_key)
+          stack.pop
+        elsif current.position == 0
+          cache[current_key] = [{state, current}]
+          stack.pop
+        else
+          predecessors = state.predecessors_with_item(current)
+          pending = predecessors.compact_map do |predecessor, previous_item|
+            previous = ItemOriginKey.new(predecessor, previous_item)
+            previous unless cache.has_key?(previous)
+          end
+          if pending.empty?
+            origins = [] of ItemPair
+            predecessors.reverse_each do |predecessor, previous_item|
+              origins.concat(cache[ItemOriginKey.new(predecessor, previous_item)])
+            end
+            cache[current_key] = origins.uniq! { |origin| ItemOriginKey.new(origin[0], origin[1]) }
+            stack.pop
+          else
+            stack.concat(pending)
+          end
+        end
       end
+      cache[key]
     end
 
     def append_predecessor(prev_state : State)
