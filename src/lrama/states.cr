@@ -13,6 +13,7 @@ module Lrama
     @nterm_transitions : Array(State::Action::Goto)?
 
     def initialize(@grammar : Grammar, @tracer : Tracer = Tracer.new)
+      @bitmap_to_terms_cache = {} of Array(Int32) => Array(Grammar::Symbol)
       @states = [] of State
       @direct_read_sets = {} of State::Action::Goto => Bitmap::Bitmap
       @reads_relation = {} of State::Action::Goto => Array(State::Action::Goto)
@@ -355,7 +356,13 @@ module Lrama
     end
 
     private def bitmap_to_terms(bit : Bitmap::Bitmap)
-      Bitmap.to_array(bit).map { |number| @grammar.find_symbol_by_number!(number) }
+      # Sorted positions snapshot the mutable Set key. Cached arrays stay private:
+      # each projection/reduction owns its writable array, but shares Symbols.
+      positions = Bitmap.to_array(bit)
+      cached = @bitmap_to_terms_cache[positions] ||= positions.map do |number|
+        @grammar.find_symbol_by_number!(number)
+      end
+      cached.dup
     end
 
     private def compute_conflicts(lr_type : Symbol)

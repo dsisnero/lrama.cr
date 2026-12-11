@@ -1,32 +1,59 @@
-# State lookahead materialization and cache isolation — active next area
+# State lookahead materialization and cache isolation — complete
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
-Continue the existing native state engine. [Predecessor origins](ielr-predecessor-origins.md),
-[annotation paths](ielr-annotation-paths.md), [transitions](ielr-state-transitions.md)
-and [conflicts](state-conflicts.md) are complete at their documented boundaries.
+Completed 2026-12-10. Next: [bitmap flow between IELR follow passes](ielr-follow-bitmaps.md).
 
-## Reset handoff (2026-12-10)
+## Contract and implementation
 
-Last implementation commit: `b8f00af`, pushed to `main`. The working tree was
-clean after push. No materialization implementation or experiment has started.
-Read `plans/parity.md` first, then this page; use the completed feature pages only
-when their evidence is needed. Do not reconstruct the queue from chat history.
+`States#bitmap_to_terms` memoizes symbol resolution per States/grammar instance,
+including the empty set, and retains its cache when lookaheads are rebuilt.
+Symbol order is ascending bitmap position; returned elements preserve grammar
+Symbol identity. No second state engine or bitmap backend was introduced.
 
-Resume with `git status`, `git log --oneline -10`, `make inventory-preflight`,
-`make lint`, `make test`, and `make inventory`. Recorded native baseline:
-165 lint files, 1,013 default/Logos specs; build, generated lexer integration,
-Alys and regex inventory all pass. The four paired targets below also pass.
+Ruby keys the cache by immutable arbitrary-precision integers and shares frozen
+arrays. Native Bitmap is a mutable Set(Int32), and existing public projections,
+reductions and IELR follow maps expose writable Array(Symbol) values. The native
+cache therefore uses a fresh sorted position array as its private key and keeps
+its symbol array private. Every conversion returns a shallow copy. Equal bitmap
+contents reuse symbol resolution even if Set insertion order differs. Mutating
+an input Set, a projection, a reduction, or a follow array cannot corrupt cached
+keys or values. The grammar Symbols themselves remain shared intentionally.
 
-Start at `src/lrama/states.cr` (`bitmap_to_terms`, projections at `direct_read_sets`
-through `la`, and conversion consumers in `compute_la`, `compute_always_follows`,
-`compute_goto_follows`). Read `lrama/lib/lrama/states.rb#bitmap_to_terms` and
-`lrama/spec/lrama/states_spec.rb` → `describe '#bitmap_to_terms'` (four source tests).
-First add characterization specs for ordering, empty sets, separate grammars,
-bitmap mutation after conversion, returned-array mutation and reconstruction.
-Then choose a cache/ownership design from that evidence; do not prematurely share
-mutable arrays or Set keys. Record any deliberate native API divergence.
+This is a deliberate native API divergence: returned arrays stay mutable and do
+not have Ruby's frozen-array identity/rejection behavior. The cache belongs to a
+States instance over its prepared grammar; mutating that grammar's symbol-number
+mapping after constructing states is outside this lifecycle. Sorting, key arrays
+and returned array copies still allocate; no runtime speedup is claimed.
 
-Run the unchanged focused source tests without installing or updating dependencies:
+All existing conversion consumers use this ownership boundary without changes:
+`direct_read_sets`, `read_sets`, `follow_sets`, `la`, reduction lookaheads,
+`always_follows` and `goto_follows`. The latter two remain native arrays rather
+than Ruby integer bitmaps; direct bitmap flow is the next separate feature.
+
+## Evidence
+
+- `spec/state_materialization_spec.cr`: seven cases cover source order and Symbol
+  identity, empty conversions, separate grammars, input bitmap mutation/restoration,
+  caller mutation, lookahead reconstruction, and reduction/IELR follow ownership.
+  Private cache object IDs establish reuse across equal contents and rebuilding;
+  public results cannot mutate the cached arrays.
+- `make spec-materialization`: 14 complete snapshots from all seven existing
+  transition fixtures, before and after lookahead reconstruction, match Ruby in
+  both grammar frontends. Snapshots contain every direct/read/follow/LA row,
+  reduction lookahead and live-transition always/goto-follow value. Follow
+  bitmaps are projected to ordered positions solely for representation comparison.
+  Absent live-transition follow metadata is emitted as null in both languages;
+  Ruby can store nil entries where native maps omit them. This does not sign off
+  whole-map key presence or arbitrary stale handles.
+- Ruby `states_spec.rb --example bitmap_to_terms`: four unchanged examples pass
+  under installed mise Ruby/RSpec with `RUBYLIB=lib:spec` and isolated Git config.
+  The locked bundle still lacks gems; this is a focused run, not a full bundle run.
+- Required gates: lint (167 files), default specs (1,020 examples), regex inventory
+  (1,294 declarations / 453 test rows), build, generated Logos integration and
+  Alys pass. The 28 origins, 26 annotations, 14 transitions and 42 conflicts
+  complete paired observations remain green in both frontends.
+
+Reproduce the focused source tests without dependency changes:
 
 ```bash
 cd lrama
@@ -35,39 +62,4 @@ GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 RUBYLIB=lib:spec \
   rspec spec/lrama/states_spec.rb --example bitmap_to_terms
 ```
 
-The command above was verified during this handoff: four examples, no failures.
-The locked bundle currently lacks rdoc/rexml/rbs-inline/psych/prism/terminal-table
-versions; `bundle exec` cannot start. Direct installed-RSpec evidence is scoped,
-not a successful locked/full upstream run. Leave `lrama/`, `racc/`, source pins,
-dependency pins and regex inventory vocabulary unchanged. Scratch belongs in `temp/`.
-
-## Ordered implementation
-
-1. Read source `States#bitmap_to_terms` and its nearest specs: source memoizes
-   frozen symbol arrays per grammar, including the empty set and reuse across
-   lookahead reconstruction. Native conversion currently remaps each Bitmap.
-2. Characterize native mutation/ownership boundaries before adding caching.
-   Crystal Array(Symbol) is mutable; do not share writable cached results across
-   reductions/reporting if a caller can alter another state's lookaheads. Preserve
-   source order, grammar isolation and stable bitmap-key contents. Native Bitmap
-   is a mutable Set, so it must not become an unprotected mutable cache key.
-3. Adapt `direct_read_sets`, `read_sets`, `follow_sets`, `la` and reduction/follow
-   consumers only as needed for correct materialization. Preserve native APIs or
-   document a deliberate representation boundary with specs; do not add a second
-   state engine or replace the established Set bitmap backend.
-4. Keep the 28 origin, 26 annotation, 14 transition and 42 conflict comparisons
-   green. Verify complete source/native contents and native mutation isolation,
-   run required gates, update inventory/main handoff and commit the feature.
-
-Regression commands: `make spec-origins`, `make spec-annotations`,
-`make spec-transitions`, `make spec-conflicts`. At completion also run `make lint`,
-`make test`, `make inventory`, `make build`, `make spec-logos`, and `make spec-alys`.
-Update the affected ledger rows with real evidence; keep the main plan within
-200 lines / 16,000 bytes (it is currently at the line limit). Commit feature,
-specs, evidence and handoff together, then pull with rebase, push and verify status.
-
-After this feature, inspect source `compute_goto_follows` and its adjacent specs:
-it passes computed always-follow bitmaps directly rather than converting native
-symbol arrays back to bitmaps. Continue remaining state/CLI/reporting work in the
-upgrade order. Resolver re-audit stays deferred; correctness and runtime take
-priority over memory. No quantitative speed claim without measurement.
+Reference checkouts, dependency pins and regex discovery vocabulary are unchanged.

@@ -2,12 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** predecessor origins are memoized per dependency construction,
-  preserving order and State identity; nonterminal enumeration follows graph
-  lifecycle. See [completed origins](parity/ielr-predecessor-origins.md).
+- **Current focus:** lookahead materialization caches private position/symbol snapshots,
+  preserving order and grammar identity while returning writable array copies.
+  See [completed materialization](parity/state-lookahead-materialization.md).
 - **Next up:**
-  1. Port [lookahead materialization](parity/state-lookahead-materialization.md):
-     preserve symbol order and isolate mutable arrays/bitmap cache keys.
+  1. Port [direct IELR follow bitmap flow](parity/ielr-follow-bitmaps.md):
+     reuse computed sets without reconstructing them from symbol arrays.
   2. Finish remaining LALR/IELR changes, then runtime/codegen and CLI/reporting.
      Correctness and runtime remain the priorities; Set storage is retained and
      resolver re-audit stays deferred. Use existing evidence for completed work.
@@ -33,7 +33,7 @@
     and handles a 100,000-node chain. Conflict selection/counts and expectation
     diagnostics match scoped Ruby cases. Indexed transitions, stable cache moves
     and single-pass relations are integrated. Distinct annotation paths, indexed
-    contributions, compatibility and origin caches are ported; materialization is next.
+    contributions, compatibility, origins and materialization caches are ported.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
     Logos lexers. C signatures remain outside the target; broader parity unaudited.
   - CLI/reporters: new warnings/IELR reporting and changed output remain unaudited.
@@ -45,23 +45,23 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 125 `ported`, 160 `partial`, 9 `intentional_divergence`,
-    and 1,000 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 125 `ported`, 164 `partial`, 10 `intentional_divergence`,
+    and 995 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `b8f00af` completes predecessor origins/dependencies;
+- **Last checkpoints:** materialization complete; `b8f00af` ports origins/dependencies;
   `c76b5ff` ports annotation paths; `30f9890` ports transitions/caches.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-10):** `make lint` (165 files), `make test` (1,013 examples),
+- **Gates (2026-12-10):** `make lint` (167 files), `make test` (1,020 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-materialization`: 14 complete paired snapshots; seven native ownership specs.
   `make spec-origins` matches 28 full origin/cache/dependency and graph observations
   in both frontends; 12 native cases cover convergence, 2,000 positions and lifecycle.
-  Eight focused upstream tests pass directly; locked bundle lacks gems (see origins).
   `make spec-annotations` matches 26 full API/cache/propagation and IELR graph
   observations in both frontends; 32 native cases and 45 focused source RSpec
   examples cover kernel order, out-of-lane contributions, cycles and cache reuse.
@@ -86,7 +86,6 @@
   does not hang; its scan-or-error implementation is the native fix contract.
   `make spec-bodies` compares 38 complete capture observations in both frontends,
   asserts six native extension bodies and executes protected generated programs.
-  Native specs separately guard four lexer-DSL pattern contexts.
   `make spec-quoting` compares 25 full shared observations in both frontends,
   asserts twelve native extension selections separately and executes generated
   nested/escaped/Unicode interpolation programs with both generated lexers.
@@ -118,14 +117,14 @@
   specs cover direct selection/failure state and parsed prepare in both frontends.
   Focused current upstream lexer/parser RSpec passes 268 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
-  Reference tests were unchanged. Probe format/lint pass.
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and Root code/hook projections. Generated params now preserve
   all blocks; native name/type syntax differs from C signatures. Native Rule
   default arrays and unresolved-LHS displays are explicit extensions; its Hash
   follows Crystal value equality. Collection freezing, remaining Rule queries
-  and broader resolver/state behavior remain partial or unaudited. Reference
+  and broader resolver/state behavior remain partial or unaudited. Materialization
+  returns writable copies of private cached arrays instead of Ruby frozen arrays. Reference
   literal/comment exclusion is complete at its scoped boundary; fixed-mode
   action-body protection now has paired evidence. Top-level
   unterminated trivia and commented rule lookahead now match the pinned source.
@@ -166,7 +165,8 @@
 - **Complete feature:** [IELR transitions and caches](parity/ielr-state-transitions.md).
 - **Complete feature:** [Contribution paths and compatibility](parity/ielr-annotation-paths.md).
 - **Complete feature:** [Predecessor origins/dependencies](parity/ielr-predecessor-origins.md).
-- **Active next area:** [Lookahead materialization](parity/state-lookahead-materialization.md).
+- **Complete feature:** [Lookahead materialization](parity/state-lookahead-materialization.md).
+- **Active next area:** [IELR follow bitmap flow](parity/ielr-follow-bitmaps.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),

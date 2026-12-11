@@ -94,8 +94,8 @@ see the main plan's separate parity-signoff limitations.
 Upstream tests use mise Ruby, while the default tool shell selects Homebrew Ruby
 with a separate gem directory. As of 2026-12-10, the locked bundle lacks several
 gem versions and `bundle exec` cannot start. Installed mise Ruby/RSpec can run
-focused unchanged specs directly with `RUBYLIB=lib:spec`; the active
-[materialization handoff](../plans/parity/state-lookahead-materialization.md)
+focused unchanged specs directly with `RUBYLIB=lib:spec`; the completed
+[materialization evidence](../plans/parity/state-lookahead-materialization.md)
 contains the exact command. Do not update dependencies merely to resume.
 
 Use the installed mise Ruby explicitly when checking or running the locked suite:

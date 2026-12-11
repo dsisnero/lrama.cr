@@ -120,6 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
+.PHONY: spec-materialization
+spec-materialization:
+	bash spec/integration/state_materialization.sh
+
 .PHONY: spec-origins
 spec-origins:
 	bash spec/integration/item_origins.sh
@@ -311,6 +315,7 @@ help:
 	@echo "  spec-quoting       - Compare action quote/comment scanning and execute native interpolation"
 	@echo "  spec-rule-values   - Compare Rule equality, displays, traces and diagnostics"
 	@echo "  spec-conflicts     - Compare LALR/IELR conflict selection, counts and expectations"
+	@echo "  spec-materialization - Compare lookahead materialization and reconstruction"
 	@echo "  spec-origins       - Compare cached predecessor origins, dependencies and IELR graphs"
 	@echo "  spec-annotations   - Compare distinct IELR annotation paths, caches and split graphs"
 	@echo "  spec-transitions   - Compare state transition caches and includes/lookback relations"
