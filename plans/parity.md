@@ -2,12 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** State Items retain native value semantics; composed hashing
-  now agrees with equality, and completed transition tails safely return [].
-  See [completed Item contract](parity/state-item-contract.md).
+- **Current focus:** IELR kernel-follow membership and successor dependencies
+  match source at documented value-key boundaries; existing algorithm retained.
+  See [completed kernel-follow audit](parity/ielr-kernel-follows.md).
 - **Next up:**
-  1. Audit [IELR kernel-follow membership](parity/ielr-kernel-follows.md):
-     compare complete base/dependency/membership maps and native value keys.
+  1. Audit [LALR read/follow propagation](parity/lalr-read-follow-sets.md):
+     compare complete phase bitmaps/reads edges and native Set ownership.
   2. Finish remaining LALR/IELR changes, then runtime/codegen and CLI/reporting.
      Correctness and runtime remain the priorities; Set storage is retained and
      resolver re-audit stays deferred. Use existing evidence for completed work.
@@ -45,20 +45,21 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 137 `ported`, 171 `partial`, 13 `intentional_divergence`,
-    and 973 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 140 `ported`, 172 `partial`, 13 `intentional_divergence`,
+    and 969 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** Item contract complete; `3a02e5b` ports LA aggregation;
-  `e6e5996` follow flow; `10cab04` materialization; `b8f00af` origins; `c76b5ff` annotations.
+- **Last checkpoints:** kernel-follow audit complete; `ba12bd1` fixes Item contracts;
+  `3a02e5b` LA aggregation; `e6e5996` follow flow; `10cab04` materialization; `b8f00af` origins.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-11):** `make lint` (172 files), `make test` (1,037 examples),
+- **Gates (2026-12-11):** `make lint` (174 files), `make test` (1,043 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-kernel-follows`: 20 full paired phase/dependency maps; six native cases.
   `make spec-items`: 32 full value snapshots plus four explicit equality/Hash contracts;
   native completed tails use []; source returns nil. Four native specs cover ownership/hash.
   `make spec-aggregation`: 42 complete paired snapshots; eight native accumulation specs.
@@ -109,8 +110,7 @@
   Digraph: six native specs cover order, 10,000/100,000-node graphs and Set identity;
   four source examples pass. The old recursion overflowed at 100,000 nodes.
   Bitmap: nine source examples and four native ordered/truthiness/storage predicate specs pass.
-  Current upstream resolver RSpec passes 36 examples; eight native destructor
-  specs cover direct selection/failure state and parsed prepare in both frontends.
+  Resolver: 36 source examples; eight native destructor selection/failure/prepare specs pass.
   Focused current upstream lexer/parser RSpec passes 268 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
 - **Known differences:** automatic token codes beyond Int32 raise a checked
@@ -165,7 +165,8 @@
 - **Complete feature:** [IELR follow bitmap flow](parity/ielr-follow-bitmaps.md).
 - **Complete feature:** [LALR lookahead aggregation](parity/lalr-lookahead-aggregation.md).
 - **Complete feature:** [State Item value/progression](parity/state-item-contract.md).
-- **Active next area:** [IELR kernel-follow membership](parity/ielr-kernel-follows.md).
+- **Complete feature:** [IELR kernel-follow membership](parity/ielr-kernel-follows.md).
+- **Active next area:** [LALR read/follow propagation](parity/lalr-read-follow-sets.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),

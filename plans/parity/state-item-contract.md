@@ -2,7 +2,7 @@
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Completed 2026-12-11. Previous: [LA aggregation](lalr-lookahead-aggregation.md).
-Next: [IELR kernel-follow membership](ielr-kernel-follows.md).
+Next completed slice: [IELR kernel-follow membership](ielr-kernel-follows.md).
 
 ## Fixes and native contract
 

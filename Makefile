@@ -120,6 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
+.PHONY: spec-kernel-follows
+spec-kernel-follows:
+	bash spec/integration/kernel_follows.sh
+
 .PHONY: spec-items
 spec-items:
 	bash spec/integration/state_items.sh
@@ -327,6 +331,7 @@ help:
 	@echo "  spec-quoting       - Compare action quote/comment scanning and execute native interpolation"
 	@echo "  spec-rule-values   - Compare Rule equality, displays, traces and diagnostics"
 	@echo "  spec-conflicts     - Compare LALR/IELR conflict selection, counts and expectations"
+	@echo "  spec-kernel-follows - Compare IELR kernel membership and dependencies"
 	@echo "  spec-items         - Compare Item values, progression, slices and displays"
 	@echo "  spec-aggregation   - Compare LALR lookahead aggregation and LALR/IELR graphs"
 	@echo "  spec-follow-bitmaps - Compare direct follow bitmap flow and IELR graphs"
