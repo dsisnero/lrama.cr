@@ -2,13 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** LALR read/follow phases match source for valid graphs; native
-  Set ownership and missing-base fallbacks are explicitly characterized.
-  See [completed propagation audit](parity/lalr-read-follow-sets.md).
+- **Current focus:** changed state-analysis algorithms are reconciled with current
+  evidence and explicit native boundaries; runtime tables and rendering remain open.
+  See [completed delta closeout](parity/state-analysis-closeout.md).
 - **Next up:**
-  1. Complete [state-analysis delta closeout](parity/state-analysis-closeout.md):
-     reconcile changed contracts with existing evidence before runtime/CLI work.
-  2. Finish remaining LALR/IELR changes, then runtime/codegen and CLI/reporting.
+  1. Port [generated reduction action selection](parity/generated-reduction-actions.md):
+     use selected tokens and Rule-ID order in native table construction.
+  2. Continue runtime/codegen, then CLI warnings/IELR annotation reporting.
      Correctness and runtime remain the priorities; Set storage is retained and
      resolver re-audit stays deferred. Use existing evidence for completed work.
   3. Repair native Ruby discovery/reconciliation before a separate parser migration.
@@ -33,9 +33,10 @@
     and handles a 100,000-node chain. Conflict selection/counts and expectation
     diagnostics match scoped Ruby cases. Indexed transitions, stable cache moves
     and single-pass relations are integrated. Distinct annotation paths, indexed
-    contributions, compatibility, origins, materialization, follow flow and LA aggregation are ported.
-  - Runtime/codegen: plural native parameter APIs compile and execute in default/
-    Logos lexers. C signatures remain outside the target; broader parity unaudited.
+    contributions, compatibility, origins, materialization, follow flow and LA aggregation
+    are reconciled within the closeout's explicit native boundaries.
+  - Runtime/codegen: plural native parameter APIs execute in both lexer backends.
+    Action-table selection is next; C signatures/enums remain native-target boundaries.
   - CLI/reporters: new warnings/IELR reporting and changed output remain unaudited.
 - **Pins and scope:**
   - Current: `ruby/lrama v0.8.0-193-g6e5d75d9`, commit
@@ -50,10 +51,10 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** read/follow audit complete; `0c36a8a` audits kernel membership;
-  `ba12bd1` Item contracts; `3a02e5b` LA aggregation; `e6e5996` follow flow; `b8f00af` origins.
+- **Last checkpoints:** state delta closeout complete; `7759cb4` audits read/follow;
+  `0c36a8a` kernel membership; `ba12bd1` Item contracts; `3a02e5b` LA aggregation.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
-  active state-analysis area and subsequent order. The resolver re-audit guide
+  completed state-analysis scope and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
 - **Gates (2026-12-11):** `make lint` (176 files), `make test` (1,051 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
@@ -86,11 +87,9 @@
   Normal specs require Python 3 for the subprocess timeout guard. Vendor Ruby
   does not hang; its scan-or-error implementation is the native fix contract.
   `make spec-bodies`: 38 paired captures, six native extensions and protected generated execution.
-  `make spec-quoting` compares 25 full shared observations in both frontends,
-  asserts twelve native extension selections separately and executes generated
-  nested/escaped/Unicode interpolation programs with both generated lexers.
-  The `spec-strings` integration compares 61 complete observations with Ruby in
-  both grammar frontends and executes a generated escaped-alias parser.
+  `make spec-quoting`: 25 paired observations, twelve native selections and generated
+  nested/escaped/Unicode execution with both lexer backends.
+  `spec-strings`: 61 paired observations and generated escaped-alias execution.
   The `spec-params` integration compares five raw parameter-list observations
   with Ruby and executes ten generated programs across both lexer backends.
   `make spec-normalization` compares 29 ordering/outcome/state snapshots and
@@ -166,7 +165,8 @@
 - **Complete feature:** [State Item value/progression](parity/state-item-contract.md).
 - **Complete feature:** [IELR kernel-follow membership](parity/ielr-kernel-follows.md).
 - **Complete feature:** [LALR read/follow propagation](parity/lalr-read-follow-sets.md).
-- **Active next area:** [State-analysis delta closeout](parity/state-analysis-closeout.md).
+- **Complete review:** [State-analysis delta closeout](parity/state-analysis-closeout.md).
+- **Active next area:** [Generated reduction actions](parity/generated-reduction-actions.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),

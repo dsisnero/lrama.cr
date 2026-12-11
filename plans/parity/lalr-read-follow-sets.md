@@ -2,7 +2,7 @@
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Completed 2026-12-11. Previous: [kernel-follow audit](ielr-kernel-follows.md).
-Next: [state-analysis delta closeout](state-analysis-closeout.md).
+Next completed review: [state-analysis delta closeout](state-analysis-closeout.md).
 
 ## Audit outcome
 

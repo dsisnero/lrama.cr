@@ -115,9 +115,10 @@ not the implementation contract for this pin.
    those paths in `grammar.cr`, `rule_builder.cr`, `rule.cr`, and inline resolver;
    replace/adapt them deliberately instead of installing a second parallel model.
    `resolve_action` returns an Action wrapper carrying code/alias/tag/location.
-4. **State analysis:** revisit Digraph, new bitmap iteration, LALR/IELR state
-   changes, conflict counts, and the added `spec/ielr` differential fixtures. Native
-   IELR logic exists; compare behavior before planning a replacement engine.
+4. **State analysis:** changed algorithms reconciled at explicit native boundaries;
+   see [completed delta closeout](state-analysis-closeout.md) and its carry-forward
+   table. This does not establish whole-class parity or close all missing rows.
+   Next is [runtime action-table selection](generated-reduction-actions.md).
 5. **CLI/reporting:** new mixed-reference/token-redeclaration warnings and IELR
    reports, changed conflict/context/output/option behavior. Inspect native
    `warnings/`, reporters, and code generation first. C output remains outside
