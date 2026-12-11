@@ -50,7 +50,7 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** this feature completes predecessor origins/dependencies;
+- **Last checkpoints:** `b8f00af` completes predecessor origins/dependencies;
   `c76b5ff` ports annotation paths; `30f9890` ports transitions/caches.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide

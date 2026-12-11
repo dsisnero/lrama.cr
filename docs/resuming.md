@@ -91,9 +91,14 @@ see the main plan's separate parity-signoff limitations.
 
 ## Upstream Ruby test environment
 
-The upstream bundle is installed under mise Ruby, while the default tool shell
-selects Homebrew Ruby with a separate gem directory. Use the installed mise Ruby
-explicitly when running the reference suite:
+Upstream tests use mise Ruby, while the default tool shell selects Homebrew Ruby
+with a separate gem directory. As of 2026-12-10, the locked bundle lacks several
+gem versions and `bundle exec` cannot start. Installed mise Ruby/RSpec can run
+focused unchanged specs directly with `RUBYLIB=lib:spec`; the active
+[materialization handoff](../plans/parity/state-lookahead-materialization.md)
+contains the exact command. Do not update dependencies merely to resume.
+
+Use the installed mise Ruby explicitly when checking or running the locked suite:
 
 ```bash
 cd lrama
@@ -102,7 +107,8 @@ GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
   PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" bundle exec rspec
 ```
 
-Verified at the current pin with mise Ruby 4.0.10: 803 examples, zero failures.
+Historical full-suite evidence at the current pin with mise Ruby 4.0.10:
+803 examples, zero failures; this does not describe the current bundle environment.
 The reference checkout
 remains pinned; dependency lockfiles and coverage outputs are local artifacts.
 The adversarial wrapper must inherit the same PATH to find this bundle. Its
