@@ -2,7 +2,7 @@
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Completed 2026-12-10. Previous: [materialization](state-lookahead-materialization.md).
-Next: [LALR lookahead aggregation](lalr-lookahead-aggregation.md).
+Next completed slice: [LALR lookahead aggregation](lalr-lookahead-aggregation.md).
 
 ## Implementation and ownership
 

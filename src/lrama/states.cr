@@ -334,23 +334,25 @@ module Lrama
     end
 
     private def compute_la
+      rules_by_id = rules.to_h { |rule| {rule.id, rule} }
       @states.each do |state|
-        lookback_relation_on_state = @lookback_relation[state.id]?
-        next unless lookback_relation_on_state
-        @grammar.rules.each do |rule|
-          rule_id = rule.id || 0
-          ary = lookback_relation_on_state[rule_id]?
-          next unless ary
-          ary.each do |goto|
+        lookbacks = @lookback_relation[state.id]?
+        next unless lookbacks
+        needs_look_ahead = !(state.reduces.size == 1 && state.term_transitions.empty?)
+        lookbacks.each do |rule_id, gotos|
+          look_ahead = Bitmap::Bitmap.new
+          gotos.each do |goto|
             follows = @follow_sets[goto]?
             next unless follows
             next if follows.empty?
-            @la[state.id] ||= {} of Int32 => Bitmap::Bitmap
-            @la[state.id][rule_id] ||= Bitmap.from_array([] of Int32)
-            @la[state.id][rule_id] = @la[state.id][rule_id] | follows
-            next if state.reduces.size == 1 && state.term_transitions.empty?
-            state.set_look_ahead(rule, bitmap_to_terms(@la[state.id][rule_id]))
+            look_ahead |= follows
           end
+          next if look_ahead.empty?
+          state_la = @la[state.id] ||= {} of Int32 => Bitmap::Bitmap
+          state_la[rule_id] ||= Bitmap::Bitmap.new
+          state_la[rule_id] |= look_ahead
+          next unless needs_look_ahead
+          state.set_look_ahead(rules_by_id[rule_id], bitmap_to_terms(state_la[rule_id]))
         end
       end
     end

@@ -1,37 +1,56 @@
-# LALR lookahead aggregation — active next area
+# LALR lookahead aggregation — complete
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
-Previous: [completed direct IELR follow bitmap flow](ielr-follow-bitmaps.md).
+Completed 2026-12-10. Previous: [follow bitmap flow](ielr-follow-bitmaps.md).
+Next: [State Item value/progression contract](state-item-contract.md).
 
-## Scope and intake
+## Implementation
 
-Source `States#compute_la` builds a rule-ID index, visits each state's ordered
-lookback rows, unions all contributing follows, and materializes each needed
-reduction once after aggregation. Native code scans all grammar rules for every
-state and materializes a growing union after every nonempty contributing goto.
-The existing full-content probes agree on their fixtures; this is not evidence
-of a newly found semantic failure. Adapt the established native engine while
-preserving order, state/reduction identity and mutable Set ownership.
+`States#compute_la` indexes grammar Rules by ID once, visits each state's
+lookback rows in insertion order, and accumulates all contributing follow Sets
+before storing the resulting LA union. Only then does it materialize/assign the
+reduction lookahead, once per nonempty row when conflict analysis needs it.
+Existing LA entries are unioned rather than overwritten. Empty results create no
+LA row; a state with exactly one reduction and no terminal transitions still
+gets its LA bitmap but skips reduction-array materialization.
 
-## Ordered next work
+The previous native implementation scanned every grammar rule per state and
+materialized a growing union per nonempty contributor. Synthetic rows with sparse
+rule IDs (41 and 7), deliberately ordered differently from grammar rules, exposed
+both assignment-order and repeated-assignment differences before the change.
+The new implementation follows source lookback order; it does not sort results
+or substitute reduction order. State and reduction objects remain in place.
 
-1. Run AGENTS.md's resume gates. Read both `compute_la` implementations and source
-   states specs. Inspect `State#set_look_ahead`, reduction selection and existing
-   materialization tests before changing assignment frequency or order.
-2. Add characterization for several lookbacks on one reduction, empty follows,
-   one-reduction/no-terminal-transition states, rule-ID lookup and insertion order.
-   Preserve full LA and reduction observations; do not sort away ordering changes.
-3. Accumulate the follows once per lookback row and materialize only the final
-   union where needed. Keep input follows unchanged. Use a bounded counting
-   fixture to establish materialization frequency; do not claim runtime speedup
-   without measurement. Native integer and mutable-array boundaries stay explicit.
-4. Retain the follow-bitmaps, materialization, origins, annotations, transitions
-   and conflicts paired gates. Run lint, test, inventory, build, spec-logos and
-   spec-alys; update ledger/evidence and main handoff, commit, pull/rebase and push.
+All Set unions create new Sets. Neither follow-set contents nor their object
+identities change during accumulation. Symbol ordering and private-cache ownership
+follow the completed materialization contract. Native writable reduction arrays,
+Int32 IDs/positions and tolerance of missing follow-map entries remain existing
+boundaries; malformed/inconsistent graphs are not signed off. The method ledger
+row stays partial for these boundaries. No runtime speedup is claimed.
 
-After this feature, continue the remaining changed state-analysis contracts from
-[the upstream upgrade order](upstream-upgrade.md#ordered-subsequent-areas), then
-runtime/codegen and CLI/reporting. Initial Item pooling/value identity and other
-partial state rows still need scoped decisions; do not infer whole-class parity
-from green graph fixtures. Resolver re-audit remains deferred. Leave reference
-checkouts, dependency pins and regex inventory vocabulary unchanged.
+## Evidence
+
+- Eight `spec/lookahead_aggregation_spec.cr` cases cover duplicate/converging
+  follows, empty and absent lookback rows, one-reduction states with/without shifts,
+  preexisting LA values, repeated aggregation, sparse IDs/order, and 200 nonempty
+  contributors. Input contents/identity and existing reduction identity are asserted.
+  The bounded many-contributor case now materializes once. This is an operation
+  count, not a runtime benchmark.
+- `make spec-aggregation`: 42 complete observations match Ruby in both grammar
+  frontends. Eight synthetic snapshots include raw ordered LA rows, every assignment
+  and materialization (including counts), reductions and unchanged-input status.
+  Seventeen existing transition/annotation fixtures run in both LALR and IELR modes,
+  comparing complete ordered LA projections, transitions, reductions, selected
+  lookaheads and conflict counts. No rows or ordering are filtered/sorted away.
+- Unchanged source `states_spec.rb --example '#compute'`: 46 examples pass under
+  installed mise Ruby/RSpec with `RUBYLIB=lib:spec` and isolated Git configuration.
+  The locked bundle still lacks gems, so this is focused source evidence.
+- Lint (171 files), default/Logos specs (1,033 each), regex inventory (1,294
+  declarations / 453 test rows), build, generated Logos integration and Alys pass.
+  Follow-bitmaps (34), materialization (14), origins (28), annotations (26),
+  transitions (14) and conflicts (42) complete paired observations stay green in
+  both frontends. Source tests and reference/dependency pins are unchanged.
+
+Reproduce the focused source run with the environment documented in
+[materialization evidence](state-lookahead-materialization.md), replacing its
+example filter with `--example '#compute'`.
