@@ -2,12 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** lookahead materialization caches private position/symbol snapshots,
-  preserving order and grammar identity while returning writable array copies.
-  See [completed materialization](parity/state-lookahead-materialization.md).
+- **Current focus:** IELR follow propagation reuses the computed bitmap map directly,
+  preserving input Sets and independent native symbol-array metadata.
+  See [completed follow flow](parity/ielr-follow-bitmaps.md).
 - **Next up:**
-  1. Port [direct IELR follow bitmap flow](parity/ielr-follow-bitmaps.md):
-     reuse computed sets without reconstructing them from symbol arrays.
+  1. Port [LALR lookahead aggregation](parity/lalr-lookahead-aggregation.md):
+     union all follows once per lookback row before materializing reductions.
   2. Finish remaining LALR/IELR changes, then runtime/codegen and CLI/reporting.
      Correctness and runtime remain the priorities; Set storage is retained and
      resolver re-audit stays deferred. Use existing evidence for completed work.
@@ -33,7 +33,7 @@
     and handles a 100,000-node chain. Conflict selection/counts and expectation
     diagnostics match scoped Ruby cases. Indexed transitions, stable cache moves
     and single-pass relations are integrated. Distinct annotation paths, indexed
-    contributions, compatibility, origins and materialization caches are ported.
+    contributions, compatibility, origins, materialization and direct follow flow are ported.
   - Runtime/codegen: plural native parameter APIs compile and execute in default/
     Logos lexers. C signatures remain outside the target; broader parity unaudited.
   - CLI/reporters: new warnings/IELR reporting and changed output remain unaudited.
@@ -45,20 +45,21 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 125 `ported`, 164 `partial`, 10 `intentional_divergence`,
-    and 995 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 125 `ported`, 166 `partial`, 10 `intentional_divergence`,
+    and 993 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** materialization complete; `b8f00af` ports origins/dependencies;
-  `c76b5ff` ports annotation paths; `30f9890` ports transitions/caches.
+- **Last checkpoints:** direct follow flow complete; `10cab04` ports materialization;
+  `b8f00af` ports origins; `c76b5ff` annotations; `30f9890` transitions/caches.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-10):** `make lint` (167 files), `make test` (1,020 examples),
+- **Gates (2026-12-10):** `make lint` (169 files), `make test` (1,025 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-follow-bitmaps`: 34 complete paired snapshots; five native ownership specs.
   `make spec-materialization`: 14 complete paired snapshots; seven native ownership specs.
   `make spec-origins` matches 28 full origin/cache/dependency and graph observations
   in both frontends; 12 native cases cover convergence, 2,000 positions and lifecycle.
@@ -104,13 +105,11 @@
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
   `spec-lowering` paired oracles pass. The last includes the direct no-rules
   normalization guard, separately from the now-correct parser syntax errors.
-  Bitmap storage specs retain mutation, algebra, copy/hash identity, snapshot
-  predicates, SCC propagation and a 500-step independent Boolean-array model.
+  Bitmap specs retain mutation/algebra/hash/SCC and a 500-step Boolean-array model.
   Four-run release benchmarks retain cold/warm and sparse-regression results;
   JSON/SQL/IELR state/lookahead fingerprints match the Set baseline.
-  Six native Digraph specs cover source traversal/union order, 10,000-node chain
-  and cycle, 100,000-node chain and native Set identity; source Digraph RSpec
-  passes four examples. The old recursion overflowed on the 100,000-node case.
+  Digraph: six native specs cover order, 10,000/100,000-node graphs and Set identity;
+  four source examples pass. The old recursion overflowed at 100,000 nodes.
   Current upstream Bitmap RSpec passes nine examples; four new native specs cover
   ordered/short-circuit iteration, truthiness, exceptions and storage preservation.
   Current upstream resolver RSpec passes 36 examples; eight native destructor
@@ -166,7 +165,8 @@
 - **Complete feature:** [Contribution paths and compatibility](parity/ielr-annotation-paths.md).
 - **Complete feature:** [Predecessor origins/dependencies](parity/ielr-predecessor-origins.md).
 - **Complete feature:** [Lookahead materialization](parity/state-lookahead-materialization.md).
-- **Active next area:** [IELR follow bitmap flow](parity/ielr-follow-bitmaps.md).
+- **Complete feature:** [IELR follow bitmap flow](parity/ielr-follow-bitmaps.md).
+- **Active next area:** [LALR lookahead aggregation](parity/lalr-lookahead-aggregation.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),

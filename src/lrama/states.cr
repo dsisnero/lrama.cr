@@ -35,8 +35,8 @@ module Lrama
       report_duration(:clear_conflicts) { clear_conflicts }
       report_duration(:compute_predecessors) { compute_predecessors }
       report_duration(:compute_follow_kernel_items) { compute_follow_kernel_items }
-      report_duration(:compute_always_follows) { compute_always_follows }
-      report_duration(:compute_goto_follows) { compute_goto_follows }
+      always_follows = report_duration(:compute_always_follows) { compute_always_follows }
+      report_duration(:compute_goto_follows) { compute_goto_follows(always_follows) }
       report_duration(:compute_inadequacy_annotations) { compute_inadequacy_annotations }
       states_count_before_split = @states.size
       report_duration(:split_states) { split_states }
@@ -528,13 +528,15 @@ module Lrama
       end.to_h
     end
 
-    private def compute_always_follows
+    private def compute_always_follows : Hash(State::Action::Goto, Bitmap::Bitmap)
       set = nterm_transitions
       relation = compute_goto_successor_or_internal_relation
       base_function = compute_transition_bitmaps
-      Digraph(State::Action::Goto, Bitmap::Bitmap).new(set, relation, base_function).compute.each do |goto, always_follows|
+      bitmaps = Digraph(State::Action::Goto, Bitmap::Bitmap).new(set, relation, base_function).compute
+      bitmaps.each do |goto, always_follows|
         goto.from_state.always_follows[goto] = bitmap_to_terms(always_follows)
       end
+      bitmaps
     end
 
     private def compute_goto_successor_or_internal_relation
@@ -554,11 +556,11 @@ module Lrama
       end.to_h
     end
 
-    private def compute_goto_follows
+    private def compute_goto_follows(always_follows : Hash(State::Action::Goto, Bitmap::Bitmap))
       set = nterm_transitions
       relation = compute_goto_internal_or_predecessor_dependencies
-      base_function = compute_always_follows_bitmaps
-      Digraph(State::Action::Goto, Bitmap::Bitmap).new(set, relation, base_function).compute.each do |goto, goto_follows|
+      # Digraph unions replace result Sets, leaving this first-pass map intact.
+      Digraph(State::Action::Goto, Bitmap::Bitmap).new(set, relation, always_follows).compute.each do |goto, goto_follows|
         goto.from_state.goto_follows[goto] = bitmap_to_terms(goto_follows)
       end
     end
@@ -573,13 +575,6 @@ module Lrama
         end
       end
       relations
-    end
-
-    private def compute_always_follows_bitmaps
-      nterm_transitions.map do |goto|
-        terms = goto.from_state.always_follows[goto].map { |sym| sym.number || 0 }
-        {goto, Bitmap.from_array(terms)}
-      end.to_h
     end
 
     private def split_states

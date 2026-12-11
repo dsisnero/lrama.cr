@@ -1,39 +1,58 @@
-# IELR follow bitmap flow — active next area
+# IELR follow bitmap flow — complete
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
-Previous: [completed materialization/cache isolation](state-lookahead-materialization.md).
+Completed 2026-12-10. Previous: [materialization](state-lookahead-materialization.md).
+Next: [LALR lookahead aggregation](lalr-lookahead-aggregation.md).
 
-## Scope
+## Implementation and ownership
 
-The source `States#compute_always_follows` returns its computed bitmap map;
-`compute_ielr` passes that map directly to `compute_goto_follows(always_follows)`.
-Native code currently materializes symbol arrays for state metadata, then
-`compute_always_follows_bitmaps` reconstructs the same sets for the next Digraph.
-Continue the established state engine and Set bitmap backend. Correctness and
-runtime take priority; resolver re-audit remains deferred.
+`States#compute_always_follows` now explicitly returns its computed bitmap map.
+`compute_ielr` passes that exact map to `compute_goto_follows(always_follows)`.
+The obsolete `compute_always_follows_bitmaps` reconstruction from state Symbol
+arrays is removed. This follows the pinned source's two-pass flow and avoids
+rebuilding Sets from materialized arrays. No quantitative speedup is claimed.
 
-## Ordered next work
+Both passes continue to materialize native state metadata through the private
+bitmap-to-symbol cache, preserving writable Array(Symbol) APIs and Symbol
+identity. Those arrays are independent of the pass-scoped Sets. Mutating state
+always-follow arrays between passes cannot affect the supplied bitmap base.
 
-1. Run the resume gates in AGENTS.md and read the source follow methods plus
-   `lrama/spec/lrama/states_spec.rb` → `describe '#compute_goto_follows'`.
-2. Characterize map/Set ownership across the two Digraph passes, including
-   cycles, empty sets and mutation. Read native `Digraph#compute` before deciding
-   whether copying is needed; source integer values are immutable.
-3. Pass the computed always-follow map directly to the goto-follow pass while
-   preserving native Array(Symbol) state metadata and its documented ownership.
-   Retire reconstruction only after proving it is unused. Do not prematurely
-   change state metadata into bitmaps; that is a separate API decision.
-4. Compare complete follow contents and resulting LALR/IELR graphs with Ruby.
-   Retain the materialization, origins, annotations, transitions and conflicts
-   paired gates. Add a native assertion that the second pass does not reconstruct
-   bitmaps from symbol arrays. Make no quantitative speed claim without measurement.
-5. Run lint, test, inventory, build, spec-logos and spec-alys; update ledger and
-   plans, commit, pull with rebase, push and verify clean/up-to-date status.
+Native Digraph assigns base Sets to result slots initially, but every union
+uses nonmutating `Set#|` and replaces the result value. SCC members can share
+result Sets, and nodes with no outgoing edges can share their input Set. The
+second pass neither changes the input Hash nor mutates its Sets, so copying the
+first map is unnecessary during this synchronous construction. The map is local
+to the two passes, before graph splitting. Callers must not mutate its Sets while
+propagation runs; no concurrent mutation contract is added. Materialized state
+arrays remain independent even when the temporary map is later mutated/cleared.
 
-The source test can run with installed mise Ruby/RSpec, `RUBYLIB=lib:spec` and
-isolated Git configuration as described in the previous feature page. The locked
-bundle lacks gems; do not install/update dependencies just to resume.
+The existing deliberate representation boundary remains: Ruby state follow
+metadata uses integer bitmaps, while native metadata uses Symbol arrays. The two
+follow-method ledger rows remain partial for that boundary and native integer
+limits; the scoped direct-flow implementation is complete.
 
-After this slice, inspect the remaining changed LALR/IELR contracts in the
-[upstream upgrade order](upstream-upgrade.md#ordered-subsequent-areas), then
-runtime/codegen and CLI/reporting. Missing ledger rows mean unaudited behavior.
+## Evidence and gates
+
+- Five native cases in `spec/follow_bitmaps_spec.cr` cover two-pass cycles,
+  empty Sets/shared dependencies/high positions, unchanged input contents and
+  object identity, exact map forwarding through `compute_ielr`, mutation of
+  symbol metadata between passes, later input mutation, and an empty graph.
+  The test Engine raises if the removed reconstruction helper is called.
+- `make spec-follow-bitmaps` compares 34 complete observations across all seven
+  transition and ten annotation fixtures, including recursion, nullable rules,
+  multiple predecessors, nested rules and high symbol numbers. Each case emits
+  every first-pass bitmap, materialized always/goto follows and dependency row,
+  followed by complete resulting IELR kernel/transition/reduction rows and conflict
+  counts. Both native grammar frontends match Ruby without filtering rows.
+- The unchanged source `states_spec.rb --example compute_goto_follows` passes
+  one example, including its prohibition on `Bitmap.from_array` in the second
+  pass. Run it with installed mise Ruby/RSpec and `RUBYLIB=lib:spec` using the
+  [materialization reproduction environment](state-lookahead-materialization.md).
+  The locked bundle still lacks gems; this is focused, not full-bundle evidence.
+- Lint (169 files), default and Logos specs (1,025 each), regex inventory
+  (1,294 declarations / 453 tests), build, generated Logos integration and Alys
+  pass. Materialization (14), origins (28), annotations (26), transitions (14)
+  and conflicts (42) complete paired observations remain green in both frontends.
+
+Source/dependency pins and regex discovery vocabulary are unchanged. Continue the
+existing state engine and Set bitmap backend. Resolver re-audit remains deferred.

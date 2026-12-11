@@ -28,7 +28,7 @@ and returned array copies still allocate; no runtime speedup is claimed.
 All existing conversion consumers use this ownership boundary without changes:
 `direct_read_sets`, `read_sets`, `follow_sets`, `la`, reduction lookaheads,
 `always_follows` and `goto_follows`. The latter two remain native arrays rather
-than Ruby integer bitmaps; direct bitmap flow is the next separate feature.
+than Ruby integer bitmaps; [direct bitmap flow](ielr-follow-bitmaps.md) is complete.
 
 ## Evidence
 
