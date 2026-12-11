@@ -7,8 +7,8 @@ module Lrama
       def initialize(@rule : Grammar::Rule, @position : Int32)
       end
 
-      def hash
-        {rule_id, position}.hash
+      def hash(hasher)
+        {rule_id, position}.hash(hasher)
       end
 
       def ==(other : Item)
@@ -64,7 +64,7 @@ module Lrama
       end
 
       def symbols_after_transition
-        rhs[(position + 1)..-1] || [] of Grammar::Symbol
+        rhs[(position + 1)..-1]? || [] of Grammar::Symbol
       end
 
       def to_s

@@ -2,12 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** LALR lookaheads aggregate all follows in lookback-row order
-  before one needed reduction materialization, preserving input Sets and identity.
-  See [completed aggregation](parity/lalr-lookahead-aggregation.md).
+- **Current focus:** State Items retain native value semantics; composed hashing
+  now agrees with equality, and completed transition tails safely return [].
+  See [completed Item contract](parity/state-item-contract.md).
 - **Next up:**
-  1. Audit [State Item value/progression](parity/state-item-contract.md):
-     characterize native value semantics against source Item identity/pooling.
+  1. Audit [IELR kernel-follow membership](parity/ielr-kernel-follows.md):
+     compare complete base/dependency/membership maps and native value keys.
   2. Finish remaining LALR/IELR changes, then runtime/codegen and CLI/reporting.
      Correctness and runtime remain the priorities; Set storage is retained and
      resolver re-audit stays deferred. Use existing evidence for completed work.
@@ -45,20 +45,22 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 125 `ported`, 167 `partial`, 10 `intentional_divergence`,
-    and 992 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 137 `ported`, 171 `partial`, 13 `intentional_divergence`,
+    and 973 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** LA aggregation complete; `e6e5996` ports direct follow flow;
-  `10cab04` materialization; `b8f00af` origins; `c76b5ff` annotations; `30f9890` transitions.
+- **Last checkpoints:** Item contract complete; `3a02e5b` ports LA aggregation;
+  `e6e5996` follow flow; `10cab04` materialization; `b8f00af` origins; `c76b5ff` annotations.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-10):** `make lint` (171 files), `make test` (1,033 examples),
+- **Gates (2026-12-11):** `make lint` (172 files), `make test` (1,037 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-items`: 32 full value snapshots plus four explicit equality/Hash contracts;
+  native completed tails use []; source returns nil. Four native specs cover ownership/hash.
   `make spec-aggregation`: 42 complete paired snapshots; eight native accumulation specs.
   `make spec-follow-bitmaps`: 34 complete paired snapshots; five native ownership specs.
   `make spec-materialization`: 14 complete paired snapshots; seven native ownership specs.
@@ -67,19 +69,15 @@
   `make spec-annotations` matches 26 full API/cache/propagation and IELR graph
   observations in both frontends; 32 native cases and 45 focused source RSpec
   examples cover kernel order, out-of-lane contributions, cycles and cache reuse.
-  `make spec-transitions` compares 14 transition/cache and full graph/relation
-  observations with Ruby in both frontends. Twelve native cases include cache
-  invalidation, stale handles and split/unsplit metadata; source RSpec passes
-  21 focused examples.
+  `make spec-transitions`: 14 full paired observations; 12 native cache/stale-handle/
+  split cases; 21 focused source examples. See its completed evidence page.
   `make spec-conflicts` compares 42 complete LALR/IELR count, action-selection,
   report/warning and expectation observations with Ruby in both frontends.
   Native CLI generation gating/error routing and recursive IELR are covered;
   library validation raises ConflictError instead of Ruby SystemExit. Focused
   upstream conflict RSpec passes 51 examples.
-  `make spec-rule-values` compares 41 complete equality/display, prepared rule,
-  trace and diagnostic observations with Ruby in both frontends. Native hashing,
-  Item identity and default arrays are separately asserted; source grammar/trace
-  RSpec passes 24 focused examples.
+  `make spec-rule-values`: 41 full paired observations; native hashing/Item/default
+  arrays asserted separately; 24 focused source grammar/trace examples.
   `make spec-directives` compares 426 complete observations with Ruby in both
   frontends, checks eight native `%lexer` cases and executes generated programs.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
@@ -166,7 +164,8 @@
 - **Complete feature:** [Lookahead materialization](parity/state-lookahead-materialization.md).
 - **Complete feature:** [IELR follow bitmap flow](parity/ielr-follow-bitmaps.md).
 - **Complete feature:** [LALR lookahead aggregation](parity/lalr-lookahead-aggregation.md).
-- **Active next area:** [State Item value/progression](parity/state-item-contract.md).
+- **Complete feature:** [State Item value/progression](parity/state-item-contract.md).
+- **Active next area:** [IELR kernel-follow membership](parity/ielr-kernel-follows.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),

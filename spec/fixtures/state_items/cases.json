@@ -1,0 +1,7 @@
+[
+  {"name":"basic","text":"%%\nstart: 'a' 'b';\n"},
+  {"name":"empty","text":"%%\nstart: %empty;\n"},
+  {"name":"nullable","text":"%token A \"alpha\" B\n%%\nstart: prefix A B;\nprefix: %empty | 'x';\n"},
+  {"name":"duplicates","text":"%%\nstart: 'a' | 'a';\n"},
+  {"name":"unicode-alias","text":"%token WORD \"café\"\n%%\nstart: WORD;\n"}
+]
