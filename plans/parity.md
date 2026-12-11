@@ -2,12 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** IELR kernel-follow membership and successor dependencies
-  match source at documented value-key boundaries; existing algorithm retained.
-  See [completed kernel-follow audit](parity/ielr-kernel-follows.md).
+- **Current focus:** LALR read/follow phases match source for valid graphs; native
+  Set ownership and missing-base fallbacks are explicitly characterized.
+  See [completed propagation audit](parity/lalr-read-follow-sets.md).
 - **Next up:**
-  1. Audit [LALR read/follow propagation](parity/lalr-read-follow-sets.md):
-     compare complete phase bitmaps/reads edges and native Set ownership.
+  1. Complete [state-analysis delta closeout](parity/state-analysis-closeout.md):
+     reconcile changed contracts with existing evidence before runtime/CLI work.
   2. Finish remaining LALR/IELR changes, then runtime/codegen and CLI/reporting.
      Correctness and runtime remain the priorities; Set storage is retained and
      resolver re-audit stays deferred. Use existing evidence for completed work.
@@ -45,20 +45,21 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 140 `ported`, 172 `partial`, 13 `intentional_divergence`,
-    and 969 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 142 `ported`, 174 `partial`, 13 `intentional_divergence`,
+    and 965 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** kernel-follow audit complete; `ba12bd1` fixes Item contracts;
-  `3a02e5b` LA aggregation; `e6e5996` follow flow; `10cab04` materialization; `b8f00af` origins.
+- **Last checkpoints:** read/follow audit complete; `0c36a8a` audits kernel membership;
+  `ba12bd1` Item contracts; `3a02e5b` LA aggregation; `e6e5996` follow flow; `b8f00af` origins.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   active state-analysis area and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-11):** `make lint` (174 files), `make test` (1,043 examples),
+- **Gates (2026-12-11):** `make lint` (176 files), `make test` (1,051 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-read-follow`: 20 full paired phases / four explicit missing-base boundaries; eight native cases.
   `make spec-kernel-follows`: 20 full paired phase/dependency maps; six native cases.
   `make spec-items`: 32 full value snapshots plus four explicit equality/Hash contracts;
   native completed tails use []; source returns nil. Four native specs cover ownership/hash.
@@ -79,14 +80,12 @@
   upstream conflict RSpec passes 51 examples.
   `make spec-rule-values`: 41 full paired observations; native hashing/Item/default
   arrays asserted separately; 24 focused source grammar/trace examples.
-  `make spec-directives` compares 426 complete observations with Ruby in both
-  frontends, checks eight native `%lexer` cases and executes generated programs.
+  `make spec-directives`: 426 paired observations, eight native `%lexer` cases and generated execution.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
   bounds seven malformed comments and executes generated commented-LHS programs.
   Normal specs require Python 3 for the subprocess timeout guard. Vendor Ruby
   does not hang; its scan-or-error implementation is the native fix contract.
-  `make spec-bodies` compares 38 complete capture observations in both frontends,
-  asserts six native extension bodies and executes protected generated programs.
+  `make spec-bodies`: 38 paired captures, six native extensions and protected generated execution.
   `make spec-quoting` compares 25 full shared observations in both frontends,
   asserts twelve native extension selections separately and executes generated
   nested/escaped/Unicode interpolation programs with both generated lexers.
@@ -166,7 +165,8 @@
 - **Complete feature:** [LALR lookahead aggregation](parity/lalr-lookahead-aggregation.md).
 - **Complete feature:** [State Item value/progression](parity/state-item-contract.md).
 - **Complete feature:** [IELR kernel-follow membership](parity/ielr-kernel-follows.md).
-- **Active next area:** [LALR read/follow propagation](parity/lalr-read-follow-sets.md).
+- **Complete feature:** [LALR read/follow propagation](parity/lalr-read-follow-sets.md).
+- **Active next area:** [State-analysis delta closeout](parity/state-analysis-closeout.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),

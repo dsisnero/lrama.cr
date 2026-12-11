@@ -2,7 +2,7 @@
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Completed 2026-12-11. Previous: [State Item contract](state-item-contract.md).
-Next: [LALR read/follow propagation](lalr-read-follow-sets.md).
+Next completed slice: [LALR read/follow propagation](lalr-read-follow-sets.md).
 
 ## Audit outcome
 

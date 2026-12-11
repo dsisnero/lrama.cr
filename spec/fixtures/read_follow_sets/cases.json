@@ -1,0 +1,3 @@
+[
+  {"name":"source-reads","text":"%token a\n%%\nprogram: A;\nA: B C D A | a;\nB: %empty;\nC: %empty;\nD: %empty;\n"}
+]
