@@ -3,11 +3,13 @@ require "./warnings/implicit_empty"
 require "./warnings/name_conflicts"
 require "./warnings/redefined_rules"
 require "./warnings/required"
+require "./warnings/token_redeclarations"
 require "./warnings/useless_precedence"
 
 module Lrama
   class Warnings
     def initialize(logger : Logger, warnings : Bool)
+      @token_redeclarations = TokenRedeclarations.new(logger)
       @conflicts = Conflicts.new(logger, warnings)
       @implicit_empty = ImplicitEmpty.new(logger, warnings)
       @name_conflicts = NameConflicts.new(logger, warnings)
@@ -17,6 +19,7 @@ module Lrama
     end
 
     def warn(grammar : Grammar, states : States)
+      @token_redeclarations.warn(grammar)
       @conflicts.warn(states)
       @implicit_empty.warn(grammar)
       @name_conflicts.warn(grammar)

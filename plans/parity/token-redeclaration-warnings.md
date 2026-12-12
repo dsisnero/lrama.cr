@@ -1,38 +1,64 @@
-# Token redeclaration warnings — active next area
+# Token redeclaration warnings — complete
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
-Previous: [generated reduction actions](generated-reduction-actions.md).
+Completed 2026-12-12. Previous: [generated actions](generated-reduction-actions.md).
+Next: [mixed-reference warnings](mixed-reference-warnings.md).
 
-## Intake
+## Behavior and implementation
 
-Source `Warnings::TokenRedeclarations` walks ordered TokenDecl nodes and reports
-repeated names with current/first declaration spans, repeated literal strings,
-and multiple literal strings on the same token name. Its dispatcher runs this
-warning before conflicts and independently of the general warnings flag. Native
-Grammar already retains ordered declaration nodes/token spans, but native
-`warnings.cr` has no TokenRedeclarations component or dispatch call.
+`Warnings::TokenRedeclarations` walks existing ordered TokenDecl nodes and tokens,
+keeping the first declaration and first alias for each original name. Repeated
+names report current and first spans; repeated aliases distinguish reuse of the
+first literal from assignment of another literal. A later alias never replaces
+the first alias used for subsequent warnings. Precedence declarations are excluded.
+History is local to each call, so a reused warning component starts afresh.
 
-## Ordered next work
+The dispatcher invokes this component before conflict warnings, independently
+of the general warnings flag. Existing symbol preparation, aliases, token IDs,
+parser generation and logger routing are preserved. No new declaration model or
+resolver behavior is introduced.
 
-1. Run AGENTS.md's resume gates. Read source `warnings/token_redeclarations.rb`,
-   its dispatcher and `spec/lrama/warnings_spec.rb`'s initial token cases. Inspect
-   native Grammar nodes, TokenDecl token IDs/aliases/locations and Logger formatting
-   before creating another metadata model. Keep terminal-resolution evidence intact.
-2. Port source cases first: single declaration, repeated name, repeated identical
-   alias and changed alias. Cover three declarations, declarations within a block,
-   first-declaration anchoring, ordered diagnostics and disabled general warnings.
-   Native declaration/parser location boundaries must be explicit.
-3. Implement the component and dispatcher placement using existing nodes. Preserve
-   source resolution/prepare behavior; warnings do not replace semantic errors or
-   reassign symbols. Compare complete message text and spans in both frontends.
-4. Verify library logger routing and CLI warning emission/order with successful
-   generation and the general warnings flag off/on. Retain declaration/terminal,
-   quoting/directive and state warning regression evidence as relevant.
-5. Run lint, test, inventory, build, spec-logos and spec-alys; update actual warning
-   ledger rows and plans, commit, pull with rebase, push and verify status.
+A paired comparison caught the source location formatter's terminal newline,
+which the shared native formatter omits. This warning component preserves that
+newline locally, including the blank line between current/previous spans and the
+logger's own final newline. Other parser/error formatter contracts are unchanged.
+No source message text or whitespace is normalized away in the comparison.
 
-After this slice, mixed-reference warnings and richer IELR reporting remain in
-CLI/reporting order. Annotation text formatting/setter boundaries remain explicit
-in the [state closeout](state-analysis-closeout.md). Source Context C enums/header
-paths are native-target decisions, not a request to emit C. No resolver re-audit,
-source/dependency pin changes or discovery-vocabulary migration is included.
+## Evidence
+
+- The eight initial upstream-derived dispatcher cases had six failures before
+  implementation. All now pass, along with three native history/ownership cases
+  and four native CLI flag/conflict combinations: 15 examples total. Assertions
+  cover first-span/first-alias anchoring, full diagnostic newline structure,
+  repeated invocation, block order, prepared symbol preservation and stderr routing.
+- `make spec-token-warnings`: 17 complete observations match Ruby in default and
+  Logos grammar frontends. Thirteen direct cases compare every raw logger call,
+  rendered output byte, token declaration span/alias, prepared terminal metadata
+  and invocation-reset/immutability result. They include same/different aliases,
+  first alias introduced later, three declarations, duplicates within a block,
+  interleaved names, a character token, comments/tabs and Unicode aliases.
+- Four dispatcher snapshots compare general warnings off/on with/without an S/R
+  conflict. Both source and native keep token diagnostics enabled and first;
+  conflict warnings still respect the flag. CLI tests independently verify status
+  zero, generated Parser output, empty stdout and the same stderr ordering.
+- Unchanged source `warnings_spec.rb --example 'token redeclarations'` passes
+  eight examples under installed mise Ruby/RSpec with isolated Git configuration
+  and `RUBYLIB=lib:spec`. Use the environment in
+  [materialization evidence](state-lookahead-materialization.md). The locked full
+  source bundle remains unavailable; this is focused source evidence.
+
+## Gates and scope
+
+Final lint (181 files), default/Logos specs (1,098 each), regex inventory (1,294
+declarations / 453 test rows), build, generated Logos integration and Alys pass.
+The 69 terminal, ordered declaration, 42 conflict and 61 string/tag paired
+observations remain green in both frontends; the string integration also executes
+its generated parser. Source tests/checkouts, dependency pins and discovery
+vocabulary are unchanged.
+
+The component's class/constructor/warn rows are ported. Aggregate Warnings
+constructor/dispatcher rows remain partial because mixed-reference and broader
+warning changes still need their own evidence. The regex discovery ID
+`warnings/token_redeclarations.rb::method::Warnings.warn` maps to the native
+TokenRedeclarations instance method; its existing ID vocabulary is retained.
+No full Warnings/CLI or malformed manually constructed declaration claim is made.

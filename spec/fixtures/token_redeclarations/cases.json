@@ -1,0 +1,15 @@
+[
+ {"name":"single","declarations":"%token PLUS","start":"PLUS"},
+ {"name":"name","declarations":"%token PLUS\n%token PLUS","start":"PLUS"},
+ {"name":"same-alias","declarations":"%token PLUS \"+\"\n%token PLUS \"+\"","start":"PLUS"},
+ {"name":"different-alias","declarations":"%token PLUS \"+\"\n%token PLUS \"plus\"","start":"PLUS"},
+ {"name":"precedence-before","declarations":"%left PLUS\n%token PLUS \"+\"","start":"PLUS"},
+ {"name":"block","declarations":"%token PLUS PLUS PLUS","start":"PLUS"},
+ {"name":"three","declarations":"%token PLUS 300 \"+\"\n%token PLUS\n%token PLUS \"plus\"","start":"PLUS"},
+ {"name":"late-alias","declarations":"%token PLUS\n%token PLUS \"+\"\n%token PLUS \"+\"","start":"PLUS"},
+ {"name":"first-alias","declarations":"%token PLUS \"+\"\n%token PLUS \"-\"\n%token PLUS \"-\"","start":"PLUS"},
+ {"name":"interleaved","declarations":"%token PLUS MINUS\n%token MINUS \"-\" PLUS \"+\"\n%token PLUS \"+\" MINUS \"minus\"","start":"PLUS MINUS"},
+ {"name":"character","declarations":"%token '+'\n%token '+'","start":"'+'"},
+ {"name":"tabs-comment","declarations":"%token\tPLUS /* note */ \"+\"\n%token\tPLUS \"+\"","start":"PLUS"},
+ {"name":"unicode-alias","declarations":"%token PLUS \"café\"\n%token PLUS \"café\"","start":"PLUS"}
+]

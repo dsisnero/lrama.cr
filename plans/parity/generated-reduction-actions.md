@@ -2,7 +2,7 @@
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Completed 2026-12-11. Previous: [state closeout](state-analysis-closeout.md).
-Next: [token redeclaration warnings](token-redeclaration-warnings.md).
+Next completed feature: [token redeclaration warnings](token-redeclaration-warnings.md).
 
 ## Behavior and implementation
 
