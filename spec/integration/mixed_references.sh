@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export CRYSTAL_CACHE_DIR="${CRYSTAL_CACHE_DIR:-$PWD/.crystal-cache}"
+scratch="$PWD/temp/mixed-references"
+mkdir -p "$scratch"
+"${RUBY:-ruby}" scripts/audit/mixed_references.rb > "$scratch/ruby.jsonl"
+crystal run scripts/audit/mixed_references.cr > "$scratch/default.jsonl"
+diff -u "$scratch/ruby.jsonl" "$scratch/default.jsonl"
+crystal run -Duse_logos_lexer scripts/audit/mixed_references.cr > "$scratch/logos.jsonl"
+diff -u "$scratch/ruby.jsonl" "$scratch/logos.jsonl"
+for frontend in default logos; do
+  flags=(--error-trace)
+  if [[ "$frontend" == logos ]]; then flags+=("-Duse_logos_lexer"); fi
+  crystal run "${flags[@]}" src/lrama/main.cr -- -W spec/fixtures/mixed_references/native.y -o "$scratch/parser.cr" > "$scratch/generate-$frontend.stdout" 2> "$scratch/generate-$frontend.stderr"
+  test ! -s "$scratch/generate-$frontend.stdout"
+  printf '%s\n' 'warning: rule `start: NUM` mixes positional and named references; use named references consistently' > "$scratch/warnings.expected"
+  diff -u "$scratch/warnings.expected" "$scratch/generate-$frontend.stderr"
+  if [[ "$frontend" == default ]]; then cp "$scratch/parser.cr" "$scratch/parser-default.cr"; else diff -u "$scratch/parser-default.cr" "$scratch/parser.cr"; fi
+  for backend in default logos; do
+    generated_flags=(--error-trace)
+    if [[ "$backend" == logos ]]; then generated_flags+=("-Duse_logos_generated_lexer"); fi
+    crystal build "${generated_flags[@]}" "$scratch/parser.cr" -o "$scratch/$frontend-$backend"
+    "$scratch/$frontend-$backend" > "$scratch/$frontend-$backend.txt"
+    diff -u spec/fixtures/mixed_references/native.expected "$scratch/$frontend-$backend.txt"
+  done
+done
+echo "61 complete mixed warning/reference/grouping and dispatcher observations match Ruby in both frontends; four generated executions pass"

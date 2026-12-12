@@ -1,0 +1,176 @@
+[
+  {
+    "name": "warns about mixed positional and named references in a rule",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left] NUM[right]\n    {\n      $result = $1 + $right;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "does not warn when named references are used consistently",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left] NUM[right]\n    {\n      $result = $left + $right;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "warns once when references are mixed across actions in the same rule",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM\n    {\n      observe_value($1);\n    }\n    NUM[right]\n    {\n      $result = $right;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "does not warn when positional references are used consistently",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left] NUM[right]\n    {\n      consume_pair($1, $2);\n    }\n    ;\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "warns when mixing location and named value references",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left]\n    {\n      assign_location(@1);\n      $result = $left;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "warns when mixing address-of location references and named value references",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left] NUM[right]\n    {\n      build_span(&@1, &@2);\n      $result = $left + $right;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "warns when mixing index and named value references",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left]\n    {\n      remember_index($:1);\n      $result = $left;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "does not warn when using only special and positional index references",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left]\n    {\n      set_error_index($:$);\n      remember_index($:1);\n    }\n    ;\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "warns when mixing LHS alias and positional references",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left]\n    {\n      $result = $1;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "does not warn when mixing special LHS and positional references",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left]\n    {\n      $$ = $1;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "does not warn when multibyte text appears before special LHS references",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left]\n    {\n      /* あ */\n      $$ = $1;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "does not warn when mixing tagged special LHS and positional references",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left]\n    {\n      $<i>$ = $1;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "does not warn when multibyte text appears before tagged special LHS references",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left]\n    {\n      /* あ */\n      $<i>$ = $1;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "warns when mixing $0 and named symbol references in the same rule",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> LEFT RIGHT tPLUS\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr: LEFT tPLUS RIGHT\n    {\n      $0 = $LEFT + $3;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "warns when mixing tagged LHS alias and positional references",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left]\n    {\n      $<i>result = $1;\n    }\n    ;\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "does not warn even if references are mixed",
+    "source": "%{\n// Prologue\n%}\n%union {\n    int i;\n}\n%token <i> NUM\n%type <i> expr\n%%\nprogram: expr\n       ;\nexpr[result]: NUM[left] NUM[right]\n    {\n      $result = $1 + $right;\n    }\n    ;\n",
+    "enabled": false,
+    "count": 0
+  },
+  {
+    "name": "named-location",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM[left] { $result = @left; $1; };\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "named-index",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM[left] { $result = $:left; $1; };\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "special-location",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM[left] { @$ = @1; $:$; $$ = $1; };\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "bracket-lhs",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM[left] { $[result] = $1; };\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "bracket-rhs",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM[left] { $$ = $1 + $[left]; };\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "comment-exclusion",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM[left] { $$ = $1; /* $left */ // $result\n };\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "quote-exclusion",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM[left] { $$ = $1; consume(\"$left\", '$result'); };\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "unicode-lhs",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM[left] { /* あé */ $result = $1; };\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "unicode-location",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM[left] { /* あé */ @$ = @1; $:$; $1; };\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "tagged-named",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM[left] { $$ = $<i>1 + $<i>left; };\n",
+    "enabled": true,
+    "count": 1
+  },
+  {
+    "name": "separate-productions",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr: NUM[left] { $1; } | NUM[right] NUM { $right; };\n",
+    "enabled": true,
+    "count": 0
+  },
+  {
+    "name": "two-mixed-productions",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr: NUM[left] { $1; $left; } | NUM[right] NUM { $1; $right; };\n",
+    "enabled": true,
+    "count": 2
+  },
+  {
+    "name": "multiple-midrule-actions",
+    "source": "%union { int i; }\n%token <i> NUM\n%type <i> expr\n%%\nexpr[result]: NUM { $1; } NUM[right] { $right; } NUM { $result = $right + $1; };\n",
+    "enabled": true,
+    "count": 1
+  }
+]

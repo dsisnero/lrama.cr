@@ -2,7 +2,7 @@
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Completed 2026-12-12. Previous: [generated actions](generated-reduction-actions.md).
-Next: [mixed-reference warnings](mixed-reference-warnings.md).
+Next completed feature: [mixed-reference warnings](mixed-reference-warnings.md).
 
 ## Behavior and implementation
 

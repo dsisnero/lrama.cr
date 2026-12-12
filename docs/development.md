@@ -30,6 +30,16 @@
    crystal spec
    ```
 
+## Action reference warnings
+
+Use `-W` when generating a parser to warn when a production mixes positional
+references (`$1`, `@1`, `$:1`) with named references (`$left`, `@left`, `$:left`).
+Actions within the same production, including midrule actions, share one warning.
+Named LHS aliases count as named references; special LHS forms such as `$$` do
+not. Token redeclaration warnings remain enabled independently of `-W`.
+Run `make spec-mixed-warnings` for paired source comparisons and generated parser
+execution in both lexer frontends.
+
 ## Alys development dependency
 
 Alys is pinned to the macOS compatibility commit

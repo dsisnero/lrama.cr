@@ -2,12 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** token redeclaration warnings preserve first spans/aliases,
-  exact diagnostics and unconditional dispatch before conflicts in both frontends.
-  See [completed token warnings](parity/token-redeclaration-warnings.md).
+- **Current focus:** mixed-reference warnings group actions by original Rule
+  identity, preserve special LHS lexemes and match flag-controlled source output.
+  See [completed mixed warnings](parity/mixed-reference-warnings.md).
 - **Next up:**
-  1. Port [mixed-reference warnings](parity/mixed-reference-warnings.md):
-     group existing action references by original rule and preserve flag behavior.
+  1. Port [implicit-empty diagnostics](parity/implicit-empty-warnings.md):
+     preserve original builder LHS names, locations and complete diagnostics.
   2. Continue runtime/codegen, then CLI warnings/IELR annotation reporting.
      Correctness and runtime remain the priorities; Set storage is retained and
      resolver re-audit stays deferred. Use existing evidence for completed work.
@@ -37,8 +37,8 @@
     are reconciled within the closeout's explicit native boundaries.
   - Runtime/codegen: plural native parameter APIs execute in both lexer backends.
     Selected action cells and raw tables now have paired/execution evidence; C enums stay scoped.
-  - CLI/reporters: token redeclarations are ported; mixed references, remaining
-    changed warnings and richer IELR/annotation reporting remain open.
+  - CLI/reporters: token redeclarations and mixed references are ported;
+    implicit-empty/remaining warnings and richer IELR/annotation reporting remain open.
 - **Pins and scope:**
   - Current: `ruby/lrama v0.8.0-193-g6e5d75d9`, commit
     `6e5d75d9679195e0973e87b7d0736da0dfb6549c` under `lrama/`.
@@ -47,26 +47,26 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 146 `ported`, 176 `partial`, 13 `intentional_divergence`,
-    and 959 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 156 `ported`, 176 `partial`, 13 `intentional_divergence`,
+    and 949 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** token warnings complete; `4423f8e` fixes generated actions;
-  `210db88` closes state delta; `7759cb4` read/follow; `0c36a8a` kernel membership.
+- **Last checkpoints:** mixed warnings complete; `e722d27` token warnings;
+  `4423f8e` generated actions; `210db88` state delta; `7759cb4` read/follow.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-12):** `make lint` (181 files), `make test` (1,098 examples),
+- **Gates (2026-12-12):** `make lint` (184 files), `make test` (1,132 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-mixed-warnings`: 61 complete paired snapshots; 34 native cases; four generated executions.
   `make spec-token-warnings`: 17 complete message/span/history/dispatch snapshots; 15 native cases.
   `make spec-table-actions`: 32 full matrices/raw tables; 108 generated executions per frontend.
   `make spec-read-follow`: 20 full paired phases / four explicit missing-base boundaries; eight native cases.
   `make spec-kernel-follows`: 20 full paired phase/dependency maps; six native cases.
-  `make spec-items`: 32 full value snapshots plus four explicit equality/Hash contracts;
-  native completed tails use []; source returns nil. Four native specs cover ownership/hash.
+  `make spec-items`: 32 paired values / four native equality/hash cases; completed tails [] vs source nil.
   `make spec-aggregation`: 42 complete paired snapshots; eight native accumulation specs.
   `make spec-follow-bitmaps`: 34 complete paired snapshots; five native ownership specs.
   `make spec-materialization`: 14 complete paired snapshots; seven native ownership specs.
@@ -94,8 +94,7 @@
   nested/escaped/Unicode execution with both lexer backends.
   `spec-strings`: 61 paired observations and generated escaped-alias execution.
   `spec-params`: five paired raw parameter lists and ten generated executions across lexer backends.
-  `make spec-normalization`: 29 paired snapshots plus separate frozen/mutable collection contracts.
-  `make spec-characters`: 97 paired snapshots (64 parsed / eleven resolver sequences × three passes).
+  `spec-normalization`: 29 paired snapshots/frozen boundaries; `spec-characters`: 97 complete paired snapshots.
   `make spec-terminals`: 69 paired identity/metadata/cache/diagnostic/failure snapshots.
   `make spec-declarations`: full ordered nodes/spans/effects, four epilogues and nine error cases.
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
@@ -166,7 +165,8 @@
 - **Complete review:** [State-analysis delta closeout](parity/state-analysis-closeout.md).
 - **Complete feature:** [Generated reduction actions](parity/generated-reduction-actions.md).
 - **Complete feature:** [Token redeclaration warnings](parity/token-redeclaration-warnings.md).
-- **Active next area:** [Mixed-reference warnings](parity/mixed-reference-warnings.md).
+- **Complete feature:** [Mixed-reference warnings](parity/mixed-reference-warnings.md).
+- **Active next area:** [Implicit-empty diagnostics](parity/implicit-empty-warnings.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),

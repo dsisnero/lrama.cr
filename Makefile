@@ -120,6 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
+.PHONY: spec-mixed-warnings
+spec-mixed-warnings:
+	bash spec/integration/mixed_references.sh
+
 .PHONY: spec-token-warnings
 spec-token-warnings:
 	bash spec/integration/token_redeclarations.sh
@@ -343,6 +347,7 @@ help:
 	@echo "  spec-quoting       - Compare action quote/comment scanning and execute native interpolation"
 	@echo "  spec-rule-values   - Compare Rule equality, displays, traces and diagnostics"
 	@echo "  spec-conflicts     - Compare LALR/IELR conflict selection, counts and expectations"
+	@echo "  spec-mixed-warnings - Compare mixed action reference warnings and dispatch"
 	@echo "  spec-token-warnings - Compare token declaration warnings, spans and dispatch"
 	@echo "  spec-table-actions - Compare generated reduction actions and execute parsers"
 	@echo "  spec-read-follow   - Compare LALR propagation phases and ownership boundaries"
