@@ -1,0 +1,3 @@
+warning: spec/fixtures/implicit_empty/native.y:9:0: empty rule for start without %empty
+   9 | start[result]: {
+     | ^~~~~

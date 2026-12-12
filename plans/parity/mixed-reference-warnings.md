@@ -2,7 +2,7 @@
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Completed 2026-12-12. Previous: [token warnings](token-redeclaration-warnings.md).
-Next: [implicit-empty diagnostics](implicit-empty-warnings.md).
+Next completed feature: [implicit-empty diagnostics](implicit-empty-warnings.md).
 
 ## Behavior and implementation
 
@@ -60,7 +60,7 @@ are unchanged. Runtime C output is outside the native target.
 
 Ten component class/method rows are ported, retaining existing regex owner IDs;
 aggregate Warnings constructor/dispatcher rows remain partial. In particular,
-implicit-empty diagnostics still need the current source's LHS/location output.
+remaining warnings, including NameConflicts, still need current source evidence.
 No complete Warnings-class or malformed manually constructed grammar claim is
 made. The native-only unsupported-reference case bounds classification without
 expanding the parser's supported reference syntax.

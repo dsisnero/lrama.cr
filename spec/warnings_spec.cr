@@ -21,7 +21,7 @@ describe Lrama::Warnings do
 
     warnings.warn(grammar, Lrama::States.new(grammar))
 
-    output.to_s.includes?("warning: warning: empty rule without %empty").should be_true
+    output.to_s.should eq("warning: warnings.y:2:0: empty rule for expr without %empty\n   2 | expr: ;\n     | ^~~~\n")
   end
 
   it "emits name conflicts for parameterized rules" do

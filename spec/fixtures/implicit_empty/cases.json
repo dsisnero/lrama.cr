@@ -1,0 +1,102 @@
+[
+  {
+    "name": "empty",
+    "source": "%%\nstart: ;\n",
+    "count": 1
+  },
+  {
+    "name": "comment",
+    "source": "%%\nstart: /* empty */;\n",
+    "count": 1
+  },
+  {
+    "name": "line-comment",
+    "source": "%%\nstart: // empty\n;\n",
+    "count": 1
+  },
+  {
+    "name": "explicit",
+    "source": "%%\nstart: %empty;\n",
+    "count": 0
+  },
+  {
+    "name": "symbol",
+    "source": "%token NUM\n%%\nstart: NUM;\n",
+    "count": 0
+  },
+  {
+    "name": "nullable-reference",
+    "source": "%%\nstart: optional;\noptional: %empty;\n",
+    "count": 0
+  },
+  {
+    "name": "action-only",
+    "source": "%%\nstart: { $$ = 1; };\n",
+    "count": 1
+  },
+  {
+    "name": "explicit-action",
+    "source": "%%\nstart: %empty { $$ = 1; };\n",
+    "count": 0
+  },
+  {
+    "name": "midrule-symbol",
+    "source": "%token NUM\n%%\nstart: { observe(); } NUM;\n",
+    "count": 0
+  },
+  {
+    "name": "two-actions",
+    "source": "%%\nstart: { observe(); } { $$ = 1; };\n",
+    "count": 0
+  },
+  {
+    "name": "alternatives",
+    "source": "%token NUM\n%%\nstart: | NUM | ;\n",
+    "count": 2
+  },
+  {
+    "name": "multiple-lhs",
+    "source": "%%\nstart: one two;\none: ;\ntwo: ;\n",
+    "count": 2
+  },
+  {
+    "name": "lhs-alias",
+    "source": "%%\nstart[result]: ;\n",
+    "count": 1
+  },
+  {
+    "name": "tabs",
+    "source": "%%\n\tstart\t: /* empty */;\n",
+    "count": 1
+  },
+  {
+    "name": "unicode-prefix",
+    "source": "%%\n/* あé */ start: ;\n",
+    "count": 1
+  },
+  {
+    "name": "crlf",
+    "source": "%%\r\nstart: ;\r\n",
+    "count": 1
+  },
+  {
+    "name": "multiline-lhs",
+    "source": "%%\nstart\n :\n ;\n",
+    "count": 1
+  },
+  {
+    "name": "precedence",
+    "source": "%left NUM\n%%\nstart: %prec NUM;\n",
+    "count": 1
+  },
+  {
+    "name": "parameterized-empty",
+    "source": "%token NUM\n%rule maybe(X): | X;\n%%\nstart: maybe(NUM);\n",
+    "count": 0
+  },
+  {
+    "name": "dispatcher",
+    "source": "%token NUM\n%token NUM\n%%\nstart: start start | | NUM[left] { $$ = $1 + $left; };\n",
+    "count": 1
+  }
+]
