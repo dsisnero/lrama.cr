@@ -118,7 +118,8 @@ not the implementation contract for this pin.
 4. **State analysis:** changed algorithms reconciled at explicit native boundaries;
    see [completed delta closeout](state-analysis-closeout.md) and its carry-forward
    table. This does not establish whole-class parity or close all missing rows.
-   Next is [runtime action-table selection](generated-reduction-actions.md).
+   [Runtime action-table selection](generated-reduction-actions.md) is also complete;
+   the main plan owns the current CLI/reporting queue.
 5. **CLI/reporting:** new mixed-reference/token-redeclaration warnings and IELR
    reports, changed conflict/context/output/option behavior. Inspect native
    `warnings/`, reporters, and code generation first. C output remains outside

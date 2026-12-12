@@ -125,12 +125,10 @@ module Lrama
         actions = Array.new(@states.terms.size, 0)
 
         if state.reduces.map(&.selected_look_ahead).any? { |lookahead| !lookahead.empty? }
-          state.reduces.reverse_each do |reduce|
-            reduce.look_ahead.try do |look_ahead|
-              look_ahead.each do |term|
-                number = term.number || 0
-                actions[number] = rule_id_to_action_number(reduce.rule.id || 0)
-              end
+          state.reduces.sort_by { |reduce| reduce.rule.id || 0 }.reverse_each do |reduce|
+            reduce.selected_look_ahead.each do |term|
+              number = term.number || 0
+              actions[number] = rule_id_to_action_number(reduce.rule.id || 0)
             end
           end
         end

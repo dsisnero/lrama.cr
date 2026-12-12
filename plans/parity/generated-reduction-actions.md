@@ -1,43 +1,71 @@
-# Generated reduction action selection — active next area
+# Generated reduction action selection — complete
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
-Previous: [state-analysis delta closeout](state-analysis-closeout.md).
+Completed 2026-12-11. Previous: [state closeout](state-analysis-closeout.md).
+Next: [token redeclaration warnings](token-redeclaration-warnings.md).
 
-## Concrete intake
+## Behavior and implementation
 
-The current source `Context#compute_yydefact` sorts reductions by Rule ID, visits
-later IDs first, and inserts only `selected_look_ahead` tokens. Native
-`TableBuilder#compute_yydefact` still visits `state.reduces.reverse_each` and
-inserts raw `look_ahead` tokens, although its outer guard tests selected arrays.
-State conflict analysis has been ported; the table-construction consumer needs
-its own red tests. This is the next runtime/codegen feature, not a reopening of
-state conflict selection or resolver behavior.
+`TableBuilder#compute_yydefact` now visits reductions in descending Rule-ID order
+and inserts only `selected_look_ahead` tokens. Thus an earlier rule wins an R/R
+cell even if the state's reduction array was reordered, and a precedence-discarded
+reduction cannot reclaim a token. The sort uses a new array; paired snapshots
+also retain each state's original raw/selected reduction rows and ordering.
+Selected shifts, nonassoc error actions, default-reduction removal and the rest
+of the established packing/runtime APIs are unchanged.
 
-## Ordered next work
+Before the fix, the 32 native cases had ten failures: wrong R/R winners in the
+normal or reversed storage order, duplicate-alternative winners after reversal,
+and discarded empty reductions replacing selected reductions on the same token.
+All 32 pass after the scoped loop change. State conflict computation itself was
+not changed or replaced.
 
-1. Run the AGENTS.md resume gates. Read source/native table construction and
-   `lrama/spec/lrama/context_spec.rb` → `compute_yydefact`, including the added
-   precedence-discarded, rule-order and duplicate-alternative tests. Source
-   `ielr/selected_reduction_lookaheads.y` supplies the first grammar; omit its C
-   program scaffolding when building a native fixture and record that boundary.
-2. Add a failing native action-cell test for discarded reduction lookaheads,
-   then R/R winner order with both declaration orders, shuffled reduction arrays,
-   and duplicate empty/nonempty alternatives. Cover LALR and IELR. Preserve
-   default reductions, selected shifts and explicit nonassoc error actions.
-3. Adapt the existing TableBuilder to selected tokens and Rule-ID order. Keep
-   native table encodings and runtime APIs. Do not introduce another table builder.
-4. Compare complete decoded terminal-action/goto matrices with the source and
-   inspect the raw packed vectors too. State sentinel/index representation
-   differences explicitly; do not hide incorrect cells with filtering/sorting.
-   Compile and execute generated native parsers on distinguishing accept/reject
-   sequences, using both grammar frontends and generated lexer backends as needed.
-5. Retain state conflict/aggregation/split regression evidence, run lint, test,
-   inventory, build, spec-logos and spec-alys. Update actual Context/TableBuilder
-   ledger evidence and plans; commit, pull with rebase, push and verify status.
+## Complete table and execution evidence
 
-Source Context token-enum filtering and Output header paths/C formatting belong
-to separate native-target decisions; plural native parameters already have
-completed evidence. After action selection, inspect remaining runtime/Context
-changes, then CLI warnings/IELR reporting. The changed annotation text format and
-new `Reporter::Ielr` remain explicitly open in the closeout's carry-forward table.
-No complete Context/runtime parity claim, source pin change or dependency update.
+`make spec-table-actions` compares 32 complete observations with Ruby in both
+grammar frontends: eight grammars × LALR/IELR × original/reversed reduction arrays.
+Cases include precedence-discarded tokens, both R/R declaration orders, duplicate
+empty/nonempty alternatives, nonassoc, default reductions and unresolved shifts.
+Each snapshot contains every decoded terminal-action and nonterminal-goto cell,
+all raw vectors (`yypact`, `yypgoto`, `yydefact`, `yydefgoto`, `yytable`, `yycheck`,
+`yyr1`, `yyr2`), last-index/error/base sentinels/final state, ordered reduction
+metadata and distinguishing input outcomes. No cell is filtered or sorted away.
+
+Ruby uses negative infinity internally while native construction uses Int32
+sentinels. Both replace those placeholders with finite wire values during packing;
+all emitted vectors/sentinels agree exactly on these fixtures. No normalization
+or ignored packing discrepancy is required. Wider numeric/malformed-state domains
+and broader Context APIs remain outside this scoped method signoff.
+
+The source probe independently checks the fixture's explicit accept/reject
+expectations with a bounded table interpreter. The native generator emits 32
+parser classes into a scratch program, which is compiled and executed separately
+for each grammar frontend. All 108 input cases per frontend match the source
+outcomes. This exercises actual `Runtime::Parser` execution beyond the shared
+matrix decoder. A small ASCII character-stream Runtime::Lexer adapter supplies
+internal token numbers; no C lexer or generated-lexer-specific claim is made.
+The normal generated Logos integration is retained separately in required gates.
+
+The selected-reduction grammar preserves the production/precedence topology of
+source `ielr/selected_reduction_lookaheads.y`; C API/provides/location/expect wrapper
+and program scaffolding are omitted. Source Context's 12 unchanged
+`compute_yydefact` examples pass directly with installed mise Ruby/RSpec and the
+isolated Git/`RUBYLIB=lib:spec` environment documented in
+[materialization evidence](state-lookahead-materialization.md). These source tests
+retain their original assertions; the locked full bundle still lacks gems.
+
+## Gates and remaining scope
+
+Lint (178 files), default/Logos specs (1,083 each), regex inventory (1,294
+declarations / 453 test rows), build, generated Logos integration and Alys pass.
+The 42 conflict, 42 aggregation and 14 transition/split observations remain green
+in both frontends. Reference/dependency pins, source tests, Set storage, Item value
+semantics and regex discovery vocabulary are unchanged. No runtime speedup is
+claimed. `Context#compute_yydefact` maps to this native TableBuilder method; other
+Context methods/class-level parity are not newly promoted.
+
+Source Context's other changed surface is C-identifier token-enum filtering;
+source Output changes include C header paths/enum formatting and plural parameters.
+Native target decisions remain explicit and plural native parameters already have
+[completed evidence](generator-params.md). Continue with CLI warnings, then mixed
+references and richer IELR reporting, retaining the closeout's reporting boundaries.

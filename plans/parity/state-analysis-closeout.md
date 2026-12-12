@@ -3,7 +3,7 @@
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Reviewed 2026-12-11 against previous pin `b5eba1e35c19ad0911b486fe31acf16f4217b7da`.
 Previous: [LALR read/follow propagation](lalr-read-follow-sets.md).
-Next: [generated reduction action selection](generated-reduction-actions.md).
+Next completed feature: [generated reduction action selection](generated-reduction-actions.md).
 
 ## Outcome and scope
 
@@ -56,7 +56,7 @@ missing ledger row or claim full table/runtime parity.
 
 | Surface | Finding / destination |
 | --- | --- |
-| `Context#compute_yydefact` → native `TableBuilder#compute_yydefact` | Source now uses selected tokens and reverse Rule-ID order; native still uses raw lookaheads and stored reduction order. Concrete next [runtime/codegen feature](generated-reduction-actions.md); not claimed fixed by state-analysis evidence. |
+| `Context#compute_yydefact` → native `TableBuilder#compute_yydefact` | Source selected-token/Rule-ID behavior was outside this state-only review. It is now ported separately in [generated action selection](generated-reduction-actions.md), with full table and execution evidence. |
 | Annotation `to_s` / contribution text and `Reporter::Ielr` | Source changed token-name/index formatting and added richer IELR output. Native annotation text override is absent and its existing split summary is not the new reporter. Rendering rows remain missing; retain this under CLI/reporting. |
 | Source writable annotation bindings and Item object identity | Native getter/value APIs remain deliberate/scoped boundaries in partial rows, not equivalent mutable object APIs. |
 | Native numeric domains, mutable collections and malformed graph handling | Remain partial or intentional divergences; exact known outcomes live in the corresponding completed feature pages. |

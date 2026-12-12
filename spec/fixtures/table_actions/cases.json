@@ -1,0 +1,10 @@
+[
+ {"name":"selected","text":"%precedence LOW\n%precedence 'b'\n%precedence HIGH\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z' | 'a' empty 'c';\nempty: %empty %prec LOW;\ndirect: 'a' %prec HIGH;\n","inputs":[["aby",true],["ac",true],["abx",false],["abz",false],["a",false]]},
+ {"name":"rr-empty-first","text":"%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y';\nempty: %empty;\ndirect: 'a';\n","inputs":[["abx",true],["aby",false],["ab",false]]},
+ {"name":"rr-direct-first","text":"%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y';\ndirect: 'a';\nempty: %empty;\n","inputs":[["aby",true],["abx",false],["ab",false]]},
+ {"name":"duplicate-terminal","text":"%%\nstart: item;\nitem: 'a' | 'a';\n","inputs":[["a",true],["",false],["aa",false]]},
+ {"name":"duplicate-empty","text":"%%\nstart: item;\nitem: |;\n","inputs":[["",true],["a",false]]},
+ {"name":"nonassoc","text":"%nonassoc '+'\n%%\nexpr: expr '+' expr | 'n';\n","inputs":[["n",true],["n+n",true],["n+n+n",false],["+n",false]]},
+ {"name":"default","text":"%%\nstart: 'a';\n","inputs":[["a",true],["",false],["aa",false]]},
+ {"name":"shift","text":"%%\nexpr: expr '+' expr | 'n';\n","inputs":[["n",true],["n+n",true],["n+n+n",true],["+n",false]]}
+]

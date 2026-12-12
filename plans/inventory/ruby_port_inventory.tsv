@@ -65,12 +65,12 @@ lib/lrama/command.rb::method::render_diagram	method	missing	-	auto-generated
 lib/lrama/command.rb::method::render_output	method	missing	-	auto-generated
 lib/lrama/command.rb::method::render_reports	method	missing	-	auto-generated
 lib/lrama/command.rb::module::Lrama	module	missing	-	auto-generated
-lib/lrama/context.rb::class::Context	class	missing	-	auto-generated
+lib/lrama/context.rb::class::Context	class	missing	-	Native tables are built by Lrama::TableBuilder; selected reduction action construction has scoped current evidence in plans/parity/generated-reduction-actions.md. Broader Context APIs/native-target mappings remain unaudited; class status retained.
 lib/lrama/context.rb::method::Context.initialize	method	missing	-	auto-generated
 lib/lrama/context.rb::method::Lrama.yytokentype	method	missing	-	auto-generated
 lib/lrama/context.rb::method::compute_packed_table	method	missing	-	auto-generated
 lib/lrama/context.rb::method::compute_tables	method	missing	-	auto-generated
-lib/lrama/context.rb::method::compute_yydefact	method	missing	-	auto-generated
+lib/lrama/context.rb::method::compute_yydefact	method	ported	src/lrama/table_builder.cr,spec/table_actions_spec.cr,spec/support/table_actions.cr,scripts/audit/table_actions.cr,spec/integration/table_actions.sh	Native TableBuilder visits selected reduction tokens in reverse Rule-ID order; preserves caller reduction order, shifts, nonassoc errors and defaults. 32 complete action/goto/raw-vector observations match current Ruby in both grammar frontends, with 108 generated-parser accept/reject executions per frontend. Scoped to prepared valid states/native domains; see plans/parity/generated-reduction-actions.md.
 lib/lrama/context.rb::method::compute_yydefgoto	method	missing	-	auto-generated
 lib/lrama/context.rb::method::debug_sorted_actions	method	missing	-	auto-generated
 lib/lrama/context.rb::method::nterm_number_to_sequence_number	method	missing	-	auto-generated

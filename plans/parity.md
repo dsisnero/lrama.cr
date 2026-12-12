@@ -2,12 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** changed state-analysis algorithms are reconciled with current
-  evidence and explicit native boundaries; runtime tables and rendering remain open.
-  See [completed delta closeout](parity/state-analysis-closeout.md).
+- **Current focus:** generated reduction actions use selected tokens and Rule-ID
+  priority; complete tables and generated parser outcomes match scoped source cases.
+  See [completed action selection](parity/generated-reduction-actions.md).
 - **Next up:**
-  1. Port [generated reduction action selection](parity/generated-reduction-actions.md):
-     use selected tokens and Rule-ID order in native table construction.
+  1. Port [token redeclaration warnings](parity/token-redeclaration-warnings.md):
+     use ordered declaration nodes/spans and preserve warning dispatch behavior.
   2. Continue runtime/codegen, then CLI warnings/IELR annotation reporting.
      Correctness and runtime remain the priorities; Set storage is retained and
      resolver re-audit stays deferred. Use existing evidence for completed work.
@@ -36,7 +36,7 @@
     contributions, compatibility, origins, materialization, follow flow and LA aggregation
     are reconciled within the closeout's explicit native boundaries.
   - Runtime/codegen: plural native parameter APIs execute in both lexer backends.
-    Action-table selection is next; C signatures/enums remain native-target boundaries.
+    Selected action cells and raw tables now have paired/execution evidence; C enums stay scoped.
   - CLI/reporters: new warnings/IELR reporting and changed output remain unaudited.
 - **Pins and scope:**
   - Current: `ruby/lrama v0.8.0-193-g6e5d75d9`, commit
@@ -46,20 +46,21 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 142 `ported`, 174 `partial`, 13 `intentional_divergence`,
-    and 965 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 143 `ported`, 174 `partial`, 13 `intentional_divergence`,
+    and 964 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** state delta closeout complete; `7759cb4` audits read/follow;
-  `0c36a8a` kernel membership; `ba12bd1` Item contracts; `3a02e5b` LA aggregation.
+- **Last checkpoints:** reduction actions complete; `210db88` closes state delta;
+  `7759cb4` read/follow; `0c36a8a` kernel membership; `ba12bd1` Item contracts.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope and subsequent order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-11):** `make lint` (176 files), `make test` (1,051 examples),
+- **Gates (2026-12-11):** `make lint` (178 files), `make test` (1,083 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-table-actions`: 32 full matrices/raw tables; 108 generated executions per frontend.
   `make spec-read-follow`: 20 full paired phases / four explicit missing-base boundaries; eight native cases.
   `make spec-kernel-follows`: 20 full paired phase/dependency maps; six native cases.
   `make spec-items`: 32 full value snapshots plus four explicit equality/Hash contracts;
@@ -90,10 +91,8 @@
   `make spec-quoting`: 25 paired observations, twelve native selections and generated
   nested/escaped/Unicode execution with both lexer backends.
   `spec-strings`: 61 paired observations and generated escaped-alias execution.
-  The `spec-params` integration compares five raw parameter-list observations
-  with Ruby and executes ten generated programs across both lexer backends.
-  `make spec-normalization` compares 29 ordering/outcome/state snapshots and
-  independently verifies source frozen versus native mutable collection contracts.
+  `spec-params`: five paired raw parameter lists and ten generated executions across lexer backends.
+  `make spec-normalization`: 29 paired snapshots plus separate frozen/mutable collection contracts.
   `make spec-characters` compares 97 complete snapshots in both lexer backends:
   64 parsed cases and eleven resolver sequences over three allocation passes.
   `make spec-terminals` compares 69 identity/metadata/cache/diagnostic and failure-state
@@ -166,7 +165,8 @@
 - **Complete feature:** [IELR kernel-follow membership](parity/ielr-kernel-follows.md).
 - **Complete feature:** [LALR read/follow propagation](parity/lalr-read-follow-sets.md).
 - **Complete review:** [State-analysis delta closeout](parity/state-analysis-closeout.md).
-- **Active next area:** [Generated reduction actions](parity/generated-reduction-actions.md).
+- **Complete feature:** [Generated reduction actions](parity/generated-reduction-actions.md).
+- **Active next area:** [Token redeclaration warnings](parity/token-redeclaration-warnings.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),
