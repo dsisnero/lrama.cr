@@ -2,7 +2,7 @@
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Completed 2026-12-12. Previous: [mixed warnings](mixed-reference-warnings.md).
-Next: [parameterized name-conflict warnings](name-conflict-warnings.md).
+Follow-on group: [grammar diagnostics and CLI warning behavior](feature-phases.md#phase-1--grammar-diagnostics-and-cli-warning-behavior-active).
 
 ## Behavior and implementation
 

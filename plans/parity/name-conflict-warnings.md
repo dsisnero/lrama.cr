@@ -1,7 +1,9 @@
-# Parameterized name-conflict warnings — active next area
+# Parameterized name-conflict warnings — Phase 1 task notes
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
-Previous: [implicit-empty diagnostics](implicit-empty-warnings.md).
+Parent: [active grammar diagnostics phase](feature-phases.md#phase-1--grammar-diagnostics-and-cli-warning-behavior-active).
+Prior evidence: [implicit-empty diagnostics](implicit-empty-warnings.md).
+This is an internal task; completing it does not close Phase 1.
 
 ## Intake and scope
 
@@ -25,11 +27,12 @@ and source definition ordering should suffice; no new symbol resolver is needed.
 3. Compare complete direct and dispatcher outputs in both frontends. Include
    implicit-empty and mixed-reference diagnostics where compatible, plus native
    CLI flag/stderr routing and successful generated parser execution.
-4. Retain token/mixed/empty warning regressions, run lint, test, inventory, build,
-   spec-logos and spec-alys. Update ledger/plans, commit together, pull with
-   rebase, push and verify clean status.
+4. Integrate these cases with the other warning components and the shared CLI
+   acceptance matrix. Update symbol evidence, then continue the remaining Phase 1
+   tasks and common gates; do not stop at the message-prefix repair.
 
-Then inspect remaining changed warning components and richer IELR reporting.
+Remaining warning/CLI integration belongs to the same diagnostics phase.
+IELR reporting follows in the separate analysis-report feature group.
 Aggregate Warnings claims remain partial pending those audits. Keep pins,
 Set/value-Item choices and regex discovery unchanged; resolver re-audit stays
 deferred. Source output remains C; generated execution targets native Crystal.

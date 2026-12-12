@@ -75,6 +75,10 @@ At the start of every session:
 
 Refresh the plan after each feature. Per-symbol decisions belong in
 `plans/inventory/ruby_port_inventory.tsv`; feature-sized work belongs in the plan.
+Plan remaining work as coherent feature phases with shared integration and exit
+criteria. Component fixes, message changes and helper audits are internal tasks;
+continue until the active phase's capability and acceptance checks are complete.
+Intermediate progress commits do not close a phase or advance the phase queue.
 Keep its `# baseline=` pin current. Rebase the ledger on an upstream bump;
 retain release history separately rather than appending different baselines.
 Keep `plans/parity.md` within 200 lines / 16,000 UTF-8 bytes: current status,

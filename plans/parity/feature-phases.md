@@ -1,0 +1,120 @@
+# Remaining feature phases
+
+Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
+Reorganized 2026-12-12 at user request: larger, coherent work groups replace
+component-sized milestones. Existing completed evidence and ledger statuses stand.
+
+## How to execute a phase
+
+A phase is a reviewable product capability spanning implementation, source-derived
+tests, integration, inventory decisions and documentation. Its component fixes
+are tasks within that phase. Continue across those tasks until the shared exit
+criteria pass; a single message fix, helper audit or additional probe does not
+complete the phase. Do not manufacture work where existing evidence suffices.
+
+Use red source-derived cases, repair behavior, then verify combined consumers.
+Keep intermediate work buildable and record unfinished tasks on handoff. Commit
+completed phase work with its tests, inventory and plan before moving to the next
+phase. Intermediate progress commits do not close a phase. Change scope only for
+a concrete dependency or a separately useful capability, and record the reason.
+
+Every phase requires lint, test, inventory, build, Logos and Alys gates; accurate
+symbol evidence; documented native boundaries; scoped diff review; commit and
+remote sync. Additional acceptance criteria below define the capability delivered.
+No change to source/dependency pins, regex IDs, Set storage or value Items is
+implied. The resolver re-audit remains deferred at the user's request.
+
+## Phase 1 — Grammar diagnostics and CLI warning behavior (active)
+
+**Outcome:** supported grammars produce a consistent, source-compatible diagnostic
+stream through both library and CLI, with correct flags, order and generation
+behavior across warning components.
+
+Work as one group:
+
+- Complete NameConflicts, RedefinedRules, Required and UselessPrecedence behavior
+  against the current pin, including collisions/aliases, repeated definitions,
+  %require and used/unused precedence. Start with the
+  [name-conflict task notes](name-conflict-warnings.md), then continue in this phase.
+- Integrate existing TokenRedeclarations, MixedReferences, ImplicitEmpty and
+  Conflicts evidence. Cover interactions and duplicate emission, logger ownership,
+  exact prefix/newline/location formatting, flag defaults and dispatcher order.
+- Verify diagnostic-related CLI options, validation failures, exit status,
+  stdout/stderr routing and whether generation proceeds or is blocked. Inspect
+  current option/context behavior before extending it; preserve native APIs.
+- Build a shared corpus with clean, individual-warning and combined-warning
+  grammars. Reuse existing probes; add complete combined output comparisons and
+  successful native generated executions in both lexer frontends.
+- Reconcile component and aggregate Warnings inventory claims from the combined
+  evidence. Keep unsupported API forms and remaining differences explicit.
+
+**Exit:** all supported warning components have current behavior evidence; the
+combined diagnostic/CLI matrix passes with no unexplained output differences;
+valid warning-bearing grammars still generate executable native parsers; failure
+cases have correct status/output/generation behavior. Update phase status only
+when this group and the common gates are complete. Individual warning repairs
+are not separate Next up milestones.
+
+## Phase 2 — Generated parser semantic and runtime behavior (queued)
+
+**Outcome:** supported grammar features execute correctly through generated
+Crystal parsers, beyond table-shape or internal API comparisons.
+
+Work as one group:
+
+- Trace remaining changed grammar/context/output consumers into native codegen
+  and Runtime. Reuse completed action selection, parameter and reference evidence.
+- Cover semantic values/tags, locations, midrule/parameterized actions, parameter
+  forwarding and supported code/hook projections as integrated execution paths.
+  Inspect existing runtime error/recovery APIs and include supported paths.
+- Exercise success, empty productions and failure/recovery with shared programs;
+  check values, observable action/hook order, locations and parse outcomes in both
+  grammar frontends and generated lexer modes. Include representative grammars.
+- Resolve runtime/codegen gaps found by execution and record deliberate native
+  syntax/output boundaries; source C emission is outside the target. Inventory
+  claims must distinguish grammar semantics from native implementation APIs.
+
+**Exit:** the execution matrix covers supported semantic/runtime paths and
+representative grammars; discovered behavior gaps are fixed or explicitly scoped
+with evidence. Existing fingerprints and established runtime baselines do not
+regress. No new bitmap storage experiment or deferred resolver audit is included.
+
+## Phase 3 — Parser analysis reports and IELR visibility (queued)
+
+**Outcome:** users can inspect grammar, conflicts and LALR/IELR state decisions
+through coherent native reports and CLI report selection.
+
+Work as one group:
+
+- Inspect changed Reporter/Tracer/context/option surfaces and carry-forward
+  annotation formatting/binding boundaries from the state-analysis closeout.
+- Integrate grammar/rule/terminal/precedence/state/conflict reports with richer
+  IELR annotation visibility. Reuse reconciled state algorithms; do not reopen
+  their completed audits without new evidence of a report dependency or defect.
+- Verify report selection, file/stdout routing, ordering, identifiers and complete
+  text for shared LALR/IELR grammars; preserve supported native format differences
+  explicitly rather than normalizing discrepancies out of comparisons.
+
+**Exit:** complete report fixtures and CLI integrations explain the same scoped
+analysis decisions as source; identifiers/counts agree with generated behavior;
+intentional textual/native boundaries and aggregate reporter claims are accurate.
+
+## Phase 4 — Parity tooling and evidence signoff (queued; separate migration)
+
+**Outcome:** reliable discovery/reconciliation can support reviewed parity claims
+without treating native regression success or empty discovery output as parity.
+
+Work as one group:
+
+- Repair Ruby declaration and RSpec discovery plus zero-definition reconciliation
+  in the canonical toolchain; demonstrate nonempty expected entities/tests and
+  failure detection on omissions. Follow the existing discovery blocker evidence.
+- Generate a separate native candidate, review scope/kind/ID mappings against the
+  regex baseline and preserve curated decisions. Do not silently replace IDs.
+- Run reconciliation and independent signoff with meaningful source/native facts;
+  reconcile remaining differences and record reproducible environment limits.
+
+**Exit:** reviewed migration/evidence demonstrates coverage and detects drift;
+ledger references/statuses are justified and adversarial checks consume real
+entities. Until then, regex remains authoritative and broad parity claims stay
+blocked. This phase does not authorize a vendor or dependency update.

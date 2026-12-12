@@ -2,16 +2,19 @@
 
 ## Where we are
 
-- **Current focus:** implicit-empty warnings preserve original builder selection,
-  LHS locations, source highlights and exact logger output in both frontends.
-  See [completed empty diagnostics](parity/implicit-empty-warnings.md).
-- **Next up:**
-  1. Port [name-conflict warnings](parity/name-conflict-warnings.md):
-     preserve parameterized definition order, symbol names/aliases and exact output.
-  2. Continue runtime/codegen, then CLI warnings/IELR annotation reporting.
-     Correctness and runtime remain the priorities; Set storage is retained and
-     resolver re-audit stays deferred. Use existing evidence for completed work.
-  3. Repair native Ruby discovery/reconciliation before a separate parser migration.
+- **Current focus:** [Phase 1 — grammar diagnostics and CLI warning behavior](parity/feature-phases.md#phase-1--grammar-diagnostics-and-cli-warning-behavior-active).
+  Complete the remaining warning components and combined CLI behavior as one
+  feature group; token, mixed-reference and implicit-empty evidence is retained.
+- **Next up — feature-sized phases:**
+  1. **Active:** finish the whole diagnostics phase, including warning interactions,
+     option/validation behavior, complete output comparisons and generated execution.
+  2. **Queued:** generated parser semantic/runtime behavior across actions, values,
+     locations, parameters, supported hooks and failure/recovery paths.
+  3. **Queued:** parser analysis reports and IELR visibility through native reports/CLI.
+  4. **Queued:** parity tooling/evidence signoff, with a separately reviewed ID migration.
+  [Phase scopes and exit criteria](parity/feature-phases.md) govern completion.
+  Component fixes are internal tasks; continue through the phase acceptance matrix.
+  Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
 - **Status by area:**
   - Tooling: regex inventory rebased; Alys fork and regex-automata allocation fix
     remain installed. Codespan stays pinned around undeclared `uniwidth`.
@@ -52,10 +55,10 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** implicit-empty diagnostics complete; `3b718f7` mixed warnings;
-  `e722d27` token warnings; `4423f8e` generated actions; `210db88` state delta.
+- **Last checkpoints:** phases regrouped; `f3f8f06` implicit-empty diagnostics;
+  `3b718f7` mixed warnings; `e722d27` token warnings; `4423f8e` generated actions.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
-  completed state-analysis scope and subsequent order. The resolver re-audit guide
+  completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
 - **Gates (2026-12-12):** `make lint` (186 files), `make test` (1,177 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
@@ -129,44 +132,11 @@
 
 ## Current work and evidence
 
-- **Complete transition:** [audit, rebase, and checks](parity/upstream-upgrade.md).
-- **Complete feature:** [current Precedence contract](parity/precedence-current.md).
-- **Complete feature:** [Symbol::Id/Type](parity/symbol-id-type.md).
-- **Complete feature:** [Counter bounds and integer domain](parity/counter-bounds.md).
-- **Complete feature:** [RHS nodes/actions](parity/grammar-nodes-actions.md).
-- **Complete feature:** [Rule identity/location lowering](parity/rule-lowering.md).
-- **Complete feature:** [Declaration nodes/evaluation](parity/declaration-evaluation.md).
-- **Complete feature:** [Terminal resolution](parity/terminal-resolution.md).
-- **Complete feature:** [Character/code allocation](parity/character-codes.md).
-- **Complete feature:** [Precedence normalization](parity/precedence-normalization.md).
-- **Complete feature:** [Plural generated params](parity/generator-params.md).
-- **Complete feature:** [Quoted aliases/tags](parity/lexer-strings-tags.md).
-- **Complete feature:** [Action refs/quoting](parity/action-reference-quoting.md).
-- **Complete feature:** [Action-body lexing](parity/action-body-lexing.md).
-- **Complete feature:** [Lexer trivia/lookahead](parity/lexer-trivia.md).
-- **Complete feature:** [Directive boundaries](parity/lexer-directive-boundaries.md).
-- **Complete feature:** [Rule value/display contracts](parity/rule-values.md).
-- **Complete feature:** [Destructor binding precedence](parity/destructor-binding.md).
-- **Complete feature:** [Bitmap predicate iteration](parity/bitmap-any.md).
-- **Complete feature:** [Iterative Digraph traversal](parity/digraph-iterative.md).
-- **Archived experiment:** [Packed bitmap storage](parity/packed-bitmaps.md).
-- **Complete change:** [Restore bitmap runtime baseline](parity/bitmap-speed-priority.md).
-- **Complete feature:** [LALR/IELR conflict handling](parity/state-conflicts.md).
-- **Complete feature:** [IELR transitions and caches](parity/ielr-state-transitions.md).
-- **Complete feature:** [Contribution paths and compatibility](parity/ielr-annotation-paths.md).
-- **Complete feature:** [Predecessor origins/dependencies](parity/ielr-predecessor-origins.md).
-- **Complete feature:** [Lookahead materialization](parity/state-lookahead-materialization.md).
-- **Complete feature:** [IELR follow bitmap flow](parity/ielr-follow-bitmaps.md).
-- **Complete feature:** [LALR lookahead aggregation](parity/lalr-lookahead-aggregation.md).
-- **Complete feature:** [State Item value/progression](parity/state-item-contract.md).
-- **Complete feature:** [IELR kernel-follow membership](parity/ielr-kernel-follows.md).
-- **Complete feature:** [LALR read/follow propagation](parity/lalr-read-follow-sets.md).
-- **Complete review:** [State-analysis delta closeout](parity/state-analysis-closeout.md).
-- **Complete feature:** [Generated reduction actions](parity/generated-reduction-actions.md).
-- **Complete feature:** [Token redeclaration warnings](parity/token-redeclaration-warnings.md).
-- **Complete feature:** [Mixed-reference warnings](parity/mixed-reference-warnings.md).
-- **Complete feature:** [Implicit-empty diagnostics](parity/implicit-empty-warnings.md).
-- **Active next area:** [Parameterized name-conflict warnings](parity/name-conflict-warnings.md).
+- **Active feature group:** [Grammar diagnostics and CLI warning behavior](parity/feature-phases.md#phase-1--grammar-diagnostics-and-cli-warning-behavior-active).
+- **Queued groups:** runtime execution, analysis reports, then tooling/signoff;
+  [scopes, dependencies and exit criteria](parity/feature-phases.md).
+- **Subtask notes:** [NameConflicts](parity/name-conflict-warnings.md), within Phase 1.
+- **Completed component evidence:** [preserved index](parity/completed-feature-index.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),
   [reviewed rows](parity/upstream-6e5d75d/reviewed-rows.tsv),

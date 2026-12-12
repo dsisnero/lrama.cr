@@ -108,7 +108,7 @@ not the implementation contract for this pin.
    for the native target; [quoted aliases/tags](lexer-strings-tags.md) is complete.
    [Action reference isolation](action-reference-quoting.md) is complete at its
    scope; [action-body literal/comment lexing](action-body-lexing.md) is complete
-   in supported modes. [Lexer trivia/lookahead](lexer-trivia.md) is next. The following is historical intake context: upstream adds `Grammar::Node` declarations and RHS
+   in supported modes. [Lexer trivia/lookahead](lexer-trivia.md) is complete. The following is historical intake context: upstream adds `Grammar::Node` declarations and RHS
    wrappers; removes `Lexer::Token::InstantiateRule`; changes Binding, RuleBuilder,
    inline/parameterized resolvers, lexer, and parser. At intake native already had declaration
    structs, token wrappers, and resolver behavior. Scoped semantic search found
@@ -120,10 +120,12 @@ not the implementation contract for this pin.
    table. This does not establish whole-class parity or close all missing rows.
    [Runtime action-table selection](generated-reduction-actions.md) is also complete;
    the main plan owns the current CLI/reporting queue.
-5. **CLI/reporting:** new mixed-reference/token-redeclaration warnings and IELR
-   reports, changed conflict/context/output/option behavior. Inspect native
-   `warnings/`, reporters, and code generation first. C output remains outside
-   this port's chosen output target; verify relevant grammar semantics separately.
+5. **Remaining work:** execute the [feature-sized phases](feature-phases.md):
+   grammar diagnostics/CLI warnings, generated semantic/runtime behavior, parser
+   analysis reports/IELR visibility, then tooling/evidence signoff. Warning
+   components and individual helper audits are internal tasks, not phase exits.
+   The phase plan owns current order, integrated acceptance and completion; this
+   list preserves upgrade history. C output remains outside the native target.
 
 ## Gates and reproduction
 

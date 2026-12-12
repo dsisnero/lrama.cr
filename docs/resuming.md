@@ -4,9 +4,10 @@
 
 Start with [the parity plan](../plans/parity.md) → **Where we are** for focus,
 ordered next features, area status, and known gate failures. Follow the first
-**Next up** link to its concrete feature plan (red tests, source files, consumers,
-and acceptance checks). It is the current state; the [original roadmap](../plan.md)
-supplies detailed feature descriptions. Keep the live plan within 200 lines /
+**Next up** link to its feature-phase scope and shared acceptance criteria.
+Component fixes are internal tasks: continue across them until the whole active
+phase delivers its capability and passes its integrated checks. The phase plan
+is current; the [original roadmap](../plan.md) supplies historical detail. Keep the live plan within 200 lines /
 16,000 UTF-8 bytes and load only the active feature page; `make inventory` checks
 this size budget before discovery.
 
@@ -52,7 +53,10 @@ before proceeding and do not claim a feature complete while gates fail.
 
 ## 4. Pick the next feature
 
-Follow **Next up** in the plan. Read the pinned `lrama/` implementation and
+Follow the active phase in **Next up** and its exit criteria. A message-prefix
+fix or helper audit does not end a phase; record the result and continue the next
+internal task. Preserve completed evidence instead of rerunning unrelated audits.
+Read the pinned `lrama/` implementation and
 nearest upstream specs, add characterization tests, then implement the behavior.
 Use the [entrypoint's definition of done](../AGENTS.md#definition-of-done) and
 commit guidance. Update inventory evidence and refresh the plan before committing.
