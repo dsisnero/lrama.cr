@@ -1,7 +1,7 @@
 module Lrama
   class Warnings
     class Required
-      def initialize(@logger : Logger, @warnings : Bool = false)
+      def initialize(@logger : Logger, @warnings : Bool = false, **_options)
       end
 
       def warn(grammar : Grammar)

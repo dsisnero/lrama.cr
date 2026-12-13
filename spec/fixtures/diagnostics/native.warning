@@ -1,0 +1,18 @@
+warning: spec/fixtures/diagnostics/native.y:6:7: symbol NUM redeclared
+   6 | %token NUM
+     |        ^~~
+
+spec/fixtures/diagnostics/native.y:5:12: previous declaration
+   5 | %token wrap NUM
+     |             ^~~
+
+warning: spec/fixtures/diagnostics/native.y:14:0: empty rule for start without %empty
+  14 | start[result]: wrap(NUM) {
+     | ^~~~~
+warning: rule `start: wrap_NUM` mixes positional and named references; use named references consistently
+warning: parameterized rule name "wrap" conflicts with symbol name
+warning: parameterized rule name "wrap" conflicts with symbol name
+warning: parameterized rule redefined: wrap(X)
+warning: parameterized rule redefined: wrap(Y)
+warning: currently, %require is simply valid as a grammar but does nothing
+warning: Precedence UNUSED (line: 7) is defined but not used in any rule.

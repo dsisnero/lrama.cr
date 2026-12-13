@@ -1,38 +1,19 @@
-# Parameterized name-conflict warnings — Phase 1 task notes
+# Parameterized name-conflict warnings — completed Phase 1 task
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
-Parent: [active grammar diagnostics phase](feature-phases.md#phase-1--grammar-diagnostics-and-cli-warning-behavior-active).
-Prior evidence: [implicit-empty diagnostics](implicit-empty-warnings.md).
-This is an internal task; completing it does not close Phase 1.
+Parent completion: [grammar diagnostics and CLI warning behavior](grammar-diagnostics.md).
+This component is part of that completed feature group, not a separate phase.
 
-## Intake and scope
+The collector retains terminal names/aliases and nonterminal names. Definitions
+are checked in order; each matching definition warns, including duplicates.
+The logger message no longer contains an extra warning prefix. Native private
+helper decomposition differs from source, with equivalent shared collector/check
+behavior documented in the symbol ledger.
 
-Native NameConflicts still embeds `warning:` in the logger message, producing a
-doubled rendered prefix. Source emits only the parameterized rule name conflict
-message. It collects terminal names and aliases plus nonterminal names, then
-checks parameterized definitions in order. Read source
-`lrama/lib/lrama/warnings/name_conflicts.rb` and its focused specs, together with
-native prepared symbol and parameterized resolver APIs. Existing Set storage
-and source definition ordering should suffice; no new symbol resolver is needed.
-
-## Ordered next work
-
-1. Run resume gates. Add source-derived exact message/output cases for terminal,
-   alias and nonterminal collisions, no collision, empty parameterized definitions,
-   multiple definitions and warning flags. Inspect alias spelling/quoting before
-   deciding how its comparison works; preserve raw prepared names.
-2. Match full logger text, definition order and duplicate-name behavior while
-   retaining flag gating. Native helper boundaries may differ from source helper
-   decomposition; map evidence explicitly without changing regex IDs.
-3. Compare complete direct and dispatcher outputs in both frontends. Include
-   implicit-empty and mixed-reference diagnostics where compatible, plus native
-   CLI flag/stderr routing and successful generated parser execution.
-4. Integrate these cases with the other warning components and the shared CLI
-   acceptance matrix. Update symbol evidence, then continue the remaining Phase 1
-   tasks and common gates; do not stop at the message-prefix repair.
-
-Remaining warning/CLI integration belongs to the same diagnostics phase.
-IELR reporting follows in the separate analysis-report feature group.
-Aggregate Warnings claims remain partial pending those audits. Keep pins,
-Set/value-Item choices and regex discovery unchanged; resolver re-audit stays
-deferred. Source output remains C; generated execution targets native Crystal.
+The integrated corpus covers terminal/nonterminal/no/multiple collisions, empty
+parameterized definitions, overloads, redefinitions and synthetic terminal-alias
+selection. Complete messages and dispatcher output agree with source for both
+flags and LALR/IELR; native CLI and generated parser cases cover combined output.
+All seven unchanged focused source NameConflicts examples pass within the full
+45-example warning suite. See the parent for gates, native boundaries and the
+106 library / 34 CLI observations. No separate follow-on message fix is queued.

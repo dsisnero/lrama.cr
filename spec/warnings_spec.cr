@@ -42,7 +42,7 @@ describe Lrama::Warnings do
 
     warnings.warn(grammar, Lrama::States.new(grammar))
 
-    output.to_s.includes?("warning: warning: parameterized rule name \"list\" conflicts with symbol name").should be_true
+    output.to_s.should contain("warning: parameterized rule name \"list\" conflicts with symbol name")
   end
 
   it "emits useless precedence warnings" do

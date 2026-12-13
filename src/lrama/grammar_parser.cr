@@ -41,8 +41,10 @@ module Lrama
     @seen_rule_section : Bool = false
     @rule_section_items : Int32 = 0
 
-    def initialize(@lexer : Lexer)
+    def initialize(@lexer : Lexer, locations : Bool = false, define = {} of String => String?)
       @grammar = Grammar.new
+      @grammar.locations = locations
+      @grammar.define.merge!(define)
       @declaration_location = @lexer.location
       @section = :declarations
       @pending_token = nil

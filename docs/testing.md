@@ -164,3 +164,20 @@ fixtures compare every pre-split kernel's origins, ordered dependency relations,
 final transitions/reductions and nonterminal enumeration. Native specs additionally
 verify query counts, positive-dot/suffix filters and cache identity across passes.
 Scratch output stays under `temp/item-origins/`.
+
+## Integrated grammar diagnostics
+
+`make spec-diagnostics` compares all eight warning components and their dispatcher
+with pinned Ruby: 106 complete LALR/IELR observations and 34 CLI workflows in each
+grammar frontend. CLI checks compare status, complete stdout/stderr and output
+replacement, including failed validation and definition-driven IELR selection.
+Nothing is filtered from diagnostic messages. Native option/help/template-error
+formatting is covered separately from the byte-identical source workflows.
+
+The target also checks combined warning stderr, compares generated source across
+frontends and executes four generated programs with empty and numeric input. It
+uses `temp/diagnostics/` and `temp/diagnostics-cli/`; prefer installed mise Ruby
+when present or set `RUBY`. Source C and native Crystal output contents are not
+compared. Component warning targets retain their original regression coverage.
+Run Crystal integration targets sequentially when sharing `.crystal-cache`;
+concurrent ECR compilation can race on cached object-file renames.

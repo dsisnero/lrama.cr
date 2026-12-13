@@ -1,0 +1,106 @@
+[
+  {
+    "name": "clean",
+    "source": "%token NUM\n%%\nstart: NUM;\n"
+  },
+  {
+    "name": "name-terminal",
+    "source": "%token option NUM\n%rule option(X): | X;\n%%\nstart: option(NUM);\n"
+  },
+  {
+    "name": "name-nonterminal",
+    "source": "%token NUM\n%rule start(X): X;\n%%\nstart: NUM;\n"
+  },
+  {
+    "name": "name-none",
+    "source": "%token NUM\n%rule maybe(X): | X;\n%%\nstart: maybe(NUM);\n"
+  },
+  {
+    "name": "name-multiple",
+    "source": "%token separated option NUM\n%rule option(X): | X;\n%rule separated(X,Y): X Y;\n%%\nstart: option(NUM) separated(NUM,NUM);\n"
+  },
+  {
+    "name": "redefined",
+    "source": "%token NUM\n%rule foo(X): X;\n%rule foo(Y): Y;\n%%\nstart: foo(NUM);\n"
+  },
+  {
+    "name": "redefined-three",
+    "source": "%token NUM\n%rule foo(X): X;\n%rule foo(Y): Y;\n%rule foo(Z): Z;\n%%\nstart: foo(NUM);\n"
+  },
+  {
+    "name": "overload",
+    "source": "%token NUM\n%rule foo(X): X;\n%rule foo(X,Y): X Y;\n%%\nstart: foo(NUM);\n"
+  },
+  {
+    "name": "interleaved",
+    "source": "%token foo bar NUM\n%rule foo(X): X;\n%rule bar(X): X;\n%rule foo(Y): Y;\n%rule bar(Y): Y;\n%%\nstart: foo(NUM) bar(NUM);\n"
+  },
+  {
+    "name": "required",
+    "source": "%require \"3.0\"\n%token NUM\n%%\nstart: NUM;\n"
+  },
+  {
+    "name": "required-repeat",
+    "source": "%require \"3.0\"\n%require \"4.0\"\n%token NUM\n%%\nstart: NUM;\n"
+  },
+  {
+    "name": "precedence-unused",
+    "source": "%left PLUS MINUS\n%token NUM\n%%\nstart: NUM;\n"
+  },
+  {
+    "name": "precedence-explicit",
+    "source": "%precedence PREC\n%token NUM\n%%\nstart: NUM %prec PREC;\n"
+  },
+  {
+    "name": "precedence-used",
+    "source": "%left PLUS\n%token NUM\n%%\nstart: start PLUS start | NUM;\n"
+  },
+  {
+    "name": "precedence-mixed",
+    "source": "%left PLUS UNUSED\n%right OTHER\n%token NUM\n%%\nstart: start PLUS start | NUM;\n"
+  },
+  {
+    "name": "token",
+    "source": "%token NUM\n%token NUM\n%%\nstart: NUM;\n"
+  },
+  {
+    "name": "token-alias",
+    "source": "%token NUM \"n\"\n%token NUM \"n\"\n%%\nstart: NUM;\n"
+  },
+  {
+    "name": "empty",
+    "source": "%%\nstart: ;\n"
+  },
+  {
+    "name": "mixed",
+    "source": "%token NUM\n%%\nstart[result]: NUM[left] { $result = $1 + $left; };\n"
+  },
+  {
+    "name": "sr",
+    "source": "%token NUM\n%%\nstart: start start | NUM;\n"
+  },
+  {
+    "name": "rr",
+    "source": "%%\nstart: first 'b' | first 'c' | second 'b' | second 'c';\nfirst: 'a';\nsecond: 'a';\n"
+  },
+  {
+    "name": "all",
+    "source": "%require \"3.0\"\n%token foo NUM\n%token NUM\n%left UNUSED\n%rule foo(X): X;\n%rule foo(Y): Y;\n%%\nstart: start start | | NUM[left] { $$ = $1 + $left; } | foo(NUM);\n"
+  },
+  {
+    "name": "expected-match",
+    "source": "%expect 1\n%token NUM\n%%\nstart: start start | NUM;\n"
+  },
+  {
+    "name": "precedence_used",
+    "source": "%{\n#include <stdio.h>\n#include <stdlib.h>\n\nint yylex(void);\nvoid yyerror(const char *s);\n%}\n\n%union {\n    int i;\n}\n\n%token <i> NUMBER\n%token MINUS\n\n%nterm <i> expr\n\n%left MINUS\n%right UMINUS    /* Unary minus */\n\n%%\n\ninput:\n    %empty\n    | input line\n    ;\n\nline:\n    expr '\\n' { printf(\"Result: %d\\n\", $1); }\n    | '\\n'\n    ;\n\nexpr:\n    NUMBER           { $$ = $1; }\n    | expr MINUS expr { $$ = $1 - $3; }   /* Conflict resolved by precedence */\n    | MINUS expr %prec UMINUS { $$ = -$2; } /* Using %prec to set precedence */\n    ;\n\n%%\n\nint main(void) {\n    return yyparse();\n}\n\nvoid yyerror(const char *s) {\n    fprintf(stderr, \"Error: %s\\n\", s);\n}\n"
+  },
+  {
+    "name": "precedence_unused",
+    "source": "%{\n#include <stdio.h>\n#include <stdlib.h>\n\nint yylex(void);\nvoid yyerror(const char *s);\n%}\n\n%union {\n    int i;\n}\n\n%token NUMBER\n%precedence PRECEDENCE\n\n%%\n\nprogram:\n    NUMBER %prec PRECEDENCE\n    ;\n\n%%\n\nint main(void) {\n    printf(\"Parser ready. Enter expressions:\\n\");\n    return yyparse();\n}\n\nvoid yyerror(const char *s) {\n    fprintf(stderr, \"Error: %s\\n\", s);\n}\n"
+  },
+  {
+    "name": "precedence_without_prec",
+    "source": "%{\n#include <stdio.h>\n#include <stdlib.h>\n\nint yylex(void);\nvoid yyerror(const char *s);\n%}\n\n%union {\n    int i;\n}\n\n%token NUMBER\n%precedence PRECEDENCE\n\n%%\n\nprogram:\n    NUMBER\n    ;\n\n%%\n\nint main(void) {\n    printf(\"Parser ready. Enter expressions:\\n\");\n    return yyparse();\n}\n\nvoid yyerror(const char *s) {\n    fprintf(stderr, \"Error: %s\\n\", s);\n}\n"
+  }
+]

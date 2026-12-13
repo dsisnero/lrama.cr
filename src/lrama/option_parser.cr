@@ -113,7 +113,7 @@ module Lrama
         parser.on("-t", "--debug", "display debugging outputs of internal parser") { @options.debug = true }
         parser.separator "                                     same as '-Dparse.trace'"
         parser.on("--locations", "enable location support") { @options.locations = true }
-        parser.on("-D NAME[=VALUE]", "--define=NAME[=VALUE]", "similar to '%define NAME VALUE'") do |value|
+        parser.on("-D NAME", "--define=NAME", "define NAME[=VALUE], similar to '%define NAME VALUE'") do |value|
           parse_define(value)
         end
         parser.separator ""

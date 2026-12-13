@@ -30,7 +30,7 @@
    crystal spec
    ```
 
-## Action reference warnings
+## Grammar diagnostics
 
 Use `-W` when generating a parser to warn when a production mixes positional
 references (`$1`, `@1`, `$:1`) with named references (`$left`, `@left`, `$:left`).
@@ -39,8 +39,17 @@ Named LHS aliases count as named references; special LHS forms such as `$$` do
 not. Implicit-empty warnings also use `-W` and include the original LHS name,
 location and source highlight; explicit `%empty` suppresses that warning.
 Token redeclaration warnings remain enabled independently of `-W`.
-Run `make spec-mixed-warnings` for paired source comparisons and generated parser
-execution in both lexer frontends.
+Run `make spec-diagnostics` for full component/dispatcher and CLI comparisons,
+including flags, validation failures and combined-warning generated executions.
+It prefers installed mise Ruby when available; set `RUBY` to select another Ruby
+with working dependencies. Individual warning targets remain regression evidence.
+
+CLI `-D NAME=VALUE` / `--define=NAME=VALUE` and `--locations` seed the grammar;
+source `%define` directives override these defaults. `%expect` validation failures
+leave existing parser output intact and suppress the later warning pass. Template
+rendering also completes before replacing an existing output file. Source C and
+native Crystal output syntax differ; diagnostic status, streams and generation behavior are
+compared directly for supported workflows.
 
 ## Alys development dependency
 

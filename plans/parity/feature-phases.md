@@ -24,7 +24,9 @@ remote sync. Additional acceptance criteria below define the capability delivere
 No change to source/dependency pins, regex IDs, Set storage or value Items is
 implied. The resolver re-audit remains deferred at the user's request.
 
-## Phase 1 — Grammar diagnostics and CLI warning behavior (active)
+## Phase 1 — Grammar diagnostics and CLI warning behavior (complete)
+
+Completed 2026-12-12: [implementation, integrated acceptance and boundaries](grammar-diagnostics.md).
 
 **Outcome:** supported grammars produce a consistent, source-compatible diagnostic
 stream through both library and CLI, with correct flags, order and generation
@@ -35,7 +37,7 @@ Work as one group:
 - Complete NameConflicts, RedefinedRules, Required and UselessPrecedence behavior
   against the current pin, including collisions/aliases, repeated definitions,
   %require and used/unused precedence. Start with the
-  [name-conflict task notes](name-conflict-warnings.md), then continue in this phase.
+  [completed name-conflict notes](name-conflict-warnings.md); see phase completion evidence.
 - Integrate existing TokenRedeclarations, MixedReferences, ImplicitEmpty and
   Conflicts evidence. Cover interactions and duplicate emission, logger ownership,
   exact prefix/newline/location formatting, flag defaults and dispatcher order.
@@ -55,10 +57,16 @@ cases have correct status/output/generation behavior. Update phase status only
 when this group and the common gates are complete. Individual warning repairs
 are not separate Next up milestones.
 
-## Phase 2 — Generated parser semantic and runtime behavior (queued)
+## Phase 2 — Generated parser semantic and runtime behavior (active)
 
 **Outcome:** supported grammar features execute correctly through generated
 Crystal parsers, beyond table-shape or internal API comparisons.
+
+Start with the resume gates, then inspect native Generator::Crystal and Runtime,
+source context/output/action consumers and existing execution probes. Create the
+shared execution corpus before fixing individual gaps. Follow through values,
+locations, parameters, supported hooks and failure/recovery as one capability;
+reuse completed diagnostics/table evidence. Record any unsupported path explicitly.
 
 Work as one group:
 

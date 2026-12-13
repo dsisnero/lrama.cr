@@ -1,0 +1,272 @@
+[
+  {
+    "name": "clean-off",
+    "source": "%token NUM\n%%\nstart: NUM;\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "clean--W",
+    "source": "%token NUM\n%%\nstart: NUM;\n",
+    "args": [
+      "-W"
+    ],
+    "status": 0
+  },
+  {
+    "name": "clean---warnings",
+    "source": "%token NUM\n%%\nstart: NUM;\n",
+    "args": [
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "clean--W+--warnings",
+    "source": "%token NUM\n%%\nstart: NUM;\n",
+    "args": [
+      "-W",
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "all-off",
+    "source": "%require \"3.0\"\n%token foo NUM\n%token NUM\n%left UNUSED\n%rule foo(X): X;\n%rule foo(Y): Y;\n%%\nstart: start start | | NUM[left] { $$ = $1 + $left; } | foo(NUM);\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "all--W",
+    "source": "%require \"3.0\"\n%token foo NUM\n%token NUM\n%left UNUSED\n%rule foo(X): X;\n%rule foo(Y): Y;\n%%\nstart: start start | | NUM[left] { $$ = $1 + $left; } | foo(NUM);\n",
+    "args": [
+      "-W"
+    ],
+    "status": 0
+  },
+  {
+    "name": "all---warnings",
+    "source": "%require \"3.0\"\n%token foo NUM\n%token NUM\n%left UNUSED\n%rule foo(X): X;\n%rule foo(Y): Y;\n%%\nstart: start start | | NUM[left] { $$ = $1 + $left; } | foo(NUM);\n",
+    "args": [
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "all--W+--warnings",
+    "source": "%require \"3.0\"\n%token foo NUM\n%token NUM\n%left UNUSED\n%rule foo(X): X;\n%rule foo(Y): Y;\n%%\nstart: start start | | NUM[left] { $$ = $1 + $left; } | foo(NUM);\n",
+    "args": [
+      "-W",
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "redefined-off",
+    "source": "%token NUM\n%rule foo(X): X;\n%rule foo(Y): Y;\n%%\nstart: foo(NUM);\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "redefined--W",
+    "source": "%token NUM\n%rule foo(X): X;\n%rule foo(Y): Y;\n%%\nstart: foo(NUM);\n",
+    "args": [
+      "-W"
+    ],
+    "status": 0
+  },
+  {
+    "name": "redefined---warnings",
+    "source": "%token NUM\n%rule foo(X): X;\n%rule foo(Y): Y;\n%%\nstart: foo(NUM);\n",
+    "args": [
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "redefined--W+--warnings",
+    "source": "%token NUM\n%rule foo(X): X;\n%rule foo(Y): Y;\n%%\nstart: foo(NUM);\n",
+    "args": [
+      "-W",
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "name-terminal-off",
+    "source": "%token option NUM\n%rule option(X): | X;\n%%\nstart: option(NUM);\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "name-terminal--W",
+    "source": "%token option NUM\n%rule option(X): | X;\n%%\nstart: option(NUM);\n",
+    "args": [
+      "-W"
+    ],
+    "status": 0
+  },
+  {
+    "name": "name-terminal---warnings",
+    "source": "%token option NUM\n%rule option(X): | X;\n%%\nstart: option(NUM);\n",
+    "args": [
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "name-terminal--W+--warnings",
+    "source": "%token option NUM\n%rule option(X): | X;\n%%\nstart: option(NUM);\n",
+    "args": [
+      "-W",
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "precedence-unused-off",
+    "source": "%left PLUS MINUS\n%token NUM\n%%\nstart: NUM;\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "precedence-unused--W",
+    "source": "%left PLUS MINUS\n%token NUM\n%%\nstart: NUM;\n",
+    "args": [
+      "-W"
+    ],
+    "status": 0
+  },
+  {
+    "name": "precedence-unused---warnings",
+    "source": "%left PLUS MINUS\n%token NUM\n%%\nstart: NUM;\n",
+    "args": [
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "precedence-unused--W+--warnings",
+    "source": "%left PLUS MINUS\n%token NUM\n%%\nstart: NUM;\n",
+    "args": [
+      "-W",
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "expected-match-off",
+    "source": "%expect 1\n%token NUM\n%%\nstart: start start | NUM;\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "expected-match--W",
+    "source": "%expect 1\n%token NUM\n%%\nstart: start start | NUM;\n",
+    "args": [
+      "-W"
+    ],
+    "status": 0
+  },
+  {
+    "name": "expected-match---warnings",
+    "source": "%expect 1\n%token NUM\n%%\nstart: start start | NUM;\n",
+    "args": [
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "expected-match--W+--warnings",
+    "source": "%expect 1\n%token NUM\n%%\nstart: start start | NUM;\n",
+    "args": [
+      "-W",
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "ielr-define",
+    "source": "%expect 0\n%%\nstart: 'a' first 'd' | 'b' first 'e' | 'a' second 'e' | 'b' second 'd';\nfirst: 'c';\nsecond: 'c';\n",
+    "args": [
+      "-Dlr.type=ielr",
+      "-W"
+    ],
+    "status": 0
+  },
+  {
+    "name": "lalr-expectation",
+    "source": "%expect 0\n%%\nstart: 'a' first 'd' | 'b' first 'e' | 'a' second 'e' | 'b' second 'd';\nfirst: 'c';\nsecond: 'c';\n",
+    "args": [
+      "-W"
+    ],
+    "status": 1
+  },
+  {
+    "name": "directive-overrides-define",
+    "source": "%define lr.type lalr\n%expect 0\n%%\nstart: 'a' first 'd' | 'b' first 'e' | 'a' second 'e' | 'b' second 'd';\nfirst: 'c';\nsecond: 'c';\n",
+    "args": [
+      "--define=lr.type=ielr",
+      "-W"
+    ],
+    "status": 1
+  },
+  {
+    "name": "ielr-long-define",
+    "source": "%expect 0\n%%\nstart: 'a' first 'd' | 'b' first 'e' | 'a' second 'e' | 'b' second 'd';\nfirst: 'c';\nsecond: 'c';\n",
+    "args": [
+      "--define=lr.type=ielr",
+      "--warnings"
+    ],
+    "status": 0
+  },
+  {
+    "name": "failed-conflict-no-warnings",
+    "source": "%expect 0\n%token NUM\n%token NUM\n%%\nstart: start start | NUM;\n",
+    "args": [
+      "-W"
+    ],
+    "status": 1
+  },
+  {
+    "name": "syntax-failure",
+    "source": "%%\n",
+    "args": [
+      "-W"
+    ],
+    "status": 1
+  },
+  {
+    "name": "undefined-parameterized",
+    "source": "%token NUM\n%%\nstart: absent(NUM);\n",
+    "args": [
+      "-W"
+    ],
+    "status": 1
+  },
+  {
+    "name": "wrong-arity",
+    "source": "%token NUM\n%rule custom(X): X;\n%%\nstart: custom(NUM,NUM);\n",
+    "args": [
+      "-W"
+    ],
+    "status": 1
+  },
+  {
+    "name": "locations",
+    "source": "%token NUM\n%%\nstart[result]: NUM[left] { $result = $1 + $left; };\n",
+    "args": [
+      "--locations",
+      "-W"
+    ],
+    "status": 0
+  },
+  {
+    "name": "stdlib-collision",
+    "source": "%token option NUM\n%%\nstart: option(NUM);\n",
+    "args": [
+      "-W"
+    ],
+    "status": 0
+  }
+]

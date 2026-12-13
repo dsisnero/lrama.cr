@@ -120,9 +120,10 @@ not the implementation contract for this pin.
    table. This does not establish whole-class parity or close all missing rows.
    [Runtime action-table selection](generated-reduction-actions.md) is also complete;
    the main plan owns the current CLI/reporting queue.
-5. **Remaining work:** execute the [feature-sized phases](feature-phases.md):
-   grammar diagnostics/CLI warnings, generated semantic/runtime behavior, parser
-   analysis reports/IELR visibility, then tooling/evidence signoff. Warning
+5. **Remaining work:** [integrated grammar diagnostics/CLI warnings](grammar-diagnostics.md)
+   are complete. Continue the [feature-sized phases](feature-phases.md): generated
+   semantic/runtime behavior, parser analysis reports/IELR visibility, then
+   tooling/evidence signoff. Warning
    components and individual helper audits are internal tasks, not phase exits.
    The phase plan owns current order, integrated acceptance and completion; this
    list preserves upgrade history. C output remains outside the native target.

@@ -2,7 +2,7 @@
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Completed 2026-12-12. Previous: [mixed warnings](mixed-reference-warnings.md).
-Follow-on group: [grammar diagnostics and CLI warning behavior](feature-phases.md#phase-1--grammar-diagnostics-and-cli-warning-behavior-active).
+Follow-on group: [grammar diagnostics and CLI warning behavior](grammar-diagnostics.md).
 
 ## Behavior and implementation
 
@@ -60,6 +60,6 @@ dependency pins, shared formatters, builder semantics and discovery vocabulary
 are unchanged. Parser errors and malformed builder inputs are outside this slice.
 
 The component class/constructor/warn rows are ported, retaining regex owner IDs.
-Aggregate Warnings constructor/dispatcher rows stay partial; NameConflicts still
-embeds an extra warning prefix and remaining components need current evidence.
+The later [diagnostics phase](grammar-diagnostics.md) completes aggregate warning
+evidence and repairs the remaining NameConflicts prefix.
 No full Warnings/CLI parity or source C-output claim is made.

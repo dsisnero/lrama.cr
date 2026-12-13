@@ -16,7 +16,7 @@ module Lrama
           options.y.close unless options.y == STDIN
 
           grammar_file = Lexer::GrammarFile.new(options.grammar_file, text)
-          grammar = GrammarParser.new(Lexer.new(grammar_file)).parse
+          grammar = GrammarParser.new(Lexer.new(grammar_file), options.locations?, options.define).parse
           Stdlib.merge_into(grammar)
           grammar.prepare
           grammar.validate!
@@ -48,16 +48,16 @@ module Lrama
 
           tables = TableBuilder.new(states, grammar).to_tables
           class_name = parser_class_name(options.outfile)
-          File.open(options.outfile, "w+") do |file|
-            Generator::Crystal.new(
-              grammar,
-              tables,
-              class_name,
-              options.error_recovery?,
-              options.skeleton,
-              options.cst?
-            ).render(file)
-          end
+          output = IO::Memory.new
+          Generator::Crystal.new(
+            grammar,
+            tables,
+            class_name,
+            options.error_recovery?,
+            options.skeleton,
+            options.cst?
+          ).render(output)
+          File.write(options.outfile, output.to_s)
 
           warnings = Warnings.new(logger, options.warnings?)
           warnings.warn(grammar, states)

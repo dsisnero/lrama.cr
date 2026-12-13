@@ -41,3 +41,5 @@ acceptance criteria live in [the feature-phase plan](feature-phases.md).
 - **Complete feature:** [Token redeclaration warnings](token-redeclaration-warnings.md).
 - **Complete feature:** [Mixed-reference warnings](mixed-reference-warnings.md).
 - **Complete feature:** [Implicit-empty diagnostics](implicit-empty-warnings.md).
+
+- **Complete phase:** [Grammar diagnostics and CLI warning behavior](grammar-diagnostics.md).

@@ -2,16 +2,14 @@
 
 ## Where we are
 
-- **Current focus:** [Phase 1 — grammar diagnostics and CLI warning behavior](parity/feature-phases.md#phase-1--grammar-diagnostics-and-cli-warning-behavior-active).
-  Complete the remaining warning components and combined CLI behavior as one
-  feature group; token, mixed-reference and implicit-empty evidence is retained.
+- **Current focus:** [Phase 1 diagnostics complete](parity/grammar-diagnostics.md):
+  all warning components and combined CLI behavior have current source evidence;
+  generation preserves output on failure and honors diagnostic grammar options.
 - **Next up — feature-sized phases:**
-  1. **Active:** finish the whole diagnostics phase, including warning interactions,
-     option/validation behavior, complete output comparisons and generated execution.
-  2. **Queued:** generated parser semantic/runtime behavior across actions, values,
-     locations, parameters, supported hooks and failure/recovery paths.
-  3. **Queued:** parser analysis reports and IELR visibility through native reports/CLI.
-  4. **Queued:** parity tooling/evidence signoff, with a separately reviewed ID migration.
+  1. **Active:** [Phase 2 — generated parser semantic/runtime behavior](parity/feature-phases.md#phase-2--generated-parser-semantic-and-runtime-behavior-active):
+     integrate actions, values, locations, parameters, supported hooks and failure/recovery.
+  2. **Queued:** parser analysis reports and IELR visibility through native reports/CLI.
+  3. **Queued:** parity tooling/evidence signoff, with a separately reviewed ID migration.
   [Phase scopes and exit criteria](parity/feature-phases.md) govern completion.
   Component fixes are internal tasks; continue through the phase acceptance matrix.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
@@ -40,8 +38,8 @@
     are reconciled within the closeout's explicit native boundaries.
   - Runtime/codegen: plural native parameter APIs execute in both lexer backends.
     Selected action cells and raw tables now have paired/execution evidence; C enums stay scoped.
-  - CLI/reporters: token, mixed-reference and implicit-empty warnings are ported;
-    name-conflict/remaining warnings and richer IELR/annotation reporting remain open.
+  - CLI/reporters: integrated warning/diagnostic phase complete at native boundaries;
+    richer reports, trace/option surfaces and IELR/annotation reporting remain open.
 - **Pins and scope:**
   - Current: `ruby/lrama v0.8.0-193-g6e5d75d9`, commit
     `6e5d75d9679195e0973e87b7d0736da0dfb6549c` under `lrama/`.
@@ -50,20 +48,22 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 159 `ported`, 176 `partial`, 13 `intentional_divergence`,
-    and 946 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Current ledger: 182 `ported`, 181 `partial`, 13 `intentional_divergence`,
+    and 918 `missing` declarations; 1,294 declarations and 453 test rows total.
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** phases regrouped; `f3f8f06` implicit-empty diagnostics;
-  `3b718f7` mixed warnings; `e722d27` token warnings; `4423f8e` generated actions.
+- **Last checkpoints:** diagnostics phase complete; `c9714e6` feature-sized phases;
+  `f3f8f06` implicit-empty diagnostics; `3b718f7` mixed warnings; `e722d27` token warnings.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-12):** `make lint` (186 files), `make test` (1,177 examples),
+- **Gates (2026-12-12):** `make lint` (188 files), `make test` (1,304 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
+  `make spec-diagnostics`: 106 full library / 34 exact CLI observations; four generated programs × two inputs.
+  All 45 unchanged upstream warning examples pass; 127 new native cases cover integrated diagnostics.
   `make spec-empty-warnings`: 80 complete paired snapshots; 45 native cases; four generated executions.
   `make spec-mixed-warnings`: 61 complete paired snapshots; 34 native cases; four generated executions.
   `make spec-token-warnings`: 17 complete message/span/history/dispatch snapshots; 15 native cases.
@@ -132,10 +132,11 @@
 
 ## Current work and evidence
 
-- **Active feature group:** [Grammar diagnostics and CLI warning behavior](parity/feature-phases.md#phase-1--grammar-diagnostics-and-cli-warning-behavior-active).
-- **Queued groups:** runtime execution, analysis reports, then tooling/signoff;
+- **Complete feature group:** [Grammar diagnostics and CLI warning behavior](parity/grammar-diagnostics.md).
+- **Active group:** [Generated parser semantic/runtime behavior](parity/feature-phases.md#phase-2--generated-parser-semantic-and-runtime-behavior-active).
+- **Queued groups:** analysis reports, then tooling/signoff;
   [scopes, dependencies and exit criteria](parity/feature-phases.md).
-- **Subtask notes:** [NameConflicts](parity/name-conflict-warnings.md), within Phase 1.
+- **Completed task notes:** [NameConflicts](parity/name-conflict-warnings.md), within Phase 1.
 - **Completed component evidence:** [preserved index](parity/completed-feature-index.md).
 - **Deferred:** [Resolver lookup/validation re-audit](parity/resolver-lookup-validation.md).
 - **Reports:** [summary](parity/upstream-6e5d75d/summary.json),

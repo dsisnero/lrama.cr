@@ -18,8 +18,8 @@ module Lrama
           @required_parameters_count = parameters.size
         end
 
-        def to_s
-          "#{@name}(#{@parameters.map(&.s_value).join(", ")})"
+        def to_s(io : IO) : Nil
+          io << @name << '(' << @parameters.map(&.s_value).join(", ") << ')'
         end
 
         def inline?
