@@ -2,7 +2,7 @@
 
 Baseline: ruby/lrama `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 Completed 2026-12-12. Scope/exit criteria: [feature phases](feature-phases.md).
-Next group: [generated semantic/runtime behavior](feature-phases.md#phase-2--generated-parser-semantic-and-runtime-behavior-active).
+Next completed group: [generated semantic/runtime behavior](generated-runtime-execution.md).
 
 ## Delivered capability
 

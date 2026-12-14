@@ -1,0 +1,125 @@
+[
+  {
+    "name": "defaults",
+    "inputs": [
+      "24",
+      "79"
+    ],
+    "source": "%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: pair { puts \"value=#{$1}\"; };\npair: NUM NUM;\n"
+  },
+  {
+    "name": "midrule",
+    "inputs": [
+      "24"
+    ],
+    "source": "%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: NUM { puts \"mid=#{$1}\"; $$ = $1.as(Int32) + 10; } NUM { puts \"sum=#{$1.as(Int32) + $2.as(Int32) + $3.as(Int32)}\"; };\n"
+  },
+  {
+    "name": "locations",
+    "inputs": [
+      "2\n 4"
+    ],
+    "source": "%token NUM SEMI BAD\n%locations\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: NUM NUM { puts \"rhs=#{@1.inspect}|#{@2.inspect}\"; @$ = @2; } tail { puts \"lhs=#{@3.inspect}\"; };\ntail: %empty { puts \"empty=#{@$.inspect}\"; };\n"
+  },
+  {
+    "name": "recovery",
+    "recovery": true,
+    "inputs": [
+      "2;",
+      "?;",
+      "??;"
+    ],
+    "source": "%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: NUM SEMI { puts \"ok=#{$1}\"; } | error SEMI { puts \"recovered\"; };\n"
+  },
+  {
+    "name": "reuse",
+    "inputs": [
+      "?;",
+      "2;",
+      "?;",
+      "3;"
+    ],
+    "source": "%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: NUM SEMI { puts \"ok=#{$1}\"; };\n"
+  },
+  {
+    "name": "tagged",
+    "inputs": [
+      "2"
+    ],
+    "source": "%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: NUM { $$ = $<Int32>1 + 5; puts \"typed=#{$$}\"; };\n"
+  },
+  {
+    "name": "hooks",
+    "source": "%{\ndef shift(seed : Int32)\n  puts \"shift=#{seed}\"\nend\ndef before(length : Int32, seed : Int32)\n  puts \"before=#{length}:#{seed}\"\nend\ndef after(length : Int32, seed : Int32)\n  puts \"after=#{length}:#{seed}\"\nend\n%}\n%parse-param {seed : Int32}\n%initial-action { puts \"initial\"; }\n%after-shift shift\n%before-reduce before\n%after-reduce after\n%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: pair { puts \"value=#{$1}\"; };\npair: NUM NUM;\n",
+    "inputs": [
+      "24"
+    ],
+    "params": "9"
+  },
+  {
+    "name": "midrule-hooks",
+    "source": "%{\ndef shift(seed : Int32)\n  puts \"shift=#{seed}\"\nend\ndef before(length : Int32, seed : Int32)\n  puts \"before=#{length}:#{seed}\"\nend\ndef after(length : Int32, seed : Int32)\n  puts \"after=#{length}:#{seed}\"\nend\n%}\n%parse-param {seed : Int32}\n%initial-action { puts \"initial\"; }\n%after-shift shift\n%before-reduce before\n%after-reduce after\n%locations\n%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: NUM { puts \"mid=#{$1}\"; $$ = $1.as(Int32) + 10; } NUM { puts \"sum=#{$1.as(Int32) + $2.as(Int32) + $3.as(Int32)}\"; puts \"loc=#{@1.as(Lrama::Runtime::Location).first_column}:#{@3.as(Lrama::Runtime::Location).last_column}\"; };\n",
+    "inputs": [
+      "24"
+    ],
+    "params": "9"
+  },
+  {
+    "name": "predicate-values",
+    "source": "%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: predicate { puts \"bool=#{$1}\"; };\npredicate: NUM { $$ = false; puts \"predicate value\"; };\n",
+    "inputs": [
+      "2"
+    ]
+  },
+  {
+    "name": "initial-empty",
+    "source": "%initial-action { @$ = Lrama::Runtime::Location.new(3, 4, 3, 4); }\n%locations\n%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: %empty { puts \"point=#{@$.as(Lrama::Runtime::Location).first_line}:#{@$.as(Lrama::Runtime::Location).first_column}\"; };\n",
+    "inputs": [
+      ""
+    ]
+  },
+  {
+    "name": "parameters",
+    "source": "%parse-param {seed : Int32}\n%param {shared : Array(Int32)}\n%lex-param {label : String}\n%rule box(X): X { $$ = $1; };\n%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: box(NUM) { shared << seed + $1.as(Int32); puts \"forward=#{shared.last}\"; };\n",
+    "inputs": [
+      "2",
+      "4"
+    ],
+    "params": "5, [] of Int32",
+    "lexargs": "parser{index}.shared, \"native\"",
+    "probe_lexer": true
+  },
+  {
+    "name": "left-context",
+    "source": "%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: NUM empty NUM { puts \"context=#{$2}\"; };\nempty: %empty { $$ = $0; };\n",
+    "inputs": [
+      "24"
+    ]
+  },
+  {
+    "name": "unicode-locations",
+    "source": "%token NUM SEMI BAD\n%locations\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip \"é\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: NUM NUM { puts \"rhs=#{@1.inspect}|#{@2.inspect}\"; @$ = @2; } tail { puts \"lhs=#{@3.inspect}\"; };\ntail: %empty { puts \"empty=#{@$.inspect}\"; };\n",
+    "inputs": [
+      "é2\n 4"
+    ]
+  },
+  {
+    "name": "recovery-hooks",
+    "source": "%{\ndef shift(seed : Int32)\n  puts \"shift=#{seed}\"\nend\ndef before(length : Int32, seed : Int32)\n  puts \"before=#{length}:#{seed}\"\nend\ndef popper(length : Int32, seed : Int32)\n  puts \"pop=#{length}:#{seed}\"\nend\ndef shift_error(seed : Int32)\n  puts \"error-shift=#{seed}\"\nend\ndef after(length : Int32, seed : Int32)\n  puts \"after=#{length}:#{seed}\"\nend\n%}\n%parse-param {seed : Int32}\n%initial-action { puts \"initial\"; }\n%after-shift shift\n%before-reduce before\n%after-reduce after\n%after-shift-error-token shift_error\n%after-pop-stack popper\n%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: NUM SEMI { puts \"ok=#{$1}\"; } | error SEMI { puts \"recovered\"; };\n",
+    "inputs": [
+      "2?;"
+    ],
+    "params": "9",
+    "recovery": true,
+    "error_event": true
+  },
+  {
+    "name": "nested-list",
+    "source": "%token NUM SEMI BAD LBRACKET RBRACKET\n%lexer {\n token LBRACKET \"[\"\n token RBRACKET \"]\"\n token NUM /[0-9]/ int\n token SEMI \";\"\n token BAD \"?\"\n skip /[ \\t\\n]+/\n}\n%%\nstart: list { puts \"sum=#{$1}\"; };\nlist: NUM | LBRACKET items RBRACKET { $$ = $2; };\nitems: %empty { $$ = 0; } | items list { $$ = $1.as(Int32) + $2.as(Int32); };\n",
+    "inputs": [
+      "[2 [4 6]]",
+      "[2",
+      "[]"
+    ]
+  }
+]

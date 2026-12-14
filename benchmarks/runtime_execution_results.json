@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-13",
+  "baseline_ref": "9398dfe",
+  "platform": "Darwin arm64",
+  "compiler": "Crystal 1.22.3 / LLVM 23.1.7, release",
+  "notes": [
+    "Identical generated arithmetic grammar/actions/lexer, separate baseline parser subclass in one binary.",
+    "Three alternating-order warm rounds; no concurrent local compilation.",
+    "Short: 100000 parses of 8 terms; long: 100 parses of 8000 terms.",
+    "No-location normal parsing; not a universal performance or Ruby/C speed comparison."
+  ],
+  "summary": {
+    "short": {
+      "Previous": {
+        "mean_ms": 839.125264,
+        "min_ms": 828.941584,
+        "max_ms": 858.555542,
+        "mean_allocated_bytes": 955201861.3333334
+      },
+      "Current": {
+        "mean_ms": 831.0619863333334,
+        "min_ms": 825.08725,
+        "max_ms": 836.832625,
+        "mean_allocated_bytes": 955204330.6666666
+      },
+      "mean_change_percent": -0.9609146587042372
+    },
+    "long": {
+      "Previous": {
+        "mean_ms": 624.1808886666666,
+        "min_ms": 623.355375,
+        "max_ms": 624.7555,
+        "mean_allocated_bytes": 896061888
+      },
+      "Current": {
+        "mean_ms": 626.0869443333333,
+        "min_ms": 620.088458,
+        "max_ms": 629.363875,
+        "mean_allocated_bytes": 896060224
+      },
+      "mean_change_percent": 0.3053691167536954
+    }
+  },
+  "observations": {
+    "short": [
+      {
+        "parser": "Previous",
+        "run": 0,
+        "iterations": 100000,
+        "terms": 8,
+        "milliseconds": 858.555542,
+        "allocated_bytes": 955207584,
+        "checksum": 3600000
+      },
+      {
+        "parser": "Current",
+        "run": 0,
+        "iterations": 100000,
+        "terms": 8,
+        "milliseconds": 831.266084,
+        "allocated_bytes": 955199232,
+        "checksum": 3600000
+      },
+      {
+        "parser": "Current",
+        "run": 1,
+        "iterations": 100000,
+        "terms": 8,
+        "milliseconds": 825.08725,
+        "allocated_bytes": 955205616,
+        "checksum": 3600000
+      },
+      {
+        "parser": "Previous",
+        "run": 1,
+        "iterations": 100000,
+        "terms": 8,
+        "milliseconds": 828.941584,
+        "allocated_bytes": 955197936,
+        "checksum": 3600000
+      },
+      {
+        "parser": "Previous",
+        "run": 2,
+        "iterations": 100000,
+        "terms": 8,
+        "milliseconds": 829.878666,
+        "allocated_bytes": 955200064,
+        "checksum": 3600000
+      },
+      {
+        "parser": "Current",
+        "run": 2,
+        "iterations": 100000,
+        "terms": 8,
+        "milliseconds": 836.832625,
+        "allocated_bytes": 955208144,
+        "checksum": 3600000
+      }
+    ],
+    "long": [
+      {
+        "parser": "Previous",
+        "run": 0,
+        "iterations": 100,
+        "terms": 8000,
+        "milliseconds": 624.7555,
+        "allocated_bytes": 896060816,
+        "checksum": 3600000
+      },
+      {
+        "parser": "Current",
+        "run": 0,
+        "iterations": 100,
+        "terms": 8000,
+        "milliseconds": 620.088458,
+        "allocated_bytes": 896059488,
+        "checksum": 3600000
+      },
+      {
+        "parser": "Current",
+        "run": 1,
+        "iterations": 100,
+        "terms": 8000,
+        "milliseconds": 629.363875,
+        "allocated_bytes": 896065408,
+        "checksum": 3600000
+      },
+      {
+        "parser": "Previous",
+        "run": 1,
+        "iterations": 100,
+        "terms": 8000,
+        "milliseconds": 624.431791,
+        "allocated_bytes": 896057504,
+        "checksum": 3600000
+      },
+      {
+        "parser": "Previous",
+        "run": 2,
+        "iterations": 100,
+        "terms": 8000,
+        "milliseconds": 623.355375,
+        "allocated_bytes": 896067344,
+        "checksum": 3600000
+      },
+      {
+        "parser": "Current",
+        "run": 2,
+        "iterations": 100,
+        "terms": 8000,
+        "milliseconds": 628.8085,
+        "allocated_bytes": 896055776,
+        "checksum": 3600000
+      }
+    ]
+  },
+  "state_fingerprints": {
+    "samples/json.y": {
+      "fingerprint": "c8b17f58315f9cde780de87158ffa21438a5e04884cbea46e7e8d7395b5b06cc",
+      "states": 30,
+      "baseline_runs": 3,
+      "current_runs": 3,
+      "baseline_iterations": 1,
+      "current_iterations": 5
+    },
+    "samples/sql.y": {
+      "fingerprint": "057ff00a2addb7ef984e2af0b883295da89cdf4259a72908808a2077e63226c3",
+      "states": 86,
+      "baseline_runs": 3,
+      "current_runs": 3,
+      "baseline_iterations": 1,
+      "current_iterations": 5
+    },
+    "lrama/spec/fixtures/integration/ielr.y": {
+      "fingerprint": "8f8de3ce4dfc95a476865ff78e0978d89e118e09d3e7265d6132f08621ab026b",
+      "states": 22,
+      "baseline_runs": 3,
+      "current_runs": 3,
+      "baseline_iterations": 1,
+      "current_iterations": 5
+    }
+  }
+}

@@ -51,6 +51,28 @@ rendering also completes before replacing an existing output file. Source C and
 native Crystal output syntax differ; diagnostic status, streams and generation behavior are
 compared directly for supported workflows.
 
+## Generated runtime execution
+
+Default semantic actions forward the first RHS value. Use native Crystal types
+in explicit tags such as `$<Int32>1`; Runtime::Value retains its primitive union.
+Midrule actions address the original production, including positional/named values
+and supported left context. Ordinary false values and names containing predicate
+are semantic values, not automatically inferred guards.
+
+Enable `%locations` or `--locations` for generated token/EOF locations and `@n` /
+`@$` action references. Native generated lexers use one-based Unicode scalar
+columns and exclusive endpoints. An empty reduction uses the previous endpoint;
+initial actions may override the initial location, and `@$` changes propagate.
+
+The five `%after-shift`, `%before-reduce`, `%after-reduce`,
+`%after-shift-error-token` and `%after-pop-stack` hooks call the declared native
+function with all parse parameters; reduction/pop callbacks receive length first.
+Initial action, prologue and epilogue code use native Crystal syntax. Parser reuse
+clears diagnostics/error state; fail-fast errors still report through the callback.
+Native insertion heuristics are an extension beyond the compared panic paths.
+Run `make spec-runtime-execution` for the complete execution/backend matrix and
+source-generated hook-trace comparisons. See the phase evidence for exclusions.
+
 ## Alys development dependency
 
 Alys is pinned to the macOS compatibility commit

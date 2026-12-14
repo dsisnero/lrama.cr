@@ -53,7 +53,7 @@ describe "Generated plural parameters" do
     end
   end
 
-  [{"parse", "state_stack"}, {"parse", "cst_data"}, {"lex", "logos_lexer"}, {"lex", "index"}, {"parse", "class"}, {"lex", "_"}].each do |kind, name|
+  [{"parse", "initial_location"}, {"parse", "reduction_location"}, {"parse", "runtime_before_reduce"}, {"lex", "location_index"}, {"lex", "line"}, {"lex", "column"}, {"parse", "state_stack"}, {"parse", "cst_data"}, {"lex", "logos_lexer"}, {"lex", "index"}, {"parse", "class"}, {"lex", "_"}].each do |kind, name|
     it "rejects a generated field or keyword collision: #{kind}/#{name}" do
       expect_raises(ArgumentError, "Reserved %#{kind}-param name: #{name}") do
         params_render(params_text("%#{kind}-param {#{name} : Int32}"))

@@ -57,7 +57,9 @@ cases have correct status/output/generation behavior. Update phase status only
 when this group and the common gates are complete. Individual warning repairs
 are not separate Next up milestones.
 
-## Phase 2 — Generated parser semantic and runtime behavior (active)
+## Phase 2 — Generated parser semantic and runtime behavior (complete)
+
+Completed 2026-12-13: [execution matrix, fixes and native boundaries](generated-runtime-execution.md).
 
 **Outcome:** supported grammar features execute correctly through generated
 Crystal parsers, beyond table-shape or internal API comparisons.
@@ -87,7 +89,7 @@ representative grammars; discovered behavior gaps are fixed or explicitly scoped
 with evidence. Existing fingerprints and established runtime baselines do not
 regress. No new bitmap storage experiment or deferred resolver audit is included.
 
-## Phase 3 — Parser analysis reports and IELR visibility (queued)
+## Phase 3 — Parser analysis reports and IELR visibility (active)
 
 **Outcome:** users can inspect grammar, conflicts and LALR/IELR state decisions
 through coherent native reports and CLI report selection.

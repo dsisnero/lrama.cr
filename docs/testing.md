@@ -181,3 +181,18 @@ when present or set `RUBY`. Source C and native Crystal output contents are not
 compared. Component warning targets retain their original regression coverage.
 Run Crystal integration targets sequentially when sharing `.crystal-cache`;
 concurrent ECR compilation can race on cached object-file renames.
+
+## Generated semantic/runtime execution
+
+`make spec-runtime-execution` requires Crystal, Python 3, a working Ruby (RUBY
+override supported) and a C compiler (CC override supported). It runs 15 native
+scenarios / 24 parses in each algorithm/frontend/generated-lexer combination:
+eight programs, 192 parses. Complete native output is retained in
+`spec/fixtures/runtime_execution/program.expected`; binary execution has a
+30-second timeout and stderr must be empty. Three source grammar counterparts
+produce six compiled C reference programs. Complete default/midrule/location/
+recovery hook traces are compared, with syntax adaptations explicit in fixtures.
+Other native-specific scenarios are asserted separately rather than normalized
+into source equivalence. Scratch files stay under `temp/runtime-execution/`.
+The release loop comparator is `scripts/benchmarks/runtime_execution.cr`; its
+reproduction and limits live in `benchmarks/runtime_execution.md`.

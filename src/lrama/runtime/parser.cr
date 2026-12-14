@@ -101,6 +101,27 @@ module Lrama
       @lookahead_pos : Int32
       @current_lexer : Lexer?
 
+      protected property reduction_location : Location?
+      protected property initial_location : Location? = Location.new(1, 1, 1, 1)
+
+      protected def runtime_initial_action : Nil
+      end
+
+      protected def runtime_after_shift : Nil
+      end
+
+      protected def runtime_before_reduce(length : Int32) : Nil
+      end
+
+      protected def runtime_after_reduce(length : Int32) : Nil
+      end
+
+      protected def runtime_after_shift_error_token : Nil
+      end
+
+      protected def runtime_after_pop_stack(length : Int32) : Nil
+      end
+
       private EMPTY_LOCATIONS = [] of Location?
 
       # ameba:disable Metrics/CyclomaticComplexity
@@ -108,6 +129,7 @@ module Lrama
         reset_stacks
         reset_lookahead
         @current_lexer = lexer
+        runtime_initial_action
         state = 0
         lookahead = nil.as(Token?)
         repair_tokens = nil.as(Array(Token)?)
@@ -121,13 +143,15 @@ module Lrama
           case parser_action
           when :syntax_error
             token = lookahead || Token.new(error_symbol)
+            if @error_status == 0
+              on_error(token, expected_tokens(state))
+            end
             return 1 unless error_recovery?
 
-            # Set active error state
             @in_error_state = true
 
             if lookahead && repair_tokens.nil?
-              if terms = compute_repair_terms(lookahead.sym)
+              if (terms = compute_repair_terms(lookahead.sym)) && !terms.empty?
                 repair_tokens = terms.map { |sym| build_repair_token(sym) }
                 repair_backup = lookahead
                 repair_index = 0
@@ -140,15 +164,12 @@ module Lrama
               return 1 if lookahead.sym == eof_symbol
               lookahead = nil
             end
-            if @error_status == 0
-              expected = expected_tokens(state)
-              on_error(token, expected)
-            end
             @error_status = 3
             if recovered_state = enhanced_recover_from_error(token, lookahead)
               state = recovered_state
               @value_stack << nil
               @location_stack << token.location if has_locations?
+              runtime_after_shift_error_token
               lookahead = nil if lookahead && lookahead.sym == error_symbol
               parser_action = :push_state
             else
@@ -238,6 +259,7 @@ module Lrama
 
             @value_stack << token.value
             @location_stack << token.location if has_locations?
+            runtime_after_shift
             @error_status -= 1 if @error_status > 0
 
             # Clear active error state when we successfully consume a token
@@ -261,9 +283,9 @@ module Lrama
 
             rhs_length = yyr2[rule]
             _stack_base = @value_stack.size - rhs_length
-            rhs_locations = has_locations? ? pop_locations(rhs_length) : EMPTY_LOCATIONS
-            @state_stack.pop(rhs_length)
-            state = @state_stack.last? || raise "state stack is empty after reduce"
+            rhs_locations = has_locations? ? @location_stack.last(rhs_length) : EMPTY_LOCATIONS
+            runtime_before_reduce(rhs_length)
+            @reduction_location = reduce_location(rule, rhs_locations) if has_locations?
 
             lhs_symbol = yyr1[rule]
             lhs_nterm = lhs_symbol - yyntokens
@@ -283,8 +305,12 @@ module Lrama
               value = nil
             end
 
-            location = has_locations? ? reduce_location(rule, rhs_locations) : nil
+            @state_stack.pop(rhs_length)
+            state = @state_stack.last? || raise "state stack is empty after reduce"
+            location = has_locations? ? @reduction_location : nil
             @value_stack.pop(rhs_length)
+            @location_stack.pop(rhs_length) if has_locations?
+            runtime_after_reduce(rhs_length)
 
             offset = yypgoto[lhs_nterm]
             if offset == yypact_ninf
@@ -311,7 +337,11 @@ module Lrama
       # ameba:enable Metrics/CyclomaticComplexity
 
       protected def reduce_location(_rule : Int32, rhs_locations : Array(Location?))
-        return if rhs_locations.empty?
+        if rhs_locations.empty?
+          previous = @location_stack.last? || initial_location
+          return unless previous
+          return Location.new(previous.last_line, previous.last_column, previous.last_line, previous.last_column)
+        end
         Location.merge(rhs_locations.first?, rhs_locations.last?)
       end
 
@@ -343,9 +373,11 @@ module Lrama
             return action if action > 0
           end
 
+          popped = @state_stack.size > 1
           @state_stack.pop
           @value_stack.pop?
           @location_stack.pop? if has_locations?
+          runtime_after_pop_stack(1) if popped
         end
       end
 
@@ -455,7 +487,7 @@ module Lrama
         while token < limit
           if token != error_symbol && token != eof_symbol
             idx = offset + token
-            if idx >= 0 && idx <= yylast && yycheck[idx] == token
+            if idx >= 0 && idx <= yylast && yycheck[idx] == token && yytable[idx] != yytable_ninf && yytable[idx] != 0
               # This token is valid in current state
               tokens << token_name(token)
             end
@@ -561,6 +593,12 @@ module Lrama
         @value_stack.clear
         @location_stack.clear
         @error_status = 0
+        @in_error_state = false
+        @diagnostics.clear
+        if has_locations?
+          @initial_location = Location.new(1, 1, 1, 1)
+          @reduction_location = nil
+        end
       end
 
       # Check if parser is in active error state (no new errors should be reported)
@@ -569,9 +607,10 @@ module Lrama
       end
 
       # Report syntax error using codespan diagnostics
-      protected def on_error(token : Token, expected_tokens : Array(String)? = nil)
+      protected def on_error(token : Token, expected_tokens : Array(String)?)
         return if in_error_state?
 
+        on_error(token)
         message = "syntax error"
         if expected_tokens && !expected_tokens.empty?
           if expected_tokens.size == 1

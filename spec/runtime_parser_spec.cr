@@ -253,3 +253,62 @@ describe "runtime recovery contracts" do
     parser.stack_snapshot.should eq({[0], 0, 0})
   end
 end
+
+private class RuntimeCallbackParser < RuntimeParser
+  getter callbacks = 0
+
+  protected def on_error(token : Lrama::Runtime::Token)
+    @callbacks += 1
+  end
+
+  def expected(state : Int32)
+    expected_tokens(state)
+  end
+
+  def yytable : Array(Int32)
+    table = super.dup
+    table[10] = yytable_ninf
+    table
+  end
+end
+
+private class RuntimeLocationParser < RecoveryParser
+  def seed_locations(locations : Array(Lrama::Runtime::Location?))
+    @location_stack = locations
+  end
+
+  def merged(locations : Array(Lrama::Runtime::Location?))
+    reduce_location(1, locations)
+  end
+end
+
+describe "runtime parse lifecycle and locations" do
+  it "reports fail-fast errors once through the supplied callback" do
+    parser = RuntimeCallbackParser.new
+    parser.parse(RuntimeLexer.new([Lrama::Runtime::Token.new(RuntimeParser::SYM_UNDEF)])).should eq(1)
+    parser.callbacks.should eq(1)
+    parser.diagnostics.size.should eq(1)
+  end
+
+  it "clears earlier diagnostics when the same parser starts another parse" do
+    parser = RuntimeParser.new
+    parser.parse(RuntimeLexer.new([Lrama::Runtime::Token.new(RuntimeParser::SYM_UNDEF)])).should eq(1)
+    parser.diagnostics.size.should eq(1)
+    parser.parse(RuntimeLexer.new([] of Lrama::Runtime::Token)).should eq(0)
+    parser.diagnostics.should be_empty
+  end
+
+  it "excludes explicit error cells from expected token diagnostics" do
+    parser = RuntimeCallbackParser.new
+    parser.expected(0).should eq(["token#7"])
+  end
+
+  it "anchors an empty reduction at the previous symbol's endpoint" do
+    parser = RuntimeLocationParser.new
+    parser.seed_stack([0, 1])
+    parser.seed_locations([Lrama::Runtime::Location.new(2, 3, 5, 7)] of Lrama::Runtime::Location?)
+    location = parser.merged([] of Lrama::Runtime::Location?) || raise "Missing point location"
+    location.should eq(Lrama::Runtime::Location.new(5, 7, 5, 7))
+    parser.merged([Lrama::Runtime::Location.new(2, 3, 2, 5), Lrama::Runtime::Location.new(4, 1, 4, 2)] of Lrama::Runtime::Location?).should eq(Lrama::Runtime::Location.new(2, 3, 4, 2))
+  end
+end

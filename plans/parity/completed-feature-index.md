@@ -43,3 +43,4 @@ acceptance criteria live in [the feature-phase plan](feature-phases.md).
 - **Complete feature:** [Implicit-empty diagnostics](implicit-empty-warnings.md).
 
 - **Complete phase:** [Grammar diagnostics and CLI warning behavior](grammar-diagnostics.md).
+- **Complete phase:** [Generated parser semantic/runtime behavior](generated-runtime-execution.md).

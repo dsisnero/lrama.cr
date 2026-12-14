@@ -61,6 +61,30 @@ module Lrama
       end
 
       # Helper method for ECR template
+      private def runtime_hooks
+        output = IO::Memory.new
+        parameters = parse_param_decls.map { |param| param[:name] }
+        {"after_shift" => @grammar.after_shift, "before_reduce" => @grammar.before_reduce,
+         "after_reduce" => @grammar.after_reduce, "after_shift_error_token" => @grammar.after_shift_error_token,
+         "after_pop_stack" => @grammar.after_pop_stack}.each do |hook, function|
+          next unless function
+          length = hook.in?({"before_reduce", "after_reduce", "after_pop_stack"})
+          output.puts "  protected def runtime_#{hook}(#{length ? "length : Int32" : ""}) : Nil"
+          arguments = length ? ["length"] + parameters : parameters
+          output.puts "    #{function}(#{arguments.join(", ")})"
+          output.puts "  end"
+        end
+        if code = @grammar.initial_action
+          output.puts "  protected def runtime_initial_action : Nil"
+          output.puts "    value = nil.as(Lrama::Runtime::Value)"
+          output.puts "    location = initial_location"
+          output.puts translate_error_token(code)
+          output.puts "    self.initial_location = location"
+          output.puts "  end"
+        end
+        output.to_s
+      end
+
       private def token_names : Hash(Int32, String)
         names = {} of Int32 => String
         @grammar.symbols.each do |sym|
@@ -84,44 +108,18 @@ module Lrama
         output = IO::Memory.new
         output.puts "    when #{rule_id}"
         output.puts "      # #{rule.display_name}"
-        if code = rule.token_code
-          if needs_lhs_location?(code)
-            output.puts "      location = reduce_location(rule, locations)"
-          end
-
-          # Check if this is a predicate rule
-          if predicate_rule?(rule, code)
-            output.puts "      # Predicate rule"
-            output.puts "      predicate_ok = -> do"
-            translated = translate_action(rule, code)
-            # For predicate rules, the action should return true/false
-            # We wrap it in a proc to capture the return value
-            translated.each_line do |line|
-              line = line.rstrip
-              if line.empty?
-                output.puts
-              else
-                output.puts "        #{line}"
-              end
-            end
-            output.puts "      end.call"
-            output.puts "      predicate_ok"
-          else
-            output.puts "      result = #{default_result(rule)}"
-            translated = translate_action(rule, code)
-            translated.each_line do |line|
-              line = line.rstrip
-              if line.empty?
-                output.puts
-              else
-                output.puts "      #{line}"
-              end
-            end
-            output.puts "      result"
-          end
-        else
-          output.puts "      #{default_result(rule)}"
+        if position = rule.position_in_original_rule_rhs
+          output.puts "      stack_base = values.size - #{position}"
         end
+        output.puts "      result = #{default_result(rule)}"
+        if code = rule.token_code
+          output.puts "      location = reduce_location(rule, locations)" if needs_lhs_location?(code)
+          translate_action(rule, code).each_line do |line|
+            output.puts(line.empty? ? "" : "      #{line.rstrip}")
+          end
+          output.puts "      self.reduction_location = location" if needs_lhs_location?(code)
+        end
+        output.puts "      result"
         output.to_s
       end
 
@@ -130,7 +128,7 @@ module Lrama
       end
 
       private def default_result(rule : Grammar::Rule)
-        rule.rhs.empty? ? "nil" : "value_stack[stack_base + #{rule.rhs.size - 1}]?"
+        rule.rhs.empty? ? "nil" : "value_stack[stack_base + 0]?"
       end
 
       private def translate_action(rule : Grammar::Rule, code : Lexer::Token::UserCode)
@@ -147,21 +145,6 @@ module Lrama
           translated = replace_error_token_reference(translated, ref)
         end
         translated
-      end
-
-      # Check if a rule is a semantic predicate
-      # Simple heuristic: rule name contains "predicate" or action returns boolean
-      private def predicate_rule?(rule : Grammar::Rule, code : Lexer::Token::UserCode) : Bool
-        # Check rule name
-        lhs_name = rule.lhs.try(&.name) || ""
-        return true if lhs_name.downcase.includes?("predicate")
-
-        # Check action code for common predicate patterns
-        action = code.s_value.downcase
-        return true if action.includes?("return false") || action.includes?("return true")
-        return true if action.includes?("predicate")
-
-        false
       end
 
       private def replace_reference(code : String, rule : Grammar::Rule, ref : Grammar::Reference)
@@ -193,7 +176,12 @@ module Lrama
           raise "$:$ is not supported"
         when ref.type == :dollar
           index = ref.index || raise "Reference index missing. #{ref}"
-          "value_stack[stack_base + #{index - 1}]"
+          value = "value_stack[stack_base + #{index - 1}]"
+          if tag = ref.ex_tag
+            "#{value}.as(#{tag.as(Lexer::Token::Tag).member})"
+          else
+            value
+          end
         when ref.type == :at
           index = ref.index || raise "Reference index missing. #{ref}"
           "location_stack[stack_base + #{index - 1}]"
@@ -282,8 +270,8 @@ module Lrama
         cases
       end
 
-      PARSER_PARAM_RESERVED_NAMES = %w[debug state_stack value_stack location_stack error_status in_error_state diagnostics lookahead_buffer lookahead_pos current_lexer cst_data cst_markers cst_stack]
-      LEXER_PARAM_RESERVED_NAMES  = %w[input index bytes length state logos_lexer]
+      PARSER_PARAM_RESERVED_NAMES = %w[debug state_stack value_stack location_stack error_status in_error_state diagnostics lookahead_buffer lookahead_pos current_lexer cst_data cst_markers cst_stack initial_location reduction_location runtime_initial_action runtime_after_shift runtime_before_reduce runtime_after_reduce runtime_after_shift_error_token runtime_after_pop_stack]
+      LEXER_PARAM_RESERVED_NAMES  = %w[input index bytes length state logos_lexer location_index line column]
       PARAM_KEYWORDS              = %w[_ abstract alias alignof annotation as asm begin break case class def do else elsif end ensure enum extend false for fun if in include instance_alignof instance_sizeof lib macro module next nil of offsetof out pointerof private protected require rescue return select self sizeof struct super then true type typeof uninitialized union unless until verbatim when while with yield]
 
       private def parse_param_decls
