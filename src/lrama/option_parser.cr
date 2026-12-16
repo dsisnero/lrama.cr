@@ -14,6 +14,7 @@ module Lrama
       "lookaheads"      => :lookaheads,
       "solved"          => :solved,
       "counterexamples" => :counterexamples,
+      "ielr"            => :ielr,
       "rules"           => :rules,
       "terms"           => :terms,
       "verbose"         => :verbose,
@@ -60,7 +61,7 @@ module Lrama
       parse_by_option_parser(argv)
 
       @options.trace_opts = validate_trace(@trace)
-      @options.report_opts = validate_report(@report)
+      report_options = @options.report_opts = validate_report(@report)
       @options.profile_opts = validate_profile(@profile)
 
       grammar_file = argv.shift?
@@ -80,7 +81,7 @@ module Lrama
         end
       end
 
-      if !@report.empty? && @options.report_file.nil?
+      if !@report.empty? && !report_options.empty? && @options.report_file.nil?
         @options.report_file = default_report_file(@options.grammar_file)
       end
 
@@ -124,7 +125,7 @@ module Lrama
         end
         parser.on("-d", "also produce a header file") { @options.header = true }
         parser.on("-r REPORTS", "--report=REPORTS", "also produce details on the automaton") do |value|
-          @report = parse_csv(value)
+          @report.concat(parse_csv(value))
         end
         parser.separator ""
         parser.separator "REPORTS is a list of comma-separated words that can include:"
@@ -133,6 +134,7 @@ module Lrama
         parser.separator "    lookaheads                       explicitly associate lookahead tokens to items"
         parser.separator "    solved                           describe shift/reduce conflicts solving"
         parser.separator "    counterexamples, cex             generate conflict counterexamples"
+        parser.separator "    ielr                             show IELR isocores, lookahead differences and split reasons"
         parser.separator "    rules                            list unused rules"
         parser.separator "    terms                            list unused terminals"
         parser.separator "    verbose                          report detailed internal state and analysis results"
@@ -205,17 +207,19 @@ module Lrama
     private def validate_report(report : Array(String)) : Hash(Symbol, Bool)
       h = {:grammar => true} of Symbol => Bool
       return h if report.empty?
-      return {} of Symbol => Bool if report == ["none"]
-      if report == ["all"]
-        REPORT_OPTION_MAP.each_value { |report_symbol| h[report_symbol] = true }
-        return h
-      end
-
       report.each do |entry|
-        aliased = ALIASED_REPORTS[entry]? || entry
-        report_symbol = REPORT_OPTION_MAP[aliased]?
-        raise OptionError.new("Invalid report option \"#{entry}\".") unless report_symbol
-        h[report_symbol] = true
+        case entry
+        when "none"
+          h.clear
+        when "all"
+          h[:grammar] = true
+          REPORT_OPTION_MAP.each_value { |report_symbol| h[report_symbol] = true }
+        else
+          aliased = ALIASED_REPORTS[entry]? || entry
+          report_symbol = REPORT_OPTION_MAP[aliased]?
+          raise OptionError.new("Invalid report option \"#{entry}\".") unless report_symbol
+          h[report_symbol] = true
+        end
       end
 
       h
@@ -264,7 +268,7 @@ module Lrama
     end
 
     private def default_report_file(grammar_file : String) : String
-      File.dirname(grammar_file) + "/" + File.basename(grammar_file, ".*") + ".output"
+      File.dirname(grammar_file) + "/" + File.basename(grammar_file, File.extname(grammar_file)) + ".output"
     end
 
     private def default_header_file : String

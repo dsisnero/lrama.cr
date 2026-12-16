@@ -1,0 +1,38 @@
+[
+  {
+    "name": "split",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n"
+  },
+  {
+    "name": "origins",
+    "source": "/*\n * This grammar comes from \"The IELR(1) algorithm for generating minimal LR(1) parser tables for\nnon-LR(1) grammars with conflict resolution\" Fig. 5. (P. 955)\n */\n\n%{\n#include <stdio.h>\n#include <stdlib.h>\n#include \"y.tab.h\"\n#define YYDEBUG 1\nstatic int yylex(YYSTYPE *val, YYLTYPE *loc);\nstatic int yyerror(YYLTYPE *loc, const char *str);\n%}\n\n%union {\n    int val;\n}\n\n%token a\n%token b\n%token c\n%define lr.type ielr\n\n%precedence tLOWEST\n%precedence a\n%precedence tHIGHEST\n\n%%\n\nS: a A B a\n | b A B b\n ;\n\nA: a C D E\n ;\n\nB: c\n | // empty\n ;\n\nC: D\n ;\n\nD: a\n ;\n\nE: a\n | %prec tHIGHEST // empty\n ;\n\n%%\n\nstatic int yylex(YYSTYPE *yylval, YYLTYPE *loc) {\n    int c = getchar();\n    printf(\"%c\\n\", c);\n    int val;\n\n    switch (c) {\n    case ' ': case '\\t':\n        return yylex(yylval, loc);\n\n    case 'a': case 'b': case 'c':\n        return c;\n\n    case '\\n':\n        exit(0);\n\n    default:\n        fprintf(stderr, \"unknown character: %c\\n\", c);\n        exit(1);\n    }\n}\n\nstatic int yyerror(YYLTYPE *loc, const char *str) {\n    fprintf(stderr, \"parse error: %s\\n\", str);\n    return 0;\n}\n\nint main() {\n    printf(\"Enter the formula:\\n\");\n    yyparse();\n    return 0;\n}\n"
+  },
+  {
+    "name": "contribution-filter",
+    "source": "%%\ns: 'p' x 'a' | 'p' y 'b' | 'q' x 'b' | 'q' y 'a' | 'p' x 'c' | 'p' y 'c';\nx: 'z';\ny: 'z';\n"
+  },
+  {
+    "name": "nonassoc",
+    "source": "%nonassoc 'a'\n%%\ns: 'p' x 'a' | 'q' x 'b' | 'p' z 'b' | 'q' z 'a';\nx: 'z' %prec 'a';\nz: 'z' 'a';\n"
+  },
+  {
+    "name": "aliases-unused",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n"
+  },
+  {
+    "name": "sr",
+    "source": "%%\nstart: start start | 'a';\n"
+  },
+  {
+    "name": "rr",
+    "source": "%%\nstart: first 'b' | second 'b';\nfirst: 'a';\nsecond: 'a';\n"
+  },
+  {
+    "name": "midrule-empty",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n"
+  },
+  {
+    "name": "duplicate-rules",
+    "source": "%%\nstart: expr 'b';\nexpr: 'a' | 'a';\n"
+  }
+]

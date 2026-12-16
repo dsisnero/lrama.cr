@@ -196,3 +196,20 @@ Other native-specific scenarios are asserted separately rather than normalized
 into source equivalence. Scratch files stay under `temp/runtime-execution/`.
 The release loop comparator is `scripts/benchmarks/runtime_execution.cr`; its
 reproduction and limits live in `benchmarks/runtime_execution.md`.
+
+## Integrated analysis reports
+
+`make spec-analysis-reports` compares 294 complete report/annotation/deterministic
+trace observations and 50 CLI workflows with pinned Ruby in each grammar frontend.
+The corpus covers nine grammars in LALR/IELR, including split cores, nonassoc,
+Unicode aliases, empty/midrule productions and SR/RR/duplicate-rule counterexamples.
+Reports must repeat exactly without changing complete generated table vectors.
+CLI comparisons include paths, selections, status, full stdout/stderr, report
+contents and parser replacement. The native explicit-rule alias is tested
+separately because of the pinned Ruby CLI wiring difference.
+
+Eight generated programs across algorithms, frontends and generated lexer modes
+check 40 parse outcomes and map every report state ID to the generated state count.
+Crystal, Python 3 and working Ruby are required; `RUBY` overrides the preferred
+installed mise Ruby. Scratch output stays under `temp/analysis-reports/` and
+`temp/analysis-reports-cli/`. See [scope and native boundaries](../plans/parity/analysis-reports.md).

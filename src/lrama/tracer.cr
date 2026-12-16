@@ -7,7 +7,7 @@ module Lrama
       @automaton = @options[:automaton]? ? true : false
       @closure = @options[:closure]? ? true : false
       @rules = @options[:rules]? ? true : false
-      @only_explicit_rules = @options[:only_explicit_rules]? ? true : false
+      @only_explicit_rules = (@options[:only_explicit]? || @options[:only_explicit_rules]?) ? true : false
       @actions = @options[:actions]? ? true : false
     end
 

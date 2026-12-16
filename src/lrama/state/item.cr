@@ -67,8 +67,8 @@ module Lrama
         rhs[(position + 1)..-1]? || [] of Grammar::Symbol
       end
 
-      def to_s
-        "#{lhs.name}: #{display_name}"
+      def to_s(io : IO) : Nil
+        io << lhs.name << ": " << display_name
       end
 
       def display_name

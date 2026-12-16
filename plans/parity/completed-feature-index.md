@@ -4,6 +4,7 @@ These completed slices retain their original scope and evidence. They are histor
 component checkpoints, not the size of future phases. The active work and remaining
 acceptance criteria live in [the feature-phase plan](feature-phases.md).
 
+- **Complete feature group:** [Parser analysis reports and IELR visibility](analysis-reports.md).
 - **Complete transition:** [audit, rebase, and checks](upstream-upgrade.md).
 - **Complete feature:** [current Precedence contract](precedence-current.md).
 - **Complete feature:** [Symbol::Id/Type](symbol-id-type.md).

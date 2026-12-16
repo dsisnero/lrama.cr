@@ -233,3 +233,18 @@ during generation. Type resolution remains the Crystal compiler's job.
 and executes zero/single/plural/common/empty fixtures with both generated lexer
 backends. This is the native Crystal output contract; C declarator syntax and
 C signatures remain outside this output target.
+
+## Analysis reports and traces
+
+Use `--report=ielr` to inspect split-core incoming transitions, lookahead differences
+and dominant contributions; `--report=all` includes it with detailed state reports.
+`--report-file=PATH` chooses the file; otherwise a selected report uses the grammar
+path with its last extension replaced by `.output`. Repeated report selections
+accumulate in order and `--report=none` clears them. An explicit report path with
+`none` still receives the core state report, following the pinned source.
+
+`--trace=rules`, `actions`, `closure` and `automaton` write to stderr. Repeated trace
+flags keep the last selection. Native `--trace=only-explicit-rules` preserves the
+working native filter; the source library calls its corresponding key
+`only_explicit`, while the pinned Ruby CLI's alias is ineffective. Native library
+Tracer accepts both keys. See [Phase 3 evidence and boundaries](../plans/parity/analysis-reports.md).

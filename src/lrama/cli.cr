@@ -37,6 +37,8 @@ module Lrama
             end
           end
 
+          tracer.trace(grammar)
+
           if options.diagram?
             File.open(options.diagram_file, "w+") do |file|
               Diagram.render(io: file, grammar: grammar)

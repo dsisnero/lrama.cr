@@ -120,6 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
+.PHONY: spec-analysis-reports
+spec-analysis-reports:
+	bash spec/integration/analysis_reports.sh
+
 .PHONY: spec-runtime-execution
 spec-runtime-execution:
 	bash spec/integration/runtime_execution.sh
@@ -359,6 +363,7 @@ help:
 	@echo "  spec-quoting       - Compare action quote/comment scanning and execute native interpolation"
 	@echo "  spec-rule-values   - Compare Rule equality, displays, traces and diagnostics"
 	@echo "  spec-conflicts     - Compare LALR/IELR conflict selection, counts and expectations"
+	@echo "  spec-analysis-reports - Compare reports, IELR, traces and CLI routing; execute parsers"
 	@echo "  spec-runtime-execution - Execute semantic/runtime corpus across all backends"
 	@echo "  spec-diagnostics   - Compare all warnings and CLI workflows; execute generated parsers"
 	@echo "  spec-empty-warnings - Compare implicit-empty source diagnostics and dispatch"

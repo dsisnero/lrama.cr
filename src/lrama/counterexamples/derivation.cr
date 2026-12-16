@@ -31,7 +31,7 @@ module Lrama
         if strings[index]?
           strings[index] += " " * (offset - strings[index].size)
         else
-          strings[index] = " " * offset
+          strings << " " * offset
         end
 
         str = strings[index]
@@ -46,6 +46,7 @@ module Lrama
           str += " " * (length - str.size) if length > str.size
         else
           str += " • #{item.symbols_after_dot.map(&.display_name).join(" ")} "
+          strings[index] = str
           return str.size
         end
 
@@ -61,6 +62,7 @@ module Lrama
           str += "#{remainder.map(&.display_name).join(" ")} "
         end
 
+        strings[index] = str
         str.size
       end
     end

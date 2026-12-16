@@ -106,5 +106,5 @@ Supported panic-recovery traces are compared directly, with unrecoverable and
 repeated parse status/diagnostic behavior tested separately.
 
 These boundaries preserve the native target instead of upgrading whole-class
-claims. The execution capability is the completed phase; Phase 3 owns richer
-analysis reports, annotation visibility and their CLI selection/routing.
+claims. The execution capability is complete. [Phase 3](analysis-reports.md) subsequently
+completed richer analysis reports, annotation visibility and CLI selection/routing.

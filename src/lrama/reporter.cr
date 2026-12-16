@@ -1,5 +1,6 @@
 require "./reporter/conflicts"
 require "./reporter/grammar"
+require "./reporter/ielr"
 require "./reporter/precedences"
 require "./reporter/rules"
 require "./reporter/states"
@@ -16,6 +17,7 @@ module Lrama
       @conflicts = Conflicts.new
       @precedences = Precedences.new
       @grammar = Grammar.new(@options[:grammar]? || false)
+      @ielr = Ielr.new(@options[:ielr]? || false)
       @states = States.new(
         @options[:itemsets]? || false,
         @options[:lookaheads]? || false,
@@ -32,6 +34,7 @@ module Lrama
         report_duration(:report_conflicts) { @conflicts.report(io, states) }
         report_duration(:report_precedences) { @precedences.report(io, states) }
         report_duration(:report_grammar) { @grammar.report(io, states) }
+        report_duration(:report_ielr) { @ielr.report(io, states) }
         report_duration(:report_states) { @states.report(io, states, ielr: states.ielr_defined?) }
       end
     end

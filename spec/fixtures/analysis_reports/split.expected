@@ -1,0 +1,25 @@
+IELR Isocores
+
+    Isocore of LALR state 5: IELR states 5, 15
+
+      Incoming transitions
+        state 1 -- c --> state 5 [LALR core]
+        state 2 -- c --> state 15 [IELR split]
+
+      Lookahead differences
+        c •  (rule 6)
+          state 5 [LALR core]: [a]
+          state 15 [IELR split]: [b]
+        c •  (rule 7)
+          state 5 [LALR core]: [b]
+          state 15 [IELR split]: [a]
+
+      Why it split
+        token a (conflict in LALR state 5)
+          state 5 [LALR core]: reduce using rule 6 (A1)
+          state 15 [IELR split]: reduce using rule 7 (A2)
+        token b (conflict in LALR state 5)
+          state 5 [LALR core]: reduce using rule 7 (A2)
+          state 15 [IELR split]: reduce using rule 6 (A1)
+
+

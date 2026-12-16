@@ -18,6 +18,24 @@ module Lrama
       )
       end
 
+      def to_s(io : IO) : Nil
+        io << "State: #{state.id}, Token: #{token.name}, Actions: #{actions_to_s}, Contributions: #{contribution_matrix_to_s}"
+      end
+
+      private def formatted_action(action : Action) : String
+        action.is_a?(State::Action::Shift) ? action.class.name : "#{action.class.name}: (#{action.item})"
+      end
+
+      private def actions_to_s : String
+        "[" + actions.map { |action| formatted_action(action) }.join(", ") + "]"
+      end
+
+      private def contribution_matrix_to_s : String
+        "[" + contribution_matrix.map do |action, contributions|
+          "#{formatted_action(action)}: #{contributions.nil? ? "always" : Bitmap.to_array(contributions)}"
+        end.join(", ") + "]"
+      end
+
       # Positions refer to the containing state's kernels, not the origin state's.
       def contributed?(kernel_index : Int32) : Bool
         @contribution_matrix.any? { |_, contributions| contributions && contributions.includes?(kernel_index) }

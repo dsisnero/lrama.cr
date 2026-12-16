@@ -1,0 +1,468 @@
+[
+  {
+    "name": "split-lalr-0",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "lalr",
+    "args": [
+      "--report=states"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-lalr-1",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "lalr",
+    "args": [
+      "--report=itemsets,lookaheads,solved"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-lalr-2",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "lalr",
+    "args": [
+      "--report=ielr"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-lalr-3",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "lalr",
+    "args": [
+      "--report=all"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-lalr-4",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "lalr",
+    "args": [
+      "--report=none"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-lalr-5",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "lalr",
+    "args": [
+      "--report=all",
+      "--report=none,ielr"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-lalr-6",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "lalr",
+    "args": [
+      "--report=none",
+      "--report=terms"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-lalr-7",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "lalr",
+    "args": [
+      "--report-file=explicit"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-lalr-8",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "lalr",
+    "args": [
+      "--report=none",
+      "--report-file=explicit"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-ielr-0",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "ielr",
+    "args": [
+      "--report=states"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-ielr-1",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "ielr",
+    "args": [
+      "--report=itemsets,lookaheads,solved"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-ielr-2",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "ielr",
+    "args": [
+      "--report=ielr"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-ielr-3",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "ielr",
+    "args": [
+      "--report=all"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-ielr-4",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "ielr",
+    "args": [
+      "--report=none"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-ielr-5",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "ielr",
+    "args": [
+      "--report=all",
+      "--report=none,ielr"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-ielr-6",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "ielr",
+    "args": [
+      "--report=none",
+      "--report=terms"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-ielr-7",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "ielr",
+    "args": [
+      "--report-file=explicit"
+    ],
+    "status": 0
+  },
+  {
+    "name": "split-ielr-8",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "ielr",
+    "args": [
+      "--report=none",
+      "--report-file=explicit"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-lalr-0",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--report=states"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-lalr-1",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--report=itemsets,lookaheads,solved"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-lalr-2",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--report=ielr"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-lalr-3",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--report=all"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-lalr-4",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--report=none"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-lalr-5",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--report=all",
+      "--report=none,ielr"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-lalr-6",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--report=none",
+      "--report=terms"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-lalr-7",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--report-file=explicit"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-lalr-8",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--report=none",
+      "--report-file=explicit"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-ielr-0",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--report=states"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-ielr-1",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--report=itemsets,lookaheads,solved"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-ielr-2",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--report=ielr"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-ielr-3",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--report=all"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-ielr-4",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--report=none"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-ielr-5",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--report=all",
+      "--report=none,ielr"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-ielr-6",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--report=none",
+      "--report=terms"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-ielr-7",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--report-file=explicit"
+    ],
+    "status": 0
+  },
+  {
+    "name": "aliases-unused-ielr-8",
+    "source": "%token NUM \"café\" UNUSED\n%left PLUS\n%%\nstart: expr;\nexpr: expr PLUS expr | NUM;\nunused: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--report=none",
+      "--report-file=explicit"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-lalr-0",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--trace=rules"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-lalr-1",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--trace=actions"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-lalr-2",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--trace=rules",
+      "--trace=actions"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-lalr-3",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--trace=automaton"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-lalr-4",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--trace=closure"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-lalr-5",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "lalr",
+    "args": [
+      "--trace=none"
+    ],
+    "status": 0
+  },
+  {
+    "name": "validation-lalr",
+    "source": "%{\n// Prologue\n%}\n\n%expect 0\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "lalr",
+    "args": [
+      "--report=ielr,itemsets,lookaheads",
+      "-W"
+    ],
+    "status": 1
+  },
+  {
+    "name": "trace-ielr-0",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--trace=rules"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-ielr-1",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--trace=actions"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-ielr-2",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--trace=rules",
+      "--trace=actions"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-ielr-3",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--trace=automaton"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-ielr-4",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--trace=closure"
+    ],
+    "status": 0
+  },
+  {
+    "name": "trace-ielr-5",
+    "source": "%token NUM\n%%\nstart: NUM { $1; } tail;\ntail: %empty;\n",
+    "mode": "ielr",
+    "args": [
+      "--trace=none"
+    ],
+    "status": 0
+  },
+  {
+    "name": "validation-ielr",
+    "source": "%{\n// Prologue\n%}\n\n%expect 0\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n",
+    "mode": "ielr",
+    "args": [
+      "--report=ielr,itemsets,lookaheads",
+      "-W"
+    ],
+    "status": 0
+  }
+]

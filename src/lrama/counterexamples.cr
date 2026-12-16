@@ -100,7 +100,7 @@ module Lrama
           next unless dest_state
 
           dest_state.kernels.each do |dest_item|
-            next unless src_item.rule == dest_item.rule
+            next unless src_item.rule_id == dest_item.rule_id
             next unless src_item.position + 1 == dest_item.position
 
             src_state_item = get_state_item(src_state, src_item)
@@ -386,8 +386,8 @@ module Lrama
       end
     end
 
-    private def with_timeout(message : String, &block)
-      result_channel = Channel(typeof(block.call)).new
+    private def with_timeout(message : String, &block : -> T) : T forall T
+      result_channel = Channel(T).new
       error_channel = Channel(Exception).new
 
       spawn do

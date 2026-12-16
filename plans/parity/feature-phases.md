@@ -89,7 +89,9 @@ representative grammars; discovered behavior gaps are fixed or explicitly scoped
 with evidence. Existing fingerprints and established runtime baselines do not
 regress. No new bitmap storage experiment or deferred resolver audit is included.
 
-## Phase 3 — Parser analysis reports and IELR visibility (active)
+## Phase 3 — Parser analysis reports and IELR visibility (complete)
+
+Completed 2026-12-16: [integrated reports, CLI matrix and native boundaries](analysis-reports.md).
 
 **Outcome:** users can inspect grammar, conflicts and LALR/IELR state decisions
 through coherent native reports and CLI report selection.
@@ -109,16 +111,19 @@ Work as one group:
 analysis decisions as source; identifiers/counts agree with generated behavior;
 intentional textual/native boundaries and aggregate reporter claims are accurate.
 
-## Phase 4 — Parity tooling and evidence signoff (queued; separate migration)
+## Phase 4 — Parity tooling and evidence signoff (active; separate migration)
 
 **Outcome:** reliable discovery/reconciliation can support reviewed parity claims
 without treating native regression success or empty discovery output as parity.
 
 Work as one group:
 
-- Repair Ruby declaration and RSpec discovery plus zero-definition reconciliation
-  in the canonical toolchain; demonstrate nonempty expected entities/tests and
-  failure detection on omissions. Follow the existing discovery blocker evidence.
+- Apply the explicitly invoked `porting-parity` skill. Verify the resolved CLI
+  supports Ruby/Crystal native discovery, typed extraction and SQLite. Produce a
+  separate migration candidate preserving the regex ledger until review.
+- Repair or document Ruby declaration/RSpec and zero-definition extraction limits;
+  demonstrate nonempty expected entities/tests and failure detection on omissions.
+  Follow the existing discovery blocker evidence and the new CLI capability checks.
 - Generate a separate native candidate, review scope/kind/ID mappings against the
   regex baseline and preserve curated decisions. Do not silently replace IDs.
 - Run reconciliation and independent signoff with meaningful source/native facts;
