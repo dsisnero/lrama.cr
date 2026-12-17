@@ -113,6 +113,9 @@ intentional textual/native boundaries and aggregate reporter claims are accurate
 
 ## Phase 4 — Parity tooling and evidence signoff (active; separate migration)
 
+2026-12-17: [v0.1.3 full-scope retry and strict import review](porting-adoption.md).
+This checkpoint leaves the phase open; regex remains authoritative.
+
 **Outcome:** reliable discovery/reconciliation can support reviewed parity claims
 without treating native regression success or empty discovery output as parity.
 
@@ -121,9 +124,9 @@ Work as one group:
 - Apply the explicitly invoked `porting-parity` skill. Verify the resolved CLI
   supports Ruby/Crystal native discovery, typed extraction and SQLite. Produce a
   separate migration candidate preserving the regex ledger until review.
-- Repair or document Ruby declaration/RSpec and zero-definition extraction limits;
-  demonstrate nonempty expected entities/tests and failure detection on omissions.
-  Follow the existing discovery blocker evidence and the new CLI capability checks.
+- Preserve the supported Ruby discovery-only contract: lexical test occurrences,
+  runtime-provider diagnostics and absent callable signatures. Full-scope discovery
+  now passes; keep meaningful entities and omission/failure detection in the gates.
 - Generate a separate native candidate, review scope/kind/ID mappings against the
   regex baseline and preserve curated decisions. Do not silently replace IDs.
 - Run reconciliation and independent signoff with meaningful source/native facts;

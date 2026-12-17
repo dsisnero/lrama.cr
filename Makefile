@@ -120,6 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
+.PHONY: porting-readiness
+porting-readiness:
+	ruby scripts/audit/porting_readiness.rb
+
 .PHONY: spec-analysis-reports
 spec-analysis-reports:
 	bash spec/integration/analysis_reports.sh
@@ -383,6 +387,7 @@ help:
 	@echo "  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers"
 	@echo "  spec-bodies        - Compare protected action/prologue/EOF captures and generated programs"
 	@echo "  inventory          - Check pinned Ruby parity manifests and Crystal references"
+	@echo "  porting-readiness - Diagnose the separate porting candidate; fails until migration blockers clear"
 	@echo "  inventory-preflight - Verify installed parity tooling and parser backend"
 	@echo "  format             - Format src/ and spec/"
 	@echo "  docs               - Generate documentation"

@@ -2,17 +2,20 @@
 
 ## Where we are
 
-- **Current focus:** [Phase 3 reports and IELR visibility complete](parity/analysis-reports.md):
-  full report/annotation/trace text, selection and CLI routing have shared evidence.
+- **Current focus:** [Phase 4 — tooling/signoff](parity/porting-adoption.md), strict import review pending:
+  verified porting v0.1.3 now discovers the full Ruby scope, constants and lexical tests.
+  Reviewed identity mappings remain necessary before replacing the live ledgers.
 - **Next up — feature-sized phases:**
-  1. **Active:** [Phase 4 — parity tooling and evidence signoff](parity/feature-phases.md#phase-4--parity-tooling-and-evidence-signoff-active-separate-migration):
-     repair discovery/reconciliation, review a separate candidate and prove failure detection.
-  2. Retain regex IDs until a separately reviewed migration; no vendor/dependency update.
+  1. Complete [reviewed full-ledger migration](parity/porting-adoption.md#reproduce-and-complete-this-phase):
+     account for every declaration/test decision, strict import, references and evidence.
+  2. Configure SQLite verification/completion and fresh-clone gates after reviewed transfer.
+     Retain regex IDs meanwhile; no vendor/dependency update.
   [Phase scopes and exit criteria](parity/feature-phases.md) govern completion.
   Component fixes are internal tasks; continue through the phase acceptance matrix.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
 - **Status by area:**
-  - Tooling: regex inventory rebased; Alys fork and regex-automata allocation fix
+  - Tooling: porting v0.1.3 full-scope discovery passes; strict import needs reviewed IDs.
+    Alys fork and regex-automata allocation fix
     remain installed. Codespan stays pinned around undeclared `uniwidth`.
   - Grammar frontend: Reference source is unchanged; four rows retain ported
     evidence. Precedence and Id/Type contracts have current oracle evidence;
@@ -51,12 +54,12 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+- **Last checkpoints:** `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
   `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-16):** `make lint` (191 files), `make test` (1,345 examples),
+- **Gates (2026-12-17; build/Logos/Alys retained from report phase):** `make lint` (191 files), `make test` (1,345 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -125,19 +128,21 @@
   unterminated trivia and commented rule lookahead now match the pinned source.
   The empty-rule-section gap is resolved; its intake snapshots remain linked
   from the completed declaration guide.
-- **Separate tooling limitations (rechecked 2026-12-03):** online resolution still
-  selects Chiasmus v0.3.4. Strict Tree-sitter discovery works and the installed
-  skill now retains Ruby `interface` rows, but emits no RSpec `test` rows;
-  Ruby facts still contain zero definitions across 182 files. Retain regex.
-  See the [completed discovery check](parity/chiasmus-discovery.md) for counts,
-  reproduction commands and migration blockers.
+- **Tooling retry (2026-12-17):** verified porting v0.1.3 inventories 1,800 full-scope
+  rows: 56 constants and 604 lexical test occurrences included. Runtime RSpec
+  limitations remain explicit in 16 provider reports. Strict dry-run imports leave
+  798 declaration decisions and 119 test rows unmatched (zero outside scope).
+  Fresh baseline SQLite audit/export and omission detection pass. Ruby is supported
+  through discovery-only reconciliation; callable signatures remain unavailable.
+  `make porting-readiness` exits 1 until strict transfer is complete; regex stays live.
+  [Current evidence/repair workflow](parity/porting-adoption.md); previous snapshots are historical.
 
 ## Current work and evidence
 
 - **Complete feature group:** [Grammar diagnostics and CLI warning behavior](parity/grammar-diagnostics.md).
 - **Complete feature group:** [Generated parser semantic/runtime behavior](parity/generated-runtime-execution.md).
 - **Complete feature group:** [Parser analysis reports and IELR visibility](parity/analysis-reports.md).
-- **Active group:** tooling/signoff;
+- **Active group, import review pending:** [tooling/signoff and reviewed porting adoption](parity/porting-adoption.md);
   [scopes, dependencies and exit criteria](parity/feature-phases.md).
 - **Completed task notes:** [NameConflicts](parity/name-conflict-warnings.md), within Phase 1.
 - **Completed component evidence:** [preserved index](parity/completed-feature-index.md).

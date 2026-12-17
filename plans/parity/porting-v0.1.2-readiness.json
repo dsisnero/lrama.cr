@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "source_revision": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "binary_sha256": "5c114177e1893b45e60d0a5303fb3ea6f1bea5fcc5a1d979b6c143efc263ea30",
+  "capabilities": {
+    "protocol_version": 1,
+    "capability": "porting.cli-v1",
+    "commands": [
+      "audit",
+      "baseline",
+      "check",
+      "complete",
+      "discover",
+      "export",
+      "import",
+      "initialize",
+      "inventory",
+      "migrate",
+      "plan",
+      "reconcile",
+      "refresh",
+      "typed",
+      "update",
+      "vendor-diff",
+      "vendor-report",
+      "verify",
+      "worklist"
+    ],
+    "native_discovery": true,
+    "typed_extraction": true,
+    "process_backend": true,
+    "process_verification": true,
+    "sqlite": true,
+    "typed_reconcile": true
+  },
+  "full_scope": {
+    "exit": 1,
+    "code": "discovery_incomplete",
+    "failed_files": 28,
+    "diagnostics": {
+      "rspec_anonymous_example": 10,
+      "rspec_dynamic_context": 60,
+      "rspec_dynamic_description": 54,
+      "rspec_dynamic_group": 3,
+      "test_id_collision": 142
+    }
+  },
+  "library": {
+    "rows": 1085,
+    "kinds": {
+      "interface": 190,
+      "method": 645,
+      "type": 250
+    },
+    "legacy_rows": 1253,
+    "legacy_kinds": {
+      "class": 251,
+      "const": 16,
+      "func": 17,
+      "method": 778,
+      "module": 191
+    }
+  },
+  "static_rspec": {
+    "method": 1,
+    "test": 5
+  },
+  "import": {
+    "rows": 1085,
+    "matched": 361,
+    "updated": 361,
+    "unmatched": 933,
+    "unmatched_outside_scope": 41,
+    "unmatched_id_drift": 892,
+    "invalid_rows": 0,
+    "invalid_status": 0
+  },
+  "sqlite": {
+    "audit_rows": 1085,
+    "export_preserves_rows": true
+  },
+  "ruby_typed": {
+    "exit": 3,
+    "code": "unsupported_language"
+  },
+  "reconciliation": {
+    "status": "partial",
+    "mappings": {
+      "ambiguous": 136,
+      "matched": 228,
+      "unmapped_source": 721
+    },
+    "diagnostics": {
+      "missing_signature": 645
+    },
+    "source_entities": 1085,
+    "target_entities": 1422
+  },
+  "adversarial": {
+    "omission_rejected": true,
+    "omitted_id": "lib/lrama/bitmap.rb::interface::Bitmap"
+  },
+  "authoritative_ledger_unchanged": true,
+  "blockers": [
+    "full_scope_discovery_incomplete",
+    "constant_discovery_missing",
+    "legacy_identity_mapping_incomplete",
+    "ruby_typed_extraction_unavailable",
+    "reconciliation_requires_review"
+  ],
+  "ready_for_migration_review": false
+}

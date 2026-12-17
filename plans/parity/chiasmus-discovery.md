@@ -1,7 +1,8 @@
 # Chiasmus discovery recheck
 
 Status: **complete diagnostic check**, 2026-12-03. Parser migration remains blocked.
-The active implementation area remains resolver lookup/validation.
+Historical snapshot; current tooling work and successor CLI checks live in
+[Phase 4 porting adoption](porting-adoption.md). The resolver re-audit remains deferred.
 
 ## Toolchain and scope
 

@@ -213,3 +213,19 @@ check 40 parse outcomes and map every report state ID to the generated state cou
 Crystal, Python 3 and working Ruby are required; `RUBY` overrides the preferred
 installed mise Ruby. Scratch output stays under `temp/analysis-reports/` and
 `temp/analysis-reports-cli/`. See [scope and native boundaries](../plans/parity/analysis-reports.md).
+
+## Porting migration readiness
+
+`PORTING_BIN=/path/to/verified/porting make porting-readiness` requires the new
+strict-import options and probes the full Ruby scope without replacing the live
+ledgers. It retains lexical RSpec/runtime-provider diagnostics, runs strict dry-run
+imports of both original declaration and test inputs, checks fresh-baseline SQLite
+audit/export, reconciles full Ruby discovery with Crystal typed declarations and
+rejects an omitted real constant. Ruby callable signatures remain unavailable by
+the supported discovery-only contract. An incomplete import exits 1 and preserves
+existing manifest bytes and authoritative ledger hashes.
+
+Raw envelopes/stores/repair reports stay under `temp/porting-readiness/`. Optional
+`PORTING_DECLARATIONS_IMPORT_MAP` and `PORTING_TESTS_IMPORT_MAP` select reviewed
+identity maps while retaining the full original inputs. See
+[current results and repair workflow](../plans/parity/porting-adoption.md).
