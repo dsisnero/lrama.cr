@@ -1,0 +1,4699 @@
+{
+  "version": 1,
+  "source_revision": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "source_manifest_sha256": "136694e8fad42dd532d92af504ddd5aa8ff627ea3670cec2d977a3c193c5b921",
+  "source_files": {
+    "doc/development/compressed_state_table/parser.rb": "d62be2d7de0d8c439d353b6465fc8231d48b4c6ea50e003cab0c84d4ca88d9f5",
+    "lib/lrama/bitmap.rb": "9883ec2b4e82ea1bb1cf3dcc2c13f082f9c43fbab7e9db1364a7f9ffe6b07019",
+    "lib/lrama/command.rb": "9925d5ef7b811c7881d9b667ff9b8483a89347d89b84781d01cd7c1881b12fae",
+    "lib/lrama/context.rb": "4c28116429b47a5ec381c40fc182577e3a88c28e2823af29a3d0b1bbb04e5db2",
+    "lib/lrama/counterexamples.rb": "6cde2b9e69d1df5385661fda0206cd3936668a66768e263f1865b163f83df451",
+    "lib/lrama/counterexamples/derivation.rb": "5d4eea4287b6e5071698216006eacfa14b62c2df407fd3e0d19a4503e0f0ab7d",
+    "lib/lrama/counterexamples/example.rb": "b97d3cf0bac2915e8e18541bb2c43665ec9c8cb16a103fdab6d197e31682cdfb",
+    "lib/lrama/counterexamples/node.rb": "cc7ead0202c2afacf94e3e849fa4f39ce7ddc927ebdc8211de79b56f2a1a2d06",
+    "lib/lrama/counterexamples/path.rb": "ff11acdf5d29764edd35e7a14393166118e45dee04b95bcedc31902866aa4bef",
+    "lib/lrama/counterexamples/state_item.rb": "636452985c222f9dfe67bf91a8cc93ae78c822ebcf7a4045d62a37ef9930ec2b",
+    "lib/lrama/counterexamples/triple.rb": "2de9fee9f38c7f5c6cf662b4358e36c9716564896f74e6c09b58db4d349257f7",
+    "lib/lrama/diagram.rb": "e8a0cb249ec228605e405f5c0df1414b23149e82c042f559c9ddc0bcb05646d6",
+    "lib/lrama/digraph.rb": "f0eddb04a81c9febb8d97606e418c5ba4be20267471e68d6f1b32fbee498621e",
+    "lib/lrama/erb.rb": "635d6f50807c0e3aca97c6fab5a3a7a1563f0c79153996662400f7f6e0c20c04",
+    "lib/lrama/grammar.rb": "960f727602a9900213b83dfd6842d1fb7c1eb3027eeccec565844e34f977d8a2",
+    "lib/lrama/grammar/binding.rb": "5b08de93273aecb22632e8ed8266a0679f4e067654fd970a7969f38198908607",
+    "lib/lrama/grammar/code.rb": "a6ab07030e9090257e859bbd0cd348b9148db9d75be0baf87ad83c145a4cd2b2",
+    "lib/lrama/grammar/code/destructor_code.rb": "ce71cc2e27fd9d558bf92a17aaf417b610066e584f6c162d3b00a5a015deae0e",
+    "lib/lrama/grammar/code/printer_code.rb": "7bee1c4c2394703e9376e1ab1a8a6d98f42d7c00fc0af2235f645d9b42c4f148",
+    "lib/lrama/grammar/code/rule_action.rb": "234a7a463e648aafdde8e7401c68472e6b280a877ee0ab4d87cc2af19c84858e",
+    "lib/lrama/grammar/counter.rb": "3bd40332631ee238e8ad80400d0d657457d83081ec3757f818aba3714d0c390c",
+    "lib/lrama/grammar/destructor.rb": "89790233f65dbe139fd61dfe27df406613d491f9f00796ffc8e825f7fe68f579",
+    "lib/lrama/grammar/error_token.rb": "4bad3bc29e95e6e39bf90bfb86e4cbedc7780ced4371f515dcaba95bbfc284c5",
+    "lib/lrama/grammar/inline/resolver.rb": "d90e85b9bca07dfcdc1a47680e09cec47968ab1986abb4ac05e300bb38c258f1",
+    "lib/lrama/grammar/node/after_pop_stack_decl.rb": "aec61fde2fcf8d6e7c76594b49a2b5d4015a4b11d32d055c15621c9f2ed11b0c",
+    "lib/lrama/grammar/node/after_reduce_decl.rb": "8489998770076c24919e09b1f4cadd80f9b4ecdd760dff2f0655a7077e805cc0",
+    "lib/lrama/grammar/node/after_shift_decl.rb": "09dbd273a279b1b0e92daa80adf363eab5ad460b871e84f6008f4fde2909fdb3",
+    "lib/lrama/grammar/node/after_shift_error_token_decl.rb": "e944ef9ce1a6d50248b3ea1c786060dccd2ea936bb461836aeaff71134f7d171",
+    "lib/lrama/grammar/node/base.rb": "a33f1d5682c74e1de45ec32b3906d61d921ad6112b84e06c292f5ee1c74e6b4d",
+    "lib/lrama/grammar/node/before_reduce_decl.rb": "83e7a9151b18272b797dd015a759281ac5d0cca4b552ecfc045acf8b3cb39f56",
+    "lib/lrama/grammar/node/code_decl.rb": "5865ab54436c745a183bf16556a2349e8a08758378323299ba5e4b372292adda",
+    "lib/lrama/grammar/node/define_decl.rb": "87f1f09d4b89b5b30880cad9d27e831a69b5a4de64f070e3974d3a0f060c236b",
+    "lib/lrama/grammar/node/destructor_decl.rb": "5d1d0e71d9a64264dbf96b0ea7d1838f3b97f7f9283715b75ab2f5232c7bad82",
+    "lib/lrama/grammar/node/epilogue_decl.rb": "791ad8e61f9b57fed9e36fc8053814783511c5a49c6951364d12dc21b356f512",
+    "lib/lrama/grammar/node/error_token_decl.rb": "888c5b6f6b87bfc4002b48e9fcf206014f389c09168ae702f9a2ae402ad11f70",
+    "lib/lrama/grammar/node/expect_decl.rb": "3ce896b436ef4ab1fb20b7fec6f0a10f8528ac415486c5f654fa68f42f4fa5b3",
+    "lib/lrama/grammar/node/initial_action_decl.rb": "52d3c48db46611f31430a004860f3b74c6f7b8e18797ab128c8c76b4ee9bd0ad",
+    "lib/lrama/grammar/node/lex_param_decl.rb": "5eb4cd429332749f2bd27c8f6ec89c421fa994359e57e41b2c646c91b5d5fb14",
+    "lib/lrama/grammar/node/locations_decl.rb": "8fa4f44d4322a76783c39b054e46dd55111c0af5d9853950d7f9375b13c80030",
+    "lib/lrama/grammar/node/no_stdlib_decl.rb": "d513806e616d12f80d5a6576b4e688d95d9ec771803abf0020c5101ae4c28c2f",
+    "lib/lrama/grammar/node/nterm_decl.rb": "603fbdd8e92b079dd4ae78ead5e75e6248e654992cc23f229207b3963048cb83",
+    "lib/lrama/grammar/node/param_decl.rb": "8ac21450fe14fcd2041382625b81dad1db0585f63a6d7f06c47bad04cc947d68",
+    "lib/lrama/grammar/node/parameterized_rule.rb": "f23445137c9557ab861f5d75b3730dfae5ba0b05229e99f41854cde5d5234898",
+    "lib/lrama/grammar/node/parse_param_decl.rb": "388c409a90c587521672d2c35b03dc3d4d4eeb68a2da2b993c56ae9fb0269eca",
+    "lib/lrama/grammar/node/precedence_decl.rb": "0eaac92e3a52cf173c54dec7268d05e6ce0c5a9064ae5b2dd4bd6310e174e814",
+    "lib/lrama/grammar/node/printer_decl.rb": "46574196eec32663cc527f3b2aca23ba47427fab2b6a1faa22890c5758249942",
+    "lib/lrama/grammar/node/prologue_decl.rb": "6c135568ba1786fbe01b040acf968a6662ebf01ff9ec3322e2412f4db784dd77",
+    "lib/lrama/grammar/node/require_decl.rb": "b5328d4e9ea22a36791a0cb43fbba5af499d550ac0adab37b643709efd2798c2",
+    "lib/lrama/grammar/node/rule.rb": "3db76376793829d749f4445847d1917018a1906c1ed3dd99df477b59fc6588be",
+    "lib/lrama/grammar/node/rule_rhs.rb": "dba5672be2b44f46302080829b57d85194ddeec0f802e9074ede4a349769502d",
+    "lib/lrama/grammar/node/rule_rhs/action.rb": "3e7cfe26d9fee88e091ce6f83725193e2317e07f513b0a4252d8e5b8aa2d560f",
+    "lib/lrama/grammar/node/rule_rhs/empty.rb": "bc8c5d2f921850de10e289b289af0aafb230e575be5085e2a019fccee0d705b0",
+    "lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb": "1ea00f7c4c6539aaafb42b9b9a075524cb1fd22bfab982b7e74fc50d99971c38",
+    "lib/lrama/grammar/node/rule_rhs/prec.rb": "7092098711003fd1cbb7dee277db1274cd4e68c5ec40cb94e25dc8db72aa6ecb",
+    "lib/lrama/grammar/node/rule_rhs/symbol.rb": "1db4d674af3eec8abc025651e64b79224906c761ae42d7b6af539a2cd0723286",
+    "lib/lrama/grammar/node/start_decl.rb": "21c321ce25cd2ecc500c0e3a17a23a6240a7e919ed4a333b2acebedf3e437bb7",
+    "lib/lrama/grammar/node/symbol.rb": "a79de9f7969513143191a17c8d28e70a4529a31d4536360695e552f0b4a2e41b",
+    "lib/lrama/grammar/node/token.rb": "71f208394b1a9d27b9b3c017069d2036f347413f8f85c38833fe2ecc14fa48c9",
+    "lib/lrama/grammar/node/token_decl.rb": "c5261b590d9381391dc446b213350841650f60b151397081f1e16923709ce1d7",
+    "lib/lrama/grammar/node/type_decl.rb": "5f34028a98bf312615f211c9376f3cbb0d31adddf3377b4d8df32030fde4eaf6",
+    "lib/lrama/grammar/node/union_decl.rb": "42b2a3301e9cf073d9dff06f642e1d85b60bd0da8d180c0bff7106662d264cfe",
+    "lib/lrama/grammar/parameterized/resolver.rb": "1352e951baf809b5a2907678a4b876faf8ac2afdd0e91e811a9aa918b2f5ab24",
+    "lib/lrama/grammar/parameterized/rhs.rb": "daed83493ae8386f02ead881fb32d8eb1c117b6de2c699cdddd25e4e421e539e",
+    "lib/lrama/grammar/parameterized/rule.rb": "5c051889a083a0872826ac704afa28b88e6673c37fee36685b03e4024cec8b8a",
+    "lib/lrama/grammar/precedence.rb": "a708932ff57e46bbaece1fd0e9b8df43d5b24e1de1b78fc3b2ed85156b44b19f",
+    "lib/lrama/grammar/rule.rb": "d4cc843a6a57471418f10de02445120e009094d30553c8e674958644b6369b29",
+    "lib/lrama/grammar/rule_builder.rb": "b325f6c8443c15ff28406bf7ea50fa663be30c1da9f45cc0f7947dbfb704732c",
+    "lib/lrama/grammar/symbol.rb": "8995366e0c29b2f8dfbcfb883b9135913553b9d6bb76b5b3527edfd656f68dc2",
+    "lib/lrama/grammar/symbols/resolver.rb": "6f72bccda438fc909cd2ab512ed16ab7a109980fb9d3130135e8280ade7fa87c",
+    "lib/lrama/grammar/union.rb": "737359202fe4762a61fed28fcb4b11686ef647c04680865afd7967bb0fcf699c",
+    "lib/lrama/lexer.rb": "65a1c4eeb9f8b2039b2614eae91b818b748b6bba401e79d44a458d1695989c06",
+    "lib/lrama/lexer/grammar_file.rb": "50c2ead1c9d9e4deb28537ba9d797659e51e3cdbbfac6c002dbc8cbf84d6d843",
+    "lib/lrama/lexer/location.rb": "13a97ffc22c02a71e4acc7e23f1ee3ea4c9bc3e6ea637b67de779a2382874773",
+    "lib/lrama/lexer/token.rb": "2287c0899903ee49e46b057f07dc083ccf829735836509d3c215c75c14a048c7",
+    "lib/lrama/lexer/token/base.rb": "fbfce8b15a054c9f579ffb1c2fc0d039ee5cfb71a2ecb6272002f623e91cf105",
+    "lib/lrama/lexer/token/char.rb": "99cfcb920a3ca6ac12159aee71d3323be19dba83ed35f855d491e1ac5cd1e62c",
+    "lib/lrama/lexer/token/empty.rb": "bb61101949acb014ed01596b7dcbed87c9b8ade6b88570616e4701d22a6c2b44",
+    "lib/lrama/lexer/token/ident.rb": "3b7ce360ece8b1d7759ac185505723143b4d3133f09d7748163efdfd9163c529",
+    "lib/lrama/lexer/token/int.rb": "79cc59b5e085bdf9f7111842d78caa7d80c88c0dd68f408324ed5fb5c5c9f9ed",
+    "lib/lrama/lexer/token/str.rb": "f51c7e623292a70a05d85b51741e932470b8ad2637101ee2298da4b3fd27d409",
+    "lib/lrama/lexer/token/tag.rb": "eb405cc1e3b4fd8b6c2ced0872c5dcee0412a2465d3d59ce40e6bcd30b8979c3",
+    "lib/lrama/lexer/token/token.rb": "133dc420d4b86f724b328e11f1ca7430b5c02669d16f528c4876e6ede850eea1",
+    "lib/lrama/lexer/token/user_code.rb": "245c93409350de1e9ae786f4034e8de745ecf153f567549645953e4c110bdb81",
+    "lib/lrama/logger.rb": "a2640ed139941104dea7a7b398c78f2ce7fad2b6169c0edf624a88bb7046b72a",
+    "lib/lrama/option_parser.rb": "b4683c1919e9d41bb63e9067fbaa66ec8ed6f7ee3c96ea2dee1ce4f2fdd4aa0e",
+    "lib/lrama/output.rb": "c7b03956325b9acdea9870fad483ca9d9f2a19d32211857cb8dc6d8c0283d673",
+    "lib/lrama/parser.rb": "95d212925687f67b7f9e19bfa5915e2a127612b036f8f7bae23c6c10839b5ea1",
+    "lib/lrama/reporter.rb": "1167955cea84646a9c986abdf3e21cd20e84b943e3940e6b6cd5e5d4d982a4d4",
+    "lib/lrama/reporter/conflicts.rb": "018004f857100b26366a0e0da438ca4a5f9c8306d15d399b620fc03281493656",
+    "lib/lrama/reporter/grammar.rb": "7ccc7884136d7e98342036841e8978cf7b5cf0bba4a3aca43775443b730dccd1",
+    "lib/lrama/reporter/ielr.rb": "1e83e69b04f45a60f8d7116bce1037afc7ce4bb1388518b7b993563979839cae",
+    "lib/lrama/reporter/precedences.rb": "4f950cfaacb9af5eff9821b55982865ba96773626bb3444021a3a8ff628887f2",
+    "lib/lrama/reporter/profile/call_stack.rb": "0411219d3a3d9cc0247f3751f57d5ea390b371c0f3cc289c98e63d58f907c19c",
+    "lib/lrama/reporter/profile/memory.rb": "795f74620c1e66efd84ef676cdab2bf8a66a60f15ea3dc18535a0e54be2c314d",
+    "lib/lrama/reporter/rules.rb": "51d8099f714df31c4c08b2f77483fa559db4a58d8e86b0ee923ccd12ed84dbf6",
+    "lib/lrama/reporter/states.rb": "7a90702334efd29c54835025946b474c0f5c574c6d85e247e38fbe3415407bee",
+    "lib/lrama/reporter/terms.rb": "5cfe88ff85dc28d3ef1aaa08cc5bd1699123e3d82dbe2e7bbf20f000bc91b148",
+    "lib/lrama/state.rb": "fccecd411e8b354772440cd688e78f606138305c30a3585c985370743c34030a",
+    "lib/lrama/state/action/reduce.rb": "fe90a9a29e48803c3556fa3b619381ba0fdcd1c0fce2ab3daa8e1eb7a18b939b",
+    "lib/lrama/state/action/shift.rb": "f8a7bf7282c12a8de34a12c1d70bacb574d96103971a74faef134a49f1ef7271",
+    "lib/lrama/state/inadequacy_annotation.rb": "04851e032a62a783bf953d1c91eebd0fd7d61bdf1e35eab91d529e2835538d94",
+    "lib/lrama/state/item.rb": "d3ae9182c05c592c0e65c67fb19ae2941beca60a4053910529de351fca1542da",
+    "lib/lrama/state/reduce_reduce_conflict.rb": "90c013ce3a25b6ccbd5ea862b2f4c319060b97c54bb6dce8ca621f912bc24960",
+    "lib/lrama/state/resolved_conflict.rb": "ee65359b53eea096e0319707dd50333cb9b45539342eb0c5fdb90b0fd7eac7e7",
+    "lib/lrama/state/shift_reduce_conflict.rb": "38df20393433e6cd3e632d343f04f84c520c2be90ee961c848956a5620609a1e",
+    "lib/lrama/states.rb": "fac586394077c65b010f6f593595e94bd1e6f8dedb68ac4ff7cd876e4479e96e",
+    "lib/lrama/tracer.rb": "53a18ebfbc9d99f8de8a76c06629ff329d518fbc401fff8e7f094a0d9a46e4ce",
+    "lib/lrama/tracer/actions.rb": "25efafd477c6b1d91562aa9fcda788f570d2441102fbef6754d1a9aebea96f9f",
+    "lib/lrama/tracer/closure.rb": "c4206fb3eebdab0f691d1524cb0e4a72c3a4158b00eeacd594cf1a35f6e3710e",
+    "lib/lrama/tracer/duration.rb": "8f99bab6b7f6997f8b89e06f67435eefd201c268c4789d2d4de5fb659a346753",
+    "lib/lrama/tracer/only_explicit_rules.rb": "0fec3c8fc0668f165401bae941e532b300eb2468f0b0c562b6ad5c260ba307d6",
+    "lib/lrama/tracer/rules.rb": "59dd772933e379c6613883c509ac260bd0a0fd569209c58b433833c88fc2918a",
+    "lib/lrama/tracer/state.rb": "b1d5f15ee30c49371fe4f5637403c26620766588019c941cd6512e588319e3cc",
+    "lib/lrama/version.rb": "a6e290ee27a89b5fc2ba133cb3d075406d2d78e244f46dc5f730b5ee2f81ebdf",
+    "lib/lrama/warnings.rb": "7393146c9f2c41c736e0de27472d60c5af7775cd97c527c74ec457aaa296c86f",
+    "lib/lrama/warnings/conflicts.rb": "28557ebb47e79abb9bda171ac96925b9c6942acebdd20c58d2c4704bbf1a6569",
+    "lib/lrama/warnings/implicit_empty.rb": "1c0dec00d4956a65d7b5a2525454f484e76367ed413e8bd3a19c1b701c647beb",
+    "lib/lrama/warnings/mixed_references.rb": "66f33263f5d78c90ffb17f50b097c24810ad818e19974f9929394c5cefacc982",
+    "lib/lrama/warnings/name_conflicts.rb": "60cd42a98cb5b1550634372612313bf3012216f6a3ae8e07fa611bc1f28674b1",
+    "lib/lrama/warnings/redefined_rules.rb": "5fb35339f49ec21edee6e4037bfd2c3140cde0c8f40760419bd58a44eb0b7567",
+    "lib/lrama/warnings/required.rb": "aed8da50ef171a1bacab3c00e6bff0ba09d53779fda3a18d8c6c25f5538e5246",
+    "lib/lrama/warnings/token_redeclarations.rb": "536a827c330bd682bab90c40a347ab1daea7044daa3c82b4898218211e3be666",
+    "lib/lrama/warnings/useless_precedence.rb": "bfe78eb33301ce65b69f60a593d0a1992179d84a86c1f52af6ca289cadbda0a1",
+    "spec/ielr/differential_spec.rb": "33c1716882d527e534fdcf2decaba7d01e90a19c63f7d73564701ca811064e30",
+    "spec/ielr/grammar_spec.rb": "1c071a206580399e55bbaaf6022f6ede07440aeedeb2afe7a7ec6f4bb867f4a0",
+    "spec/lrama/command_spec.rb": "4b137c09812ff5d2b0f3ec83f8b741b28ae3970a3633c55a25e160f0e1bcdbee",
+    "spec/lrama/conflict_counts_spec.rb": "b3cd4ca3607aa4526b10655fd169dd8694766214c1ed4a27184d3453ead6a616",
+    "spec/lrama/context_spec.rb": "688d8955ad372da74b7b978c7ce961e8e220c8fedcdb6349444e582edf217282",
+    "spec/lrama/counterexamples_spec.rb": "9397ce49fd4701b62f0299689ec55945469d67606a14de66dc6ea483ed81e902",
+    "spec/lrama/grammar/code_spec.rb": "42bcadc57d6b1158fb1ed747b145fd8d13eb30d1d6cb2835b91648d58f56ce0b",
+    "spec/lrama/grammar/symbol_spec.rb": "55603ea595c4304b804c7ed715cc70d4d52c7a558866150366839fc044f4541e",
+    "spec/lrama/grammar/symbols/resolver_spec.rb": "f1b6558cca295bbaa41821cd1f502944f027b52fd578000acfc6997ce6aa9482",
+    "spec/lrama/integration_spec.rb": "e3ccf8999fb685f520aa0635b3cbe0cd5adbace6c73197546ff113e96bc5ef5a",
+    "spec/lrama/lexer/token/user_code_spec.rb": "ed8c50903d164a024960ccb30badfbb23ad7d64f25ce1f1ab0ddc6489a34192d",
+    "spec/lrama/lexer_spec.rb": "6df8b6c3dc16d8dc9bcfb2dbea4c9d982bfc2db731f9b758efc4f7d54f3e2a32",
+    "spec/lrama/parser_spec.rb": "473424ca6c36351fe5f0c91eb699f15e5c538c817dba64adc487a9e4212e6c67",
+    "spec/lrama/state_spec.rb": "885a812f9f9e28aa9e9dd888b3c9d4674a01c5cca7155500a442afaeefb17965",
+    "spec/lrama/states_spec.rb": "5abcb892f42a1e6c6fb0d645bfaf01d9f1935ba2ec4404fb4e200af96eeeddde",
+    "spec/lrama/warnings_spec.rb": "e23f80ebd356b131ee39c4ce7186a761034afbfb1a5ca4ef0274aca50650fd16"
+  },
+  "ledger_sha256": {
+    "declarations": "0c8c78e92fd4a2901abb8439a19d12ee0fcbbd68ab4028c72ea7a41fa37f285b",
+    "tests": "84e35f09aa57d166b47754f3e399ff1ca4fa8eb7cfd30eb13af5afd6cbee3375"
+  },
+  "declarations": [
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_ACCEPT",
+      "source_line": 33,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_ACCEPT"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_ASTER",
+      "source_line": 29,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_ASTER"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_EMPTY",
+      "source_line": 22,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_EMPTY"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_EOF",
+      "source_line": 23,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_EOF"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_ERROR",
+      "source_line": 24,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_ERROR"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_EXPR",
+      "source_line": 35,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_EXPR"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_LF",
+      "source_line": 26,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_LF"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_LPAREN",
+      "source_line": 30,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_LPAREN"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_NUM",
+      "source_line": 27,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_NUM"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_PLUS",
+      "source_line": 28,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_PLUS"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_PROGRAM",
+      "source_line": 34,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_PROGRAM"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_RPAREN",
+      "source_line": 31,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_RPAREN"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::SYM_UNDEF",
+      "source_line": 25,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYM_UNDEF"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYCHECK",
+      "source_line": 7,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYCHECK"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYDEFACT",
+      "source_line": 13,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYDEFACT"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYDEFGOTO",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYDEFGOTO"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYFINAL",
+      "source_line": 19,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYFINAL"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYLAST",
+      "source_line": 4,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYLAST"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYNTOKENS",
+      "source_line": 3,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYNTOKENS"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYPACT",
+      "source_line": 10,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYPACT"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYPACT_NINF",
+      "source_line": 9,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYPACT_NINF"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYPGOTO",
+      "source_line": 11,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYPGOTO"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYR1",
+      "source_line": 16,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYR1"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYR2",
+      "source_line": 17,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYR2"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYTABLE",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYTABLE"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::const::YYTABLE_NINF",
+      "source_line": 5,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "YYTABLE_NINF"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::debug_print",
+      "source_line": 218,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "debug_print"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::next_token",
+      "source_line": 264,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "next_token"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::parse",
+      "source_line": 41,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "parse"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::yycheck",
+      "source_line": 228,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yycheck"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::yydefact",
+      "source_line": 240,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yydefact"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::yydefgoto",
+      "source_line": 244,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yydefgoto"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::yypact",
+      "source_line": 232,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yypact"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::yypgoto",
+      "source_line": 236,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yypgoto"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::yyr1",
+      "source_line": 248,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yyr1"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::yyr2",
+      "source_line": 252,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yyr2"
+    },
+    {
+      "legacy_id": "doc/development/compressed_state_table/parser.rb::method::yytable",
+      "source_line": 224,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yytable"
+    },
+    {
+      "legacy_id": "lib/lrama/bitmap.rb::func::Bitmap.from_array",
+      "source_line": 10,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "from_array"
+    },
+    {
+      "legacy_id": "lib/lrama/bitmap.rb::func::any?",
+      "source_line": 38,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "any?"
+    },
+    {
+      "legacy_id": "lib/lrama/bitmap.rb::func::from_integer",
+      "source_line": 21,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "from_integer"
+    },
+    {
+      "legacy_id": "lib/lrama/bitmap.rb::func::to_array",
+      "source_line": 26,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_array"
+    },
+    {
+      "legacy_id": "lib/lrama/bitmap.rb::func::to_bool_array",
+      "source_line": 48,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_bool_array"
+    },
+    {
+      "legacy_id": "lib/lrama/bitmap.rb::module::Bitmap",
+      "source_line": 5,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Bitmap"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::const::LRAMA_LIB",
+      "source_line": 7,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "LRAMA_LIB"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::const::STDLIB_FILE_PATH",
+      "source_line": 8,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "STDLIB_FILE_PATH"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::Lrama.run",
+      "source_line": 20,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "run"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::build_grammar",
+      "source_line": 49,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "build_grammar"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::compute_status",
+      "source_line": 86,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_status"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::execute_command_workflow",
+      "source_line": 30,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "execute_command_workflow"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::format_error_message",
+      "source_line": 60,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "format_error_message"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::merge_stdlib",
+      "source_line": 66,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "merge_stdlib"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::prepare_grammar",
+      "source_line": 81,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "prepare_grammar"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::read_input",
+      "source_line": 43,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "read_input"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::render_diagram",
+      "source_line": 99,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "render_diagram"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::render_output",
+      "source_line": 107,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "render_output"
+    },
+    {
+      "legacy_id": "lib/lrama/command.rb::method::render_reports",
+      "source_line": 93,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "render_reports"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::Lrama.yytokentype",
+      "source_line": 27,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yytokentype"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::compute_packed_table",
+      "source_line": 397,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_packed_table"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::compute_tables",
+      "source_line": 179,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_tables"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::compute_yydefact",
+      "source_line": 208,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_yydefact"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::compute_yydefgoto",
+      "source_line": 287,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_yydefgoto"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::debug_sorted_actions",
+      "source_line": 367,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "debug_sorted_actions"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::nterm_number_to_sequence_number",
+      "source_line": 199,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "nterm_number_to_sequence_number"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::nterm_number_to_vector_number",
+      "source_line": 204,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "nterm_number_to_vector_number"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::rule_id_to_action_number",
+      "source_line": 193,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rule_id_to_action_number"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::sort_actions",
+      "source_line": 334,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "sort_actions"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::vectors_count",
+      "source_line": 187,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "vectors_count"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yycheck",
+      "source_line": 130,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yycheck"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yyfinal",
+      "source_line": 41,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yyfinal"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yymaxutok",
+      "source_line": 70,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yymaxutok"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yynnts",
+      "source_line": 55,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yynnts"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yynrules",
+      "source_line": 60,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yynrules"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yynstates",
+      "source_line": 65,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yynstates"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yyntokens",
+      "source_line": 50,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yyntokens"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yypact",
+      "source_line": 118,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yypact"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yypgoto",
+      "source_line": 122,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yypgoto"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yyr1",
+      "source_line": 143,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yyr1"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yyr2",
+      "source_line": 156,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yyr2"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yyrline",
+      "source_line": 101,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yyrline"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yystos",
+      "source_line": 134,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yystos"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yysymbol_kind_t",
+      "source_line": 34,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yysymbol_kind_t"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yytable",
+      "source_line": 126,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yytable"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yytname",
+      "source_line": 112,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yytname"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yytranslate",
+      "source_line": 77,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yytranslate"
+    },
+    {
+      "legacy_id": "lib/lrama/context.rb::method::yytranslate_inverted",
+      "source_line": 88,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yytranslate_inverted"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::Lrama.to_s",
+      "source_line": 50,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_s"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::compute",
+      "source_line": 56,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::find_shift_conflict_shortest_path",
+      "source_line": 208,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_shift_conflict_shortest_path"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::follow_l",
+      "source_line": 392,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "follow_l"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::get_state_item",
+      "source_line": 80,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "get_state_item"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::get_triple",
+      "source_line": 174,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "get_triple"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::increment_total_duration",
+      "source_line": 417,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "increment_total_duration"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::reachable_state_items",
+      "source_line": 304,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "reachable_state_items"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::reduce_reduce_examples",
+      "source_line": 195,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "reduce_reduce_examples"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::setup_productions",
+      "source_line": 138,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "setup_productions"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::setup_state_items",
+      "source_line": 90,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "setup_state_items"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::setup_transitions",
+      "source_line": 105,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "setup_transitions"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::shift_reduce_example",
+      "source_line": 180,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "shift_reduce_example"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::shortest_path",
+      "source_line": 327,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "shortest_path"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples.rb::method::with_timeout",
+      "source_line": 410,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "with_timeout"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/derivation.rb::method::Counterexamples.to_s",
+      "source_line": 22,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_s"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/derivation.rb::method::Lrama.render_strings_for_report",
+      "source_line": 28,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "render_strings_for_report"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/derivation.rb::method::_render_for_report",
+      "source_line": 42,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "_render_for_report"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/derivation.rb::method::render_for_report",
+      "source_line": 35,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "render_for_report"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/example.rb::method::Counterexamples.type",
+      "source_line": 38,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "type"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/example.rb::method::Lrama.path1_item",
+      "source_line": 43,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "path1_item"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/example.rb::method::_derivations",
+      "source_line": 65,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "_derivations"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/example.rb::method::derivations1",
+      "source_line": 53,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "derivations1"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/example.rb::method::derivations2",
+      "source_line": 58,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "derivations2"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/example.rb::method::find_derivation_for_symbol",
+      "source_line": 120,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_derivation_for_symbol"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/example.rb::method::path2_item",
+      "source_line": 48,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "path2_item"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/node.rb::func::Node.to_a",
+      "source_line": 12,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_a"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/node.rb::method::Lrama.initialize",
+      "source_line": 24,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "initialize"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/path.rb::method::Counterexamples.to_s",
+      "source_line": 21,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_s"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/state_item.rb::method::Counterexamples.type",
+      "source_line": 19,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "type"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/triple.rb::method::Counterexamples.state",
+      "source_line": 18,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "state"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/triple.rb::method::Lrama.item",
+      "source_line": 24,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "item"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/triple.rb::method::inspect",
+      "source_line": 35,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "inspect"
+    },
+    {
+      "legacy_id": "lib/lrama/counterexamples/triple.rb::method::state_item",
+      "source_line": 30,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "state_item"
+    },
+    {
+      "legacy_id": "lib/lrama/diagram.rb::method::Lrama.require_railroad_diagrams",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "require_railroad_diagrams"
+    },
+    {
+      "legacy_id": "lib/lrama/diagram.rb::method::default_style",
+      "source_line": 36,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "default_style"
+    },
+    {
+      "legacy_id": "lib/lrama/diagram.rb::method::initialize",
+      "source_line": 24,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "initialize"
+    },
+    {
+      "legacy_id": "lib/lrama/diagram.rb::method::linked_sections",
+      "source_line": 41,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "linked_sections"
+    },
+    {
+      "legacy_id": "lib/lrama/diagram.rb::method::template_dir",
+      "source_line": 58,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "template_dir"
+    },
+    {
+      "legacy_id": "lib/lrama/diagram.rb::method::template_file",
+      "source_line": 63,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "template_file"
+    },
+    {
+      "legacy_id": "lib/lrama/digraph.rb::method::Lrama.compute",
+      "source_line": 71,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute"
+    },
+    {
+      "legacy_id": "lib/lrama/digraph.rb::method::traverse",
+      "source_line": 83,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "traverse"
+    },
+    {
+      "legacy_id": "lib/lrama/erb.rb::method::Lrama.initialize",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "initialize"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::Lrama.evaluate_nodes",
+      "source_line": 148,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "evaluate_nodes"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::_evaluate_nodes",
+      "source_line": 354,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "_evaluate_nodes"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_accept_rule",
+      "source_line": 714,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_accept_rule"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_destructor",
+      "source_line": 163,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_destructor"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_error_token",
+      "source_line": 173,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_error_token"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_left",
+      "source_line": 188,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_left"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_nonassoc",
+      "source_line": 183,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_nonassoc"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_parameterized_rule",
+      "source_line": 233,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_parameterized_rule"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_percent_code",
+      "source_line": 158,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_percent_code"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_precedence",
+      "source_line": 198,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_precedence"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_printer",
+      "source_line": 168,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_printer"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_right",
+      "source_line": 193,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_right"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_rule_builder",
+      "source_line": 228,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_rule_builder"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::add_type",
+      "source_line": 178,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_type"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::append_special_symbols",
+      "source_line": 625,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "append_special_symbols"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::collect_symbols",
+      "source_line": 745,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "collect_symbols"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::compute_first_set",
+      "source_line": 582,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_first_set"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::compute_nullable",
+      "source_line": 532,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_nullable"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::create_rule_builder",
+      "source_line": 153,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "create_rule_builder"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::fill_default_precedence",
+      "source_line": 774,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "fill_default_precedence"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::fill_sym_to_rules",
+      "source_line": 799,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "fill_sym_to_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::fill_symbols",
+      "source_line": 789,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "fill_symbols"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::find_rules_by_symbol",
+      "source_line": 300,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_rules_by_symbol"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::find_rules_by_symbol!",
+      "source_line": 295,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_rules_by_symbol!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::ielr_defined?",
+      "source_line": 315,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "ielr_defined?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::normalize_rules",
+      "source_line": 699,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "normalize_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::parameterized_rules",
+      "source_line": 238,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "parameterized_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::prepare",
+      "source_line": 268,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "prepare"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::prepend_parameterized_rules",
+      "source_line": 243,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "prepend_parameterized_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::resolve_inline_rules",
+      "source_line": 656,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "resolve_inline_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::select_rules_by_s_value",
+      "source_line": 305,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "select_rules_by_s_value"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::set_lhs_and_rhs",
+      "source_line": 759,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "set_lhs_and_rhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::set_locations",
+      "source_line": 857,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "set_locations"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::set_precedence",
+      "source_line": 217,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "set_precedence"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::set_start_nterm",
+      "source_line": 203,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "set_start_nterm"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::set_union",
+      "source_line": 223,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "set_union"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::setup_rules",
+      "source_line": 618,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "setup_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::sort_precedence",
+      "source_line": 524,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "sort_precedence"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::unique_rule_s_values",
+      "source_line": 310,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "unique_rule_s_values"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::validate!",
+      "source_line": 287,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::validate_character_literals_in",
+      "source_line": 322,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_character_literals_in"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::validate_character_token!",
+      "source_line": 344,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_character_token!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::validate_duplicated_precedence!",
+      "source_line": 838,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_duplicated_precedence!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::validate_inline_rule!",
+      "source_line": 681,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_inline_rule!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::validate_inline_rules!",
+      "source_line": 671,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_inline_rules!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::validate_no_precedence_for_nterm!",
+      "source_line": 808,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_no_precedence_for_nterm!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::validate_rule_lhs_is_nterm!",
+      "source_line": 823,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_rule_lhs_is_nterm!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/binding.rb::method::Grammar.resolve_symbol",
+      "source_line": 17,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "resolve_symbol"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/binding.rb::method::build_param_to_arg",
+      "source_line": 78,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "build_param_to_arg"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/binding.rb::method::concatenated_args_str",
+      "source_line": 29,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "concatenated_args_str"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/binding.rb::method::create_instantiate_rule",
+      "source_line": 36,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "create_instantiate_rule"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/binding.rb::method::find_arg_for_param",
+      "source_line": 52,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_arg_for_param"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/binding.rb::method::format_args",
+      "source_line": 85,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "format_args"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/binding.rb::method::instantiate_rule_arg_names",
+      "source_line": 90,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "instantiate_rule_arg_names"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/binding.rb::method::resolve_args",
+      "source_line": 47,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "resolve_args"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/code.rb::method::Lrama.translated_code",
+      "source_line": 45,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "translated_code"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/code.rb::method::reference_to_c",
+      "source_line": 63,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "reference_to_c"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/code/destructor_code.rb::method::Code.reference_to_c",
+      "source_line": 31,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "reference_to_c"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/code/printer_code.rb::method::Code.reference_to_c",
+      "source_line": 31,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "reference_to_c"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/code/rule_action.rb::method::Code.reference_to_c",
+      "source_line": 54,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "reference_to_c"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/code/rule_action.rb::method::lhs",
+      "source_line": 112,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/code/rule_action.rb::method::position_in_rhs",
+      "source_line": 95,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "position_in_rhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/code/rule_action.rb::method::raise_tag_not_found_error",
+      "source_line": 122,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "raise_tag_not_found_error"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/code/rule_action.rb::method::rhs",
+      "source_line": 105,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/code/rule_action.rb::method::union_not_defined?",
+      "source_line": 117,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "union_not_defined?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/counter.rb::method::Grammar.increment",
+      "source_line": 20,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "increment"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/destructor.rb::method::Grammar.translated_code",
+      "source_line": 19,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "translated_code"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/error_token.rb::method::Grammar.translated_code",
+      "source_line": 19,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "translated_code"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/inline/resolver.rb::method::Inline.resolve",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "resolve"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/inline/resolver.rb::method::build_rule",
+      "source_line": 33,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "build_rule"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/inline/resolver.rb::method::replace_action",
+      "source_line": 72,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "replace_action"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/inline/resolver.rb::method::resolve_rhs",
+      "source_line": 54,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "resolve_rhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/after_pop_stack_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/after_reduce_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/after_shift_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/after_shift_error_token_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/base.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/before_reduce_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/code_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/define_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/destructor_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/epilogue_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/error_token_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/expect_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/initial_action_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/lex_param_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/locations_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/no_stdlib_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/nterm_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/param_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/parameterized_rule.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/parse_param_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/precedence_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/printer_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/prologue_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/require_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs.rb::module::Node",
+      "source_line": 12,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs.rb::module::RuleRhs",
+      "source_line": 13,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "RuleRhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/action.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/action.rb::module::RuleRhs",
+      "source_line": 7,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "RuleRhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/empty.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/empty.rb::module::RuleRhs",
+      "source_line": 7,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "RuleRhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb::module::RuleRhs",
+      "source_line": 7,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "RuleRhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/prec.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/prec.rb::module::RuleRhs",
+      "source_line": 7,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "RuleRhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/symbol.rb::method::RuleRhs.name",
+      "source_line": 20,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "name"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/symbol.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/rule_rhs/symbol.rb::module::RuleRhs",
+      "source_line": 7,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "RuleRhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/start_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/symbol.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/token.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/token_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/type_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/node/union_decl.rb::module::Node",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Node"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/resolver.rb::method::Grammar.find_rule",
+      "source_line": 23,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_rule"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/resolver.rb::method::Lrama.find_inline",
+      "source_line": 28,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_inline"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/resolver.rb::method::Parameterized.add_rule",
+      "source_line": 18,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_rule"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/resolver.rb::method::created_lhs",
+      "source_line": 33,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "created_lhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/resolver.rb::method::redefined_rules",
+      "source_line": 38,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "redefined_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/resolver.rb::method::reject_inline_rules",
+      "source_line": 57,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "reject_inline_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/resolver.rb::method::select_rules",
+      "source_line": 45,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "select_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/resolver.rb::method::select_rules_by_name",
+      "source_line": 62,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "select_rules_by_name"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/rhs.rb::method::Parameterized.resolve_action",
+      "source_line": 20,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "resolve_action"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/rule.rb::method::Grammar.inline?",
+      "source_line": 30,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "inline?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/parameterized/rule.rb::method::Parameterized.to_s",
+      "source_line": 25,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_s"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/precedence.rb::method::Lrama.mark_used_by_lalr",
+      "source_line": 34,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "mark_used_by_lalr"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/precedence.rb::method::mark_used_by_ielr",
+      "source_line": 40,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "mark_used_by_ielr"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/precedence.rb::method::used_by?",
+      "source_line": 46,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "used_by?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/precedence.rb::method::used_by_ielr?",
+      "source_line": 56,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "used_by_ielr?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/precedence.rb::method::used_by_lalr?",
+      "source_line": 51,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "used_by_lalr?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::Lrama.display_name",
+      "source_line": 67,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "display_name"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::as_comment",
+      "source_line": 95,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "as_comment"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::contains_at_reference?",
+      "source_line": 133,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "contains_at_reference?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::display_name_without_action",
+      "source_line": 74,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "display_name_without_action"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::empty_rule?",
+      "source_line": 111,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "empty_rule?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::initial_rule?",
+      "source_line": 121,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "initial_rule?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::precedence",
+      "source_line": 116,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "precedence"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::rhs_to_diagram",
+      "source_line": 142,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rhs_to_diagram"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::to_diagrams",
+      "source_line": 84,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_diagrams"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::translated_code",
+      "source_line": 126,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "translated_code"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule.rb::method::with_actions",
+      "source_line": 103,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "with_actions"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::Grammar.add_rhs",
+      "source_line": 60,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_rhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::build_rules",
+      "source_line": 125,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "build_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::complete_input",
+      "source_line": 74,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "complete_input"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::final_action",
+      "source_line": 112,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "final_action"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::freeze_rhs",
+      "source_line": 107,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "freeze_rhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::has_inline_rules?",
+      "source_line": 97,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "has_inline_rules?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::mark_rhs_node_referred",
+      "source_line": 300,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "mark_rhs_node_referred"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::numberize_references",
+      "source_line": 234,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "numberize_references"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::preprocess_references",
+      "source_line": 120,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "preprocess_references"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::process_rhs",
+      "source_line": 153,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "process_rhs"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::resolve_inline_rules",
+      "source_line": 219,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "resolve_inline_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::rhs_node_referred_by?",
+      "source_line": 286,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rhs_node_referred_by?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::rules",
+      "source_line": 92,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::setup_rules",
+      "source_line": 84,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "setup_rules"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::func::Symbol.from_token",
+      "source_line": 23,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "from_token"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::accept_symbol?",
+      "source_line": 127,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "accept_symbol?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::c_identifier?",
+      "source_line": 149,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "c_identifier?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::char?",
+      "source_line": 46,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "char?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::character?",
+      "source_line": 107,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "character?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::comment",
+      "source_line": 176,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "comment"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::display_name",
+      "source_line": 144,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "display_name"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::enum_name",
+      "source_line": 158,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "enum_name"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::eof_symbol?",
+      "source_line": 112,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "eof_symbol?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::error_symbol?",
+      "source_line": 117,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "error_symbol?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::ident?",
+      "source_line": 51,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "ident?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::midrule?",
+      "source_line": 132,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "midrule?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::name",
+      "source_line": 139,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "name"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::nterm?",
+      "source_line": 102,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "nterm?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::term?",
+      "source_line": 97,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "term?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::undef_symbol?",
+      "source_line": 122,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "undef_symbol?"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::Grammar.sort_by_number!",
+      "source_line": 50,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "sort_by_number!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::Lrama.add_term",
+      "source_line": 55,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_term"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::Symbols.symbols",
+      "source_line": 45,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "symbols"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::add_nterm",
+      "source_line": 116,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_nterm"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::fill_destructor",
+      "source_line": 221,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "fill_destructor"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::fill_error_token",
+      "source_line": 241,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "fill_error_token"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::fill_nterm_type",
+      "source_line": 195,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "fill_nterm_type"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::fill_nterms_number",
+      "source_line": 353,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "fill_nterms_number"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::fill_printer",
+      "source_line": 203,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "fill_printer"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::fill_symbol_number",
+      "source_line": 184,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "fill_symbol_number"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::fill_terms_number",
+      "source_line": 274,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "fill_terms_number"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::find_nterm_by_id!",
+      "source_line": 267,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_nterm_by_id!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_id",
+      "source_line": 153,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_symbol_by_id"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_id!",
+      "source_line": 160,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_symbol_by_id!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_number!",
+      "source_line": 174,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_symbol_by_number!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_s_value",
+      "source_line": 143,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_symbol_by_s_value"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_s_value!",
+      "source_line": 148,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_symbol_by_s_value!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::find_symbol_by_token_id",
+      "source_line": 169,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_symbol_by_token_id"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::find_term_by_s_value",
+      "source_line": 138,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_term_by_s_value"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::nterm_location",
+      "source_line": 133,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "nterm_location"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::used_numbers",
+      "source_line": 375,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "used_numbers"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::validate!",
+      "source_line": 259,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::validate_alias_name_uniqueness!",
+      "source_line": 397,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_alias_name_uniqueness!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbols/resolver.rb::method::validate_number_uniqueness!",
+      "source_line": 386,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_number_uniqueness!"
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/union.rb::method::Grammar.braces_less_code",
+      "source_line": 17,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "braces_less_code"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::const::IDENTIFIER_PATTERN",
+      "source_line": 66,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "IDENTIFIER_PATTERN"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::const::PERCENT_TOKENS",
+      "source_line": 32,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "PERCENT_TOKENS"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::const::PERCENT_TOKEN_PATTERN",
+      "source_line": 68,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "PERCENT_TOKEN_PATTERN"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::const::SYMBOLS",
+      "source_line": 31,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYMBOLS"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::const::SYMBOL_PATTERN",
+      "source_line": 67,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SYMBOL_PATTERN"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::const::TAG_PATTERN",
+      "source_line": 69,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "TAG_PATTERN"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::method::Lrama.next_token",
+      "source_line": 82,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "next_token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::method::column",
+      "source_line": 92,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "column"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::method::identifier_colon?",
+      "source_line": 222,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "identifier_colon?"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::method::lex_c_code",
+      "source_line": 155,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lex_c_code"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::method::lex_comment",
+      "source_line": 252,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lex_comment"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::method::lex_token",
+      "source_line": 106,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lex_token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::method::location",
+      "source_line": 97,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "location"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::method::newline",
+      "source_line": 267,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "newline"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::method::reset_first_position",
+      "source_line": 261,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "reset_first_position"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer.rb::method::skip_trivia",
+      "source_line": 239,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "skip_trivia"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/grammar_file.rb::method::Lexer.initialize",
+      "source_line": 18,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "initialize"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/grammar_file.rb::method::lines",
+      "source_line": 35,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lines"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::Lrama.partial_location",
+      "source_line": 33,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "partial_location"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::_text",
+      "source_line": 124,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "_text"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::carets_line",
+      "source_line": 92,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "carets_line"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::error_with_carets",
+      "source_line": 77,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "error_with_carets"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::formatted_first_lineno",
+      "source_line": 109,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "formatted_first_lineno"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::generate_error_message",
+      "source_line": 69,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "generate_error_message"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::highlight_marker",
+      "source_line": 103,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "highlight_marker"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::leading_whitespace",
+      "source_line": 97,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "leading_whitespace"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::line_number_padding",
+      "source_line": 114,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "line_number_padding"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::path",
+      "source_line": 87,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "path"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::text",
+      "source_line": 119,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "text"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/location.rb::method::to_s",
+      "source_line": 64,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_s"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token.rb::module::Token",
+      "source_line": 16,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/base.rb::method::Lrama.first_line",
+      "source_line": 34,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "first_line"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/base.rb::method::Token.to_s",
+      "source_line": 24,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_s"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/base.rb::method::first_column",
+      "source_line": 40,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "first_column"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/base.rb::method::invalid_ref",
+      "source_line": 56,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "invalid_ref"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/base.rb::method::last_column",
+      "source_line": 51,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "last_column"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/base.rb::method::last_line",
+      "source_line": 46,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "last_line"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/base.rb::method::validate",
+      "source_line": 62,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/base.rb::module::Token",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/char.rb::method::Token.validate_ascii_code_range",
+      "source_line": 16,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_ascii_code_range"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/char.rb::module::Token",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/empty.rb::module::Token",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/ident.rb::module::Token",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/int.rb::module::Token",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/str.rb::module::Token",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/tag.rb::module::Token",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/token.rb::module::Token",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Token"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/user_code.rb::method::Token._references",
+      "source_line": 20,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "_references"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/user_code.rb::method::scan_reference",
+      "source_line": 58,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "scan_reference"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/user_code.rb::method::skip_quoted_literal",
+      "source_line": 42,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "skip_quoted_literal"
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/token/user_code.rb::module::Token",
+      "source_line": 8,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Token"
+    },
+    {
+      "legacy_id": "lib/lrama/logger.rb::method::Lrama.line_break",
+      "source_line": 12,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "line_break"
+    },
+    {
+      "legacy_id": "lib/lrama/logger.rb::method::error",
+      "source_line": 27,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "error"
+    },
+    {
+      "legacy_id": "lib/lrama/logger.rb::method::trace",
+      "source_line": 17,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace"
+    },
+    {
+      "legacy_id": "lib/lrama/logger.rb::method::warn",
+      "source_line": 22,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "warn"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::const::ALIASED_REPORTS",
+      "source_line": 142,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "ALIASED_REPORTS"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::const::NOT_SUPPORTED_TRACES",
+      "source_line": 180,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "NOT_SUPPORTED_TRACES"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::const::SUPPORTED_TRACES",
+      "source_line": 184,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "SUPPORTED_TRACES"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::const::VALID_PROFILES",
+      "source_line": 207,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "VALID_PROFILES"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::const::VALID_REPORTS",
+      "source_line": 143,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "VALID_REPORTS"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::const::VALID_TRACES",
+      "source_line": 175,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "VALID_TRACES"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::method::Lrama.initialize",
+      "source_line": 21,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "initialize"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::method::aliased_report_option",
+      "source_line": 171,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "aliased_report_option"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::method::parse_by_option_parser",
+      "source_line": 66,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "parse_by_option_parser"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::method::validate_profile",
+      "source_line": 210,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_profile"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::method::validate_report",
+      "source_line": 146,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_report"
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::method::validate_trace",
+      "source_line": 187,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_trace"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::after_pop_stack_function",
+      "source_line": 213,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "after_pop_stack_function"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::after_reduce_function",
+      "source_line": 191,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "after_reduce_function"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::after_shift_error_token_function",
+      "source_line": 202,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "after_shift_error_token_function"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::after_shift_function",
+      "source_line": 169,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "after_shift_function"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::aux",
+      "source_line": 354,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "aux"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::b4_cpp_guard__b4_spec_mapped_header_file",
+      "source_line": 370,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "b4_cpp_guard__b4_spec_mapped_header_file"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::before_reduce_function",
+      "source_line": 180,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "before_reduce_function"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::eval_template",
+      "source_line": 397,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "eval_template"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::extract_param_name",
+      "source_line": 294,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "extract_param_name"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::header_template_file",
+      "source_line": 406,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "header_template_file"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::include_header_path",
+      "source_line": 389,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "include_header_path"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::int_array_to_string",
+      "source_line": 358,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "int_array_to_string"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::int_type_for",
+      "source_line": 110,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "int_type_for"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::lex_param",
+      "source_line": 272,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lex_param"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::lex_param_name",
+      "source_line": 302,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lex_param_name"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::omit_blanks",
+      "source_line": 263,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "omit_blanks"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::parse_param",
+      "source_line": 268,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "parse_param"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::parse_param_name",
+      "source_line": 298,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "parse_param_name"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::parse_param_use",
+      "source_line": 307,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "parse_param_use"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::partial_file",
+      "source_line": 410,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "partial_file"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::percent_code",
+      "source_line": 379,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "percent_code"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::render",
+      "source_line": 48,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "render"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::render_partial",
+      "source_line": 44,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "render_partial"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::replace_special_variables",
+      "source_line": 435,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "replace_special_variables"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::spec_mapped_header_file",
+      "source_line": 366,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "spec_mapped_header_file"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::string_array_to_string",
+      "source_line": 418,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "string_array_to_string"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::symbol_actions_for_destructor",
+      "source_line": 143,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "symbol_actions_for_destructor"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::symbol_actions_for_error_token",
+      "source_line": 224,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "symbol_actions_for_error_token"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::symbol_actions_for_printer",
+      "source_line": 128,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "symbol_actions_for_printer"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::symbol_enum",
+      "source_line": 80,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "symbol_enum"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::table_value_equals",
+      "source_line": 331,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "table_value_equals"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::template_basename",
+      "source_line": 350,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "template_basename"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::template_dir",
+      "source_line": 414,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "template_dir"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::template_file",
+      "source_line": 402,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "template_file"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::token_enums",
+      "source_line": 66,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "token_enums"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::user_actions",
+      "source_line": 240,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "user_actions"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::user_args",
+      "source_line": 286,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "user_args"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::user_formals",
+      "source_line": 277,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "user_formals"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::user_initial_action",
+      "source_line": 159,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "user_initial_action"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::yyerror_args",
+      "source_line": 340,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yyerror_args"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::yylex_formals",
+      "source_line": 319,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yylex_formals"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::yyrline",
+      "source_line": 101,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yyrline"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::yytname",
+      "source_line": 105,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yytname"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::yytranslate",
+      "source_line": 93,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yytranslate"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::yytranslate_inverted",
+      "source_line": 97,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "yytranslate_inverted"
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_none",
+      "source_line": 2401,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "_reduce_none"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter.rb::method::Lrama.report",
+      "source_line": 30,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/conflicts.rb::method::Reporter.report_conflicts",
+      "source_line": 15,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/grammar.rb::method::Reporter.report",
+      "source_line": 13,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/ielr.rb::method::Reporter.report",
+      "source_line": 13,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/ielr.rb::method::build_incoming_transitions",
+      "source_line": 41,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "build_incoming_transitions"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/ielr.rb::method::format_action",
+      "source_line": 129,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "format_action"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/ielr.rb::method::format_dominant_contribution",
+      "source_line": 121,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "format_dominant_contribution"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/ielr.rb::method::isocore_label",
+      "source_line": 142,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "isocore_label"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/ielr.rb::method::lalr_isocores_with_splits",
+      "source_line": 34,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lalr_isocores_with_splits"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/ielr.rb::method::report_dominant_contributions",
+      "source_line": 99,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_dominant_contributions"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/ielr.rb::method::report_incoming_transitions",
+      "source_line": 63,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_incoming_transitions"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/ielr.rb::method::report_isocore_set",
+      "source_line": 52,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_isocore_set"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/ielr.rb::method::report_item_lookahead_differences",
+      "source_line": 78,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_item_lookahead_differences"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/precedences.rb::method::Reporter.report_precedences",
+      "source_line": 15,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_precedences"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/profile/call_stack.rb::func::CallStack.report",
+      "source_line": 13,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/profile/call_stack.rb::func::require_stackprof",
+      "source_line": 35,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "require_stackprof"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/profile/call_stack.rb::module::CallStack",
+      "source_line": 7,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "CallStack"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/profile/call_stack.rb::module::Profile",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Profile"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/profile/memory.rb::func::Memory.report",
+      "source_line": 13,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/profile/memory.rb::func::require_memory_profiler",
+      "source_line": 34,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "require_memory_profiler"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/profile/memory.rb::module::Memory",
+      "source_line": 7,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Memory"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/profile/memory.rb::module::Profile",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Profile"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/rules.rb::method::Reporter.report",
+      "source_line": 13,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::Reporter.report",
+      "source_line": 17,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_conflict_resolutions",
+      "source_line": 215,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_conflict_resolutions"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_conflicts",
+      "source_line": 92,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_counterexamples",
+      "source_line": 226,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_counterexamples"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_direct_read_sets",
+      "source_line": 264,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_direct_read_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_follow_sets",
+      "source_line": 345,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_follow_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_includes_relation",
+      "source_line": 313,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_includes_relation"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_items",
+      "source_line": 62,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_items"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_look_ahead_sets",
+      "source_line": 362,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_look_ahead_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_lookback_relation",
+      "source_line": 329,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_lookback_relation"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_nonassoc_errors",
+      "source_line": 148,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_nonassoc_errors"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_nterm_transitions",
+      "source_line": 197,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_nterm_transitions"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_read_sets",
+      "source_line": 296,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_read_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_reads_relation",
+      "source_line": 280,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_reads_relation"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_reduces",
+      "source_line": 162,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_reduces"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_shifts",
+      "source_line": 133,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_shifts"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_split_states",
+      "source_line": 42,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_split_states"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_state_header",
+      "source_line": 57,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_state_header"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/states.rb::method::report_verbose_info",
+      "source_line": 253,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_verbose_info"
+    },
+    {
+      "legacy_id": "lib/lrama/reporter/terms.rb::method::Reporter.report",
+      "source_line": 13,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::annotate_manifestation",
+      "source_line": 432,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "annotate_manifestation"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::annotate_predecessor",
+      "source_line": 456,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "annotate_predecessor"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::append_annotation_list",
+      "source_line": 507,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "append_annotation_list"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::append_predecessor",
+      "source_line": 611,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "append_predecessor"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::clear_conflicts",
+      "source_line": 313,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "clear_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::collect_item_lookahead_dependencies",
+      "source_line": 564,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "collect_item_lookahead_dependencies"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::compute_transitions_and_reduces",
+      "source_line": 120,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_transitions_and_reduces"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::find_reduce_by_item!",
+      "source_line": 254,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "find_reduce_by_item!"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::goto_follow_set",
+      "source_line": 621,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "goto_follow_set"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::has_conflicts?",
+      "source_line": 272,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "has_conflicts?"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::inadequacy_list",
+      "source_line": 408,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "inadequacy_list"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::internal_dependencies",
+      "source_line": 634,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "internal_dependencies"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::is_compatible?",
+      "source_line": 367,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "is_compatible?"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::item_lookahead_set",
+      "source_line": 543,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "item_lookahead_set"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::item_origins",
+      "source_line": 678,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "item_origins"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::items_for_rule",
+      "source_line": 603,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "items_for_rule"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::kernel_indices",
+      "source_line": 328,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "kernel_indices"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::lhs_contributions",
+      "source_line": 524,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lhs_contributions"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::lookahead_set_filters",
+      "source_line": 388,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lookahead_set_filters"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::non_default_reduces",
+      "source_line": 113,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "non_default_reduces"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::nterm_transitions",
+      "source_line": 176,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "nterm_transitions"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::predecessor_dependencies",
+      "source_line": 664,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "predecessor_dependencies"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::predecessors_with_item",
+      "source_line": 592,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "predecessors_with_item"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::propagate_lookaheads",
+      "source_line": 340,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "propagate_lookaheads"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::rr_conflicts",
+      "source_line": 284,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rr_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::rr_conflicts_count",
+      "source_line": 297,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rr_conflicts_count"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::selected_term_transitions",
+      "source_line": 236,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "selected_term_transitions"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::set_items_to_state",
+      "source_line": 153,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "set_items_to_state"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::set_lane_items",
+      "source_line": 148,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "set_lane_items"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::set_look_ahead",
+      "source_line": 158,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "set_look_ahead"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::set_look_ahead_sources",
+      "source_line": 167,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "set_look_ahead_sources"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::split_state?",
+      "source_line": 323,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "split_state?"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::sr_conflicts",
+      "source_line": 277,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "sr_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::sr_conflicts_count",
+      "source_line": 291,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "sr_conflicts_count"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::successor_dependencies",
+      "source_line": 655,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "successor_dependencies"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::term_transitions",
+      "source_line": 181,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "term_transitions"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::transition",
+      "source_line": 245,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "transition"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::transitions",
+      "source_line": 186,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "transitions"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::transitions_by_symbol_number",
+      "source_line": 197,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "transitions_by_symbol_number"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::update_transition",
+      "source_line": 208,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "update_transition"
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::update_transitions_caches",
+      "source_line": 215,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "update_transitions_caches"
+    },
+    {
+      "legacy_id": "lib/lrama/state/action/reduce.rb::method::Action.rule",
+      "source_line": 35,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rule"
+    },
+    {
+      "legacy_id": "lib/lrama/state/action/reduce.rb::method::add_not_selected_symbol",
+      "source_line": 50,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "add_not_selected_symbol"
+    },
+    {
+      "legacy_id": "lib/lrama/state/action/reduce.rb::method::clear_conflicts",
+      "source_line": 64,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "clear_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/state/action/reduce.rb::method::selected_look_ahead",
+      "source_line": 55,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "selected_look_ahead"
+    },
+    {
+      "legacy_id": "lib/lrama/state/action/shift.rb::method::Action.clear_conflicts",
+      "source_line": 33,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "clear_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/state/inadequacy_annotation.rb::method::Lrama.dominant_contribution",
+      "source_line": 32,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "dominant_contribution"
+    },
+    {
+      "legacy_id": "lib/lrama/state/inadequacy_annotation.rb::method::State.contributed?",
+      "source_line": 25,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "contributed?"
+    },
+    {
+      "legacy_id": "lib/lrama/state/inadequacy_annotation.rb::method::actions_to_s",
+      "source_line": 112,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "actions_to_s"
+    },
+    {
+      "legacy_id": "lib/lrama/state/inadequacy_annotation.rb::method::contribution_matrix_to_s",
+      "source_line": 123,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "contribution_matrix_to_s"
+    },
+    {
+      "legacy_id": "lib/lrama/state/inadequacy_annotation.rb::method::resolve_conflict",
+      "source_line": 43,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "resolve_conflict"
+    },
+    {
+      "legacy_id": "lib/lrama/state/inadequacy_annotation.rb::method::to_s",
+      "source_line": 105,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_s"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::Lrama.empty_rule?",
+      "source_line": 36,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "empty_rule?"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::State.rule_id",
+      "source_line": 31,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rule_id"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::beginning_of_rule?",
+      "source_line": 66,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "beginning_of_rule?"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::display_name",
+      "source_line": 101,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "display_name"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::display_rest",
+      "source_line": 109,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "display_rest"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::end_of_rule?",
+      "source_line": 61,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "end_of_rule?"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::new_by_next_position",
+      "source_line": 76,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "new_by_next_position"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::next_next_sym",
+      "source_line": 51,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "next_next_sym"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::next_sym",
+      "source_line": 46,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "next_sym"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::number_of_rest_symbols",
+      "source_line": 41,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "number_of_rest_symbols"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::predecessor_item_of?",
+      "source_line": 115,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "predecessor_item_of?"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::previous_sym",
+      "source_line": 56,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "previous_sym"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::start_item?",
+      "source_line": 71,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "start_item?"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::symbols_after_dot",
+      "source_line": 86,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "symbols_after_dot"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::symbols_after_transition",
+      "source_line": 91,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "symbols_after_transition"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::symbols_before_dot",
+      "source_line": 81,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "symbols_before_dot"
+    },
+    {
+      "legacy_id": "lib/lrama/state/item.rb::method::to_s",
+      "source_line": 96,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "to_s"
+    },
+    {
+      "legacy_id": "lib/lrama/state/reduce_reduce_conflict.rb::method::State.type",
+      "source_line": 19,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "type"
+    },
+    {
+      "legacy_id": "lib/lrama/state/resolved_conflict.rb::method::Lrama.report_precedences_message",
+      "source_line": 36,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_precedences_message"
+    },
+    {
+      "legacy_id": "lib/lrama/state/resolved_conflict.rb::method::State.report_message",
+      "source_line": 31,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_message"
+    },
+    {
+      "legacy_id": "lib/lrama/state/resolved_conflict.rb::method::how_resolved",
+      "source_line": 43,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "how_resolved"
+    },
+    {
+      "legacy_id": "lib/lrama/state/shift_reduce_conflict.rb::method::State.type",
+      "source_line": 19,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "type"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::Lrama.compute",
+      "source_line": 116,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::bitmap_to_terms",
+      "source_line": 489,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "bitmap_to_terms"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::clear_conflicts",
+      "source_line": 635,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "clear_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::clear_look_ahead_sets",
+      "source_line": 867,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "clear_look_ahead_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_always_follows",
+      "source_line": 688,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_always_follows"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_conflicts",
+      "source_line": 496,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_default_reduction",
+      "source_line": 618,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_default_reduction"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_direct_read_sets",
+      "source_line": 380,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_direct_read_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_follow_kernel_items",
+      "source_line": 653,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_follow_kernel_items"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_follow_sets",
+      "source_line": 443,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_follow_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_goto_bitmaps",
+      "source_line": 678,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_goto_bitmaps"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_goto_follows",
+      "source_line": 720,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_goto_follows"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_goto_internal_or_predecessor_dependencies",
+      "source_line": 729,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_goto_internal_or_predecessor_dependencies"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_goto_internal_relation",
+      "source_line": 665,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_goto_internal_relation"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_goto_successor_or_internal_relation",
+      "source_line": 698,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_goto_successor_or_internal_relation"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_ielr",
+      "source_line": 129,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_ielr"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_inadequacy_annotations",
+      "source_line": 754,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_inadequacy_annotations"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_includes_and_lookback_relations",
+      "source_line": 413,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_includes_and_lookback_relations"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_la",
+      "source_line": 448,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_la"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_la_sources_for_conflicted_states",
+      "source_line": 202,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_la_sources_for_conflicted_states"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_look_ahead_sets",
+      "source_line": 370,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_look_ahead_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_lr0_states",
+      "source_line": 333,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_lr0_states"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_predecessors",
+      "source_line": 642,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_predecessors"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_read_sets",
+      "source_line": 408,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_read_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_reads_relation",
+      "source_line": 393,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_reads_relation"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_reduce_reduce_conflicts",
+      "source_line": 603,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_reduce_reduce_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_shift_reduce_conflicts",
+      "source_line": 502,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_shift_reduce_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_state",
+      "source_line": 795,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_state"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::compute_transition_bitmaps",
+      "source_line": 711,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "compute_transition_bitmaps"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::conflicts_within_threshold?",
+      "source_line": 844,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "conflicts_within_threshold?"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::create_state",
+      "source_line": 246,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "create_state"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::direct_read_sets",
+      "source_line": 158,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "direct_read_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::enqueue_state",
+      "source_line": 325,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "enqueue_state"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::follow_sets",
+      "source_line": 172,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "follow_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::la",
+      "source_line": 179,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "la"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::mark_precedences_used",
+      "source_line": 591,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "mark_precedences_used"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::merge_lookaheads",
+      "source_line": 783,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "merge_lookaheads"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::nterm_transitions",
+      "source_line": 365,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "nterm_transitions"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::read_sets",
+      "source_line": 165,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "read_sets"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::rr_conflicts_count",
+      "source_line": 193,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rr_conflicts_count"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::rr_conflicts_within_threshold?",
+      "source_line": 859,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "rr_conflicts_within_threshold?"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::setup_state",
+      "source_line": 293,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "setup_state"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::split_states",
+      "source_line": 744,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "split_states"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::sr_conflicts_count",
+      "source_line": 188,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "sr_conflicts_count"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::sr_conflicts_within_threshold?",
+      "source_line": 851,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "sr_conflicts_within_threshold?"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::states_count",
+      "source_line": 153,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "states_count"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::validate!",
+      "source_line": 198,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate!"
+    },
+    {
+      "legacy_id": "lib/lrama/states.rb::method::validate_conflicts_within_threshold!",
+      "source_line": 839,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "validate_conflicts_within_threshold!"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer.rb::method::Lrama.trace",
+      "source_line": 25,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer.rb::method::enable_duration",
+      "source_line": 47,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "enable_duration"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer.rb::method::trace_closure",
+      "source_line": 32,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace_closure"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer.rb::method::trace_state",
+      "source_line": 37,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace_state"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer.rb::method::trace_state_list_append",
+      "source_line": 42,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace_state_list_append"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer/actions.rb::method::Tracer.trace",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer/closure.rb::method::Tracer.trace",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer/duration.rb::func::Duration.enable",
+      "source_line": 15,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "enable"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer/duration.rb::func::Tracer.enabled?",
+      "source_line": 20,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "enabled?"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer/duration.rb::method::Lrama.report_duration",
+      "source_line": 25,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "report_duration"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer/duration.rb::module::Duration",
+      "source_line": 6,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "Duration"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer/only_explicit_rules.rb::method::Tracer.trace",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer/rules.rb::method::Tracer.trace",
+      "source_line": 15,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer/state.rb::method::Lrama.trace_list_append",
+      "source_line": 24,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace_list_append"
+    },
+    {
+      "legacy_id": "lib/lrama/tracer/state.rb::method::Tracer.trace",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "trace"
+    },
+    {
+      "legacy_id": "lib/lrama/version.rb::const::VERSION",
+      "source_line": 5,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "VERSION"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings.rb::method::Lrama.warn",
+      "source_line": 28,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "warn"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/conflicts.rb::method::Warnings.warn",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "warn"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/implicit_empty.rb::method::Warnings.warn",
+      "source_line": 18,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "warn"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/mixed_references.rb::method::Warnings.warn",
+      "source_line": 21,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "warn"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/mixed_references.rb::method::build_grouped_usage",
+      "source_line": 34,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "build_grouped_usage"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/mixed_references.rb::method::classify_references",
+      "source_line": 49,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "classify_references"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/mixed_references.rb::method::lhs_alias_reference?",
+      "source_line": 82,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "lhs_alias_reference?"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/mixed_references.rb::method::named_reference?",
+      "source_line": 68,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "named_reference?"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/mixed_references.rb::method::positional_reference?",
+      "source_line": 60,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "positional_reference?"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/mixed_references.rb::method::reference_type_supported?",
+      "source_line": 77,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "reference_type_supported?"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/mixed_references.rb::method::special_lhs_reference_lexeme?",
+      "source_line": 96,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "special_lhs_reference_lexeme?"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/name_conflicts.rb::method::Lrama.collect_symbol_names",
+      "source_line": 29,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "collect_symbol_names"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/name_conflicts.rb::method::Warnings.warn",
+      "source_line": 18,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "warn"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/name_conflicts.rb::method::check_conflicts",
+      "source_line": 54,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "check_conflicts"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/name_conflicts.rb::method::collect_nterm_names",
+      "source_line": 47,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "collect_nterm_names"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/name_conflicts.rb::method::collect_term_names",
+      "source_line": 39,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "collect_term_names"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/redefined_rules.rb::method::Warnings.warn",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "warn"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/required.rb::method::Warnings.warn",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "warn"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/token_redeclarations.rb::method::Warnings.warn",
+      "source_line": 13,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "warn"
+    },
+    {
+      "legacy_id": "lib/lrama/warnings/useless_precedence.rb::method::Warnings.warn",
+      "source_line": 14,
+      "rule": "same_file_kind_and_unique_leaf",
+      "lexical_name": "warn"
+    },
+    {
+      "legacy_id": "lib/lrama/erb.rb::func::ERB.render",
+      "source_line": 9,
+      "rule": "reviewed_enclosing_class",
+      "rationale": "The discovered name span is the explicit def self.render at line 9. The separate instance render at line 25 has no distinct native ID and remains unresolved."
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::func::OptionParser.parse",
+      "source_line": 16,
+      "rule": "reviewed_enclosing_class",
+      "rationale": "The discovered name span is the explicit def self.parse at line 16. The separate instance parse at line 29 has no distinct native ID and remains unresolved."
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::initialize",
+      "source_line": 77,
+      "rule": "reviewed_enclosing_class",
+      "rationale": "Native Symbol constructor (not nested Id); legacy notes explicitly describe Symbol::Id storage and native token/positional adapters. Id.initialize already has its own distinct ported legacy row."
+    },
+    {
+      "legacy_id": "lib/lrama/lexer/grammar_file.rb::method::Lrama.inspect",
+      "source_line": 24,
+      "rule": "reviewed_enclosing_class",
+      "rationale": "GrammarFile instance inspect prints path/text. Nested Text.inspect already has a distinct legacy row and target."
+    }
+  ],
+  "tests": [
+    {
+      "legacy_id": "spec/ielr/differential_spec.rb::test::detects a change in #{artifact}",
+      "source_line": 55,
+      "source_byte": 1953,
+      "rule": "unique_lexical_occurrence",
+      "description": "detects a change in #{artifact}",
+      "owner": "IELRDifferential",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/ielr/grammar_spec.rb::test::builds parser tables for seed #{seed}",
+      "source_line": 99,
+      "source_byte": 3352,
+      "rule": "unique_lexical_occurrence",
+      "description": "builds parser tables for seed #{seed}",
+      "owner": "IELRGrammar",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/ielr/grammar_spec.rb::test::exercises IELR state splitting with seed #{seed}",
+      "source_line": 40,
+      "source_byte": 1276,
+      "rule": "unique_lexical_occurrence",
+      "description": "exercises IELR state splitting with seed #{seed}",
+      "owner": "IELRGrammar",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/ielr/grammar_spec.rb::test::reproduces the saved grammar for seed #{seed}",
+      "source_line": 32,
+      "source_byte": 1005,
+      "rule": "unique_lexical_occurrence",
+      "description": "reproduces the saved grammar for seed #{seed}",
+      "owner": "IELRGrammar",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after discarding #{lr_type} reduction lookaheads",
+      "source_line": 142,
+      "source_byte": 5455,
+      "rule": "unique_lexical_occurrence",
+      "description": "honors %expect 0 after discarding #{lr_type} reduction lookaheads",
+      "owner": "Lrama::Command / #run",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after resolving a previously recorded #{lr_type} shift conflict",
+      "source_line": 131,
+      "source_byte": 4998,
+      "rule": "unique_lexical_occurrence",
+      "description": "honors %expect 0 after resolving a previously recorded #{lr_type} shift conflict",
+      "owner": "Lrama::Command / #run",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/conflict_counts_spec.rb::test::counts #{description} in #{lr_type}",
+      "source_line": 46,
+      "source_byte": 1555,
+      "rule": "unique_lexical_occurrence",
+      "description": "counts #{description} in #{lr_type}",
+      "owner": "Lrama::States / conflict counts",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/context_spec.rb::test::builds #{lr_type} tables for duplicate alternatives #{alternatives.inspect}",
+      "source_line": 265,
+      "source_byte": 12360,
+      "rule": "unique_lexical_occurrence",
+      "description": "builds #{lr_type} tables for duplicate alternatives #{alternatives.inspect}",
+      "owner": "Lrama::Context / compute_yydefact",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/context_spec.rb::test::omits #{lr_type} reductions already discarded by precedence",
+      "source_line": 219,
+      "source_byte": 10068,
+      "rule": "unique_lexical_occurrence",
+      "description": "omits #{lr_type} reductions already discarded by precedence",
+      "owner": "Lrama::Context / compute_yydefact",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/context_spec.rb::test::resolves #{lr_type} R/R conflicts by rule order with #{rules.lines.first.strip} first",
+      "source_line": 242,
+      "source_byte": 11361,
+      "rule": "unique_lexical_occurrence",
+      "description": "resolves #{lr_type} R/R conflicts by rule order with #{rules.lines.first.strip} first",
+      "owner": "Lrama::Context / compute_yydefact",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/counterexamples_spec.rb::test::finds both derivations for duplicate alternatives #{alternatives.inspect}",
+      "source_line": 10,
+      "source_byte": 243,
+      "rule": "unique_lexical_occurrence",
+      "description": "finds both derivations for duplicate alternatives #{alternatives.inspect}",
+      "owner": "Lrama::Counterexamples / #compute",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::preserves multibyte text when translating references with suffix #{suffix.inspect}",
+      "source_line": 251,
+      "source_byte": 8852,
+      "rule": "unique_lexical_occurrence",
+      "description": "preserves multibyte text when translating references with suffix #{suffix.inspect}",
+      "owner": "Lrama::Grammar::Code / Lrama::Grammar::Code::RuleAction / #translated_code",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::requires an explicit tag when a union is defined",
+      "source_line": 345,
+      "source_byte": 12915,
+      "rule": "unique_lexical_occurrence",
+      "description": "requires an explicit tag when a union is defined",
+      "owner": "Lrama::Grammar::Code / Lrama::Grammar::Code::RuleAction / #translated_code / $0 is used / with #{rhs} on the right-hand side",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::uses the default semantic value type",
+      "source_line": 361,
+      "source_byte": 13548,
+      "rule": "unique_lexical_occurrence",
+      "description": "uses the default semantic value type",
+      "owner": "Lrama::Grammar::Code / Lrama::Grammar::Code::RuleAction / #translated_code / $0 is used / with #{rhs} on the right-hand side / without a union",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::uses the explicit tag",
+      "source_line": 353,
+      "source_byte": 13264,
+      "rule": "unique_lexical_occurrence",
+      "description": "uses the explicit tag",
+      "owner": "Lrama::Grammar::Code / Lrama::Grammar::Code::RuleAction / #translated_code / $0 is used / with #{rhs} on the right-hand side / with an explicit tag",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/symbol_spec.rb::test::distinguishes hyphens and periods from underscores for term=#{term}",
+      "source_line": 67,
+      "source_byte": 2520,
+      "rule": "unique_lexical_occurrence",
+      "description": "distinguishes hyphens and periods from underscores for term=#{term}",
+      "owner": "Lrama::Grammar::Symbol / #enum_name / symbol name is not a C identifier",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::prefers symbol destructors over tag destructors with tag_first=#{tag_first}",
+      "source_line": 229,
+      "source_byte": 7797,
+      "rule": "unique_lexical_occurrence",
+      "description": "prefers symbol destructors over tag destructors with tag_first=#{tag_first}",
+      "owner": "Lrama::Grammar::Symbols::Resolver / #fill_destructor",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::rejects a duplicate token code without changing the original term with replace=#{replace}",
+      "source_line": 68,
+      "source_byte": 2107,
+      "rule": "unique_lexical_occurrence",
+      "description": "rejects a duplicate token code without changing the original term with replace=#{replace}",
+      "owner": "Lrama::Grammar::Symbols::Resolver / #add_term",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::does not create errors from discarded shifts in #{lr_type} parsers",
+      "source_line": 93,
+      "source_byte": 3220,
+      "rule": "unique_lexical_occurrence",
+      "description": "does not create errors from discarded shifts in #{lr_type} parsers",
+      "owner": "integration",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::honors discarded reduction lookaheads in #{lr_type} parsers",
+      "source_line": 107,
+      "source_byte": 3884,
+      "rule": "unique_lexical_occurrence",
+      "description": "honors discarded reduction lookaheads in #{lr_type} parsers",
+      "owner": "integration",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::prefers the earlier empty rule in #{lr_type} R/R conflicts",
+      "source_line": 121,
+      "source_byte": 4552,
+      "rule": "unique_lexical_occurrence",
+      "description": "prefers the earlier empty rule in #{lr_type} R/R conflicts",
+      "owner": "integration",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::preserves nonassociative errors after removing obsolete #{lr_type} S/R conflicts",
+      "source_line": 79,
+      "source_byte": 2532,
+      "rule": "unique_lexical_occurrence",
+      "description": "preserves nonassociative errors after removing obsolete #{lr_type} S/R conflicts",
+      "owner": "integration",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::returns",
+      "source_line": 264,
+      "source_byte": 9909,
+      "rule": "unique_lexical_occurrence",
+      "description": "returns ",
+      "owner": "integration / parameterized rules",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::returns 101 for",
+      "source_line": 429,
+      "source_byte": 13718,
+      "rule": "unique_lexical_occurrence",
+      "description": "returns 101 for '(1+)'",
+      "owner": "integration / error_recovery",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::returns 3 for",
+      "source_line": 252,
+      "source_byte": 9548,
+      "rule": "unique_lexical_occurrence",
+      "description": "returns 3 for '1 2 +",
+      "owner": "integration / named references",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::returns 4 for",
+      "source_line": 258,
+      "source_byte": 9765,
+      "rule": "unique_lexical_occurrence",
+      "description": "returns 4 for '1 2 +",
+      "owner": "integration / typed midrule actions",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::returns 6 for",
+      "source_line": 228,
+      "source_byte": 8914,
+      "rule": "unique_lexical_occurrence",
+      "description": "returns 6 for '1 + 2 + 3'",
+      "owner": "integration / parser without %union (YYSTYPE defaults to int)",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer/token/user_code_spec.rb::test::ignores references in a continued line comment with #{newline.inspect}",
+      "source_line": 66,
+      "source_byte": 4493,
+      "rule": "unique_lexical_occurrence",
+      "description": "ignores references in a continued line comment with #{newline.inspect}",
+      "owner": "Lrama::Lexer::Token::UserCode / #references",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::finds the action terminator after #{code.inspect}",
+      "source_line": 589,
+      "source_byte": 36447,
+      "rule": "unique_lexical_occurrence",
+      "description": "finds the action terminator after #{code.inspect}",
+      "owner": "Lrama::Lexer",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::lexes a single-line prologue containing #{code.inspect}",
+      "source_line": 561,
+      "source_byte": 35264,
+      "rule": "unique_lexical_occurrence",
+      "description": "lexes a single-line prologue containing #{code.inspect}",
+      "owner": "Lrama::Lexer",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::lexes an action containing an escaped C string in #{code.inspect}",
+      "source_line": 642,
+      "source_byte": 38754,
+      "rule": "unique_lexical_occurrence",
+      "description": "lexes an action containing an escaped C string in #{code.inspect}",
+      "owner": "Lrama::Lexer",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::lexes the escaped character literal #{literal.inspect}",
+      "source_line": 540,
+      "source_byte": 34369,
+      "rule": "unique_lexical_occurrence",
+      "description": "lexes the escaped character literal #{literal.inspect}",
+      "owner": "Lrama::Lexer",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::lexes the escaped string alias #{literal.inspect}",
+      "source_line": 662,
+      "source_byte": 39710,
+      "rule": "unique_lexical_occurrence",
+      "description": "lexes the escaped string alias #{literal.inspect}",
+      "owner": "Lrama::Lexer",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::preserves C operators and comments in #{code.inspect}",
+      "source_line": 745,
+      "source_byte": 42717,
+      "rule": "unique_lexical_occurrence",
+      "description": "preserves C operators and comments in #{code.inspect}",
+      "owner": "Lrama::Lexer",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::rejects #{directive} instead of matching a directive prefix",
+      "source_line": 59,
+      "source_byte": 2212,
+      "rule": "unique_lexical_occurrence",
+      "description": "rejects #{directive} instead of matching a directive prefix",
+      "owner": "Lrama::Lexer / #next_token / directives",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::rejects an unterminated C comment #{code.inspect} before #{end_symbol.inspect}",
+      "source_line": 719,
+      "source_byte": 42026,
+      "rule": "unique_lexical_occurrence",
+      "description": "rejects an unterminated C comment #{code.inspect} before #{end_symbol.inspect}",
+      "owner": "Lrama::Lexer",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::accepts equivalent character spellings with #{declaration.inspect}",
+      "source_line": 195,
+      "source_byte": 6077,
+      "rule": "unique_lexical_occurrence",
+      "description": "accepts equivalent character spellings with #{declaration.inspect}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::allows one %prec per alternative and resets the state between rules",
+      "source_line": 4261,
+      "source_byte": 172469,
+      "rule": "unique_lexical_occurrence",
+      "description": "allows one %prec per alternative and resets the state between rules",
+      "owner": "Lrama::Parser / #parse / %prec in rule definitions / with #{directive}",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::assigns character code #{code} to #{literal.inspect}",
+      "source_line": 159,
+      "source_byte": 4607,
+      "rule": "unique_lexical_occurrence",
+      "description": "assigns character code #{code} to #{literal.inspect}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::assigns unused token codes like Bison for #{declarations.inspect}",
+      "source_line": 5092,
+      "source_byte": 200316,
+      "rule": "unique_lexical_occurrence",
+      "description": "assigns unused token codes like Bison for #{declarations.inspect}",
+      "owner": "Lrama::Parser / #fill_symbol_number",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::attaches an additional literal to a later named token: #{declaration.inspect}",
+      "source_line": 999,
+      "source_byte": 40618,
+      "rule": "unique_lexical_occurrence",
+      "description": "attaches an additional literal to a later named token: #{declaration.inspect}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands suffixes in every argument position and in rule definitions",
+      "source_line": 1240,
+      "source_byte": 50403,
+      "rule": "unique_lexical_occurrence",
+      "description": "expands suffixes in every argument position and in rule definitions",
+      "owner": "Lrama::Parser / #parse / when parameterized rules / when parameterized arguments have suffixes / with #{suffix}",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::preserves each suffixed argument",
+      "source_line": 1249,
+      "source_byte": 50867,
+      "rule": "unique_lexical_occurrence",
+      "description": "preserves each suffixed argument's source range",
+      "owner": "Lrama::Parser / #parse / when parameterized rules / when parameterized arguments have suffixes / with #{suffix}",
+      "description_kind": "literal"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::preserves metadata when repeating a numbered token: #{declaration.inspect}",
+      "source_line": 933,
+      "source_byte": 38064,
+      "rule": "unique_lexical_occurrence",
+      "description": "preserves metadata when repeating a numbered token: #{declaration.inspect}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::preserves the EOF symbol when naming token zero#{alias_name}",
+      "source_line": 987,
+      "source_byte": 40123,
+      "rule": "unique_lexical_occurrence",
+      "description": "preserves the EOF symbol when naming token zero#{alias_name}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::preserves token metadata across declarations: #{declarations.inspect}",
+      "source_line": 895,
+      "source_byte": 36524,
+      "rule": "unique_lexical_occurrence",
+      "description": "preserves token metadata across declarations: #{declarations.inspect}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects #{description}",
+      "source_line": 4859,
+      "source_byte": 193732,
+      "rule": "unique_lexical_occurrence",
+      "description": "rejects #{description}",
+      "owner": "Lrama::Parser / #parse / error messages / when the grammar has no rules",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects a duplicate token code when the rule uses #{rhs.inspect}",
+      "source_line": 962,
+      "source_byte": 39094,
+      "rule": "unique_lexical_occurrence",
+      "description": "rejects a duplicate token code when the rule uses #{rhs.inspect}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects a redeclared token type: #{declarations.inspect}",
+      "source_line": 924,
+      "source_byte": 37624,
+      "rule": "unique_lexical_occurrence",
+      "description": "rejects a redeclared token type: #{declarations.inspect}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects an explicit token code that conflicts with #{literal.inspect}",
+      "source_line": 179,
+      "source_byte": 5364,
+      "rule": "unique_lexical_occurrence",
+      "description": "rejects an explicit token code that conflicts with #{literal.inspect}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects an out-of-range character code in #{literal.inspect}",
+      "source_line": 238,
+      "source_byte": 7820,
+      "rule": "unique_lexical_occurrence",
+      "description": "rejects an out-of-range character code in #{literal.inspect}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects assigning an occupied code to an existing token: #{declaration}",
+      "source_line": 971,
+      "source_byte": 39456,
+      "rule": "unique_lexical_occurrence",
+      "description": "rejects assigning an occupied code to an existing token: #{declaration}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects conflicting character token codes with #{declarations.inspect}",
+      "source_line": 187,
+      "source_byte": 5740,
+      "rule": "unique_lexical_occurrence",
+      "description": "rejects conflicting character token codes with #{declarations.inspect}",
+      "owner": "Lrama::Parser / #parse",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/state_spec.rb::test::keeps unconditional, empty and conditional contributions distinct with reverse order #{reverse}",
+      "source_line": 687,
+      "source_byte": 29800,
+      "rule": "unique_lexical_occurrence",
+      "description": "keeps unconditional, empty and conditional contributions distinct with reverse order #{reverse}",
+      "owner": "Lrama::State / #append_annotation_list",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::reports #{shared_token ?",
+      "source_line": 1493,
+      "source_byte": 38927,
+      "rule": "unique_lexical_occurrence",
+      "description": "reports #{shared_token ? 'only the remaining' : 'no'} #{lr_type} R/R conflict after precedence resolution",
+      "owner": "Lrama::States / #compute_conflicts",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::reports only remaining #{lr_type} S/R conflicts after #{description}",
+      "source_line": 1434,
+      "source_byte": 35989,
+      "rule": "unique_lexical_occurrence",
+      "description": "reports only remaining #{lr_type} S/R conflicts after #{description}",
+      "owner": "Lrama::States / #compute_conflicts",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::repropagates changed and new annotations to every predecessor when contributions become #{contributions.inspect}",
+      "source_line": 2320,
+      "source_byte": 57782,
+      "rule": "unique_lexical_occurrence",
+      "description": "repropagates changed and new annotations to every predecessor when contributions become #{contributions.inspect}",
+      "owner": "Lrama::States / #compute_inadequacy_annotations",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::reuses lookahead sets without changing transitions or tables for #{description} when no states split",
+      "source_line": 2529,
+      "source_byte": 67166,
+      "rule": "unique_lexical_occurrence",
+      "description": "reuses lookahead sets without changing transitions or tables for #{description} when no states split",
+      "owner": "Lrama::States / #compute_ielr",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::splits nested reductions with the shared tail #{rhs} without conflicts",
+      "source_line": 238,
+      "source_byte": 9851,
+      "rule": "unique_lexical_occurrence",
+      "description": "splits nested reductions with the shared tail #{rhs} without conflicts",
+      "owner": "Lrama::States / IELR lookaheads through nested rules",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::splits reductions with the shared RHS #{rhs} without conflicts",
+      "source_line": 201,
+      "source_byte": 8221,
+      "rule": "unique_lexical_occurrence",
+      "description": "splits reductions with the shared RHS #{rhs} without conflicts",
+      "owner": "Lrama::States / IELR lookaheads from multiple predecessors",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::stops comparing discarded shifts after #{description} in #{lr_type}",
+      "source_line": 1466,
+      "source_byte": 37592,
+      "rule": "unique_lexical_occurrence",
+      "description": "stops comparing discarded shifts after #{description} in #{lr_type}",
+      "owner": "Lrama::States / #compute_conflicts",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::unions every predecessor",
+      "source_line": 180,
+      "source_byte": 7219,
+      "rule": "unique_lexical_occurrence",
+      "description": "unions every predecessor's goto follows with reverse order #{reverse}",
+      "owner": "Lrama::States / IELR lookaheads from multiple predecessors",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/warnings_spec.rb::test::reports token redeclarations with warnings=#{warnings}: #{declarations.inspect}",
+      "source_line": 12,
+      "source_byte": 557,
+      "rule": "unique_lexical_occurrence",
+      "description": "reports token redeclarations with warnings=#{warnings}: #{declarations.inspect}",
+      "owner": "Lrama::Warnings / #warn",
+      "description_kind": "interpolated"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::test_parser",
+      "source_line": 28,
+      "rule": "legacy_test_helper_to_method",
+      "rationale": "The legacy regex classifies every def test_* as a test. Source line 28 is IntegrationHelper.test_parser, a helper method, not an RSpec example. Preserve its missing decision under the real method ID."
+    }
+  ],
+  "notes": [
+    "These are identity mappings, never new parity completions.",
+    "Method leaf matches were independently checked against Ruby Ripper lexical definitions and native name spans.",
+    "Generated eval-string definitions, missing setters, class/instance identity collisions and ambiguous test descriptions are not fabricated or reassigned."
+  ],
+  "automatic_rejections": [
+    [
+      "lib/lrama/diagram.rb::method::render",
+      "native identity already belongs to another declaration",
+      "lib/lrama/diagram.rb::method::Diagram.render"
+    ],
+    [
+      "lib/lrama/erb.rb::func::ERB.render",
+      "Ruby AST has multiple or absent same-name lexical definitions",
+      [
+        {
+          "name": "render",
+          "line": 9,
+          "column": 13
+        },
+        {
+          "name": "render",
+          "line": 25,
+          "column": 8
+        }
+      ]
+    ],
+    [
+      "lib/lrama/erb.rb::method::render",
+      "Ruby AST has multiple or absent same-name lexical definitions",
+      [
+        {
+          "name": "render",
+          "line": 9,
+          "column": 13
+        },
+        {
+          "name": "render",
+          "line": 25,
+          "column": 8
+        }
+      ]
+    ],
+    [
+      "lib/lrama/option_parser.rb::func::OptionParser.parse",
+      "Ruby AST has multiple or absent same-name lexical definitions",
+      [
+        {
+          "name": "parse",
+          "line": 16,
+          "column": 13
+        },
+        {
+          "name": "parse",
+          "line": 29,
+          "column": 8
+        }
+      ]
+    ],
+    [
+      "lib/lrama/option_parser.rb::method::parse",
+      "Ruby AST has multiple or absent same-name lexical definitions",
+      [
+        {
+          "name": "parse",
+          "line": 16,
+          "column": 13
+        },
+        {
+          "name": "parse",
+          "line": 29,
+          "column": 8
+        }
+      ]
+    ],
+    [
+      "lib/lrama/output.rb::func::Lrama.erb",
+      "Ruby AST has multiple or absent same-name lexical definitions",
+      [
+        {
+          "name": "erb",
+          "line": 35,
+          "column": 15
+        },
+        {
+          "name": "erb",
+          "line": 39,
+          "column": 15
+        }
+      ]
+    ],
+    [
+      "lib/lrama/output.rb::func::erb",
+      "Ruby AST has multiple or absent same-name lexical definitions",
+      [
+        {
+          "name": "erb",
+          "line": 35,
+          "column": 15
+        },
+        {
+          "name": "erb",
+          "line": 39,
+          "column": 15
+        }
+      ]
+    ]
+  ]
+}

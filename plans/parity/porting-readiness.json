@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-17T07:06:34Z",
+  "checked_at": "2026-12-17T16:42:10Z",
   "source_revision": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
   "binary_sha256": "c389e8b0211be6d3edb78384ed76c73a8967a94d4715df18562aaa166f529ef6",
   "capabilities": {
@@ -67,55 +67,78 @@
       "rspec_dynamic_group": 3
     }
   },
+  "identity_review": {
+    "verified": true,
+    "mappings": {
+      "declarations": 644,
+      "tests": 64
+    },
+    "source_revision": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+    "reviewed_tests": {
+      "original_rows": 453,
+      "occurrence_rows": 595,
+      "decisions_preserved": true
+    }
+  },
   "imports": {
     "declarations": {
       "legacy_rows": 1294,
-      "matched": 496,
-      "updated": 496,
+      "matched": 1140,
+      "updated": 1140,
       "migration_complete": false,
       "unmatched_by_status": {
-        "missing": 512,
-        "intentional_divergence": 12,
-        "partial": 119,
-        "ported": 155
+        "missing": 150,
+        "partial": 3,
+        "ported": 1
       },
       "untransferred_by_status": {
-        "missing": 512,
-        "intentional_divergence": 12,
-        "partial": 119,
-        "ported": 155
+        "missing": 150,
+        "partial": 3,
+        "ported": 1
       },
-      "unmatched": 798,
+      "unmatched": 154,
       "unmatched_outside_scope": 0,
-      "unmatched_id_drift": 798,
+      "unmatched_id_drift": 154,
       "conflicts": 0,
       "invalid_rows": 0,
       "invalid_status": 0,
       "unused_mappings": 0,
       "ledger_sha256": "0c8c78e92fd4a2901abb8439a19d12ee0fcbbd68ab4028c72ea7a41fa37f285b",
-      "existing_output_preserved": true
+      "existing_output_preserved": true,
+      "import_map_sha256": "3448f2e4011cd0c1628d4fcc096f077269a2df29e4c774baacf772f70488d03c"
     },
     "tests": {
       "legacy_rows": 453,
-      "matched": 334,
-      "updated": 334,
+      "matched": 398,
+      "updated": 398,
       "migration_complete": false,
       "unmatched_by_status": {
-        "missing": 119
+        "missing": 55
       },
       "untransferred_by_status": {
-        "missing": 119
+        "missing": 55
       },
-      "unmatched": 119,
+      "unmatched": 55,
       "unmatched_outside_scope": 0,
-      "unmatched_id_drift": 119,
+      "unmatched_id_drift": 55,
       "conflicts": 0,
       "invalid_rows": 0,
       "invalid_status": 0,
       "unused_mappings": 0,
       "ledger_sha256": "84e35f09aa57d166b47754f3e399ff1ca4fa8eb7cfd30eb13af5afd6cbee3375",
-      "existing_output_preserved": true
+      "existing_output_preserved": true,
+      "import_map_sha256": "73d5f22dfb5ae74724675143c07ad6e646bdebfb1b288b7f001288bdde47e259"
     }
+  },
+  "reviewed_tests_import": {
+    "legacy_rows": 595,
+    "matched": 595,
+    "updated": 595,
+    "migration_complete": true,
+    "untransferred_by_status": {},
+    "original_decisions": 453,
+    "working_copy_sha256": "c987dae496e3ddb199f9b4a699608dc3226e67d4453cdbf4ef1fd391a1d9466a",
+    "existing_output_preserved": true
   },
   "sqlite": {
     "seed": "fresh_baseline_without_legacy_decisions",
@@ -137,14 +160,22 @@
     "source_entities": 1800,
     "target_entities": 1422
   },
+  "provider_probe": {
+    "fixture": "spec/fixtures/porting_inventory/coverage.rb",
+    "ruby_lexical_method_definitions": 5,
+    "native_method_rows": 2,
+    "native_ids": [
+      "coverage.rb::method::Example.call",
+      "coverage.rb::method::Example.render"
+    ]
+  },
   "adversarial": {
     "omission_rejected": true,
     "omitted_id": "doc/development/compressed_state_table/parser.rb::constant::Parser::SYM_ACCEPT"
   },
   "authoritative_ledgers_unchanged": true,
   "blockers": [
-    "declarations_import_incomplete",
-    "tests_import_incomplete"
+    "declarations_import_incomplete"
   ],
   "ready_for_migration_review": false
 }

@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "checked_at": "2026-12-17T07:06:34Z",
+  "source_revision": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "binary_sha256": "c389e8b0211be6d3edb78384ed76c73a8967a94d4715df18562aaa166f529ef6",
+  "capabilities": {
+    "protocol_version": 1,
+    "capability": "porting.cli-v1",
+    "commands": [
+      "audit",
+      "baseline",
+      "check",
+      "complete",
+      "discover",
+      "export",
+      "import",
+      "initialize",
+      "inventory",
+      "migrate",
+      "plan",
+      "reconcile",
+      "refresh",
+      "typed",
+      "update",
+      "vendor-diff",
+      "vendor-report",
+      "verify",
+      "worklist"
+    ],
+    "native_discovery": true,
+    "typed_extraction": true,
+    "process_backend": true,
+    "process_verification": true,
+    "sqlite": true,
+    "typed_reconcile": true
+  },
+  "strict_import_options": [
+    "--import-map",
+    "--report",
+    "--require-complete",
+    "--dry-run"
+  ],
+  "full_scope": {
+    "rows": 1800,
+    "kinds": {
+      "constant": 56,
+      "method": 691,
+      "namespace": 195,
+      "test": 604,
+      "type": 254
+    },
+    "warnings": [
+      "declaration discovery is complete; 16 test-provider report(s) failed"
+    ]
+  },
+  "binary_release": "v0.1.3",
+  "source_inventory": {
+    "parser_mode": "tree-sitter",
+    "test_inventory": "source_occurrences",
+    "runtime_test_coverage_complete": false,
+    "provider_reports": 182,
+    "partial_reports": 16,
+    "diagnostics": {
+      "rspec_anonymous_example": 10,
+      "rspec_dynamic_context": 60,
+      "rspec_dynamic_description": 54,
+      "rspec_dynamic_group": 3
+    }
+  },
+  "imports": {
+    "declarations": {
+      "legacy_rows": 1294,
+      "matched": 496,
+      "updated": 496,
+      "migration_complete": false,
+      "unmatched_by_status": {
+        "missing": 512,
+        "intentional_divergence": 12,
+        "partial": 119,
+        "ported": 155
+      },
+      "untransferred_by_status": {
+        "missing": 512,
+        "intentional_divergence": 12,
+        "partial": 119,
+        "ported": 155
+      },
+      "unmatched": 798,
+      "unmatched_outside_scope": 0,
+      "unmatched_id_drift": 798,
+      "conflicts": 0,
+      "invalid_rows": 0,
+      "invalid_status": 0,
+      "unused_mappings": 0,
+      "ledger_sha256": "0c8c78e92fd4a2901abb8439a19d12ee0fcbbd68ab4028c72ea7a41fa37f285b",
+      "existing_output_preserved": true
+    },
+    "tests": {
+      "legacy_rows": 453,
+      "matched": 334,
+      "updated": 334,
+      "migration_complete": false,
+      "unmatched_by_status": {
+        "missing": 119
+      },
+      "untransferred_by_status": {
+        "missing": 119
+      },
+      "unmatched": 119,
+      "unmatched_outside_scope": 0,
+      "unmatched_id_drift": 119,
+      "conflicts": 0,
+      "invalid_rows": 0,
+      "invalid_status": 0,
+      "unused_mappings": 0,
+      "ledger_sha256": "84e35f09aa57d166b47754f3e399ff1ca4fa8eb7cfd30eb13af5afd6cbee3375",
+      "existing_output_preserved": true
+    }
+  },
+  "sqlite": {
+    "seed": "fresh_baseline_without_legacy_decisions",
+    "audit_rows": 1800,
+    "export_preserves_rows": true
+  },
+  "reconciliation": {
+    "status": "partial",
+    "source_mode": "discovery_only",
+    "ruby_callable_surfaces_available": false,
+    "mappings": {
+      "ambiguous": 136,
+      "matched": 229,
+      "unmapped_source": 1435
+    },
+    "diagnostics": {
+      "missing_signature": 691
+    },
+    "source_entities": 1800,
+    "target_entities": 1422
+  },
+  "adversarial": {
+    "omission_rejected": true,
+    "omitted_id": "doc/development/compressed_state_table/parser.rb::constant::Parser::SYM_ACCEPT"
+  },
+  "authoritative_ledgers_unchanged": true,
+  "blockers": [
+    "declarations_import_incomplete",
+    "tests_import_incomplete"
+  ],
+  "ready_for_migration_review": false
+}

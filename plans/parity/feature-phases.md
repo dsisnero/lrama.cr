@@ -113,8 +113,9 @@ intentional textual/native boundaries and aggregate reporter claims are accurate
 
 ## Phase 4 — Parity tooling and evidence signoff (active; separate migration)
 
-2026-12-17: [v0.1.3 full-scope retry and strict import review](porting-adoption.md).
-This checkpoint leaves the phase open; regex remains authoritative.
+2026-12-17: [reviewed identity maps, complete test copy and declaration gaps](porting-migration-review.md).
+This checkpoint leaves the phase open; regex remains authoritative until remaining
+declaration coverage and evidence/verification adoption are complete.
 
 **Outcome:** reliable discovery/reconciliation can support reviewed parity claims
 without treating native regression success or empty discovery output as parity.

@@ -217,15 +217,23 @@ installed mise Ruby. Scratch output stays under `temp/analysis-reports/` and
 ## Porting migration readiness
 
 `PORTING_BIN=/path/to/verified/porting make porting-readiness` requires the new
-strict-import options and probes the full Ruby scope without replacing the live
-ledgers. It retains lexical RSpec/runtime-provider diagnostics, runs strict dry-run
-imports of both original declaration and test inputs, checks fresh-baseline SQLite
-audit/export, reconciles full Ruby discovery with Crystal typed declarations and
-rejects an omitted real constant. Ruby callable signatures remain unavailable by
-the supported discovery-only contract. An incomplete import exits 1 and preserves
-existing manifest bytes and authoritative ledger hashes.
+strict-import options and probes full Ruby scope without replacing live ledgers.
+It verifies checked-in identity maps against pinned sources, native source spans,
+Ruby Ripper lexical definitions and immutable original ledger hashes. Both
+original inputs are retried in full; a reviewed test copy additionally expands
+missing-only collapsed descriptions to all matching source occurrences, preserving
+every original decision. That copy passes strict import; declaration coverage gaps
+still make the target exit 1. Existing manifest bytes and live ledgers stay unchanged.
 
-Raw envelopes/stores/repair reports stay under `temp/porting-readiness/`. Optional
-`PORTING_DECLARATIONS_IMPORT_MAP` and `PORTING_TESTS_IMPORT_MAP` select reviewed
-identity maps while retaining the full original inputs. See
-[current results and repair workflow](../plans/parity/porting-adoption.md).
+The target retains lexical RSpec/runtime-provider diagnostics, checks fresh-baseline
+SQLite audit/export, reconciles full Ruby discovery with Crystal typed declarations,
+rejects an omitted real constant and reproduces missing setter/class-instance
+identities with `spec/fixtures/porting_inventory/coverage.rb`. Ruby callable
+signatures remain unavailable under the supported discovery-only contract.
+
+Raw envelopes/stores/repair reports stay under `temp/porting-readiness/`.
+`ruby scripts/audit/verify_import_maps.rb temp/porting-readiness/<run>` separately
+verifies review provenance, including the full test copy's original-to-occurrence
+coverage. Optional `PORTING_DECLARATIONS_IMPORT_MAP` and `PORTING_TESTS_IMPORT_MAP`
+select other independently reviewed maps while retaining complete original inputs.
+See [review evidence and remaining capabilities](../plans/parity/porting-migration-review.md).

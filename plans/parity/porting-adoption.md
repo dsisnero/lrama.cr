@@ -37,29 +37,37 @@ diagnostics. This is meaningful discovery-only reconciliation. Missing Ruby
 callable signatures limit behavior/arity claims; they are not an adoption blocker
 requiring a new Ruby typed adapter. Unmapped symbols still require scoped review.
 
-## Strict import results
+## Strict import results before and after review
 
-Both original ledgers were retried in full against the same full-scope baseline,
-using persisted `--report`, `--require-complete` and `--dry-run`:
+The [identity review and remaining coverage evidence](porting-migration-review.md)
+now provide 644 declaration mappings and 64 test/helper mappings, independently
+checked against native source spans, Ruby Ripper definitions and original hashes.
+Both original ledgers are still retried in full against the same full-scope
+baseline using persisted reports, `--require-complete` and `--dry-run`:
 
 | Original input | Rows that would transfer | Untransferred | Outside scope |
 | --- | --- | --- | --- |
-| 1,294 declaration decisions | 496 | 798 | 0 |
-| 453 test rows | 334 | 119 | 0 |
+| 1,294 declaration decisions | 1,140 | 154 | 0 |
+| 453 original test rows | 398 | 55 collapsed descriptions | 0 |
 
-Declaration rows still awaiting mappings include **155 `ported`, 119 `partial`,
-12 `intentional_divergence` and 512 `missing`** decisions. All 119 unmatched test
-rows are `missing`. Neither input has invalid rows/statuses or conflicts; every
-unmatched row is classified as ID drift. Corrected owners/kinds and contextual
-example occurrence IDs require reviewed identity mappings. Repeated descriptions
-must not be assigned to arbitrary occurrences.
+The reviewed full test copy expands only evidence-free `missing` decisions to
+all their existing lexical occurrences. It strictly transfers **595/595 rows**,
+accounting for all 453 original decisions. No example is guessed, baseline row
+invented, original input discarded or completion evidence multiplied. Both the
+original test repair report and reviewed-copy report are retained.
+
+Remaining declarations comprise 138 runtime-evaluated definitions absent from
+the lexical manifest, 11 missing lexical setters, three class/instance identity
+collisions and two conditional definitions needing a reviewed merge. This still
+blocks four existing evidenced decisions: one `ported` and three `partial`;
+the other 150 are `missing`. No invalid rows/statuses, conflicts or unused maps
+occur. [Per-row originals and classifications](../inventory/porting-migration/remaining-declarations.json)
+retain the unresolved evidence.
 
 The skill says: “If strict import reports `import_incomplete`, keep the original
-ledger and gates authoritative.” Both imports do exactly that. Repair reports
-retain every original row, references, notes, candidates, outcome and input hash.
-Existing output manifest sentinels and both authoritative ledger hashes remain
-unchanged. No partial result is published, and no pending-only input is layered
-onto a partial import.
+ledger and gates authoritative.” Declaration import remains incomplete. Existing
+output sentinels and both original ledger hashes remain unchanged. No partial
+result is published and no pending-only import is layered onto an earlier result.
 
 ## Independent workflow checks
 
@@ -69,7 +77,8 @@ completion claims. Removing the real `Parser::SYM_ACCEPT` constant from another
 fresh seed makes audit fail and identify that exact missing row. These checks
 prove store/export and omission detection, not migration completeness or parser
 behavior. The readiness harness also rejects the old v0.1.2 binary before scanning
-because it lacks the strict-import options.
+because it lacks the strict-import options, and independently reproduces native
+setter loss/class-instance collisions with a five-method Ruby fixture.
 
 Raw envelopes, full provider diagnostics, manifests, SQLite stores and source/
 target snapshots stay in `temp/porting-readiness/<run>/`. In particular,
@@ -84,21 +93,22 @@ export PORTING_BIN="$(sh "$HOME/.agents/skills/porting-parity/scripts/resolve.sh
 make porting-readiness
 ```
 
-The target exits 1 while either strict import remains incomplete. It retains
-JSON operation results and diagnostics; no toolchain implementation is copied.
-For a reviewed repair, set `PORTING_DECLARATIONS_IMPORT_MAP` and/or
+The target exits 1 while declaration import remains incomplete. Checked-in maps
+and the reviewed test copy are verified and used by default; JSON operation
+results and diagnostics are retained. No toolchain implementation is copied.
+For another independently reviewed repair, set `PORTING_DECLARATIONS_IMPORT_MAP` and/or
 `PORTING_TESTS_IMPORT_MAP` to versioned JSON maps from original IDs to exact
-baseline IDs. Every retry still consumes the entire original input and uses
-strict dry-run import. Inspect `untransferred_by_status`, `mapping_report`,
+baseline IDs. Every retry still consumes both complete original inputs and uses
+strict dry-run import; the reviewed full test copy is an additional verified check.
+Inspect `untransferred_by_status`, `mapping_report`,
 conflicts, unused mappings and provenance hashes before accepting a repair.
 
 Continue as one feature phase:
 
-1. Review corrected declaration owners/kinds and lexical test occurrence IDs
-   against every original row. Create explicit import maps, or a reviewed full
-   working ledger copy when true duplicate decisions need combined evidence.
-   Preserve originals as provenance; never guess among repeated examples,
-   invent baseline rows, narrow scope or downgrade claims to force success.
+1. Resolve the remaining declaration coverage/identity gaps and runtime-eval
+   accounting, then merge true conditional duplicates with provenance. Keep the
+   completed source/test identity proofs current. Preserve every original decision;
+   never invent baseline rows, narrow scope or downgrade claims to force success.
 2. Repeat the full strict dry runs until every original decision is accounted
    for, then publish merged manifests without `--dry-run`. Initialize an isolated
    store from the merged decisions, audit references (including divergence

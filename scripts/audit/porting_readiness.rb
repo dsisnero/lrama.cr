@@ -5,6 +5,8 @@ require 'open3'
 require 'fileutils'
 require 'digest'
 require 'time'
+require 'rbconfig'
+require 'ripper'
 
 ROOT = File.expand_path('../..', __dir__)
 Dir.chdir(ROOT)
@@ -98,6 +100,17 @@ end, 'code')
 raise 'Ruby source-occurrence boundary is absent' unless data['test_inventory'] == 'source_occurrences' &&
   data['runtime_test_coverage_complete'] == false
 
+# A checked-in map must retain its independent source/occurrence proof.
+review_dir = File.join(ROOT, 'plans/inventory/porting-migration')
+default_maps = LEDGERS.keys.to_h { |name| [name, File.join(review_dir, "#{name}-import-map.json")] }
+use_default_maps = default_maps.all? { |name, path| File.file?(path) && !ENV.key?("PORTING_#{name.upcase}_IMPORT_MAP") }
+if use_default_maps
+  verified, verify_errors, verify_status = Open3.capture3(RbConfig.ruby, File.join(ROOT, 'scripts/audit/verify_import_maps.rb'), SCRATCH)
+  File.write(File.join(SCRATCH, 'identity-review.stdout.json'), verified)
+  File.write(File.join(SCRATCH, 'identity-review.stderr.txt'), verify_errors)
+  raise 'Reviewed identity maps are stale or invalid' unless verify_status.success?
+  summary['identity_review'] = JSON.parse(verified)
+end
 blockers = []
 summary['imports'] = {}
 LEDGERS.each do |name, ledger|
@@ -107,6 +120,7 @@ LEDGERS.each do |name, ledger|
   arguments = ['import', '--config', config_path, '--baseline', seed, '--tsv', ledger,
                '--out', output, '--report', report_path, '--require-complete', '--dry-run']
   map = ENV["PORTING_#{name.upcase}_IMPORT_MAP"]
+  map ||= default_maps[name] if use_default_maps
   arguments += ['--import-map', File.expand_path(map)] if map
   imported = command("#{name}-import", *arguments)
   raise 'Strict dry-run import replaced existing manifest bytes' unless File.read(output) == "existing manifest sentinel\n"
@@ -120,7 +134,29 @@ LEDGERS.each do |name, ledger|
   end
   summary['imports'][name]['ledger_sha256'] = result.fetch('provenance').fetch('ledger').fetch('sha256')
   summary['imports'][name]['existing_output_preserved'] = true
+  summary['imports'][name]['import_map_sha256'] = Digest::SHA256.file(map).hexdigest if map
   blockers << "#{name}_import_incomplete" unless imported['exit'].zero? && result['migration_complete'] == true
+end
+
+# A reviewed full test copy expands only missing decisions to all source occurrences.
+# The original 453-row input and its incomplete report above are always retained.
+if use_default_maps
+  working_copy = File.join(review_dir, 'reviewed-tests.tsv')
+  report_path = File.join(SCRATCH, 'reviewed-tests-import-review.json')
+  output = File.join(SCRATCH, 'reviewed-tests-merged.json')
+  File.write(output, "existing manifest sentinel\n")
+  imported = command('reviewed-tests-import', 'import', '--config', config_path, '--baseline', seed,
+                     '--tsv', working_copy, '--import-map', File.join(review_dir, 'reviewed-tests-import-map.json'),
+                     '--out', output, '--report', report_path, '--require-complete', '--dry-run')
+  raise 'Reviewed test dry-run replaced output bytes' unless File.read(output) == "existing manifest sentinel\n"
+  raise 'Reviewed test import failed' unless imported['exit'].zero?
+  result = JSON.parse(File.read(report_path)).fetch('result')
+  raise 'Reviewed test decisions remain untransferred' unless result.fetch('migration_complete') && result.fetch('untransferred_by_status').empty?
+  summary['reviewed_tests_import'] = result.slice('legacy_rows', 'matched', 'updated', 'migration_complete', 'untransferred_by_status')
+  summary['reviewed_tests_import']['original_decisions'] = summary.fetch('identity_review').fetch('reviewed_tests').fetch('original_rows')
+  summary['reviewed_tests_import']['working_copy_sha256'] = Digest::SHA256.file(working_copy).hexdigest
+  summary['reviewed_tests_import']['existing_output_preserved'] = true
+  blockers.delete('tests_import_incomplete')
 end
 
 # Store mechanics use the unclaimed fresh baseline, never a partial imported ledger.
@@ -151,6 +187,32 @@ summary['reconciliation'] = { 'status' => data['status'], 'source_mode' => 'disc
   raise "Empty #{side} snapshot" if entities.empty?
   summary['reconciliation']["#{side}_entities"] = entities.size
 end
+
+# Reproduce lexical provider gaps separately from runtime eval-string boundaries.
+fixture = File.join(ROOT, 'spec/fixtures/porting_inventory/coverage.rb')
+probe_source = File.join(SCRATCH, 'provider-source')
+FileUtils.mkdir_p(probe_source)
+FileUtils.cp(fixture, File.join(probe_source, 'coverage.rb'))
+probe_configuration = config('provider-project')
+probe_configuration['source_root'] = probe_source
+probe_config = write_json('provider-config.json', probe_configuration)
+probe_manifest = File.join(SCRATCH, 'provider-baseline.json')
+probe = command('provider-baseline', 'baseline', '--config', probe_config, '--language', 'ruby', '--out', probe_manifest)
+raise 'Provider fixture discovery failed' unless probe['exit'].zero?
+lexical_definitions = 0
+walk = lambda do |node|
+  next unless node.is_a?(Array)
+  lexical_definitions += 1 if %i[def defs].include?(node[0])
+  node.each { |child| walk.call(child) if child.is_a?(Array) }
+end
+probe_tree = Ripper.sexp(File.read(fixture))
+raise 'Provider fixture Ruby parsing failed' unless probe_tree
+walk.call(probe_tree)
+probe_rows = JSON.parse(File.read(probe_manifest)).fetch('rows').select { |row| row.fetch('subject').fetch('kind') == 'method' }
+summary['provider_probe'] = { 'fixture' => 'spec/fixtures/porting_inventory/coverage.rb',
+                              'ruby_lexical_method_definitions' => lexical_definitions,
+                              'native_method_rows' => probe_rows.size,
+                              'native_ids' => probe_rows.map { |row| row.fetch('id') } }
 
 # Adversarial gate: one omitted real declaration must fail against a fresh store.
 omitted = JSON.parse(File.read(seed))

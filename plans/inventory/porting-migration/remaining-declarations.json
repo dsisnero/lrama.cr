@@ -1,0 +1,1870 @@
+{
+  "version": 1,
+  "source_revision": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "categories": {
+    "class_and_instance_methods_share_one_native_id": 3,
+    "lexical_setter_definition_missing": 11,
+    "conditional_definitions_share_one_api": 2,
+    "runtime_eval_surface_absent_from_lexical_inventory": 138
+  },
+  "rows": [
+    {
+      "legacy_id": "lib/lrama/diagram.rb::method::render",
+      "status": "missing",
+      "category": "class_and_instance_methods_share_one_native_id",
+      "source_values": [
+        "lib/lrama/diagram.rb::method::render",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/erb.rb::method::render",
+      "status": "missing",
+      "category": "class_and_instance_methods_share_one_native_id",
+      "source_values": [
+        "lib/lrama/erb.rb::method::render",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::epilogue=",
+      "status": "missing",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/grammar.rb::method::epilogue=",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::epilogue_first_lineno=",
+      "status": "missing",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/grammar.rb::method::epilogue_first_lineno=",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::prologue=",
+      "status": "missing",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/grammar.rb::method::prologue=",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/grammar.rb::method::prologue_first_lineno=",
+      "status": "missing",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/grammar.rb::method::prologue_first_lineno=",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/rule_builder.rb::method::Lrama.precedence_sym=",
+      "status": "missing",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/grammar/rule_builder.rb::method::Lrama.precedence_sym=",
+        "method",
+        "missing",
+        "-",
+        "Unaudited current-baseline declaration; area=grammar-frontend"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/grammar/symbol.rb::method::number=",
+      "status": "missing",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/grammar/symbol.rb::method::number=",
+        "method",
+        "missing",
+        "-",
+        "Unaudited current-baseline declaration; area=grammar-frontend"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/option_parser.rb::method::parse",
+      "status": "partial",
+      "category": "class_and_instance_methods_share_one_native_id",
+      "source_values": [
+        "lib/lrama/option_parser.rb::method::parse",
+        "method",
+        "partial",
+        "src/lrama/option_parser.cr,spec/analysis_reports_spec.cr,scripts/audit/analysis_reports_cli.cr,spec/diagnostics_spec.cr",
+        "Phase 1 diagnostic workflows seed CLI definitions/locations before node evaluation, preserve directive precedence, validate before rendering/warnings and buffer output before replacement. 34 exact source/native CLI observations and native failed-render/option checks; C/Crystal output, debug/trace/report surfaces and constructor/API domains remain scoped. See plans/parity/grammar-diagnostics.md. Phase 3 adds 50 exact CLI workflows per frontend: repeated report selection/none reset, extension removal, explicit report files, repeated trace last-wins and validation failures. Native explicit-rule alias/help/error/C output surfaces remain scoped. See plans/parity/analysis-reports.md."
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::func::Lrama.erb",
+      "status": "missing",
+      "category": "conditional_definitions_share_one_api",
+      "source_values": [
+        "lib/lrama/output.rb::func::Lrama.erb",
+        "func",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::func::erb",
+      "status": "missing",
+      "category": "conditional_definitions_share_one_api",
+      "source_values": [
+        "lib/lrama/output.rb::func::erb",
+        "func",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::class::ParseError",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::class::ParseError",
+        "class",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::const::VERSION",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::const::VERSION",
+        "const",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::Lrama.parse",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::Lrama.parse",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::Parser.initialize",
+      "status": "partial",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::Parser.initialize",
+        "method",
+        "partial",
+        "src/lrama/cli.cr,src/lrama/option_parser.cr,src/lrama/grammar_parser.cr,spec/diagnostics_spec.cr,scripts/audit/diagnostics_cli.cr",
+        "Phase 1 diagnostic workflows seed CLI definitions/locations before node evaluation, preserve directive precedence, validate before rendering/warnings and buffer output before replacement. 34 exact source/native CLI observations and native failed-render/option checks; C/Crystal output, debug/trace/report surfaces and constructor/API domains remain scoped. See plans/parity/grammar-diagnostics.md."
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_racc_do_parse_rb",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_racc_do_parse_rb",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_racc_do_reduce",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_racc_do_reduce",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_racc_evalact",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_racc_evalact",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_racc_init_sysvars",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_racc_init_sysvars",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_racc_setup",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_racc_setup",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_racc_yyparse_rb",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_racc_yyparse_rb",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_1",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_1",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_10",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_10",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_102",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_102",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_103",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_103",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_106",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_106",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_107",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_107",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_108",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_108",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_109",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_109",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_11",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_11",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_110",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_110",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_111",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_111",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_112",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_112",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_113",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_113",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_114",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_114",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_115",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_115",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_119",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_119",
+        "method",
+        "missing",
+        "-",
+        "Unaudited current-baseline declaration; area=grammar-frontend"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_12",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_12",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_120",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_120",
+        "method",
+        "missing",
+        "-",
+        "Unaudited current-baseline declaration; area=grammar-frontend"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_121",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_121",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_122",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_122",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_123",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_123",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_124",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_124",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_125",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_125",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_126",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_126",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_127",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_127",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_128",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_128",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_129",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_129",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_13",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_13",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_14",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_14",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_15",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_15",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_18",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_18",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_19",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_19",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_2",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_2",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_20",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_20",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_21",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_21",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_22",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_22",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_23",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_23",
+        "method",
+        "missing",
+        "-",
+        "Unaudited current-baseline declaration; area=grammar-frontend"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_24",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_24",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_25",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_25",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_26",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_26",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_27",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_27",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_28",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_28",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_29",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_29",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_3",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_3",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_30",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_30",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_31",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_31",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_32",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_32",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_33",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_33",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_37",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_37",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_38",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_38",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_39",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_39",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_4",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_4",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_40",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_40",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_41",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_41",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_42",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_42",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_43",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_43",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_44",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_44",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_45",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_45",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_46",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_46",
+        "method",
+        "missing",
+        "-",
+        "Unaudited current-baseline declaration; area=grammar-frontend"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_47",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_47",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_48",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_48",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_49",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_49",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_5",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_5",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_50",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_50",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_51",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_51",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_52",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_52",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_53",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_53",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_56",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_56",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_57",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_57",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_58",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_58",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_59",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_59",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_6",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_6",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_62",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_62",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_63",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_63",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_64",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_64",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_65",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_65",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_66",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_66",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_67",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_67",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_68",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_68",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_69",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_69",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_74",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_74",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_75",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_75",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_76",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_76",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_77",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_77",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_78",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_78",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_79",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_79",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_83",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_83",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_84",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_84",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_85",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_85",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_86",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_86",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_89",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_89",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_9",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_9",
+        "method",
+        "missing",
+        "-",
+        "Unaudited current-baseline declaration; area=grammar-frontend"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_90",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_90",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_91",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_91",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_92",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_92",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_93",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_93",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_94",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_94",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_95",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_95",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_96",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_96",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_97",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_97",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_98",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_98",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::_reduce_99",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::_reduce_99",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::begin_c_declaration",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::begin_c_declaration",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::do_parse",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::do_parse",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::end_c_declaration",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::end_c_declaration",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::merge_locations",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::merge_locations",
+        "method",
+        "missing",
+        "-",
+        "Unaudited current-baseline declaration; area=grammar-frontend"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::next_token",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::next_token",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::on_action_error",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::on_action_error",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::on_error",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::on_error",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::parameterized_rule_name",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::parameterized_rule_name",
+        "method",
+        "missing",
+        "-",
+        "Unaudited current-baseline declaration; area=grammar-frontend"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::prec_seen?",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::prec_seen?",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::racc_accept",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::racc_accept",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::racc_e_pop",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::racc_e_pop",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::racc_next_state",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::racc_next_state",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::racc_print_stacks",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::racc_print_stacks",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::racc_print_states",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::racc_print_states",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::racc_read_token",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::racc_read_token",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::racc_reduce",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::racc_reduce",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::racc_shift",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::racc_shift",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::racc_token2str",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::racc_token2str",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::raise_parse_error",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::raise_parse_error",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::reset_precs",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::reset_precs",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::token_to_str",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::token_to_str",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::yyaccept",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::yyaccept",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::yyerrok",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::yyerrok",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::yyerror",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::yyerror",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::method::yyparse",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::method::yyparse",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/parser.rb::module::Racc",
+      "status": "missing",
+      "category": "runtime_eval_surface_absent_from_lexical_inventory",
+      "source_values": [
+        "lib/lrama/parser.rb::module::Racc",
+        "module",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::closure=",
+      "status": "ported",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/state.rb::method::closure=",
+        "method",
+        "ported",
+        "src/lrama/state.cr,spec/state_transitions_spec.cr,scripts/audit/state_transitions.cr",
+        "Current symbol-number index, stable transition partitions, lazy item/dependency indexes with closure invalidation and identity-based predecessor insertion ported. Stale-handle updates and complete ordered graph/relations agree in 14 source observations in both frontends. Native symbol/item numeric domains remain typed; see plans/parity/ielr-state-transitions.md."
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::default_reduction_rule=",
+      "status": "missing",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/state.rb::method::default_reduction_rule=",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/state.rb::method::item_lookahead_set=",
+      "status": "partial",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/state.rb::method::item_lookahead_set=",
+        "method",
+        "partial",
+        "src/lrama/state.cr,spec/state_annotation_paths_spec.cr,spec/support/annotation_paths.cr,scripts/audit/annotation_paths.cr",
+        "Lookahead assignment invalidates cached dominant contributions. Native setter accepts mutable Hash(Item, Array(Symbol)), retaining value-Item keys rather than source identity maps and bitmap values. See plans/parity/ielr-annotation-paths.md."
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/state/action/reduce.rb::method::Lrama.look_ahead_sources=",
+      "status": "missing",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/state/action/reduce.rb::method::Lrama.look_ahead_sources=",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    },
+    {
+      "legacy_id": "lib/lrama/state/action/reduce.rb::method::State.look_ahead=",
+      "status": "missing",
+      "category": "lexical_setter_definition_missing",
+      "source_values": [
+        "lib/lrama/state/action/reduce.rb::method::State.look_ahead=",
+        "method",
+        "missing",
+        "-",
+        "auto-generated"
+      ]
+    }
+  ],
+  "provider_probe": {
+    "fixture": "spec/fixtures/porting_inventory/coverage.rb",
+    "ruby_lexical_methods": 5,
+    "v0.1.3_discovered_methods": 2,
+    "discovered_ids": [
+      "coverage.rb::method::Example.call",
+      "coverage.rb::method::Example.render"
+    ],
+    "runtime_eval_method": "from_literal is inside an evaluated string, not a lexical Ruby def; no artificial destination is assigned."
+  }
+}

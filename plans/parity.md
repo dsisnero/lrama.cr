@@ -2,19 +2,21 @@
 
 ## Where we are
 
-- **Current focus:** [Phase 4 — tooling/signoff](parity/porting-adoption.md), strict import review pending:
+- **Current focus:** [Phase 4 — tooling/signoff](parity/porting-adoption.md), declaration coverage/transfer blocked:
   verified porting v0.1.3 now discovers the full Ruby scope, constants and lexical tests.
-  Reviewed identity mappings remain necessary before replacing the live ledgers.
+  Reviewed maps allow 1,140 declaration decisions to transfer; the complete test copy accounts
+  for all 453 original test decisions. Declaration representation gaps still block adoption.
 - **Next up — feature-sized phases:**
-  1. Complete [reviewed full-ledger migration](parity/porting-adoption.md#reproduce-and-complete-this-phase):
-     account for every declaration/test decision, strict import, references and evidence.
+  1. Complete [declaration coverage and reviewed full-ledger migration](parity/porting-migration-review.md#acceptance-and-next-capability):
+     account for the remaining runtime-eval, setter, class/instance and duplicate surfaces.
   2. Configure SQLite verification/completion and fresh-clone gates after reviewed transfer.
      Retain regex IDs meanwhile; no vendor/dependency update.
   [Phase scopes and exit criteria](parity/feature-phases.md) govern completion.
   Component fixes are internal tasks; continue through the phase acceptance matrix.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
 - **Status by area:**
-  - Tooling: porting v0.1.3 full-scope discovery passes; strict import needs reviewed IDs.
+  - Tooling: v0.1.3 discovery/store checks and test-copy strict import pass;
+    154 declaration rows still lack an accepted distinct destination.
     Alys fork and regex-automata allocation fix
     remain installed. Codespan stays pinned around undeclared `uniwidth`.
   - Grammar frontend: Reference source is unchanged; four rows retain ported
@@ -54,7 +56,7 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+- **Last checkpoints:** `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
   `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
@@ -130,11 +132,12 @@
   from the completed declaration guide.
 - **Tooling retry (2026-12-17):** verified porting v0.1.3 inventories 1,800 full-scope
   rows: 56 constants and 604 lexical test occurrences included. Runtime RSpec
-  limitations remain explicit in 16 provider reports. Strict dry-run imports leave
-  798 declaration decisions and 119 test rows unmatched (zero outside scope).
+  limitations remain explicit in 16 provider reports. Reviewed maps leave 154 declaration
+  decisions unmatched; a full test copy strictly transfers 595 rows, preserving all 453
+  original decisions. No scope is excluded. [Review and remaining gaps](parity/porting-migration-review.md).
   Fresh baseline SQLite audit/export and omission detection pass. Ruby is supported
   through discovery-only reconciliation; callable signatures remain unavailable.
-  `make porting-readiness` exits 1 until strict transfer is complete; regex stays live.
+  `make porting-readiness` exits 1 for incomplete declaration transfer; regex stays live.
   [Current evidence/repair workflow](parity/porting-adoption.md); previous snapshots are historical.
 
 ## Current work and evidence
@@ -142,7 +145,7 @@
 - **Complete feature group:** [Grammar diagnostics and CLI warning behavior](parity/grammar-diagnostics.md).
 - **Complete feature group:** [Generated parser semantic/runtime behavior](parity/generated-runtime-execution.md).
 - **Complete feature group:** [Parser analysis reports and IELR visibility](parity/analysis-reports.md).
-- **Active group, import review pending:** [tooling/signoff and reviewed porting adoption](parity/porting-adoption.md);
+- **Active group, declaration coverage blocked:** [tooling/signoff and reviewed porting adoption](parity/porting-adoption.md);
   [scopes, dependencies and exit criteria](parity/feature-phases.md).
 - **Completed task notes:** [NameConflicts](parity/name-conflict-warnings.md), within Phase 1.
 - **Completed component evidence:** [preserved index](parity/completed-feature-index.md).
