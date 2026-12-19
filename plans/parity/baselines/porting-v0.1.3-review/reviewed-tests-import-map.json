@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "mappings": {
+    "spec/lrama/integration_spec.rb::test::returns": "spec/lrama/integration_spec.rb::test::returns ",
+    "spec/lrama/integration_spec.rb::test::returns 101 for": "spec/lrama/integration_spec.rb::test::returns 101 for ",
+    "spec/lrama/integration_spec.rb::test::returns 3 for": "spec/lrama/integration_spec.rb::test::returns 3 for ",
+    "spec/lrama/integration_spec.rb::test::returns 4 for": "spec/lrama/integration_spec.rb::test::returns 4 for ",
+    "spec/lrama/integration_spec.rb::test::returns 6 for": "spec/lrama/integration_spec.rb::test::returns 6 for "
+  }
+}

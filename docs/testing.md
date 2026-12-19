@@ -216,24 +216,21 @@ installed mise Ruby. Scratch output stays under `temp/analysis-reports/` and
 
 ## Porting migration readiness
 
-`PORTING_BIN=/path/to/verified/porting make porting-readiness` requires the new
-strict-import options and probes full Ruby scope without replacing live ledgers.
-It verifies checked-in identity maps against pinned sources, native source spans,
-Ruby Ripper lexical definitions and immutable original ledger hashes. Both
-original inputs are retried in full; a reviewed test copy additionally expands
-missing-only collapsed descriptions to all matching source occurrences, preserving
-every original decision. That copy passes strict import; declaration coverage gaps
-still make the target exit 1. Existing manifest bytes and live ledgers stay unchanged.
+Use the tested full Porting build with its exact fixed Chiasmus pin; an older
+release's capability flags alone do not establish source-identity coverage.
+`PORTING_BIN=/path/to/compatible/porting PORTING_GRAMMAR_DIR=/path/to/grammars make porting-readiness`
+now passes full Ruby discovery, both original-input repair reports, all complete
+reviewed-copy strict imports, imported-candidate SQLite audit/export, meaningful
+source/native reconciliation and omitted-declaration rejection.
 
-The target retains lexical RSpec/runtime-provider diagnostics, checks fresh-baseline
-SQLite audit/export, reconciles full Ruby discovery with Crystal typed declarations,
-rejects an omitted real constant and reproduces missing setter/class-instance
-identities with `spec/fixtures/porting_inventory/coverage.rb`. Ruby callable
-signatures remain unavailable under the supported discovery-only contract.
+The canonical regex extractor recovers physical origins for every original source
+row. The independent review verifier checks hashes, origin/kind/name joins, every
+original value, complete destination unions and missing-only occurrence expansion.
+Setters and distinct receivers are reproduced by the provider fixture; nested
+literal eval methods are inventory occurrences, not executed Ruby or typed proof.
+Located source-projection and RSpec runtime diagnostics remain in the raw reports.
 
-Raw envelopes/stores/repair reports stay under `temp/porting-readiness/`.
-`ruby scripts/audit/verify_import_maps.rb temp/porting-readiness/<run>` separately
-verifies review provenance, including the full test copy's original-to-occurrence
-coverage. Optional `PORTING_DECLARATIONS_IMPORT_MAP` and `PORTING_TESTS_IMPORT_MAP`
-select other independently reviewed maps while retaining complete original inputs.
-See [review evidence and remaining capabilities](../plans/parity/porting-migration-review.md).
+Raw envelopes/stores remain under `temp/porting-readiness/`. Current inputs and
+provenance are in `plans/inventory/porting-migration/`; historical v0.1.3 data is
+archived separately. The live regex ledger is hash-checked unchanged. See
+[exact toolchain, results and reproduction](../plans/parity/porting-discovery-rebuild.md).

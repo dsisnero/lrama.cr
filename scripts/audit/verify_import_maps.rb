@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-# Check reviewed identity data against immutable source and a real CLI snapshot.
+# Identity/provenance checks only; discovery and import remain in the canonical tools.
 require 'json'
 require 'digest'
 require 'ripper'
@@ -8,161 +8,128 @@ root = File.expand_path('../..', __dir__)
 artifacts = File.expand_path(ARGV.fetch(0) { abort 'Usage: ruby scripts/audit/verify_import_maps.rb ARTIFACTS [REVIEW_DIR]' })
 review_dir = ARGV[1] ? File.expand_path(ARGV[1]) : File.join(root, 'plans/inventory/porting-migration')
 load_json = ->(path) { JSON.parse(File.read(path)) }
-evidence = load_json.call(File.join(review_dir, 'review-evidence.json'))
+proof = load_json.call(File.join(review_dir, 'decision-provenance.json'))
+raise 'Unsupported review schema' unless proof.fetch('version') == 2
 baseline = load_json.call(File.join(artifacts, 'full.json'))
 native = load_json.call(File.join(artifacts, 'discover.stdout.json')).fetch('result')
-raise 'Source revision changed' unless baseline.fetch('baseline').fetch('source_revision') == evidence.fetch('source_revision')
-raise 'Discovered ID set changed' unless baseline.fetch('baseline').fetch('source_manifest_sha256') == evidence.fetch('source_manifest_sha256')
-evidence.fetch('source_files').each do |file, hash|
-  raise "Source file changed: #{file}" unless Digest::SHA256.file(File.join(root, 'lrama', file)).hexdigest == hash
+raise 'Source revision changed' unless baseline.fetch('baseline').fetch('source_revision') == proof.fetch('source_revision')
+raise 'Discovered ID set changed' unless baseline.fetch('baseline').fetch('source_manifest_sha256') == proof.fetch('source_manifest_sha256')
+raise 'Source scope narrowed' unless baseline.fetch('scope') == { 'include_paths' => ['.'], 'exclude_patterns' => [] }
+proof.fetch('source_files').each do |file, hash|
+  raise "Source changed: #{file}" unless Digest::SHA256.file(File.join(root, 'lrama', file)).hexdigest == hash
+end
+proof.fetch('reviewed_files_sha256').each do |file, hash|
+  raise "Review input changed: #{file}" unless File.basename(file) == file && Digest::SHA256.file(File.join(review_dir, file)).hexdigest == hash
 end
 ledgers = { 'declarations' => 'ruby_port_inventory.tsv', 'tests' => 'ruby_test_parity.tsv' }
+originals = {}
 ledgers.each do |name, file|
   path = File.join(root, 'plans/inventory', file)
-  raise "Legacy input changed: #{file}" unless Digest::SHA256.file(path).hexdigest == evidence.fetch('ledger_sha256').fetch(name)
-end
-kind_map = { 'class' => 'type', 'module' => 'namespace', 'const' => 'constant', 'func' => 'method', 'method' => 'method', 'test' => 'test' }
-raw = {}
-native.fetch('items').each do |item|
-  next unless kind_map.key?(item['kind'])
-  file, kind, name = item.fetch('id').split('::', 3)
-  raw["#{file}::#{kind_map.fetch(kind)}::#{name}"] = item
-end
-baseline_ids = baseline.fetch('rows').map { |row| row.fetch('id') }
-providers = native.fetch('test_reports').to_h { |report| [report.fetch('file_path'), report.fetch('providers')] }
-lexical_cache = {}
-lexical_methods = lambda do |file|
-  lexical_cache[file] ||= begin
-    tree = Ripper.sexp(File.read(File.join(root, 'lrama', file)))
-    raise "Ruby parsing failed: #{file}" unless tree
-    methods = []
-    walk = lambda do |node|
-      next unless node.is_a?(Array)
-      token = case node[0]
-              when :def then node[1]
-              when :defs then node[3]
-              end
-      methods << [token[1], token[2][0]] if token
-      node.each { |child| walk.call(child) if child.is_a?(Array) }
-    end
-    walk.call(tree)
-    methods
-  end
+  raise "Original ledger changed: #{file}" unless Digest::SHA256.file(path).hexdigest == proof.fetch('original_ledger_sha256').fetch(name)
+  originals[name] = File.readlines(path).reject { |line| line.start_with?('#') }.map { |line| line.chomp.split("\t", -1) }
+  raise "Original decisions differ: #{name}" unless proof.fetch(name).map { |entry| entry.fetch('source_values') }.sort == originals[name].sort
 end
 
-counts = {}
-ledgers.each do |group, file|
-  legacy_ids = File.readlines(File.join(root, 'plans/inventory', file)).reject { |line| line.start_with?('#') }
-                   .map { |line| line.split("\t", 2).first.strip }
-  mappings = load_json.call(File.join(review_dir, "#{group}-import-map.json")).fetch('mappings')
-  reviews = evidence.fetch(group).to_h { |entry| [entry.fetch('legacy_id'), entry] }
-  raise "Evidence set differs: #{group}" unless reviews.keys.sort == mappings.keys.sort
-  raise "Destination collision: #{group}" unless mappings.values.uniq.size == mappings.size
-  mappings.each do |old, target|
-    raise "Unknown original row: #{old}" unless legacy_ids.include?(old)
-    raise "Unknown native row: #{target}" unless baseline_ids.include?(target)
-    source_file, source_kind, source_name = old.split('::', 3)
-    target_file, target_kind, target_name = target.split('::', 3)
-    raise "Mapping crosses source files: #{old}" unless source_file == target_file
-    review = reviews.fetch(old)
-    helper_bridge = review['rule'] == 'legacy_test_helper_to_method' && source_kind == 'test' && target_kind == 'method'
-    raise "Unreviewed kind change: #{old}" unless kind_map.fetch(source_kind) == target_kind || helper_bridge
-    if helper_bridge
-      raise "Missing helper rationale: #{old}" if review.fetch('rationale').strip.empty?
-      leaf = target_name.split('.').last
-      raise "Helper name changed: #{old}" unless source_name == leaf && source_name.start_with?('test_')
-      item = raw.fetch(target)
-      raise "Helper line changed: #{old}" unless item.fetch('span').fetch('start_line') == review.fetch('source_line')
-      definitions = lexical_methods.call(source_file).select { |name, _line| name == leaf }
-      raise "Ambiguous helper method: #{old}" unless definitions == [[leaf, review.fetch('source_line')]]
-      next
-    end
-    if group == 'tests'
-      candidates = providers.fetch(source_file).flat_map { |provider| provider.fetch('candidates') }
-      matching = candidates.select do |candidate|
-        meta = candidate.fetch('metadata')
-        meta.fetch('legacy_name', meta.fetch('description', '')).strip == source_name.strip
-      end
-      raise "Ambiguous lexical example: #{old}" unless matching.size == 1
-      candidate = matching.first
-      raise "Wrong lexical test identity: #{old}" unless candidate.fetch('name') == target_name
-      raise "Example occurrence moved: #{old}" unless candidate.fetch('span').fetch('start_byte') == review.fetch('source_byte')
-      raise "Example line moved: #{old}" unless candidate.fetch('span').fetch('start_line') == review.fetch('source_line')
-      next
-    end
-    item = raw.fetch(target)
-    span = item.fetch('span')
-    raise "Declaration line moved: #{old}" unless span.fetch('start_line') == review.fetch('source_line')
-    leaf = target_name.split('::').last.split('.').last
-    source = File.binread(File.join(root, 'lrama', source_file))
-    token = source.byteslice(span.fetch('start_byte')...span.fetch('end_byte')).force_encoding('UTF-8')
-    raise "Wrong native source token: #{old}" unless token == leaf
-    case review.fetch('rule')
-    when 'same_file_kind_and_unique_leaf'
-      candidates = baseline_ids.select do |id|
-        f, k, name = id.split('::', 3)
-        f == source_file && k == target_kind && name.split('::').last.split('.').last == leaf
-      end
-      raise "Ambiguous native declaration: #{old}" unless candidates == [target]
-      if target_kind == 'method'
-        definitions = lexical_methods.call(source_file).select { |name, _line| name == leaf }
-        raise "Ambiguous Ruby method: #{old}" unless definitions == [[leaf, review.fetch('source_line')]]
-      end
-    when 'reviewed_enclosing_class'
-      raise "Missing manual rationale: #{old}" if review.fetch('rationale').strip.empty?
-      raise "No matching Ruby definition: #{old}" unless lexical_methods.call(source_file).include?([leaf, review.fetch('source_line')])
-    else
-      raise "Unknown review rule: #{old}"
+# Replay the installed regex extractor to recover every original source occurrence.
+# The parser implementation is required from its installed location, never copied.
+skill_dir = ENV.fetch('PARITY_SKILL_DIR', File.expand_path('~/.codex/skills/cross-language-crystal-parity'))
+legacy = File.join(skill_dir, 'scripts/parity_inventory_lib.rb')
+raise 'Legacy extractor changed' unless Digest::SHA256.file(legacy).hexdigest == proof.fetch('legacy_extractor').fetch('sha256')
+require legacy
+class IdentityReviewSource
+  def initialize(text)
+    @text = text
+  end
+
+  def each_line
+    @text.each_line.with_index(1) do |line, number|
+      Thread.current[:identity_review_line] = number
+      yield line
     end
   end
-  counts[group] = mappings.size
 end
-# Every original missing-only test decision must survive in the reviewed full copy.
-provenance = load_json.call(File.join(review_dir, 'test-copy-provenance.json'))
-raise 'Test-copy source revision changed' unless provenance.fetch('source_revision') == evidence.fetch('source_revision')
-raise 'Test-copy discovery scope changed' unless provenance.fetch('source_manifest_sha256') == evidence.fetch('source_manifest_sha256')
-provenance.fetch('source_files').each do |file, hash|
-  raise "Test source changed: #{file}" unless Digest::SHA256.file(File.join(root, 'lrama', file)).hexdigest == hash
+origins = Hash.new { |hash, key| hash[key] = [] }
+hook = Module.new do
+  define_method(:emit_source) do |file, kind, name|
+    item = super(file, kind, name)
+    origins[item.id] << { 'id' => item.id, 'line' => Thread.current[:identity_review_line], 'kind' => kind, 'name' => name }
+    item
+  end
 end
-original_path = File.join(root, 'plans/inventory', ledgers.fetch('tests'))
-raise 'Test-copy original hash changed' unless Digest::SHA256.file(original_path).hexdigest == provenance.fetch('original_ledger_sha256')
-original_rows = File.readlines(original_path).reject { |line| line.start_with?('#') }.map { |line| line.chomp.split("\t", -1) }
-decisions = provenance.fetch('decisions')
-raise 'Test-copy original decisions differ' unless decisions.map { |entry| entry.fetch('source_values') }.sort == original_rows.sort
-copy_path = File.join(review_dir, 'reviewed-tests.tsv')
-raise 'Reviewed test copy changed' unless Digest::SHA256.file(copy_path).hexdigest == provenance.fetch('reviewed_ledger_sha256')
-copy_rows = File.readlines(copy_path).reject { |line| line.start_with?('#') }.map { |line| line.chomp.split("\t", -1) }
-copy_by_id = copy_rows.to_h { |row| [row.first, row] }
-raise 'Duplicate reviewed test identity' unless copy_by_id.size == copy_rows.size
-expected_ids = []
-decisions.each do |entry|
+ParityInventory.singleton_class.prepend(hook)
+originals.fetch('declarations').map { |row| row.first.split('::', 2).first }.uniq.each do |file|
+  ParityInventory.extract_ruby(file, IdentityReviewSource.new(File.read(File.join(root, 'lrama', file))))
+end
+raise 'Legacy declaration scope changed' unless origins.keys.sort == originals.fetch('declarations').map(&:first).sort
+kind_map = { 'class' => 'type', 'module' => 'namespace', 'const' => 'constant', 'func' => 'method', 'method' => 'method' }
+leaf = ->(name) { name.sub(/ \[ruby:\d+\]#*$/, '').split(/::|#|\./).last }
+baseline_ids = baseline.fetch('rows').map { |row| row.fetch('id') }
+source_items = Hash.new { |hash, key| hash[key] = [] }
+native.fetch('items').each do |item|
+  next unless item['scope'] == 'source' && kind_map.key?(item['kind']) && item['span']
+  file, kind, name = item.fetch('id').split('::', 3)
+  id = "#{file}::#{kind_map.fetch(kind)}::#{name}"
+  next unless baseline_ids.include?(id)
+  source_items[[file, item.fetch('span').fetch('start_line'), kind_map.fetch(kind), leaf.call(name)]] << id
+end
+providers = native.fetch('test_reports').to_h { |report| [report.fetch('file_path'), report.fetch('providers')] }
+expected = { 'declarations' => [], 'tests' => [] }
+scalar_maps = { 'declarations' => {}, 'tests' => {} }
+proof.fetch('declarations').each do |entry|
+  old, kind, status, refs, notes = entry.fetch('source_values')
+  raise "Original source origins differ: #{old}" unless entry.fetch('origins') == origins.fetch(old)
+  file, _kind, name = old.split('::', 3)
+  ids = origins.fetch(old).map do |origin|
+    matches = source_items.fetch([file, origin.fetch('line'), kind_map.fetch(kind), leaf.call(name)])
+    raise "Ambiguous declaration origin: #{old}" unless matches.size == 1
+    matches.first
+  end
+  raise "Declaration targets differ: #{old}" unless ids.sort == entry.fetch('targets').map { |target| target.fetch('id') }.sort
+  raise "Evidence cannot expand: #{old}" if ids.size > 1 && (status != 'missing' || refs != '-')
+  docs = status == 'intentional_divergence' ? notes.scan(%r{(?:plans|docs)/[\w./-]+\.md}) : []
+  raise "Divergence rationale lost: #{old}" if status == 'intentional_divergence' && docs.empty?
+  raise "Documentation references differ: #{old}" unless docs == entry.fetch('documentation_refs')
+  docs.each { |path| raise "Missing rationale: #{path}" unless File.file?(File.join(root, path)) }
+  ids.each do |id|
+    expected['declarations'] << [id, id.split('::', 3)[1], status, refs, docs.empty? ? '-' : docs.join(','),
+                                "Legacy declaration decision: #{old}; original notes: #{notes}"]
+  end
+  scalar_maps['declarations'][old] = ids.first if ids.size == 1
+end
+proof.fetch('tests').each do |entry|
   old, status, refs, notes = entry.fetch('source_values')
-  raise "Only unaudited decisions may expand: #{old}" unless status == 'missing' && refs == '-'
+  raise "Only missing test decisions can expand: #{old}" unless status == 'missing' && refs == '-'
   file, _kind, name = old.strip.split('::', 3)
   if name == 'test_parser' && file == 'spec/lrama/integration_spec.rb'
-    expected = ["#{file}::method::IntegrationHelper.test_parser"]
+    matches = source_items.fetch([file, 28, 'method', 'test_parser'])
+    raise 'Legacy helper method is ambiguous' unless matches.size == 1
+    ids = matches
   else
-    candidates = providers.fetch(file).flat_map { |provider| provider.fetch('candidates') }
-    expected = candidates.select do |candidate|
+    ids = providers.fetch(file).flat_map { |provider| provider.fetch('candidates') }.select do |candidate|
       meta = candidate.fetch('metadata')
       meta.fetch('legacy_name', meta.fetch('description', '')).strip == name.strip
     end.map { |candidate| "#{file}::test::#{candidate.fetch('name')}" }
   end
-  raise "Occurrence expansion differs: #{old}" unless expected.any? && expected.sort == entry.fetch('targets').map { |target| target.fetch('id') }.sort
-  expected.each do |id|
-    raise "Invented source occurrence: #{id}" unless baseline_ids.include?(id)
-    copy = copy_by_id.fetch(id)
-    expected_note = "Legacy test decision: #{old.strip}; original notes: #{notes}; lexical source occurrence, runtime coverage unclaimed."
-    raise "Original decision lost: #{old}" unless copy == [id, id.split('::', 3)[1], status, refs, expected_note]
+  raise "Test occurrence coverage differs: #{old}" unless ids.any? && ids.sort == entry.fetch('targets').map { |target| target.fetch('id') }.sort
+  ids.each do |id|
+    raise "Invented test identity: #{id}" unless baseline_ids.include?(id)
+    expected['tests'] << [id, id.split('::', 3)[1], status, refs, '-',
+                         "Legacy test decision: #{old.strip}; original notes: #{notes}; lexical source occurrence, runtime coverage unclaimed."]
   end
-  expected_ids.concat(expected)
+  scalar_maps['tests'][old.strip] = ids.first if ids.size == 1
 end
-normalization_map_path = File.join(review_dir, 'reviewed-tests-import-map.json')
-normalization_map = load_json.call(normalization_map_path).fetch('mappings')
-expected_normalization = expected_ids.reject { |id| id.strip == id }.to_h { |id| [id.strip, id] }
-raise 'Canonical whitespace mappings changed' unless normalization_map == expected_normalization &&
-  Digest::SHA256.file(normalization_map_path).hexdigest == provenance.fetch('reviewed_import_map_sha256')
-raise 'Test-copy target rows differ' unless expected_ids.uniq.size == expected_ids.size && expected_ids.sort == copy_by_id.keys.sort
-raise 'Test-copy counts differ' unless original_rows.size == provenance.fetch('original_rows') && copy_rows.size == provenance.fetch('reviewed_rows')
-puts JSON.generate({ verified: true, mappings: counts, source_revision: evidence.fetch('source_revision'),
-                     reviewed_tests: { original_rows: original_rows.size, occurrence_rows: copy_rows.size, decisions_preserved: true } })
+expected.each do |group, rows|
+  raise "Destination collision: #{group}" unless rows.map(&:first).uniq.size == rows.size
+  actual = File.readlines(File.join(review_dir, "reviewed-#{group}.tsv")).reject { |line| line.start_with?('#') }.map { |line| line.chomp.split("\t", -1) }
+  raise "Reviewed decisions differ: #{group}" unless actual.sort == rows.sort
+  maps = load_json.call(File.join(review_dir, "#{group}-import-map.json")).fetch('mappings')
+  raise "Scalar identity mappings differ: #{group}" unless maps == scalar_maps.fetch(group)
+end
+combined = File.readlines(File.join(review_dir, 'reviewed-combined.tsv')).reject { |line| line.start_with?('#') }.map { |line| line.chomp.split("\t", -1) }
+all_rows = expected.values.flatten(1)
+raise 'Combined source decisions differ' unless combined.sort == all_rows.sort && all_rows.map(&:first).uniq.size == all_rows.size
+normalizations = all_rows.reject { |row| row.first.strip == row.first }.to_h { |row| [row.first.strip, row.first] }
+raise 'Canonical whitespace mappings differ' unless load_json.call(File.join(review_dir, 'reviewed-tests-import-map.json')).fetch('mappings') == normalizations
+puts JSON.generate({ verified: true, source_revision: proof.fetch('source_revision'), original_rows: originals.transform_values(&:size),
+                     reviewed_rows: expected.transform_values(&:size).merge('combined' => combined.size),
+                     mappings: scalar_maps.transform_values(&:size), decisions_preserved: true })

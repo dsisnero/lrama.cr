@@ -1,4 +1,8 @@
-# Reviewed import identities — Phase 4 active, declaration coverage blocked
+# Historical identity review — checkpoint 0d10fc1
+
+This historical checkpoint is superseded by the [completed discovery rebuild](porting-discovery-rebuild.md).
+Its original data is preserved in the linked archive; current migration inputs use
+version-2 provenance.
 
 Reviewed 2026-12-17 against source `6e5d75d9679195e0973e87b7d0736da0dfb6549c`
 and verified porting v0.1.3. This is a migration checkpoint, not phase completion
@@ -7,7 +11,7 @@ statuses/references/notes remain unchanged.
 
 ## Reviewed data and independent checks
 
-[Declaration mappings](../inventory/porting-migration/declarations-import-map.json)
+[Declaration mappings](baselines/porting-v0.1.3-review/declarations-import-map.json)
 contain 644 identity changes. 640 require the same source file, canonical kind
 and unique leaf name. Ruby method matches additionally require exactly one
 lexical Ruby definition and matching native source-name span, checked with the
@@ -21,13 +25,13 @@ and the explicit singleton ERB.render and OptionParser.parse definitions. Their
 instance methods remain unresolved where native discovery lacks distinct IDs.
 The maps retain exact native IDs and never substitute a getter for a setter.
 
-[Test mappings](../inventory/porting-migration/tests-import-map.json) contain
+[Test mappings](baselines/porting-v0.1.3-review/tests-import-map.json) contain
 63 unique lexical example occurrences plus one corrected helper classification:
 `IntegrationHelper.test_parser` is a Ruby helper method, not an RSpec example.
 Its original `missing` decision is retained under the existing method ID.
 Repeated descriptions were not assigned to arbitrary occurrences.
 
-[Review evidence](../inventory/porting-migration/review-evidence.json) pins the
+[Review evidence](baselines/porting-v0.1.3-review/review-evidence.json) pins the
 source revision, discovered ID-set hash, original ledger hashes and source-file
 hashes, with per-map source lines and manual rationale. Run
 `ruby scripts/audit/verify_import_maps.rb temp/porting-readiness/<run>` to check
@@ -38,20 +42,20 @@ identity data; it does not discover a replacement baseline or assign statuses.
 
 All 453 original test rows are `missing`, have no implementation evidence and
 carry their original baseline notes. 55 rows collapse several same-description
-source examples. The [reviewed full test copy](../inventory/porting-migration/reviewed-tests.tsv)
+source examples. The [reviewed full test copy](baselines/porting-v0.1.3-review/reviewed-tests.tsv)
 expands each such decision to **every existing matching lexical occurrence**.
 It contains 595 rows: 594 examples and the corrected helper method. Ten newly
 discovered anonymous examples have no original legacy row and remain baseline
 `missing` entries; no baseline identity is invented or removed.
 
-[Test-copy provenance](../inventory/porting-migration/test-copy-provenance.json)
+[Test-copy provenance](baselines/porting-v0.1.3-review/test-copy-provenance.json)
 keeps every original value and maps every original row to its complete destination
 set, including owner, description and source location for occurrences. The
 verifier checks the entire original input, exact destination union, statuses,
 references, original notes and both file hashes. Only evidence-free `missing`
 decisions can expand. This policy cannot multiply `ported` or `partial` claims.
 Five existing canonical test IDs retain trailing spaces from legacy projection;
-a [small explicit map](../inventory/porting-migration/reviewed-tests-import-map.json)
+a [small explicit map](baselines/porting-v0.1.3-review/reviewed-tests-import-map.json)
 restores these exact IDs after the importer's trimming, without editing the baseline.
 
 The original 453-row import and its repair report are always retained. The
@@ -71,7 +75,7 @@ All source scope remains included. No conflicts, invalid rows/statuses or unused
 mappings occur. The current [readiness summary](porting-readiness.json) and
 [unmapped v0.1.3 snapshot](porting-v0.1.3-unmapped-readiness.json) preserve this comparison.
 
-[Every remaining declaration decision](../inventory/porting-migration/remaining-declarations.json)
+[Every remaining declaration decision](baselines/porting-v0.1.3-review/remaining-declarations.json)
 is retained, including original values/evidence. They split into:
 
 - **138 runtime-evaluated declarations** inside generated parser `module_eval`

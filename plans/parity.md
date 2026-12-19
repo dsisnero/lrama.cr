@@ -2,21 +2,20 @@
 
 ## Where we are
 
-- **Current focus:** [Phase 4 — tooling/signoff](parity/porting-adoption.md), declaration coverage/transfer blocked:
-  verified porting v0.1.3 now discovers the full Ruby scope, constants and lexical tests.
-  Reviewed maps allow 1,140 declaration decisions to transfer; the complete test copy accounts
-  for all 453 original test decisions. Declaration representation gaps still block adoption.
+- **Current focus:** [Phase 4 — tooling/signoff](parity/porting-adoption.md), strict transfer complete:
+  [discovery fixes and exact Porting rebuild](parity/porting-discovery-rebuild.md) account
+  for every original declaration/test decision; the imported SQLite candidate audits.
 - **Next up — feature-sized phases:**
-  1. Complete [declaration coverage and reviewed full-ledger migration](parity/porting-migration-review.md#acceptance-and-next-capability):
-     account for the remaining runtime-eval, setter, class/instance and duplicate surfaces.
-  2. Configure SQLite verification/completion and fresh-clone gates after reviewed transfer.
-     Retain regex IDs meanwhile; no vendor/dependency update.
+  1. Complete the evidence-backed SQLite workflow: verification/completion policies,
+     receipts, fresh-clone initialization and real omission/reference/drift rejection.
+  2. Adopt canonical store/gates after those shared acceptance checks; preserve
+     historical imported claims and original provenance. Live regex remains meanwhile.
   [Phase scopes and exit criteria](parity/feature-phases.md) govern completion.
   Component fixes are internal tasks; continue through the phase acceptance matrix.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
 - **Status by area:**
-  - Tooling: v0.1.3 discovery/store checks and test-copy strict import pass;
-    154 declaration rows still lack an accepted distinct destination.
+  - Tooling: Chiasmus `601b89e` / Porting `a310f07` fix declaration coverage;
+    full reviewed strict imports and imported-candidate audit/export pass.
     Alys fork and regex-automata allocation fix
     remain installed. Codespan stays pinned around undeclared `uniwidth`.
   - Grammar frontend: Reference source is unchanged; four rows retain ported
@@ -56,12 +55,12 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
   - Discovery remains regex over all Ruby under the reference checkout, including
     documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+- **Last checkpoints:** `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
   `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-17; build/Logos/Alys retained from report phase):** `make lint` (191 files), `make test` (1,345 examples),
+- **Gates (2026-12-19):** `make lint` (191 files), `make test` (1,345 examples),
   `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -130,22 +129,21 @@
   unterminated trivia and commented rule lookahead now match the pinned source.
   The empty-rule-section gap is resolved; its intake snapshots remain linked
   from the completed declaration guide.
-- **Tooling retry (2026-12-17):** verified porting v0.1.3 inventories 1,800 full-scope
-  rows: 56 constants and 604 lexical test occurrences included. Runtime RSpec
-  limitations remain explicit in 16 provider reports. Reviewed maps leave 154 declaration
-  decisions unmatched; a full test copy strictly transfers 595 rows, preserving all 453
-  original decisions. No scope is excluded. [Review and remaining gaps](parity/porting-migration-review.md).
-  Fresh baseline SQLite audit/export and omission detection pass. Ruby is supported
-  through discovery-only reconciliation; callable signatures remain unavailable.
-  `make porting-readiness` exits 1 for incomplete declaration transfer; regex stays live.
-  [Current evidence/repair workflow](parity/porting-adoption.md); previous snapshots are historical.
+- **Tooling integration (2026-12-19):** configured Ruby inventory has 1,982 rows.
+  Reviewed source/test/combined inputs strictly transfer 1,299 / 595 / 1,894 rows,
+  preserving all 1,294 / 453 original decisions and every evidenced status/reference.
+  The imported SQLite candidate audits and exports identical rows. Located Racc
+  source-projection diagnostics and sixteen partial RSpec runtime reports remain
+  explicit. `make porting-readiness` passes with the tested rebuilt toolchain.
+  [Results, exact pins and reproduction](parity/porting-discovery-rebuild.md).
+  Phase 4 remains active for evidence receipts and live-store adoption; regex stays live.
 
 ## Current work and evidence
 
 - **Complete feature group:** [Grammar diagnostics and CLI warning behavior](parity/grammar-diagnostics.md).
 - **Complete feature group:** [Generated parser semantic/runtime behavior](parity/generated-runtime-execution.md).
 - **Complete feature group:** [Parser analysis reports and IELR visibility](parity/analysis-reports.md).
-- **Active group, declaration coverage blocked:** [tooling/signoff and reviewed porting adoption](parity/porting-adoption.md);
+- **Active group, verification/adoption pending:** [tooling/signoff and reviewed porting adoption](parity/porting-adoption.md);
   [scopes, dependencies and exit criteria](parity/feature-phases.md).
 - **Completed task notes:** [NameConflicts](parity/name-conflict-warnings.md), within Phase 1.
 - **Completed component evidence:** [preserved index](parity/completed-feature-index.md).
