@@ -96,6 +96,16 @@ crystal run --release bench/bench.cr
 LRAMA_BENCH_GRAMMAR=path/to/grammar.y crystal run --release bench/bench.cr
 ```
 
+## Grammar Diagrams
+
+`bin/lrama --diagram=grammar.html -o parser.cr grammar.y` writes linked SVG
+railroad diagrams with rule navigation and reverse references. `--diagram`
+uses `diagram.html`. Synthetic midrule action rules are hidden, and genuine
+empty rules retain their rails. The page works without JavaScript.
+
+The library exposes `Diagram#linked_sections`; native SVG layout and section
+records have [documented boundaries](plans/parity/linked-diagrams.md).
+
 ## Layout
 
 - `src/` - Crystal implementation

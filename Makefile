@@ -120,7 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
-.PHONY: porting-readiness porting-adoption porting-worklist inventory-legacy
+.PHONY: spec-linked-diagrams porting-readiness porting-adoption porting-worklist inventory-legacy
+spec-linked-diagrams:
+	bash spec/integration/linked_diagrams.sh
+
 porting-adoption: porting-readiness
 	ruby scripts/audit/porting_adoption.rb
 
@@ -399,6 +402,7 @@ help:
 	@echo "  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers"
 	@echo "  spec-bodies        - Compare protected action/prologue/EOF captures and generated programs"
 	@echo "  inventory          - Audit SQLite, source pin and reference paths"
+	@echo "  spec-linked-diagrams - Compare linked SVG semantics and execute diagram CLI output"
 	@echo "  porting-adoption - Exercise receipts, fresh clones and rejection checks"
 	@echo "  inventory-legacy - Validate frozen regex migration inputs"
 	@echo "  porting-readiness - Replay full-scope discovery and strict migration provenance"

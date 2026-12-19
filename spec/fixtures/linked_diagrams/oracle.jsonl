@@ -1,0 +1,8 @@
+["alternatives",[["$accept","rule-accept",["start","YYEOF"],["#rule-start"],[]],["start","rule-start",["value","value","ID"],["#rule-value","#rule-value"],["$accept"]],["value","rule-value",["ID"],[],["start"]],["unused","rule-unused",["ID"],[],[]]],[],false,false,true,true]
+["recursion",[["$accept","rule-accept",["start","YYEOF"],["#rule-start"],[]],["start","rule-start",["list"],["#rule-list"],["$accept","item"]],["list","rule-list",["list","ID","item"],["#rule-list","#rule-item"],["start","list"]],["item","rule-item",["ID","start"],["#rule-start"],["list"]]],[],false,false,true,true]
+["midrules",[["$accept","rule-accept",["start","YYEOF"],["#rule-start"],[]],["start","rule-start",["value","empty","actions"],["#rule-value","#rule-empty","#rule-actions"],["$accept"]],["value","rule-value",["ID"],[],["start"]],["empty","rule-empty",[],[],["start"]],["actions","rule-actions",[],[],["start"]]],[],false,false,true,true]
+["typed-midrules",[["$accept","rule-accept",["start","YYEOF"],["#rule-start"],[]],["start","rule-start",["value","empty"],["#rule-value","#rule-empty"],["$accept"]],["value","rule-value",["NUMBER"],[],["start"]],["empty","rule-empty",[],[],["start"]]],[],false,false,true,true]
+["aliases",[["$accept","rule-accept",["start","YYEOF"],["#rule-start"],[]],["start","rule-start",["ID","'+'","'\\n'"],[],["$accept"]]],[],false,false,true,true]
+["escaping",[["<rule & \"name\">","rule-rule-name",["<rule & \"name\">","missing","<script>&\"'"],["#rule-rule-name"],["<rule & \"name\">"]],["rule name","rule-rule-name-2",[],[],[]]],[],false,false,true,true]
+["unicode",[["规则","rule-rule",["💠"],["#rule-rule-2"],[]],["💠","rule-rule-2",[],[],["规则"]]],[],false,false,true,true]
+["empty",[],[],false,false,true,true]

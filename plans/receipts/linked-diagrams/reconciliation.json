@@ -1,0 +1,97 @@
+{
+  "status": "partial",
+  "source_mode": "ruby_discovery_only",
+  "mappings": [
+    {
+      "source_id": "lib/lrama/diagram.rb::method::Lrama::Diagram#default_style",
+      "source_name": "Lrama::Diagram#default_style",
+      "source_kind": "method",
+      "canonical": "diagram_default_style",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/diagram.rb::method::Lrama::Diagram#initialize",
+      "source_name": "Lrama::Diagram#initialize",
+      "source_kind": "method",
+      "canonical": "diagram_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/diagram.rb::method::Lrama::Diagram#linked_sections",
+      "source_name": "Lrama::Diagram#linked_sections",
+      "source_kind": "method",
+      "canonical": "diagram_linked_sections",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/diagram.rb::method::Lrama::Diagram#render",
+      "source_name": "Lrama::Diagram#render",
+      "source_kind": "method",
+      "canonical": "diagram_render",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/diagram.rb::method::Lrama::Diagram#template_dir",
+      "source_name": "Lrama::Diagram#template_dir",
+      "source_kind": "method",
+      "canonical": "diagram_template_dir",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/diagram.rb::method::Lrama::Diagram#template_file",
+      "source_name": "Lrama::Diagram#template_file",
+      "source_kind": "method",
+      "canonical": "diagram_template_file",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/diagram.rb::method::Lrama::Diagram.render",
+      "source_name": "Lrama::Diagram.render",
+      "source_kind": "method",
+      "canonical": "render",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/diagram.rb::method::Lrama::Diagram.require_railroad_diagrams",
+      "source_name": "Lrama::Diagram.require_railroad_diagrams",
+      "source_kind": "method",
+      "canonical": "require_railroad_diagrams",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/diagram.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/diagram.rb::type::Lrama::Diagram",
+      "source_name": "Lrama::Diagram",
+      "source_kind": "type",
+      "canonical": "diagram",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    }
+  ],
+  "explanation": "Qualified Ruby discovery names/owners do not automatically map to typed Crystal members; native Diagram reopenings also make the class match ambiguous. Explicit reviewed implementation/test references and executable scoped evidence are retained; no callable or whole-class parity is claimed."
+}

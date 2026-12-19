@@ -1,0 +1,10 @@
+[
+  {"name":"alternatives","source":"%token ID\n%%\nstart: value value | ID; value: ID | %empty; unused: ID;\n"},
+  {"name":"recursion","source":"%token ID\n%%\nstart: list; list: list ID | item; item: ID | start;\n"},
+  {"name":"midrules","source":"%token ID\n%%\nstart: { setup(); } value { check(); } empty | actions; value: ID; empty: %empty; actions: { setup(); } { finish(); };\n"},
+  {"name":"typed-midrules","source":"%union { int i; }\n%token <i> NUMBER\n%type <i> start value\n%%\nstart: value { $<i>$ = $1; } empty { $$ = $<i>2; }; value: NUMBER; empty: %empty;\n"},
+  {"name":"aliases","source":"%token ID \"identifier\"\n%%\nstart: ID '+' '\\n' | %empty;\n"},
+  {"name":"escaping","rules":[{"name":"<rule & \"name\">","rhs":[{"name":"<rule & \"name\">","term":false},{"name":"missing","term":false},{"name":"<script>&\"'","term":true}]},{"name":"rule name","rhs":[]}]},
+  {"name":"unicode","rules":[{"name":"规则","rhs":[{"name":"💠","term":false}]},{"name":"💠","rhs":[]}]},
+  {"name":"empty","rules":[]}
+]

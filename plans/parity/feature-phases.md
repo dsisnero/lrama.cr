@@ -138,3 +138,16 @@ Work as one group:
 ledger references/statuses are justified and adversarial checks consume real
 entities. SQLite adoption is complete; broad parity claims remain blocked by the
 explicit discovery-only and native behavior boundaries. This phase does not authorize a vendor or dependency update.
+
+## Phase 5 — Linked grammar diagrams (complete)
+
+Completed 2026-12-19: [native implementation, scoped source comparisons and receipt](linked-diagrams.md).
+The worklist review found text-only native diagram output despite source-linked
+SVG support. The completed capability spans section grouping, forward/reverse
+navigation, midrule exclusion, escaping, native SVG layout and real CLI execution.
+
+Eight full scoped observations match per grammar frontend; generated parsers
+execute eight nonempty/empty parses across both frontend/generated-lexer modes.
+The class and audited entrypoint rows remain partial for explicit native SVG,
+section-record and Ruby template/API boundaries. The scoped verification receipt
+is not promoted into whole-method completion. Shared gates and source tests pass.

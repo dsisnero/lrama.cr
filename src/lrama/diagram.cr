@@ -1,3 +1,5 @@
+require "xml"
+
 module Lrama
   class Diagram
     DEFAULT_STYLE = <<-CSS
@@ -50,82 +52,84 @@ module Lrama
     def initialize(@io : IO, @grammar : Grammar, template_name : String = "diagram/diagram.html")
     end
 
+    # Scoped native section data; SVG geometry uses the native renderer.
+    alias Section = NamedTuple(name: String, id: String, svg: String, referenced_by: Array(String))
+
     def render : Nil
-      @io << "<!DOCTYPE html>\n"
-      @io << "<html>\n"
-      @io << "<head>\n"
-      @io << "  <title>Lrama syntax diagrams</title>\n"
-      @io << "  <style>\n"
-      @io << default_style
-      @io << "  .diagram-header {\n"
-      @io << "    display: inline-block;\n"
-      @io << "    font-weight: bold;\n"
-      @io << "    font-size: 18px;\n"
-      @io << "    margin-bottom: -8px;\n"
-      @io << "    text-align: center;\n"
-      @io << "  }\n"
-      @io << "  .diagram-rule {\n"
-      @io << "    display: inline-block;\n"
-      @io << "    font: 14px/1.4 monospace;\n"
-      @io << "    text-align: left;\n"
-      @io << "    margin: 6px 0 24px;\n"
-      @io << "  }\n"
-      @io << "  svg {\n"
-      @io << "    width: 100%;\n"
-      @io << "  }\n"
-      @io << "  svg.railroad-diagram g.non-terminal text {\n"
-      @io << "    cursor: pointer;\n"
-      @io << "  }\n"
-      @io << "  h2.hover-header {\n"
-      @io << "    background-color: #90ee90;\n"
-      @io << "  }\n"
-      @io << "  svg.railroad-diagram g.non-terminal.hover-g rect {\n"
-      @io << "    fill: #eded91;\n"
-      @io << "    stroke: 5;\n"
-      @io << "  }\n"
-      @io << "  svg.railroad-diagram g.terminal.hover-g rect {\n"
-      @io << "    fill: #eded91;\n"
-      @io << "    stroke: 5;\n"
-      @io << "  }\n"
-      @io << "  </style>\n"
-      @io << "</head>\n"
-      @io << "<body align=\"center\">\n"
-      @io << diagrams
-      @io << "</body>\n"
-      @io << "</html>\n"
+      @io << "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
+      @io << "<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+      @io << "<title>Lrama syntax diagrams</title>\n<style>\n" << default_style
+      @io << "body { margin: 2rem; font-family: sans-serif; }\n"
+      @io << "section { margin-bottom: 3rem; scroll-margin-top: 1rem; }\n"
+      @io << ".diagram { overflow-x: auto; } svg { max-width: 100%; height: auto; }\n"
+      @io << "svg a:hover rect { fill: hsl(60, 100%, 83%); }\n</style>\n</head>\n<body>\n"
+      @io << "<h1>Lrama syntax diagrams</h1>\n" << diagrams << "</body>\n</html>\n"
     end
 
     def default_style : String
       DEFAULT_STYLE
     end
 
+    def linked_sections : Array(Section)
+      actions = @grammar.rules.select(&.original_rule).compact_map(&.lhs)
+      groups = @grammar.rules.reject(&.original_rule).group_by do |rule|
+        (rule.lhs || raise "Diagram rule has no resolved LHS").name
+      end
+      ids = section_ids(groups.keys)
+      alternatives = groups.transform_values do |rules|
+        rules.map { |rule| rule.rhs.reject { |symbol| actions.includes?(symbol) } }
+      end
+      groups.keys.map do |name|
+        references = alternatives.select do |_, branches|
+          branches.any? { |branch| branch.any? { |symbol| !symbol.term? && symbol.name == name } }
+        end.keys
+        {name: name, id: ids[name], svg: Railroad.new(name, alternatives[name], ids).render,
+         referenced_by: references}
+      end
+    end
+
+    # Compatibility HTML view, now using the same linked sections as render.
     def diagrams : String
+      sections = linked_sections
+      ids = sections.to_h { |section| {section[:name], section[:id]} }
       String.build do |io|
-        @grammar.unique_rule_s_values.each do |s_value|
-          rules = @grammar.select_rules_by_s_value(s_value)
-          io << "\n<h2 class=\"diagram-header\">#{escape_html(s_value)}</h2>\n"
-          io << "<pre class=\"diagram-rule\">"
-          rules.each_with_index do |rule, index|
-            prefix = index.zero? ? "" : "  | "
-            io << "#{prefix}#{escape_html(rule_rhs(rule))}\n"
+        sections.each do |section|
+          io << "<section id=\"#{section[:id]}\">\n"
+          io << "<h2 class=\"diagram-header\">#{escape_html(section[:name])}</h2>\n"
+          io << "<div class=\"diagram\">#{section[:svg]}</div>\n"
+          unless section[:referenced_by].empty?
+            io << "<p>Referenced by: "
+            section[:referenced_by].each do |name|
+              io << "<a href=\"##{ids[name]}\">#{escape_html(name)}</a> "
+            end
+            io << "</p>\n"
           end
-          io << "</pre>\n"
+          io << "</section>\n"
         end
       end
     end
 
-    private def rule_rhs(rule : Grammar::Rule) : String
-      return "%empty" if rule.empty_rule?
-      rule.rhs.map(&.display_name).join(" ")
+    private def section_ids(names : Array(String)) : Hash(String, String)
+      used = Set(String).new
+      names.to_h do |name|
+        slug = name.downcase.gsub(/[^a-z0-9]+/, "-").strip('-')
+        slug = "rule" if slug.empty?
+        base = "rule-#{slug}"
+        id = base
+        suffix = 1
+        until used.add?(id)
+          suffix += 1
+          id = "#{base}-#{suffix}"
+        end
+        {name, id}
+      end
     end
 
     private def escape_html(text : String) : String
-      text
-        .gsub("&", "&amp;")
-        .gsub("<", "&lt;")
-        .gsub(">", "&gt;")
-        .gsub("\"", "&quot;")
-        .gsub("'", "&#39;")
+      text.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;")
+        .gsub("\"", "&quot;").gsub("'", "&#39;")
     end
   end
 end
+
+require "./diagram/railroad"

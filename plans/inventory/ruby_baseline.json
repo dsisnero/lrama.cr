@@ -2418,10 +2418,46 @@
         "name": "Lrama::Diagram#linked_sections"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/diagram.rb::method::linked_sections; original notes: Unaudited current-baseline declaration; area=cli-reporting"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/diagram.rb::method::linked_sections; original notes: Unaudited current-baseline declaration; area=cli-reporting; Linked diagram phase: section order/IDs, labels/edges, reverse references, midrule exclusion and grammar preservation match eight complete scoped Ruby observations in both lexer frontends. Native SVG geometry/style and four-field section records differ; Ruby text projection, ERB templates and gem loading remain outside this scoped contract. See plans/parity/linked-diagrams.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/railroad.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagram_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/linked_diagrams.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/linked_diagrams.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/linked_diagrams.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/linked-diagrams.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/diagram.rb::method::Lrama::Diagram#render",
@@ -2430,10 +2466,46 @@
         "name": "Lrama::Diagram#render"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/diagram.rb::method::render; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/diagram.rb::method::render; original notes: auto-generated; Linked diagram phase: section order/IDs, labels/edges, reverse references, midrule exclusion and grammar preservation match eight complete scoped Ruby observations in both lexer frontends. Native SVG geometry/style and four-field section records differ; Ruby text projection, ERB templates and gem loading remain outside this scoped contract. See plans/parity/linked-diagrams.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/railroad.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagram_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/linked_diagrams.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/linked_diagrams.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/linked_diagrams.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/linked-diagrams.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/diagram.rb::method::Lrama::Diagram#template_dir",
@@ -2466,10 +2538,46 @@
         "name": "Lrama::Diagram.render"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/diagram.rb::method::Diagram.render; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/diagram.rb::method::Diagram.render; original notes: auto-generated; Linked diagram phase: section order/IDs, labels/edges, reverse references, midrule exclusion and grammar preservation match eight complete scoped Ruby observations in both lexer frontends. Native SVG geometry/style and four-field section records differ; Ruby text projection, ERB templates and gem loading remain outside this scoped contract. See plans/parity/linked-diagrams.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/railroad.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagram_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/linked_diagrams.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/linked_diagrams.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/linked_diagrams.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/linked-diagrams.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/diagram.rb::method::Lrama::Diagram.require_railroad_diagrams",
@@ -2502,10 +2610,46 @@
         "name": "Lrama::Diagram"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/diagram.rb::class::Diagram; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/diagram.rb::class::Diagram; original notes: auto-generated; Linked diagram phase: section order/IDs, labels/edges, reverse references, midrule exclusion and grammar preservation match eight complete scoped Ruby observations in both lexer frontends. Native SVG geometry/style and four-field section records differ; Ruby text projection, ERB templates and gem loading remain outside this scoped contract. See plans/parity/linked-diagrams.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/railroad.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagram_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/linked_diagrams.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/linked_diagrams.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/linked_diagrams.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/linked-diagrams.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/digraph.rb::method::Lrama::Digraph#compute",

@@ -2,14 +2,15 @@
 
 ## Where we are
 
-- **Current focus:** [Phase 4 — tooling/signoff](parity/porting-adoption.md) complete:
-  the reviewed SQLite workflow now owns inventory, bootstrap, export and evidence.
+- **Current focus:** [Linked grammar diagrams](parity/linked-diagrams.md), complete:
+  linked SVG, reverse references, midrule exclusion and CLI execution now agree
+  with the scoped source contract; SVG geometry/style remain native.
 - **Next up — feature-sized phases:**
-  1. Review the canonical worklist and native frontend boundaries to define the
-     next coherent behavior phase; all four previously queued phases are complete.
-  2. Add exact policies/receipts with each new behavior claim; imported claims
-     remain historical until reverified. The resolver re-audit remains deferred.
-  [Phase scopes and exit criteria](parity/feature-phases.md) retain completed scope.
+  1. Review remaining native frontend public contracts as the next coherent
+     behavior phase, using the canonical worklist and retained boundaries.
+  2. Add exact policies/receipts alongside new claims; keep the resolver re-audit
+     deferred. Imported claims remain historical until reverified.
+  [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
 - **Status by area:**
   - Tooling: Chiasmus `601b89e` / Porting `a310f07` fix declaration coverage;
@@ -40,7 +41,9 @@
   - Runtime/codegen: integrated execution covers values/locations, midrules, params,
     hooks and recovery; source C template/public APIs remain explicit native boundaries.
   - CLI/reporters: integrated warning/diagnostic phase complete at native boundaries;
-    complete report/trace/CLI and IELR/annotation text now has scoped Phase 3 evidence.
+    complete report/trace/CLI and IELR/annotation text has scoped Phase 3 evidence.
+    Linked SVG diagram navigation now has eight paired cases per frontend and
+    eight generated parses; four native API rows remain partial.
 - **Pins and scope:**
   - Current: `ruby/lrama v0.8.0-193-g6e5d75d9`, commit
     `6e5d75d9679195e0973e87b7d0736da0dfb6549c` under `lrama/`.
@@ -49,17 +52,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 226 `ported`, 217 `partial`, 13 `intentional_divergence`,
-    1,526 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 226 `ported`, 221 `partial`, 13 `intentional_divergence`,
+    1,522 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+- **Last checkpoints:** `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
   `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-19):** `make lint` (191 files), `make test` (1,345 examples),
+- **Gates (2026-12-19):** `make lint` (192 files), `make test` (1,350 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -140,6 +143,8 @@
   remains unavailable. [Daily commands and environment](../docs/porting.md).
 
 ## Current work and evidence
+
+- **Complete feature group:** [Linked grammar diagrams](parity/linked-diagrams.md).
 
 - **Complete feature group:** [Grammar diagnostics and CLI warning behavior](parity/grammar-diagnostics.md).
 - **Complete feature group:** [Generated parser semantic/runtime behavior](parity/generated-runtime-execution.md).

@@ -105,3 +105,25 @@ Reconciliation does not certify completion.
 The historical regex gate remains available as `make inventory-legacy`, with
 `PARITY_SKILL_DIR=$HOME/.codex/skills/cross-language-crystal-parity` on this host.
 Do not refresh those TSVs or make new decisions there.
+
+## Additional scoped verification profiles
+
+`PORTING_WORKFLOW` selects a reviewed workflow JSON file for the wrapper; the
+Counter profile remains the default. The selected profile is serialized into the
+effective configuration and fingerprinted by Porting. For linked-diagram semantics:
+
+```bash
+PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" ruby scripts/audit/prepare_diagram_verification.rb
+export PORTING_WORKFLOW=plans/diagrams-workflow.json
+# Use mise Ruby for the wrapper and its source check; then verify with the current revision.
+PATH="$HOME/.local/share/mise/installs/ruby/latest/bin:$PATH" ruby scripts/porting.rb verify --request temp/verify.json
+unset PORTING_WORKFLOW
+```
+
+Preparation stages the exact installed railroad_diagrams 1.1.0 and REXML source
+under `temp/`; receipt inputs capture those bytes rather than assuming a gem
+version proves behavior. The source/native collectors compare the committed
+scoped oracle before reporting eight passing cases each. This profile verifies
+the documented section/navigation contract; Diagram rows remain partial for
+native layout/record and unsupported Ruby API boundaries. Do not use `complete`
+to turn this scoped receipt into a whole-method parity claim.
