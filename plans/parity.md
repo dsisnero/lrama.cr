@@ -2,20 +2,19 @@
 
 ## Where we are
 
-- **Current focus:** [Phase 4 — tooling/signoff](parity/porting-adoption.md), strict transfer complete:
-  [discovery fixes and exact Porting rebuild](parity/porting-discovery-rebuild.md) account
-  for every original declaration/test decision; the imported SQLite candidate audits.
+- **Current focus:** [Phase 4 — tooling/signoff](parity/porting-adoption.md) complete:
+  the reviewed SQLite workflow now owns inventory, bootstrap, export and evidence.
 - **Next up — feature-sized phases:**
-  1. Complete the evidence-backed SQLite workflow: verification/completion policies,
-     receipts, fresh-clone initialization and real omission/reference/drift rejection.
-  2. Adopt canonical store/gates after those shared acceptance checks; preserve
-     historical imported claims and original provenance. Live regex remains meanwhile.
-  [Phase scopes and exit criteria](parity/feature-phases.md) govern completion.
-  Component fixes are internal tasks; continue through the phase acceptance matrix.
+  1. Review the canonical worklist and native frontend boundaries to define the
+     next coherent behavior phase; all four previously queued phases are complete.
+  2. Add exact policies/receipts with each new behavior claim; imported claims
+     remain historical until reverified. The resolver re-audit remains deferred.
+  [Phase scopes and exit criteria](parity/feature-phases.md) retain completed scope.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
 - **Status by area:**
   - Tooling: Chiasmus `601b89e` / Porting `a310f07` fix declaration coverage;
-    full reviewed strict imports and imported-candidate audit/export pass.
+    full reviewed imports, evidence completion, fresh-clone bootstrap and rejection
+    matrix pass; SQLite is canonical.
     Alys fork and regex-automata allocation fix
     remain installed. Codespan stays pinned around undeclared `uniwidth`.
   - Grammar frontend: Reference source is unchanged; four rows retain ported
@@ -50,18 +49,18 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Current ledger: 226 `ported`, 217 `partial`, 13 `intentional_divergence`,
-    and 838 `missing` declarations; 1,294 declarations and 453 test rows total.
+  - Canonical ledger: 226 `ported`, 217 `partial`, 13 `intentional_divergence`,
+    1,526 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
-  - Discovery remains regex over all Ruby under the reference checkout, including
-    documentation/examples. No parser, scope, or kind-vocabulary migration occurred.
-- **Last checkpoints:** `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+    Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
+    frozen history; reviewed occurrence identities are now live.
+- **Last checkpoints:** `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
   `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
 - **Gates (2026-12-19):** `make lint` (191 files), `make test` (1,345 examples),
-  `make inventory` (1,294 declarations / 453 tests; regex), `make build`,
+  `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
   `make spec-analysis-reports`: 294 library / 50 exact CLI observations per frontend; eight programs / 40 parses.
@@ -129,21 +128,23 @@
   unterminated trivia and commented rule lookahead now match the pinned source.
   The empty-rule-section gap is resolved; its intake snapshots remain linked
   from the completed declaration guide.
-- **Tooling integration (2026-12-19):** configured Ruby inventory has 1,982 rows.
-  Reviewed source/test/combined inputs strictly transfer 1,299 / 595 / 1,894 rows,
-  preserving all 1,294 / 453 original decisions and every evidenced status/reference.
-  The imported SQLite candidate audits and exports identical rows. Located Racc
-  source-projection diagnostics and sixteen partial RSpec runtime reports remain
-  explicit. `make porting-readiness` passes with the tested rebuilt toolchain.
-  [Results, exact pins and reproduction](parity/porting-discovery-rebuild.md).
-  Phase 4 remains active for evidence receipts and live-store adoption; regex stays live.
+- **Tooling integration (2026-12-19):** strict reviewed transfer preserves every
+  original decision; [exact rebuild evidence](parity/porting-discovery-rebuild.md).
+  `make porting-readiness` and adoption acceptance pass. Both real Counter
+  collectors execute nine cases / 36 values; verification, completion and fresh
+  cloning pass. Omission, missing reference, source/target staleness, behavior
+  corruption and declaration/body-only drift reject. [Receipts](receipts/counter/README.md).
+  `make inventory` now bootstraps SQLite and checks source pin/cleanliness,
+  discovery, references and full export equality. Imported statuses stay historical;
+  fresh stores must reverify before completion. Ruby callable/runtime coverage
+  remains unavailable. [Daily commands and environment](../docs/porting.md).
 
 ## Current work and evidence
 
 - **Complete feature group:** [Grammar diagnostics and CLI warning behavior](parity/grammar-diagnostics.md).
 - **Complete feature group:** [Generated parser semantic/runtime behavior](parity/generated-runtime-execution.md).
 - **Complete feature group:** [Parser analysis reports and IELR visibility](parity/analysis-reports.md).
-- **Active group, verification/adoption pending:** [tooling/signoff and reviewed porting adoption](parity/porting-adoption.md);
+- **Complete feature group:** [tooling/signoff and reviewed porting adoption](parity/porting-adoption.md);
   [scopes, dependencies and exit criteria](parity/feature-phases.md).
 - **Completed task notes:** [NameConflicts](parity/name-conflict-warnings.md), within Phase 1.
 - **Completed component evidence:** [preserved index](parity/completed-feature-index.md).
@@ -166,11 +167,13 @@ These b5eba1e snapshots are historical evidence, not current class-level signoff
 
 ## Inventory policy and native choices
 
-The [curated ledger](inventory/ruby_port_inventory.tsv) owns current decisions.
-Keep one current `# baseline=` pin and the regex `# kinds=` vocabulary in each
-manifest. Rebase surviving IDs, preserve evidence separately, and audit changed
-claims; never regenerate over the curated ledger. `make inventory` checks scope,
-references, drift, and plan size, not behavioral equivalence.
+The [committed JSON export](inventory/ruby_baseline.json) seeds the ignored
+canonical SQLite store. Porting owns revision-checked decisions and export;
+new `ported` claims require real verification and completion. Original TSVs,
+regex vocabulary and provenance remain frozen migration history. Preserve their
+source pin; use reviewed store migration on an upstream bump. Inventory checks
+source cleanliness/pin, discovery drift, references, export equality and plan
+size; it does not establish behavioral equivalence. [Workflow](../docs/porting.md).
 
 Crystal parser output and `Lrama::Runtime` replace upstream C output. Bitmap
 storage uses `Set(Int32)`; raw integer bitmap arguments and

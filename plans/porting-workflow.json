@@ -1,0 +1,156 @@
+{
+  "policies": [
+    {
+      "digest_version": 1,
+      "id": "lib/lrama/grammar/counter.rb::method::Lrama::Grammar::Counter#increment",
+      "version": "counter-integer-contract-v1",
+      "source_paths": [
+        "lib/lrama/grammar/counter.rb"
+      ],
+      "targets": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/counter.cr",
+          "scheme": "path",
+          "path": "src/lrama/grammar/counter.cr",
+          "root": "target"
+        }
+      ],
+      "requirements": [
+        {
+          "criterion": "reviewed_mapping",
+          "check_id": "counter-source",
+          "selection": {
+            "id": "counter-source",
+            "granularity": "suite"
+          }
+        },
+        {
+          "criterion": "executed_test",
+          "check_id": "counter-native",
+          "selection": {
+            "id": "counter-native",
+            "granularity": "suite"
+          },
+          "link": {
+            "role": "test",
+            "locator": "scripts/audit/counter_receipt.cr",
+            "scheme": "path",
+            "root": "target",
+            "path": "scripts/audit/counter_receipt.cr"
+          }
+        }
+      ]
+    }
+  ],
+  "planning": {},
+  "verification": {
+    "profile": {
+      "digest_version": 1,
+      "id": "lrama-counter",
+      "version": "1",
+      "inputs": [
+        {
+          "root": "source",
+          "role": "source",
+          "path": "lib/lrama/grammar/counter.rb"
+        },
+        {
+          "root": "target",
+          "role": "target",
+          "path": "src/lrama/grammar/counter.cr"
+        },
+        {
+          "root": "target",
+          "role": "test",
+          "path": "scripts/audit/counter_receipt.rb"
+        },
+        {
+          "root": "target",
+          "role": "test",
+          "path": "scripts/audit/counter_receipt.cr"
+        },
+        {
+          "root": "target",
+          "role": "test",
+          "path": "spec/fixtures/counter_seeds.txt"
+        },
+        {
+          "root": "target",
+          "role": "test",
+          "path": "plans/parity/counter-bounds/ruby.txt"
+        },
+        {
+          "root": "target",
+          "role": "configuration",
+          "path": "plans/porting-workflow.json"
+        }
+      ],
+      "checks": [
+        {
+          "id": "counter-source",
+          "tool": {
+            "executable": "@ruby",
+            "version": "@version"
+          },
+          "argv": [
+            {
+              "value": "scripts/audit/counter_receipt.rb",
+              "root": "target"
+            },
+            {
+              "value": ".",
+              "root": "source"
+            }
+          ],
+          "selections": [
+            {
+              "id": "counter-source",
+              "granularity": "suite"
+            }
+          ],
+          "environment": {
+            "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+            "CRYSTAL_CACHE_DIR": "@cache"
+          },
+          "working_root": "target",
+          "working_path": ".",
+          "timeout_nanoseconds": 120000000000,
+          "output_limit": 65536,
+          "collection_protocol": 1
+        },
+        {
+          "id": "counter-native",
+          "tool": {
+            "executable": "@crystal",
+            "version": "@version"
+          },
+          "argv": [
+            {
+              "value": "run"
+            },
+            {
+              "value": "scripts/audit/counter_receipt.cr",
+              "root": "target"
+            }
+          ],
+          "selections": [
+            {
+              "id": "counter-native",
+              "granularity": "suite"
+            }
+          ],
+          "environment": {
+            "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+            "CRYSTAL_CACHE_DIR": "@cache"
+          },
+          "working_root": "target",
+          "working_path": ".",
+          "timeout_nanoseconds": 120000000000,
+          "output_limit": 65536,
+          "collection_protocol": 1
+        }
+      ]
+    }
+  }
+}

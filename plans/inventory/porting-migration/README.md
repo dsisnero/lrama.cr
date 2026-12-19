@@ -1,6 +1,8 @@
 # Reviewed migration inputs
 
-These are candidate migration inputs, not the authoritative live ledger.
+These are frozen migration inputs, not the authoritative live ledger.
+The canonical SQLite seed/export is [ruby_baseline.json](../ruby_baseline.json);
+[the adoption record](../../parity/porting-adoption.md) explains its evidence boundaries.
 `decision-provenance.json` version 2 pins source, original ledger, tool and reviewed
 file hashes and accounts for every original value and destination occurrence.
 

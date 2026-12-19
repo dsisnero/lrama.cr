@@ -17,7 +17,7 @@ make build     # shards build
 make format    # crystal tool format src spec
 make lint      # crystal tool format --check src spec; ./bin/ameba src spec
 make test      # crystal spec (alias for make spec)
-make inventory # validate Ruby manifests and Crystal reference paths
+make inventory # audit SQLite ledger, source pin and reference paths
 make clean     # remove temp/*, log/*, cache, and generated build artifacts
 make help      # additional sample, documentation, and benchmark commands
 ```
@@ -47,21 +47,30 @@ Do not run update targets just to resume work.
 
 ## Parity tooling
 
-The active canonical skill is `${HOME}/.agents/skills/cross-language-crystal-parity`.
-`make inventory` calls its installed scripts directly, never copied helpers.
-Override `PARITY_SKILL_DIR` for another installation. The curated ledger uses
-`regex` discovery; retain that vocabulary until a reviewed manifest/ID migration.
+The canonical skill is `${HOME}/.agents/skills/porting-parity`.
+Porting owns discovery, SQLite state, audit, reconciliation and completion.
+`plans/project/` is the ignored live ledger; `plans/inventory/ruby_baseline.json`
+is its committed seed/export. `make inventory` bootstraps only absent stores and
+checks full discovery, clean pinned vendor files, references and export equality.
+
+Configure the tested binary/grammar environment from [docs/porting.md](docs/porting.md),
+then run:
 
 ```bash
 make inventory-preflight
-PORT_PARSER=regex make inventory
+make inventory
 ```
 
-Check `PARITY_DISCOVERY_BACKEND=regex` in output and `backend` in generated
-`plans/inventory/*.metadata.json`. A requested parser is not evidence of the
-backend. This gate detects drift and stale references; it does not prove behavior.
-The baseline scans all Ruby declarations/tests under `lrama/`, including examples
-and documentation code. Initial `missing` rows mean unaudited, not proven absent.
+Use `ruby scripts/porting.rb <command> --request temp/request.json` for evidence
+and revision-checked mutations; export through Porting before committing. New
+`ported` decisions require `verify` and `complete`. Imported claims remain
+historical until reverified. Ruby discovery is source-only; structural audit
+and native regression tests do not prove behavior. Missing rows mean unaudited.
+
+Original regex TSVs, IDs and provenance remain unchanged migration history.
+`make inventory-legacy` uses the installed cross-language skill scripts for
+historical checks (`PARITY_SKILL_DIR` selects that installation). Never refresh
+those TSVs or make new decisions there. No copied discovery/policy engine exists.
 
 ## Session continuity
 
@@ -70,16 +79,16 @@ At the start of every session:
 1. Read `plans/parity.md` → **Where we are** for focus, ordered next features,
    area status, and known gate failures. Do not reconstruct progress from history.
 2. Skim `git log --oneline -10` and `git status` to confirm the working tree.
-3. Verify the installed scripts/parser with `make inventory-preflight`, then run
+3. Verify the installed binary/grammars with `make inventory-preflight`, then run
    `make lint`, `make test`, and `make inventory` before changes.
 
 Refresh the plan after each feature. Per-symbol decisions belong in
-`plans/inventory/ruby_port_inventory.tsv`; feature-sized work belongs in the plan.
+the SQLite store and its JSON export; feature-sized work belongs in the plan.
 Plan remaining work as coherent feature phases with shared integration and exit
 criteria. Component fixes, message changes and helper audits are internal tasks;
 continue until the active phase's capability and acceptance checks are complete.
 Intermediate progress commits do not close a phase or advance the phase queue.
-Keep its `# baseline=` pin current. Rebase the ledger on an upstream bump;
+Keep the manifest baseline pin current. Migrate the ledger on an upstream bump;
 retain release history separately rather than appending different baselines.
 Keep `plans/parity.md` within 200 lines / 16,000 UTF-8 bytes: current status,
 ordered next steps, and links.
@@ -96,7 +105,7 @@ A ported feature is complete only when:
 1. Its API and behavior are implemented.
 2. Upstream tests or equivalent characterization specs exist and pass.
 3. `make lint`, `make test`, and `make inventory` pass.
-4. Inventory rows have accurate status and existing `crystal_refs` evidence.
+4. Inventory rows have accurate status and existing implementation/test/documentation references.
 5. `plans/parity.md` and its **Where we are** block reflect the completed work.
 6. Intentional divergences and their rationale are documented in the plan.
 7. The feature, tests, inventory, and plan are committed together before the next

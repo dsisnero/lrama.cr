@@ -11,15 +11,17 @@ is current; the [original roadmap](../plan.md) supplies historical detail. Keep 
 16,000 UTF-8 bytes and load only the active feature page; `make inventory` checks
 this size budget before discovery.
 
-Use [the symbol ledger](../plans/inventory/ruby_port_inventory.tsv) for individual
+Use [the committed export](../plans/inventory/ruby_baseline.json) for individual
 parity decisions. Its initial `missing` rows are unaudited discovery results.
 Validate it before relying on it:
 
 ```bash
 make inventory
-awk -F '\t' '!/^#/ && NF {print $3}' \
-  plans/inventory/ruby_port_inventory.tsv | sort | uniq -c
 ```
+
+The ignored SQLite store is canonical; the export seeds a missing store. Imported
+claims remain historical until reverified. [Toolchain and evidence commands](porting.md)
+explain the required environment and exact receipt policy.
 
 ## 2. Confirm the working tree
 
@@ -33,23 +35,20 @@ into a feature commit.
 
 ## 3. Check the baseline
 
+Configure `PORTING_BIN` and `PORTING_GRAMMAR_DIR` from [the tested workflow](porting.md),
+then run:
+
 ```bash
 make inventory-preflight
 make lint
 make test
-PORT_PARSER=regex make inventory
+make inventory
 ```
 
-The Makefile invokes the canonical installed skill at
-`${HOME}/.agents/skills/cross-language-crystal-parity`. Override
-`PARITY_SKILL_DIR` if necessary; inspect the target before diagnosing discovery.
-Require `PARITY_DISCOVERY_BACKEND=regex` and matching `backend` values in
-`plans/inventory/*.metadata.json`. Keep regex vocabulary until a reviewed ID
-migration. `make inventory` only checks; intentional manifest refresh commands
-are in [Development](development.md).
-
-Compare failures with the plan's recorded baseline. Resolve new regressions
-before proceeding and do not claim a feature complete while gates fail.
+The gate validates binary/grammar hashes, full source occurrences, clean vendor
+files, baseline/identity drift, references and store/export equality. It never
+resets an existing store or regenerates historical TSVs. Resolve new failures
+before proceeding; preserve recorded Ruby discovery/runtime boundaries.
 
 ## 4. Pick the next feature
 
@@ -76,11 +75,9 @@ not the current queue; follow the active feature link in the main plan.
 
 Keep `shard.override.yml` with the lockfile: it selects the untagged regex-automata
 allocation fix. Codespan is deliberately pinned around an upstream undeclared
-`uniwidth` dependency. Details are in [Development](development.md). If inventory
-fails with `Permission denied` before discovery, check installed helper modes
-against the canonical skill scripts; this session restored executable bits on
-23 byte-identical installed files. Do not mistake that installation fault for a
-Ruby inventory drift failure.
+`uniwidth` dependency. Details are in [Development](development.md). The historical
+`make inventory-legacy` target needs the installed cross-language skill override
+on this host. It is migration-provenance validation, not the live gate.
 
 The Alys patch is pushed to its fork; `temp/alys` and profiling traces are
 disposable. Source records live in [the patch note](patches/alys-macos.md).
@@ -88,7 +85,7 @@ The sibling `../shards_issues/regex-automata.1.md` issue note and the separately
 edited `/Users/dominic/.agents/skills/crystal_forge` checkout are outside this
 repository; inspect their state separately if returning to profiling/skill work.
 
-Use the locked local Ameba through `make lint`. Keep the regex inventory policy
+Use the locked local Ameba through `make lint`. Keep the reviewed SQLite identity policy
 and reference submodule pins unchanged during routine feature work. Native
 reconciliation's zero-Ruby-facts result remains unusable as completion evidence;
 see the main plan's separate parity-signoff limitations.

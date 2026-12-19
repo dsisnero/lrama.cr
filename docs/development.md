@@ -146,12 +146,11 @@ The new inventory is an unaudited discovery baseline, not a measure of
 implemented behavior. See the plan before interpreting `missing` rows.
 
 Additional quality targets are `make lint`, `make test`, `make inventory`,
-and `make inventory-preflight`. `make inventory` checks existing manifests;
-it never refreshes them. Override `PARITY_SKILL_DIR` when the installed
-cross-language parity skill lives elsewhere. The ledger uses `PORT_PARSER=regex`.
-For an intentional upstream refresh, use the installed skill's
-`scripts/ensure_parity_plan.sh . lrama ruby regex 1`, review source/test
-manifest diffs, and reconcile the curated port inventory separately.
+and `make inventory-preflight`. [The SQLite workflow](porting.md) documents the
+verified toolchain, bootstrap, export and evidence commands. `make inventory`
+checks the live store against its committed seed and source; it never resets
+existing decisions. Historical regex TSVs remain frozen migration provenance.
+An upstream refresh needs a reviewed Porting baseline/migration and re-verification.
 
 Keep scratch files under `temp/`. `make format` and `make lint` target `src/`
 and `spec/`; API documentation uses `src/lrama.cr`. `make clean` removes

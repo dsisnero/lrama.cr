@@ -111,12 +111,12 @@ Work as one group:
 analysis decisions as source; identifiers/counts agree with generated behavior;
 intentional textual/native boundaries and aggregate reporter claims are accurate.
 
-## Phase 4 — Parity tooling and evidence signoff (active; separate migration)
+## Phase 4 — Parity tooling and evidence signoff (complete)
 
-2026-12-19: [discovery fixes, exact engine rebuild and complete strict imports](porting-discovery-rebuild.md).
-Declaration transfer and imported-candidate audit/export now pass. The phase stays
-open for verification/completion receipts and live-store/fresh-clone adoption;
-regex remains authoritative meanwhile.
+2026-12-19: [strict import and exact engine rebuild](porting-discovery-rebuild.md),
+then [evidence/fresh-clone acceptance and canonical SQLite adoption](porting-adoption.md).
+All four queued phases are complete. Future phases start from the canonical
+worklist and native boundaries; the resolver re-audit remains deferred.
 
 **Outcome:** reliable discovery/reconciliation can support reviewed parity claims
 without treating native regression success or empty discovery output as parity.
@@ -136,5 +136,5 @@ Work as one group:
 
 **Exit:** reviewed migration/evidence demonstrates coverage and detects drift;
 ledger references/statuses are justified and adversarial checks consume real
-entities. Until then, regex remains authoritative and broad parity claims stay
-blocked. This phase does not authorize a vendor or dependency update.
+entities. SQLite adoption is complete; broad parity claims remain blocked by the
+explicit discovery-only and native behavior boundaries. This phase does not authorize a vendor or dependency update.

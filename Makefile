@@ -120,7 +120,14 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
-.PHONY: porting-readiness
+.PHONY: porting-readiness porting-adoption porting-worklist inventory-legacy
+porting-adoption: porting-readiness
+	ruby scripts/audit/porting_adoption.rb
+
+porting-worklist: inventory
+	ruby scripts/porting.rb reconcile --typed --source-language ruby --include-tests --target-include src --rules plans/parity_rules.yml --out temp/porting/reconciliation > temp/porting/reconcile.json
+	ruby scripts/porting.rb worklist --report temp/porting/reconciliation/report.json --limit 20
+
 porting-readiness:
 	ruby scripts/audit/porting_readiness.rb
 
@@ -197,10 +204,15 @@ spec-rule-values:
 	bash spec/integration/rule_values.sh
 
 inventory-preflight:
-	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . ruby "$(PORT_PARSER)"
+	ruby scripts/porting.rb preflight
 
-# Check curated state without regenerating any manifests.
+# Bootstrap a missing local SQLite store; check discovery, references and committed export.
 inventory: inventory-preflight
+	ruby scripts/porting.rb inventory
+
+# Frozen migration provenance; never regenerate over the original decisions.
+inventory-legacy:
+	"$(PARITY_SKILL_DIR)/scripts/verify_skill_install.sh" . ruby "$(PORT_PARSER)"
 	"$(PARITY_SKILL_DIR)/scripts/check_port_inventory.sh" . plans/inventory/ruby_port_inventory.tsv lrama ruby
 	"$(PARITY_SKILL_DIR)/scripts/check_source_parity.sh" . plans/inventory/ruby_source_parity.tsv lrama ruby
 	"$(PARITY_SKILL_DIR)/scripts/check_test_parity.sh" . plans/inventory/ruby_test_parity.tsv lrama ruby
@@ -386,9 +398,11 @@ help:
 	@echo "  spec-directives    - Compare complete directive names, boundaries and diagnostics"
 	@echo "  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers"
 	@echo "  spec-bodies        - Compare protected action/prologue/EOF captures and generated programs"
-	@echo "  inventory          - Check pinned Ruby parity manifests and Crystal references"
-	@echo "  porting-readiness - Diagnose the separate porting candidate; fails until migration blockers clear"
-	@echo "  inventory-preflight - Verify installed parity tooling and parser backend"
+	@echo "  inventory          - Audit SQLite, source pin and reference paths"
+	@echo "  porting-adoption - Exercise receipts, fresh clones and rejection checks"
+	@echo "  inventory-legacy - Validate frozen regex migration inputs"
+	@echo "  porting-readiness - Replay full-scope discovery and strict migration provenance"
+	@echo "  inventory-preflight - Verify pinned Porting binary, grammars and backends"
 	@echo "  format             - Format src/ and spec/"
 	@echo "  docs               - Generate documentation"
 	@echo "  clean              - Clean temp/, log/, cache, and built examples"

@@ -1,0 +1,107 @@
+# SQLite parity workflow
+
+`plans/project/` is the local canonical Porting ledger. The committed
+[JSON export](../plans/inventory/ruby_baseline.json) seeds a missing store and
+makes changes reviewable. Original regex TSVs and their decision provenance are
+frozen migration history. They are not parallel working ledgers.
+
+## Toolchain and daily gates
+
+The tested build is recorded in
+[toolchain.json](../plans/inventory/porting-migration/toolchain.json).
+Until a compatible release is reviewed, configure this host with:
+
+```bash
+export PORTING_BIN=/Users/dominic/.codex/worktrees/ruby-discovery/porting/bin/porting
+export PORTING_GRAMMAR_DIR="$HOME/.cache/porting/v0.1.3/darwin-aarch64/grammars"
+make inventory-preflight
+make lint
+make test
+make inventory
+```
+
+The preflight validates the actual binary and Ruby/Crystal grammar hashes and
+native/SQLite/process capabilities. A different release requires an explicit
+identity/toolchain review. There is no automatic dependency or reference update.
+The current verified grammar hashes are for macOS ARM64.
+
+`make inventory` initializes only absent local stores, audits all 1,982 source
+occurrences and implementation/test/documentation paths, requires clean tracked
+vendor files, checks the source pin and discovery baseline, and compares the
+entire SQLite export with the committed seed. Existing store changes are never
+silently reset. Export reviewed changes before committing them:
+
+```bash
+ruby scripts/porting.rb export --out plans/inventory/ruby_baseline.json
+make inventory
+```
+
+`porting.json` is the structural CLI configuration. The wrapper also loads
+[the reviewed policy/profile](../plans/porting-workflow.json), resolves Ruby and
+Crystal executables and versions, and writes the effective configuration to
+`temp/porting/config.json`. Porting fingerprints the executables, declared input
+files, profile, checks, outputs and collected/executed test counts. The stable,
+private staging directory lives outside both roots under `/private/tmp/`.
+The wrapper adapts paths; Porting owns all ledger and evidence operations.
+Direct completion commands must use that effective configuration.
+
+## Historical claims and new completion
+
+All 226 imported `ported` rows preserve their original notes and evidence.
+Import does not turn them into current completion receipts. The first Counter
+receipt certifies only its existing integer increment contract: nine source and
+nine native boundary cases, each observing four returned values. Both collectors
+must reproduce the pinned Ruby oracle before reporting passing counts.
+The profile covers both implementations, both collectors, seeds, oracle and
+policy configuration. It does not certify broader Grammar APIs or Ruby callable
+signatures. Ruby discovery remains source-only; provider/runtime diagnostics
+remain visible and lexical examples are not runtime test counts.
+
+The committed [receipt archive](../plans/receipts/counter/README.md) preserves the
+original project identity and proof. Fresh initialization creates a different
+project identity; archived receipts cannot certify it automatically. Reverify
+in that checkout. Local receipt databases live in ignored `plans/receipts-local/`.
+
+For an exact ID with a reviewed policy, use the CLI request schemas through the
+wrapper. Read the CLI ledger and current revision directly after running the
+inventory gate:
+
+```bash
+"$PORTING_BIN" inventory --config temp/porting/config.json
+ruby scripts/porting.rb verify --request temp/verify.json
+ruby scripts/porting.rb complete --request temp/complete-preview.json
+ruby scripts/porting.rb complete --request temp/complete.json
+ruby scripts/porting.rb export --out plans/inventory/ruby_baseline.json
+```
+
+Requests carry `version: 1`, the exact ID and current `expected_revision`.
+Verification names both `counter-source` and `counter-native` check IDs.
+Completion names the returned `evidence` SHA-256 and an `operation_id`; preview
+with `dry_run: true`, then apply with `false`. New behavior needs its own reviewed
+policy, real tests and references before `complete`. Store mutations use Porting,
+never hand-edited export statuses. Archive the resulting receipt and completion
+record with the feature; then export, run gates and commit together.
+
+## Reproduce adoption acceptance
+
+```bash
+make porting-adoption
+```
+
+This replays strict migration provenance, then exercises the complete reviewed
+candidate in isolated stores and real local clones. It checks export equality,
+source/native execution, completion preview/application, fresh-clone verification,
+missing receipt rejection, source/target staleness, corrupted behavior, omitted
+entities, missing references and declaration/body-only vendor drift. Mutations
+occur only in cloned files. Raw envelopes, stores and logs stay under `temp/`.
+The independent reconciliation snapshots retain Ruby's discovery-only boundary;
+structural findings and native regression success do not prove complete parity.
+
+`make porting-worklist` regenerates real source/native reconciliation under
+`temp/porting/` and lists twenty tracked structural candidates. Review existing
+code and native boundaries before turning any mapping gap into a behavior phase.
+Reconciliation does not certify completion.
+
+The historical regex gate remains available as `make inventory-legacy`, with
+`PARITY_SKILL_DIR=$HOME/.codex/skills/cross-language-crystal-parity` on this host.
+Do not refresh those TSVs or make new decisions there.

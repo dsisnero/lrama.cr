@@ -12,3 +12,6 @@ coverage/
 main
 main.dwarf
 ._*
+
+/plans/project/
+/plans/receipts-local/

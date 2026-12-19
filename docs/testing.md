@@ -232,5 +232,7 @@ Located source-projection and RSpec runtime diagnostics remain in the raw report
 
 Raw envelopes/stores remain under `temp/porting-readiness/`. Current inputs and
 provenance are in `plans/inventory/porting-migration/`; historical v0.1.3 data is
-archived separately. The live regex ledger is hash-checked unchanged. See
+archived separately. The original regex ledgers are hash-checked unchanged. The live SQLite workflow
+and `make porting-adoption` acceptance matrix are documented in
+[the adopted workflow](porting.md). See
 [exact toolchain, results and reproduction](../plans/parity/porting-discovery-rebuild.md).

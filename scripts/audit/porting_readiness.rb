@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-# Diagnostic candidate only. Never replaces the authoritative regex ledgers.
+# Read-only migration replay. Never rewrites the preserved original regex inputs.
 require 'json'
 require 'open3'
 require 'fileutils'

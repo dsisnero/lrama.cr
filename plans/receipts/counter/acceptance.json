@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "lib/lrama/grammar/counter.rb::method::Lrama::Grammar::Counter#increment",
+  "verified": true,
+  "completion_applied": true,
+  "historical_claims_not_recertified": 225,
+  "fresh_clone_live_gate_passed": true,
+  "body_only_source_drift_rejected": true,
+  "fresh_clone_seed_equal": true,
+  "fresh_clone_reverified": true,
+  "absent_receipt_rejected": true,
+  "source_and_target_staleness_rejected": true,
+  "source_and_target_behavior_corruption_rejected": true,
+  "unexported_store_edit_rejected_and_preserved": true,
+  "omission_rejected": true,
+  "reference_rejected": true,
+  "source_drift_rejected": true,
+  "live_ledger_switched": true,
+  "candidate_evidence_sha256": "f3cd9f59b4fcaee03b16b2c7a00d857a565c37c5911aa924dda640bf1501bfe1",
+  "live_evidence_sha256": "33f5dc663a94faaeed4ec900264f4efe8953912f46d769c57e29ef40710ced97",
+  "source_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "raw_acceptance_run": "temp/porting-adoption/20261219T224033-14708"
+}
