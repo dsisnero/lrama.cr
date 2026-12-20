@@ -2,12 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** [Parameterized rule contracts](parity/parameterized-rule-contracts.md),
-  complete: source constructor keyword and character-safe inline lowering;
-  24 paired observations and eight native / two source C parses pass.
+- **Current focus:** [Programmatic registry edits](parity/parameterized-registry-projections.md),
+  complete: one current registry, source inline-cycle guard and cache lifecycle;
+  21 paired observations and twelve native / three source C parses pass.
 - **Next up — feature-sized phases:**
-  1. [Programmatic registry edits](parity/parameterized-registry-projections.md), queued:
-     start with Red for replacement-array identity, then injection/prepending/execution.
+  1. [Feature-flag views](parity/grammar-feature-flags.md), queued: start with Red
+     for source bare Boolean readers, then directives/inference/CLI/generated consumers.
   2. Use exact policies/receipts with new claims; retain native reference bounds.
      Resolver re-audit remains deferred; preserve existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
@@ -55,17 +55,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 231 `ported`, 284 `partial`, 13 `intentional_divergence`,
-    1,454 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 232 `ported`, 289 `partial`, 13 `intentional_divergence`,
+    1,448 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `8e44ca5` aux projections; `8dbbd56` declarations; `ef3e4be` workflow; `01dbbb9` lexer tokens; `6719d07` root projections; `8ee0ea1` source locations; `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
-  `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
+- **Last checkpoints:** `f1e2316` parameter contracts; `8e44ca5` aux; `8dbbd56` declarations.
+  [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-20):** `make lint` (198 files), `make test` (1,382 examples),
+- **Gates (2026-12-20):** `make lint` (199 files), `make test` (1,388 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -109,6 +109,7 @@
   `spec-params`: five paired raw parameter lists and ten generated executions across lexer backends.
   `spec-normalization`: 29 paired snapshots/frozen boundaries; `spec-characters`: 97 complete paired snapshots.
   `make spec-terminals`: 69 paired identity/metadata/cache/diagnostic/failure snapshots.
+  `spec-parameterized-registry`: 21 snapshots, twelve native / three source C parses.
   `spec-parameterized-contracts`: 24 paired snapshots, eight native / two source C parses.
   `spec-auxiliary-code`: 21 scoped snapshots and four native / one source C execution.
   `spec-declaration-code`: 74 paired snapshots, 48 parses / 16 probes; `spec-declarations`: ordered nodes/spans/effects and syntax errors.
@@ -149,6 +150,7 @@
 
 ## Current work and evidence
 
+- **Complete feature group:** [Programmatic registry edits](parity/parameterized-registry-projections.md).
 - **Complete feature group:** [Parameterized rule contracts](parity/parameterized-rule-contracts.md).
 - **Complete feature group:** [Auxiliary code projections](parity/auxiliary-code-projections.md).
 - **Complete feature group:** [Declaration code contracts](parity/declaration-code-projections.md).
@@ -172,13 +174,10 @@
 
 ## Historical baseline evidence
 
-These b5eba1e snapshots are historical evidence, not current class-level signoff:
-
-- [Declaration contracts](parity/declaration-contracts.md).
-- [Precedence usage](parity/precedence.md) and
-  [old metadata/constructors](parity/precedence-metadata.md).
-- [Initial audit](parity/initial-audit.md) and [completed checkpoints](parity/completed.md).
-- [Original roadmap](../plan.md), retained as background only.
+These b5eba1e records are historical, not current class-level signoff:
+[declarations](parity/declaration-contracts.md), [precedence](parity/precedence.md),
+[metadata](parity/precedence-metadata.md), [initial audit](parity/initial-audit.md),
+[checkpoints](parity/completed.md), and [original roadmap](../plan.md).
 
 ## Inventory policy and native choices
 

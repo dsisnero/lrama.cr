@@ -176,3 +176,11 @@ retain their historical scope and are not whole-method completion receipts.
 `make spec-parameterized-contracts` separately executes ordinary/Unicode inline
 rules: eight native parses across four programs and two source C parses, comparing
 complete stdout. These executions are excluded from direct receipt counts.
+
+`PORTING_WORKFLOW=plans/registry-workflow.json` verifies 21 complete scoped
+registry/return/alias/storage/lowering/cache-lifecycle observations per collector.
+Its exact completion policy covers the root `Grammar#parameterized_rules` view
+of the stored typed registry; helpers/validation/broader Grammar domains remain
+partial. `make spec-parameterized-registry` separately runs twelve native and
+three source C parses for replacement, injection and prepending. Probe/runtime
+subprocesses are bounded; generated execution is excluded from receipt counts.

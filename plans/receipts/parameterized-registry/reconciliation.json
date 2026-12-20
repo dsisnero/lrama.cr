@@ -1,0 +1,23 @@
+{
+  "status": "partial",
+  "source_mode": "ruby_discovery_only",
+  "automatic_mapping": {
+    "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#parameterized_rules",
+    "source_name": "Lrama::Grammar#parameterized_rules",
+    "source_kind": "method",
+    "canonical": "grammar_parameterized_rules",
+    "status": "unmapped_source",
+    "basis": "direct",
+    "source_owner": "lrama"
+  },
+  "reviewed_source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#parameterized_rules",
+  "reviewed_target": {
+    "id": "src/lrama/grammar.cr::method::Lrama.Grammar.parameterized_rules",
+    "name": "parameterized_rules",
+    "kind": "method",
+    "file": "src/lrama/grammar.cr",
+    "qualified_name": "Lrama.Grammar.parameterized_rules",
+    "signature": "() -> Array(Parameterized::Rule)"
+  },
+  "basis": "Both getters return the stored resolver current rules array directly. Source/native direct and prepared cases compare replacements, helper returns, root/resolver/view appends, fresh/empty/aliased prefix behavior and private stored-resolver delegation. Twenty-one complete scoped observations also retain lowering/cache state and bounded cycle behavior. The exact policy binds the real getter and executed checks. Automatic qualified Ruby owner matching and absent callable signatures remain structural limits; no broad helper/validation/reflection/module/lifecycle depth claim is inferred."
+}

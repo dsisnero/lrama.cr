@@ -1,0 +1,29 @@
+[
+  {
+    "name": "replace",
+    "mode": "replace",
+    "input": "4",
+    "native": "%token NUM\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: wrap(NUM) { puts \"value=#{$1}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%token NUM\n%%\nstart: wrap(NUM) { printf(\"value=%d\\n\", $1); };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"4\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  *value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"replace\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native_donor": "%token NUM\n%rule wrap(X): X { $$ = $1.as(Int32) + 10; };\n%%\ndonor: NUM;\n",
+    "source_donor": "%token NUM\n%rule wrap(X): X { $$ = $1 + 10; };\n%%\ndonor: NUM;\n"
+  },
+  {
+    "name": "append-inline",
+    "mode": "append",
+    "input": "24",
+    "native": "%token NUM\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: pick(NUM) NUM { # é中\n puts \"value=#{$1 + $2.as(Int32)}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%token NUM\n%%\nstart: pick(NUM) NUM { /* é中 */ printf(\"value=%d\\n\", $1 + $2); };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"24\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  *value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"append-inline\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native_donor": "%token NUM\n%rule %inline pick(X): X { 10 };\n%%\ndonor: NUM;\n",
+    "source_donor": "%token NUM\n%rule %inline pick(X): X { 10 };\n%%\ndonor: NUM;\n"
+  },
+  {
+    "name": "prepend-shadow",
+    "mode": "prepend",
+    "input": "4",
+    "native": "%token NUM\n%lexer {\n token NUM /[0-9]/ int\n}\n%rule wrap(X): X { $$ = $1.as(Int32) + 1; };\n%%\nstart: wrap(NUM) { puts \"value=#{$1}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%token NUM\n%rule wrap(X): X { $$ = $1 + 1; };\n%%\nstart: wrap(NUM) { printf(\"value=%d\\n\", $1); };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"4\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  *value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"prepend-shadow\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native_donor": "%token NUM\n%rule wrap(X): X { $$ = $1.as(Int32) + 10; };\n%%\ndonor: NUM;\n",
+    "source_donor": "%token NUM\n%rule wrap(X): X { $$ = $1 + 10; };\n%%\ndonor: NUM;\n"
+  }
+]

@@ -211,3 +211,14 @@ source keyword. Parameter/RHS arrays remain shared, required-parameter count is
 captured at construction, and display reflects current parameter contents.
 Inline action substitution now slices by character offsets, preserving Unicode
 text before references. See [the contract and bounds](../plans/parity/parameterized-rule-contracts.md).
+
+## Programmatic parameterized registries
+
+`grammar.parameterized_rules` now reads the stored resolver's current rules array.
+Replacing `parameterized_resolver.rules`, appending through either view or using
+root append/prepend helpers keeps one canonical view. Prepending returns a fresh
+concatenation, including empty/aliased prefixes, without mutating input arrays.
+Make definition edits before prepare; later edits update the registry but do not
+rewrite lowered rules or clear created-LHS IDs. Inline cycle validation runs before
+expansion and rejects injected recursion with the source message. See
+[the contract and lifecycle bounds](../plans/parity/parameterized-registry-projections.md).

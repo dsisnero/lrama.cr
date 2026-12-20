@@ -1,0 +1,50 @@
+[
+  {
+    "name": "replace-ordinary",
+    "mode": "replace",
+    "target": "%token A B\n\n%%\nstart: wrap(A);\n",
+    "donor": "%token A B\n%rule wrap(X): X { $$ = $1; };\n%%\ndonor: A;\n"
+  },
+  {
+    "name": "replace-inline",
+    "mode": "replace",
+    "target": "%token A B\n\n%%\nstart: wrap(A);\n",
+    "donor": "%token A B\n%rule %inline wrap(X): X;\n%%\ndonor: A;\n"
+  },
+  {
+    "name": "append",
+    "mode": "append",
+    "target": "%token A B\n\n%%\nstart: wrap(A);\n",
+    "donor": "%token A B\n%rule wrap(X): X;\n%%\ndonor: A;\n"
+  },
+  {
+    "name": "prepend-library",
+    "mode": "prepend",
+    "target": "%token A B\n\n%%\nstart: library(A);\n",
+    "donor": "%token A B\n%rule library(X): X;\n%%\ndonor: A;\n"
+  },
+  {
+    "name": "prepend-shadow",
+    "mode": "prepend",
+    "target": "%token A B\n%rule wrap(X): X { user(); };\n%%\nstart: wrap(A);\n",
+    "donor": "%token A B\n%rule wrap(X): X { library(); };\n%%\ndonor: A;\n"
+  },
+  {
+    "name": "clear-unused",
+    "mode": "clear",
+    "target": "%token A B\n%rule unused(X): X;\n%%\nstart: A;\n",
+    "donor": "%token A B\n\n%%\ndonor: A;\n"
+  },
+  {
+    "name": "injected-cycle",
+    "mode": "replace",
+    "target": "%token A B\n\n%%\nstart: spin(A);\n",
+    "donor": "%token A B\n%rule %inline spin(X): spin(X);\n%%\ndonor: A;\n"
+  },
+  {
+    "name": "parameter-shadow",
+    "mode": "replace",
+    "target": "%token A B\n\n%%\nstart: hold(A);\n",
+    "donor": "%token A B\n%rule %inline hold(hold): hold;\n%%\ndonor: A;\n"
+  }
+]

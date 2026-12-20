@@ -1,0 +1,54 @@
+FFFFF
+
+Failures:
+
+  1) Programmatic parameterized registry exposes the exact replacement resolver array through the root
+     Failure/Error: grammar.parameterized_rules.same?(replacement).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/parameterized_registry_spec.cr:12
+
+  2) Programmatic parameterized registry appends to and returns the current canonical array
+     Failure/Error: grammar.parameterized_rules.same?(result).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/parameterized_registry_spec.cr:23
+
+  3) Programmatic parameterized registry prepends into one fresh shared array and preserves input arrays
+     Failure/Error: result.same?(grammar.parameterized_resolver.rules).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/parameterized_registry_spec.cr:35
+
+  4) Programmatic parameterized registry copies for empty prefixes and safely concatenates an aliased prefix
+     Failure/Error: doubled.map(&.name).should eq(["user", "user"])
+
+       Expected: ["user", "user"]
+            got: []
+
+     # spec/parameterized_registry_spec.cr:55
+
+  5) Registry root delegation uses the stored resolver when a subclass overrides its public reader
+     Failure/Error: grammar.parameterized_rules.same?(grammar.stored_resolver.rules).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/parameterized_registry_spec.cr:80
+
+Finished in 1.5 milliseconds
+5 examples, 5 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/parameterized_registry_spec.cr:8 # Programmatic parameterized registry exposes the exact replacement resolver array through the root
+crystal spec spec/parameterized_registry_spec.cr:16 # Programmatic parameterized registry appends to and returns the current canonical array
+crystal spec spec/parameterized_registry_spec.cr:28 # Programmatic parameterized registry prepends into one fresh shared array and preserves input arrays
+crystal spec spec/parameterized_registry_spec.cr:45 # Programmatic parameterized registry copies for empty prefixes and safely concatenates an aliased prefix
+crystal spec spec/parameterized_registry_spec.cr:74 # Registry root delegation uses the stored resolver when a subclass overrides its public reader

@@ -44,7 +44,6 @@ module Lrama
     property error_tokens : Array(ErrorToken)
     getter symbols_resolver : Grammar::Symbols::Resolver
     getter parameterized_resolver : Grammar::Parameterized::Resolver
-    getter parameterized_rules : Array(Parameterized::Rule)
     getter rule_builders : Array(Grammar::RuleBuilder)
     getter rules : Array(Grammar::Rule)
     property after_shift : Lexer::Token::Base?
@@ -79,7 +78,6 @@ module Lrama
       @error_tokens = [] of ErrorToken
       @symbols_resolver = Grammar::Symbols::Resolver.new
       @parameterized_resolver = Grammar::Parameterized::Resolver.new
-      @parameterized_rules = [] of Parameterized::Rule
       @rule_builders = [] of Grammar::RuleBuilder
       @rules = [] of Grammar::Rule
       @after_shift = nil
@@ -168,8 +166,11 @@ module Lrama
       @error_tokens << ErrorToken.new(ident_or_tags, token_code, lineno)
     end
 
-    def add_parameterized_rule(rule : Parameterized::Rule)
-      @parameterized_rules << rule
+    def parameterized_rules : Array(Parameterized::Rule)
+      @parameterized_resolver.rules
+    end
+
+    def add_parameterized_rule(rule : Parameterized::Rule) : Array(Parameterized::Rule)
       @parameterized_resolver.add_rule(rule)
     end
 
@@ -365,6 +366,8 @@ module Lrama
     end
 
     def resolve_inline_rules
+      validate_inline_rules!
+
       while @rule_builders.any?(&.has_inline_rules?)
         @rule_builders = @rule_builders.flat_map do |builder|
           if builder.has_inline_rules?
@@ -374,6 +377,31 @@ module Lrama
           end
         end
       end
+    end
+
+    private def validate_inline_rules!
+      visiting = {} of Parameterized::Rule => Bool
+      visited = {} of Parameterized::Rule => Bool
+      parameterized_rules.select(&.inline?).each do |rule|
+        validate_inline_rule!(rule, visiting, visited)
+      end
+    end
+
+    private def validate_inline_rule!(rule : Parameterized::Rule, visiting : Hash(Parameterized::Rule, Bool), visited : Hash(Parameterized::Rule, Bool))
+      return if visited[rule]?
+      raise "Recursive inline rule: #{rule.name}" if visiting[rule]?
+
+      visiting[rule] = true
+      rule.rhs.each do |rhs|
+        rhs.symbols.each do |symbol|
+          next if rule.parameters.any? { |parameter| parameter.s_value == symbol.name }
+          if inline_rule = @parameterized_resolver.find_inline(symbol)
+            validate_inline_rule!(inline_rule, visiting, visited)
+          end
+        end
+      end
+      visiting.delete(rule)
+      visited[rule] = true
     end
 
     def normalize_rules
@@ -454,9 +482,8 @@ module Lrama
       sort_symbols_by_number!
     end
 
-    def prepend_parameterized_rules(rules : Array(Parameterized::Rule))
+    def prepend_parameterized_rules(rules : Array(Parameterized::Rule)) : Array(Parameterized::Rule)
       @parameterized_resolver.rules = rules + @parameterized_resolver.rules
-      @parameterized_rules = rules + @parameterized_rules
     end
 
     def prepare

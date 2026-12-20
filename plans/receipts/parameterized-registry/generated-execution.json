@@ -1,0 +1,40 @@
+{
+  "programs": [
+    {
+      "language": "C",
+      "programs": 3,
+      "parses": 3,
+      "stdout": "replace\nvalue=14\nstatus=0\nappend-inline\nvalue=14\nstatus=0\nprepend-shadow\nvalue=5\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "default",
+      "generated_lexer": "default",
+      "parses": 3,
+      "stdout": "replace\nvalue=14\nstatus=0\nappend-inline\nvalue=14\nstatus=0\nprepend-shadow\nvalue=5\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "default",
+      "generated_lexer": "logos",
+      "parses": 3,
+      "stdout": "replace\nvalue=14\nstatus=0\nappend-inline\nvalue=14\nstatus=0\nprepend-shadow\nvalue=5\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "logos",
+      "generated_lexer": "default",
+      "parses": 3,
+      "stdout": "replace\nvalue=14\nstatus=0\nappend-inline\nvalue=14\nstatus=0\nprepend-shadow\nvalue=5\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "logos",
+      "generated_lexer": "logos",
+      "parses": 3,
+      "stdout": "replace\nvalue=14\nstatus=0\nappend-inline\nvalue=14\nstatus=0\nprepend-shadow\nvalue=5\nstatus=0\n"
+    }
+  ],
+  "native_parses": 12,
+  "source_parses": 3
+}

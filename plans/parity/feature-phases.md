@@ -218,3 +218,22 @@ pass. The typed inline query has a completion receipt; six rows remain partial
 and four imported RHS/display statuses retain historical scope. Shared gates,
 196 unchanged source examples and the 192-parse runtime replay pass. Next is the
 programmatic registry lifecycle phase with its first alias-identity regression.
+
+## Phase 12 — Programmatic parameterized registry edits (complete)
+
+Completed 2026-12-20: [identity, lifecycle and consumer evidence](parameterized-registry-projections.md).
+Root registry/helper views now share the stored resolver's current array; source
+inline-cycle validation runs before expansion. Six Red/Green specs, 21 complete
+scoped observations per frontend, twelve native and three source C parses pass.
+The registry getter has a completion receipt; eight broader rows remain partial.
+Cache/lowered-state retention and existing selection outcomes are explicit. Shared
+gates, 196 unchanged source examples and 192 runtime parses pass. Next is the
+feature-flag reader/directive/inference/consumer phase with its first Red and exits.
+
+## Checkpoint history
+
+Historical implementation checkpoints, retained from the live plan; current focus
+and next actions belong only to [Where we are](../parity.md#where-we-are).
+
+- **Last checkpoints:** `f1e2316` parameter contracts; `8e44ca5` aux projections; `8dbbd56` declarations; `ef3e4be` workflow; `01dbbb9` lexer tokens; `6719d07` root projections; `8ee0ea1` source locations; `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+  `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.

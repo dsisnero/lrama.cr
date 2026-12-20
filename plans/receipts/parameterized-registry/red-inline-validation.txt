@@ -1,0 +1,7 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/parameterized_registry_spec.cr:89:5
+
+ 89 | validate_inline_rules!
+      ^---------------------
+Error: undefined local variable or method 'validate_inline_rules!' for Lrama::Grammar
