@@ -60,8 +60,9 @@ module Lrama
         )
       end
 
-      def to_s
-        "#{path} (#{first_line},#{first_column})-(#{last_line},#{last_column})"
+      def to_s(io : IO) : Nil
+        io << path << " (" << first_line << ',' << first_column
+        io << ")-(" << last_line << ',' << last_column << ')'
       end
 
       def generate_error_message(error_message : String)
@@ -74,7 +75,7 @@ module Lrama
       def error_with_carets
         String.build do |io|
           io << formatted_first_lineno << " | " << text << '\n'
-          io << line_number_padding << " | " << carets_line
+          io << line_number_padding << " | " << carets_line << '\n'
         end
       end
 
@@ -87,7 +88,7 @@ module Lrama
       end
 
       private def leading_whitespace
-        slice = text[0, first_column]?
+        slice = text[0...first_column]?
         raise "Invalid first_column: #{first_column}" unless slice
         slice.gsub(/[^\t]/, ' ')
       end
@@ -111,7 +112,7 @@ module Lrama
 
       private def text_lines : Array(String)
         @text_lines ||= begin
-          range = (first_line - 1)..(last_line - 1)
+          range = (first_line - 1)...last_line
           slice = grammar_file.lines[range]?
           raise "#{range} is invalid" unless slice
           slice

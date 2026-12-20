@@ -1075,7 +1075,7 @@ module Lrama
         message = "parse error on value \"$\" ($end)"
         location = @lexer.location
       end
-      raise ParseError.new("#{location.generate_error_message(message)}\n")
+      raise ParseError.new(location.generate_error_message(message))
     end
 
     private def peek_token_value

@@ -2,14 +2,14 @@
 
 ## Where we are
 
-- **Current focus:** [Linked grammar diagrams](parity/linked-diagrams.md), complete:
-  linked SVG, reverse references, midrule exclusion and CLI execution now agree
-  with the scoped source contract; SVG geometry/style remain native.
+- **Current focus:** [Source files, spans and diagnostics](parity/source-locations.md),
+  complete: native line projection, partial spans and public/consumer formatting
+  match the scoped source contract; GrammarFile#lines has a completion receipt.
 - **Next up — feature-sized phases:**
-  1. Review remaining native frontend public contracts as the next coherent
-     behavior phase, using the canonical worklist and retained boundaries.
-  2. Add exact policies/receipts alongside new claims; keep the resolver re-audit
-     deferred. Imported claims remain historical until reverified.
+  1. Scope grammar-root code/hook projections and their evaluator/codegen consumers
+     from the retained declaration boundaries; preserve native execution syntax.
+  2. Add exact policies/receipts alongside new claims. Keep resolver re-audit
+     deferred and imported claims historical until reverified.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
 - **Status by area:**
@@ -29,7 +29,9 @@
     and comment-aware lookahead have bounded paired evidence. Complete directive
     names, suffixes and diagnostics agree across both frontends. Rule equality
     and resolved displays have current evidence; native default arrays remain.
-    Destructor binding now gives named selectors priority over tag defaults.
+    Destructor binding gives named selectors priority over tag defaults. Source
+    file/span APIs have 55 complete paired observations; consumer diagnostics
+    retain exact output. Native String/Int32 boundaries stay explicit.
   - State analysis: Set bitmap storage restored; packed storage was a memory
     experiment without an established grammar runtime win. Snapshot predicates,
     content hashes and state lookaheads are preserved. Digraph uses explicit frames
@@ -52,17 +54,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 226 `ported`, 221 `partial`, 13 `intentional_divergence`,
-    1,522 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 227 `ported`, 232 `partial`, 13 `intentional_divergence`,
+    1,510 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+- **Last checkpoints:** `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
   `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-19):** `make lint` (192 files), `make test` (1,350 examples),
+- **Gates (2026-12-19):** `make lint` (193 files), `make test` (1,355 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -143,6 +145,8 @@
   remains unavailable. [Daily commands and environment](../docs/porting.md).
 
 ## Current work and evidence
+
+- **Complete feature group:** [Source files, spans and diagnostics](parity/source-locations.md).
 
 - **Complete feature group:** [Linked grammar diagrams](parity/linked-diagrams.md).
 

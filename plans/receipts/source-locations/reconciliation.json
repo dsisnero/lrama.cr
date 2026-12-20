@@ -1,0 +1,23 @@
+{
+  "status": "partial",
+  "source_mode": "ruby_discovery_only",
+  "automatic_mapping": {
+    "source_id": "lib/lrama/lexer/grammar_file.rb::method::Lrama::Lexer::GrammarFile#lines",
+    "source_name": "Lrama::Lexer::GrammarFile#lines",
+    "source_kind": "method",
+    "canonical": "grammar_file_lines",
+    "status": "unmapped_source",
+    "basis": "direct",
+    "source_owner": "lexer"
+  },
+  "reviewed_source_id": "lib/lrama/lexer/grammar_file.rb::method::Lrama::Lexer::GrammarFile#lines",
+  "reviewed_target": {
+    "id": "src/lrama/lexer/grammar_file.cr::method::Lrama.Lexer.GrammarFile.lines",
+    "name": "lines",
+    "kind": "method",
+    "file": "src/lrama/lexer/grammar_file.cr",
+    "qualified_name": "Lrama.Lexer.GrammarFile.lines",
+    "signature": "()"
+  },
+  "basis": "Read both implementations and compare complete source/native data across newline, cache, Unicode and span cases. The exact source/target paths are bound by the completion policy and executable receipt. Automatic reconciliation retains its qualified-name/owner normalization gap; no Ruby callable extraction or whole-class parity is inferred."
+}

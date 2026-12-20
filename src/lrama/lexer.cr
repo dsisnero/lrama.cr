@@ -129,7 +129,7 @@ module Lrama
         scan_string ||
         scan_integer ||
         scan_identifier ||
-        raise ParseError.new("#{location.generate_error_message("Unexpected token")}\n")
+        raise ParseError.new(location.generate_error_message("Unexpected token"))
     end
 
     def lex_c_code : CToken
@@ -158,7 +158,7 @@ module Lrama
         return {:C_DECLARATION, Token::UserCode.new(code, location: location)}
       end
 
-      raise ParseError.new("#{location.generate_error_message("Unexpected code: #{code}")}\n")
+      raise ParseError.new(location.generate_error_message("Unexpected code: #{code}"))
     end
 
     {% if flag?(:use_logos_lexer) %}
@@ -198,18 +198,18 @@ module Lrama
         lexer = @logos_lexer ||= LogosToken.lexer(@grammar_file.text)
         lexer.bump(@scanner.byte_offset - lexer.offset)
         token = lexer.next
-        raise ParseError.new("#{location.generate_error_message("Unexpected token")}\n") if token.is_a?(Iterator::Stop)
+        raise ParseError.new(location.generate_error_message("Unexpected token")) if token.is_a?(Iterator::Stop)
 
         result = token.as(Logos::Result(LogosToken, Nil))
         unless result.ok?
-          raise ParseError.new("#{location.generate_error_message("Unexpected token")}\n")
+          raise ParseError.new(location.generate_error_message("Unexpected token"))
         end
 
         lexeme = lexer.slice
         # Logos matches candidate names; validate the shared directive boundary
         # before advancing the grammar scanner or exposing a prefix token.
         if result.unwrap.percent_token? && !SYMBOLS.includes?(lexeme) && !@scanner.check(percent_pattern)
-          raise ParseError.new("#{location.generate_error_message("Unexpected token")}\n")
+          raise ParseError.new(location.generate_error_message("Unexpected token"))
         end
         update_line_tracking_for(lexeme, @scanner.offset)
         @scanner.skip(lexeme.size)
@@ -239,7 +239,7 @@ module Lrama
                  end
           {type, Token::Ident.new(lexeme, location: location)}
         else
-          raise ParseError.new("#{location.generate_error_message("Unexpected token")}\n")
+          raise ParseError.new(location.generate_error_message("Unexpected token"))
         end
       end
 
@@ -254,7 +254,7 @@ module Lrama
 
     private def lex_comment
       matched = @scanner.scan_until(/[\s\S]*?\*\//)
-      raise ParseError.new("#{location.generate_error_message("Unterminated comment")}\n") unless matched
+      raise ParseError.new(location.generate_error_message("Unterminated comment")) unless matched
       matched.count('\n').times { newline }
     end
 
@@ -401,7 +401,7 @@ module Lrama
       if @scanner.skip("/*")
         io << "/*"
         comment = @scanner.scan_until("*/")
-        raise ParseError.new("#{location.generate_error_message("Unterminated comment")}\n") unless comment
+        raise ParseError.new(location.generate_error_message("Unterminated comment")) unless comment
         append_code_fragment(io, comment)
         return true
       end

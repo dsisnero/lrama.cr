@@ -12412,9 +12412,41 @@
         "name": "Lrama::Lexer::GrammarFile#=="
       },
       "decision": {
-        "recorded_status": "missing"
+        "recorded_status": "partial",
+        "notes": "; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/grammar_file.rb::method::Lrama::Lexer::GrammarFile#initialize",
@@ -12423,10 +12455,41 @@
         "name": "Lrama::Lexer::GrammarFile#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/grammar_file.rb::method::Lexer.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/lexer/grammar_file.rb::method::Lexer.initialize; original notes: auto-generated; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/grammar_file.rb::method::Lrama::Lexer::GrammarFile#inspect",
@@ -12435,10 +12498,41 @@
         "name": "Lrama::Lexer::GrammarFile#inspect"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/grammar_file.rb::method::Lrama.inspect; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/lexer/grammar_file.rb::method::Lrama.inspect; original notes: auto-generated; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/grammar_file.rb::method::Lrama::Lexer::GrammarFile#lines",
@@ -12447,10 +12541,41 @@
         "name": "Lrama::Lexer::GrammarFile#lines"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/grammar_file.rb::method::lines; original notes: auto-generated"
+        "recorded_status": "ported",
+        "notes": "Legacy declaration decision: lib/lrama/lexer/grammar_file.rb::method::lines; original notes: auto-generated; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/grammar_file.rb::method::Lrama::Lexer::GrammarFile::Text#inspect",
@@ -12495,10 +12620,41 @@
         "name": "Lrama::Lexer::GrammarFile"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/grammar_file.rb::class::GrammarFile; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/lexer/grammar_file.rb::class::GrammarFile; original notes: auto-generated; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/grammar_file.rb::type::Lrama::Lexer::GrammarFile::Text",
@@ -12519,9 +12675,46 @@
         "name": "Lrama::Lexer::Location#=="
       },
       "decision": {
-        "recorded_status": "missing"
+        "recorded_status": "partial",
+        "notes": "; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/location.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/location.rb::method::Lrama::Lexer::Location#_text",
@@ -12554,10 +12747,46 @@
         "name": "Lrama::Lexer::Location#error_with_carets"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::method::error_with_carets; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::method::error_with_carets; original notes: auto-generated; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/location.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/location.rb::method::Lrama::Lexer::Location#formatted_first_lineno",
@@ -12578,10 +12807,46 @@
         "name": "Lrama::Lexer::Location#generate_error_message"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::method::generate_error_message; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::method::generate_error_message; original notes: auto-generated; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/location.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/location.rb::method::Lrama::Lexer::Location#highlight_marker",
@@ -12602,10 +12867,46 @@
         "name": "Lrama::Lexer::Location#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::method::Location.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::method::Location.initialize; original notes: auto-generated; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/location.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/location.rb::method::Lrama::Lexer::Location#leading_whitespace",
@@ -12638,10 +12939,46 @@
         "name": "Lrama::Lexer::Location#partial_location"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::method::Lrama.partial_location; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::method::Lrama.partial_location; original notes: auto-generated; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/location.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/location.rb::method::Lrama::Lexer::Location#path",
@@ -12674,10 +13011,46 @@
         "name": "Lrama::Lexer::Location#to_s"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::method::to_s; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::method::to_s; original notes: auto-generated; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/location.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/location.rb::namespace::Lrama",
@@ -12710,10 +13083,46 @@
         "name": "Lrama::Lexer::Location"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::class::Location; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/lexer/location.rb::class::Location; original notes: auto-generated; Source-location phase: 55 full paired file/cache/span/formatter observations include empty/trailing/interior lines, Unicode/tabs/CRLF, exclusive ranges, negative/out-of-range coordinates, errors and final newlines. Native String/type/Int32 arithmetic and exception-class boundaries remain explicit; see plans/parity/source-locations.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/location.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/grammar_file.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/source_locations_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/source_locations.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/source_locations.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/source-locations.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer/token.rb::namespace::Lrama",

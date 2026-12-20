@@ -151,3 +151,15 @@ execute eight nonempty/empty parses across both frontend/generated-lexer modes.
 The class and audited entrypoint rows remain partial for explicit native SVG,
 section-record and Ruby template/API boundaries. The scoped verification receipt
 is not promoted into whole-method completion. Shared gates and source tests pass.
+
+
+## Phase 6 — Source files, spans and diagnostic formatting (complete)
+
+Completed 2026-12-19: [public contracts, integrated consumers and receipts](source-locations.md).
+The worklist review found missing direct file/location evidence and concrete split,
+range, newline and IO-display gaps. The completed phase integrates their public
+APIs with lexer/parser/evaluator/warning diagnostic consumers. Fifty-five direct
+observations and the existing full diagnostic/directive/trivia/terminal/declaration
+matrices pass. GrammarFile#lines was completed through verified evidence; eleven
+other public API/class rows remain partial at explicit native type/integer bounds.
+All shared native gates pass; no resolver lookup re-audit or reference update occurred.

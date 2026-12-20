@@ -127,3 +127,12 @@ scoped oracle before reporting eight passing cases each. This profile verifies
 the documented section/navigation contract; Diagram rows remain partial for
 native layout/record and unsupported Ruby API boundaries. Do not use `complete`
 to turn this scoped receipt into a whole-method parity claim.
+
+
+The source-file/location workflow is selected with
+`PORTING_WORKFLOW=plans/locations-workflow.json`. It needs only the declared
+source/native files and standard libraries; its collectors execute 55 complete
+observations each. Its completion policy certifies `GrammarFile#lines` for native
+UTF-8 text, including cache/mutation behavior. Broader Location/type/integer-domain
+claims remain partial. Use fresh revision/evidence requests, preview completion,
+apply it, archive its records and export as in the daily workflow.

@@ -85,7 +85,7 @@ module Lrama
         private def merge_term(sym, id, alias_name, tag, token_id, location)
           if tag && (previous_tag = sym.tag)
             message = terminal_error("%type redeclaration for #{id.name}", location)
-            message += "\n" + previous_tag.location.generate_error_message("previous declaration") + "\n"
+            message += "\n" + previous_tag.location.generate_error_message("previous declaration")
             raise message
           end
           if token_id && sym.token_id && sym.token_id != token_id
@@ -101,7 +101,7 @@ module Lrama
         end
 
         private def terminal_error(message : String, location : Lexer::Location?)
-          location ? "#{location.generate_error_message(message)}\n" : message
+          location ? location.generate_error_message(message) : message
         end
 
         def add_nterm(id : Grammar::Symbol::Id | Lexer::Token::Base, alias_name : String? = nil, tag : Lexer::Token::Tag? = nil, *, location : Lexer::Location? = nil)
@@ -161,7 +161,7 @@ module Lrama
             return symbol
           end
           message = "symbol #{id.name} is used, but is not defined as a token and has no rules"
-          raise "#{location.generate_error_message(message)}\n" if location
+          raise location.generate_error_message(message) if location
           raise message
         end
 

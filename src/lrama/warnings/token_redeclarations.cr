@@ -25,7 +25,7 @@ module Lrama
 
       # Warning diagnostics retain the source location formatter's final newline.
       private def diagnostic(location : Lexer::Location, message : String) : String
-        location.generate_error_message(message) + "\n"
+        location.generate_error_message(message)
       end
 
       private def warn_alias(token : Grammar::Node::Token, aliases : Hash(String, String)) : Nil

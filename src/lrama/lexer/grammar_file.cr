@@ -20,7 +20,13 @@ module Lrama
       end
 
       def lines
-        @lines ||= text.split("\n")
+        @lines ||= begin
+          result = text.split("\n")
+          while result.last? == ""
+            result.pop
+          end
+          result
+        end
       end
 
       private def short_text
