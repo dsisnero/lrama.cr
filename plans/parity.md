@@ -2,12 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** [Declaration code contracts](parity/declaration-code-projections.md),
-  complete: Printer setters and canonical records integrate with binding/generation;
-  74 paired observations, 48 new parses and 16 repair probes pass at native bounds.
+- **Current focus:** [Auxiliary code projections](parity/auxiliary-code-projections.md),
+  complete: canonical stored aux, live render edits/clears and root compatibility;
+  21 paired observations and four native / one source C execution pass.
 - **Next up — feature-sized phases:**
-  1. [Auxiliary code projections](parity/auxiliary-code-projections.md), queued:
-     start with Red for post-parse aux edits being ignored by generated output.
+  1. [Parameterized rule contracts](parity/parameterized-rule-contracts.md), queued:
+     start with Red for source `is_inline:` construction; integrate lowering/execution.
   2. Use exact policies/receipts with new claims; retain native reference bounds.
      Resolver re-audit remains deferred; preserve existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
@@ -55,17 +55,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 229 `ported`, 278 `partial`, 13 `intentional_divergence`,
-    1,462 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 230 `ported`, 282 `partial`, 13 `intentional_divergence`,
+    1,457 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `ef3e4be` workflow; `01dbbb9` lexer tokens; `6719d07` root projections; `8ee0ea1` source locations; `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+- **Last checkpoints:** `8dbbd56` declarations; `ef3e4be` workflow; `01dbbb9` lexer tokens; `6719d07` root projections; `8ee0ea1` source locations; `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
   `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-20):** `make lint` (196 files), `make test` (1,372 examples),
+- **Gates (2026-12-20):** `make lint` (197 files), `make test` (1,377 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -109,6 +109,7 @@
   `spec-params`: five paired raw parameter lists and ten generated executions across lexer backends.
   `spec-normalization`: 29 paired snapshots/frozen boundaries; `spec-characters`: 97 complete paired snapshots.
   `make spec-terminals`: 69 paired identity/metadata/cache/diagnostic/failure snapshots.
+  `spec-auxiliary-code`: 21 scoped snapshots and four native / one source C execution.
   `spec-declaration-code`: 74 paired snapshots, 48 parses / 16 probes; `spec-declarations`: ordered nodes/spans/effects and syntax errors.
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
   `spec-lowering` paired oracles pass. The last includes the direct no-rules
@@ -147,15 +148,12 @@
 
 ## Current work and evidence
 
+- **Complete feature group:** [Auxiliary code projections](parity/auxiliary-code-projections.md).
 - **Complete feature group:** [Declaration code contracts](parity/declaration-code-projections.md).
 - **Complete feature group:** [Lexer-token public contracts](parity/lexer-tokens.md).
-
 - **Complete feature group:** [Grammar-root code/hook projections](parity/grammar-projections.md).
-
 - **Complete feature group:** [Source files, spans and diagnostics](parity/source-locations.md).
-
 - **Complete feature group:** [Linked grammar diagrams](parity/linked-diagrams.md).
-
 - **Complete feature group:** [Grammar diagnostics and CLI warning behavior](parity/grammar-diagnostics.md).
 - **Complete feature group:** [Generated parser semantic/runtime behavior](parity/generated-runtime-execution.md).
 - **Complete feature group:** [Parser analysis reports and IELR visibility](parity/analysis-reports.md).

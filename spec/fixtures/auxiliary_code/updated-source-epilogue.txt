@@ -1,0 +1,15 @@
+static int yylex(YYSTYPE *value, YYLTYPE *location) {
+  static int done = 0;
+  *value = 0;
+  location->first_line = location->last_line = 1;
+  location->first_column = location->last_column = 0;
+  return done++ ? 0 : NUM;
+}
+static void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; }
+int main(void) {
+  printf("prologue=%d\n", auxiliary_value());
+  int status = yyparse();
+  puts("epilogue=updated");
+  printf("status=%d\n", status);
+  return status;
+}

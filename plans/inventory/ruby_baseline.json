@@ -2834,7 +2834,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::_evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::_evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
       },
       "references": [
         {
@@ -2925,6 +2925,51 @@
         {
           "role": "documentation",
           "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/auxiliary.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/templates/parser.ecr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/auxiliary_code_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/auxiliary_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/auxiliary-code-projections.md",
           "scheme": "path"
         }
       ]
@@ -3357,10 +3402,66 @@
         "name": "Lrama::Grammar#epilogue="
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::epilogue=; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::epilogue=; original notes: auto-generated Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/auxiliary.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/templates/parser.ecr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/auxiliary_code_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/auxiliary_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/auxiliary-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#epilogue_first_lineno=",
@@ -3369,10 +3470,66 @@
         "name": "Lrama::Grammar#epilogue_first_lineno="
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::epilogue_first_lineno=; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::epilogue_first_lineno=; original notes: auto-generated Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/auxiliary.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/templates/parser.ecr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/auxiliary_code_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/auxiliary_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/auxiliary-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#evaluate_nodes",
@@ -3382,7 +3539,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::Lrama.evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::Lrama.evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
       },
       "references": [
         {
@@ -3473,6 +3630,51 @@
         {
           "role": "documentation",
           "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/auxiliary.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/templates/parser.ecr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/auxiliary_code_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/auxiliary_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/auxiliary-code-projections.md",
           "scheme": "path"
         }
       ]
@@ -3632,10 +3834,66 @@
         "name": "Lrama::Grammar#prologue="
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::prologue=; original notes: auto-generated"
+        "recorded_status": "ported",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::prologue=; original notes: auto-generated Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/auxiliary.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/templates/parser.ecr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/auxiliary_code_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/auxiliary_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/auxiliary-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#prologue_first_lineno=",
@@ -3644,10 +3902,66 @@
         "name": "Lrama::Grammar#prologue_first_lineno="
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::prologue_first_lineno=; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::prologue_first_lineno=; original notes: auto-generated Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/auxiliary.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/templates/parser.ecr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/auxiliary_code_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/auxiliary_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/auxiliary-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#resolve_inline_rules",
@@ -4052,7 +4366,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
       },
       "references": [
         {
@@ -4134,6 +4448,51 @@
           "role": "documentation",
           "locator": "plans/parity/declaration-code-projections.md",
           "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/auxiliary.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/templates/parser.ecr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/auxiliary_code_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/auxiliary_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/auxiliary-code-projections.md",
+          "scheme": "path"
         }
       ]
     },
@@ -4168,10 +4527,66 @@
         "name": "Lrama::Grammar::Auxiliary"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/auxiliary.rb::class::Auxiliary; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/auxiliary.rb::class::Auxiliary; original notes: auto-generated Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/auxiliary.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/templates/parser.ecr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/auxiliary_code_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/auxiliary_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/auxiliary-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/binding.rb::method::Lrama::Grammar::Binding#build_param_to_arg",
@@ -17289,7 +17704,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/output.rb::method::render; original notes: Phase 2 native executable projection: first-RHS defaults, midrule frames, typed values, locations/initial action and five ordered hooks execute with parse parameters. 192 parses across eight configurations and complete normal/midrule/recovery traces agree with six source-generated C programs. Ruby Output API, C formatting, unsupported code/destructor/printer/CST surfaces remain outside scope. See plans/parity/generated-runtime-execution.md."
+        "notes": "Legacy declaration decision: lib/lrama/output.rb::method::render; original notes: Phase 2 native executable projection: first-RHS defaults, midrule frames, typed values, locations/initial action and five ordered hooks execute with parse parameters. 192 parses across eight configurations and complete normal/midrule/recovery traces agree with six source-generated C programs. Ruby Output API, C formatting, unsupported code/destructor/printer/CST surfaces remain outside scope. See plans/parity/generated-runtime-execution.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
       },
       "references": [
         {
@@ -17325,6 +17740,56 @@
         {
           "role": "implementation",
           "locator": "spec/integration/runtime_execution.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/auxiliary.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/auxiliary_code_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/auxiliary_code_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/auxiliary_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/auxiliary-code-projections.md",
           "scheme": "path"
         }
       ]

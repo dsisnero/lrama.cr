@@ -1,0 +1,2 @@
+#include <stdio.h>
+int auxiliary_value(void) { return 23; }

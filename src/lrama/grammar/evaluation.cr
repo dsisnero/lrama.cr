@@ -92,13 +92,9 @@ module Lrama
       when Node::PrologueDecl
         self.prologue = node.code.s_value
         self.prologue_first_lineno = node.location.first_line
-        aux.prologue = prologue
-        aux.prologue_first_lineno = prologue_first_lineno
       when Node::EpilogueDecl
         self.epilogue = node.code.s_value
         self.epilogue_first_lineno = node.location.first_line + 1
-        aux.epilogue = epilogue
-        aux.epilogue_first_lineno = epilogue_first_lineno
       when Node::UnionDecl
         set_union(Code::NoReferenceCode.new(:union, node.code), node.location.first_line)
       when Node::CodeDecl          then add_percent_code(node.id, node.code)

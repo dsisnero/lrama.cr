@@ -1,0 +1,18 @@
+....F
+
+Failures:
+
+  1) Source root-writer storage writes stored aux even when a subclass overrides its public reader
+     Failure/Error: grammar.stored_aux.prologue.should eq("stored prologue")
+
+       Expected: "stored prologue"
+            got: nil
+
+     # spec/auxiliary_code_spec.cr:94
+
+Finished in 4.68 milliseconds
+5 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/auxiliary_code_spec.cr:88 # Source root-writer storage writes stored aux even when a subclass overrides its public reader

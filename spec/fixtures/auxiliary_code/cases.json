@@ -1,0 +1,56 @@
+{
+  "grammars": [
+    {
+      "name": "empty",
+      "source": "%%\nstart: %empty;\n"
+    },
+    {
+      "name": "both",
+      "source": "%{\nFIRST_PROLOGUE\n%}\n%%\nstart: %empty;\n%%\nLAST_EPILOGUE\n"
+    },
+    {
+      "name": "repeated",
+      "source": "%{first%}\n%{second é中%}\n%%\nstart: %empty;\n%%tail\n\n"
+    },
+    {
+      "name": "empty-epilogue",
+      "source": "%%\nstart: %empty;\n%%"
+    },
+    {
+      "name": "crlf",
+      "source": "%{\r\nline\r\n%}\r\n%%\r\nstart: %empty;\r\n%%\r\ntail\r\n"
+    }
+  ],
+  "values": [
+    [
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "",
+      "",
+      0,
+      0
+    ],
+    [
+      "p\né中",
+      "e\t`\"\\",
+      -1,
+      42
+    ],
+    [
+      "again",
+      "end",
+      2147483647,
+      -2147483648
+    ],
+    [
+      null,
+      null,
+      null,
+      null
+    ]
+  ]
+}

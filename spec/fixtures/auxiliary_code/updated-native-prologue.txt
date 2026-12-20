@@ -1,0 +1,3 @@
+def auxiliary_value : Int32
+  23
+end

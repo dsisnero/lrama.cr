@@ -196,3 +196,14 @@ and 16 repair probes. Shared gates, 192 existing runtime parses and six source C
 trace oracles pass. Twenty-one reviewed rows remain partial at explicit native
 record/Struct/runtime boundaries; no resolver selection algorithm was changed.
 Next is the queued auxiliary-code output phase with its first regression and exits.
+
+## Phase 10 — Auxiliary code projections and output (complete)
+
+Completed 2026-12-20: [Red/Green, shared storage and consumer evidence](auxiliary-code-projections.md).
+Aux text/metadata is canonical; root writers/readers and native rendering share it.
+Five Red/Green specs cover edits, clearing, metadata and overridden-reader storage;
+21 scoped observations agree per frontend. Four native and one source C program
+execute post-consumer edits. The prologue writer has verified completion; eight
+broader API/class rows retain native limits. Shared gates, 206 unchanged upstream
+Output/Parser examples and the 192-parse runtime replay pass. Next is the queued
+parameterized-rule constructor/lowering phase with its first Red and exit checks.

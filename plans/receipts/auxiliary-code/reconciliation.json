@@ -1,0 +1,23 @@
+{
+  "status": "partial",
+  "source_mode": "ruby_discovery_only",
+  "automatic_mapping": {
+    "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#prologue=",
+    "source_name": "Lrama::Grammar#prologue=",
+    "source_kind": "method",
+    "canonical": "grammar_prologue",
+    "status": "unmapped_source",
+    "basis": "direct",
+    "source_owner": "lrama"
+  },
+  "reviewed_source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#prologue=",
+  "reviewed_target": {
+    "id": "src/lrama/grammar.cr::method::Lrama.Grammar.prologue=",
+    "name": "prologue=",
+    "kind": "method",
+    "file": "src/lrama/grammar.cr",
+    "qualified_name": "Lrama.Grammar.prologue=",
+    "signature": "(String? value) -> String?"
+  },
+  "basis": "Both writers assign the supplied String/nil to stored @aux.prologue and return it without copies or public-reader dispatch. Five Red/Green specs and 21 scoped paired observations include defaults, root/aux edits, clearing, setter returns and overridden public-reader storage. The exact policy binds the implementation and executed tests. Automatic Ruby qualified-owner/setter mapping and missing callable signatures remain structural limits; no wider class/Output or mutable String domain is inferred."
+}

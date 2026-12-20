@@ -30,8 +30,6 @@ module Lrama
     @error_symbol : Grammar::Symbol?
     @undef_symbol : Grammar::Symbol?
     @accept_symbol : Grammar::Symbol?
-    property prologue : String?
-    property prologue_first_lineno : Int32?
     property? required : Bool
     property define : Hash(String, String?)
     property expect : Int32?
@@ -54,8 +52,6 @@ module Lrama
     property after_reduce : Lexer::Token::Base?
     property after_shift_error_token : Lexer::Token::Base?
     property after_pop_stack : Lexer::Token::Base?
-    property epilogue : String?
-    property epilogue_first_lineno : Int32?
     property lexer_spec : LexerSpec?
     getter aux : Grammar::Auxiliary
     property union : Grammar::Union?
@@ -68,8 +64,6 @@ module Lrama
     getter accept_symbol : Grammar::Symbol?
 
     def initialize
-      @prologue = nil
-      @prologue_first_lineno = nil
       @required = false
       @define = {} of String => String?
       @expect = nil
@@ -93,8 +87,6 @@ module Lrama
       @after_reduce = nil
       @after_shift_error_token = nil
       @after_pop_stack = nil
-      @epilogue = nil
-      @epilogue_first_lineno = nil
       @lexer_spec = nil
       @aux = Grammar::Auxiliary.new
       @union = nil
@@ -125,6 +117,39 @@ module Lrama
       value = Union.new(code, lineno)
       @union = value
       value
+    end
+
+    # Native root readers and source writers share the canonical auxiliary data.
+    def prologue : String?
+      @aux.prologue
+    end
+
+    def prologue=(value : String?) : String?
+      @aux.prologue = value
+    end
+
+    def prologue_first_lineno : Int32?
+      @aux.prologue_first_lineno
+    end
+
+    def prologue_first_lineno=(value : Int32?) : Int32?
+      @aux.prologue_first_lineno = value
+    end
+
+    def epilogue : String?
+      @aux.epilogue
+    end
+
+    def epilogue=(value : String?) : String?
+      @aux.epilogue = value
+    end
+
+    def epilogue_first_lineno : Int32?
+      @aux.epilogue_first_lineno
+    end
+
+    def epilogue_first_lineno=(value : Int32?) : Int32?
+      @aux.epilogue_first_lineno = value
     end
 
     def add_percent_code(id : Lexer::Token::Base, code : Lexer::Token::UserCode) : Array(PercentCode)

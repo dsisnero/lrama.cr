@@ -1,6 +1,6 @@
 <% parse_params = parse_param_decls %>
 <% lex_params = lex_param_decls %>
-<% if prologue = @grammar.prologue %>
+<% if prologue = @grammar.aux.prologue %>
 <%= prologue %>
 <% end %>
 
@@ -463,7 +463,7 @@ class <%= @class_name %>
   end
 end
 <% end %>
-<% if epilogue = @grammar.epilogue %>
+<% if epilogue = @grammar.aux.epilogue %>
 
 <%= epilogue %>
 <% end %>

@@ -192,3 +192,12 @@ printer/error-token arrays can be replaced before preparation. Use `add_printer`
 The standalone `CodeDeclaration` constructor remains available, but generic
 CodeDeclaration values no longer belong in these typed arrays. See
 [the full contract and native boundaries](../plans/parity/declaration-code-projections.md).
+
+## Auxiliary code projections
+
+`grammar.aux` is now the canonical storage for prologue/epilogue text and first-line
+metadata. Root setters and native root readers forward to that same object; edits
+through either view are immediately visible through the other. Generated output
+reads `aux` at render time, including edits after generator construction. Setting
+text to nil clears it without clearing line metadata; an empty String remains
+empty. Native line metadata remains Int32. See [the contract](../plans/parity/auxiliary-code-projections.md).

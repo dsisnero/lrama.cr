@@ -1,0 +1,4 @@
+puts "prologue=#{auxiliary_value}"
+status = Parser.new.parse(ParserLexer.new("4"))
+puts "epilogue=updated"
+puts "status=#{status}"

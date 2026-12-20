@@ -1,0 +1,40 @@
+{
+  "programs": [
+    {
+      "language": "C",
+      "frontend": "source",
+      "parses": 1,
+      "stdout": "prologue=23\nvalue=23\nepilogue=updated\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "default",
+      "generated_lexer": "default",
+      "parses": 1,
+      "stdout": "prologue=23\nvalue=23\nepilogue=updated\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "default",
+      "generated_lexer": "logos",
+      "parses": 1,
+      "stdout": "prologue=23\nvalue=23\nepilogue=updated\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "logos",
+      "generated_lexer": "default",
+      "parses": 1,
+      "stdout": "prologue=23\nvalue=23\nepilogue=updated\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "logos",
+      "generated_lexer": "logos",
+      "parses": 1,
+      "stdout": "prologue=23\nvalue=23\nepilogue=updated\nstatus=0\n"
+    }
+  ],
+  "native_parses": 4,
+  "source_parses": 1
+}

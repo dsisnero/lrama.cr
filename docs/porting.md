@@ -158,3 +158,12 @@ remain partial for broader native/Ruby Struct domains. Do not run `complete` for
 whole-class claim on this evidence. `make spec-declaration-code` separately builds
 and executes native repair consumers across both frontend/generated-lexer modes
 and LALR/IELR; those executions are not included in the direct receipt counts.
+
+`PORTING_WORKFLOW=plans/auxiliary-workflow.json` selects auxiliary-code verification.
+Twenty-one scoped observations per collector cover full auxiliary field snapshots and
+setter results, plus explicit snippet presence/order from the actual source/native
+renderers. They do not equate complete C/Crystal output. Its exact completion
+policy covers `Grammar#prologue=` for native UTF-8 String/nil assignment; other
+class/API/integer-domain rows remain partial. `make spec-auxiliary-code` separately
+compiles and executes four native parsers and one source C parser after aux edits;
+those executions are excluded from direct receipt counts.
