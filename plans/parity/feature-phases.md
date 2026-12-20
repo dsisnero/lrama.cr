@@ -174,3 +174,14 @@ Twenty complete observations match per frontend and all 192 native runtime parse
 and six source C trace oracles pass. Code value equality was completed through
 verified evidence; broader class/record/constructor/reference domains remain partial.
 Library getter migrations and native adapters are documented; shared gates pass.
+
+## Phase 8 — Lexer-token display, metadata and validation (complete)
+
+Completed 2026-12-20: [public APIs and integrated consumers](lexer-tokens.md).
+Token IO display and location aliases agree; malformed tag slicing is source-shaped.
+The consumer matrix caught decimal interpretation of leading-zero integer lexemes;
+both frontends now convert as source octal and reject invalid digits eagerly.
+Sixty-seven paired observations and three explicit boundary outputs per collector,
+six native specs and 90 unchanged upstream examples pass. Tag member has verified
+completion; twenty-one reviewed API/class rows retain explicit native boundaries.
+Shared gates and existing declaration/string/generated-lexer consumers pass.

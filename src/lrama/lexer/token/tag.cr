@@ -3,9 +3,8 @@ module Lrama
     module Token
       class Tag < Base
         def member
-          slice = s_value[1, s_value.size - 2]?
-          raise "Unexpected Tag format (#{s_value})" unless slice
-          slice
+          raise "Unexpected Tag format (#{s_value})" if s_value.empty?
+          s_value[1, Math.max(0, s_value.size - 2)]
         end
       end
     end

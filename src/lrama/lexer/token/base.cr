@@ -15,8 +15,12 @@ module Lrama
           @referred = false
         end
 
-        def to_s
-          "value: `#{s_value}`, location: #{location}"
+        def loc : Location
+          location
+        end
+
+        def to_s(io : IO) : Nil
+          io << "value: `" << s_value << "`, location: " << location
         end
 
         def referred_by?(string : String)

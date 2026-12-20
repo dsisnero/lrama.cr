@@ -144,3 +144,9 @@ source library, native/dependency sources, fixtures and policy. Its completion
 policy covers typed `Grammar::Code#==` value equality; broader root/wrapper API
 rows remain partial. Getter migrations and native record/hash conventions are
 recorded in [the projection contract](../plans/parity/grammar-projections.md).
+
+`PORTING_WORKFLOW=plans/tokens-workflow.json` selects lexer-token verification:
+67 complete paired observations and three explicit source/native boundary outputs
+per collector. Its policy certifies only String `Tag#member` slicing and empty-input
+messages; wider token classes and constructors remain partial. Boundary assertions
+are included in executed counts, and their outputs are preserved separately.

@@ -1,0 +1,23 @@
+{
+  "status": "partial",
+  "source_mode": "ruby_discovery_only",
+  "automatic_mapping": {
+    "source_id": "lib/lrama/lexer/token/tag.rb::method::Lrama::Lexer::Token::Tag#member",
+    "source_name": "Lrama::Lexer::Token::Tag#member",
+    "source_kind": "method",
+    "canonical": "tag_member",
+    "status": "unmapped_source",
+    "basis": "direct",
+    "source_owner": "token"
+  },
+  "reviewed_source_id": "lib/lrama/lexer/token/tag.rb::method::Lrama::Lexer::Token::Tag#member",
+  "reviewed_target": {
+    "id": "src/lrama/lexer/token/tag.cr::method::Lrama.Lexer.Token.Tag.member",
+    "name": "member",
+    "kind": "method",
+    "file": "src/lrama/lexer/token/tag.cr",
+    "qualified_name": "Lrama.Lexer.Token.Tag.member",
+    "signature": "()"
+  },
+  "basis": "Both implementations return the interior String slice and reject empty text with the same message. Empty, one/two-character, malformed and Unicode strings are compared by complete independent collectors. The method never reads location, so native required-location construction does not limit this claim. Exact policy binds the real implementation and executed test. Automatic Ruby qualified-name/owner normalization remains a structural gap; no callable/runtime discovery parity is inferred."
+}

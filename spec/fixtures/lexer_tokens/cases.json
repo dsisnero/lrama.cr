@@ -1,0 +1,41 @@
+{
+  "values": [
+    "name",
+    "é中",
+    "`\\\"\n\t",
+    "",
+    "$<val>$ + @1"
+  ],
+  "tags": [
+    "<val>",
+    "<>",
+    "<",
+    "x",
+    "ab",
+    "abc",
+    "<é>",
+    ""
+  ],
+  "chars": [
+    "'a'",
+    "'é'",
+    "'中'",
+    "'\\xFF'",
+    ""
+  ],
+  "grammars": [
+    "%token A 0012\n%%\nstart: A;\n",
+    "%token 'é'\n%%\nstart: %empty;\n",
+    "%%\nstart: '中';\n",
+    "%token 'a'\n%%\nstart: 'a';\n",
+    "%union { int x; }\n%type <x> start\n%%\nstart: %empty { $$ = 1; };\n",
+    "%token A 010\n%%\nstart: A;\n",
+    "%token A 08\n%%\nstart: A;\n",
+    "%expect 09\n%%\nstart: %empty;\n",
+    "%token A 2147483646\n%%\nstart: A;\n"
+  ],
+  "boundaries": [
+    "%token A 2147483647\n%%\nstart: A;\n",
+    "%token A 2147483648\n%%\nstart: A;\n"
+  ]
+}

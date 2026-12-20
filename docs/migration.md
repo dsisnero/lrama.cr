@@ -170,3 +170,13 @@ Rank and line fields remain `Int32?`; arbitrary Ruby integers/objects and generi
 Struct APIs are not promised. Consumers that need a symbol (grammar preparation
 and used-precedence reporting) raise `Precedence symbol not initialized` if it
 is absent, rather than discarding the declaration.
+
+## Lexer-token contracts
+
+Tokens now support `loc` as an alias for the stored location, and IO insertion
+uses their complete value/location display. `Tag#member` handles short/malformed
+String inputs like the pinned source. Integer lexemes use source leading-zero
+semantics: `0012` converts to octal 10, and `08`/`09` fail eagerly while lexing.
+Native integer token `s_value` remains the original String; use `value` for its
+Int32 number. Required locations, native Boolean defaults and integer limits are
+recorded in [the token contract](../plans/parity/lexer-tokens.md).

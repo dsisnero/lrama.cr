@@ -2,14 +2,14 @@
 
 ## Where we are
 
-- **Current focus:** [Grammar-root code/hook projections](parity/grammar-projections.md),
-  complete: source tokens/wrappers, setter behavior and native execution integrate;
-  Code#== has a completion receipt. Library getter migrations are documented.
+- **Current focus:** [Lexer-token public contracts](parity/lexer-tokens.md), complete:
+  IO display, metadata, tag slicing and eager integer conversion integrate;
+  Tag#member has a completion receipt and native bounds remain explicit.
 - **Next up — feature-sized phases:**
-  1. Scope lexer-token public display/metadata/validation contracts and consumers;
-     retain completed action-reference isolation evidence and native syntax bounds.
-  2. Add exact policies/receipts alongside new claims. Keep resolver re-audit
-     deferred and imported claims historical until reverified.
+  1. Scope declaration code projections (printer/destructor/error-token wrappers)
+     and generator consumers; preserve resolver lookup/selection evidence.
+  2. Add exact policies/receipts with new claims; imported claims stay historical.
+     Resolver re-audit remains deferred; retain native action-reference bounds.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
 - **Status by area:**
@@ -31,8 +31,8 @@
     names, suffixes and diagnostics agree across both frontends. Rule equality
     and resolved displays have current evidence; native default arrays remain.
     Destructor binding gives named selectors priority over tag defaults. Source
-    file/span APIs have 55 complete paired observations; consumer diagnostics
-    retain exact output. Native String/Int32 boundaries stay explicit.
+    file/span APIs have 55 complete paired observations; token APIs have 67 paired
+    and three boundary observations, with source octal conversion. Native bounds stay explicit.
   - State analysis: Set bitmap storage restored; packed storage was a memory
     experiment without an established grammar runtime win. Snapshot predicates,
     content hashes and state lookaheads are preserved. Digraph uses explicit frames
@@ -55,17 +55,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 228 `ported`, 246 `partial`, 13 `intentional_divergence`,
-    1,495 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 229 `ported`, 261 `partial`, 13 `intentional_divergence`,
+    1,479 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `8ee0ea1` source locations; `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+- **Last checkpoints:** `6719d07` root projections; `8ee0ea1` source locations; `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
   `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-19):** `make lint` (194 files), `make test` (1,361 examples),
+- **Gates (2026-12-20):** `make lint` (195 files), `make test` (1,367 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -146,6 +146,8 @@
   remains unavailable. [Daily commands and environment](../docs/porting.md).
 
 ## Current work and evidence
+
+- **Complete feature group:** [Lexer-token public contracts](parity/lexer-tokens.md).
 
 - **Complete feature group:** [Grammar-root code/hook projections](parity/grammar-projections.md).
 
