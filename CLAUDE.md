@@ -98,15 +98,41 @@ plan active or complete and name the active and next areas in the main plan.
 Read only the active linked plan and supporting evidence needed for the task;
 do not preload every linked file.
 
+## Required feature loop
+
+Follow this sequence for every behavior phase:
+
+1. **Next:** keep a concrete ordered `Next up` in `plans/parity.md`, linked to a
+   queued/active phase with the first actionable task, expected failing contract,
+   source evidence, integration scope and observable exit checks. Avoid vague
+   entries such as "continue parity" or "audit more helpers".
+2. **Red:** add or port a focused regression/characterization test before changing
+   behavior. Run it and confirm it fails for the intended contract, not a tool or
+   environment failure. Record the command and failure in the phase evidence.
+3. **Green:** implement the behavior, rerun the focused test and complete the
+   phase's integration checks. Refactor only while keeping assertions intact.
+4. **Gates and parity:** run `make lint`, `make test`, `make inventory` and the
+   relevant frontend/generated-runtime checks. Update reviewed ledger evidence,
+   native boundaries, gate results and the main plan's `Where we are`/`Next up`.
+5. **Commit:** review the scoped diff and commit implementation, tests, parity
+   evidence and the refreshed next steps together; then pull/rebase, push and
+   verify clean synchronization before starting the next feature.
+
+Do not close a phase at Green alone or leave the next session to reconstruct its
+next task. For documentation-only changes, validate the documents and applicable
+gates; do not invent behavioral tests to manufacture a Red result.
+
 ## Definition of done
 
 A ported feature is complete only when:
 
 1. Its API and behavior are implemented.
-2. Upstream tests or equivalent characterization specs exist and pass.
+2. Upstream tests or equivalent characterization specs have recorded Red/Green
+   evidence and pass.
 3. `make lint`, `make test`, and `make inventory` pass.
 4. Inventory rows have accurate status and existing implementation/test/documentation references.
-5. `plans/parity.md` and its **Where we are** block reflect the completed work.
+5. `plans/parity.md`, **Where we are**, and actionable ordered **Next up** reflect
+   the completed work and the next phase.
 6. Intentional divergences and their rationale are documented in the plan.
 7. The feature, tests, inventory, and plan are committed together before the next
    feature starts.

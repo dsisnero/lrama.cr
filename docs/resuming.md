@@ -59,6 +59,14 @@ Read the pinned `lrama/` implementation and
 nearest upstream specs, add characterization tests, then implement the behavior.
 Use the [entrypoint's definition of done](../AGENTS.md#definition-of-done) and
 commit guidance. Update inventory evidence and refresh the plan before committing.
+Use the [required feature loop](../AGENTS.md#required-feature-loop): first add
+and run the intended failing test, then implement and prove Green, run code gates,
+update parity and actionable next steps, and commit/sync the complete phase.
+Record the Red command and its contract failure, plus Green/integration results,
+in the phase evidence. The next queued phase must name its first task, intended
+regression, source evidence and observable acceptance checks before ending.
+Documentation-only work uses document validation and applicable gates.
+
 Open only the active feature plan and the specific supporting evidence needed
 for that task. Leave completed history and other area plans unread unless needed;
 the main plan names the active area and what follows it. Planning conventions live

@@ -6,8 +6,8 @@
   IO display, metadata, tag slicing and eager integer conversion integrate;
   Tag#member has a completion receipt and native bounds remain explicit.
 - **Next up — feature-sized phases:**
-  1. Scope declaration code projections (printer/destructor/error-token wrappers)
-     and generator consumers; preserve resolver lookup/selection evidence.
+  1. [Declaration code contracts](parity/declaration-code-projections.md), queued:
+     start with Red for Printer setters; integrate consumers and preserve resolver selection.
   2. Add exact policies/receipts with new claims; imported claims stay historical.
      Resolver re-audit remains deferred; retain native action-reference bounds.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
