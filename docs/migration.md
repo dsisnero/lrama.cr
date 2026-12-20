@@ -201,3 +201,13 @@ through either view are immediately visible through the other. Generated output
 reads `aux` at render time, including edits after generator construction. Setting
 text to nil clears it without clearing line metadata; an empty String remains
 empty. Native line metadata remains Int32. See [the contract](../plans/parity/auxiliary-code-projections.md).
+
+## Parameterized rule construction
+
+`Grammar::Parameterized::Rule.new` now accepts source `is_inline:`. Native
+`inline:` and the positional fifth Boolean still work; if both keyword names are
+provided, explicit `is_inline:` wins, including false. Parsed declarations use the
+source keyword. Parameter/RHS arrays remain shared, required-parameter count is
+captured at construction, and display reflects current parameter contents.
+Inline action substitution now slices by character offsets, preserving Unicode
+text before references. See [the contract and bounds](../plans/parity/parameterized-rule-contracts.md).

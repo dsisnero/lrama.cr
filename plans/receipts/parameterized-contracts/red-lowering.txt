@@ -1,0 +1,18 @@
+....F
+
+Failures:
+
+  1) Parameterized inline lowering preserves Unicode text while substituting positional inline expressions
+     Failure/Error: grammar.rules.last.token_code.try(&.s_value).should eq(" /* é中 */ $$ = f( 42 , $2); ")
+
+       Expected: " /* é中 */ $$ = f( 42 , $2); "
+            got: " /* é中 */ $$ = 42 ($1, $2); "
+
+     # spec/parameterized_rule_contracts_spec.cr:72
+
+Finished in 2.08 milliseconds
+5 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/parameterized_rule_contracts_spec.cr:68 # Parameterized inline lowering preserves Unicode text while substituting positional inline expressions

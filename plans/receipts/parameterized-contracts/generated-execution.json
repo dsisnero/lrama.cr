@@ -1,0 +1,40 @@
+{
+  "programs": [
+    {
+      "language": "C",
+      "programs": 2,
+      "parses": 2,
+      "stdout": "ordinary\nvalue=14\nstatus=0\ninline\nvalue=14\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "default",
+      "generated_lexer": "default",
+      "parses": 2,
+      "stdout": "ordinary\nvalue=14\nstatus=0\ninline\nvalue=14\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "default",
+      "generated_lexer": "logos",
+      "parses": 2,
+      "stdout": "ordinary\nvalue=14\nstatus=0\ninline\nvalue=14\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "logos",
+      "generated_lexer": "default",
+      "parses": 2,
+      "stdout": "ordinary\nvalue=14\nstatus=0\ninline\nvalue=14\nstatus=0\n"
+    },
+    {
+      "language": "Crystal",
+      "frontend": "logos",
+      "generated_lexer": "logos",
+      "parses": 2,
+      "stdout": "ordinary\nvalue=14\nstatus=0\ninline\nvalue=14\nstatus=0\n"
+    }
+  ],
+  "native_parses": 8,
+  "source_parses": 2
+}

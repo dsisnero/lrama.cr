@@ -167,3 +167,12 @@ policy covers `Grammar#prologue=` for native UTF-8 String/nil assignment; other
 class/API/integer-domain rows remain partial. `make spec-auxiliary-code` separately
 compiles and executes four native parsers and one source C parser after aux edits;
 those executions are excluded from direct receipt counts.
+
+`PORTING_WORKFLOW=plans/parameterized-workflow.json` verifies 24 complete scoped
+constructor/RHS/declaration/lowering observations per collector. Its exact policy
+covers the typed Boolean `Parameterized::Rule#inline?` query. Constructor/type and
+broader lowering domains remain partial; existing imported RHS/display statuses
+retain their historical scope and are not whole-method completion receipts.
+`make spec-parameterized-contracts` separately executes ordinary/Unicode inline
+rules: eight native parses across four programs and two source C parses, comparing
+complete stdout. These executions are excluded from direct receipt counts.

@@ -37,7 +37,7 @@ module Lrama
         end
         rhs
       end
-      add_parameterized_rule(Parameterized::Rule.new(node.name, node.parameters, rhs_list, tag: node.tag, inline: node.is_inline))
+      add_parameterized_rule(Parameterized::Rule.new(node.name, node.parameters, rhs_list, tag: node.tag, is_inline: node.is_inline))
     end
 
     private def evaluate_rule_node(node : Node::Rule)

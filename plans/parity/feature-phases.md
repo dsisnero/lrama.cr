@@ -207,3 +207,14 @@ execute post-consumer edits. The prologue writer has verified completion; eight
 broader API/class rows retain native limits. Shared gates, 206 unchanged upstream
 Output/Parser examples and the 192-parse runtime replay pass. Next is the queued
 parameterized-rule constructor/lowering phase with its first Red and exit checks.
+
+## Phase 11 — Parameterized rule declaration contracts (complete)
+
+Completed 2026-12-20: [constructor, lowering and execution evidence](parameterized-rule-contracts.md).
+The source is_inline keyword integrates through evaluation while preserving native
+flags; Unicode inline replacement uses character offsets. Five Red/Green specs,
+24 complete scoped observations per frontend, eight native and two source C parses
+pass. The typed inline query has a completion receipt; six rows remain partial
+and four imported RHS/display statuses retain historical scope. Shared gates,
+196 unchanged source examples and the 192-parse runtime replay pass. Next is the
+programmatic registry lifecycle phase with its first alias-identity regression.

@@ -76,13 +76,13 @@ module Lrama
           action.code.references.reverse_each do |ref|
             ref_index = ref.index
             next unless ref_index && ref_index >= inline_index
-            reference = code.byte_slice(ref.first_column, ref.last_column - ref.first_column)
+            reference = code[ref.first_column...ref.last_column]
             replacement = if ref.type == :dollar && ref_index == inline_index
                             rhs_action.code.s_value
                           else
                             reference.sub(/\d+\z/, (ref_index + offset).to_s)
                           end
-            code = code.byte_slice(0, ref.first_column) + replacement + code.byte_slice(ref.last_column, code.bytesize - ref.last_column)
+            code = code[0...ref.first_column] + replacement + code[ref.last_column..]
           end
           resolved = Lexer::Token::UserCode.new(code, location: action.code.location)
           Node::RuleRhs::Action.new(code: resolved, alias_name: action.alias_name, tag: action.tag, location: action.location)

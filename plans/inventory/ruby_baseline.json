@@ -2834,7 +2834,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::_evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::_evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md."
       },
       "references": [
         {
@@ -2970,6 +2970,51 @@
         {
           "role": "documentation",
           "locator": "plans/parity/auxiliary-code-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
           "scheme": "path"
         }
       ]
@@ -3539,7 +3584,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::Lrama.evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::Lrama.evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md."
       },
       "references": [
         {
@@ -3675,6 +3720,51 @@
         {
           "role": "documentation",
           "locator": "plans/parity/auxiliary-code-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
           "scheme": "path"
         }
       ]
@@ -4366,7 +4456,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md."
       },
       "references": [
         {
@@ -4492,6 +4582,51 @@
         {
           "role": "documentation",
           "locator": "plans/parity/auxiliary-code-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
           "scheme": "path"
         }
       ]
@@ -6768,7 +6903,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/inline/resolver.rb::method::replace_action; original notes: Node/action metadata and reverse reference-span rewriting retained; LHS Id/location/alias now propagate through inline expansion. Wider inline/Unicode-reference contexts remain unaudited; see plans/parity/rule-lowering.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/inline/resolver.rb::method::replace_action; original notes: Node/action metadata and reverse reference-span rewriting retained; LHS Id/location/alias now propagate through inline expansion. Wider inline/Unicode-reference contexts remain unaudited; see plans/parity/rule-lowering.md. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md."
       },
       "references": [
         {
@@ -6784,6 +6919,51 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/action_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
           "scheme": "path"
         }
       ]
@@ -10883,7 +11063,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rhs.rb::method::Rhs.initialize; original notes: Current action/resolve_action API replaces user_code/resolve_user_code. Fresh Action/UserCode retain alias/tag/wrapper and code locations, rename references and preserve source templates; absent action is nil. Current Ruby probe agrees; namespace rows cover only this fragment. See plans/parity/grammar-nodes-actions.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rhs.rb::method::Rhs.initialize; original notes: Current action/resolve_action API replaces user_code/resolve_user_code. Fresh Action/UserCode retain alias/tag/wrapper and code locations, rename references and preserve source templates; absent action is nil. Current Ruby probe agrees; namespace rows cover only this fragment. See plans/parity/grammar-nodes-actions.md. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md. Existing imported ported status/evidence is retained as historical; these scoped observations are not a new whole-method/class completion receipt."
       },
       "references": [
         {
@@ -10904,6 +11084,56 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/action_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
           "scheme": "path"
         }
       ]
@@ -10916,7 +11146,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rhs.rb::method::Parameterized.resolve_action; original notes: Current action/resolve_action API replaces user_code/resolve_user_code. Fresh Action/UserCode retain alias/tag/wrapper and code locations, rename references and preserve source templates; absent action is nil. Current Ruby probe agrees; namespace rows cover only this fragment. See plans/parity/grammar-nodes-actions.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rhs.rb::method::Parameterized.resolve_action; original notes: Current action/resolve_action API replaces user_code/resolve_user_code. Fresh Action/UserCode retain alias/tag/wrapper and code locations, rename references and preserve source templates; absent action is nil. Current Ruby probe agrees; namespace rows cover only this fragment. See plans/parity/grammar-nodes-actions.md. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md. Existing imported ported status/evidence is retained as historical; these scoped observations are not a new whole-method/class completion receipt."
       },
       "references": [
         {
@@ -10937,6 +11167,56 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/action_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
           "scheme": "path"
         }
       ]
@@ -11048,7 +11328,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rhs.rb::class::Rhs; original notes: Current action/resolve_action API replaces user_code/resolve_user_code. Fresh Action/UserCode retain alias/tag/wrapper and code locations, rename references and preserve source templates; absent action is nil. Current Ruby probe agrees; namespace rows cover only this fragment. See plans/parity/grammar-nodes-actions.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rhs.rb::class::Rhs; original notes: Current action/resolve_action API replaces user_code/resolve_user_code. Fresh Action/UserCode retain alias/tag/wrapper and code locations, rename references and preserve source templates; absent action is nil. Current Ruby probe agrees; namespace rows cover only this fragment. See plans/parity/grammar-nodes-actions.md. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md. Existing imported ported status/evidence is retained as historical; these scoped observations are not a new whole-method/class completion receipt."
       },
       "references": [
         {
@@ -11070,6 +11350,56 @@
           "role": "implementation",
           "locator": "scripts/audit/action_contracts.cr",
           "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
+          "scheme": "path"
         }
       ]
     },
@@ -11080,10 +11410,61 @@
         "name": "Lrama::Grammar::Parameterized::Rule#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rule.rb::method::Rule.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rule.rb::method::Rule.initialize; original notes: auto-generated Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/parameterized/rule.rb::method::Lrama::Grammar::Parameterized::Rule#inline?",
@@ -11092,10 +11473,61 @@
         "name": "Lrama::Grammar::Parameterized::Rule#inline?"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rule.rb::method::Grammar.inline?; original notes: auto-generated"
+        "recorded_status": "ported",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rule.rb::method::Grammar.inline?; original notes: auto-generated Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/parameterized/rule.rb::method::Lrama::Grammar::Parameterized::Rule#to_s",
@@ -11105,7 +11537,7 @@
       },
       "decision": {
         "recorded_status": "ported",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rule.rb::method::Parameterized.to_s; original notes: Native to_s(io) protocol preserves source direct/interpolated definition displays rather than object addresses. Full ordered overload/redefinition and combined warning comparisons in plans/parity/grammar-diagnostics.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rule.rb::method::Parameterized.to_s; original notes: Native to_s(io) protocol preserves source direct/interpolated definition displays rather than object addresses. Full ordered overload/redefinition and combined warning comparisons in plans/parity/grammar-diagnostics.md. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md. Existing imported ported status/evidence is retained as historical; these scoped observations are not a new whole-method/class completion receipt."
       },
       "references": [
         {
@@ -11121,6 +11553,51 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/diagnostics.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
           "scheme": "path"
         }
       ]
@@ -11168,10 +11645,61 @@
         "name": "Lrama::Grammar::Parameterized::Rule"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rule.rb::class::Rule; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/rule.rb::class::Rule; original notes: auto-generated Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/parameterized_rule_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/parameterized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/parameterized_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/parameterized-rule-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/percent_code.rb::method::Lrama::Grammar::PercentCode#initialize",

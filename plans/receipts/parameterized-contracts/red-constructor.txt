@@ -1,0 +1,10 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/parameterized_rule_contracts_spec.cr:16:48
+
+ 16 | rule = Lrama::Grammar::Parameterized::Rule.new("wrap", parameters, rhs, tag: tag, is_inline: true)
+                                                 ^--
+Error: no parameter named 'is_inline'
+
+Overloads are:
+ - Lrama::Grammar::Parameterized::Rule.new(name : String, parameters : Array(Lexer::Token::Base), rhs : Array(Rhs), tag : Lexer::Token::Tag | ::Nil = nil, inline : Bool = false)

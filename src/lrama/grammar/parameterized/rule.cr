@@ -13,8 +13,11 @@ module Lrama
           @parameters : Array(Lexer::Token::Base),
           @rhs : Array(Rhs),
           @tag : Lexer::Token::Tag? = nil,
-          @inline : Bool = false,
+          inline : Bool = false,
+          *,
+          is_inline : Bool = inline,
         )
+          @inline = is_inline
           @required_parameters_count = parameters.size
         end
 

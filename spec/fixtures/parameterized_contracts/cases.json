@@ -1,0 +1,38 @@
+[
+  {
+    "name": "ordinary",
+    "source": "%token A B P\n%rule wrap(X): X;\n%%\nstart: wrap(A);\n"
+  },
+  {
+    "name": "inline-zero",
+    "source": "%token A B P\n%rule %inline pick: A | B;\n%%\nstart: pick;\n"
+  },
+  {
+    "name": "inline-one",
+    "source": "%token A B P\n%rule %inline wrap(X): X;\n%%\nstart: wrap(A);\n"
+  },
+  {
+    "name": "nested",
+    "source": "%token A B P\n%rule pair(X,Y): X[left] Y[right] { $$ = $left + $right; };\n%rule wrap(X): pair(X,X);\n%%\nstart: wrap(A);\n"
+  },
+  {
+    "name": "tagged",
+    "source": "%token A B P\n%type <value> start\n%rule wrap(X) <value>: X { $$ = $1; };\n%%\nstart: wrap(A);\n"
+  },
+  {
+    "name": "precedence",
+    "source": "%token A B P\n%left P\n%rule wrap(X): X %prec P { $$ = $1; };\n%%\nstart: wrap(A);\n"
+  },
+  {
+    "name": "arity-error",
+    "source": "%token A B P\n%rule wrap(X): X;\n%%\nstart: wrap(A,A);\n"
+  },
+  {
+    "name": "unknown-error",
+    "source": "%token A B P\n%rule wrap(X): X;\n%%\nstart: missing(A);\n"
+  },
+  {
+    "name": "unicode-inline",
+    "source": "%token A B\n%rule %inline pick(X): X { 42 };\n%%\nstart: pick(A) B { /* é中 */ $$ = f($1, $2); };\n"
+  }
+]

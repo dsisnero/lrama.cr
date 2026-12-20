@@ -1,0 +1,23 @@
+{
+  "status": "partial",
+  "source_mode": "ruby_discovery_only",
+  "automatic_mapping": {
+    "source_id": "lib/lrama/grammar/parameterized/rule.rb::method::Lrama::Grammar::Parameterized::Rule#inline?",
+    "source_name": "Lrama::Grammar::Parameterized::Rule#inline?",
+    "source_kind": "method",
+    "canonical": "rule_inline",
+    "status": "unmapped_source",
+    "basis": "direct",
+    "source_owner": "parameterized"
+  },
+  "reviewed_source_id": "lib/lrama/grammar/parameterized/rule.rb::method::Lrama::Grammar::Parameterized::Rule#inline?",
+  "reviewed_target": {
+    "id": "src/lrama/grammar/parameterized/rule.cr::method::Lrama.Grammar.Parameterized.Rule.inline?",
+    "name": "inline?",
+    "kind": "method",
+    "file": "src/lrama/grammar/parameterized/rule.cr",
+    "qualified_name": "Lrama.Grammar.Parameterized.Rule.inline?",
+    "signature": "()"
+  },
+  "basis": "Both queries expose the Boolean flag captured at rule construction. The source keyword now initializes that state in native direct and evaluated declarations, with explicit native compatibility priority. Complete scoped direct/RHS/parsed/lowered observations execute both Boolean values, tags and arities. Policy binds the real native query and actual executable checks. Automatic qualified Ruby owner/predicate mapping and missing callable signatures remain structural limitations; no constructor/type/module/reflection/registry or broad imported-claim completion is inferred."
+}
