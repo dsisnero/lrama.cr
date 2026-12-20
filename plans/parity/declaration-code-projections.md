@@ -1,42 +1,102 @@
-# Declaration code records and consumers (queued)
+# Declaration code records and consumers (complete)
 
-Next after the completed [lexer-token phase](lexer-tokens.md). This is a queued
-scope, not completed parity evidence. Use the required Red → Green → code gates →
-parity/next steps → commit/sync loop from [AGENTS.md](../../AGENTS.md#required-feature-loop).
+Completed 2026-12-20 against `ruby/lrama v0.8.0-193-g6e5d75d9`
+(`6e5d75d9679195e0973e87b7d0736da0dfb6549c`). Reference and dependency pins
+remain unchanged. This phase preserves existing resolver selection and action
+reference isolation; it does not reopen the deferred lookup/validation re-audit.
 
-## First actionable task and expected Red
+## Red → Green evidence
 
-Read the pinned `lrama/lib/lrama/grammar/{printer,destructor,error_token}.rb`
-and corresponding native files, plus the printer/destructor code wrappers and
-nearest upstream specs. Printer is a mutable Ruby Struct; native Printer currently
-exposes getters only. Add a source-backed regression for changing each field on a
-fully initialized Printer, preserving selector/code identity and the new line
-number. Run it against current native code and record the missing-setter failure
-before implementing the supported typed contract. Required/non-nil native field
-and integer domains must remain explicit; do not infer whole-Struct parity.
+`crystal spec spec/declaration_code_contracts_spec.cr` first failed at the intended
+`undefined method 'ident_or_tags=' for Lrama::Grammar::Printer` regression.
+After implementing Printer setters, the same focused suite exposed the canonical
+record gap: `undefined method 'token_code' for Lrama::Grammar::CodeDeclaration`.
+A separate source-backed array-replacement regression then failed at
+`undefined method 'printers=' for Lrama::Grammar`.
 
-## Coherent phase scope
+With the required writable native cache configured, run:
 
-- Characterize public construction/read/write contracts and identity for Printer,
-  Destructor and ErrorToken; respect the source's different mutability contracts.
-- Compare complete selector/token/span/line snapshots from real declarations,
-  before and after prepare, and direct translated-code successes/failures. Cover
-  typed references, protected literal/comment text and native syntax boundaries.
-- Integrate any supported API changes with grammar evaluation, the existing symbol
-  bindings and generator consumers. Preserve previous resolver selection evidence;
-  this phase does not reopen lookup priority or the deferred resolver re-audit.
+```bash
+CRYSTAL_CACHE_DIR="$PWD/.crystal-cache" crystal spec spec/declaration_code_contracts_spec.cr
+```
 
-## Observable exit checks and handoff
+All five focused specs pass. The [archived Red/Green outputs](../receipts/declaration-code/README.md)
+retain those contract failures and the final passing result. A cache-permission
+setup failure during the first Green attempt was corrected; it is not Red evidence.
 
-The intended Red passes after implementation; paired observations agree in both
-frontends within explicit native domains; affected generated consumers execute.
-Run `make lint`, `make test`, `make inventory`, relevant declaration/reference and
-runtime integrations, and the Logos frontend/generated-lexer checks. Record actual
-commands, results and remaining boundaries rather than assuming earlier evidence
-certifies changed paths. New completion claims require exact policies and receipts;
-keep wider classes partial where source Struct/API domains remain unsupported.
+## Integrated behavior
 
-Update the canonical ledger/export, this phase's evidence, and the main plan's
-`Where we are` and ordered `Next up`. Choose the next coherent phase from remaining
-reviewed gaps, naming its first regression and integration acceptance checks.
-Review and commit the entire phase, pull/rebase, push and confirm clean sync.
+- Printer's three typed fields are writable, retain assigned object identity and
+  return the assignment value. Destructor and ErrorToken retain read-only fields.
+- Grammar arrays now retain Printer, Destructor and ErrorToken objects directly;
+  evaluation creates them through source-compatible `add_printer`, `add_destructor`
+  and `add_error_token`. Each helper returns its actual canonical array.
+- Source public `printers` and `error_tokens` arrays can be replaced with typed
+  arrays. Selectors, code tokens, location spans and declaration line numbers are
+  retained. Prepare passes those same records into existing binding routines;
+  copying conversion builders are removed. Mutating an already bound Printer's
+  code remains visible through its symbol, matching source object identity.
+- Native `targets` and `code` compatibility readers on all three records forward
+  to `ident_or_tags` and `token_code`. The standalone native CodeDeclaration
+  constructor remains, but root arrays now require their corresponding record.
+- PrinterCode/DestructorCode delegation and diagnostics are characterized with
+  plain/typed/value/location/index/named references, protected strings/comments,
+  malformed endings, repeated references and Unicode offsets. C translation is a
+  public utility; native code generation uses its established Crystal translation.
+
+## Acceptance and receipt scope
+
+`make spec-declaration-code` compares 74 complete scoped observations from
+[independent Ruby](../../scripts/audit/declaration_code.rb) and
+[Crystal](../../scripts/audit/declaration_code.cr) collectors, in both frontends,
+against the pinned [oracle](../../spec/fixtures/declaration_code/oracle.jsonl).
+They retain full selector/code token text/class/span, line numbers, cache identity,
+setter/helper returns, canonical node/record/symbol identity, ordered root arrays,
+prepare snapshots, translated text and exact failure messages. Binding snapshots
+preserve existing selection outcomes; they are not a new resolver priority audit.
+The source has no public destructor-array reader: its storage is inspected only
+by the oracle collector; the native getter remains an extension.
+
+The same gate compiles eight LALR/IELR × frontend × generated-lexer programs. Each
+executes two record variants: parsed repair value 11 and replacement repair value
+23. Forty-eight parses and sixteen direct repair probes assert full expected
+output: normal value 4, missing-NUM insertion before `;`, and unchanged EOF failure.
+The [generated helper](../../scripts/audit/declaration_code_execution.cr) checks
+real compiler/runtime behavior; it does not compare native repair to source C.
+
+[The workflow](../declarations-workflow.json) fingerprints source/native/dependency
+files, collectors, specs, integration, fixture and configuration inputs. Its real
+[verification and assessment](../receipts/declaration-code/README.md) certify the
+74 direct observations each. Generated execution is a separate gate and is not
+included in receipt counts. Twenty-one API/class rows were reviewed; seventeen
+previously missing rows become partial. No whole-class completion is requested.
+
+Shared gates pass: lint 196 files; default and Logos suites 1,372 examples each;
+Logos generated lexer, build, Alys, SQLite inventory and real reconciliation/worklist.
+All 42 unchanged upstream Code examples pass. Declaration, root-projection, action
+and quote/comment oracles pass; the full runtime gate passes 192 parses across
+eight programs with six source-generated C trace comparisons. The initial policy
+assessment rejected missing grouped implementation links; those references were
+added through Porting and fresh verification/assessment is eligible.
+
+## Native bounds and migration
+
+Native records require typed, non-nil selector arrays, UserCode and Int32 line
+numbers. Source Printer additionally supports omitted/nil Struct fields, reflective
+access, Struct value equality/hash and other Ruby object APIs. These remain
+outside the typed contract; native Printer keeps its existing object identity
+conventions. Required locations/String/integer domains and synthetic reference-tag
+location differences retain the earlier token/reference boundaries. Reference
+payload comparisons include tag text; no full synthetic-tag metadata claim is made.
+Native exception classes represent the exact scoped source messages.
+
+Printer/destructor declarations retain the established native runtime boundary:
+Crystal output does not add Ruby/C printer/destructor callback machinery. ErrorToken
+feeds the native repair-token emitter and is executed above. Source/C translation
+utilities and native reference syntax are distinct supported domains, as before.
+Array replacement affects preparation/binding; changing a selector after prepare
+does not promise automatic rebinding. No binding selection algorithm was changed.
+See [migration recipes](../../docs/migration.md#declaration-code-records).
+
+Next: [auxiliary code projections](auxiliary-code-projections.md), starting with a
+failing test for post-parse `grammar.aux` edits being ignored by generated output.

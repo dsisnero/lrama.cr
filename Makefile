@@ -120,7 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
-.PHONY: spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams porting-readiness porting-adoption porting-worklist inventory-legacy
+.PHONY: spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams porting-readiness porting-adoption porting-worklist inventory-legacy
+spec-declaration-code:
+	bash spec/integration/declaration_code.sh
+
 spec-lexer-tokens:
 	bash spec/integration/lexer_tokens.sh
 
@@ -411,6 +414,7 @@ help:
 	@echo "  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers"
 	@echo "  spec-bodies        - Compare protected action/prologue/EOF captures and generated programs"
 	@echo "  inventory          - Audit SQLite, source pin and reference paths"
+	@echo "  spec-declaration-code - Compare declaration records and execute repair consumers"
 	@echo "  spec-lexer-tokens - Compare token display, metadata, validation and consumers"
 	@echo "  spec-grammar-projections - Compare root hooks, code wrappers and setter contracts"
 	@echo "  spec-source-locations - Compare source files, partial spans and exact caret diagnostics"

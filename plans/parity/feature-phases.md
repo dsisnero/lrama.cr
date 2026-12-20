@@ -185,3 +185,14 @@ Sixty-seven paired observations and three explicit boundary outputs per collecto
 six native specs and 90 unchanged upstream examples pass. Tag member has verified
 completion; twenty-one reviewed API/class rows retain explicit native boundaries.
 Shared gates and existing declaration/string/generated-lexer consumers pass.
+
+## Phase 9 — Declaration-code records and consumers (complete)
+
+Completed 2026-12-20: [TDD, canonical records and integration evidence](declaration-code-projections.md).
+Printer setters and public printer/error-token array replacement preserve source
+identity through evaluation, preparation and binding. Seventy-four complete paired
+observations pass in both frontends; eight generated programs execute 48 parses
+and 16 repair probes. Shared gates, 192 existing runtime parses and six source C
+trace oracles pass. Twenty-one reviewed rows remain partial at explicit native
+record/Struct/runtime boundaries; no resolver selection algorithm was changed.
+Next is the queued auxiliary-code output phase with its first regression and exits.

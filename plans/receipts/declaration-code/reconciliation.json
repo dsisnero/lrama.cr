@@ -1,0 +1,27 @@
+{
+  "status": "partial",
+  "source_mode": "ruby_discovery_only",
+  "automatic_mapping": {
+    "source_id": "lib/lrama/grammar/printer.rb::type::Lrama::Grammar::Printer",
+    "source_name": "Lrama::Grammar::Printer",
+    "source_kind": "type",
+    "canonical": "printer",
+    "target_id": "src/lrama/grammar/printer.cr::type::Lrama.Grammar.Printer",
+    "target_name": "Lrama.Grammar.Printer",
+    "target_kind": "type",
+    "status": "matched",
+    "basis": "owner",
+    "source_owner": "grammar",
+    "target_owner": "grammar"
+  },
+  "reviewed_source_id": "lib/lrama/grammar/printer.rb::type::Lrama::Grammar::Printer",
+  "reviewed_target": {
+    "id": "src/lrama/grammar/printer.cr::type::Lrama.Grammar.Printer",
+    "name": "Printer",
+    "kind": "type",
+    "file": "src/lrama/grammar/printer.cr",
+    "qualified_name": "Lrama.Grammar.Printer",
+    "signature": null
+  },
+  "basis": "Reviewed source Struct field mutability and actual native typed properties, canonical arrays, helper returns and binding identity against complete paired observations. Policy binds all grouped implementations and executable tests. Automatic Ruby qualified-name/owner mapping remains structural; broader source Struct constructors/object APIs and native runtime domains keep all audited rows partial. No whole-class completion is inferred."
+}

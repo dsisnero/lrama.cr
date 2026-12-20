@@ -1,0 +1,7 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/declaration_code_contracts_spec.cr:84:14
+
+ 84 | (grammar.printers = printers).same?(printers).should be_true
+               ^-------
+Error: undefined method 'printers=' for Lrama::Grammar

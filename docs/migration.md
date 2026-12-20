@@ -180,3 +180,15 @@ semantics: `0012` converts to octal 10, and `08`/`09` fail eagerly while lexing.
 Native integer token `s_value` remains the original String; use `value` for its
 Int32 number. Required locations, native Boolean defaults and integer limits are
 recorded in [the token contract](../plans/parity/lexer-tokens.md).
+
+## Declaration-code records
+
+`grammar.printers`, `destructors` and `error_tokens` now hold their corresponding
+Printer, Destructor and ErrorToken objects through preparation and symbol binding.
+Printer supports typed `ident_or_tags=`, `token_code=` and `lineno=` setters;
+printer/error-token arrays can be replaced before preparation. Use `add_printer`,
+`add_destructor` or `add_error_token` for appending source-shaped records. Native
+`targets`/`code` readers still alias `ident_or_tags`/`token_code` on these records.
+The standalone `CodeDeclaration` constructor remains available, but generic
+CodeDeclaration values no longer belong in these typed arrays. See
+[the full contract and native boundaries](../plans/parity/declaration-code-projections.md).

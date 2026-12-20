@@ -59,8 +59,8 @@ These root getter types intentionally replace old native flattened projections:
 - Percent-code `code` is a String and `name` is the source reader; `id` remains
   a native alias. Read percent-code source spans from canonical CodeDecl nodes.
 
-Other root printer/destructor/error-token collection records remain native
-CodeDeclaration projections; their existing symbol/runtime consumers were not
+At this checkpoint, root printer/destructor/error-token collections used native
+CodeDeclaration projections (resolved by [declaration-code contracts](declaration-code-projections.md)); their existing symbol/runtime consumers were not
 re-audited. Ruby dynamic inputs, integer/freezing domains, ERB/C output, native
 String/record identity conventions and broader reference-language contexts remain
 explicit boundaries. Source Code#== value behavior is completed; native value

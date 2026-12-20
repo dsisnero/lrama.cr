@@ -150,3 +150,11 @@ recorded in [the projection contract](../plans/parity/grammar-projections.md).
 per collector. Its policy certifies only String `Tag#member` slicing and empty-input
 messages; wider token classes and constructors remain partial. Boundary assertions
 are included in executed counts, and their outputs are preserved separately.
+
+`PORTING_WORKFLOW=plans/declarations-workflow.json` verifies 74 complete direct
+record/metadata/mutation/binding/translation observations per collector. The
+Printer policy is scoped evidence; Printer and the other reviewed class/API rows
+remain partial for broader native/Ruby Struct domains. Do not run `complete` for a
+whole-class claim on this evidence. `make spec-declaration-code` separately builds
+and executes native repair consumers across both frontend/generated-lexer modes
+and LALR/IELR; those executions are not included in the direct receipt counts.

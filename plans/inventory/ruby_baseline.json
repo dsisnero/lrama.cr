@@ -2834,7 +2834,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::_evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::_evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
       "references": [
         {
@@ -2896,6 +2896,36 @@
           "role": "documentation",
           "locator": "plans/parity/grammar-projections.md",
           "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
         }
       ]
     },
@@ -2934,10 +2964,51 @@
         "name": "Lrama::Grammar#add_destructor"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_destructor; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_destructor; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#add_error_token",
@@ -2946,10 +3017,51 @@
         "name": "Lrama::Grammar#add_error_token"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_error_token; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_error_token; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#add_left",
@@ -3069,10 +3181,51 @@
         "name": "Lrama::Grammar#add_printer"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_printer; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_printer; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#add_right",
@@ -3229,7 +3382,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::Lrama.evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::Lrama.evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
       "references": [
         {
@@ -3290,6 +3443,36 @@
         {
           "role": "documentation",
           "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
           "scheme": "path"
         }
       ]
@@ -3869,7 +4052,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
       "references": [
         {
@@ -3920,6 +4103,36 @@
         {
           "role": "documentation",
           "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
           "scheme": "path"
         }
       ]
@@ -4502,7 +4715,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code.rb::method::Lrama.translated_code; original notes: Character-indexed replacement now preserves multibyte prefixes; valid tagged C-style LHS/RHS translation compiles and agrees in paired probe. Broader C/union/constructor/object contracts remain unaudited or partial; no whole Code/RuleAction signoff. See plans/parity/action-reference-quoting.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code.rb::method::Lrama.translated_code; original notes: Character-indexed replacement now preserves multibyte prefixes; valid tagged C-style LHS/RHS translation compiles and agrees in paired probe. Broader C/union/constructor/object contracts remain unaudited or partial; no whole Code/RuleAction signoff. See plans/parity/action-reference-quoting.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
       "references": [
         {
@@ -4568,6 +4781,36 @@
         {
           "role": "documentation",
           "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
           "scheme": "path"
         }
       ]
@@ -4666,10 +4909,51 @@
         "name": "Lrama::Grammar::Code::DestructorCode#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/destructor_code.rb::method::DestructorCode.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/destructor_code.rb::method::DestructorCode.initialize; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/destructor_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/destructor_code.rb::method::Lrama::Grammar::Code::DestructorCode#reference_to_c",
@@ -4678,10 +4962,51 @@
         "name": "Lrama::Grammar::Code::DestructorCode#reference_to_c"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/destructor_code.rb::method::Code.reference_to_c; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/destructor_code.rb::method::Code.reference_to_c; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/destructor_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/destructor_code.rb::namespace::Lrama",
@@ -4726,10 +5051,51 @@
         "name": "Lrama::Grammar::Code::DestructorCode"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/destructor_code.rb::class::DestructorCode; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/destructor_code.rb::class::DestructorCode; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/destructor_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/initial_action_code.rb::method::Lrama::Grammar::Code::InitialActionCode#reference_to_c",
@@ -5062,10 +5428,51 @@
         "name": "Lrama::Grammar::Code::PrinterCode#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/printer_code.rb::method::PrinterCode.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/printer_code.rb::method::PrinterCode.initialize; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/printer_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/printer_code.rb::method::Lrama::Grammar::Code::PrinterCode#reference_to_c",
@@ -5074,10 +5481,51 @@
         "name": "Lrama::Grammar::Code::PrinterCode#reference_to_c"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/printer_code.rb::method::Code.reference_to_c; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/printer_code.rb::method::Code.reference_to_c; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/printer_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/printer_code.rb::namespace::Lrama",
@@ -5122,10 +5570,51 @@
         "name": "Lrama::Grammar::Code::PrinterCode"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/printer_code.rb::class::PrinterCode; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/printer_code.rb::class::PrinterCode; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/printer_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/rule_action.rb::method::Lrama::Grammar::Code::RuleAction#initialize",
@@ -5457,10 +5946,51 @@
         "name": "Lrama::Grammar::Destructor#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/destructor.rb::method::Destructor.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/destructor.rb::method::Destructor.initialize; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/destructor.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/destructor.rb::method::Lrama::Grammar::Destructor#translated_code",
@@ -5469,10 +5999,51 @@
         "name": "Lrama::Grammar::Destructor#translated_code"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/destructor.rb::method::Grammar.translated_code; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/destructor.rb::method::Grammar.translated_code; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/destructor.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/destructor.rb::namespace::Lrama",
@@ -5505,10 +6076,51 @@
         "name": "Lrama::Grammar::Destructor"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/destructor.rb::class::Destructor; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/destructor.rb::class::Destructor; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/destructor.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/error_token.rb::method::Lrama::Grammar::ErrorToken#initialize",
@@ -5517,10 +6129,51 @@
         "name": "Lrama::Grammar::ErrorToken#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/error_token.rb::method::ErrorToken.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/error_token.rb::method::ErrorToken.initialize; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/error_token.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/error_token.rb::method::Lrama::Grammar::ErrorToken#translated_code",
@@ -5529,10 +6182,51 @@
         "name": "Lrama::Grammar::ErrorToken#translated_code"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/error_token.rb::method::Grammar.translated_code; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/error_token.rb::method::Grammar.translated_code; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/error_token.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/error_token.rb::namespace::Lrama",
@@ -5565,10 +6259,51 @@
         "name": "Lrama::Grammar::ErrorToken"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/error_token.rb::class::ErrorToken; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/error_token.rb::class::ErrorToken; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/error_token.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/inline/resolver.rb::method::Lrama::Grammar::Inline::Resolver#build_rule",
@@ -10403,10 +11138,51 @@
         "name": "Lrama::Grammar::Printer#translated_code"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/printer.rb::method::Printer.translated_code; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/printer.rb::method::Printer.translated_code; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/printer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/printer.rb::namespace::Lrama",
@@ -10439,10 +11215,76 @@
         "name": "Lrama::Grammar::Printer"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/printer.rb::class::Printer; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/printer.rb::class::Printer; original notes: auto-generated Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/printer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_code_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_code_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_code.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-code-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/destructor.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/error_token.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/printer_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/destructor_code.cr",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/reference.rb::method::Lrama::Grammar::Reference#value",

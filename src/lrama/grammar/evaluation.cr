@@ -115,9 +115,9 @@ module Lrama
         parse_params.concat(node.params.map(&.s_value))
       when Node::LexParamDecl   then lex_params.concat(node.params.map(&.s_value))
       when Node::ParseParamDecl then parse_params.concat(node.params.map(&.s_value))
-      when Node::PrinterDecl    then printers << CodeDeclaration.new(node.ident_or_tags, node.code, node.location.first_line)
-      when Node::DestructorDecl then destructors << CodeDeclaration.new(node.ident_or_tags, node.code, node.location.first_line)
-      when Node::ErrorTokenDecl then error_tokens << CodeDeclaration.new(node.ident_or_tags, node.code, node.location.first_line)
+      when Node::PrinterDecl    then add_printer(node.ident_or_tags, node.code, node.location.first_line)
+      when Node::DestructorDecl then add_destructor(node.ident_or_tags, node.code, node.location.first_line)
+      when Node::ErrorTokenDecl then add_error_token(node.ident_or_tags, node.code, node.location.first_line)
       else                           return false
       end
       true

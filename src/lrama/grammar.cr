@@ -41,9 +41,9 @@ module Lrama
     getter precedences : Array(Precedence)
     property initial_action : Code::InitialActionCode?
     getter percent_codes : Array(PercentCode)
-    getter printers : Array(CodeDeclaration)
-    getter destructors : Array(CodeDeclaration)
-    getter error_tokens : Array(CodeDeclaration)
+    property printers : Array(Printer)
+    getter destructors : Array(Destructor)
+    property error_tokens : Array(ErrorToken)
     getter symbols_resolver : Grammar::Symbols::Resolver
     getter parameterized_resolver : Grammar::Parameterized::Resolver
     getter parameterized_rules : Array(Parameterized::Rule)
@@ -80,9 +80,9 @@ module Lrama
       @start_nterm = nil
       @initial_action = nil
       @percent_codes = [] of PercentCode
-      @printers = [] of CodeDeclaration
-      @destructors = [] of CodeDeclaration
-      @error_tokens = [] of CodeDeclaration
+      @printers = [] of Printer
+      @destructors = [] of Destructor
+      @error_tokens = [] of ErrorToken
       @symbols_resolver = Grammar::Symbols::Resolver.new
       @parameterized_resolver = Grammar::Parameterized::Resolver.new
       @parameterized_rules = [] of Parameterized::Rule
@@ -129,6 +129,18 @@ module Lrama
 
     def add_percent_code(id : Lexer::Token::Base, code : Lexer::Token::UserCode) : Array(PercentCode)
       percent_codes << PercentCode.new(id.s_value, code.s_value)
+    end
+
+    def add_printer(ident_or_tags : Array(Lexer::Token::Base), token_code : Lexer::Token::UserCode, lineno : Int32) : Array(Printer)
+      @printers << Printer.new(ident_or_tags, token_code, lineno)
+    end
+
+    def add_destructor(ident_or_tags : Array(Lexer::Token::Base), token_code : Lexer::Token::UserCode, lineno : Int32) : Array(Destructor)
+      @destructors << Destructor.new(ident_or_tags, token_code, lineno)
+    end
+
+    def add_error_token(ident_or_tags : Array(Lexer::Token::Base), token_code : Lexer::Token::UserCode, lineno : Int32) : Array(ErrorToken)
+      @error_tokens << ErrorToken.new(ident_or_tags, token_code, lineno)
     end
 
     def add_parameterized_rule(rule : Parameterized::Rule)
@@ -411,9 +423,9 @@ module Lrama
     def fill_symbols
       fill_symbol_number
       symbols_resolver.fill_nterm_type(@types)
-      symbols_resolver.fill_printer(build_printers)
-      symbols_resolver.fill_destructor(build_destructors)
-      symbols_resolver.fill_error_token(build_error_tokens)
+      symbols_resolver.fill_printer(@printers)
+      symbols_resolver.fill_destructor(@destructors)
+      symbols_resolver.fill_error_token(@error_tokens)
       sort_symbols_by_number!
     end
 
@@ -515,24 +527,6 @@ module Lrama
 
     def set_locations
       @locations = @locations || @rules.any?(&.contains_at_reference?)
-    end
-
-    private def build_printers
-      @printers.map do |decl|
-        Printer.new(decl.targets, decl.code, decl.lineno)
-      end
-    end
-
-    private def build_destructors
-      @destructors.map do |decl|
-        Destructor.new(decl.targets, decl.code, decl.lineno)
-      end
-    end
-
-    private def build_error_tokens
-      @error_tokens.map do |decl|
-        ErrorToken.new(decl.targets, decl.code, decl.lineno)
-      end
     end
 
     private def sort_precedence

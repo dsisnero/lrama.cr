@@ -1,0 +1,38 @@
+{
+  "grammars": [
+    {
+      "name": "empty",
+      "source": "%%\nstart: %empty;\n"
+    },
+    {
+      "name": "all",
+      "source": "%token <value> A B\n%type <value> start\n%printer { show($$, @$); } A\n%destructor { clean($$); } A\n%error-token { $$ = 7; } A\n%%\nstart: A | B;\n"
+    },
+    {
+      "name": "ordered",
+      "source": "%token <value> A B\n%type <value> start\n%printer { first($$); } <value>\n%printer { second($$); } A\n%destructor { clean($$); } A\n%destructor { clean_tag($$); } <value>\n%error-token { $$ = 7; } A\n%error-token { $$ = 9; } B\n%%\nstart: A | B;\n"
+    }
+  ],
+  "translations": [
+    "plain();",
+    "$$",
+    "@$",
+    "$:$",
+    "$1",
+    "@1",
+    "$:1",
+    "$name",
+    "@name",
+    "$:name",
+    "$[a.b]",
+    "@[a-b]",
+    "$:[a.b]",
+    "$<other>$",
+    "é中; $$ + @$",
+    "\"$$ @1\"; '$name'; $$; /* $:1 */ // @name\n @$",
+    "$$; /* unclosed @1",
+    "\"unterminated $$",
+    "$$ + $$ + @$",
+    "$0"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "programs": [
+    {
+      "mode": "lalr",
+      "frontend": "default",
+      "generated_lexer": "default",
+      "parses": 6,
+      "repair_probes": 2,
+      "stdout": "Original\nrepair=11\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=11\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\nReplaced\nrepair=23\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=23\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\n"
+    },
+    {
+      "mode": "lalr",
+      "frontend": "default",
+      "generated_lexer": "logos",
+      "parses": 6,
+      "repair_probes": 2,
+      "stdout": "Original\nrepair=11\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=11\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\nReplaced\nrepair=23\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=23\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\n"
+    },
+    {
+      "mode": "lalr",
+      "frontend": "logos",
+      "generated_lexer": "default",
+      "parses": 6,
+      "repair_probes": 2,
+      "stdout": "Original\nrepair=11\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=11\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\nReplaced\nrepair=23\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=23\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\n"
+    },
+    {
+      "mode": "lalr",
+      "frontend": "logos",
+      "generated_lexer": "logos",
+      "parses": 6,
+      "repair_probes": 2,
+      "stdout": "Original\nrepair=11\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=11\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\nReplaced\nrepair=23\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=23\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\n"
+    },
+    {
+      "mode": "ielr",
+      "frontend": "default",
+      "generated_lexer": "default",
+      "parses": 6,
+      "repair_probes": 2,
+      "stdout": "Original\nrepair=11\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=11\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\nReplaced\nrepair=23\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=23\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\n"
+    },
+    {
+      "mode": "ielr",
+      "frontend": "default",
+      "generated_lexer": "logos",
+      "parses": 6,
+      "repair_probes": 2,
+      "stdout": "Original\nrepair=11\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=11\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\nReplaced\nrepair=23\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=23\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\n"
+    },
+    {
+      "mode": "ielr",
+      "frontend": "logos",
+      "generated_lexer": "default",
+      "parses": 6,
+      "repair_probes": 2,
+      "stdout": "Original\nrepair=11\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=11\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\nReplaced\nrepair=23\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=23\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\n"
+    },
+    {
+      "mode": "ielr",
+      "frontend": "logos",
+      "generated_lexer": "logos",
+      "parses": 6,
+      "repair_probes": 2,
+      "stdout": "Original\nrepair=11\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=11\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\nReplaced\nrepair=23\ninput=\"4;\"\nvalue=4\nstatus=0\ninput=\";\"\nsyntax\nvalue=23\nstatus=0\ninput=\"\"\nsyntax\nstatus=1\n"
+    }
+  ],
+  "parses": 48,
+  "repair_probes": 16
+}

@@ -2,14 +2,14 @@
 
 ## Where we are
 
-- **Current focus:** [Lexer-token public contracts](parity/lexer-tokens.md), complete:
-  IO display, metadata, tag slicing and eager integer conversion integrate;
-  Tag#member has a completion receipt and native bounds remain explicit.
+- **Current focus:** [Declaration code contracts](parity/declaration-code-projections.md),
+  complete: Printer setters and canonical records integrate with binding/generation;
+  74 paired observations, 48 new parses and 16 repair probes pass at native bounds.
 - **Next up — feature-sized phases:**
-  1. [Declaration code contracts](parity/declaration-code-projections.md), queued:
-     start with Red for Printer setters; integrate consumers and preserve resolver selection.
-  2. Add exact policies/receipts with new claims; imported claims stay historical.
-     Resolver re-audit remains deferred; retain native action-reference bounds.
+  1. [Auxiliary code projections](parity/auxiliary-code-projections.md), queued:
+     start with Red for post-parse aux edits being ignored by generated output.
+  2. Use exact policies/receipts with new claims; retain native reference bounds.
+     Resolver re-audit remains deferred; preserve existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
 - **Status by area:**
@@ -24,7 +24,7 @@
     Ordered declarations retain source nodes; terminal redeclarations have current
     evidence. Character/code allocation agrees in the native numeric domain; wider
     integer domains and mutable arrays remain partial. Root hook/code projections
-    now retain source tokens/wrappers with 20 paired observations per frontend. Escaped
+    retain source tokens/wrappers; code declarations retain canonical mutable records. Escaped
     aliases/tag paths and reference quote/comment exclusions have current evidence;
     body literal/comment capture agrees in supported modes; top-level trivia
     and comment-aware lookahead have bounded paired evidence. Complete directive
@@ -55,17 +55,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 229 `ported`, 261 `partial`, 13 `intentional_divergence`,
-    1,479 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 229 `ported`, 278 `partial`, 13 `intentional_divergence`,
+    1,462 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `6719d07` root projections; `8ee0ea1` source locations; `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+- **Last checkpoints:** `ef3e4be` workflow; `01dbbb9` lexer tokens; `6719d07` root projections; `8ee0ea1` source locations; `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
   `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-20):** `make lint` (195 files), `make test` (1,367 examples),
+- **Gates (2026-12-20):** `make lint` (196 files), `make test` (1,372 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -109,7 +109,7 @@
   `spec-params`: five paired raw parameter lists and ten generated executions across lexer backends.
   `spec-normalization`: 29 paired snapshots/frozen boundaries; `spec-characters`: 97 complete paired snapshots.
   `make spec-terminals`: 69 paired identity/metadata/cache/diagnostic/failure snapshots.
-  `make spec-declarations`: full ordered nodes/spans/effects, four epilogues and nine error cases.
+  `spec-declaration-code`: 74 paired snapshots, 48 parses / 16 probes; `spec-declarations`: ordered nodes/spans/effects and syntax errors.
   Existing `spec-precedence`, `spec-identity`, `spec-counter`, `spec-actions` and
   `spec-lowering` paired oracles pass. The last includes the direct no-rules
   normalization guard, separately from the now-correct parser syntax errors.
@@ -147,6 +147,7 @@
 
 ## Current work and evidence
 
+- **Complete feature group:** [Declaration code contracts](parity/declaration-code-projections.md).
 - **Complete feature group:** [Lexer-token public contracts](parity/lexer-tokens.md).
 
 - **Complete feature group:** [Grammar-root code/hook projections](parity/grammar-projections.md).
