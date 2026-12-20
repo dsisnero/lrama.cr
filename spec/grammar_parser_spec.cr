@@ -31,7 +31,7 @@ describe Lrama::GrammarParser do
     grammar.parse_param.should eq "struct parse_params *p"
     initial_action = grammar.initial_action
     initial_action.should_not be_nil
-    initial_action.try(&.code.includes?("initial_action_func")).should be_true
+    initial_action.try(&.token_code.code.includes?("initial_action_func")).should be_true
     grammar.printers.size.should eq 2
     grammar.declarations_tokens.should be_empty
     grammar.rule_builders.should_not be_empty
@@ -69,11 +69,11 @@ describe Lrama::GrammarParser do
     parser = Lrama::GrammarParser.new(lexer)
     grammar = parser.parse
 
-    grammar.after_shift.should eq "after_shift_cb"
-    grammar.before_reduce.should eq "before_reduce_cb"
-    grammar.after_reduce.should eq "after_reduce_cb"
-    grammar.after_shift_error_token.should eq "after_shift_error_cb"
-    grammar.after_pop_stack.should eq "after_pop_cb"
+    grammar.after_shift.try(&.s_value).should eq "after_shift_cb"
+    grammar.before_reduce.try(&.s_value).should eq "before_reduce_cb"
+    grammar.after_reduce.try(&.s_value).should eq "after_reduce_cb"
+    grammar.after_shift_error_token.try(&.s_value).should eq "after_shift_error_cb"
+    grammar.after_pop_stack.try(&.s_value).should eq "after_pop_cb"
     grammar.epilogue.should eq "\nepilogue code"
     grammar.epilogue_first_lineno.should eq 9
   end

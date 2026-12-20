@@ -39,13 +39,13 @@ printf "SELECT id, name FROM users WHERE age > 18 AND active = 1;\n" | temp/sql_
 - Grammar analysis, LALR state generation, and conflict reporting.
 - Crystal code generation with compressed tables and action translation.
 - Optional report output (`--report` and `--report-file`).
-- Diagram output renders a textual HTML summary of rules (`--diagram`).
+- Diagram output renders linked railroad SVGs with reverse references (`--diagram`).
 
 ## Gaps And Differences From Ruby Lrama
 
 - The default skeleton is `crystal/parser.ecr`; Ruby C skeletons are not supported
   in the Crystal CLI yet.
-- Diagram output uses rule text rather than railroad SVGs.
+- Diagram SVG geometry/style and section records follow the documented native format.
 - Some CLI behaviors are present but are no-ops until codegen completes.
 
 ## Migration Tips
@@ -55,6 +55,27 @@ printf "SELECT id, name FROM users WHERE age > 18 AND active = 1;\n" | temp/sql_
 2. Compare conflicts and warnings between Ruby and Crystal outputs.
 3. Keep using Ruby-generated parsers in production until Crystal codegen
    and runtime reach parity.
+
+## Grammar-Root Library Values
+
+Parsed hook fields now return their located identifier tokens, matching the source
+model. Use `grammar.after_shift.try(&.s_value)` for the former String projection;
+use the token itself for source spans. The same applies to before/after-reduce,
+after-shift-error-token and after-pop-stack hooks. Manual hook assignments take
+located tokens rather than strings.
+
+`initial_action` returns `Grammar::Code::InitialActionCode`; `union.code` returns
+`Grammar::Code::NoReferenceCode`. Both expose `s_value`, line/column and references,
+with the original token at `token_code`. Native raw-token initial-action assignment
+still wraps that token. The raw `union_code` view remains synchronized with the
+canonical union; its setter can replace/clear it. `set_union` accepts a wrapper
+and declaration line and returns the stored Union.
+
+Percent-code entries use `name` and String `code`; native `id` aliases `name`.
+Existing positional UserCode constructors for Union/PercentCode are retained as
+adapters. Percent-code source metadata remains available in canonical CodeDecl
+nodes. Native generated callback and initial-action syntax is unchanged.
+[Detailed contract, remaining native boundaries and verification](../plans/parity/grammar-projections.md).
 
 ## Reporting Issues
 

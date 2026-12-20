@@ -1,0 +1,174 @@
+{
+  "policies": [
+    {
+      "digest_version": 1,
+      "id": "lib/lrama/grammar/code.rb::method::Lrama::Grammar::Code#==",
+      "version": "typed-code-value-equality-v1",
+      "source_paths": [
+        "lib/lrama/grammar/code.rb",
+        "lib/lrama/lexer/token/base.rb"
+      ],
+      "targets": [
+        {
+          "role": "implementation",
+          "scheme": "path",
+          "locator": "src/lrama/grammar/code.cr",
+          "root": "target",
+          "path": "src/lrama/grammar/code.cr"
+        }
+      ],
+      "requirements": [
+        {
+          "criterion": "reviewed_mapping",
+          "check_id": "projections-source",
+          "selection": {
+            "id": "projections-source",
+            "granularity": "suite"
+          }
+        },
+        {
+          "criterion": "executed_test",
+          "check_id": "projections-native",
+          "selection": {
+            "id": "projections-native",
+            "granularity": "suite"
+          },
+          "link": {
+            "role": "test",
+            "scheme": "path",
+            "locator": "scripts/audit/grammar_projections.cr",
+            "root": "target",
+            "path": "scripts/audit/grammar_projections.cr"
+          }
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "profile": {
+      "digest_version": 1,
+      "id": "lrama-grammar-projections",
+      "version": "1",
+      "inputs": [
+        {
+          "root": "source",
+          "role": "source",
+          "path": "lib"
+        },
+        {
+          "root": "target",
+          "role": "target",
+          "path": "src"
+        },
+        {
+          "root": "target",
+          "role": "target",
+          "path": "lib/codespan/src"
+        },
+        {
+          "root": "target",
+          "role": "test",
+          "path": "scripts/audit/grammar_projections.rb"
+        },
+        {
+          "root": "target",
+          "role": "test",
+          "path": "scripts/audit/grammar_projections.cr"
+        },
+        {
+          "root": "target",
+          "role": "test",
+          "path": "spec/fixtures/grammar_projections"
+        },
+        {
+          "root": "target",
+          "role": "configuration",
+          "path": "plans/projections-workflow.json"
+        },
+        {
+          "root": "target",
+          "role": "configuration",
+          "path": "shard.lock"
+        }
+      ],
+      "checks": [
+        {
+          "id": "projections-source",
+          "tool": {
+            "executable": "@ruby",
+            "version": "@version"
+          },
+          "argv": [
+            {
+              "value": "scripts/audit/grammar_projections.rb",
+              "root": "target"
+            },
+            {
+              "value": ".",
+              "root": "source"
+            },
+            {
+              "value": "--receipt"
+            }
+          ],
+          "selections": [
+            {
+              "id": "projections-source",
+              "granularity": "suite"
+            }
+          ],
+          "environment": {
+            "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+            "LANG": "en_US.UTF-8",
+            "LC_ALL": "en_US.UTF-8",
+            "CRYSTAL_CACHE_DIR": "@cache"
+          },
+          "working_root": "target",
+          "working_path": ".",
+          "timeout_nanoseconds": 180000000000,
+          "output_limit": 65536,
+          "collection_protocol": 1
+        },
+        {
+          "id": "projections-native",
+          "tool": {
+            "executable": "@crystal",
+            "version": "@version"
+          },
+          "argv": [
+            {
+              "value": "run"
+            },
+            {
+              "value": "scripts/audit/grammar_projections.cr",
+              "root": "target"
+            },
+            {
+              "value": "--"
+            },
+            {
+              "value": "--receipt"
+            }
+          ],
+          "selections": [
+            {
+              "id": "projections-native",
+              "granularity": "suite"
+            }
+          ],
+          "environment": {
+            "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+            "LANG": "en_US.UTF-8",
+            "LC_ALL": "en_US.UTF-8",
+            "CRYSTAL_CACHE_DIR": "@cache"
+          },
+          "working_root": "target",
+          "working_path": ".",
+          "timeout_nanoseconds": 180000000000,
+          "output_limit": 65536,
+          "collection_protocol": 1
+        }
+      ]
+    }
+  }
+}

@@ -2834,7 +2834,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::_evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::_evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
       "references": [
         {
@@ -2850,6 +2850,51 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/declaration_nodes.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
           "scheme": "path"
         }
       ]
@@ -2949,10 +2994,61 @@
         "name": "Lrama::Grammar#add_percent_code"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_percent_code; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_percent_code; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#add_precedence",
@@ -3133,7 +3229,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::Lrama.evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::Lrama.evaluate_nodes; original notes: Ordered evaluation and recursive literal validation characterized; Root code/hook projections and resolver behavior remain partial. See plans/parity/declaration-evaluation.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
       "references": [
         {
@@ -3149,6 +3245,51 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/declaration_nodes.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
           "scheme": "path"
         }
       ]
@@ -3446,10 +3587,61 @@
         "name": "Lrama::Grammar#set_union"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::set_union; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::set_union; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#setup_rules",
@@ -3676,10 +3868,61 @@
         "name": "Lrama::Grammar"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/auxiliary.rb::namespace::Lrama",
@@ -4120,9 +4363,61 @@
         "name": "Lrama::Grammar::Code#=="
       },
       "decision": {
-        "recorded_status": "missing"
+        "recorded_status": "ported",
+        "notes": "; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code.rb::method::Lrama::Grammar::Code#initialize",
@@ -4131,10 +4426,61 @@
         "name": "Lrama::Grammar::Code#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code.rb::method::Code.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code.rb::method::Code.initialize; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code.rb::method::Lrama::Grammar::Code#reference_to_c",
@@ -4156,7 +4502,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code.rb::method::Lrama.translated_code; original notes: Character-indexed replacement now preserves multibyte prefixes; valid tagged C-style LHS/RHS translation compiles and agrees in paired probe. Broader C/union/constructor/object contracts remain unaudited or partial; no whole Code/RuleAction signoff. See plans/parity/action-reference-quoting.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code.rb::method::Lrama.translated_code; original notes: Character-indexed replacement now preserves multibyte prefixes; valid tagged C-style LHS/RHS translation compiles and agrees in paired probe. Broader C/union/constructor/object contracts remain unaudited or partial; no whole Code/RuleAction signoff. See plans/parity/action-reference-quoting.md.; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
       "references": [
         {
@@ -4177,6 +4523,51 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/action_reference_quoting.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
           "scheme": "path"
         }
       ]
@@ -4212,10 +4603,61 @@
         "name": "Lrama::Grammar::Code"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code.rb::class::Code; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code.rb::class::Code; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/destructor_code.rb::method::Lrama::Grammar::Code::DestructorCode#initialize",
@@ -4296,10 +4738,61 @@
         "name": "Lrama::Grammar::Code::InitialActionCode#reference_to_c"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/initial_action_code.rb::method::InitialActionCode.reference_to_c; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/initial_action_code.rb::method::InitialActionCode.reference_to_c; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/initial_action_code.rb::namespace::Lrama",
@@ -4344,10 +4837,61 @@
         "name": "Lrama::Grammar::Code::InitialActionCode"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/initial_action_code.rb::class::InitialActionCode; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/initial_action_code.rb::class::InitialActionCode; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/no_reference_code.rb::method::Lrama::Grammar::Code::NoReferenceCode#reference_to_c",
@@ -4356,10 +4900,61 @@
         "name": "Lrama::Grammar::Code::NoReferenceCode#reference_to_c"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/no_reference_code.rb::method::NoReferenceCode.reference_to_c; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/no_reference_code.rb::method::NoReferenceCode.reference_to_c; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/no_reference_code.rb::namespace::Lrama",
@@ -4404,10 +4999,61 @@
         "name": "Lrama::Grammar::Code::NoReferenceCode"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/no_reference_code.rb::class::NoReferenceCode; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/no_reference_code.rb::class::NoReferenceCode; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/printer_code.rb::method::Lrama::Grammar::Code::PrinterCode#initialize",
@@ -9384,10 +10030,61 @@
         "name": "Lrama::Grammar::PercentCode#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/percent_code.rb::method::PercentCode.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/percent_code.rb::method::PercentCode.initialize; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/percent_code.rb::namespace::Lrama",
@@ -9420,10 +10117,61 @@
         "name": "Lrama::Grammar::PercentCode"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/percent_code.rb::class::PercentCode; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/percent_code.rb::class::PercentCode; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/precedence.rb::method::Lrama::Grammar::Precedence#<=>",
@@ -11796,10 +12544,61 @@
         "name": "Lrama::Grammar::Union#braces_less_code"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/union.rb::method::Grammar.braces_less_code; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/union.rb::method::Grammar.braces_less_code; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/union.rb::method::Lrama::Grammar::Union#initialize",
@@ -11808,10 +12607,61 @@
         "name": "Lrama::Grammar::Union#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/union.rb::method::Union.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/union.rb::method::Union.initialize; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/union.rb::namespace::Lrama",
@@ -11844,10 +12694,61 @@
         "name": "Lrama::Grammar::Union"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/union.rb::class::Union; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/union.rb::class::Union; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/union.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/grammar_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/grammar_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/grammar-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/lexer.rb::constant::Lrama::Lexer::IDENTIFIER_PATTERN",

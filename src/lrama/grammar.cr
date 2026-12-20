@@ -39,8 +39,7 @@ module Lrama
     property? locations : Bool
     getter types : Array(Type)
     getter precedences : Array(Precedence)
-    property union_code : Lexer::Token::UserCode?
-    property initial_action : Lexer::Token::UserCode?
+    property initial_action : Code::InitialActionCode?
     getter percent_codes : Array(PercentCode)
     getter printers : Array(CodeDeclaration)
     getter destructors : Array(CodeDeclaration)
@@ -50,11 +49,11 @@ module Lrama
     getter parameterized_rules : Array(Parameterized::Rule)
     getter rule_builders : Array(Grammar::RuleBuilder)
     getter rules : Array(Grammar::Rule)
-    property after_shift : String?
-    property before_reduce : String?
-    property after_reduce : String?
-    property after_shift_error_token : String?
-    property after_pop_stack : String?
+    property after_shift : Lexer::Token::Base?
+    property before_reduce : Lexer::Token::Base?
+    property after_reduce : Lexer::Token::Base?
+    property after_shift_error_token : Lexer::Token::Base?
+    property after_pop_stack : Lexer::Token::Base?
     property epilogue : String?
     property epilogue_first_lineno : Int32?
     property lexer_spec : LexerSpec?
@@ -79,7 +78,6 @@ module Lrama
       @types = [] of Type
       @precedences = [] of Precedence
       @start_nterm = nil
-      @union_code = nil
       @initial_action = nil
       @percent_codes = [] of PercentCode
       @printers = [] of CodeDeclaration
@@ -108,6 +106,29 @@ module Lrama
       @undef_symbol = nil
       @accept_symbol = nil
       append_special_symbols
+    end
+
+    # Native raw-token view backed by the canonical union wrapper.
+    def union_code : Lexer::Token::UserCode?
+      union.try(&.code.token_code)
+    end
+
+    def union_code=(token : Lexer::Token::UserCode?)
+      self.union = token ? Union.new(Code::NoReferenceCode.new(:union, token), token.line) : nil
+    end
+
+    def initial_action=(token : Lexer::Token::UserCode)
+      self.initial_action = Code::InitialActionCode.new(:initial_action, token)
+    end
+
+    def set_union(code : Code::NoReferenceCode, lineno : Int32) : Union
+      value = Union.new(code, lineno)
+      @union = value
+      value
+    end
+
+    def add_percent_code(id : Lexer::Token::Base, code : Lexer::Token::UserCode) : Array(PercentCode)
+      percent_codes << PercentCode.new(id.s_value, code.s_value)
     end
 
     def add_parameterized_rule(rule : Parameterized::Rule)
@@ -612,10 +633,19 @@ module Lrama
     end
 
     struct PercentCode
-      getter id : String
-      getter code : Lexer::Token::UserCode
+      getter name : String
+      getter code : String
 
-      def initialize(@id : String, @code : Lexer::Token::UserCode)
+      def initialize(@name : String, @code : String)
+      end
+
+      # Retain native construction and name access while exposing source strings.
+      def initialize(name : String, code : Lexer::Token::UserCode)
+        initialize(name, code.s_value)
+      end
+
+      def id : String
+        name
       end
     end
 

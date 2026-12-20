@@ -13,6 +13,14 @@ module Lrama
       def initialize(@type : ::Symbol, @token_code : Lexer::Token::UserCode)
       end
 
+      def ==(other : Code) : Bool
+        self.class == other.class && type == other.type && token_code == other.token_code
+      end
+
+      def hash(hasher)
+        {self.class, type, token_code.class, token_code.s_value}.hash(hasher)
+      end
+
       def s_value
         token_code.s_value
       end

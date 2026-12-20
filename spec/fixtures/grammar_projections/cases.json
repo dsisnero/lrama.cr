@@ -1,0 +1,22 @@
+[
+  {
+    "name": "empty",
+    "source": "%%\nstart: %empty;\n"
+  },
+  {
+    "name": "all",
+    "source": "%after-shift shift\n%before-reduce before\n%after-reduce after\n%after-shift-error-token shifted\n%after-pop-stack popped\n%union { int value; }\n%initial-action { $$ = 1; @$ = here; }\n%code requires { first(); }\n%code provides { second(); }\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "replacement",
+    "source": "%after-shift old_shift\n%after-shift new_shift\n%before-reduce old_before\n%before-reduce new_before\n%after-reduce old_after\n%after-reduce new_after\n%after-shift-error-token old_error\n%after-shift-error-token new_error\n%after-pop-stack old_pop\n%after-pop-stack new_pop\n%union { int old; }\n%union { int current; }\n%initial-action { old(); }\n%initial-action { current(); }\n%code requires { first(); }\n%code requires { second(); }\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "protected",
+    "source": "%union { /* $1 */ const char *s = \"@$\"; }\n%initial-action { /* 规则 $1 */ $$ = \"$2\"; @$ = next; }\n%code requires { /* 规则 */ const char *s = \"💠\"; }\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "invalid-action-reference",
+    "source": "%initial-action { $1; }\n%union { @$; }\n%%\nstart: %empty;\n"
+  }
+]

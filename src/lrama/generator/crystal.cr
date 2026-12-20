@@ -71,14 +71,14 @@ module Lrama
           length = hook.in?({"before_reduce", "after_reduce", "after_pop_stack"})
           output.puts "  protected def runtime_#{hook}(#{length ? "length : Int32" : ""}) : Nil"
           arguments = length ? ["length"] + parameters : parameters
-          output.puts "    #{function}(#{arguments.join(", ")})"
+          output.puts "    #{function.s_value}(#{arguments.join(", ")})"
           output.puts "  end"
         end
         if code = @grammar.initial_action
           output.puts "  protected def runtime_initial_action : Nil"
           output.puts "    value = nil.as(Lrama::Runtime::Value)"
           output.puts "    location = initial_location"
-          output.puts translate_error_token(code)
+          output.puts translate_error_token(code.token_code)
           output.puts "    self.initial_location = location"
           output.puts "  end"
         end

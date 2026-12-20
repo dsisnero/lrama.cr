@@ -2,12 +2,12 @@
 
 ## Where we are
 
-- **Current focus:** [Source files, spans and diagnostics](parity/source-locations.md),
-  complete: native line projection, partial spans and public/consumer formatting
-  match the scoped source contract; GrammarFile#lines has a completion receipt.
+- **Current focus:** [Grammar-root code/hook projections](parity/grammar-projections.md),
+  complete: source tokens/wrappers, setter behavior and native execution integrate;
+  Code#== has a completion receipt. Library getter migrations are documented.
 - **Next up — feature-sized phases:**
-  1. Scope grammar-root code/hook projections and their evaluator/codegen consumers
-     from the retained declaration boundaries; preserve native execution syntax.
+  1. Scope lexer-token public display/metadata/validation contracts and consumers;
+     retain completed action-reference isolation evidence and native syntax bounds.
   2. Add exact policies/receipts alongside new claims. Keep resolver re-audit
      deferred and imported claims historical until reverified.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
@@ -23,7 +23,8 @@
     action binding returns Node::RuleRhs::Action and raw Rule lowering uses Ids.
     Ordered declarations retain source nodes; terminal redeclarations have current
     evidence. Character/code allocation agrees in the native numeric domain; wider
-    integer domains, mutable arrays and Root projections remain partial. Escaped
+    integer domains and mutable arrays remain partial. Root hook/code projections
+    now retain source tokens/wrappers with 20 paired observations per frontend. Escaped
     aliases/tag paths and reference quote/comment exclusions have current evidence;
     body literal/comment capture agrees in supported modes; top-level trivia
     and comment-aware lookahead have bounded paired evidence. Complete directive
@@ -54,17 +55,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 227 `ported`, 232 `partial`, 13 `intentional_divergence`,
-    1,510 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 228 `ported`, 246 `partial`, 13 `intentional_divergence`,
+    1,495 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
+- **Last checkpoints:** `8ee0ea1` source locations; `4445348` linked diagrams; `3ee46ac` SQLite adoption; `5c2ffc9` strict transfer; `0d10fc1` identity review; `6f8877c` porting retry; `98a28a0` report phase complete; `205b1c6` runtime; `9398dfe` diagnostics;
   `c9714e6` feature-sized phases; `f3f8f06` implicit-empty diagnostics.
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-19):** `make lint` (193 files), `make test` (1,355 examples),
+- **Gates (2026-12-19):** `make lint` (194 files), `make test` (1,361 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -122,7 +123,7 @@
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
-  numeric domains and Root code/hook projections. Generated params now preserve
+  numeric domains and other native root record projections. Generated params preserve
   all blocks; native name/type syntax differs from C signatures. Native Rule
   default arrays and unresolved-LHS displays are explicit extensions; its Hash
   follows Crystal value equality. Collection freezing, remaining Rule queries
@@ -145,6 +146,8 @@
   remains unavailable. [Daily commands and environment](../docs/porting.md).
 
 ## Current work and evidence
+
+- **Complete feature group:** [Grammar-root code/hook projections](parity/grammar-projections.md).
 
 - **Complete feature group:** [Source files, spans and diagnostics](parity/source-locations.md).
 

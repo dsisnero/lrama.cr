@@ -77,11 +77,11 @@ module Lrama
 
     private def evaluate_hook_node(node : Node::Base) : Bool
       case node
-      when Node::AfterShiftDecl           then self.after_shift = node.id.s_value
-      when Node::BeforeReduceDecl         then self.before_reduce = node.id.s_value
-      when Node::AfterReduceDecl          then self.after_reduce = node.id.s_value
-      when Node::AfterShiftErrorTokenDecl then self.after_shift_error_token = node.id.s_value
-      when Node::AfterPopStackDecl        then self.after_pop_stack = node.id.s_value
+      when Node::AfterShiftDecl           then self.after_shift = node.id
+      when Node::BeforeReduceDecl         then self.before_reduce = node.id
+      when Node::AfterReduceDecl          then self.after_reduce = node.id
+      when Node::AfterShiftErrorTokenDecl then self.after_shift_error_token = node.id
+      when Node::AfterPopStackDecl        then self.after_pop_stack = node.id
       else                                     return false
       end
       true
@@ -100,10 +100,9 @@ module Lrama
         aux.epilogue = epilogue
         aux.epilogue_first_lineno = epilogue_first_lineno
       when Node::UnionDecl
-        self.union_code = node.code
-        self.union = Union.new(node.code, node.location.first_line)
-      when Node::CodeDecl          then percent_codes << PercentCode.new(node.id.s_value, node.code)
-      when Node::InitialActionDecl then self.initial_action = node.code
+        set_union(Code::NoReferenceCode.new(:union, node.code), node.location.first_line)
+      when Node::CodeDecl          then add_percent_code(node.id, node.code)
+      when Node::InitialActionDecl then self.initial_action = Code::InitialActionCode.new(:initial_action, node.code)
       else                              return false
       end
       true

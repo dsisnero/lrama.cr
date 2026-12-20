@@ -163,3 +163,14 @@ observations and the existing full diagnostic/directive/trivia/terminal/declarat
 matrices pass. GrammarFile#lines was completed through verified evidence; eleven
 other public API/class rows remain partial at explicit native type/integer bounds.
 All shared native gates pass; no resolver lookup re-audit or reference update occurred.
+
+
+## Phase 7 — Grammar-root code and hook projections (complete)
+
+Completed 2026-12-19: [source-shaped fields, migration and execution evidence](grammar-projections.md).
+Hook tokens and initial/union wrappers preserve source metadata; percent code
+uses source strings; setter behavior and generator consumers share that model.
+Twenty complete observations match per frontend and all 192 native runtime parses
+and six source C trace oracles pass. Code value equality was completed through
+verified evidence; broader class/record/constructor/reference domains remain partial.
+Library getter migrations and native adapters are documented; shared gates pass.

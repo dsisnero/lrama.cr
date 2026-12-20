@@ -56,8 +56,10 @@ characterizes the ordered model, not every constructor domain or Root API:
 - Numeric metadata uses native Int32; arbitrary Ruby Integer/object inputs are
   not fully covered. Native arrays remain mutable and Rule equality/defaults
   remain partial.
-- Root callback fields project tokens to String, and initial/union/code fields
-  retain native code wrappers. Canonical nodes retain source token payloads.
+- The Root callback/string and initial/union/percent-code boundaries recorded at
+  this checkpoint are now resolved by [grammar-root projections](grammar-projections.md).
+  Hooks retain source tokens, initial/union values use typed wrappers, and percent
+  code exposes source strings. Other native root collection records remain scoped.
 - [Plural generated params](generator-params.md) now consume the ordered arrays.
   Singular readers remain compatibility views; native type syntax and the C
   output/public Output API remain distinct.

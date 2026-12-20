@@ -136,3 +136,11 @@ observations each. Its completion policy certifies `GrammarFile#lines` for nativ
 UTF-8 text, including cache/mutation behavior. Broader Location/type/integer-domain
 claims remain partial. Use fresh revision/evidence requests, preview completion,
 apply it, archive its records and export as in the daily workflow.
+
+
+`PORTING_WORKFLOW=plans/projections-workflow.json` selects grammar-root projection
+verification. Its collectors execute twenty complete observations each, capturing
+source library, native/dependency sources, fixtures and policy. Its completion
+policy covers typed `Grammar::Code#==` value equality; broader root/wrapper API
+rows remain partial. Getter migrations and native record/hash conventions are
+recorded in [the projection contract](../plans/parity/grammar-projections.md).

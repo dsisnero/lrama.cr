@@ -13,8 +13,8 @@ def declaration_text(value)
   value ? value.s_value : nil
 end
 
-def declaration_hook(value : String?)
-  value
+def declaration_hook(value : Lrama::Lexer::Token::Base?)
+  value.try(&.s_value)
 end
 
 grammar = declarations_parse(File.read("spec/fixtures/declarations/ordered.y"))
