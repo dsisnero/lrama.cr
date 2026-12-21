@@ -1,0 +1,17 @@
+F
+
+Failures:
+
+  1) Token reference metadata retains the source nil initial reference value
+     Failure/Error: token.referred.should be_nil
+
+       Expected: false to be nil
+
+     # spec/token_reference_metadata_spec.cr:6
+
+Finished in 316 microseconds
+1 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/token_reference_metadata_spec.cr:4 # Token reference metadata retains the source nil initial reference value

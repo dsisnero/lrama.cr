@@ -1,0 +1,17 @@
+{
+  "command": "make spec-token-reference-metadata",
+  "status": "passed",
+  "source_c_programs": 5,
+  "source_c_parses": 5,
+  "native_programs": 4,
+  "native_parses": 20,
+  "stdout": {
+    "source": "unused\nmid=12\nvalue=6\nstatus=0\nnumeric\nmid=12\nvalue=18\nstatus=0\nnamed\nmid=12\nvalue=18\nstatus=0\nlocation\nmid=12\nvalue=6\nspan=2:2\nstatus=0\nparameterized\nmid=12\nvalue=18\nstatus=0\n",
+    "default-default": "unused\nmid=12\nvalue=6\nstatus=0\nnumeric\nmid=12\nvalue=18\nstatus=0\nnamed\nmid=12\nvalue=18\nstatus=0\nlocation\nmid=12\nvalue=6\nspan=2:2\nstatus=0\nparameterized\nmid=12\nvalue=18\nstatus=0\n",
+    "default-logos": "unused\nmid=12\nvalue=6\nstatus=0\nnumeric\nmid=12\nvalue=18\nstatus=0\nnamed\nmid=12\nvalue=18\nstatus=0\nlocation\nmid=12\nvalue=6\nspan=2:2\nstatus=0\nparameterized\nmid=12\nvalue=18\nstatus=0\n",
+    "logos-default": "unused\nmid=12\nvalue=6\nstatus=0\nnumeric\nmid=12\nvalue=18\nstatus=0\nnamed\nmid=12\nvalue=18\nstatus=0\nlocation\nmid=12\nvalue=6\nspan=2:2\nstatus=0\nparameterized\nmid=12\nvalue=18\nstatus=0\n",
+    "logos-logos": "unused\nmid=12\nvalue=6\nstatus=0\nnumeric\nmid=12\nvalue=18\nstatus=0\nnamed\nmid=12\nvalue=18\nstatus=0\nlocation\nmid=12\nvalue=6\nspan=2:2\nstatus=0\nparameterized\nmid=12\nvalue=18\nstatus=0\n"
+  },
+  "location_check": "Native nullable location is guarded with a raising assertion and both coordinates are compared. Source test lexer supplies the native scanner one-based coordinate convention.",
+  "parameterized_domain": "Composed identity expansion plus an ordinary midrule; separate raw/prepared library snapshots retain source single-final-action projection."
+}

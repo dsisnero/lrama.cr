@@ -4,12 +4,10 @@
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 
-- **Current focus:** [Declaration syntax errors](parity/declaration-syntax-errors.md), complete:
-  strict shared intake, required arguments, EOF and nested consumer diagnostics.
+- **Current focus:** [Token reference metadata](parity/token-reference-metadata.md), complete:
+  bare reader/nil initialization, mutation and derived-action reference marking.
 - **Next up — feature-sized phases:**
-  1. [Token reference metadata](parity/token-reference-metadata.md), queued:
-     Red bare `referred` reader/nil default, then mutation and midrule marking/execution.
-  2. [Public rule code projections](parity/rule-code-projections.md), queued:
+  1. [Public rule code projections](parity/rule-code-projections.md), queued:
      Red no-action `translated_code(grammar)` nil result; then typed actions and consumers.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
@@ -34,7 +32,8 @@
     and resolved displays have current evidence; native default arrays remain.
     Destructor binding gives named selectors priority over tag defaults. Source
     file/span APIs have 55 complete paired observations; token APIs have 67 paired
-    and three boundary observations, with source octal conversion. Native bounds stay explicit.
+    and three boundary observations, with source octal conversion. Reference metadata
+    now preserves nil/false/true with 56 paired observations. Native bounds stay explicit.
   - State analysis: Set bitmap storage restored; packed storage was a memory
     experiment without an established grammar runtime win. Snapshot predicates,
     content hashes and state lookaheads are preserved. Digraph uses explicit frames
@@ -62,21 +61,20 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `d47ba94` integer values; `6c52aa9` Empty tokens; `7b07030` tags.
+- **Last checkpoints:** `a45d77f` declaration syntax; `d47ba94` integer values; `6c52aa9` Empty tokens.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-21):** `make lint` (207 files), `make test` (1,546 examples),
+- **Gates (2026-12-21):** `make lint` (208 files), `make test` (1,552 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
-  Declaration syntax compares 108 message/state observations and 106 CLI cases per frontend,
-  with two explicit parameter-language boundaries and five generated executions.
-  Upstream lexer/Grammar/Parser RSpec passes 281 examples with mise Ruby 4.0.10.
-  Integer/directive/trivia/flag/diagnostic consumer gates are tracked in the phase receipt.
-  [Earlier scoped gate results](parity/gate-history.md) retain prior acceptance evidence,
-  runtime traces and the last full upstream baseline (803 passing, 2026-11-28).
+  Reference metadata compares 56 paired snapshots and twenty native / five C executions.
+  Lowering, mixed-reference, quoting and full runtime-trace gates pass.
+  Upstream Lexer/UserCode/RuleBuilder RSpec passes 107 examples with mise Ruby 4.0.10.
+  [Earlier scoped gate results](parity/gate-history.md) retain declaration/CLI acceptance,
+  prior runtime traces and the last full upstream baseline (803 passing, 2026-11-28).
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and other native root record projections. Generated params preserve

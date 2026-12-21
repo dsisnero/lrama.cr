@@ -1,0 +1,9 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/token_reference_metadata_spec.cr:6:11
+
+ 6 | token.referred.should be_nil
+           ^-------
+Error: undefined method 'referred' for Lrama::Lexer::Token::Base
+
+Did you mean 'referred?'?

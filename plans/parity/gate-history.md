@@ -61,3 +61,12 @@ in [the main plan](../parity.md) and each phase receipt archive.
   Release benchmarks and JSON/SQL/IELR fingerprints retain the established Set baseline.
   Focused upstream lexer/Grammar/Parser RSpec passes 281 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
+
+## Declaration syntax checkpoint (`a45d77f`)
+
+  Declaration syntax compares 108 message/state observations and 106 CLI cases per frontend,
+  with two explicit parameter-language boundaries and five generated executions.
+  Upstream lexer/Grammar/Parser RSpec passes 281 examples with mise Ruby 4.0.10.
+  Integer/directive/trivia/flag/diagnostic consumer gates are tracked in the phase receipt.
+  [Earlier scoped gate results](parity/gate-history.md) retain prior acceptance evidence,
+  runtime traces and the last full upstream baseline (803 passing, 2026-11-28).

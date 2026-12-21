@@ -1,0 +1,88 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/grammar/rule_builder.rb::method::Lrama::Grammar::RuleBuilder#mark_rhs_node_referred",
+      "source_name": "Lrama::Grammar::RuleBuilder#mark_rhs_node_referred",
+      "source_kind": "method",
+      "canonical": "rule_builder_mark_rhs_node_referred",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "grammar"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::method::Lrama::Lexer::Token::Base#initialize",
+      "source_name": "Lrama::Lexer::Token::Base#initialize",
+      "source_kind": "method",
+      "canonical": "base_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::type::Lrama::Lexer::Token::Base",
+      "source_name": "Lrama::Lexer::Token::Base",
+      "source_kind": "type",
+      "canonical": "base",
+      "target_id": "src/lrama/lexer/token/base.cr::type::Lrama.Lexer.Token.Base",
+      "target_name": "Lrama.Lexer.Token.Base",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "token",
+      "target_owner": "token"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/grammar/rule_builder.cr::method::Lrama.Grammar.RuleBuilder.process_rhs",
+      "name": "process_rhs",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule_builder.cr",
+      "qualified_name": "Lrama.Grammar.RuleBuilder.process_rhs",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/rule_builder.cr::method::Lrama.Grammar.RuleBuilder.numberize_references",
+      "name": "numberize_references",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule_builder.cr",
+      "qualified_name": "Lrama.Grammar.RuleBuilder.numberize_references",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/rule_builder.cr::method::Lrama.Grammar.RuleBuilder.mark_rhs_node_referred",
+      "name": "mark_rhs_node_referred",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule_builder.cr",
+      "qualified_name": "Lrama.Grammar.RuleBuilder.mark_rhs_node_referred",
+      "signature": "(Node::RuleRhs::Rhs node)"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::type::Lrama.Lexer.Token.Base",
+      "name": "Base",
+      "kind": "type",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.initialize",
+      "signature": "(String @s_value, Location? @location, String? @alias_name)"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.referred?",
+      "name": "referred?",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.referred?",
+      "signature": "() -> Bool"
+    }
+  ],
+  "manual_review": "Native nullable property provides bare metadata access plus the separate Boolean predicate. Source attr_accessor discovery supplies no separate invented referred method occurrence. Source-only owner/signature limitations, dynamic setters, freezing and wider class/builder domains remain partial; no automatic whole-class equivalence or ported transition is applied."
+}

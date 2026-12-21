@@ -14393,7 +14393,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/rule_builder.rb::method::mark_rhs_node_referred; original notes: Current RHS nodes and raw Id/location/alias fields are integrated with checked rule IDs. Native mutable arrays, convenience adapters, Int32 IDs and broader reference-index/aggregate behavior remain; no whole RuleBuilder signoff. See plans/parity/rule-lowering.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/rule_builder.rb::method::mark_rhs_node_referred; original notes: Current RHS nodes and raw Id/location/alias fields are integrated with checked rule IDs. Native mutable arrays, convenience adapters, Int32 IDs and broader reference-index/aggregate behavior remain; no whole RuleBuilder signoff. See plans/parity/rule-lowering.md. Token reference metadata phase: Base stores nullable Bool metadata initialized nil and exposes the source bare referred getter/setter. Native referred? remains a Boolean convenience. Eight token classes retain nil/false/true assignment results across located, nil and omitted sites without changing values, display, equality or errors. Fifty-six paired observations include 24 constructor/mutation records, raw/prepared action metadata and references, and sixteen full selected LALR/IELR graphs. Numeric/named value references mark midrule actions true and select @ names; unused/location-only/quoted references preserve nil and $@ names. Parameterized/inline snapshots retain the actual source final-action projection, without claiming additional midrule support inside those declarations. Generated source C/native execution covers unused, positional, named, location-only and parameterized-composed midrules; existing lowering/reference/quoting and runtime traces remain acceptance checks. Dynamic non-Boolean source setters, freezing, native alias/guard extensions and broader token/builder API boundaries remain partial. No new ported completion is claimed. See plans/parity/token-reference-metadata.md."
       },
       "references": [
         {
@@ -14409,6 +14409,46 @@
         {
           "role": "implementation",
           "locator": "spec/grammar_action_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/token_reference_metadata_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_reference_metadata.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_reference_metadata.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_metadata_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_metadata_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/token_reference_metadata.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/token-reference-metadata.md",
           "scheme": "path"
         }
       ]
@@ -17552,7 +17592,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::Base.initialize; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md. Integer-token phase: integer construction stores canonical Int32/BigInt values with omitted/nil/located provenance; both grammar lexers decode source Integer(digits) semantics and preserve wide integer values. Native String/value construction remains compatible; the bounded value reader still checks Int32 consumers. Checked text_value consumers reject numeric storage rather than silently stringifying it. Misplaced integer and expect-argument diagnostics now retain complete source messages/spans, and numeric-coded aliases preserve raw string kind during lowering. Fifty-nine complete paired constructor/lexer/declaration/diagnostic/state observations include ten LALR/IELR graphs; CLI and generated execution exercise decimal/octal/alias codes and conflict expectations. Four complete exception/range boundaries remain separate: Racc::ParseError versus native ParseError names, and wider source grammar fields versus checked native readers/allocation. The old native integer-boundary fixture is retained as history; current reader boundaries are separately frozen. Invalid dynamic constructors, native Boolean metadata, freezing, checked grammar ranges, helper domains and broader class coverage remain partial; no new ported completion. See plans/parity/integer-token-values.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::Base.initialize; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md. Integer-token phase: integer construction stores canonical Int32/BigInt values with omitted/nil/located provenance; both grammar lexers decode source Integer(digits) semantics and preserve wide integer values. Native String/value construction remains compatible; the bounded value reader still checks Int32 consumers. Checked text_value consumers reject numeric storage rather than silently stringifying it. Misplaced integer and expect-argument diagnostics now retain complete source messages/spans, and numeric-coded aliases preserve raw string kind during lowering. Fifty-nine complete paired constructor/lexer/declaration/diagnostic/state observations include ten LALR/IELR graphs; CLI and generated execution exercise decimal/octal/alias codes and conflict expectations. Four complete exception/range boundaries remain separate: Racc::ParseError versus native ParseError names, and wider source grammar fields versus checked native readers/allocation. The old native integer-boundary fixture is retained as history; current reader boundaries are separately frozen. Invalid dynamic constructors, native Boolean metadata, freezing, checked grammar ranges, helper domains and broader class coverage remain partial; no new ported completion. See plans/parity/integer-token-values.md. Token reference metadata phase: Base stores nullable Bool metadata initialized nil and exposes the source bare referred getter/setter. Native referred? remains a Boolean convenience. Eight token classes retain nil/false/true assignment results across located, nil and omitted sites without changing values, display, equality or errors. Fifty-six paired observations include 24 constructor/mutation records, raw/prepared action metadata and references, and sixteen full selected LALR/IELR graphs. Numeric/named value references mark midrule actions true and select @ names; unused/location-only/quoted references preserve nil and $@ names. Parameterized/inline snapshots retain the actual source final-action projection, without claiming additional midrule support inside those declarations. Generated source C/native execution covers unused, positional, named, location-only and parameterized-composed midrules; existing lowering/reference/quoting and runtime traces remain acceptance checks. Dynamic non-Boolean source setters, freezing, native alias/guard extensions and broader token/builder API boundaries remain partial. No new ported completion is claimed. See plans/parity/token-reference-metadata.md."
       },
       "references": [
         {
@@ -17678,6 +17718,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/integer-token-values.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule_builder.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/token_reference_metadata_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_reference_metadata.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_reference_metadata.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_metadata_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_metadata_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/token_reference_metadata.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/token-reference-metadata.md",
           "scheme": "path"
         }
       ]
@@ -18101,7 +18181,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::class::Base; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::class::Base; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md. Token reference metadata phase: Base stores nullable Bool metadata initialized nil and exposes the source bare referred getter/setter. Native referred? remains a Boolean convenience. Eight token classes retain nil/false/true assignment results across located, nil and omitted sites without changing values, display, equality or errors. Fifty-six paired observations include 24 constructor/mutation records, raw/prepared action metadata and references, and sixteen full selected LALR/IELR graphs. Numeric/named value references mark midrule actions true and select @ names; unused/location-only/quoted references preserve nil and $@ names. Parameterized/inline snapshots retain the actual source final-action projection, without claiming additional midrule support inside those declarations. Generated source C/native execution covers unused, positional, named, location-only and parameterized-composed midrules; existing lowering/reference/quoting and runtime traces remain acceptance checks. Dynamic non-Boolean source setters, freezing, native alias/guard extensions and broader token/builder API boundaries remain partial. No new ported completion is claimed. See plans/parity/token-reference-metadata.md."
       },
       "references": [
         {
@@ -18172,6 +18252,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/synthetic-tag-locations.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule_builder.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/token_reference_metadata_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_reference_metadata.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_reference_metadata.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_metadata_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/token_metadata_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/token_reference_metadata.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/token-reference-metadata.md",
           "scheme": "path"
         }
       ]

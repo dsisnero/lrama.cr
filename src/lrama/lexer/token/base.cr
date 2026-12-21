@@ -8,11 +8,15 @@ module Lrama
         getter location : Location?
         getter errors : Array(String)
         property alias_name : String?
-        property? referred : Bool
+        property referred : Bool?
 
         def initialize(@s_value : String, @location : Location? = nil, @alias_name : String? = nil)
           @errors = [] of String
-          @referred = false
+          @referred = nil
+        end
+
+        def referred? : Bool
+          !!@referred
         end
 
         def loc : Location?

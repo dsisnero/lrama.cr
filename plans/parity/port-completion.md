@@ -32,7 +32,7 @@ means unreviewed, and counts are not completion percentages.
    lexer decoding, numeric declarations/diagnostics and generated execution.
 2. [Declaration syntax errors](declaration-syntax-errors.md), complete: strict shared
    declaration intake, expected arguments and EOF diagnostics, then nested consumers.
-3. [Raw token metadata/reference marking](token-reference-metadata.md), queued: start with source Base#referred on a fresh
+3. [Raw token metadata/reference marking](token-reference-metadata.md), complete: start with source Base#referred on a fresh
    token (nil), then mutation and derived/midrule reference marking. Preserve native
    Boolean convenience readers without replacing the source's observable value.
 4. [Remaining public rule projections](rule-code-projections.md), queued: begin with source Rule#translated_code and its
