@@ -1,0 +1,184 @@
+..........................................................................................FFFFFF.....
+
+Failures:
+
+  1) Shared declaration syntax errors matches the full source result for multi-tags-precedence
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+  2) Shared declaration syntax errors matches the full source result for rule-call-empty
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:16: parse error on value \")\" (\")\")\n   1 | %rule id(X): id()\n     |                 ^\n"
+            got ParseError with message: "Expected symbol in parameterized args"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:1023:7 in 'parse_parameterized_arg'
+         # src/lrama/grammar_parser.cr:992:15 in 'parse_parameterized_args'
+         # src/lrama/grammar_parser.cr:849:14 in 'handle_parameterized_rhs_instantiate'
+         # src/lrama/grammar_parser.cr:811:16 in 'handle_parameterized_rhs_token'
+         # src/lrama/grammar_parser.cr:745:19 in 'parse_parameterized_rhs'
+         # src/lrama/grammar_parser.cr:717:15 in 'parse_parameterized_rhs_list'
+         # src/lrama/grammar_parser.cr:676:20 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:114:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:60:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+  3) Shared declaration syntax errors matches the full source result for rule-call-missing
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected symbol in parameterized args"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:1023:7 in 'parse_parameterized_arg'
+         # src/lrama/grammar_parser.cr:992:15 in 'parse_parameterized_args'
+         # src/lrama/grammar_parser.cr:849:14 in 'handle_parameterized_rhs_instantiate'
+         # src/lrama/grammar_parser.cr:811:16 in 'handle_parameterized_rhs_token'
+         # src/lrama/grammar_parser.cr:745:19 in 'parse_parameterized_rhs'
+         # src/lrama/grammar_parser.cr:717:15 in 'parse_parameterized_rhs_list'
+         # src/lrama/grammar_parser.cr:676:20 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:114:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:60:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+  4) Shared declaration syntax errors matches the full source result for rule-call-number
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:16: parse error on value 7 (INTEGER)\n   1 | %rule id(X): id(7)\n     |                 ^\n"
+            got ParseError with message: "Expected symbol in parameterized args"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:1023:7 in 'parse_parameterized_arg'
+         # src/lrama/grammar_parser.cr:992:15 in 'parse_parameterized_args'
+         # src/lrama/grammar_parser.cr:849:14 in 'handle_parameterized_rhs_instantiate'
+         # src/lrama/grammar_parser.cr:811:16 in 'handle_parameterized_rhs_token'
+         # src/lrama/grammar_parser.cr:745:19 in 'parse_parameterized_rhs'
+         # src/lrama/grammar_parser.cr:717:15 in 'parse_parameterized_rhs_list'
+         # src/lrama/grammar_parser.cr:676:20 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:114:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:60:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+  5) Shared declaration syntax errors matches the full source result for rule-call-comma
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:18: parse error on value \")\" (\")\")\n   1 | %rule id(X): id(X,)\n     |                   ^\n"
+            got ParseError with message: "Expected symbol in parameterized args"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:1023:7 in 'parse_parameterized_arg'
+         # src/lrama/grammar_parser.cr:997:19 in 'parse_parameterized_args'
+         # src/lrama/grammar_parser.cr:849:14 in 'handle_parameterized_rhs_instantiate'
+         # src/lrama/grammar_parser.cr:811:16 in 'handle_parameterized_rhs_token'
+         # src/lrama/grammar_parser.cr:745:19 in 'parse_parameterized_rhs'
+         # src/lrama/grammar_parser.cr:717:15 in 'parse_parameterized_rhs_list'
+         # src/lrama/grammar_parser.cr:676:20 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:114:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:60:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+  6) Shared declaration syntax errors matches the full source result for rule-call-nested
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:21: parse error on value \")\" (\")\")\n   1 | %rule id(X): id(id(X,) )\n     |                      ^\n"
+            got ParseError with message: "Expected symbol in parameterized args"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:1023:7 in 'parse_parameterized_arg'
+         # src/lrama/grammar_parser.cr:997:19 in 'parse_parameterized_args'
+         # src/lrama/grammar_parser.cr:1013:16 in 'parse_parameterized_arg'
+         # src/lrama/grammar_parser.cr:992:15 in 'parse_parameterized_args'
+         # src/lrama/grammar_parser.cr:849:14 in 'handle_parameterized_rhs_instantiate'
+         # src/lrama/grammar_parser.cr:811:16 in 'handle_parameterized_rhs_token'
+         # src/lrama/grammar_parser.cr:745:19 in 'parse_parameterized_rhs'
+         # src/lrama/grammar_parser.cr:717:15 in 'parse_parameterized_rhs_list'
+         # src/lrama/grammar_parser.cr:676:20 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:114:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:60:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+Finished in 261.19 milliseconds
+101 examples, 6 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for multi-tags-precedence
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-call-empty
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-call-missing
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-call-number
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-call-comma
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-call-nested

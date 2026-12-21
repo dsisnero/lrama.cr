@@ -22473,7 +22473,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/parser.rb::method::on_error; original notes: auto-generated Integer-token phase: integer construction stores canonical Int32/BigInt values with omitted/nil/located provenance; both grammar lexers decode source Integer(digits) semantics and preserve wide integer values. Native String/value construction remains compatible; the bounded value reader still checks Int32 consumers. Checked text_value consumers reject numeric storage rather than silently stringifying it. Misplaced integer and expect-argument diagnostics now retain complete source messages/spans, and numeric-coded aliases preserve raw string kind during lowering. Fifty-nine complete paired constructor/lexer/declaration/diagnostic/state observations include ten LALR/IELR graphs; CLI and generated execution exercise decimal/octal/alias codes and conflict expectations. Four complete exception/range boundaries remain separate: Racc::ParseError versus native ParseError names, and wider source grammar fields versus checked native readers/allocation. The old native integer-boundary fixture is retained as history; current reader boundaries are separately frozen. Invalid dynamic constructors, native Boolean metadata, freezing, checked grammar ranges, helper domains and broader class coverage remain partial; no new ported completion. See plans/parity/integer-token-values.md."
+        "notes": "Legacy declaration decision: lib/lrama/parser.rb::method::on_error; original notes: auto-generated Integer-token phase: integer construction stores canonical Int32/BigInt values with omitted/nil/located provenance; both grammar lexers decode source Integer(digits) semantics and preserve wide integer values. Native String/value construction remains compatible; the bounded value reader still checks Int32 consumers. Checked text_value consumers reject numeric storage rather than silently stringifying it. Misplaced integer and expect-argument diagnostics now retain complete source messages/spans, and numeric-coded aliases preserve raw string kind during lowering. Fifty-nine complete paired constructor/lexer/declaration/diagnostic/state observations include ten LALR/IELR graphs; CLI and generated execution exercise decimal/octal/alias codes and conflict expectations. Four complete exception/range boundaries remain separate: Racc::ParseError versus native ParseError names, and wider source grammar fields versus checked native readers/allocation. The old native integer-boundary fixture is retained as history; current reader boundaries are separately frozen. Invalid dynamic constructors, native Boolean metadata, freezing, checked grammar ranges, helper domains and broader class coverage remain partial; no new ported completion. See plans/parity/integer-token-values.md. Declaration syntax phase: strict shared declaration intake rejects arbitrary tokens and inline bodies, misplaced prologues/require/options and leading separators. Required arguments/EOF, tag groups, parameterized nested arguments and prec now use source messages/sites; empty define braces are accepted as nil values. Paired collectors retain 108 exact message/success-state observations, including ten accepted declaration effects/prepared rules/LALR-IELR cases, with 98 complete per-language exception-class records frozen separately. Source Racc::ParseError and native ParseError classes are explicit boundaries, not normalized equality. Real CLI status/stdout/stderr/artifact outcomes are compared for 106 shared cases; two complete C-versus-Crystal parameter-language boundaries are frozen separately. Source C/native generated execution is checked. Source private in-progress grammar is not a public parse-error result; no transactional private-state equivalence is claimed. Native lexer/Crystal extensions remain supported; on_error callable signature and namespace, parser reuse and broader parser/runtime capability remain partial. No ported completion is claimed. See plans/parity/declaration-syntax-errors.md."
       },
       "references": [
         {
@@ -22535,6 +22535,46 @@
           "role": "documentation",
           "locator": "plans/parity/integer-token-values.md",
           "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_syntax_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_syntax.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-syntax-errors.md",
+          "scheme": "path"
         }
       ]
     },
@@ -22557,10 +22597,56 @@
         "name": "Lrama::Parser#parse"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/parser.rb::method::Lrama.parse; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/parser.rb::method::Lrama.parse; original notes: auto-generated Declaration syntax phase: strict shared declaration intake rejects arbitrary tokens and inline bodies, misplaced prologues/require/options and leading separators. Required arguments/EOF, tag groups, parameterized nested arguments and prec now use source messages/sites; empty define braces are accepted as nil values. Paired collectors retain 108 exact message/success-state observations, including ten accepted declaration effects/prepared rules/LALR-IELR cases, with 98 complete per-language exception-class records frozen separately. Source Racc::ParseError and native ParseError classes are explicit boundaries, not normalized equality. Real CLI status/stdout/stderr/artifact outcomes are compared for 106 shared cases; two complete C-versus-Crystal parameter-language boundaries are frozen separately. Source C/native generated execution is checked. Source private in-progress grammar is not a public parse-error result; no transactional private-state equivalence is claimed. Native lexer/Crystal extensions remain supported; on_error callable signature and namespace, parser reuse and broader parser/runtime capability remain partial. No ported completion is claimed. See plans/parity/declaration-syntax-errors.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar_parser.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_syntax_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_syntax.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-syntax-errors.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/parser.rb::method::Lrama::Parser#prec_seen?",
@@ -22940,10 +23026,56 @@
         "name": "Lrama::Parser"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/parser.rb::class::Parser; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/parser.rb::class::Parser; original notes: auto-generated Declaration syntax phase: strict shared declaration intake rejects arbitrary tokens and inline bodies, misplaced prologues/require/options and leading separators. Required arguments/EOF, tag groups, parameterized nested arguments and prec now use source messages/sites; empty define braces are accepted as nil values. Paired collectors retain 108 exact message/success-state observations, including ten accepted declaration effects/prepared rules/LALR-IELR cases, with 98 complete per-language exception-class records frozen separately. Source Racc::ParseError and native ParseError classes are explicit boundaries, not normalized equality. Real CLI status/stdout/stderr/artifact outcomes are compared for 106 shared cases; two complete C-versus-Crystal parameter-language boundaries are frozen separately. Source C/native generated execution is checked. Source private in-progress grammar is not a public parse-error result; no transactional private-state equivalence is claimed. Native lexer/Crystal extensions remain supported; on_error callable signature and namespace, parser reuse and broader parser/runtime capability remain partial. No ported completion is claimed. See plans/parity/declaration-syntax-errors.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar_parser.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/declaration_syntax_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/declaration_syntax_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/declaration_syntax.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/declaration-syntax-errors.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/parser.rb::type::Racc::ParseError",

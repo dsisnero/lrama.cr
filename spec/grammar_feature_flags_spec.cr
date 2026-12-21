@@ -22,7 +22,7 @@ describe "Source bare feature flags" do
   end
 
   it "keeps directive state writable before inference" do
-    grammar = flag_parse("%locations\n%require \"3.8\"\n%no-stdlib\n%%\nstart: %empty;\n")
+    grammar = flag_parse("%require \"3.8\"\n%locations\n%no-stdlib\n%%\nstart: %empty;\n")
     {grammar.locations, grammar.required, grammar.no_stdlib}.should eq({true, true, true})
     grammar.locations = false
     grammar.required = false

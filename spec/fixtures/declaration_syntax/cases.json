@@ -1,0 +1,434 @@
+[
+  {
+    "name": "stray",
+    "source": "stray\n%%\nstart:;\n"
+  },
+  {
+    "name": "punctuation",
+    "source": "]\n%%\nstart:;\n"
+  },
+  {
+    "name": "inline-body",
+    "source": "{ ignored }\n%%\nstart:;\n"
+  },
+  {
+    "name": "leading-semicolon",
+    "source": ";\n%%\nstart:;\n"
+  },
+  {
+    "name": "late-prologue",
+    "source": "%token NUM\n%{ int x; %}\n%%\nstart:;\n"
+  },
+  {
+    "name": "late-require",
+    "source": "%token NUM\n%require \"3.0\"\n%%\nstart:;\n"
+  },
+  {
+    "name": "require-eof",
+    "source": "%require"
+  },
+  {
+    "name": "require-section",
+    "source": "%require\n%%\nstart:;\n"
+  },
+  {
+    "name": "expect-eof",
+    "source": "%expect"
+  },
+  {
+    "name": "expect-section",
+    "source": "%expect\n%%\nstart:;\n"
+  },
+  {
+    "name": "define-eof",
+    "source": "%define"
+  },
+  {
+    "name": "define-section",
+    "source": "%define\n%%\nstart:;\n"
+  },
+  {
+    "name": "start-eof",
+    "source": "%start"
+  },
+  {
+    "name": "start-section",
+    "source": "%start\n%%\nstart:;\n"
+  },
+  {
+    "name": "after-shift-eof",
+    "source": "%after-shift"
+  },
+  {
+    "name": "after-shift-section",
+    "source": "%after-shift\n%%\nstart:;\n"
+  },
+  {
+    "name": "before-reduce-eof",
+    "source": "%before-reduce"
+  },
+  {
+    "name": "before-reduce-section",
+    "source": "%before-reduce\n%%\nstart:;\n"
+  },
+  {
+    "name": "after-reduce-eof",
+    "source": "%after-reduce"
+  },
+  {
+    "name": "after-reduce-section",
+    "source": "%after-reduce\n%%\nstart:;\n"
+  },
+  {
+    "name": "after-shift-error-token-eof",
+    "source": "%after-shift-error-token"
+  },
+  {
+    "name": "after-shift-error-token-section",
+    "source": "%after-shift-error-token\n%%\nstart:;\n"
+  },
+  {
+    "name": "after-pop-stack-eof",
+    "source": "%after-pop-stack"
+  },
+  {
+    "name": "after-pop-stack-section",
+    "source": "%after-pop-stack\n%%\nstart:;\n"
+  },
+  {
+    "name": "code-eof",
+    "source": "%code"
+  },
+  {
+    "name": "code-section",
+    "source": "%code\n%%\nstart:;\n"
+  },
+  {
+    "name": "union-eof",
+    "source": "%union"
+  },
+  {
+    "name": "union-section",
+    "source": "%union\n%%\nstart:;\n"
+  },
+  {
+    "name": "initial-action-eof",
+    "source": "%initial-action"
+  },
+  {
+    "name": "initial-action-section",
+    "source": "%initial-action\n%%\nstart:;\n"
+  },
+  {
+    "name": "param-eof",
+    "source": "%param"
+  },
+  {
+    "name": "param-section",
+    "source": "%param\n%%\nstart:;\n"
+  },
+  {
+    "name": "lex-param-eof",
+    "source": "%lex-param"
+  },
+  {
+    "name": "lex-param-section",
+    "source": "%lex-param\n%%\nstart:;\n"
+  },
+  {
+    "name": "parse-param-eof",
+    "source": "%parse-param"
+  },
+  {
+    "name": "parse-param-section",
+    "source": "%parse-param\n%%\nstart:;\n"
+  },
+  {
+    "name": "token-eof",
+    "source": "%token"
+  },
+  {
+    "name": "token-section",
+    "source": "%token\n%%\nstart:;\n"
+  },
+  {
+    "name": "type-eof",
+    "source": "%type"
+  },
+  {
+    "name": "type-section",
+    "source": "%type\n%%\nstart:;\n"
+  },
+  {
+    "name": "nterm-eof",
+    "source": "%nterm"
+  },
+  {
+    "name": "nterm-section",
+    "source": "%nterm\n%%\nstart:;\n"
+  },
+  {
+    "name": "left-eof",
+    "source": "%left"
+  },
+  {
+    "name": "left-section",
+    "source": "%left\n%%\nstart:;\n"
+  },
+  {
+    "name": "right-eof",
+    "source": "%right"
+  },
+  {
+    "name": "right-section",
+    "source": "%right\n%%\nstart:;\n"
+  },
+  {
+    "name": "nonassoc-eof",
+    "source": "%nonassoc"
+  },
+  {
+    "name": "nonassoc-section",
+    "source": "%nonassoc\n%%\nstart:;\n"
+  },
+  {
+    "name": "precedence-eof",
+    "source": "%precedence"
+  },
+  {
+    "name": "precedence-section",
+    "source": "%precedence\n%%\nstart:;\n"
+  },
+  {
+    "name": "printer-eof",
+    "source": "%printer"
+  },
+  {
+    "name": "printer-section",
+    "source": "%printer\n%%\nstart:;\n"
+  },
+  {
+    "name": "destructor-eof",
+    "source": "%destructor"
+  },
+  {
+    "name": "destructor-section",
+    "source": "%destructor\n%%\nstart:;\n"
+  },
+  {
+    "name": "error-token-eof",
+    "source": "%error-token"
+  },
+  {
+    "name": "error-token-section",
+    "source": "%error-token\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-eof",
+    "source": "%rule"
+  },
+  {
+    "name": "rule-section",
+    "source": "%rule\n%%\nstart:;\n"
+  },
+  {
+    "name": "require-int",
+    "source": "%require 7\n%%\nstart:;\n"
+  },
+  {
+    "name": "define-int",
+    "source": "%define 7\n%%\nstart:;\n"
+  },
+  {
+    "name": "define-open",
+    "source": "%define name {\n%%\nstart:;\n"
+  },
+  {
+    "name": "define-empty",
+    "source": "%define name {}\n%%\nstart:;\n"
+  },
+  {
+    "name": "define-number-value",
+    "source": "%define name { 7 }\n%%\nstart:;\n"
+  },
+  {
+    "name": "define-wrong-close",
+    "source": "%define name { yes ]\n%%\nstart:;\n"
+  },
+  {
+    "name": "start-number",
+    "source": "%start 7\n%%\nstart:;\n"
+  },
+  {
+    "name": "code-number",
+    "source": "%code 7 {}\n%%\nstart:;\n"
+  },
+  {
+    "name": "token-tags",
+    "source": "%token <a> <b> NUM\n%%\nstart:;\n"
+  },
+  {
+    "name": "token-trailing-tag",
+    "source": "%token NUM <b>\n%%\nstart:;\n"
+  },
+  {
+    "name": "type-tags",
+    "source": "%type <a> <b> start\n%%\nstart:;\n"
+  },
+  {
+    "name": "type-trailing-tag",
+    "source": "%type start <b>\n%%\nstart:;\n"
+  },
+  {
+    "name": "left-tags",
+    "source": "%left <a> <b> NUM\n%%\nstart:;\n"
+  },
+  {
+    "name": "left-trailing-tag",
+    "source": "%left NUM <b>\n%%\nstart:;\n"
+  },
+  {
+    "name": "left-alias",
+    "source": "%left \"plus\"\n%%\nstart:;\n"
+  },
+  {
+    "name": "left-number",
+    "source": "%left NUM 7\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-inline-eof",
+    "source": "%rule %inline\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-bare",
+    "source": "%rule identity: X\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-empty-params",
+    "source": "%rule identity(): X\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-comma",
+    "source": "%rule identity(X,): X\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-missing-close",
+    "source": "%rule identity(X: X\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-missing-colon",
+    "source": "%rule identity(X) X\n%%\nstart:;\n"
+  },
+  {
+    "name": "nested-param",
+    "source": "%param { void *nested[2]; /* } */ { int x; } }\n%%\nstart:;\n"
+  },
+  {
+    "name": "unterminated-param",
+    "source": "%param { int x;\n%%\nstart:;\n"
+  },
+  {
+    "name": "unterminated-comment",
+    "source": "%param { /* never\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-prec",
+    "source": "%rule identity(X): X %prec\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-prec-number",
+    "source": "%rule identity(X): X %prec 7\n%%\nstart:;\n"
+  },
+  {
+    "name": "rules-stray",
+    "source": "%%\nstart:;\nstray\n"
+  },
+  {
+    "name": "rules-param",
+    "source": "%%\nstart:;\n%param {} ;\n"
+  },
+  {
+    "name": "rules-require",
+    "source": "%%\nstart:;\n%require \"3.0\";\n"
+  },
+  {
+    "name": "rules-define",
+    "source": "%%\nstart:;\n%define foo;\n"
+  },
+  {
+    "name": "require-semicolon",
+    "source": "%require \"3.0\";\n%%\nstart:;\n"
+  },
+  {
+    "name": "multi-tags-precedence",
+    "source": "%left NUM <a> A <b> B\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-call-empty",
+    "source": "%rule id(X): id()\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-call-missing",
+    "source": "%rule id(X): id(\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-call-number",
+    "source": "%rule id(X): id(7)\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-call-comma",
+    "source": "%rule id(X): id(X,)\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-call-nested",
+    "source": "%rule id(X): id(id(X,) )\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-call-close",
+    "source": "%rule id(X): id(X]\n%%\nstart:;\n"
+  },
+  {
+    "name": "rule-named",
+    "source": "%rule id(X): X[7]\n%%\nstart:;\n"
+  },
+  {
+    "name": "rules-leading-semi",
+    "source": "%%\n;\nstart:;\n"
+  },
+  {
+    "name": "after-rule-prologue",
+    "source": "%%\nstart:;\n%{ int x; %}\n"
+  },
+  {
+    "name": "accepted-prologues",
+    "source": "%require \"3.0\"\n%{ /* protected %% */ %}\n%require \"3.1\"\n%%\nstart:;\n"
+  },
+  {
+    "name": "accepted-defines",
+    "source": "%define empty {}\n%define bare\n%define quoted \"value\"\n%define nested { yes }\n%%\nstart:;\n"
+  },
+  {
+    "name": "accepted-tag-groups",
+    "source": "%token A B\n%type <a> start <b> other\n%left <a> A <b> B\n%%\nstart: other; other: A B;\n"
+  },
+  {
+    "name": "accepted-untagged-precedence",
+    "source": "%token A B\n%left A <b> B\n%%\nstart: A B;\n"
+  },
+  {
+    "name": "accepted-parameters",
+    "source": "%param { void *x; /* } */ } { void *y; }\n%code top { const char *s = \"}\"; { int x; } }\n%%\nstart:;\n"
+  },
+  {
+    "name": "accepted-inline",
+    "source": "%token NUM\n%rule %inline leaf: NUM\n%rule identity(X): X\n%%\nstart: identity(leaf);\n"
+  },
+  {
+    "name": "accepted-rule-declarations",
+    "source": "\n%%\n%token NUM;\n%type <value> start;\n%rule identity(X): X;\nstart: identity(NUM);\n"
+  },
+  {
+    "name": "accepted-separators",
+    "source": "%token NUM;;;\n%define foo {};;\n%%\nstart: NUM;;;;\n"
+  }
+]

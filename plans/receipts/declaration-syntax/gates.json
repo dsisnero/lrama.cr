@@ -1,0 +1,61 @@
+{
+  "gates": [
+    {
+      "command": "make lint test",
+      "status": "passed",
+      "evidence": "1546 examples, 0 failures, 0 errors, 0 pending",
+      "log_sha256": "dfaa28734cc2e94208d67a6ae39aaadeef27250f68d3545b9a6066624291eb25"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "Generated lexer contracts pass",
+      "log_sha256": "aefb7cc12d084f5fb7d9100c03727c0fa19106dcac18e02e23fe1b8bc51dadfe"
+    },
+    {
+      "command": "make build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully: 1088 events",
+      "log_sha256": "e2e2a6ec623c0f1614adce155134a3157373b22aea94f964c1b2b296415b0e76"
+    },
+    {
+      "command": "make spec-declaration-syntax",
+      "status": "passed",
+      "evidence": "108 declaration syntax/state observations and 106 CLI outcomes agree",
+      "log_sha256": "ad252f8eb156736216ef55bf9731ea28463cb5e4f805c52da1d05ad01efe64b8"
+    },
+    {
+      "command": "make spec-declarations spec-integer-tokens spec-feature-flags",
+      "status": "passed",
+      "evidence": "27 scoped flag observations and nine CLI results match",
+      "log_sha256": "3bbb92f37a929dba137e1b56bb48a3cab428870cca563d3afc84b99dbf8f96de"
+    },
+    {
+      "command": "make spec-directives spec-trivia spec-diagnostics",
+      "status": "passed",
+      "evidence": "106 complete warning observations and 34 CLI workflows match",
+      "log_sha256": "645c555eaf49414e99e6e281d39f56192857e9ab91b50581d72502893d343331"
+    },
+    {
+      "command": "source RSpec: lexer_spec.rb grammar_spec.rb parser_spec.rb",
+      "status": "passed",
+      "evidence": "281 examples, 0 failures",
+      "log_sha256": "9c30f5f4e7b1807fb7a88c49f28db4b6d08ff552ea9c5eddd3982679279a8e72"
+    },
+    {
+      "command": "make inventory porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    },
+    {
+      "command": "audit collectors: ameba/ruby syntax/bash syntax",
+      "status": "passed",
+      "evidence": "2 inspected, 0 failures",
+      "log_sha256": "d589b6f1bc42e16c87e1f86ae054014a8460235be84617461296a32c4ca39e38"
+    }
+  ],
+  "revision": 177,
+  "inventory_baseline_warning": "declaration discovery is complete; 17 test-provider report(s) failed (unchanged baseline)",
+  "parity": "233 ported / 304 partial / 13 intentional_divergence / 1432 missing; no ported completion applied"
+}

@@ -40,6 +40,7 @@ module Lrama
     @declaration_location : Lexer::Location
     @seen_rule_section : Bool = false
     @rule_section_items : Int32 = 0
+    @bison_declaration_seen : Bool = false
 
     def initialize(@lexer : Lexer, locations : Bool = false, define = {} of String => String?)
       @grammar = Grammar.new
@@ -66,18 +67,17 @@ module Lrama
     private def handle_token(token : Lexer::TokenValue)
       @declaration_location = token[1].location!
       return if handle_section_token(token)
-      return if handle_inline_code(token)
       if @section == :rules
         return if handle_rules_token(token)
       end
       return if handle_declaration_token(token)
-      syntax_error(token) if token[0] == :INTEGER
-      @grammar.nodes << Grammar::Node::NativeToken.new(token: token, section: @section, location: token[1].location!)
+      syntax_error(token)
     end
 
     private def handle_section_token(token : Lexer::TokenValue)
       token_value = token[0]
       if token_value == "%{"
+        syntax_error(token) if @section != :declarations || @bison_declaration_seen
         begin_c_declaration("%}")
         capture_c_declaration(:prologue, token[1].as(Lexer::Token::Token).location!)
         return true
@@ -95,18 +95,12 @@ module Lrama
       false
     end
 
-    private def handle_inline_code(token : Lexer::TokenValue)
-      return false unless token[0] == "{"
-      begin_c_declaration("}")
-      capture_c_declaration(:inline)
-      true
-    end
-
     private def handle_declaration_token(token : Lexer::TokenValue)
       return false unless @section == :declarations
 
       token_value = token[0]
-      return true if handle_separator(token_value)
+      return true if handle_declaration_prefix(token)
+      @bison_declaration_seen = true
 
       if token_value == "%rule"
         parse_rule_declaration
@@ -130,9 +124,26 @@ module Lrama
       handle_precedence_or_start(token_value)
     end
 
+    private def handle_declaration_prefix(token : Lexer::TokenValue)
+      token_value = token[0]
+      if handle_separator(token_value)
+        syntax_error(token) unless @bison_declaration_seen
+        return true
+      end
+      if token_value == "%require"
+        syntax_error(token) if @bison_declaration_seen
+        parse_require
+        return true
+      end
+      false
+    end
+
     private def handle_rules_token(token : Lexer::TokenValue)
       token_value = token[0]
-      return true if handle_separator(token_value)
+      if handle_separator(token_value)
+        syntax_error(token) if @rule_section_items == 0
+        return true
+      end
 
       if token_value == :IDENT_COLON
         parse_rule(token[1].as(Lexer::Token::Ident))
@@ -146,12 +157,25 @@ module Lrama
         return true
       end
 
-      if handle_declaration_token_anywhere(token_value)
+      if rule_section_declaration?(token_value) && handle_declaration_token_anywhere(token_value)
         consume_semicolons(required: true)
         @rule_section_items += 1
         return true
       end
       false
+    end
+
+    private def rule_section_declaration?(value : String | Symbol)
+      case value
+      when "%union", "%destructor", "%printer", "%error-token",
+           "%after-shift", "%before-reduce", "%after-reduce",
+           "%after-shift-error-token", "%after-pop-stack", "%token",
+           "%type", "%nterm", "%left", "%right", "%nonassoc",
+           "%precedence", "%start"
+        true
+      else
+        false
+      end
     end
 
     private def handle_declaration_token_anywhere(token_value : String | Symbol)
@@ -330,7 +354,7 @@ module Lrama
       if token = next_token
         case token[0]
         when "{"
-          value = expect_value_token[1].text_value
+          value = expect_value_token.try(&.[1].text_value)
           last = expect_token("}")[1].location!
         when :IDENTIFIER, :STRING
           value = token[1].text_value
@@ -343,19 +367,19 @@ module Lrama
     end
 
     private def expect_value_token
-      token = next_token
-      raise ParseError.new("Expected value for %define") unless token
-      unless token[0] == :IDENTIFIER || token[0] == :STRING
-        raise ParseError.new("Expected value for %define")
+      token = next_token || syntax_error(nil)
+      if token[0] == "}"
+        unread_token(token)
+        return
       end
+      syntax_error(token) unless token[0] == :IDENTIFIER || token[0] == :STRING
       token
     end
 
     private def expect_token(kind : Symbol | String)
-      token = next_token
-      raise ParseError.new("Expected #{kind}") unless token
-      return token if token[0] == kind
-      raise ParseError.new("Expected #{kind}, got #{token[0]}")
+      token = next_token || syntax_error(nil)
+      syntax_error(token) unless token[0] == kind
+      token
     end
 
     private def parse_start
@@ -537,6 +561,9 @@ module Lrama
         break unless token
         if token[0] == :TAG
           current_tag = token[1].as(Lexer::Token::Tag)
+          following = next_token || syntax_error(nil)
+          syntax_error(following) unless id_token_from(following)
+          unread_token(following)
           next
         end
         if id = id_token_from(token)
@@ -577,6 +604,9 @@ module Lrama
         break unless token
         if token[0] == :TAG
           tag = token[1].as(Lexer::Token::Tag)
+          following = next_token || syntax_error(nil)
+          syntax_error(following) unless symbol_token_from(following)
+          unread_token(following)
           next
         end
         if id = symbol_token_from(token)
@@ -597,7 +627,11 @@ module Lrama
         token = next_token
         break unless token
         if token[0] == :TAG
+          syntax_error(token) if tag && !tokens.empty? && tokens.first.tag.nil?
           tag = token[1].as(Lexer::Token::Tag)
+          following = next_token || syntax_error(nil)
+          syntax_error(following) unless id_token_from(following)
+          unread_token(following)
           next
         end
         if id = id_token_from(token)
@@ -614,18 +648,18 @@ module Lrama
 
     private def parse_rule_declaration
       token = next_token
-      raise ParseError.new("Expected rule identifier after %rule") unless token
+      syntax_error(nil) unless token
 
       inline = false
       if token[0] == "%inline"
         inline = true
         token = next_token
-        raise ParseError.new("Expected rule identifier after %inline") unless token
+        syntax_error(nil) unless token
       end
 
       case token[0]
       when :IDENT_COLON
-        raise ParseError.new("Inline rule requires %inline") unless inline
+        syntax_error(token) unless inline
         rule_name = token[1].as(Lexer::Token::Ident).text_value
         colon = expect_token(":")[1]
         rhs_list = parse_parameterized_rhs_list
@@ -650,7 +684,7 @@ module Lrama
         last = parameterized_last_location(rhs_list, colon.location!)
         @grammar.nodes << Grammar::Node::ParameterizedRule.new(name: rule_name, parameters: args, rhs_list: rhs_list, tag: tag, is_inline: inline, location: merge_rhs_locations(@declaration_location, last))
       else
-        raise ParseError.new("Expected rule identifier after %rule")
+        syntax_error(token)
       end
 
       consume_semicolons(required: @section == :rules)
@@ -978,7 +1012,7 @@ module Lrama
 
     private def parse_parameterized_arg
       token = next_token
-      raise ParseError.new("Expected symbol in parameterized args") unless token
+      syntax_error(nil) unless token
 
       if token[0] == :IDENTIFIER && peek_token_value == "("
         ident = token[1].as(Lexer::Token::Ident)
@@ -993,7 +1027,7 @@ module Lrama
       end
 
       symbol = symbol_token_from(token)
-      raise ParseError.new("Expected symbol in parameterized args") unless symbol
+      syntax_error(token) unless symbol
 
       suffix = parse_parameterized_suffix
       return Grammar::Node::RuleRhs.symbol(symbol) unless suffix
@@ -1034,9 +1068,9 @@ module Lrama
 
     private def parse_symbol_required
       token = next_token
-      raise ParseError.new("Expected symbol after %prec") unless token
+      syntax_error(nil) unless token
       symbol = symbol_token_from(token)
-      raise ParseError.new("Expected symbol after %prec") unless symbol
+      syntax_error(token) unless symbol
       symbol
     end
 

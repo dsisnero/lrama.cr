@@ -1,0 +1,1468 @@
+..FFFFFF..FFFFFFFFFFFFFFFFFFFF....................FFFFFFFFFFFEFFFFFFFFFF..FFFFFF...FF.FFF.
+
+Failures:
+
+  1) Shared declaration syntax errors matches the full source result for inline-body
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:0: parse error on value \"{\" (\"{\")\n   1 | { ignored }\n     | ^\n"
+            got ParseError with message: "syntax.y:1:10: parse error on value \"}\" (\"}\")\n   1 | { ignored }\n     |           ^\n"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:1079:7 in 'syntax_error'
+         # src/lrama/grammar_parser.cr:74:7 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+  2) Shared declaration syntax errors matches the full source result for leading-semicolon
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+  3) Shared declaration syntax errors matches the full source result for late-prologue
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+  4) Shared declaration syntax errors matches the full source result for late-require
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+  5) Shared declaration syntax errors matches the full source result for require-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:8: parse error on value \"$\" ($end)\n   1 | %require\n     |         ^\n"
+            got ParseError with message: "Expected STRING"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:315:15 in 'parse_require'
+         # src/lrama/grammar_parser.cr:210:9 in 'handle_declaration_without_param'
+         # src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+  6) Shared declaration syntax errors matches the full source result for require-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected STRING, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:315:15 in 'parse_require'
+         # src/lrama/grammar_parser.cr:210:9 in 'handle_declaration_without_param'
+         # src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+  7) Shared declaration syntax errors matches the full source result for define-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:7: parse error on value \"$\" ($end)\n   1 | %define\n     |        ^\n"
+            got ParseError with message: "Expected IDENTIFIER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:326:18 in 'parse_define'
+         # src/lrama/grammar_parser.cr:212:9 in 'handle_declaration_without_param'
+         # src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+  8) Shared declaration syntax errors matches the full source result for define-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected IDENTIFIER, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:326:18 in 'parse_define'
+         # src/lrama/grammar_parser.cr:212:9 in 'handle_declaration_without_param'
+         # src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+  9) Shared declaration syntax errors matches the full source result for start-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:6: parse error on value \"$\" ($end)\n   1 | %start\n     |       ^\n"
+            got ParseError with message: "Expected IDENTIFIER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:361:15 in 'parse_start'
+         # src/lrama/grammar_parser.cr:258:9 in 'handle_precedence_or_start'
+         # src/lrama/grammar_parser.cr:129:7 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 10) Shared declaration syntax errors matches the full source result for start-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected IDENTIFIER, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:361:15 in 'parse_start'
+         # src/lrama/grammar_parser.cr:258:9 in 'handle_precedence_or_start'
+         # src/lrama/grammar_parser.cr:129:7 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 11) Shared declaration syntax errors matches the full source result for after-shift-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:12: parse error on value \"$\" ($end)\n   1 | %after-shift\n     |             ^\n"
+            got ParseError with message: "Expected IDENTIFIER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:366:12 in 'parse_after_hook'
+         # src/lrama/grammar_parser.cr:238:9 in 'handle_declaration_ident'
+         # src/lrama/grammar_parser.cr:126:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 12) Shared declaration syntax errors matches the full source result for after-shift-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected IDENTIFIER, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:366:12 in 'parse_after_hook'
+         # src/lrama/grammar_parser.cr:238:9 in 'handle_declaration_ident'
+         # src/lrama/grammar_parser.cr:126:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 13) Shared declaration syntax errors matches the full source result for before-reduce-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:14: parse error on value \"$\" ($end)\n   1 | %before-reduce\n     |               ^\n"
+            got ParseError with message: "Expected IDENTIFIER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:366:12 in 'parse_after_hook'
+         # src/lrama/grammar_parser.cr:240:9 in 'handle_declaration_ident'
+         # src/lrama/grammar_parser.cr:126:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 14) Shared declaration syntax errors matches the full source result for before-reduce-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected IDENTIFIER, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:366:12 in 'parse_after_hook'
+         # src/lrama/grammar_parser.cr:240:9 in 'handle_declaration_ident'
+         # src/lrama/grammar_parser.cr:126:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 15) Shared declaration syntax errors matches the full source result for after-reduce-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:13: parse error on value \"$\" ($end)\n   1 | %after-reduce\n     |              ^\n"
+            got ParseError with message: "Expected IDENTIFIER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:366:12 in 'parse_after_hook'
+         # src/lrama/grammar_parser.cr:242:9 in 'handle_declaration_ident'
+         # src/lrama/grammar_parser.cr:126:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 16) Shared declaration syntax errors matches the full source result for after-reduce-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected IDENTIFIER, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:366:12 in 'parse_after_hook'
+         # src/lrama/grammar_parser.cr:242:9 in 'handle_declaration_ident'
+         # src/lrama/grammar_parser.cr:126:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 17) Shared declaration syntax errors matches the full source result for after-shift-error-token-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:24: parse error on value \"$\" ($end)\n   1 | %after-shift-error-token\n     |                         ^\n"
+            got ParseError with message: "Expected IDENTIFIER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:366:12 in 'parse_after_hook'
+         # src/lrama/grammar_parser.cr:244:9 in 'handle_declaration_ident'
+         # src/lrama/grammar_parser.cr:126:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 18) Shared declaration syntax errors matches the full source result for after-shift-error-token-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected IDENTIFIER, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:366:12 in 'parse_after_hook'
+         # src/lrama/grammar_parser.cr:244:9 in 'handle_declaration_ident'
+         # src/lrama/grammar_parser.cr:126:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 19) Shared declaration syntax errors matches the full source result for after-pop-stack-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:16: parse error on value \"$\" ($end)\n   1 | %after-pop-stack\n     |                 ^\n"
+            got ParseError with message: "Expected IDENTIFIER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:366:12 in 'parse_after_hook'
+         # src/lrama/grammar_parser.cr:246:9 in 'handle_declaration_ident'
+         # src/lrama/grammar_parser.cr:126:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 20) Shared declaration syntax errors matches the full source result for after-pop-stack-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected IDENTIFIER, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:366:12 in 'parse_after_hook'
+         # src/lrama/grammar_parser.cr:246:9 in 'handle_declaration_ident'
+         # src/lrama/grammar_parser.cr:126:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 21) Shared declaration syntax errors matches the full source result for code-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:5: parse error on value \"$\" ($end)\n   1 | %code\n     |      ^\n"
+            got ParseError with message: "Expected IDENTIFIER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:410:12 in 'parse_percent_code'
+         # src/lrama/grammar_parser.cr:200:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 22) Shared declaration syntax errors matches the full source result for code-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected IDENTIFIER, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:410:12 in 'parse_percent_code'
+         # src/lrama/grammar_parser.cr:200:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 23) Shared declaration syntax errors matches the full source result for union-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:6: parse error on value \"$\" ($end)\n   1 | %union\n     |       ^\n"
+            got ParseError with message: "Expected {"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:501:7 in 'parse_param_block'
+         # src/lrama/grammar_parser.cr:405:14 in 'parse_union'
+         # src/lrama/grammar_parser.cr:182:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 24) Shared declaration syntax errors matches the full source result for union-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected {, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:501:7 in 'parse_param_block'
+         # src/lrama/grammar_parser.cr:405:14 in 'parse_union'
+         # src/lrama/grammar_parser.cr:182:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 25) Shared declaration syntax errors matches the full source result for initial-action-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:15: parse error on value \"$\" ($end)\n   1 | %initial-action\n     |                ^\n"
+            got ParseError with message: "Expected {"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:501:7 in 'parse_param_block'
+         # src/lrama/grammar_parser.cr:453:14 in 'parse_initial_action'
+         # src/lrama/grammar_parser.cr:198:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 26) Shared declaration syntax errors matches the full source result for initial-action-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected {, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:501:7 in 'parse_param_block'
+         # src/lrama/grammar_parser.cr:453:14 in 'parse_initial_action'
+         # src/lrama/grammar_parser.cr:198:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 27) Shared declaration syntax errors matches the full source result for printer-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:8: parse error on value \"$\" ($end)\n   1 | %printer\n     |         ^\n"
+            got ParseError with message: "Expected {"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:501:7 in 'parse_param_block'
+         # src/lrama/grammar_parser.cr:427:14 in 'parse_code_declaration'
+         # src/lrama/grammar_parser.cr:186:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 28) Shared declaration syntax errors matches the full source result for printer-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected {, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:501:7 in 'parse_param_block'
+         # src/lrama/grammar_parser.cr:427:14 in 'parse_code_declaration'
+         # src/lrama/grammar_parser.cr:186:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 29) Shared declaration syntax errors matches the full source result for destructor-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:11: parse error on value \"$\" ($end)\n   1 | %destructor\n     |            ^\n"
+            got ParseError with message: "Expected {"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:501:7 in 'parse_param_block'
+         # src/lrama/grammar_parser.cr:427:14 in 'parse_code_declaration'
+         # src/lrama/grammar_parser.cr:184:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 30) Shared declaration syntax errors matches the full source result for destructor-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected {, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:501:7 in 'parse_param_block'
+         # src/lrama/grammar_parser.cr:427:14 in 'parse_code_declaration'
+         # src/lrama/grammar_parser.cr:184:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 31) Shared declaration syntax errors matches the full source result for error-token-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:12: parse error on value \"$\" ($end)\n   1 | %error-token\n     |             ^\n"
+            got ParseError with message: "Expected {"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:355:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:501:7 in 'parse_param_block'
+         # src/lrama/grammar_parser.cr:427:14 in 'parse_code_declaration'
+         # src/lrama/grammar_parser.cr:188:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 32) Shared declaration syntax errors matches the full source result for error-token-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected {, got %%"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:501:7 in 'parse_param_block'
+         # src/lrama/grammar_parser.cr:427:14 in 'parse_code_declaration'
+         # src/lrama/grammar_parser.cr:188:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 33) Shared declaration syntax errors matches the full source result for rule-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:5: parse error on value \"$\" ($end)\n   1 | %rule\n     |      ^\n"
+            got ParseError with message: "Expected rule identifier after %rule"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:616:7 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:111:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 34) Shared declaration syntax errors matches the full source result for rule-section
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected rule identifier after %rule"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:652:9 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:111:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 35) Shared declaration syntax errors matches the full source result for require-int
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:9: parse error on value 7 (INTEGER)\n   1 | %require 7\n     |          ^\n"
+            got ParseError with message: "Expected STRING, got INTEGER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:315:15 in 'parse_require'
+         # src/lrama/grammar_parser.cr:210:9 in 'handle_declaration_without_param'
+         # src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 36) Shared declaration syntax errors matches the full source result for define-int
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:8: parse error on value 7 (INTEGER)\n   1 | %define 7\n     |         ^\n"
+            got ParseError with message: "Expected IDENTIFIER, got INTEGER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:326:18 in 'parse_define'
+         # src/lrama/grammar_parser.cr:212:9 in 'handle_declaration_without_param'
+         # src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 37) Shared declaration syntax errors matches the full source result for define-open
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected value for %define"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:348:9 in 'expect_value_token'
+         # src/lrama/grammar_parser.cr:332:19 in 'parse_define'
+         # src/lrama/grammar_parser.cr:212:9 in 'handle_declaration_without_param'
+         # src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 38) Shared declaration syntax errors matches the full source result for define-number-value
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:15: parse error on value 7 (INTEGER)\n   1 | %define name { 7 }\n     |                ^\n"
+            got ParseError with message: "Expected value for %define"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:348:9 in 'expect_value_token'
+         # src/lrama/grammar_parser.cr:332:19 in 'parse_define'
+         # src/lrama/grammar_parser.cr:212:9 in 'handle_declaration_without_param'
+         # src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 39) Shared declaration syntax errors matches the full source result for define-wrong-close
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:19: parse error on value \"]\" (\"]\")\n   1 | %define name { yes ]\n     |                    ^\n"
+            got ParseError with message: "Expected }, got ]"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:333:18 in 'parse_define'
+         # src/lrama/grammar_parser.cr:212:9 in 'handle_declaration_without_param'
+         # src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 40) Shared declaration syntax errors matches the full source result for start-number
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:7: parse error on value 7 (INTEGER)\n   1 | %start 7\n     |        ^\n"
+            got ParseError with message: "Expected IDENTIFIER, got INTEGER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:361:15 in 'parse_start'
+         # src/lrama/grammar_parser.cr:258:9 in 'handle_precedence_or_start'
+         # src/lrama/grammar_parser.cr:129:7 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 41) Shared declaration syntax errors matches the full source result for code-number
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:6: parse error on value 7 (INTEGER)\n   1 | %code 7 {}\n     |       ^\n"
+            got ParseError with message: "Expected IDENTIFIER, got INTEGER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:410:12 in 'parse_percent_code'
+         # src/lrama/grammar_parser.cr:200:9 in 'handle_declaration_with_param'
+         # src/lrama/grammar_parser.cr:123:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 42) Shared declaration syntax errors matches the full source result for token-tags
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 43) Shared declaration syntax errors matches the full source result for token-trailing-tag
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 44) Shared declaration syntax errors matches the full source result for type-tags
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 45) Shared declaration syntax errors matches the full source result for type-trailing-tag
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 46) Shared declaration syntax errors matches the full source result for left-tags
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 47) Shared declaration syntax errors matches the full source result for left-trailing-tag
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 48) Shared declaration syntax errors matches the full source result for rule-inline-eof
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected rule identifier after %rule"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:652:9 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:111:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 49) Shared declaration syntax errors matches the full source result for rule-bare
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:6: parse error on value 'identity' (IDENT_COLON)\n   1 | %rule identity: X\n     |       ^~~~~~~~\n"
+            got ParseError with message: "Inline rule requires %inline"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:627:9 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:111:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 50) Shared declaration syntax errors matches the full source result for rule-empty-params
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:15: parse error on value \")\" (\")\")\n   1 | %rule identity(): X\n     |                ^\n"
+            got ParseError with message: "Expected IDENTIFIER, got )"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:664:15 in 'parse_rule_args'
+         # src/lrama/grammar_parser.cr:636:16 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:111:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 51) Shared declaration syntax errors matches the full source result for rule-comma
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:17: parse error on value \")\" (\")\")\n   1 | %rule identity(X,): X\n     |                  ^\n"
+            got ParseError with message: "Expected IDENTIFIER, got )"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:671:17 in 'parse_rule_args'
+         # src/lrama/grammar_parser.cr:636:16 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:111:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 52) Shared declaration syntax errors matches the full source result for rule-missing-close
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:15: parse error on value 'X' (IDENT_COLON)\n   1 | %rule identity(X: X\n     |                ^\n"
+            got ParseError with message: "Expected IDENTIFIER, got IDENT_COLON"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:664:15 in 'parse_rule_args'
+         # src/lrama/grammar_parser.cr:636:16 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:111:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 53) Shared declaration syntax errors matches the full source result for rule-missing-colon
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:18: parse error on value 'X' (IDENTIFIER)\n   1 | %rule identity(X) X\n     |                   ^\n"
+            got ParseError with message: "Expected :, got IDENTIFIER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:357:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:647:17 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:111:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 54) Shared declaration syntax errors matches the full source result for rule-prec
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:2:0: parse error on value \"%%\" (\"%%\")\n   2 | %%\n     | ^~\n"
+            got ParseError with message: "Expected symbol after %prec"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:1038:7 in 'parse_symbol_required'
+         # src/lrama/grammar_parser.cr:800:13 in 'handle_parameterized_rhs_prec'
+         # src/lrama/grammar_parser.cr:780:14 in 'handle_parameterized_rhs_token'
+         # src/lrama/grammar_parser.cr:717:19 in 'parse_parameterized_rhs'
+         # src/lrama/grammar_parser.cr:689:15 in 'parse_parameterized_rhs_list'
+         # src/lrama/grammar_parser.cr:648:20 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:111:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 55) Shared declaration syntax errors matches the full source result for rule-prec-number
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception with message containing: "syntax.y:1:27: parse error on value 7 (INTEGER)\n   1 | %rule identity(X): X %prec 7\n     |                            ^\n"
+            got ParseError with message: "Expected symbol after %prec"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:1038:7 in 'parse_symbol_required'
+         # src/lrama/grammar_parser.cr:800:13 in 'handle_parameterized_rhs_prec'
+         # src/lrama/grammar_parser.cr:780:14 in 'handle_parameterized_rhs_token'
+         # src/lrama/grammar_parser.cr:717:19 in 'parse_parameterized_rhs'
+         # src/lrama/grammar_parser.cr:689:15 in 'parse_parameterized_rhs_list'
+         # src/lrama/grammar_parser.cr:648:20 in 'parse_rule_declaration'
+         # src/lrama/grammar_parser.cr:111:9 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/declaration_syntax_spec.cr:14:52 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 56) Shared declaration syntax errors matches the full source result for rules-param
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 57) Shared declaration syntax errors matches the full source result for rules-require
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 58) Shared declaration syntax errors matches the full source result for rules-define
+     Failure/Error: expect_raises(Exception, result[1].as_s) { parser.parse }
+
+       Expected Exception but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:14
+
+ 59) Shared declaration syntax errors matches the full source result for define-empty
+
+       Expected value for %define (ParseError)
+         from src/lrama/grammar_parser.cr:348:9 in 'expect_value_token'
+         from src/lrama/grammar_parser.cr:332:19 in 'parse_define'
+         from src/lrama/grammar_parser.cr:212:9 in 'handle_declaration_without_param'
+         from src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         from src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         from src/lrama/grammar_parser.cr:59:9 in 'parse'
+         from spec/declaration_syntax_spec.cr:12:9 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+Finished in 118.24 milliseconds
+90 examples, 58 failures, 1 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for inline-body
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for leading-semicolon
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for late-prologue
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for late-require
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for require-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for require-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for define-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for define-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for start-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for start-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for after-shift-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for after-shift-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for before-reduce-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for before-reduce-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for after-reduce-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for after-reduce-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for after-shift-error-token-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for after-shift-error-token-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for after-pop-stack-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for after-pop-stack-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for code-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for code-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for union-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for union-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for initial-action-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for initial-action-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for printer-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for printer-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for destructor-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for destructor-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for error-token-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for error-token-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-section
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for require-int
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for define-int
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for define-open
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for define-number-value
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for define-wrong-close
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for start-number
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for code-number
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for token-tags
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for token-trailing-tag
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for type-tags
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for type-trailing-tag
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for left-tags
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for left-trailing-tag
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-inline-eof
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-bare
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-empty-params
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-comma
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-missing-close
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-missing-colon
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-prec
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rule-prec-number
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rules-param
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rules-require
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for rules-define
+crystal spec spec/declaration_syntax_spec.cr:8 # Shared declaration syntax errors matches the full source result for define-empty

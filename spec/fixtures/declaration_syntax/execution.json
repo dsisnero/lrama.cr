@@ -1,0 +1,8 @@
+[
+  {
+    "mode": "declaration-syntax",
+    "input": "4",
+    "source": "%require \"3.0\"\n%{\n#include <stdio.h>\n%}\n%define empty {}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%union { int value; }\n%expect 0\n%token <value> NUM 300\n%type <value> start\n%rule identity(X) <value>: X\n%%\nstart: identity(NUM) { $$ = $1 + 10; printf(\"value=%d\\n\", $$); };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"4\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  value->value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"declaration-syntax\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%require \"3.0\"\n%define empty {}\n%expect 0\n%token <Int32> NUM 300\n%type <Int32> start\n%lexer {\n token NUM /[0-9]/ int\n}\n%rule identity(X) <Int32>: X\n%%\nstart: identity(NUM) { $$ = $<Int32>1 + 10; puts \"value=#{$$}\"; };\n"
+  }
+]

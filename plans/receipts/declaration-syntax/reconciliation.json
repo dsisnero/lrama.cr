@@ -1,0 +1,108 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/parser.rb::method::Lrama::Parser#on_error",
+      "source_name": "Lrama::Parser#on_error",
+      "source_kind": "method",
+      "canonical": "parser_on_error",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/parser.rb::method::Lrama::Parser#parse",
+      "source_name": "Lrama::Parser#parse",
+      "source_kind": "method",
+      "canonical": "parser_parse",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/parser.rb::type::Lrama::Parser",
+      "source_name": "Lrama::Parser",
+      "source_kind": "type",
+      "canonical": "parser",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.parse",
+      "name": "parse",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.parse",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.handle_token",
+      "name": "handle_token",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.handle_token",
+      "signature": "(Lexer::TokenValue token)"
+    },
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.handle_declaration_token",
+      "name": "handle_declaration_token",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.handle_declaration_token",
+      "signature": "(Lexer::TokenValue token)"
+    },
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.handle_declaration_prefix",
+      "name": "handle_declaration_prefix",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.handle_declaration_prefix",
+      "signature": "(Lexer::TokenValue token)"
+    },
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.rule_section_declaration?",
+      "name": "rule_section_declaration?",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.rule_section_declaration?",
+      "signature": "(String | Symbol value)"
+    },
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.expect_token",
+      "name": "expect_token",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.expect_token",
+      "signature": "(Symbol | String kind)"
+    },
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.parse_precedence_declarations",
+      "name": "parse_precedence_declarations",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.parse_precedence_declarations",
+      "signature": "(Symbol kind)"
+    },
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.parse_parameterized_arg",
+      "name": "parse_parameterized_arg",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.parse_parameterized_arg",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.syntax_error",
+      "name": "syntax_error",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.syntax_error",
+      "signature": "(Lexer::TokenValue? token)"
+    }
+  ],
+  "manual_review": "Source-only Ruby discovery retains unresolved ownership/signatures. Native typed GrammarParser intake and error helpers implement reviewed message/state behavior, not the source Racc on_error callback API. Constructor/class names, callback signature, parser lifecycle and wider scope remain partial. No automatic surface match or ported transition is claimed."
+}

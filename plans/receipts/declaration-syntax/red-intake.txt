@@ -1,0 +1,17 @@
+F
+
+Failures:
+
+  1) Shared declaration syntax errors rejects a bare identifier instead of retaining an ignored native token
+     Failure/Error: expect_raises(ParseError, "syntax.y:1:0: parse error on value 'stray' (IDENTIFIER)\n   1 | stray\n     | ^~~~~\n") { parser.parse }
+
+       Expected ParseError but nothing was raised
+
+     # spec/declaration_syntax_spec.cr:7
+
+Finished in 1.1 milliseconds
+1 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/declaration_syntax_spec.cr:4 # Shared declaration syntax errors rejects a bare identifier instead of retaining an ignored native token
