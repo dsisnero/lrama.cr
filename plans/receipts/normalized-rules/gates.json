@@ -1,0 +1,66 @@
+{
+  "logos_revision": "42318eeb4a3c52da185ac5adbfb8a7ee1aa230cd",
+  "gates": [
+    {
+      "command": "make lint",
+      "status": "passed",
+      "evidence": "201 inspected, 0 failures",
+      "log_sha256": "89354ffce0144263f138ebe3fd76fd3b53742f82097893b03773a6c007c3bb6e"
+    },
+    {
+      "command": "./bin/ameba scripts/audit/normalized_rules.cr scripts/audit/normalized_execution.cr",
+      "status": "passed",
+      "evidence": "2 inspected, 0 failures",
+      "log_sha256": "0f708cbb2ef0099024f49d173530e86a792c0bff3c0369cb0bc4e5dc8f87c6cc"
+    },
+    {
+      "command": "make test",
+      "status": "passed",
+      "evidence": "1402 examples, 0 failures, 0 errors, 0 pending",
+      "log_sha256": "4ebf09a4cfa2a5d2794af8c504a07de3e4ba5ddbe33c1ee7ec91b0c2e6df3cbc"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "Generated lexer contracts pass for default and Logos backends.",
+      "log_sha256": "02650fed92b1a6f3fb62941842c3a268cb6f0fedfdffa9dc4bdb42054a3aeb5b"
+    },
+    {
+      "command": "make build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully: 1533 events; JSON, pprof, and folded stacks verified",
+      "log_sha256": "b05859c025a7be798af12c2ad567aabb91976952fe18a3a882302bb1893b32e0"
+    },
+    {
+      "command": "make spec-normalized-rules",
+      "status": "passed",
+      "evidence": "16 scoped normalized rule/index/state observations match both frontends; twelve native and three source C parses exercise replacement, index selection and rebuilt action edits.",
+      "log_sha256": "bbf74b04c79ecf4c754e2a254d12942391a1248357615d0f48964acabd2dbd0e"
+    },
+    {
+      "command": "make spec-runtime-execution",
+      "status": "passed",
+      "evidence": "15 runtime scenarios / 24 parses pass across eight programs; complete default, midrule/location and recovery hook traces match six source-generated C programs",
+      "log_sha256": "ebfda43d13a0a743b5b49a086d61fe73d30a8aa96e5d35f83020235aafe206a2"
+    },
+    {
+      "command": "make spec-rule-values spec-parameterized-registry",
+      "status": "passed",
+      "evidence": "21 scoped registry/lifecycle observations match both frontends; twelve native and three source C parses exercise replacement, injection and prepending.",
+      "log_sha256": "6a2863520d5d8a5f0392be91935e5fcba557e9d101c763a39b1bfe3e962f9f46"
+    },
+    {
+      "command": "source RSpec: parser_spec.rb grammar_spec.rb",
+      "status": "passed",
+      "evidence": "196 examples, 0 failures",
+      "log_sha256": "4079e415720b7bb8c897e72daedd8297a1d3d4a5a76c5fd9e0c40b1a6107fdf2"
+    },
+    {
+      "command": "make inventory porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows; source pin/digest, references and export match); typed reconcile and worklist succeeded",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    }
+  ],
+  "inventory_baseline_warning": "declaration discovery is complete; 17 test-provider report(s) failed (unchanged baseline)"
+}

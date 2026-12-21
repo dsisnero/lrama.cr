@@ -1,0 +1,56 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mapping": {
+    "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#fill_sym_to_rules",
+    "source_name": "Lrama::Grammar#fill_sym_to_rules",
+    "source_kind": "method",
+    "canonical": "grammar_fill_sym_to_rules",
+    "status": "unmapped_source",
+    "basis": "direct",
+    "source_owner": "lrama"
+  },
+  "target_entities": [
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.find_rules_by_symbol!",
+      "name": "find_rules_by_symbol!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.find_rules_by_symbol!",
+      "signature": "(Grammar::Symbol sym)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.find_rules_by_symbol",
+      "name": "find_rules_by_symbol",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.find_rules_by_symbol",
+      "signature": "(Grammar::Symbol sym)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.select_rules_by_s_value",
+      "name": "select_rules_by_s_value",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.select_rules_by_s_value",
+      "signature": "(String value)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.unique_rule_s_values",
+      "name": "unique_rule_s_values",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.unique_rule_s_values",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.fill_sym_to_rules",
+      "name": "fill_sym_to_rules",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.fill_sym_to_rules",
+      "signature": "()"
+    }
+  ],
+  "manual_review": "Bare rules/sym_to_rules accessors have no standalone callable occurrence IDs. Ordinary numbered resolved rule/index storage is reviewed through explicit append/query and source/native state observations. Automatic owner matching is not inferred; Ruby is discovery-only. All six reviewed rows stay partial for Hash-default, unresolved/nil, dynamic collection and integer-domain boundaries; no new ported transition applied."
+}

@@ -15,7 +15,7 @@ shards:
 
   logos:
     git: https://github.com/dsisnero/logos.git
-    version: 0.1.0+git.commit.705b2d2f38f97b0192280d85d2363d6c6a88c43d
+    version: 0.1.0+git.commit.42318eeb4a3c52da185ac5adbfb8a7ee1aa230cd
 
   msgpack:
     git: https://github.com/crystal-community/msgpack-crystal.git

@@ -1,0 +1,7 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/normalized_rules_spec.cr:44:14
+
+ 44 | (grammar.sym_to_rules = replacement).same?(replacement).should be_true
+               ^-----------
+Error: undefined method 'sym_to_rules=' for Lrama::Grammar

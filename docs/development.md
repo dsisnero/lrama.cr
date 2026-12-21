@@ -158,7 +158,8 @@ and `spec/`; API documentation uses `src/lrama.cr`. `make clean` removes
 
 ## Optional Logos lexer backends
 
-The Logos shard is locked to `705b2d2f38f97b0192280d85d2363d6c6a88c43d`, with
+The Logos shard tracks `main` and is locked to
+`42318eeb4a3c52da185ac5adbfb8a7ee1aa230cd`, with
 regex-automata 0.2.1 plus the allocation fix at
 `f9503880537e50b90b57148f15268c1f90faae39`, and regex-syntax 0.5.0.
 Shards resolves these dependencies under `lib/`; custom `CRYSTAL_PATH` entries

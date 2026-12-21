@@ -120,7 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
-.PHONY: spec-feature-flags spec-parameterized-registry spec-parameterized-contracts spec-auxiliary-code spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams porting-readiness porting-adoption porting-worklist inventory-legacy
+.PHONY: spec-normalized-rules spec-feature-flags spec-parameterized-registry spec-parameterized-contracts spec-auxiliary-code spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams porting-readiness porting-adoption porting-worklist inventory-legacy
+spec-normalized-rules:
+	bash spec/integration/normalized_rules.sh
+
 spec-feature-flags:
 	bash spec/integration/feature_flags.sh
 
@@ -426,6 +429,7 @@ help:
 	@echo "  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers"
 	@echo "  spec-bodies        - Compare protected action/prologue/EOF captures and generated programs"
 	@echo "  inventory          - Audit SQLite, source pin and reference paths"
+	@echo "  spec-normalized-rules - Compare rule/index identity, lifecycle, states and execution"
 	@echo "  spec-feature-flags - Compare bare flags, directives, CLI and location execution"
 	@echo "  spec-parameterized-registry - Compare registry lifecycle, lowering and execution"
 	@echo "  spec-parameterized-contracts - Compare rule constructors, lowering and execution"

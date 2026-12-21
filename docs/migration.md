@@ -233,3 +233,17 @@ Location inference retains an explicit true flag or detects actual normalized
 rule action references, excluding protected strings/comments and initial-action
 code. Ruby's arbitrary truthy values are outside the native Bool contract.
 See [the completed phase and evidence](../plans/parity/grammar-feature-flags.md).
+
+## Normalized rules and lookup storage
+
+`Grammar#rules=` and `#sym_to_rules=` now retain supplied typed collections and
+shared rule/bucket identities. Each store is independent. Assigning or clearing
+one does not rebuild the other; use an explicitly fresh index followed by
+`fill_sym_to_rules` when a rebuild is intended. Filling appends without clearing
+and returns the current rules array. Keep valid rule IDs and the initial accept
+rule when generating states or output. Already-built states are not invalidated.
+
+Optional native lookup ignores Hash defaults and fill skips unresolved LHS values;
+Ruby honors defaults and raises for an unresolved LHS. Those existing limits,
+typed collections, Int32 numbers and repeated-preparation boundaries remain
+partial. See [the scoped evidence](../plans/parity/normalized-rule-projections.md).

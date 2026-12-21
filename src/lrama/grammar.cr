@@ -45,7 +45,7 @@ module Lrama
     getter symbols_resolver : Grammar::Symbols::Resolver
     getter parameterized_resolver : Grammar::Parameterized::Resolver
     getter rule_builders : Array(Grammar::RuleBuilder)
-    getter rules : Array(Grammar::Rule)
+    property rules : Array(Grammar::Rule)
     property after_shift : Lexer::Token::Base?
     property before_reduce : Lexer::Token::Base?
     property after_reduce : Lexer::Token::Base?
@@ -54,7 +54,7 @@ module Lrama
     property lexer_spec : LexerSpec?
     getter aux : Grammar::Auxiliary
     property union : Grammar::Union?
-    getter sym_to_rules : Hash(Int32, Array(Grammar::Rule))
+    property sym_to_rules : Hash(Int32, Array(Grammar::Rule))
     getter rule_counter : Grammar::Counter
     getter midrule_action_counter : Grammar::Counter
     getter eof_symbol : Grammar::Symbol?
@@ -553,6 +553,7 @@ module Lrama
         @sym_to_rules[number] ||= [] of Rule
         @sym_to_rules[number] << rule
       end
+      @rules
     end
 
     def validate_no_precedence_for_nterm!

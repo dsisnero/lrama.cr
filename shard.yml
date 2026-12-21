@@ -11,6 +11,7 @@ targets:
 dependencies:
   logos:
     github: dsisnero/logos
+    branch: main
   codespan:
     github: dsisnero/codespan
     # Newer c5006bf requires undeclared uniwidth; retain the passing revision.

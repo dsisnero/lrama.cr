@@ -1,0 +1,20 @@
+[
+  {
+    "name": "copy",
+    "input": "4",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%token NUM\n%%\nstart: item { printf(\"value=%d\\n\", $1); };\nitem: NUM { $$ = $1 + 1; } | NUM NUM { $$ = $1 + 10; };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"4\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  *value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"copy\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%token NUM\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: item { puts \"value=#{$1}\"; };\nitem: NUM { $$ = $1.as(Int32) + 1; } | NUM NUM { $$ = $1.as(Int32) + 10; };\n"
+  },
+  {
+    "name": "index-only",
+    "input": "24",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%token NUM\n%%\nstart: item { printf(\"value=%d\\n\", $1); };\nitem: NUM { $$ = $1 + 1; } | NUM NUM { $$ = $1 + 10; };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"24\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  *value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"index-only\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%token NUM\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: item { puts \"value=#{$1}\"; };\nitem: NUM { $$ = $1.as(Int32) + 1; } | NUM NUM { $$ = $1.as(Int32) + 10; };\n"
+  },
+  {
+    "name": "replace-action",
+    "input": "4",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%token NUM\n%%\nstart: item { printf(\"value=%d\\n\", $1); };\nitem: NUM { $$ = $1 + 1; } | NUM NUM { $$ = $1 + 10; };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"4\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  *value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"replace-action\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%token NUM\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: item { puts \"value=#{$1}\"; };\nitem: NUM { $$ = $1.as(Int32) + 1; } | NUM NUM { $$ = $1.as(Int32) + 10; };\n"
+  }
+]

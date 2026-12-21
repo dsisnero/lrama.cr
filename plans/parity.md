@@ -2,13 +2,11 @@
 
 ## Where we are
 
-- **Current focus:** [Feature-flag views](parity/grammar-feature-flags.md), complete:
-  bare Boolean readers, directive/inference state and CLI/generated consumers.
+- **Current focus:** [Normalized-rule projections](parity/normalized-rule-projections.md), complete:
+  replacement identity, independent lookup storage, state/execution and Logos main qualification.
 - **Next up — feature-sized phases:**
-  1. [Normalized-rule projections](parity/normalized-rule-projections.md), queued:
-     Red replacement `rules` array / `sym_to_rules` hash identity, then canonical
-     edits, independent index/query lifecycle and generated state/execution checks.
-  2. Complete that phase's gates, scoped parity and concrete next steps; commit/sync.
+  1. [Rule-builder registry](parity/rule-builder-registry.md), queued: Red replacement
+     array identity, then pre-prepare edits, lowering, LALR/IELR and execution checks.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
@@ -17,7 +15,7 @@
     full reviewed imports, evidence completion, fresh-clone bootstrap and rejection
     matrix pass; SQLite is canonical.
     Alys fork and regex-automata allocation fix
-    remain installed. Codespan stays pinned around undeclared `uniwidth`.
+    remain installed. Logos main is locked to `42318ee`; Codespan retains its passing pin.
   - Grammar frontend: Reference source is unchanged; four rows retain ported
     evidence. Precedence and Id/Type contracts have current oracle evidence;
     action binding returns Node::RuleRhs::Action and raw Rule lowering uses Ids.
@@ -55,17 +53,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 233 `ported`, 290 `partial`, 13 `intentional_divergence`,
-    1,446 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 233 `ported`, 295 `partial`, 13 `intentional_divergence`,
+    1,441 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `6af732b` registry edits; `f1e2316` parameter contracts; `8e44ca5` aux.
+- **Last checkpoints:** `be735e7` feature flags; `6af732b` registry edits; `f1e2316` parameter contracts.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-20):** `make lint` (200 files), `make test` (1,396 examples),
+- **Gates (2026-12-20):** `make lint` (201 files), `make test` (1,402 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -98,6 +96,7 @@
   `make spec-rule-values`: 41 full paired observations; native hashing/Item/default
   arrays asserted separately; 24 focused source grammar/trace examples.
   `make spec-feature-flags`: 27 paired / nine CLI observations per frontend; twelve native / three C parses.
+  `make spec-normalized-rules`: 16 paired rule/index/state observations; twelve native / three C parses.
   `make spec-directives`: 426 paired observations, eight native `%lexer` cases and generated execution.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
   bounds seven malformed comments and executes generated commented-LHS programs.

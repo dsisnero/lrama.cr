@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "source_root": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/lrama",
+  "target_root": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr",
+  "inventory": {
+    "format": "sqlite",
+    "path": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/plans/project"
+  },
+  "workflow": {
+    "policies": [
+      {
+        "digest_version": 1,
+        "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#fill_sym_to_rules",
+        "version": "typed-current-normalized-rules-v1",
+        "source_paths": [
+          "lib/lrama/grammar.rb",
+          "lib/lrama/grammar/rule.rb"
+        ],
+        "targets": [
+          {
+            "role": "implementation",
+            "scheme": "path",
+            "locator": "src/lrama/grammar.cr",
+            "root": "target",
+            "path": "src/lrama/grammar.cr"
+          }
+        ],
+        "requirements": [
+          {
+            "criterion": "reviewed_mapping",
+            "check_id": "normalized-source",
+            "selection": {
+              "id": "normalized-source",
+              "granularity": "suite"
+            }
+          },
+          {
+            "criterion": "executed_test",
+            "check_id": "normalized-native",
+            "selection": {
+              "id": "normalized-native",
+              "granularity": "suite"
+            },
+            "link": {
+              "role": "test",
+              "scheme": "path",
+              "locator": "scripts/audit/normalized_rules.cr",
+              "root": "target",
+              "path": "scripts/audit/normalized_rules.cr"
+            }
+          },
+          {
+            "criterion": "executed_test",
+            "check_id": "normalized-logos",
+            "selection": {
+              "id": "normalized-logos",
+              "granularity": "suite"
+            },
+            "link": {
+              "role": "test",
+              "scheme": "path",
+              "locator": "scripts/audit/normalized_rules.cr",
+              "root": "target",
+              "path": "scripts/audit/normalized_rules.cr"
+            }
+          }
+        ]
+      }
+    ],
+    "verification": {
+      "profile": {
+        "digest_version": 1,
+        "id": "lrama-normalized-rules",
+        "version": "2",
+        "inputs": [
+          {
+            "root": "source",
+            "role": "source",
+            "path": "lib"
+          },
+          {
+            "root": "target",
+            "role": "target",
+            "path": "src"
+          },
+          {
+            "root": "target",
+            "role": "target",
+            "path": "lib/codespan/src"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "scripts/audit/normalized_rules.rb"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "scripts/audit/normalized_rules.cr"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "spec/fixtures/normalized_rules"
+          },
+          {
+            "root": "target",
+            "role": "configuration",
+            "path": "plans/normalized-workflow.json"
+          },
+          {
+            "root": "target",
+            "role": "configuration",
+            "path": "shard.lock"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "spec/normalized_rules_spec.cr"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "spec/integration/normalized_rules.sh"
+          },
+          {
+            "root": "source",
+            "role": "source",
+            "path": "template"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "scripts/audit/normalized_execution.cr"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "scripts/audit/normalized_execution.rb"
+          },
+          {
+            "root": "target",
+            "role": "configuration",
+            "path": "Makefile"
+          },
+          {
+            "root": "target",
+            "role": "target",
+            "path": "lib/logos/src"
+          },
+          {
+            "root": "target",
+            "role": "target",
+            "path": "lib/regex-automata/src"
+          },
+          {
+            "root": "target",
+            "role": "target",
+            "path": "lib/regex-syntax/src"
+          },
+          {
+            "root": "target",
+            "role": "configuration",
+            "path": "shard.yml"
+          },
+          {
+            "root": "target",
+            "role": "configuration",
+            "path": "shard.override.yml"
+          },
+          {
+            "root": "target",
+            "role": "configuration",
+            "path": "scripts/porting_workflow.rb"
+          }
+        ],
+        "checks": [
+          {
+            "id": "normalized-source",
+            "tool": {
+              "executable": "/opt/homebrew/Cellar/ruby/4.0.10/bin/ruby",
+              "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin27]\n"
+            },
+            "argv": [
+              {
+                "value": "scripts/audit/normalized_rules.rb",
+                "root": "target"
+              },
+              {
+                "value": ".",
+                "root": "source"
+              },
+              {
+                "value": "--receipt"
+              }
+            ],
+            "selections": [
+              {
+                "id": "normalized-source",
+                "granularity": "suite"
+              }
+            ],
+            "environment": {
+              "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+              "LANG": "en_US.UTF-8",
+              "LC_ALL": "en_US.UTF-8",
+              "CRYSTAL_CACHE_DIR": "/private/tmp/lrama-porting-501-8f7d6a35ea61ae96/cache"
+            },
+            "working_root": "target",
+            "working_path": ".",
+            "timeout_nanoseconds": 180000000000,
+            "output_limit": 65536,
+            "collection_protocol": 1
+          },
+          {
+            "id": "normalized-native",
+            "tool": {
+              "executable": "/opt/homebrew/Cellar/crystal/1.22.3/bin/crystal",
+              "version": "Crystal 1.22.3 (2026-11-13)\n\nLLVM: 23.1.8\nDefault target: aarch64-apple-darwin27.3.0\n"
+            },
+            "argv": [
+              {
+                "value": "run"
+              },
+              {
+                "value": "scripts/audit/normalized_rules.cr",
+                "root": "target"
+              },
+              {
+                "value": "--"
+              },
+              {
+                "value": "--receipt"
+              }
+            ],
+            "selections": [
+              {
+                "id": "normalized-native",
+                "granularity": "suite"
+              }
+            ],
+            "environment": {
+              "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+              "LANG": "en_US.UTF-8",
+              "LC_ALL": "en_US.UTF-8",
+              "CRYSTAL_CACHE_DIR": "/private/tmp/lrama-porting-501-8f7d6a35ea61ae96/cache",
+              "TMPDIR": "/private/tmp/lrama-porting-501-8f7d6a35ea61ae96/cache"
+            },
+            "working_root": "target",
+            "working_path": ".",
+            "timeout_nanoseconds": 300000000000,
+            "output_limit": 65536,
+            "collection_protocol": 1
+          },
+          {
+            "id": "normalized-logos",
+            "tool": {
+              "executable": "/opt/homebrew/Cellar/crystal/1.22.3/bin/crystal",
+              "version": "Crystal 1.22.3 (2026-11-13)\n\nLLVM: 23.1.8\nDefault target: aarch64-apple-darwin27.3.0\n"
+            },
+            "argv": [
+              {
+                "value": "run"
+              },
+              {
+                "value": "-Duse_logos_lexer"
+              },
+              {
+                "value": "scripts/audit/normalized_rules.cr",
+                "root": "target"
+              },
+              {
+                "value": "--"
+              },
+              {
+                "value": "--receipt"
+              }
+            ],
+            "selections": [
+              {
+                "id": "normalized-logos",
+                "granularity": "suite"
+              }
+            ],
+            "environment": {
+              "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+              "LANG": "en_US.UTF-8",
+              "LC_ALL": "en_US.UTF-8",
+              "CRYSTAL_CACHE_DIR": "/private/tmp/lrama-porting-501-8f7d6a35ea61ae96/cache",
+              "TMPDIR": "/private/tmp/lrama-porting-501-8f7d6a35ea61ae96/cache"
+            },
+            "working_root": "target",
+            "working_path": ".",
+            "timeout_nanoseconds": 300000000000,
+            "output_limit": 65536,
+            "collection_protocol": 1
+          }
+        ]
+      },
+      "receipts": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/plans/receipts-local",
+      "work_directory": "/private/tmp/lrama-porting-501-8f7d6a35ea61ae96"
+    }
+  }
+}

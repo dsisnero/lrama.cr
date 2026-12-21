@@ -242,6 +242,17 @@ rule reference domains remain partial. Shared gates, 241 source examples and the
 192-parse runtime replay pass. Makefile now honors explicit cache overrides.
 Next is normalized-rule replacement and independent index/query lifecycle.
 
+## Phase 14 — Normalized rules and lookup-index replacement (complete)
+
+[Identity, query, state and execution evidence](normalized-rule-projections.md).
+Typed rules/index setters retain canonical supplied collections independently;
+explicit fill appends and now returns the current rules array. Three recorded
+Reds lead to four passing contract specs plus two native boundary specs. Sixteen
+complete paired observations include six LALR/IELR graphs; generated programs
+exercise copied stores, index-only selection and cloned actions with fresh fill.
+Six ledger rows remain partial for explicit Hash/unresolved/dynamic domains.
+Next is the pre-prepare rule-builder registry and its replacement-array Red.
+
 ## Checkpoint history
 
 Historical implementation checkpoints, retained from the live plan; current focus

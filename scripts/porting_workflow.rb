@@ -41,6 +41,9 @@ module PortingWorkflow
       raise "Unable to identify #{path}" unless status.success?
       tool.merge!('executable' => File.realpath(path), 'version' => version)
       check.fetch('environment')['CRYSTAL_CACHE_DIR'] = File.join(stage, 'cache')
+      if check.fetch('environment')['TMPDIR'] == '@cache'
+        check.fetch('environment')['TMPDIR'] = File.join(stage, 'cache')
+      end
     end
     workflow.delete('planning') if workflow['planning'] == {}
     configuration['workflow'] = workflow

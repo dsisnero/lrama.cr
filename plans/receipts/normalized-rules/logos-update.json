@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/dsisnero/logos",
+  "branch": "main",
+  "previous_revision": "705b2d2f38f97b0192280d85d2363d6c6a88c43d",
+  "revision": "42318eeb4a3c52da185ac5adbfb8a7ee1aa230cd",
+  "verified_remote_commit": "https://github.com/dsisnero/logos/commit/42318eeb4a3c52da185ac5adbfb8a7ee1aa230cd",
+  "command": "GIT_CONFIG_GLOBAL=/dev/null shards update logos",
+  "only_logos_lock_entry_changed": true,
+  "override_preserved": "regex-automata f9503880537e50b90b57148f15268c1f90faae39"
+}

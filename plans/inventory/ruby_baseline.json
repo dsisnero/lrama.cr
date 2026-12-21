@@ -3899,10 +3899,51 @@
         "name": "Lrama::Grammar#fill_sym_to_rules"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::fill_sym_to_rules; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::fill_sym_to_rules; original notes: auto-generated Normalized-rule phase: typed replacement rules/sym_to_rules stores preserve supplied array/hash and shared rule/bucket identities independently. Explicit fill appends without clearing and returns the current rules array. Sixteen complete direct/query/metadata/LALR/IELR graph observations per frontend and separate native/source C execution cover copied stores, index selection and cloned-action edits with explicit refill. Native optional queries ignore Hash defaults; fill skips unresolved LHS where source raises. Dynamic/nil/uninitialized/Int32/custom Hash domains and invalidation/repeated-prepare behavior remain partial; no new ported completion is claimed. See plans/parity/normalized-rule-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/normalized_rules_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/normalized_rules.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/normalized-rule-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#fill_symbols",
@@ -3923,10 +3964,51 @@
         "name": "Lrama::Grammar#find_rules_by_symbol"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::find_rules_by_symbol; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::find_rules_by_symbol; original notes: auto-generated Normalized-rule phase: typed replacement rules/sym_to_rules stores preserve supplied array/hash and shared rule/bucket identities independently. Explicit fill appends without clearing and returns the current rules array. Sixteen complete direct/query/metadata/LALR/IELR graph observations per frontend and separate native/source C execution cover copied stores, index selection and cloned-action edits with explicit refill. Native optional queries ignore Hash defaults; fill skips unresolved LHS where source raises. Dynamic/nil/uninitialized/Int32/custom Hash domains and invalidation/repeated-prepare behavior remain partial; no new ported completion is claimed. See plans/parity/normalized-rule-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/normalized_rules_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/normalized_rules.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/normalized-rule-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#find_rules_by_symbol!",
@@ -3935,10 +4017,51 @@
         "name": "Lrama::Grammar#find_rules_by_symbol!"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::find_rules_by_symbol!; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::find_rules_by_symbol!; original notes: auto-generated Normalized-rule phase: typed replacement rules/sym_to_rules stores preserve supplied array/hash and shared rule/bucket identities independently. Explicit fill appends without clearing and returns the current rules array. Sixteen complete direct/query/metadata/LALR/IELR graph observations per frontend and separate native/source C execution cover copied stores, index selection and cloned-action edits with explicit refill. Native optional queries ignore Hash defaults; fill skips unresolved LHS where source raises. Dynamic/nil/uninitialized/Int32/custom Hash domains and invalidation/repeated-prepare behavior remain partial; no new ported completion is claimed. See plans/parity/normalized-rule-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/normalized_rules_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/normalized_rules.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/normalized-rule-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#ielr_defined?",
@@ -4306,10 +4429,51 @@
         "name": "Lrama::Grammar#select_rules_by_s_value"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::select_rules_by_s_value; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::select_rules_by_s_value; original notes: auto-generated Normalized-rule phase: typed replacement rules/sym_to_rules stores preserve supplied array/hash and shared rule/bucket identities independently. Explicit fill appends without clearing and returns the current rules array. Sixteen complete direct/query/metadata/LALR/IELR graph observations per frontend and separate native/source C execution cover copied stores, index selection and cloned-action edits with explicit refill. Native optional queries ignore Hash defaults; fill skips unresolved LHS where source raises. Dynamic/nil/uninitialized/Int32/custom Hash domains and invalidation/repeated-prepare behavior remain partial; no new ported completion is claimed. See plans/parity/normalized-rule-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/normalized_rules_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/normalized_rules.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/normalized-rule-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#set_lhs_and_rhs",
@@ -4562,10 +4726,51 @@
         "name": "Lrama::Grammar#unique_rule_s_values"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::unique_rule_s_values; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::unique_rule_s_values; original notes: auto-generated Normalized-rule phase: typed replacement rules/sym_to_rules stores preserve supplied array/hash and shared rule/bucket identities independently. Explicit fill appends without clearing and returns the current rules array. Sixteen complete direct/query/metadata/LALR/IELR graph observations per frontend and separate native/source C execution cover copied stores, index selection and cloned-action edits with explicit refill. Native optional queries ignore Hash defaults; fill skips unresolved LHS where source raises. Dynamic/nil/uninitialized/Int32/custom Hash domains and invalidation/repeated-prepare behavior remain partial; no new ported completion is claimed. See plans/parity/normalized-rule-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/normalized_rules_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/normalized_rules.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/normalized-rule-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#validate!",
@@ -4818,7 +5023,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md. Registry phase: canonical root/stored-resolver array, helper returns and prefix/alias rules match source in 21 complete scoped direct/lowering/cache observations per frontend. Six Red/Green specs cover storage and injected-cycle validation before expansion. Created-LHS IDs and lowered rules are not implicitly invalidated by later edits; programmatic replacement/injection/prepending execute in separate native/source C gates. Native typed/module/numeric/String/reflection and lifecycle/validation depth domains remain partial; see plans/parity/parameterized-registry-projections.md. Feature-flag phase: bare Bool locations/required/no_stdlib readers preserve stored state independently of native predicate overrides; source-compatible warning/library/template consumers use them. Twenty-seven complete paired Boolean/directive/reference-inference/library observations, nine exact CLI cases per frontend and separate generated location execution cover this scoped contract. Native Bool/typed token/Int32, dynamic Ruby truthiness, whole Grammar and C/Crystal output boundaries remain explicit; see plans/parity/grammar-feature-flags.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md. Registry phase: canonical root/stored-resolver array, helper returns and prefix/alias rules match source in 21 complete scoped direct/lowering/cache observations per frontend. Six Red/Green specs cover storage and injected-cycle validation before expansion. Created-LHS IDs and lowered rules are not implicitly invalidated by later edits; programmatic replacement/injection/prepending execute in separate native/source C gates. Native typed/module/numeric/String/reflection and lifecycle/validation depth domains remain partial; see plans/parity/parameterized-registry-projections.md. Feature-flag phase: bare Bool locations/required/no_stdlib readers preserve stored state independently of native predicate overrides; source-compatible warning/library/template consumers use them. Twenty-seven complete paired Boolean/directive/reference-inference/library observations, nine exact CLI cases per frontend and separate generated location execution cover this scoped contract. Native Bool/typed token/Int32, dynamic Ruby truthiness, whole Grammar and C/Crystal output boundaries remain explicit; see plans/parity/grammar-feature-flags.md. Normalized-rule phase: typed replacement rules/sym_to_rules stores preserve supplied array/hash and shared rule/bucket identities independently. Explicit fill appends without clearing and returns the current rules array. Sixteen complete direct/query/metadata/LALR/IELR graph observations per frontend and separate native/source C execution cover copied stores, index selection and cloned-action edits with explicit refill. Native optional queries ignore Hash defaults; fill skips unresolved LHS where source raises. Dynamic/nil/uninitialized/Int32/custom Hash domains and invalidation/repeated-prepare behavior remain partial; no new ported completion is claimed. See plans/parity/normalized-rule-projections.md."
       },
       "references": [
         {
@@ -5059,6 +5264,41 @@
         {
           "role": "documentation",
           "locator": "plans/parity/grammar-feature-flags.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/normalized_rules_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/normalized_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/normalized_rules.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/normalized-rule-projections.md",
           "scheme": "path"
         }
       ]

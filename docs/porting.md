@@ -192,3 +192,12 @@ The bare-reader/API phase also compares nine actual CLI results per frontend and
 executes source C/native generated location modes; those separate acceptance checks
 are excluded from receipt counts. Broader Grammar and dynamic Ruby domains remain
 partial. `CRYSTAL_CACHE_DIR` can now override Makefile's default for isolated gates.
+
+The [normalized-rule profile](../plans/normalized-workflow.json) records sixteen
+complete rule/index and LALR/IELR graph observations in source, default native
+and compiled Logos checks. The profile captures the updated Logos main pin and
+regex dependency sources. Its
+[archive](../plans/receipts/normalized-rules/README.md) also records Red/Green,
+source boundary probes and separate generated execution. Six reviewed ledger
+rows remain partial for documented collection, Hash-default and unresolved-value
+domains; verification evidence does not apply a new ported completion.

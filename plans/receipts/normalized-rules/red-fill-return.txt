@@ -1,0 +1,18 @@
+...F
+
+Failures:
+
+  1) Canonical normalized rule index replacement appends on explicit fill without clearing supplied buckets
+     Failure/Error: grammar.fill_sym_to_rules.same?(rules).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/normalized_rules_spec.cr:63
+
+Finished in 2.73 milliseconds
+4 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/normalized_rules_spec.cr:55 # Canonical normalized rule index replacement appends on explicit fill without clearing supplied buckets

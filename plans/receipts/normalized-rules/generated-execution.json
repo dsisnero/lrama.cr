@@ -1,0 +1,28 @@
+{
+  "command": "CRYSTAL_CACHE_DIR=.crystal-cache/flags-integration make spec-normalized-rules",
+  "status": "passed",
+  "source_c_programs": 3,
+  "native_programs": 4,
+  "native_parses": 12,
+  "stdout": {
+    "source": "copy\nvalue=5\nstatus=0\nindex-only\nvalue=12\nstatus=0\nreplace-action\nvalue=14\nstatus=0\n",
+    "default-default": "copy\nvalue=5\nstatus=0\nindex-only\nvalue=12\nstatus=0\nreplace-action\nvalue=14\nstatus=0\n",
+    "default-logos": "copy\nvalue=5\nstatus=0\nindex-only\nvalue=12\nstatus=0\nreplace-action\nvalue=14\nstatus=0\n",
+    "logos-default": "copy\nvalue=5\nstatus=0\nindex-only\nvalue=12\nstatus=0\nreplace-action\nvalue=14\nstatus=0\n",
+    "logos-logos": "copy\nvalue=5\nstatus=0\nindex-only\nvalue=12\nstatus=0\nreplace-action\nvalue=14\nstatus=0\n"
+  },
+  "source_boundaries": [
+    [
+      "default-hash",
+      [
+        3
+      ],
+      true
+    ],
+    [
+      "unresolved-lhs",
+      "NoMethodError",
+      true
+    ]
+  ]
+}
