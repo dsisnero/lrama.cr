@@ -291,6 +291,15 @@ error boundaries remain separate. Eight source C / thirty-two native parses cove
 empty/nonempty explicit, parameterized, inline and factory rules. Six reviewed rows
 remain partial. Next is source Integer-valued token construction and consumers.
 
+## Phase 19 — Integer-valued tokens and consumers (complete)
+
+[Integer storage, lexer decoding and numeric consumers](integer-token-values.md).
+Six Red stages lead to numeric/nil/wide construction, decoded lexemes, canonical
+numeric diagnostics and raw string alias kind. Fifty-nine full observations include
+ten state graphs; six CLI cases and four C / sixteen native parses cover codes and
+conflicts. Four full range/exception boundaries remain separate. Six rows stay
+partial; the full-port goal continues with strict declaration syntax errors.
+
 ## Checkpoint history
 
 Historical implementation checkpoints, retained from the live plan; current focus

@@ -35,7 +35,7 @@ if group == "common"
     lexer.status = :c_declaration
     lexer.end_symbol = "}"
     token = lexer.next_token || raise "Missing action"
-    site = token[1].location
+    site = token[1].location!
     lexer.status = :initial
     closing = lexer.next_token || raise "Missing delimiter"
     separator = lexer.next_token || raise "Missing separator"

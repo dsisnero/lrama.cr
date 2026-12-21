@@ -1,0 +1,22 @@
+[
+  {
+    "name": "decimal",
+    "grammar": "%expect 0\n%token NUM 300\n%left NUM\n%%\nstart: NUM;\n"
+  },
+  {
+    "name": "octal",
+    "grammar": "%expect 00\n%token NUM 0401\n%right NUM\n%%\nstart: NUM;\n"
+  },
+  {
+    "name": "alias",
+    "grammar": "%token NUM 0012 \"digit\"\n%%\nstart: \"digit\";\n"
+  },
+  {
+    "name": "conflict",
+    "grammar": "%expect 1\n%token NUM 300\n%%\nstart: expr;\nexpr: expr expr | NUM;\n"
+  },
+  {
+    "name": "parameterized",
+    "grammar": "%expect 000\n%token <value> NUM 0402\n%type <value> start\n%rule wrap(X) <value>: X { $$ = $1; };\n%%\nstart: wrap(NUM);\n"
+  }
+]

@@ -1,0 +1,18 @@
+.........F
+
+Failures:
+
+  1) Integer-valued grammar tokens preserves string identity on a numeric-coded alias during lowering
+     Failure/Error: grammar.rules.last._rhs.first.kind.should eq(:string)
+
+       Expected: :string
+            got: :ident
+
+     # spec/integer_tokens_spec.cr:84
+
+Finished in 3.19 milliseconds
+10 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/integer_tokens_spec.cr:80 # Integer-valued grammar tokens preserves string identity on a numeric-coded alias during lowering

@@ -19,7 +19,7 @@ module Lrama
                  else
                    raise "Unexpected symbol token: #{token.class}"
                  end
-          new(name: token.s_value, kind: kind)
+          new(name: token.text_value, kind: kind)
         end
 
         def ==(other : Id) : Bool

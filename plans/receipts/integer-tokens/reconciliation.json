@@ -1,0 +1,147 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/grammar.rb::type::Lrama::Grammar",
+      "source_name": "Lrama::Grammar",
+      "source_kind": "type",
+      "canonical": "grammar",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/lexer.rb::method::Lrama::Lexer#lex_token",
+      "source_name": "Lrama::Lexer#lex_token",
+      "source_kind": "method",
+      "canonical": "lexer_lex_token",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/lexer.rb::method::Lrama::Lexer#next_token",
+      "source_name": "Lrama::Lexer#next_token",
+      "source_kind": "method",
+      "canonical": "lexer_next_token",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::method::Lrama::Lexer::Token::Base#initialize",
+      "source_name": "Lrama::Lexer::Token::Base#initialize",
+      "source_kind": "method",
+      "canonical": "base_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/int.rb::type::Lrama::Lexer::Token::Int",
+      "source_name": "Lrama::Lexer::Token::Int",
+      "source_kind": "type",
+      "canonical": "int",
+      "target_id": "src/lrama/lexer/token/int.cr::type::Lrama.Lexer.Token.Int",
+      "target_name": "Lrama.Lexer.Token.Int",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "token",
+      "target_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/parser.rb::method::Lrama::Parser#on_error",
+      "source_name": "Lrama::Parser#on_error",
+      "source_kind": "method",
+      "canonical": "parser_on_error",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.parse_expect",
+      "name": "parse_expect",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.parse_expect",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.syntax_error",
+      "name": "syntax_error",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.syntax_error",
+      "signature": "(Lexer::TokenValue? token)"
+    },
+    {
+      "id": "src/lrama/grammar_parser.cr::method::Lrama.GrammarParser.symbol_token_from",
+      "name": "symbol_token_from",
+      "kind": "method",
+      "file": "src/lrama/grammar_parser.cr",
+      "qualified_name": "Lrama.GrammarParser.symbol_token_from",
+      "signature": "(Lexer::TokenValue token)"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.initialize",
+      "signature": "(String @s_value, Location? @location, String? @alias_name)"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.text_value",
+      "name": "text_value",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.text_value",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/lrama/lexer/token/int.cr::method::Lrama.Lexer.Token.Int.initialize#decl:v1:403a169a1e997f0c9cd1b0ceb3336eae5f5da1ff18efea0680f75afd6e586bdc",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/int.cr",
+      "qualified_name": "Lrama.Lexer.Token.Int.initialize",
+      "signature": "(::Int | BigInt s_value, Location? location, String? alias_name)"
+    },
+    {
+      "id": "src/lrama/lexer/token/int.cr::method::Lrama.Lexer.Token.Int.initialize#decl:v1:390d79326977e40026c9ae5b647e68a7b1b280b39a2ed20fa501c243c659e8e7",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/int.cr",
+      "qualified_name": "Lrama.Lexer.Token.Int.initialize",
+      "signature": "(String s_value, Location location, String? alias_name)"
+    },
+    {
+      "id": "src/lrama/lexer/token/int.cr::method::Lrama.Lexer.Token.Int.s_value",
+      "name": "s_value",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/int.cr",
+      "qualified_name": "Lrama.Lexer.Token.Int.s_value",
+      "signature": "() -> String | Int32 | BigInt"
+    },
+    {
+      "id": "src/lrama/lexer/token/int.cr::method::Lrama.Lexer.Token.Int.value",
+      "name": "value",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/int.cr",
+      "qualified_name": "Lrama.Lexer.Token.Int.value",
+      "signature": "() -> Int32"
+    },
+    {
+      "id": "src/lrama/lexer/token/int.cr::method::Lrama.Lexer.Token.Int.from_lexeme",
+      "name": "from_lexeme",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/int.cr",
+      "qualified_name": "Lrama.Lexer.Token.Int.from_lexeme",
+      "signature": "(String text, Location location) -> self"
+    }
+  ],
+  "manual_review": "Ruby Int inherits Base initialization; numeric overloads and decoder match reviewed source semantics. Native from_lexeme/text_value/value are adapters/extensions, not invented source callable IDs. Source lex_token/next_token and on_error behavior is reviewed through complete observations. Source-only Ruby owner limitations remain explicit. Six reviewed rows remain partial for documented input/range/exception/compatibility boundaries; no automatic full-class equivalence or ported transition applied."
+}

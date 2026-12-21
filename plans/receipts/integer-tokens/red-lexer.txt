@@ -1,0 +1,18 @@
+...F
+
+Failures:
+
+  1) Integer-valued grammar tokens decodes decimal and octal lexer text into integer source values
+     Failure/Error: octal.s_value.should eq(8)
+
+       Expected: 8
+            got: "010"
+
+     # spec/integer_tokens_spec.cr:35
+
+Finished in 1.27 milliseconds
+4 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/integer_tokens_spec.cr:32 # Integer-valued grammar tokens decodes decimal and octal lexer text into integer source values

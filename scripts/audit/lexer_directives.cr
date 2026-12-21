@@ -13,8 +13,8 @@ fixture[ARGV.includes?("--native") ? "native" : "shared"].as_a.each do |entry|
   begin
     while token = lexer.next_token
       value = token[1]
-      payload = value.is_a?(Lrama::Lexer::Token::Int) ? value.value : value.s_value
-      tokens << JSON.parse([token[0].to_s, payload, directive_site(value.location)].to_json)
+      payload = value.s_value
+      tokens << JSON.parse([token[0].to_s, payload, directive_site(value.location!)].to_json)
     end
   rescue error : Exception
     message = error.message

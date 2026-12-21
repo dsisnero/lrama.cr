@@ -1,0 +1,32 @@
+[
+  {
+    "name": "decimal",
+    "source": "%expect 00\n%token NUM 300\n%%\nstart: NUM;\n",
+    "status": 0
+  },
+  {
+    "name": "octal",
+    "source": "%expect 00\n%token NUM 0401\n%%\nstart: NUM;\n",
+    "status": 0
+  },
+  {
+    "name": "alias",
+    "source": "%expect 00\n%token NUM 0012 \"digit\"\n%%\nstart: \"digit\";\n",
+    "status": 0
+  },
+  {
+    "name": "misplaced",
+    "source": "010\n%%\nstart:;\n",
+    "status": 1
+  },
+  {
+    "name": "expect-argument",
+    "source": "%expect NUM\n%%\nstart:;\n",
+    "status": 1
+  },
+  {
+    "name": "token-argument",
+    "source": "%token 010\n%%\nstart:;\n",
+    "status": 1
+  }
+]

@@ -1,0 +1,46 @@
+.......FF
+
+Failures:
+
+  1) Integer-valued grammar tokens reports the decoded value and original span for a misplaced integer
+     Failure/Error: expect_raises(ParseError, "numeric.y:1:0: parse error on value 8 (INTEGER)\n   1 | 010\n     | ^~~\n") { parser.parse }
+
+       Expected ParseError but nothing was raised
+
+     # spec/integer_tokens_spec.cr:71
+
+  2) Integer-valued grammar tokens retains the source diagnostic for a non-integer expect argument
+     Failure/Error: expect_raises(ParseError, "numeric.y:1:8: parse error on value 'NUM' (IDENTIFIER)\n   1 | %expect NUM\n     |         ^~~\n") { parser.parse }
+
+       Expected ParseError with message containing: "numeric.y:1:8: parse error on value 'NUM' (IDENTIFIER)\n   1 | %expect NUM\n     |         ^~~\n"
+            got ParseError with message: "Expected INTEGER, got IDENTIFIER"
+       Backtrace:
+         # src/lrama/grammar_parser.cr:356:7 in 'expect_token'
+         # src/lrama/grammar_parser.cr:320:15 in 'parse_expect'
+         # src/lrama/grammar_parser.cr:214:9 in 'handle_declaration_without_param'
+         # src/lrama/grammar_parser.cr:124:17 in 'handle_declaration_token'
+         # src/lrama/grammar_parser.cr:73:17 in 'handle_token'
+         # src/lrama/grammar_parser.cr:59:9 in 'parse'
+         # spec/integer_tokens_spec.cr:77:133 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         # /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+     # spec/integer_tokens_spec.cr:77
+
+Finished in 101.2 milliseconds
+9 examples, 2 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/integer_tokens_spec.cr:68 # Integer-valued grammar tokens reports the decoded value and original span for a misplaced integer
+crystal spec spec/integer_tokens_spec.cr:74 # Integer-valued grammar tokens retains the source diagnostic for a non-integer expect argument

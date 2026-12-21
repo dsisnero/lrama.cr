@@ -1,0 +1,10 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/integer_tokens_spec.cr:7:42
+
+ 7 | token = Lrama::Lexer::Token::Int.new(7, site)
+                                          ^
+Error: expected argument #1 to 'Lrama::Lexer::Token::Int.new' to be String, not Int32
+
+Overloads are:
+ - Lrama::Lexer::Token::Int.new(s_value : String, location : Location, alias_name : String | ::Nil = nil)

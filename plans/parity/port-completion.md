@@ -1,0 +1,51 @@
+# Complete-port goal (active)
+
+Objective requested by the user: complete lrama.cr against the pinned source,
+with code gates and commit/sync after each coherent phase. The reference remains
+ruby/lrama `v0.8.0-193-g6e5d75d9` (`6e5d75d9679195e0973e87b7d0736da0dfb6549c`).
+Progress stays in the canonical SQLite ledger and exported inventory; missing
+means unreviewed, and counts are not completion percentages.
+
+## Exit criteria
+
+- Implement the intended public grammar/frontend/state/report/CLI/runtime capability
+  against source-derived tests, with exact complete observable payloads. Do not
+  call the port complete because native regression tests or discovery pass.
+- Review remaining in-scope missing/partial behavior by feature area. Resolve valid
+  supported-input gaps; document deliberate Crystal/backend boundaries with rationale
+  and evidence. Namespace/doc/example inventory occurrences need accurate reviewed
+  mappings, not manufactured behavioral Reds or blanket status changes.
+- Keep new ported claims backed by real Porting verification/completion, and retain
+  source-only Ruby discovery limits separately from runtime observations. Source
+  provider warnings do not substitute for direct upstream test execution.
+- Run the full unchanged upstream suite and the native suites, both frontend and
+  generated lexer modes, CLI/report diagnostics, generated execution and state
+  regressions. Qualify installation/build from a fresh checkout and update public
+  status/documentation to the capability actually delivered.
+- No unexplained in-scope API/behavior gap may be hidden behind a broad typed-domain
+  note. Existing C-to-Crystal generated language choices remain explicit and require
+  equivalent observable execution, not false generated-text equivalence.
+
+## Ordered capability work
+
+1. [Integer-token values](integer-token-values.md), active: canonical integer storage,
+   lexer decoding, numeric declarations/diagnostics and generated execution.
+2. [Declaration syntax errors](declaration-syntax-errors.md), queued: strict shared
+   declaration intake, expected arguments and EOF diagnostics, then nested consumers.
+3. Raw token metadata/reference marking: start with source Base#referred on a fresh
+   token (nil), then mutation and derived/midrule reference marking. Preserve native
+   Boolean convenience readers without replacing the source's observable value.
+4. Remaining public rule projections: begin with source Rule#translated_code and its
+   source Code::RuleAction counterpart; reconcile diagram/action query capability,
+   tags, source sites and generated execution together.
+5. State/report/counterexample and command/options closeout: use the reviewed ledger
+   to reconcile outstanding callable surfaces with complete source graphs, reports,
+   CLI outcomes and runtime traces. Existing completed phase evidence stays intact.
+6. Full acceptance and ledger closeout: account for residual inventory occurrences,
+   qualify clean installation, update public docs and record the exact final scope.
+
+At activation each phase gets its concrete failing contract and observable exit
+checks before behavior changes. The source resolver selection re-audit remains
+behind current frontend priorities; unresolved resolver behavior must be resolved
+or explicitly reviewed before overall goal completion. Do not stop after a helper
+fix: finish the active capability, gates, parity, next steps and commit/sync.

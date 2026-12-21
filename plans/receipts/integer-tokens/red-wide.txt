@@ -1,0 +1,11 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/integer_tokens_spec.cr:25:42
+
+ 25 | token = Lrama::Lexer::Token::Int.new(integer)
+                                           ^------
+Error: expected argument #1 to 'Lrama::Lexer::Token::Int.new' to be Int32, not BigInt
+
+Overloads are:
+ - Lrama::Lexer::Token::Int.new(s_value : Int32, location : Location | ::Nil = nil, alias_name : String | ::Nil = nil)
+ - Lrama::Lexer::Token::Int.new(s_value : String, location : Location, alias_name : String | ::Nil = nil)

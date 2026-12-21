@@ -1,0 +1,41 @@
+{
+  "command": "CRYSTAL_CACHE_DIR=.crystal-cache/flags-integration make spec-integer-tokens",
+  "status": "passed",
+  "source_c_programs": 4,
+  "source_c_parses": 4,
+  "native_programs": 4,
+  "native_parses": 16,
+  "stdout": {
+    "source": "decimal\nvalue=14\nstatus=0\noctal\nvalue=14\nstatus=0\nalias\nvalue=14\nstatus=0\nconflict\nvalue=5\nstatus=0\n",
+    "default-default": "decimal\nvalue=14\nstatus=0\noctal\nvalue=14\nstatus=0\nalias\nvalue=14\nstatus=0\nconflict\nvalue=5\nstatus=0\n",
+    "default-logos": "decimal\nvalue=14\nstatus=0\noctal\nvalue=14\nstatus=0\nalias\nvalue=14\nstatus=0\nconflict\nvalue=5\nstatus=0\n",
+    "logos-default": "decimal\nvalue=14\nstatus=0\noctal\nvalue=14\nstatus=0\nalias\nvalue=14\nstatus=0\nconflict\nvalue=5\nstatus=0\n",
+    "logos-logos": "decimal\nvalue=14\nstatus=0\noctal\nvalue=14\nstatus=0\nalias\nvalue=14\nstatus=0\nconflict\nvalue=5\nstatus=0\n"
+  },
+  "cli_cases_per_frontend": 6,
+  "cli_jsonl": {
+    "source": "[\"decimal\",0,\"\",\"\",true,true]\n[\"octal\",0,\"\",\"\",true,true]\n[\"alias\",0,\"\",\"\",true,true]\n[\"misplaced\",1,\"\",\"temp/integer-tokens/cli/misplaced.y:1:0: parse error on value 8 (INTEGER)\\n   1 | 010\\n     | ^~~\\n\",false,false]\n[\"expect-argument\",1,\"\",\"temp/integer-tokens/cli/expect-argument.y:1:8: parse error on value 'NUM' (IDENTIFIER)\\n   1 | %expect NUM\\n     |         ^~~\\n\",false,false]\n[\"token-argument\",1,\"\",\"temp/integer-tokens/cli/token-argument.y:1:7: parse error on value 8 (INTEGER)\\n   1 | %token 010\\n     |        ^~~\\n\",false,false]\n",
+    "default": "[\"decimal\",0,\"\",\"\",true,true]\n[\"octal\",0,\"\",\"\",true,true]\n[\"alias\",0,\"\",\"\",true,true]\n[\"misplaced\",1,\"\",\"temp/integer-tokens/cli/misplaced.y:1:0: parse error on value 8 (INTEGER)\\n   1 | 010\\n     | ^~~\\n\",false,false]\n[\"expect-argument\",1,\"\",\"temp/integer-tokens/cli/expect-argument.y:1:8: parse error on value 'NUM' (IDENTIFIER)\\n   1 | %expect NUM\\n     |         ^~~\\n\",false,false]\n[\"token-argument\",1,\"\",\"temp/integer-tokens/cli/token-argument.y:1:7: parse error on value 8 (INTEGER)\\n   1 | %token 010\\n     |        ^~~\\n\",false,false]\n",
+    "logos": "[\"decimal\",0,\"\",\"\",true,true]\n[\"octal\",0,\"\",\"\",true,true]\n[\"alias\",0,\"\",\"\",true,true]\n[\"misplaced\",1,\"\",\"temp/integer-tokens/cli/misplaced.y:1:0: parse error on value 8 (INTEGER)\\n   1 | 010\\n     | ^~~\\n\",false,false]\n[\"expect-argument\",1,\"\",\"temp/integer-tokens/cli/expect-argument.y:1:8: parse error on value 'NUM' (IDENTIFIER)\\n   1 | %expect NUM\\n     |         ^~~\\n\",false,false]\n[\"token-argument\",1,\"\",\"temp/integer-tokens/cli/token-argument.y:1:7: parse error on value 8 (INTEGER)\\n   1 | %token 010\\n     |        ^~~\\n\",false,false]\n"
+  },
+  "boundary_checks": {
+    "source": {
+      "snapshots": 4,
+      "fixture": "spec/fixtures/integer_tokens/source-boundaries.jsonl",
+      "sha256": "f1381bb0d3d43296abfef5272056cd7e8e92e52818d898c08fbd0cfe79b44b90",
+      "status": "matched_complete_fixture"
+    },
+    "default": {
+      "snapshots": 4,
+      "fixture": "spec/fixtures/integer_tokens/native-boundaries.jsonl",
+      "sha256": "f1e20c1eefb540179a045a8a9068da8bb78b413045bd32cae416b3ac6dc216e6",
+      "status": "matched_complete_fixture"
+    },
+    "logos": {
+      "snapshots": 4,
+      "fixture": "spec/fixtures/integer_tokens/native-boundaries.jsonl",
+      "sha256": "f1e20c1eefb540179a045a8a9068da8bb78b413045bd32cae416b3ac6dc216e6",
+      "status": "matched_complete_fixture"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "logos_revision": "42318eeb4a3c52da185ac5adbfb8a7ee1aa230cd",
+  "gates": [
+    {
+      "command": "make lint",
+      "status": "passed",
+      "evidence": "206 inspected, 0 failures",
+      "log_sha256": "e562dac7e54dd9b2175e02c14af8bac090c762d6e1e7f31b4223f8c7422c93fd"
+    },
+    {
+      "command": "./bin/ameba integer collectors and affected audit helpers (six files)",
+      "status": "passed",
+      "evidence": "6 inspected, 0 failures",
+      "log_sha256": "d59760430dc29e2a07789b016463a49ee6332215291aba1a6679cd3e5e9b448e"
+    },
+    {
+      "command": "make test",
+      "status": "passed",
+      "evidence": "1437 examples, 0 failures, 0 errors, 0 pending",
+      "log_sha256": "44fe10d714053afdeee9cf598023b19e45ddc7dfa711c8bd31e5f5a571404c17"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "Generated lexer contracts pass for default and Logos backends.",
+      "log_sha256": "6c43330273abd369e00a7643cafa80e9901af5020f5fe2799ccdd21309773243"
+    },
+    {
+      "command": "make build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully: 1499 events; JSON, pprof, and folded stacks verified",
+      "log_sha256": "993ccba6eb4624f36d3bc67e3b2a30a45d2e4e7195da924fbb613b7ad00d299f"
+    },
+    {
+      "command": "make spec-integer-tokens",
+      "status": "passed",
+      "evidence": "59 complete integer storage/lexing/directive/state observations match both frontends; four full exception/range boundaries checked separately; sixteen native and four source C parses cover numeric token codes, aliases and conflict expectations.",
+      "log_sha256": "9a152da878863e8be2ebad24bfc923cc83bafcb5014029a0ac71084c196383ee"
+    },
+    {
+      "command": "make spec-runtime-execution",
+      "status": "passed",
+      "evidence": "15 runtime scenarios / 24 parses pass across eight programs; complete default, midrule/location and recovery hook traces match six source-generated C programs",
+      "log_sha256": "ebfda43d13a0a743b5b49a086d61fe73d30a8aa96e5d35f83020235aafe206a2"
+    },
+    {
+      "command": "lexical gate: spec-lexer-tokens spec-terminals spec-declarations targets",
+      "status": "passed",
+      "evidence": "Declaration stream, evaluation and syntax probes agree",
+      "log_sha256": "752bd1a73e7f787bb4773982757b835a3d507169a3df804245db025ab2cb1e0f"
+    },
+    {
+      "command": "make spec-quoting (rerun after located-helper correction)",
+      "status": "passed",
+      "evidence": "Source quote/comment references agree in both frontends; native interpolation/hash-comment cases and generated programs pass",
+      "log_sha256": "c05ebf25f7f19602121219bf8adb222fc6c56ee462bfa4dbaa9d52fac56cd3dd"
+    },
+    {
+      "command": "make spec-directives spec-trivia spec-diagnostics",
+      "status": "passed",
+      "evidence": "106 complete warning observations and 34 CLI workflows match Ruby in both frontends; four generated programs pass for empty and numeric input",
+      "log_sha256": "645c555eaf49414e99e6e281d39f56192857e9ab91b50581d72502893d343331"
+    },
+    {
+      "command": "source RSpec: lexer_spec.rb grammar_spec.rb parser_spec.rb",
+      "status": "passed",
+      "evidence": "281 examples, 0 failures",
+      "log_sha256": "203987556aae7b1afe73ff6a1e52fb791a8cf7c51c908eb69996d9a0105bb3eb"
+    },
+    {
+      "command": "make inventory porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows; source pin/digest, references and export match); typed reconcile/worklist passed at revision 171",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    }
+  ],
+  "inventory_baseline_warning": "declaration discovery is complete; 17 test-provider report(s) failed (unchanged baseline)",
+  "corrected_tooling": "Located optional-token access was made explicit in quoting/directive/trivia audit helpers; quoting was rerun without altering source payload expectations."
+}

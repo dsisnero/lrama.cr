@@ -11,7 +11,7 @@ module Lrama
         grammar.nodes.each do |node|
           next unless node.is_a?(Grammar::Node::TokenDecl)
           node.tokens.each do |token|
-            name = token.id.s_value
+            name = token.id.text_value
             if previous = declarations[name]?
               @logger.warn(diagnostic(token.location, "symbol #{name} redeclared") + "\n" +
                            diagnostic(previous.location, "previous declaration"))
@@ -31,7 +31,7 @@ module Lrama
       private def warn_alias(token : Grammar::Node::Token, aliases : Hash(String, String)) : Nil
         alias_name = token.alias_name
         return unless alias_name
-        name = token.id.s_value
+        name = token.id.text_value
         if previous_alias = aliases[name]?
           message = previous_alias == alias_name ? "symbol #{alias_name} used more than once as a literal string" : "symbol #{name} given more than one literal string"
           @logger.warn(diagnostic(token.location, message))

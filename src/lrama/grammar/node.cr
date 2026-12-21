@@ -29,7 +29,7 @@ module Lrama
           end
 
           def name : String
-            token.s_value
+            token.text_value
           end
         end
 

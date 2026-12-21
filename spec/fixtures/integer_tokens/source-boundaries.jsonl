@@ -1,0 +1,4 @@
+["lexer","-7",[],["Racc::ParseError","numeric.y:1:0: Unexpected token\n   1 | -7\n     | ^\n"]]
+["boundary",0,["ok",null,[["YYEOF",0],["YYerror",256],["YYUNDEF",2147483649],["NUM",2147483648]]]]
+["boundary",1,["ok",2147483648,[["YYEOF",0],["YYerror",256],["YYUNDEF",257]]]]
+["boundary",2,["ok",null,[["YYEOF",0],["YYerror",256],["YYUNDEF",2147483648],["NUM",2147483647]]]]

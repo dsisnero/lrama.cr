@@ -28,7 +28,7 @@ other = Lrama::Lexer::Location.new(file, 1, 0, 1, 1)
     token.referred = false
     before = {token.referred?, token.errors.dup}
     token.referred = true
-    observations << {"token", name, text, token.s_value, token.to_s, "#{token}", token.loc.same?(location), {token.line, token.column, token.first_line, token.first_column, token.last_line, token.last_column}, before, {token.referred?, token.errors}, token == same, token == Lrama::Lexer::Token::Ident.new(token.s_value, location), token == nil}.to_json
+    observations << {"token", name, text, token.s_value, token.to_s, "#{token}", token.loc.same?(location), {token.line, token.column, token.first_line, token.first_column, token.last_line, token.last_column}, before, {token.referred?, token.errors}, token == same, token == Lrama::Lexer::Token::Ident.new(token.text_value, location), token == nil}.to_json
   end
 end
 fixtures["tags"].as_a.each do |value|
@@ -87,7 +87,7 @@ metadata = Lrama::Lexer::Token::Base.new("name", location)
 boundaries << {"native-domain", raw_integer.s_value, raw_integer.to_s, metadata.referred?}.to_json
 if ARGV.includes?("--receipt")
   raise "Native token contracts changed" unless observations == File.read_lines("spec/fixtures/lexer_tokens/oracle.jsonl")
-  raise "Native token boundaries changed" unless boundaries == File.read_lines("spec/fixtures/lexer_tokens/native-boundaries.jsonl")
+  raise "Native token boundaries changed" unless boundaries == File.read_lines("spec/fixtures/lexer_tokens/native-integer-reader-boundaries.jsonl")
   count = observations.size + boundaries.size
   puts({version: 1, tests: [{id: "tokens-native", collected: count, executed: count, passed: count, skipped: 0}]}.to_json)
 elsif ARGV.includes?("--boundaries")

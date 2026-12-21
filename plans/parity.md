@@ -2,11 +2,13 @@
 
 ## Where we are
 
-- **Current focus:** [Locationless Empty tokens](parity/locationless-empty-tokens.md), complete:
-  constructor identity, nullable/FIRST lowering, state and empty/nonempty execution.
+- **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
+
+- **Current focus:** [Integer-token values](parity/integer-token-values.md), complete:
+  stored numeric values, lexer decoding, numeric directives and checked native boundaries.
 - **Next up — feature-sized phases:**
-  1. [Integer-token values](parity/integer-token-values.md), queued: Red located
-     integer s_value construction, then nil sites and numeric directive consumers.
+  1. [Declaration syntax errors](parity/declaration-syntax-errors.md), queued:
+     Red bare-identifier rejection, then expected arguments/EOF and nested consumers.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
@@ -53,17 +55,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 233 `ported`, 301 `partial`, 13 `intentional_divergence`,
-    1,435 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 233 `ported`, 302 `partial`, 13 `intentional_divergence`,
+    1,434 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `7b07030` synthetic tags; `ce51657` types; `7de63b4` builders.
+- **Last checkpoints:** `6c52aa9` Empty tokens; `7b07030` synthetic tags; `ce51657` types.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-21):** `make lint` (205 files), `make test` (1,426 examples),
+- **Gates (2026-12-21):** `make lint` (206 files), `make test` (1,437 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -100,12 +102,12 @@
   `spec-rule-builders`: 39 paired observations; sixteen native / four C parses.
   `spec-type-registry`: 39 shared observations / two formerly divergent snapshots; sixteen native / four C parses.
   `spec-synthetic-tags`: 41 full observations including eight graphs; sixteen native / four C parses.
-  `spec-empty-tokens`: 36 shared observations / two error boundaries; thirty-two native / eight C parses.
+  `spec-empty-tokens`: 36 shared / two boundaries; thirty-two native / eight C parses.
+  `spec-integer-tokens`: 59 shared / four boundaries, six CLI cases; sixteen native / four C parses.
   `make spec-directives`: 426 paired observations, eight native `%lexer` cases and generated execution.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
   bounds seven malformed comments and executes generated commented-LHS programs.
-  Normal specs require Python 3 for the subprocess timeout guard. Vendor Ruby
-  does not hang; its scan-or-error implementation is the native fix contract.
+  Normal specs require Python 3 for subprocess timeout guards.
   `make spec-bodies`: 38 paired captures, six native extensions and protected generated execution.
   `make spec-quoting`: 25 paired observations, twelve native selections and generated
   nested/escaped/Unicode execution with both lexer backends.

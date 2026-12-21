@@ -114,7 +114,8 @@ records have [documented boundaries](plans/parity/linked-diagrams.md).
 
 Programmatic token metadata may have a nil `location`/`loc`, including `Empty.new` and
 synthetic action-reference tags. Use `location!` when a real source occurrence is required.
-[Migration details](docs/migration.md#locationless-synthetic-tags).
+Integer token construction and lexing expose numeric `s_value` data; the native
+String/value adapter remains available. [Migration details](docs/migration.md#integer-valued-tokens).
 
 ## Documentation
 

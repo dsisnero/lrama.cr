@@ -1,0 +1,6 @@
+[
+  "010\n%%\nstart:;\n",
+  "%expect NUM\n%%\nstart:;\n",
+  "%token 010\n%%\nstart:;\n",
+  "%expect"
+]

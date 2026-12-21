@@ -40,7 +40,7 @@ describe Lrama::Lexer do
 
       expect_token(lexer, "%}", "%}")
       expect_token(lexer, "%expect", "%expect")
-      expect_token(lexer, :INTEGER, "0")
+      expect_token(lexer, :INTEGER, 0)
       expect_token(lexer, "%define", "%define")
       expect_token(lexer, :IDENTIFIER, "api.pure")
       expect_token(lexer, "%define", "%define")
@@ -154,7 +154,7 @@ describe Lrama::Lexer do
       expect_token(lexer, "}", "}")
       expect_token(lexer, "%token", "%token")
       expect_token(lexer, :IDENTIFIER, "EOI")
-      expect_token(lexer, :INTEGER, "0")
+      expect_token(lexer, :INTEGER, 0)
       expect_token(lexer, :STRING, "\"EOI\"")
       expect_token(lexer, "%token", "%token")
       expect_token(lexer, :TAG, "<i>")

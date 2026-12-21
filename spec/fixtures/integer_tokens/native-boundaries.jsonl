@@ -1,0 +1,4 @@
+["lexer","-7",[],["ParseError","numeric.y:1:0: Unexpected token\n   1 | -7\n     | ^\n"]]
+["boundary",0,["error","OverflowError","Arithmetic overflow"]]
+["boundary",1,["error","OverflowError","Arithmetic overflow"]]
+["boundary",2,["error","OverflowError","Token code exceeds native Int32 range: 2147483648"]]

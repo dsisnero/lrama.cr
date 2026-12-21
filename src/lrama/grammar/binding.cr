@@ -4,7 +4,7 @@ module Lrama
       @param_to_arg : Hash(String, Node::RuleRhs::Value?)
 
       def initialize(params : Array(Lexer::Token::Base), actual_args : Array(Node::RuleRhs::Value))
-        @param_to_arg = params.each_with_index.to_h { |param, index| {param.s_value, actual_args[index]?} }
+        @param_to_arg = params.each_with_index.to_h { |param, index| {param.text_value, actual_args[index]?} }
       end
 
       def resolve_symbol(sym : Node::RuleRhs::Value) : Node::RuleRhs::Value

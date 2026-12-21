@@ -83,3 +83,11 @@ remain partial; existing action-reference evidence and native syntax bounds stan
 
 Next: declaration code projections and their consumers (printer, destructor and
 error-token wrappers); preserve existing resolver lookup/selection evidence.
+
+## Subsequent integer-value resolution
+
+The [integer-token phase](integer-token-values.md) adds numeric-valued construction
+and lexing, including large integers. The native raw String/value adapter remains.
+Current range consumers use the separate integer-reader boundary fixture; the
+original native fixture and archived receipts retain their prior observations.
+Locationless construction was expanded by the synthetic-tag and Empty phases.

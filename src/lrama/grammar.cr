@@ -151,7 +151,7 @@ module Lrama
     end
 
     def add_percent_code(id : Lexer::Token::Base, code : Lexer::Token::UserCode) : Array(PercentCode)
-      percent_codes << PercentCode.new(id.s_value, code.s_value)
+      percent_codes << PercentCode.new(id.text_value, code.s_value)
     end
 
     def add_printer(ident_or_tags : Array(Lexer::Token::Base), token_code : Lexer::Token::UserCode, lineno : Int32) : Array(Printer)
@@ -196,7 +196,7 @@ module Lrama
     end
 
     def start_symbol : String?
-      @start_nterm.try(&.s_value)
+      @start_nterm.try(&.text_value)
     end
 
     # Keep the upstream API name; duplicate directives are rejected.

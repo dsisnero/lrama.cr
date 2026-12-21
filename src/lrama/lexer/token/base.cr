@@ -24,6 +24,13 @@ module Lrama
           location || raise "Token has no source location"
         end
 
+        # Native text-only consumers must not stringify integer token values.
+        def text_value : String
+          value = s_value
+          return value if value.is_a?(String)
+          raise "Token does not contain text"
+        end
+
         def to_s(io : IO) : Nil
           io << "value: `" << s_value << "`, location: " << location
         end

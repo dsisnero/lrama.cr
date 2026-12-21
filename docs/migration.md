@@ -177,9 +177,9 @@ Tokens now support `loc` as an alias for the stored location, and IO insertion
 uses their complete value/location display. `Tag#member` handles short/malformed
 String inputs like the pinned source. Integer lexemes use source leading-zero
 semantics: `0012` converts to octal 10, and `08`/`09` fail eagerly while lexing.
-Native integer token `s_value` remains the original String; use `value` for its
-Int32 number. Required locations, native Boolean defaults and integer limits are
-recorded in [the token contract](../plans/parity/lexer-tokens.md).
+Integer construction/lexing now exposes a numeric `s_value`; the native String
+adapter retains its original text and `value` provides a checked Int32 reader.
+Native Boolean defaults and grammar integer limits are recorded in [the token contract](../plans/parity/lexer-tokens.md).
 
 ## Declaration-code records
 
@@ -286,3 +286,13 @@ can be inspected; the native token-to-node adapter requires a real site and reje
 before changing a builder. Source nil-location nodes fail when add_rhs accesses
 their line. Located Empty nodes lower to nullable productions and work through
 parameterized/inline/factory alternatives. [Contracts and execution](../plans/parity/locationless-empty-tokens.md).
+
+## Integer-valued tokens
+
+Construct Int with an integer and an optional location to retain its source value,
+including large BigInt values. Both lexers decode decimal/octal text into integers.
+The existing located String constructor retains raw text and its native value
+adapter; these storage modes remain distinct. Use text_value only for textual
+consumers: it rejects numeric data instead of converting it to a name. Numeric
+%expect/token fields still enforce native Int32 bounds. [Contracts, complete
+boundary records and generated execution](../plans/parity/integer-token-values.md).

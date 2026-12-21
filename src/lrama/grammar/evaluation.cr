@@ -107,10 +107,10 @@ module Lrama
     private def evaluate_param_node(node : Node::Base) : Bool
       case node
       when Node::ParamDecl
-        lex_params.concat(node.params.map(&.s_value))
-        parse_params.concat(node.params.map(&.s_value))
-      when Node::LexParamDecl   then lex_params.concat(node.params.map(&.s_value))
-      when Node::ParseParamDecl then parse_params.concat(node.params.map(&.s_value))
+        lex_params.concat(node.params.map(&.text_value))
+        parse_params.concat(node.params.map(&.text_value))
+      when Node::LexParamDecl   then lex_params.concat(node.params.map(&.text_value))
+      when Node::ParseParamDecl then parse_params.concat(node.params.map(&.text_value))
       when Node::PrinterDecl    then add_printer(node.ident_or_tags, node.code, node.location.first_line)
       when Node::DestructorDecl then add_destructor(node.ident_or_tags, node.code, node.location.first_line)
       when Node::ErrorTokenDecl then add_error_token(node.ident_or_tags, node.code, node.location.first_line)
@@ -125,7 +125,7 @@ module Lrama
         node.tokens.each { |token| add_term(Symbol::Id.from_token(token.id), token.alias_name, token.tag, token.token_id, true, location: token.id.location) }
       when Node::TypeDecl, Node::NtermDecl
         node.symbols.each do |symbol|
-          if node.is_a?(Node::NtermDecl) && find_term_by_s_value(symbol.id.s_value)
+          if node.is_a?(Node::NtermDecl) && find_term_by_s_value(symbol.id.text_value)
             raise ParseError.new(symbol.id.location!.generate_error_message("symbol #{symbol.id.s_value} redeclared as a nonterminal"))
           end
           add_type(symbol.id, symbol.tag)

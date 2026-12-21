@@ -1,0 +1,5 @@
+[
+  "%token NUM 2147483648\n%%\nstart: NUM;\n",
+  "%expect 2147483648\n%%\nstart:;\n",
+  "%token NUM 2147483647\n%%\nstart: NUM;\n"
+]

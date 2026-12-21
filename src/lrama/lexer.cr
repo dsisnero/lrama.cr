@@ -230,7 +230,7 @@ module Lrama
         when .string?
           {:STRING, Token::Str.new(lexeme, location: location)}
         when .integer?
-          {:INTEGER, Token::Int.new(lexeme, location: location)}
+          {:INTEGER, Token::Int.from_lexeme(lexeme, location: location)}
         when .identifier?
           type = if identifier_followed_by_colon?
                    :IDENT_COLON
@@ -312,7 +312,7 @@ module Lrama
     private def scan_integer
       matched = @scanner.scan(/\d+/)
       return unless matched
-      {:INTEGER, Token::Int.new(matched, location: location)}
+      {:INTEGER, Token::Int.from_lexeme(matched, location: location)}
     end
 
     private def scan_identifier

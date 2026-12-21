@@ -229,3 +229,9 @@ state graphs. Integration checks two full source/native nil-location error fixtu
 separately, excluding them from shared counts. [Archived evidence](../plans/receipts/empty-tokens/README.md)
 retains Red/Green and eight source C / thirty-two native empty/nonempty parses.
 Six reviewed rows stay partial; no new ported completion is applied.
+
+The [integer-token profile](../plans/integer-token-workflow.json) records 59 complete
+source/default/Logos observations. Integration separately compares six real CLI
+outcomes per frontend, generated execution and four full exception/range boundary
+records. [Evidence archive](../plans/receipts/integer-tokens/README.md). Six reviewed
+rows remain partial; the broader complete-port goal continues beyond this phase.
