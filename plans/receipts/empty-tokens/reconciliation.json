@@ -1,0 +1,115 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#compute_first_set",
+      "source_name": "Lrama::Grammar#compute_first_set",
+      "source_kind": "method",
+      "canonical": "grammar_compute_first_set",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#compute_nullable",
+      "source_name": "Lrama::Grammar#compute_nullable",
+      "source_kind": "method",
+      "canonical": "grammar_compute_nullable",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar.rb::type::Lrama::Grammar",
+      "source_name": "Lrama::Grammar",
+      "source_kind": "type",
+      "canonical": "grammar",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar/rule_builder.rb::method::Lrama::Grammar::RuleBuilder#add_rhs",
+      "source_name": "Lrama::Grammar::RuleBuilder#add_rhs",
+      "source_kind": "method",
+      "canonical": "rule_builder_add_rhs",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "grammar"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/empty.rb::method::Lrama::Lexer::Token::Empty#initialize",
+      "source_name": "Lrama::Lexer::Token::Empty#initialize",
+      "source_kind": "method",
+      "canonical": "empty_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/empty.rb::type::Lrama::Lexer::Token::Empty",
+      "source_name": "Lrama::Lexer::Token::Empty",
+      "source_kind": "type",
+      "canonical": "empty",
+      "target_id": "src/lrama/lexer/token/empty.cr::type::Lrama.Lexer.Token.Empty",
+      "target_name": "Lrama.Lexer.Token.Empty",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "token",
+      "target_owner": "token"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.compute_nullable",
+      "name": "compute_nullable",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.compute_nullable",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.compute_first_set",
+      "name": "compute_first_set",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.compute_first_set",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/node.cr::method::Lrama.Grammar.Node.RuleRhs.from_token",
+      "name": "from_token",
+      "kind": "method",
+      "file": "src/lrama/grammar/node.cr",
+      "qualified_name": "Lrama.Grammar.Node.RuleRhs.from_token",
+      "signature": "(Lexer::Token::Base token) -> Rhs"
+    },
+    {
+      "id": "src/lrama/grammar/rule_builder.cr::method::Lrama.Grammar.RuleBuilder.add_rhs#decl:v1:72858be0bdb31c055c6a42489d80bf3f7110e68097121e6d55bf4a6a0fa27579",
+      "name": "add_rhs",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule_builder.cr",
+      "qualified_name": "Lrama.Grammar.RuleBuilder.add_rhs",
+      "signature": "(Node::RuleRhs::Rhs node)"
+    },
+    {
+      "id": "src/lrama/grammar/rule_builder.cr::method::Lrama.Grammar.RuleBuilder.add_rhs#decl:v1:8c663d93ad758a3e04438fa9ab57496e1914bef8e4b0be57559a731b526200ec",
+      "name": "add_rhs",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule_builder.cr",
+      "qualified_name": "Lrama.Grammar.RuleBuilder.add_rhs",
+      "signature": "(Lexer::Token::Base token)"
+    },
+    {
+      "id": "src/lrama/lexer/token/empty.cr::method::Lrama.Lexer.Token.Empty.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/empty.cr",
+      "qualified_name": "Lrama.Lexer.Token.Empty.initialize",
+      "signature": "(Location? location)"
+    }
+  ],
+  "manual_review": "Ruby remains source-only owner mapping. Empty construction, direct source Empty-node construction versus native token adaptation, add_rhs false return and nullable/FIRST preparation are manually reviewed through complete paired observations. Native token-to-node from_token is an adapter rather than an invented source callable ID. Six reviewed rows stay partial for documented exception, input, storage and helper-domain bounds; no automatic owner or whole-class equivalence and no ported completion applied."
+}

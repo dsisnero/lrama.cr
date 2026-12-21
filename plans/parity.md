@@ -2,11 +2,11 @@
 
 ## Where we are
 
-- **Current focus:** [Synthetic tag locations](parity/synthetic-tag-locations.md), complete:
-  locationless construction, nil reference provenance, lowering and located consumers.
+- **Current focus:** [Locationless Empty tokens](parity/locationless-empty-tokens.md), complete:
+  constructor identity, nullable/FIRST lowering, state and empty/nonempty execution.
 - **Next up — feature-sized phases:**
-  1. [Locationless Empty tokens](parity/locationless-empty-tokens.md), queued: Red
-     no-argument construction, then nullable lowering, state and execution.
+  1. [Integer-token values](parity/integer-token-values.md), queued: Red located
+     integer s_value construction, then nil sites and numeric directive consumers.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
@@ -53,17 +53,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 233 `ported`, 299 `partial`, 13 `intentional_divergence`,
-    1,437 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 233 `ported`, 301 `partial`, 13 `intentional_divergence`,
+    1,435 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `ce51657` types; `7de63b4` builders; `e7ca1e4` normalized rules.
+- **Last checkpoints:** `7b07030` synthetic tags; `ce51657` types; `7de63b4` builders.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-20):** `make lint` (204 files), `make test` (1,420 examples),
+- **Gates (2026-12-21):** `make lint` (205 files), `make test` (1,426 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -100,6 +100,7 @@
   `spec-rule-builders`: 39 paired observations; sixteen native / four C parses.
   `spec-type-registry`: 39 shared observations / two formerly divergent snapshots; sixteen native / four C parses.
   `spec-synthetic-tags`: 41 full observations including eight graphs; sixteen native / four C parses.
+  `spec-empty-tokens`: 36 shared observations / two error boundaries; thirty-two native / eight C parses.
   `make spec-directives`: 426 paired observations, eight native `%lexer` cases and generated execution.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
   bounds seven malformed comments and executes generated commented-LHS programs.
@@ -121,7 +122,7 @@
   normalization guard, separately from the now-correct parser syntax errors.
   Bitmap specs retain mutation/algebra/hash/SCC and a 500-step Boolean-array model.
   Release benchmarks and JSON/SQL/IELR fingerprints retain the established Set baseline.
-  Focused current upstream lexer/parser RSpec passes 268 examples with mise
+  Focused upstream lexer/Grammar/Parser RSpec passes 281 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native

@@ -1,0 +1,4 @@
+[
+  "%token A\n%%\nstart: %empty A;\n",
+  "%%\nstart: %empty %empty;\n"
+]

@@ -222,3 +222,10 @@ eight full state graphs and generated execution. The prior type-registry native
 boundary fixture remains historical; current integration now matches the source
 fixture. Native missing-location guards are explicit exception boundaries, and
 fourteen reviewed rows remain partial without a new ported completion.
+
+The [Empty-token profile](../plans/empty-token-workflow.json) records 36 complete
+source/default/Logos observations including nullable/FIRST snapshots and fourteen
+state graphs. Integration checks two full source/native nil-location error fixtures
+separately, excluding them from shared counts. [Archived evidence](../plans/receipts/empty-tokens/README.md)
+retains Red/Green and eight source C / thirty-two native empty/nonempty parses.
+Six reviewed rows stay partial; no new ported completion is applied.

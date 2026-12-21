@@ -1,0 +1,35 @@
+{
+  "command": "CRYSTAL_CACHE_DIR=.crystal-cache/flags-integration make spec-empty-tokens",
+  "status": "passed",
+  "source_c_programs": 8,
+  "source_c_parses": 8,
+  "native_programs": 4,
+  "native_parses": 32,
+  "stdout": {
+    "source": "explicit-empty\nvalue=7\nstatus=0\nexplicit-number\nvalue=4\nstatus=0\nparameterized-empty\nvalue=7\nstatus=0\nparameterized-number\nvalue=4\nstatus=0\ninline-empty\nvalue=7\nstatus=0\ninline-number\nvalue=4\nstatus=0\nfactory-empty\nvalue=7\nstatus=0\nfactory-number\nvalue=4\nstatus=0\n",
+    "default-default": "explicit-empty\nvalue=7\nstatus=0\nexplicit-number\nvalue=4\nstatus=0\nparameterized-empty\nvalue=7\nstatus=0\nparameterized-number\nvalue=4\nstatus=0\ninline-empty\nvalue=7\nstatus=0\ninline-number\nvalue=4\nstatus=0\nfactory-empty\nvalue=7\nstatus=0\nfactory-number\nvalue=4\nstatus=0\n",
+    "default-logos": "explicit-empty\nvalue=7\nstatus=0\nexplicit-number\nvalue=4\nstatus=0\nparameterized-empty\nvalue=7\nstatus=0\nparameterized-number\nvalue=4\nstatus=0\ninline-empty\nvalue=7\nstatus=0\ninline-number\nvalue=4\nstatus=0\nfactory-empty\nvalue=7\nstatus=0\nfactory-number\nvalue=4\nstatus=0\n",
+    "logos-default": "explicit-empty\nvalue=7\nstatus=0\nexplicit-number\nvalue=4\nstatus=0\nparameterized-empty\nvalue=7\nstatus=0\nparameterized-number\nvalue=4\nstatus=0\ninline-empty\nvalue=7\nstatus=0\ninline-number\nvalue=4\nstatus=0\nfactory-empty\nvalue=7\nstatus=0\nfactory-number\nvalue=4\nstatus=0\n",
+    "logos-logos": "explicit-empty\nvalue=7\nstatus=0\nexplicit-number\nvalue=4\nstatus=0\nparameterized-empty\nvalue=7\nstatus=0\nparameterized-number\nvalue=4\nstatus=0\ninline-empty\nvalue=7\nstatus=0\ninline-number\nvalue=4\nstatus=0\nfactory-empty\nvalue=7\nstatus=0\nfactory-number\nvalue=4\nstatus=0\n"
+  },
+  "boundary_checks": {
+    "source": {
+      "snapshots": 2,
+      "fixture": "spec/fixtures/empty_tokens/source-boundaries.jsonl",
+      "sha256": "59bdb05ba2dc617be751768887615d25005d0e72c9619ce36fae81ea4c9f2b53",
+      "status": "matched_complete_fixture"
+    },
+    "default": {
+      "snapshots": 2,
+      "fixture": "spec/fixtures/empty_tokens/native-boundaries.jsonl",
+      "sha256": "cd2299a8f8636ac9ce4e81ebcd34bbf0d6a7ae8420ba96e4b1eba781582e56ff",
+      "status": "matched_complete_fixture"
+    },
+    "logos": {
+      "snapshots": 2,
+      "fixture": "spec/fixtures/empty_tokens/native-boundaries.jsonl",
+      "sha256": "cd2299a8f8636ac9ce4e81ebcd34bbf0d6a7ae8420ba96e4b1eba781582e56ff",
+      "status": "matched_complete_fixture"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/empty_tokens_spec.cr:5:40
+
+ 5 | token = Lrama::Lexer::Token::Empty.new
+                                        ^--
+Error: wrong number of arguments for 'Lrama::Lexer::Token::Empty.new' (given 0, expected 1)
+
+Overloads are:
+ - Lrama::Lexer::Token::Empty.new(location : Location)

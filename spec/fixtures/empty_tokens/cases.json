@@ -1,0 +1,30 @@
+[
+  {
+    "name": "implicit",
+    "grammar": "%%\nstart: ;\n"
+  },
+  {
+    "name": "explicit",
+    "grammar": "%%\nstart: %empty;\n"
+  },
+  {
+    "name": "choice",
+    "grammar": "%token A\n%%\nstart: item;\nitem: %empty | A;\n"
+  },
+  {
+    "name": "chain",
+    "grammar": "%token A\n%%\nstart: prefix tail;\nprefix: %empty;\ntail: %empty | A;\n"
+  },
+  {
+    "name": "parameterized",
+    "grammar": "%token A\n%rule opt(X): %empty | X;\n%%\nstart: opt(A);\n"
+  },
+  {
+    "name": "inline",
+    "grammar": "%token A\n%rule %inline maybe: %empty | A;\n%%\nstart: maybe;\n"
+  },
+  {
+    "name": "factory",
+    "grammar": "%token A\n%%\nstart: A;\n"
+  }
+]

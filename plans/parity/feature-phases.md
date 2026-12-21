@@ -282,6 +282,15 @@ parameterized, inline and midrule actions. Earlier raw boundary fixtures remain
 historical; current type integration now matches source provenance. Fourteen rows
 remain partial for documented native exception/input domains. Next is Empty tokens.
 
+## Phase 18 — Locationless empty-production tokens (complete)
+
+[Construction, adapters, nullable/FIRST and execution](locationless-empty-tokens.md).
+A constructor Red leads to an optional Empty site and six focused specs. Thirty-six
+paired observations include fourteen LALR/IELR graphs; two complete nil-location
+error boundaries remain separate. Eight source C / thirty-two native parses cover
+empty/nonempty explicit, parameterized, inline and factory rules. Six reviewed rows
+remain partial. Next is source Integer-valued token construction and consumers.
+
 ## Checkpoint history
 
 Historical implementation checkpoints, retained from the live plan; current focus

@@ -1,0 +1,66 @@
+{
+  "logos_revision": "42318eeb4a3c52da185ac5adbfb8a7ee1aa230cd",
+  "gates": [
+    {
+      "command": "make lint",
+      "status": "passed",
+      "evidence": "205 inspected, 0 failures",
+      "log_sha256": "02be8f78a2225139a62299c5c527963dfb13986f33ffc1a9e3e745cc96b3a25b"
+    },
+    {
+      "command": "./bin/ameba scripts/audit/empty_tokens.cr scripts/audit/empty_execution.cr",
+      "status": "passed",
+      "evidence": "2 inspected, 0 failures",
+      "log_sha256": "ff2281975a69cc4dbfa8f17dc55955617d1dd49a458e2963892b44c4aff24f00"
+    },
+    {
+      "command": "make test",
+      "status": "passed",
+      "evidence": "1426 examples, 0 failures, 0 errors, 0 pending",
+      "log_sha256": "aa0909106d23b99bc92b9be288884357db3e8915178684d106a1c44d2dae9765"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "Generated lexer contracts pass for default and Logos backends.",
+      "log_sha256": "dd866afff140f387583e8f4992772b6faa6c16ec3dfcc001b321d4c8e1fb4556"
+    },
+    {
+      "command": "make build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully: 1513 events; JSON, pprof, and folded stacks verified",
+      "log_sha256": "abf279cd63c2dab2971f03ab00166fd603ac2c6550ff91ca35c5b05f0da67ee5"
+    },
+    {
+      "command": "make spec-empty-tokens",
+      "status": "passed",
+      "evidence": "36 complete Empty token/nullable/FIRST/lowering/state observations match both frontends; two complete error boundaries checked separately; thirty-two native and eight source C parses cover empty/nonempty alternatives.",
+      "log_sha256": "5b4e7c737facc9a9258da2151eaa7d0b616b80e483ddef7fe7844577b4bc0aed"
+    },
+    {
+      "command": "make spec-runtime-execution",
+      "status": "passed",
+      "evidence": "15 runtime scenarios / 24 parses pass across eight programs; complete default, midrule/location and recovery hook traces match six source-generated C programs",
+      "log_sha256": "ebfda43d13a0a743b5b49a086d61fe73d30a8aa96e5d35f83020235aafe206a2"
+    },
+    {
+      "command": "make spec-lexer-tokens spec-lowering spec-empty-warnings",
+      "status": "passed",
+      "evidence": "80 complete implicit-empty builder/diagnostic and dispatcher observations match Ruby in both frontends; four generated executions pass",
+      "log_sha256": "6a195d1d0ccbb2bc284f5ef40a39c5a6affa9e4c649381d2402bac3db2863401"
+    },
+    {
+      "command": "source RSpec: lexer_spec.rb grammar_spec.rb parser_spec.rb",
+      "status": "passed",
+      "evidence": "281 examples, 0 failures",
+      "log_sha256": "2d9f500722350e2ccad75137658d6f609cbc2b42e368b0811468c26314214d2e"
+    },
+    {
+      "command": "make inventory porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows; source pin/digest, references and export match); typed reconcile and worklist succeeded at revision 165",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    }
+  ],
+  "inventory_baseline_warning": "declaration discovery is complete; 17 test-provider report(s) failed (unchanged baseline)"
+}

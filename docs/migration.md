@@ -277,3 +277,12 @@ occurrence is required, or handle nil when inspecting synthetic metadata. Parser
 nodes still require actual locations. Coordinate access without one raises
 `Token has no source location`; Ruby raises NoMethodError for that case.
 See [paired provenance, lowering and execution](../plans/parity/synthetic-tag-locations.md).
+
+## Locationless Empty tokens
+
+Empty construction now permits an omitted or nil location and retains `%empty`
+text. Existing located construction retains the exact site. A locationless Empty
+can be inspected; the native token-to-node adapter requires a real site and rejects
+before changing a builder. Source nil-location nodes fail when add_rhs accesses
+their line. Located Empty nodes lower to nullable productions and work through
+parameterized/inline/factory alternatives. [Contracts and execution](../plans/parity/locationless-empty-tokens.md).
