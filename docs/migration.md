@@ -257,3 +257,13 @@ resolver. Inline expansion replaces the array, so a retained pre-prepare array i
 not the expanded registry. Replacing builders after preparation leaves existing
 normalized rules and index storage unchanged. Ruby RHS freezing and native writable
 collections remain an explicit boundary. See [scoped contracts and execution](../plans/parity/rule-builder-registry.md).
+
+## Type declaration registry
+
+`Grammar#types=` retains supplied typed arrays and Type records. Replace records
+or reorder/clear/reappend before preparation: declarations apply in order, and a
+later nil tag clears an earlier tag. `add_type` appends to the current array and
+returns it; source token input allocates an Id while retaining the tag. Replacing
+types after preparation does not reassign existing symbol tags. Synthetic explicit
+reference tags retain an existing metadata difference: Ruby has nil locations,
+native uses the containing action site. See [complete snapshots and scoped checks](../plans/parity/type-declaration-registry.md).

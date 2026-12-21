@@ -263,6 +263,15 @@ four source C / sixteen native parses. Seven scoped rows remain partial for
 freezing, dynamic/foreign inputs, Int32 and repeated-preparation boundaries.
 Next is type declaration replacement and tagged lowering/execution.
 
+## Phase 16 — Type declaration registry contracts (complete)
+
+[Identity, tagged lowering, state and execution](type-declaration-registry.md).
+Typed replacement preserves array/record identity; ordered nil/duplicate tags and
+helper appends feed one preparation. Thirty-nine shared observations include
+sixteen LALR/IELR graphs. Two full synthetic reference-tag metadata boundaries
+remain separate; four source C and sixteen native parses exercise effective tags.
+Three reviewed rows stay partial. Next is locationless synthetic tag contracts.
+
 ## Checkpoint history
 
 Historical implementation checkpoints, retained from the live plan; current focus

@@ -35,7 +35,7 @@ module Lrama
     property expect : Int32?
     property? no_stdlib : Bool
     property? locations : Bool
-    getter types : Array(Type)
+    property types : Array(Type)
     getter precedences : Array(Precedence)
     property initial_action : Code::InitialActionCode?
     getter percent_codes : Array(PercentCode)

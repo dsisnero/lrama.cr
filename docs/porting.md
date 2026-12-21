@@ -207,3 +207,10 @@ source/default/Logos observations, including preparation and sixteen state graph
 [Its archive](../plans/receipts/rule-builders/README.md) retains identity Red/Green,
 execution and gate results. Source-only Ruby declaration mapping remains explicit;
 seven reviewed rows stay partial, with no new ported completion.
+
+The [type-registry profile](../plans/type-workflow.json) records 39 shared
+source/default/Logos observations. Integration separately checks two complete
+source/native synthetic-tag-location boundary snapshots, excluded from those
+counts. [Archived evidence](../plans/receipts/type-registry/README.md) also retains
+generated execution, Red/Green and gates. Three reviewed rows remain partial;
+existing Type/resolver historical claims are unchanged.

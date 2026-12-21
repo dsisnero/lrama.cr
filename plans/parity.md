@@ -2,11 +2,11 @@
 
 ## Where we are
 
-- **Current focus:** [Rule-builder registry](parity/rule-builder-registry.md), complete:
-  replacement-array identity, pre-prepare edits, lowering, state and execution checks.
+- **Current focus:** [Type declaration registry](parity/type-declaration-registry.md), complete:
+  replacement identity, tagged lowering, state/execution and explicit metadata boundaries.
 - **Next up — feature-sized phases:**
-  1. [Type declaration registry](parity/type-declaration-registry.md), queued:
-     Red replacement-array identity, then tagged lowering, states and execution.
+  1. [Synthetic tag locations](parity/synthetic-tag-locations.md), queued: Red
+     locationless Tag construction and explicit-reference nil-location contracts.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
@@ -53,17 +53,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 233 `ported`, 298 `partial`, 13 `intentional_divergence`,
-    1,438 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 233 `ported`, 299 `partial`, 13 `intentional_divergence`,
+    1,437 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `e7ca1e4` normalized rules; `be735e7` feature flags; `6af732b` registry edits.
+- **Last checkpoints:** `7de63b4` builders; `e7ca1e4` normalized rules; `be735e7` feature flags.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-20):** `make lint` (202 files), `make test` (1,408 examples),
+- **Gates (2026-12-20):** `make lint` (203 files), `make test` (1,415 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -97,7 +97,8 @@
   arrays asserted separately; 24 focused source grammar/trace examples.
   `make spec-feature-flags`: 27 paired / nine CLI observations per frontend; twelve native / three C parses.
   `spec-normalized-rules`: 16 paired observations; twelve native / three C parses.
-  `spec-rule-builders`: 39 paired registry/lowering/state observations; sixteen native / four C parses.
+  `spec-rule-builders`: 39 paired observations; sixteen native / four C parses.
+  `spec-type-registry`: 39 shared observations / two metadata boundaries; sixteen native / four C parses.
   `make spec-directives`: 426 paired observations, eight native `%lexer` cases and generated execution.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
   bounds seven malformed comments and executes generated commented-LHS programs.
@@ -119,8 +120,6 @@
   normalization guard, separately from the now-correct parser syntax errors.
   Bitmap specs retain mutation/algebra/hash/SCC and a 500-step Boolean-array model.
   Release benchmarks and JSON/SQL/IELR fingerprints retain the established Set baseline.
-  Digraph: six native specs cover order, 10,000/100,000-node graphs and Set identity;
-  four source examples pass. The old recursion overflowed at 100,000 nodes.
   Bitmap: nine source examples and four native ordered/truthiness/storage predicate specs pass.
   Resolver: 36 source examples; eight native destructor selection/failure/prepare specs pass.
   Focused current upstream lexer/parser RSpec passes 268 examples with mise

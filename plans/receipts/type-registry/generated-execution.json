@@ -1,0 +1,35 @@
+{
+  "command": "CRYSTAL_CACHE_DIR=.crystal-cache/flags-integration make spec-type-registry",
+  "status": "passed",
+  "source_c_programs": 4,
+  "source_c_parses": 4,
+  "native_programs": 4,
+  "native_parses": 16,
+  "stdout": {
+    "source": "reverse\nvalue=14\nstatus=0\nclear-append\nvalue=24\nstatus=0\nparameterized\nvalue=14\nstatus=0\ninline\nvalue=14\nstatus=0\n",
+    "default-default": "reverse\nvalue=14\nstatus=0\nclear-append\nvalue=24\nstatus=0\nparameterized\nvalue=14\nstatus=0\ninline\nvalue=14\nstatus=0\n",
+    "default-logos": "reverse\nvalue=14\nstatus=0\nclear-append\nvalue=24\nstatus=0\nparameterized\nvalue=14\nstatus=0\ninline\nvalue=14\nstatus=0\n",
+    "logos-default": "reverse\nvalue=14\nstatus=0\nclear-append\nvalue=24\nstatus=0\nparameterized\nvalue=14\nstatus=0\ninline\nvalue=14\nstatus=0\n",
+    "logos-logos": "reverse\nvalue=14\nstatus=0\nclear-append\nvalue=24\nstatus=0\nparameterized\nvalue=14\nstatus=0\ninline\nvalue=14\nstatus=0\n"
+  },
+  "boundary_checks": {
+    "source": {
+      "snapshots": 2,
+      "sha256": "8b333d75d03d732567bd945e809d43eaf784aec2e49dff161a1ae3ef96a51534",
+      "fixture": "spec/fixtures/type_registry/source-boundaries.jsonl",
+      "status": "matched_complete_fixture"
+    },
+    "default": {
+      "snapshots": 2,
+      "sha256": "55f1dcafc2d2fdac1860111b70b8abf294bbe30db9d5c89c5d4657c5a6be8361",
+      "fixture": "spec/fixtures/type_registry/native-boundaries.jsonl",
+      "status": "matched_complete_fixture"
+    },
+    "logos": {
+      "snapshots": 2,
+      "sha256": "55f1dcafc2d2fdac1860111b70b8abf294bbe30db9d5c89c5d4657c5a6be8361",
+      "fixture": "spec/fixtures/type_registry/native-boundaries.jsonl",
+      "status": "matched_complete_fixture"
+    }
+  }
+}

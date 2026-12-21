@@ -1,0 +1,43 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#add_type",
+      "source_name": "Lrama::Grammar#add_type",
+      "source_kind": "method",
+      "canonical": "grammar_add_type",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#fill_symbols",
+      "source_name": "Lrama::Grammar#fill_symbols",
+      "source_kind": "method",
+      "canonical": "grammar_fill_symbols",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_type",
+      "name": "add_type",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_type",
+      "signature": "(Grammar::Symbol::Id | Lexer::Token::Base id, Lexer::Token::Tag? tag)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.fill_symbols",
+      "name": "fill_symbols",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.fill_symbols",
+      "signature": "()"
+    }
+  ],
+  "manual_review": "Both root methods have reviewed native counterparts; Ruby owner mapping remains source-only unmapped_source. Bare types accessors have no standalone callable occurrence IDs. Three reviewed rows stay partial, with synthetic-reference tag metadata retained as explicit complete boundary snapshots and native convenience signatures documented. Existing Type and fill_nterm_type historical claims are untouched; no ported completion applied."
+}

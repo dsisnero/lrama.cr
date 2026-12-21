@@ -1,0 +1,42 @@
+[
+  {
+    "mode": "reverse",
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+  },
+  {
+    "mode": "clear",
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+  },
+  {
+    "mode": "record",
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+  },
+  {
+    "mode": "append",
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+  },
+  {
+    "mode": "accept",
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+  },
+  {
+    "mode": "parameterized",
+    "grammar": "%token <tok> A\n%type <first> start wrap_A\n%rule wrap(X) <generated>: X { $$ = $1; };\n%%\nstart: wrap(A);\n"
+  },
+  {
+    "mode": "inline",
+    "grammar": "%token <tok> A B\n%type <first> start\n%rule %inline atom: A | B;\n%%\nstart: atom { $$ = $1; };\n"
+  },
+  {
+    "mode": "midrule",
+    "grammar": "%token <tok> A\n%type <first> start\n%%\nstart: A { $<mid>$ = $1; } A { $$ = $<mid>2; };\n"
+  },
+  {
+    "mode": "missing",
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+  },
+  {
+    "mode": "terminal",
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+  }
+]
