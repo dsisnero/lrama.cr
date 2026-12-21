@@ -1,0 +1,15 @@
+{
+  "command": "CRYSTAL_CACHE_DIR=.crystal-cache/flags-integration make spec-rule-builders",
+  "status": "passed",
+  "source_c_programs": 4,
+  "source_c_parses": 4,
+  "native_programs": 4,
+  "native_parses": 16,
+  "stdout": {
+    "source": "select\nvalue=12\nstatus=0\nfactory\nvalue=3\nstatus=0\ninline\nvalue=14\nstatus=0\nparameterized\nvalue=14\nstatus=0\n",
+    "default-default": "select\nvalue=12\nstatus=0\nfactory\nvalue=3\nstatus=0\ninline\nvalue=14\nstatus=0\nparameterized\nvalue=14\nstatus=0\n",
+    "default-logos": "select\nvalue=12\nstatus=0\nfactory\nvalue=3\nstatus=0\ninline\nvalue=14\nstatus=0\nparameterized\nvalue=14\nstatus=0\n",
+    "logos-default": "select\nvalue=12\nstatus=0\nfactory\nvalue=3\nstatus=0\ninline\nvalue=14\nstatus=0\nparameterized\nvalue=14\nstatus=0\n",
+    "logos-logos": "select\nvalue=12\nstatus=0\nfactory\nvalue=3\nstatus=0\ninline\nvalue=14\nstatus=0\nparameterized\nvalue=14\nstatus=0\n"
+  }
+}

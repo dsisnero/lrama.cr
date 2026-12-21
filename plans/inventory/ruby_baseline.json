@@ -3062,7 +3062,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_accept_rule; original notes: Raw Id/location lowering, synthetic/start sites and no-rule normalization guard match scoped Ruby oracle. Native checked Int32 IDs and mutable collections remain; empty-input parser syntax differs before this guard and is preserved in intake evidence. See plans/parity/rule-lowering.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_accept_rule; original notes: Raw Id/location lowering, synthetic/start sites and no-rule normalization guard match scoped Ruby oracle. Native checked Int32 IDs and mutable collections remain; empty-input parser syntax differs before this guard and is preserved in intake evidence. See plans/parity/rule-lowering.md. Rule-builder registry phase: typed replacement-array and shared builder identities, clear/reappend helper return and factory counter/resolver linkage have direct evidence. Thirty-nine complete paired observations cover pre-prepare selection/order, factory RHS/action/line/precedence edits, explicit and implicit starts, inline replacement, parameterized cache reuse, midrule/empty lowering, exact empty-registry errors, sixteen LALR/IELR graphs and post-prepare projection independence. Separate generated execution covers selection, factory edits and inline/parameterized preparation in both frontend/generated lexer modes. Ruby frozen RHS/normalized arrays versus native writable collections, dynamic/nil/foreign-builder inputs, Int32 rule IDs and repeated prepare remain outside the shared domain; all reviewed rows remain partial. See plans/parity/rule-builder-registry.md."
       },
       "references": [
         {
@@ -3078,6 +3078,41 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/rule_lowering.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_builder_registry_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_builders.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-builder-registry.md",
           "scheme": "path"
         }
       ]
@@ -3412,10 +3447,51 @@
         "name": "Lrama::Grammar#add_rule_builder"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_rule_builder; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::add_rule_builder; original notes: auto-generated Rule-builder registry phase: typed replacement-array and shared builder identities, clear/reappend helper return and factory counter/resolver linkage have direct evidence. Thirty-nine complete paired observations cover pre-prepare selection/order, factory RHS/action/line/precedence edits, explicit and implicit starts, inline replacement, parameterized cache reuse, midrule/empty lowering, exact empty-registry errors, sixteen LALR/IELR graphs and post-prepare projection independence. Separate generated execution covers selection, factory edits and inline/parameterized preparation in both frontend/generated lexer modes. Ruby frozen RHS/normalized arrays versus native writable collections, dynamic/nil/foreign-builder inputs, Int32 rule IDs and repeated prepare remain outside the shared domain; all reviewed rows remain partial. See plans/parity/rule-builder-registry.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_builder_registry_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_builders.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-builder-registry.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#add_type",
@@ -3511,10 +3587,51 @@
         "name": "Lrama::Grammar#create_rule_builder"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::create_rule_builder; original notes: Unaudited current-baseline declaration; area=grammar-frontend"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::create_rule_builder; original notes: Unaudited current-baseline declaration; area=grammar-frontend Rule-builder registry phase: typed replacement-array and shared builder identities, clear/reappend helper return and factory counter/resolver linkage have direct evidence. Thirty-nine complete paired observations cover pre-prepare selection/order, factory RHS/action/line/precedence edits, explicit and implicit starts, inline replacement, parameterized cache reuse, midrule/empty lowering, exact empty-registry errors, sixteen LALR/IELR graphs and post-prepare projection independence. Separate generated execution covers selection, factory edits and inline/parameterized preparation in both frontend/generated lexer modes. Ruby frozen RHS/normalized arrays versus native writable collections, dynamic/nil/foreign-builder inputs, Int32 rule IDs and repeated prepare remain outside the shared domain; all reviewed rows remain partial. See plans/parity/rule-builder-registry.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_builder_registry_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_builders.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-builder-registry.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#epilogue=",
@@ -4095,7 +4212,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::normalize_rules; original notes: Raw Id/location lowering, synthetic/start sites and no-rule normalization guard match scoped Ruby oracle. Native checked Int32 IDs and mutable collections remain; empty-input parser syntax differs before this guard and is preserved in intake evidence. See plans/parity/rule-lowering.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::normalize_rules; original notes: Raw Id/location lowering, synthetic/start sites and no-rule normalization guard match scoped Ruby oracle. Native checked Int32 IDs and mutable collections remain; empty-input parser syntax differs before this guard and is preserved in intake evidence. See plans/parity/rule-lowering.md. Rule-builder registry phase: typed replacement-array and shared builder identities, clear/reappend helper return and factory counter/resolver linkage have direct evidence. Thirty-nine complete paired observations cover pre-prepare selection/order, factory RHS/action/line/precedence edits, explicit and implicit starts, inline replacement, parameterized cache reuse, midrule/empty lowering, exact empty-registry errors, sixteen LALR/IELR graphs and post-prepare projection independence. Separate generated execution covers selection, factory edits and inline/parameterized preparation in both frontend/generated lexer modes. Ruby frozen RHS/normalized arrays versus native writable collections, dynamic/nil/foreign-builder inputs, Int32 rule IDs and repeated prepare remain outside the shared domain; all reviewed rows remain partial. See plans/parity/rule-builder-registry.md."
       },
       "references": [
         {
@@ -4111,6 +4228,41 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/rule_lowering.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_builder_registry_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_builders.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-builder-registry.md",
           "scheme": "path"
         }
       ]
@@ -4377,7 +4529,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::resolve_inline_rules; original notes: auto-generated Registry phase: canonical root/stored-resolver array, helper returns and prefix/alias rules match source in 21 complete scoped direct/lowering/cache observations per frontend. Six Red/Green specs cover storage and injected-cycle validation before expansion. Created-LHS IDs and lowered rules are not implicitly invalidated by later edits; programmatic replacement/injection/prepending execute in separate native/source C gates. Native typed/module/numeric/String/reflection and lifecycle/validation depth domains remain partial; see plans/parity/parameterized-registry-projections.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::resolve_inline_rules; original notes: auto-generated Registry phase: canonical root/stored-resolver array, helper returns and prefix/alias rules match source in 21 complete scoped direct/lowering/cache observations per frontend. Six Red/Green specs cover storage and injected-cycle validation before expansion. Created-LHS IDs and lowered rules are not implicitly invalidated by later edits; programmatic replacement/injection/prepending execute in separate native/source C gates. Native typed/module/numeric/String/reflection and lifecycle/validation depth domains remain partial; see plans/parity/parameterized-registry-projections.md. Rule-builder registry phase: typed replacement-array and shared builder identities, clear/reappend helper return and factory counter/resolver linkage have direct evidence. Thirty-nine complete paired observations cover pre-prepare selection/order, factory RHS/action/line/precedence edits, explicit and implicit starts, inline replacement, parameterized cache reuse, midrule/empty lowering, exact empty-registry errors, sixteen LALR/IELR graphs and post-prepare projection independence. Separate generated execution covers selection, factory edits and inline/parameterized preparation in both frontend/generated lexer modes. Ruby frozen RHS/normalized arrays versus native writable collections, dynamic/nil/foreign-builder inputs, Int32 rule IDs and repeated prepare remain outside the shared domain; all reviewed rows remain partial. See plans/parity/rule-builder-registry.md."
       },
       "references": [
         {
@@ -4418,6 +4570,41 @@
         {
           "role": "documentation",
           "locator": "plans/parity/parameterized-registry-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_builder_registry_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_builders.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-builder-registry.md",
           "scheme": "path"
         }
       ]
@@ -4681,10 +4868,51 @@
         "name": "Lrama::Grammar#setup_rules"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::setup_rules; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::setup_rules; original notes: auto-generated Rule-builder registry phase: typed replacement-array and shared builder identities, clear/reappend helper return and factory counter/resolver linkage have direct evidence. Thirty-nine complete paired observations cover pre-prepare selection/order, factory RHS/action/line/precedence edits, explicit and implicit starts, inline replacement, parameterized cache reuse, midrule/empty lowering, exact empty-registry errors, sixteen LALR/IELR graphs and post-prepare projection independence. Separate generated execution covers selection, factory edits and inline/parameterized preparation in both frontend/generated lexer modes. Ruby frozen RHS/normalized arrays versus native writable collections, dynamic/nil/foreign-builder inputs, Int32 rule IDs and repeated prepare remain outside the shared domain; all reviewed rows remain partial. See plans/parity/rule-builder-registry.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_builder_registry_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_builders.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-builder-registry.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#sort_precedence",
@@ -5023,7 +5251,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md. Registry phase: canonical root/stored-resolver array, helper returns and prefix/alias rules match source in 21 complete scoped direct/lowering/cache observations per frontend. Six Red/Green specs cover storage and injected-cycle validation before expansion. Created-LHS IDs and lowered rules are not implicitly invalidated by later edits; programmatic replacement/injection/prepending execute in separate native/source C gates. Native typed/module/numeric/String/reflection and lifecycle/validation depth domains remain partial; see plans/parity/parameterized-registry-projections.md. Feature-flag phase: bare Bool locations/required/no_stdlib readers preserve stored state independently of native predicate overrides; source-compatible warning/library/template consumers use them. Twenty-seven complete paired Boolean/directive/reference-inference/library observations, nine exact CLI cases per frontend and separate generated location execution cover this scoped contract. Native Bool/typed token/Int32, dynamic Ruby truthiness, whole Grammar and C/Crystal output boundaries remain explicit; see plans/parity/grammar-feature-flags.md. Normalized-rule phase: typed replacement rules/sym_to_rules stores preserve supplied array/hash and shared rule/bucket identities independently. Explicit fill appends without clearing and returns the current rules array. Sixteen complete direct/query/metadata/LALR/IELR graph observations per frontend and separate native/source C execution cover copied stores, index selection and cloned-action edits with explicit refill. Native optional queries ignore Hash defaults; fill skips unresolved LHS where source raises. Dynamic/nil/uninitialized/Int32/custom Hash domains and invalidation/repeated-prepare behavior remain partial; no new ported completion is claimed. See plans/parity/normalized-rule-projections.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md. Registry phase: canonical root/stored-resolver array, helper returns and prefix/alias rules match source in 21 complete scoped direct/lowering/cache observations per frontend. Six Red/Green specs cover storage and injected-cycle validation before expansion. Created-LHS IDs and lowered rules are not implicitly invalidated by later edits; programmatic replacement/injection/prepending execute in separate native/source C gates. Native typed/module/numeric/String/reflection and lifecycle/validation depth domains remain partial; see plans/parity/parameterized-registry-projections.md. Feature-flag phase: bare Bool locations/required/no_stdlib readers preserve stored state independently of native predicate overrides; source-compatible warning/library/template consumers use them. Twenty-seven complete paired Boolean/directive/reference-inference/library observations, nine exact CLI cases per frontend and separate generated location execution cover this scoped contract. Native Bool/typed token/Int32, dynamic Ruby truthiness, whole Grammar and C/Crystal output boundaries remain explicit; see plans/parity/grammar-feature-flags.md. Normalized-rule phase: typed replacement rules/sym_to_rules stores preserve supplied array/hash and shared rule/bucket identities independently. Explicit fill appends without clearing and returns the current rules array. Sixteen complete direct/query/metadata/LALR/IELR graph observations per frontend and separate native/source C execution cover copied stores, index selection and cloned-action edits with explicit refill. Native optional queries ignore Hash defaults; fill skips unresolved LHS where source raises. Dynamic/nil/uninitialized/Int32/custom Hash domains and invalidation/repeated-prepare behavior remain partial; no new ported completion is claimed. See plans/parity/normalized-rule-projections.md. Rule-builder registry phase: typed replacement-array and shared builder identities, clear/reappend helper return and factory counter/resolver linkage have direct evidence. Thirty-nine complete paired observations cover pre-prepare selection/order, factory RHS/action/line/precedence edits, explicit and implicit starts, inline replacement, parameterized cache reuse, midrule/empty lowering, exact empty-registry errors, sixteen LALR/IELR graphs and post-prepare projection independence. Separate generated execution covers selection, factory edits and inline/parameterized preparation in both frontend/generated lexer modes. Ruby frozen RHS/normalized arrays versus native writable collections, dynamic/nil/foreign-builder inputs, Int32 rule IDs and repeated prepare remain outside the shared domain; all reviewed rows remain partial. See plans/parity/rule-builder-registry.md."
       },
       "references": [
         {
@@ -5299,6 +5527,41 @@
         {
           "role": "documentation",
           "locator": "plans/parity/normalized-rule-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_builder_registry_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_builders.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/builder_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_builders.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-builder-registry.md",
           "scheme": "path"
         }
       ]

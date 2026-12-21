@@ -1,0 +1,12 @@
+select
+value=12
+status=0
+factory
+value=3
+status=0
+inline
+value=14
+status=0
+parameterized
+value=14
+status=0

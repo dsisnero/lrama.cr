@@ -2,11 +2,11 @@
 
 ## Where we are
 
-- **Current focus:** [Normalized-rule projections](parity/normalized-rule-projections.md), complete:
-  replacement identity, independent lookup storage, state/execution and Logos main qualification.
+- **Current focus:** [Rule-builder registry](parity/rule-builder-registry.md), complete:
+  replacement-array identity, pre-prepare edits, lowering, state and execution checks.
 - **Next up — feature-sized phases:**
-  1. [Rule-builder registry](parity/rule-builder-registry.md), queued: Red replacement
-     array identity, then pre-prepare edits, lowering, LALR/IELR and execution checks.
+  1. [Type declaration registry](parity/type-declaration-registry.md), queued:
+     Red replacement-array identity, then tagged lowering, states and execution.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
@@ -53,17 +53,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 233 `ported`, 295 `partial`, 13 `intentional_divergence`,
-    1,441 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 233 `ported`, 298 `partial`, 13 `intentional_divergence`,
+    1,438 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `be735e7` feature flags; `6af732b` registry edits; `f1e2316` parameter contracts.
+- **Last checkpoints:** `e7ca1e4` normalized rules; `be735e7` feature flags; `6af732b` registry edits.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-20):** `make lint` (201 files), `make test` (1,402 examples),
+- **Gates (2026-12-20):** `make lint` (202 files), `make test` (1,408 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -96,7 +96,8 @@
   `make spec-rule-values`: 41 full paired observations; native hashing/Item/default
   arrays asserted separately; 24 focused source grammar/trace examples.
   `make spec-feature-flags`: 27 paired / nine CLI observations per frontend; twelve native / three C parses.
-  `make spec-normalized-rules`: 16 paired rule/index/state observations; twelve native / three C parses.
+  `spec-normalized-rules`: 16 paired observations; twelve native / three C parses.
+  `spec-rule-builders`: 39 paired registry/lowering/state observations; sixteen native / four C parses.
   `make spec-directives`: 426 paired observations, eight native `%lexer` cases and generated execution.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
   bounds seven malformed comments and executes generated commented-LHS programs.

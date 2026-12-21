@@ -247,3 +247,13 @@ Optional native lookup ignores Hash defaults and fill skips unresolved LHS value
 Ruby honors defaults and raises for an unresolved LHS. Those existing limits,
 typed collections, Int32 numbers and repeated-preparation boundaries remain
 partial. See [the scoped evidence](../plans/parity/normalized-rule-projections.md).
+
+## Rule-builder registry
+
+`Grammar#rule_builders=` retains the supplied typed array and builder identities.
+Edit the registry before one preparation; `add_rule_builder` appends to the current
+array and returns it. Factory builders retain supplied counters and the grammar
+resolver. Inline expansion replaces the array, so a retained pre-prepare array is
+not the expanded registry. Replacing builders after preparation leaves existing
+normalized rules and index storage unchanged. Ruby RHS freezing and native writable
+collections remain an explicit boundary. See [scoped contracts and execution](../plans/parity/rule-builder-registry.md).

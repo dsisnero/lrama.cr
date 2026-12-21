@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "reverse",
+    "grammar": "%token A B\n%%\nstart: A;\nother: B;\n"
+  },
+  {
+    "mode": "select",
+    "grammar": "%token A B\n%%\nstart: A | B;\n"
+  },
+  {
+    "mode": "factory",
+    "grammar": "%token A B\n%left B\n%%\nstart[result]: A { $result = $1; };\nother: B { $$ = $1; };\n"
+  },
+  {
+    "mode": "inline",
+    "grammar": "%token A B\n%rule %inline atom: A | B;\n%%\nstart[result]: atom { $result = $1; };\nother: B;\n"
+  },
+  {
+    "mode": "parameterized",
+    "grammar": "%token A B\n%rule wrap(X): X { $$ = $1; };\n%%\nstart: wrap(A) wrap(A) { $$ = $1; };\nother: B;\n"
+  },
+  {
+    "mode": "explicit-start",
+    "grammar": "%start start\n%token A B\n%%\nother: B;\nstart: A;\n"
+  },
+  {
+    "mode": "midrule",
+    "grammar": "%token A B\n%%\nstart: A { $$ = $1; } B { $$ = $2; };\nother: B;\n"
+  },
+  {
+    "mode": "empty-body",
+    "grammar": "%token A\n%%\nstart: %empty { $$ = 1; };\nother: A;\n"
+  },
+  {
+    "mode": "empty",
+    "grammar": "%token A\n%%\nstart: A;\n"
+  }
+]

@@ -201,3 +201,9 @@ regex dependency sources. Its
 source boundary probes and separate generated execution. Six reviewed ledger
 rows remain partial for documented collection, Hash-default and unresolved-value
 domains; verification evidence does not apply a new ported completion.
+
+The [builder-registry profile](../plans/builder-workflow.json) compares 39 complete
+source/default/Logos observations, including preparation and sixteen state graphs.
+[Its archive](../plans/receipts/rule-builders/README.md) retains identity Red/Green,
+execution and gate results. Source-only Ruby declaration mapping remains explicit;
+seven reviewed rows stay partial, with no new ported completion.

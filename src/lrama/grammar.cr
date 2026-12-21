@@ -44,7 +44,7 @@ module Lrama
     property error_tokens : Array(ErrorToken)
     getter symbols_resolver : Grammar::Symbols::Resolver
     getter parameterized_resolver : Grammar::Parameterized::Resolver
-    getter rule_builders : Array(Grammar::RuleBuilder)
+    property rule_builders : Array(Grammar::RuleBuilder)
     property rules : Array(Grammar::Rule)
     property after_shift : Lexer::Token::Base?
     property before_reduce : Lexer::Token::Base?

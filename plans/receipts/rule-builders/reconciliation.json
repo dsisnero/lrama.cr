@@ -1,0 +1,111 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#add_accept_rule",
+      "source_name": "Lrama::Grammar#add_accept_rule",
+      "source_kind": "method",
+      "canonical": "grammar_add_accept_rule",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#add_rule_builder",
+      "source_name": "Lrama::Grammar#add_rule_builder",
+      "source_kind": "method",
+      "canonical": "grammar_add_rule_builder",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#create_rule_builder",
+      "source_name": "Lrama::Grammar#create_rule_builder",
+      "source_kind": "method",
+      "canonical": "grammar_create_rule_builder",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#normalize_rules",
+      "source_name": "Lrama::Grammar#normalize_rules",
+      "source_kind": "method",
+      "canonical": "grammar_normalize_rules",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#resolve_inline_rules",
+      "source_name": "Lrama::Grammar#resolve_inline_rules",
+      "source_kind": "method",
+      "canonical": "grammar_resolve_inline_rules",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#setup_rules",
+      "source_name": "Lrama::Grammar#setup_rules",
+      "source_kind": "method",
+      "canonical": "grammar_setup_rules",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_rule_builder",
+      "name": "add_rule_builder",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_rule_builder",
+      "signature": "(Grammar::RuleBuilder builder)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.create_rule_builder",
+      "name": "create_rule_builder",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.create_rule_builder",
+      "signature": "(Grammar::Counter rule_counter, Grammar::Counter midrule_action_counter)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.resolve_inline_rules",
+      "name": "resolve_inline_rules",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.resolve_inline_rules",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.normalize_rules",
+      "name": "normalize_rules",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.normalize_rules",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.setup_rules",
+      "name": "setup_rules",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.setup_rules",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_accept_rule",
+      "name": "add_accept_rule",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_accept_rule",
+      "signature": "()"
+    }
+  ],
+  "manual_review": "All six source methods have manually reviewed native counterparts and complete paired preparation/state evidence; source-only Ruby owner mapping remains unmapped_source and is not automatic qualified-owner equivalence. Bare rule_builders accessors have no standalone callable occurrence IDs. Seven reviewed ledger rows stay partial for freezing, typed/dynamic/foreign inputs, Int32 and repeated-preparation boundaries; no ported completion applied."
+}

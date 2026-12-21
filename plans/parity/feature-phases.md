@@ -253,6 +253,16 @@ exercise copied stores, index-only selection and cloned actions with fresh fill.
 Six ledger rows remain partial for explicit Hash/unresolved/dynamic domains.
 Next is the pre-prepare rule-builder registry and its replacement-array Red.
 
+## Phase 15 — Rule-builder registry contracts (complete)
+
+[Identity, preparation, lowering and execution](rule-builder-registry.md).
+The typed setter retains assigned array/builders; current-array helper returns and
+factory linkage have direct evidence. Inline expansion replaces the registry;
+pre-prepare edits drive 39 paired observations, sixteen LALR/IELR graphs and
+four source C / sixteen native parses. Seven scoped rows remain partial for
+freezing, dynamic/foreign inputs, Int32 and repeated-preparation boundaries.
+Next is type declaration replacement and tagged lowering/execution.
+
 ## Checkpoint history
 
 Historical implementation checkpoints, retained from the live plan; current focus
