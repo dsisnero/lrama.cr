@@ -85,7 +85,7 @@ module Lrama
         private def merge_term(sym, id, alias_name, tag, token_id, location)
           if tag && (previous_tag = sym.tag)
             message = terminal_error("%type redeclaration for #{id.name}", location)
-            message += "\n" + previous_tag.location.generate_error_message("previous declaration")
+            message += "\n" + previous_tag.location!.generate_error_message("previous declaration")
             raise message
           end
           if token_id && sym.token_id && sym.token_id != token_id

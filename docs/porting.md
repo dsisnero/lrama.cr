@@ -210,7 +210,15 @@ seven reviewed rows stay partial, with no new ported completion.
 
 The [type-registry profile](../plans/type-workflow.json) records 39 shared
 source/default/Logos observations. Integration separately checks two complete
-source/native synthetic-tag-location boundary snapshots, excluded from those
-counts. [Archived evidence](../plans/receipts/type-registry/README.md) also retains
+prepared-midrule snapshots, now matching source nil tag sites and excluded from
+those historical shared counts. [Archived evidence](../plans/receipts/type-registry/README.md) also retains
 generated execution, Red/Green and gates. Three reviewed rows remain partial;
 existing Type/resolver historical claims are unchanged.
+
+The [synthetic-tag profile](../plans/synthetic-tag-workflow.json) compares 41
+complete source/default/Logos observations, retaining nil versus actual sites.
+[Its archive](../plans/receipts/synthetic-tags/README.md) includes both Reds, lowering,
+eight full state graphs and generated execution. The prior type-registry native
+boundary fixture remains historical; current integration now matches the source
+fixture. Native missing-location guards are explicit exception boundaries, and
+fourteen reviewed rows remain partial without a new ported completion.

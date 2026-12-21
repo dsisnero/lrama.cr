@@ -52,7 +52,7 @@ puts "action.fresh=#{[!resolved.same?(template), !resolved.code.same?(code)].ins
 puts "action.code=#{resolved.code.s_value}"
 puts "action.references=#{resolved.code.references.map(&.name).inspect}"
 puts "action.numeric=#{resolved.code.references.last.number}"
-puts "action.metadata=#{[resolved.alias_name, resolved.tag == tag, resolved.location.first_line, resolved.code.location.first_line].inspect}"
+puts "action.metadata=#{[resolved.alias_name, resolved.tag == tag, resolved.location.first_line, resolved.code.location!.first_line].inspect}"
 puts "action.template=#{[retained.name, rhs.action.same?(template)].inspect}"
 empty = Lrama::Grammar::Node::RuleRhs::Empty.new(location: location)
 prec = Lrama::Grammar::Node::RuleRhs::Prec.new(token: parameter, location: wrapper_location)
@@ -72,7 +72,7 @@ builder.add_rhs(Lrama::Grammar::Node::RuleRhs::Action.new(code: inline_code, ali
 builder.complete_input
 expanded = Lrama::Grammar::Inline::Resolver.new(builder).resolve.first.action || raise "Expected action"
 puts "inline.code=#{expanded.code.s_value}"
-puts "inline.metadata=#{[expanded.alias_name, expanded.tag == tag, expanded.location.first_line, expanded.code.location.first_line].inspect}"
+puts "inline.metadata=#{[expanded.alias_name, expanded.tag == tag, expanded.location.first_line, expanded.code.location!.first_line].inspect}"
 puts "inline.original=#{inline_code.s_value}"
 
 grammar = contract_parse("%token NUM\n%%\nexpr: NUM { $1 }[mid]<i> NUM { $mid };\n%%\n")

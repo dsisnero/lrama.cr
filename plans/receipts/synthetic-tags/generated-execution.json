@@ -1,0 +1,23 @@
+{
+  "command": "CRYSTAL_CACHE_DIR=.crystal-cache/flags-integration make spec-synthetic-tags",
+  "status": "passed",
+  "source_c_programs": 4,
+  "source_c_parses": 4,
+  "native_programs": 4,
+  "native_parses": 16,
+  "stdout": {
+    "source": "ordinary\nvalue=14\nstatus=0\nparameterized\nvalue=24\nstatus=0\ninline\nvalue=16\nstatus=0\nmidrule\nvalue=16\nstatus=0\n",
+    "default-default": "ordinary\nvalue=14\nstatus=0\nparameterized\nvalue=24\nstatus=0\ninline\nvalue=16\nstatus=0\nmidrule\nvalue=16\nstatus=0\n",
+    "default-logos": "ordinary\nvalue=14\nstatus=0\nparameterized\nvalue=24\nstatus=0\ninline\nvalue=16\nstatus=0\nmidrule\nvalue=16\nstatus=0\n",
+    "logos-default": "ordinary\nvalue=14\nstatus=0\nparameterized\nvalue=24\nstatus=0\ninline\nvalue=16\nstatus=0\nmidrule\nvalue=16\nstatus=0\n",
+    "logos-logos": "ordinary\nvalue=14\nstatus=0\nparameterized\nvalue=24\nstatus=0\ninline\nvalue=16\nstatus=0\nmidrule\nvalue=16\nstatus=0\n"
+  },
+  "former_boundary_check": {
+    "command": "make spec-type-registry",
+    "source_fixture": "spec/fixtures/type_registry/source-boundaries.jsonl",
+    "sha256": "8b333d75d03d732567bd945e809d43eaf784aec2e49dff161a1ae3ef96a51534",
+    "complete_snapshots": 2,
+    "source_default_logos_match": true,
+    "historical_native_fixture_retained": true
+  }
+}

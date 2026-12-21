@@ -1,0 +1,18 @@
+[
+  {
+    "name": "ordinary",
+    "grammar": "%token <value> A\n%type <value> start\n%%\nstart: A { $<value>$ = $<value>1; };\n"
+  },
+  {
+    "name": "parameterized",
+    "grammar": "%token <value> A\n%type <value> start\n%rule wrap(X) <value>: X { $<value>$ = $<value>1; };\n%%\nstart: wrap(A) { $<value>$ = $<value>1; };\n"
+  },
+  {
+    "name": "inline",
+    "grammar": "%token <value> A B\n%type <value> start\n%rule %inline pick(X): X { $<value>1 };\n%%\nstart: pick(A) B { $<value>$ = $1 + $<value>2; };\n"
+  },
+  {
+    "name": "midrule",
+    "grammar": "%token <value> A\n%type <value> start\n%%\nstart: A { $<value>$ = $<value>1; } A { $<value>$ = $<value>2; };\n"
+  }
+]

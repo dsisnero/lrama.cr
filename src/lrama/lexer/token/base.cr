@@ -5,18 +5,23 @@ module Lrama
     module Token
       class Base
         getter s_value : String
-        getter location : Location
+        getter location : Location?
         getter errors : Array(String)
         property alias_name : String?
         property? referred : Bool
 
-        def initialize(@s_value : String, @location : Location, @alias_name : String? = nil)
+        def initialize(@s_value : String, @location : Location? = nil, @alias_name : String? = nil)
           @errors = [] of String
           @referred = false
         end
 
-        def loc : Location
+        def loc : Location?
           location
+        end
+
+        # Native guard for consumers that require a real source occurrence.
+        def location! : Location
+          location || raise "Token has no source location"
         end
 
         def to_s(io : IO) : Nil
@@ -32,19 +37,19 @@ module Lrama
         end
 
         def first_line
-          location.first_line
+          location!.first_line
         end
 
         def first_column
-          location.first_column
+          location!.first_column
         end
 
         def last_line
-          location.last_line
+          location!.last_line
         end
 
         def last_column
-          location.last_column
+          location!.last_column
         end
 
         def line
@@ -56,7 +61,7 @@ module Lrama
         end
 
         def invalid_ref(ref : Grammar::Reference, message : String)
-          location = self.location.partial_location(ref.first_column, ref.last_column)
+          location = location!.partial_location(ref.first_column, ref.last_column)
           raise ParseError.new(location.generate_error_message(message))
         end
 

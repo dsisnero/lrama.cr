@@ -1,0 +1,78 @@
+{
+  "logos_revision": "42318eeb4a3c52da185ac5adbfb8a7ee1aa230cd",
+  "gates": [
+    {
+      "command": "make lint",
+      "status": "passed",
+      "evidence": "204 inspected, 0 failures",
+      "log_sha256": "3105c0d950aff78d42d712d9fd461d5943972cc05c8dcbb5f8601c1a779379f4"
+    },
+    {
+      "command": "./bin/ameba scripts/audit/synthetic_tags.cr scripts/audit/tag_execution.cr scripts/audit/action_contracts.cr scripts/audit/declaration_code.cr",
+      "status": "passed",
+      "evidence": "4 inspected, 0 failures",
+      "log_sha256": "15521c6b58ec29a87730a03bcbaf7623d78c50c4791e988dd9236f6b152c3e97"
+    },
+    {
+      "command": "make test",
+      "status": "passed",
+      "evidence": "1420 examples, 0 failures, 0 errors, 0 pending",
+      "log_sha256": "f559c77a586bab5c13e29daa3319f0889767fef46936ecc0f4e67e9473d665ad"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "Generated lexer contracts pass for default and Logos backends.",
+      "log_sha256": "6c292da73f914b848e4c9563170739e1629a3fa5b9f598b6a1f009236cec2789"
+    },
+    {
+      "command": "make build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully: 1475 events; JSON, pprof, and folded stacks verified",
+      "log_sha256": "5cc28013953a5107e4d067a900f7f18e4ebb965a63078deec318aaa48309af61"
+    },
+    {
+      "command": "make spec-synthetic-tags",
+      "status": "passed",
+      "evidence": "41 complete synthetic/located tag, translation, lowering and state observations match both frontends; sixteen native and four source C parses exercise ordinary, parameterized, inline and midrule tags.",
+      "log_sha256": "df7189aefec898f85b3584292e276094f93aa9dfbbc82d54050f7eaa0fd995ad"
+    },
+    {
+      "command": "make spec-runtime-execution",
+      "status": "passed",
+      "evidence": "15 runtime scenarios / 24 parses pass across eight programs; complete default, midrule/location and recovery hook traces match six source-generated C programs",
+      "log_sha256": "ebfda43d13a0a743b5b49a086d61fe73d30a8aa96e5d35f83020235aafe206a2"
+    },
+    {
+      "command": "make spec-diagnostics",
+      "status": "passed",
+      "evidence": "106 complete warning observations and 34 CLI workflows match Ruby in both frontends; four generated programs pass for empty and numeric input",
+      "log_sha256": "d7b122fa9acc457518e9c027136fb2791620b11ea65b92a94ea11bb45aa3d5de"
+    },
+    {
+      "command": "make spec-actions spec-lowering spec-type-registry",
+      "status": "passed",
+      "evidence": "39 complete shared type registry/lowering/state observations match both frontends; two formerly divergent reference-location snapshots now match the source; sixteen native and four source C parses exercise reordered, rebuilt, parameterized and inline tags.",
+      "log_sha256": "ba9d8fb7906e9384793f08ef74a4deaccbbf65bb6d5a5dc0879162473902b0a0"
+    },
+    {
+      "command": "source RSpec: lexer_spec.rb lexer/token/user_code_spec.rb grammar_spec.rb parser_spec.rb",
+      "status": "passed",
+      "evidence": "286 examples, 0 failures",
+      "log_sha256": "22f26bf319f95a21feeffb8ad88abc09062fbf5fadc81bc4ad12b37c639aaabd"
+    },
+    {
+      "command": "make spec-lexer-tokens spec-source-locations spec-declaration-code spec-terminals",
+      "status": "passed",
+      "evidence": "70 token / 55 source-location / 74 declaration observations, declaration generated execution and terminal resolution probes pass in both frontends",
+      "log_sha256": "3ff23868318f37e0cfcf0225af93db096df98bab3779122b9b3743ff73132cae"
+    },
+    {
+      "command": "make inventory porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows; source pin/digest, references and export match); typed reconcile and worklist succeeded",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    }
+  ],
+  "inventory_baseline_warning": "declaration discovery is complete; 17 test-provider report(s) failed (unchanged baseline)"
+}

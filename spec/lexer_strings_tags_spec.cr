@@ -16,7 +16,7 @@ describe "Quoted aliases and member tags" do
         while token = lexer.next_token
           next unless token[0].to_s == kind
           token[1].s_value.should eq(literal.as_s)
-          site = token[1].location
+          site = token[1].location!
           start = text.index(literal.as_s) || raise "Missing fixture token"
           [site.first_line, site.first_column, site.last_line, site.last_column].should eq([1, start, 1, start + literal.as_s.size])
           found = true

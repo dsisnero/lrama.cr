@@ -72,16 +72,16 @@ module Lrama
         def self.from_token(token : Lexer::Token::Base) : Rhs
           case token
           when Lexer::Token::UserCode
-            Action.new(code: token, alias_name: token.alias_name, tag: token.tag, location: token.location)
+            Action.new(code: token, alias_name: token.alias_name, tag: token.tag, location: token.location!)
           when Lexer::Token::Empty
-            Empty.new(location: token.location)
+            Empty.new(location: token.location!)
           else
             symbol(token)
           end
         end
 
         def self.symbol(token : Lexer::Token::Base) : Symbol
-          Symbol.new(token: token, alias_name: token.alias_name, location: token.location)
+          Symbol.new(token: token, alias_name: token.alias_name, location: token.location!)
         end
       end
     end

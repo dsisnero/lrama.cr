@@ -73,13 +73,14 @@ describe "Type registry error boundaries" do
     grammar.find_symbol_by_s_value!("A").tag.should be_nil
   end
 
-  it "retains the native action site on an explicit reference tag" do
+  it "keeps explicit reference tags locationless without losing the action site" do
     grammar = type_registry_grammar("%token A\n%%\nstart: A { $<value>$ = $1; };\n")
     grammar.prepare
     rule = grammar.rules.last
     code = rule.token_code || raise "Missing code"
     tag = code.references.first.ex_tag || raise "Missing explicit tag"
     tag.s_value.should eq("<value>")
-    tag.location.same?(code.location).should be_true
+    tag.location.should be_nil
+    code.location.should_not be_nil
   end
 end

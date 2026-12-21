@@ -37,7 +37,7 @@ describe "Action reference quoted text and comments" do
       lexer.end_symbol = "}"
       token = lexer.next_token || raise "Missing action"
       token[1].s_value.should eq(body)
-      token[1].location.last_column.should eq(body.size)
+      token[1].location!.last_column.should eq(body.size)
       lexer.status = :initial
       lexer.next_token.try(&.[0]).should eq("}")
       lexer.next_token.try(&.[0]).should eq(";")

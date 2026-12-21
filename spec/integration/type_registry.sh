@@ -28,7 +28,7 @@ Path(sys.argv[2]).write_text(result.stdout)
 PY
   diff -u "$scratch/ruby.jsonl" "$scratch/$frontend.jsonl"
   "$scratch/probe-$frontend" --boundaries > "$scratch/$frontend-boundaries.jsonl"
-  diff -u spec/fixtures/type_registry/native-boundaries.jsonl "$scratch/$frontend-boundaries.jsonl"
+  diff -u spec/fixtures/type_registry/source-boundaries.jsonl "$scratch/$frontend-boundaries.jsonl"
   crystal run ${flags[@]+"${flags[@]}"} scripts/audit/type_execution.cr -- "$scratch/program.cr"
   if [[ "$frontend" == default ]]; then cp "$scratch/program.cr" "$scratch/program-default.cr"; else diff -u "$scratch/program-default.cr" "$scratch/program.cr"; fi
   for backend in default logos; do
@@ -46,4 +46,4 @@ PY
     diff -u "$scratch/source.txt" "$binary.txt"
   done
 done
-echo "39 complete shared type registry/lowering/state observations match both frontends; two full reference-location boundary snapshots are checked separately; sixteen native and four source C parses exercise reordered, rebuilt, parameterized and inline tags."
+echo "39 complete shared type registry/lowering/state observations match both frontends; two formerly divergent reference-location snapshots now match the source; sixteen native and four source C parses exercise reordered, rebuilt, parameterized and inline tags."

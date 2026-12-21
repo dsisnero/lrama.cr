@@ -64,21 +64,21 @@ module Lrama
     end
 
     private def handle_token(token : Lexer::TokenValue)
-      @declaration_location = token[1].location
+      @declaration_location = token[1].location!
       return if handle_section_token(token)
       return if handle_inline_code(token)
       if @section == :rules
         return if handle_rules_token(token)
       end
       return if handle_declaration_token(token)
-      @grammar.nodes << Grammar::Node::NativeToken.new(token: token, section: @section, location: token[1].location)
+      @grammar.nodes << Grammar::Node::NativeToken.new(token: token, section: @section, location: token[1].location!)
     end
 
     private def handle_section_token(token : Lexer::TokenValue)
       token_value = token[0]
       if token_value == "%{"
         begin_c_declaration("%}")
-        capture_c_declaration(:prologue, token[1].as(Lexer::Token::Token).location)
+        capture_c_declaration(:prologue, token[1].as(Lexer::Token::Token).location!)
         return true
       end
       if token_value == "%%"
@@ -280,10 +280,10 @@ module Lrama
       end_c_declaration
       if kind == :prologue
         closing = expect_token("%}")
-        location = merge_rhs_locations(start_location || code.location, closing[1].location)
+        location = merge_rhs_locations(start_location || code.location!, closing[1].location!)
         @grammar.nodes << Grammar::Node::PrologueDecl.new(code: code, location: location)
       else
-        @grammar.nodes << Grammar::Node::NativeToken.new(token: token, section: @section, location: code.location)
+        @grammar.nodes << Grammar::Node::NativeToken.new(token: token, section: @section, location: code.location!)
       end
     end
 
@@ -313,26 +313,26 @@ module Lrama
 
     private def parse_require
       token = expect_token(:STRING)
-      @grammar.nodes << Grammar::Node::RequireDecl.new(location: merge_rhs_locations(@declaration_location, token[1].location))
+      @grammar.nodes << Grammar::Node::RequireDecl.new(location: merge_rhs_locations(@declaration_location, token[1].location!))
     end
 
     private def parse_expect
       token = expect_token(:INTEGER)
-      @grammar.nodes << Grammar::Node::ExpectDecl.new(number: token[1].as(Lexer::Token::Int).value, location: merge_rhs_locations(@declaration_location, token[1].location))
+      @grammar.nodes << Grammar::Node::ExpectDecl.new(number: token[1].as(Lexer::Token::Int).value, location: merge_rhs_locations(@declaration_location, token[1].location!))
     end
 
     private def parse_define
       variable = expect_token(:IDENTIFIER)[1]
-      last = variable.location
+      last = variable.location!
       value = nil
       if token = next_token
         case token[0]
         when "{"
           value = expect_value_token[1].s_value
-          last = expect_token("}")[1].location
+          last = expect_token("}")[1].location!
         when :IDENTIFIER, :STRING
           value = token[1].s_value
-          last = token[1].location
+          last = token[1].location!
         else
           unread_token(token)
         end
@@ -358,12 +358,12 @@ module Lrama
 
     private def parse_start
       token = expect_token(:IDENTIFIER)
-      @grammar.nodes << Grammar::Node::StartDecl.new(id: token[1].as(Lexer::Token::Ident), location: merge_rhs_locations(@declaration_location, token[1].location))
+      @grammar.nodes << Grammar::Node::StartDecl.new(id: token[1].as(Lexer::Token::Ident), location: merge_rhs_locations(@declaration_location, token[1].location!))
     end
 
     private def parse_after_hook(kind : Symbol)
       id = expect_token(:IDENTIFIER)[1].as(Lexer::Token::Ident)
-      location = merge_rhs_locations(@declaration_location, id.location)
+      location = merge_rhs_locations(@declaration_location, id.location!)
       node = case kind
              when :after_shift             then Grammar::Node::AfterShiftDecl.new(id: id, location: location)
              when :before_reduce           then Grammar::Node::BeforeReduceDecl.new(id: id, location: location)
@@ -386,7 +386,7 @@ module Lrama
     end
 
     private def on_action_error(message : String, token : (Lexer::Token::Base | Grammar::Node::Base)? = nil)
-      location = token ? token.location : @lexer.location
+      location = token ? (token.location || raise "Token has no source location") : @lexer.location
       raise ParseError.new(location.generate_error_message(message))
     end
 
@@ -395,20 +395,20 @@ module Lrama
       token = @lexer.next_token
       raise ParseError.new("Expected epilogue user code") unless token && token[0] == :C_DECLARATION
       code = token[1].as(Lexer::Token::UserCode)
-      @grammar.nodes << Grammar::Node::EpilogueDecl.new(code: code, location: merge_rhs_locations(@declaration_location, code.location))
+      @grammar.nodes << Grammar::Node::EpilogueDecl.new(code: code, location: merge_rhs_locations(@declaration_location, code.location!))
       end_c_declaration
       @section = :epilogue
     end
 
     private def parse_union
       code = parse_param_block
-      @grammar.nodes << Grammar::Node::UnionDecl.new(code: code, location: code.location)
+      @grammar.nodes << Grammar::Node::UnionDecl.new(code: code, location: code.location!)
     end
 
     private def parse_percent_code
       id = expect_token(:IDENTIFIER)[1].as(Lexer::Token::Ident)
       code = parse_param_block
-      @grammar.nodes << Grammar::Node::CodeDecl.new(id: id, code: code, location: merge_rhs_locations(@declaration_location, code.location))
+      @grammar.nodes << Grammar::Node::CodeDecl.new(id: id, code: code, location: merge_rhs_locations(@declaration_location, code.location!))
     end
 
     private def parse_lexer_spec
@@ -419,7 +419,7 @@ module Lrama
       ensure
         @lexer.lexer_spec_body = previous_mode
       end
-      @grammar.nodes << Grammar::Node::NativeLexerDecl.new(code: code, location: merge_rhs_locations(@declaration_location, code.location))
+      @grammar.nodes << Grammar::Node::NativeLexerDecl.new(code: code, location: merge_rhs_locations(@declaration_location, code.location!))
     end
 
     private def parse_code_declaration(kind : Symbol)
@@ -427,9 +427,9 @@ module Lrama
       targets = parse_ident_or_tags
       syntax_error(@pending_token) if targets.empty?
       node = case kind
-             when :printer     then Grammar::Node::PrinterDecl.new(ident_or_tags: targets, code: code, location: code.location)
-             when :destructor  then Grammar::Node::DestructorDecl.new(ident_or_tags: targets, code: code, location: code.location)
-             when :error_token then Grammar::Node::ErrorTokenDecl.new(ident_or_tags: targets, code: code, location: code.location)
+             when :printer     then Grammar::Node::PrinterDecl.new(ident_or_tags: targets, code: code, location: code.location!)
+             when :destructor  then Grammar::Node::DestructorDecl.new(ident_or_tags: targets, code: code, location: code.location!)
+             when :error_token then Grammar::Node::ErrorTokenDecl.new(ident_or_tags: targets, code: code, location: code.location!)
              else                   raise "Unknown code declaration: #{kind}"
              end
       @grammar.nodes << node
@@ -438,7 +438,7 @@ module Lrama
     private def parse_param_assignment(kind : Symbol)
       params = parse_param_blocks
       syntax_error(@pending_token) if params.empty?
-      location = merge_rhs_locations(@declaration_location, params.last.location)
+      location = merge_rhs_locations(@declaration_location, params.last.location!)
       node = case kind
              when :lex_param   then Grammar::Node::LexParamDecl.new(params: params, location: location)
              when :parse_param then Grammar::Node::ParseParamDecl.new(params: params, location: location)
@@ -450,7 +450,7 @@ module Lrama
 
     private def parse_initial_action
       code = parse_param_block
-      @grammar.nodes << Grammar::Node::InitialActionDecl.new(code: code, location: merge_rhs_locations(@declaration_location, code.location))
+      @grammar.nodes << Grammar::Node::InitialActionDecl.new(code: code, location: merge_rhs_locations(@declaration_location, code.location!))
     end
 
     private def parse_type_declarations
@@ -563,8 +563,8 @@ module Lrama
         unread_token(alias_token) if alias_token
         alias_value = nil
       end
-      last = alias_value.try(&.location) || number_token.try(&.location) || id.location
-      Grammar::Node::Token.new(id: id, token_id: number_token.try(&.value), alias_name: alias_value.try(&.s_value), tag: current_tag, location: merge_rhs_locations(id.location, last))
+      last = alias_value.try(&.location!) || number_token.try(&.location!) || id.location!
+      Grammar::Node::Token.new(id: id, token_id: number_token.try(&.value), alias_name: alias_value.try(&.s_value), tag: current_tag, location: merge_rhs_locations(id.location!, last))
     end
 
     private def parse_symbol_declarations
@@ -578,7 +578,7 @@ module Lrama
           next
         end
         if id = symbol_token_from(token)
-          symbols << Grammar::Node::Symbol.new(id: id, tag: tag, location: id.location)
+          symbols << Grammar::Node::Symbol.new(id: id, tag: tag, location: id.location!)
           next
         end
         unread_token(token)
@@ -599,7 +599,7 @@ module Lrama
           next
         end
         if id = id_token_from(token)
-          tokens << Grammar::Node::Token.new(id: id, tag: tag, location: id.location)
+          tokens << Grammar::Node::Token.new(id: id, tag: tag, location: id.location!)
           next
         end
         unread_token(token)
@@ -627,7 +627,7 @@ module Lrama
         rule_name = token[1].as(Lexer::Token::Ident).s_value
         colon = expect_token(":")[1]
         rhs_list = parse_parameterized_rhs_list
-        last = parameterized_last_location(rhs_list, colon.location)
+        last = parameterized_last_location(rhs_list, colon.location!)
         @grammar.nodes << Grammar::Node::ParameterizedRule.new(name: rule_name, parameters: [] of Lexer::Token::Base, rhs_list: rhs_list, is_inline: true, location: merge_rhs_locations(@declaration_location, last))
       when :IDENTIFIER
         rule_name = token[1].s_value
@@ -645,7 +645,7 @@ module Lrama
         end
         colon = expect_token(":")[1]
         rhs_list = parse_parameterized_rhs_list
-        last = parameterized_last_location(rhs_list, colon.location)
+        last = parameterized_last_location(rhs_list, colon.location!)
         @grammar.nodes << Grammar::Node::ParameterizedRule.new(name: rule_name, parameters: args, rhs_list: rhs_list, tag: tag, is_inline: inline, location: merge_rhs_locations(@declaration_location, last))
       else
         raise ParseError.new("Expected rule identifier after %rule")
@@ -678,7 +678,7 @@ module Lrama
       alias_name = parse_named_ref
       expect_token(":")
       parse_rhs_list.each do |rhs|
-        @grammar.nodes << Grammar::Node::Rule.new(id: lhs_token, alias_name: alias_name, rhs: rhs, location: lhs_token.location)
+        @grammar.nodes << Grammar::Node::Rule.new(id: lhs_token, alias_name: alias_name, rhs: rhs, location: lhs_token.location!)
       end
       consume_semicolons
     end
@@ -802,7 +802,7 @@ module Lrama
       else
         @trailing_prec_seen = true
       end
-      builder << Grammar::Node::RuleRhs::Prec.new(token: sym, location: sym.location)
+      builder << Grammar::Node::RuleRhs::Prec.new(token: sym, location: sym.location!)
       true
     end
 
@@ -810,7 +810,7 @@ module Lrama
       unread_token(token)
       user_code = parse_action
       named_ref = parse_named_ref
-      builder << Grammar::Node::RuleRhs::Action.new(code: user_code, alias_name: named_ref, location: user_code.location)
+      builder << Grammar::Node::RuleRhs::Action.new(code: user_code, alias_name: named_ref, location: user_code.location!)
       true
     end
 
@@ -823,7 +823,7 @@ module Lrama
       tag = parse_optional_tag
       builder << Grammar::Node::RuleRhs::InstantiateRule.new(
         name: ident.s_value,
-        location: merge_rhs_locations(ident.location, tag.try(&.location) || closing.location),
+        location: merge_rhs_locations(ident.location!, tag.try(&.location!) || closing.location!),
         alias_name: named_ref,
         args: args,
         lhs_tag: tag
@@ -837,12 +837,12 @@ module Lrama
       if suffix
         builder << Grammar::Node::RuleRhs::InstantiateRule.new(
           name: suffix[0],
-          location: symbol.location,
+          location: symbol.location!,
           args: [Grammar::Node::RuleRhs.symbol(symbol)] of Grammar::Node::RuleRhs::Value
         )
       else
         named_ref = parse_named_ref
-        builder << Grammar::Node::RuleRhs::Symbol.new(token: symbol, alias_name: named_ref, location: symbol.location)
+        builder << Grammar::Node::RuleRhs::Symbol.new(token: symbol, alias_name: named_ref, location: symbol.location!)
       end
       true
     end
@@ -864,7 +864,7 @@ module Lrama
     end
 
     private def handle_rhs_empty(builder : Array(Grammar::Node::Base), token : Lexer::TokenValue)
-      builder.push(Grammar::Node::RuleRhs::Empty.new(location: token[1].as(Lexer::Token::Base).location))
+      builder.push(Grammar::Node::RuleRhs::Empty.new(location: token[1].as(Lexer::Token::Base).location!))
       true
     end
 
@@ -876,7 +876,7 @@ module Lrama
       else
         @trailing_prec_seen = true
       end
-      builder << Grammar::Node::RuleRhs::Prec.new(token: sym, location: sym.location)
+      builder << Grammar::Node::RuleRhs::Prec.new(token: sym, location: sym.location!)
       true
     end
 
@@ -885,7 +885,7 @@ module Lrama
       user_code = parse_action
       named_ref = parse_named_ref
       tag = parse_optional_tag
-      builder.push(Grammar::Node::RuleRhs::Action.new(code: user_code, alias_name: named_ref, tag: tag, location: user_code.location))
+      builder.push(Grammar::Node::RuleRhs::Action.new(code: user_code, alias_name: named_ref, tag: tag, location: user_code.location!))
       true
     end
 
@@ -898,7 +898,7 @@ module Lrama
       tag = parse_optional_tag
       token = Grammar::Node::RuleRhs::InstantiateRule.new(
         name: ident.s_value,
-        location: merge_rhs_locations(ident.location, tag.try(&.location)),
+        location: merge_rhs_locations(ident.location!, tag.try(&.location!)),
         args: args,
         lhs_tag: tag,
         alias_name: named_ref
@@ -915,7 +915,7 @@ module Lrama
         tag = parse_optional_tag
         inst = Grammar::Node::RuleRhs::InstantiateRule.new(
           name: suffix[0],
-          location: merge_rhs_locations(symbol.location, tag.try(&.location)),
+          location: merge_rhs_locations(symbol.location!, tag.try(&.location!)),
           args: [Grammar::Node::RuleRhs.symbol(symbol)] of Grammar::Node::RuleRhs::Value,
           lhs_tag: tag,
           alias_name: named_ref
@@ -923,7 +923,7 @@ module Lrama
         builder.push(inst)
       else
         named_ref = parse_named_ref
-        builder.push(Grammar::Node::RuleRhs::Symbol.new(token: symbol, alias_name: named_ref, location: symbol.location))
+        builder.push(Grammar::Node::RuleRhs::Symbol.new(token: symbol, alias_name: named_ref, location: symbol.location!))
       end
       true
     end
@@ -985,7 +985,7 @@ module Lrama
         closing = expect_token(")")[1].as(Lexer::Token::Base)
         return Grammar::Node::RuleRhs::InstantiateRule.new(
           name: ident.s_value,
-          location: merge_rhs_locations(ident.location, closing.location),
+          location: merge_rhs_locations(ident.location!, closing.location!),
           args: args
         )
       end
@@ -998,7 +998,7 @@ module Lrama
 
       Grammar::Node::RuleRhs::InstantiateRule.new(
         name: suffix[0],
-        location: merge_rhs_locations(symbol.location, suffix[1]),
+        location: merge_rhs_locations(symbol.location!, suffix[1]),
         args: [Grammar::Node::RuleRhs.symbol(symbol)] of Grammar::Node::RuleRhs::Value
       )
     end
@@ -1019,7 +1019,7 @@ module Lrama
              else
                "list"
              end
-      {name, token[1].as(Lexer::Token::Base).location}
+      {name, token[1].as(Lexer::Token::Base).location!}
     end
 
     private def parse_optional_tag
@@ -1070,7 +1070,7 @@ module Lrama
                 end
         kind = token[0].is_a?(String) ? token[0].inspect : token[0].to_s
         message = "parse error on value #{label} (#{kind})"
-        location = value.location
+        location = value.location!
       else
         message = "parse error on value \"$\" ($end)"
         location = @lexer.location
@@ -1088,7 +1088,7 @@ module Lrama
     private def symbol_token_from(token : Lexer::TokenValue)
       return token[1] if token[0] == :IDENTIFIER || token[0] == :CHARACTER
       if token[0] == :STRING
-        Lexer::Token::Ident.new(token[1].s_value, token[1].location)
+        Lexer::Token::Ident.new(token[1].s_value, token[1].location!)
       end
     end
 

@@ -2,11 +2,11 @@
 
 ## Where we are
 
-- **Current focus:** [Type declaration registry](parity/type-declaration-registry.md), complete:
-  replacement identity, tagged lowering, state/execution and explicit metadata boundaries.
+- **Current focus:** [Synthetic tag locations](parity/synthetic-tag-locations.md), complete:
+  locationless construction, nil reference provenance, lowering and located consumers.
 - **Next up — feature-sized phases:**
-  1. [Synthetic tag locations](parity/synthetic-tag-locations.md), queued: Red
-     locationless Tag construction and explicit-reference nil-location contracts.
+  1. [Locationless Empty tokens](parity/locationless-empty-tokens.md), queued: Red
+     no-argument construction, then nullable lowering, state and execution.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
@@ -58,12 +58,12 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `7de63b4` builders; `e7ca1e4` normalized rules; `be735e7` feature flags.
+- **Last checkpoints:** `ce51657` types; `7de63b4` builders; `e7ca1e4` normalized rules.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-20):** `make lint` (203 files), `make test` (1,415 examples),
+- **Gates (2026-12-20):** `make lint` (204 files), `make test` (1,420 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -98,7 +98,8 @@
   `make spec-feature-flags`: 27 paired / nine CLI observations per frontend; twelve native / three C parses.
   `spec-normalized-rules`: 16 paired observations; twelve native / three C parses.
   `spec-rule-builders`: 39 paired observations; sixteen native / four C parses.
-  `spec-type-registry`: 39 shared observations / two metadata boundaries; sixteen native / four C parses.
+  `spec-type-registry`: 39 shared observations / two formerly divergent snapshots; sixteen native / four C parses.
+  `spec-synthetic-tags`: 41 full observations including eight graphs; sixteen native / four C parses.
   `make spec-directives`: 426 paired observations, eight native `%lexer` cases and generated execution.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
   bounds seven malformed comments and executes generated commented-LHS programs.
@@ -120,8 +121,6 @@
   normalization guard, separately from the now-correct parser syntax errors.
   Bitmap specs retain mutation/algebra/hash/SCC and a 500-step Boolean-array model.
   Release benchmarks and JSON/SQL/IELR fingerprints retain the established Set baseline.
-  Bitmap: nine source examples and four native ordered/truthiness/storage predicate specs pass.
-  Resolver: 36 source examples; eight native destructor selection/failure/prepare specs pass.
   Focused current upstream lexer/parser RSpec passes 268 examples with mise
   Ruby 4.0.10; last full upstream baseline was 803 passing examples (2026-11-28).
 - **Known differences:** automatic token codes beyond Int32 raise a checked

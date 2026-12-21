@@ -68,3 +68,10 @@ scoped eligibility passes without applying a ported completion.
 [Archived Red/Green, full boundary evidence, receipts and gates](../receipts/type-registry/README.md).
 Next: [synthetic tag locations](synthetic-tag-locations.md), starting with the
 missing locationless constructor and explicit-reference nil-location Red tests.
+
+## Subsequent resolution
+
+The [synthetic-tag phase](synthetic-tag-locations.md) resolves the nil-versus-action
+reference-tag site difference. Current integration checks both full midrule
+snapshots against the source fixture. This page and its archived native fixture/
+receipts retain the original phase's observations and counts as history.

@@ -126,7 +126,7 @@ module Lrama
       when Node::TypeDecl, Node::NtermDecl
         node.symbols.each do |symbol|
           if node.is_a?(Node::NtermDecl) && find_term_by_s_value(symbol.id.s_value)
-            raise ParseError.new(symbol.id.location.generate_error_message("symbol #{symbol.id.s_value} redeclared as a nonterminal"))
+            raise ParseError.new(symbol.id.location!.generate_error_message("symbol #{symbol.id.s_value} redeclared as a nonterminal"))
           end
           add_type(symbol.id, symbol.tag)
         end
@@ -167,7 +167,7 @@ module Lrama
       return unless token.is_a?(Lexer::Token::Char)
       token.validate
       return if token.errors.empty?
-      raise ParseError.new(token.location.generate_error_message(token.errors.join("\n")))
+      raise ParseError.new(token.location!.generate_error_message(token.errors.join("\n")))
     end
   end
 end

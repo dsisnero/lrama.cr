@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "ordinary",
+    "input": "4",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%union { int value; }\n%token <value> NUM\n%type <value> start\n%%\nstart: NUM { $<value>$ = $<value>1 + 10; printf(\"value=%d\\n\", $<value>$); };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"4\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  value->value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"ordinary\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%token <Int32> NUM\n%type <Int32> start\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: NUM { $$ = $<Int32>1 + 10; puts \"value=#{$$}\"; };\n"
+  },
+  {
+    "mode": "parameterized",
+    "input": "4",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%union { int value; }\n%token <value> NUM\n%type <value> start\n%rule wrap(X) <value>: X { $<value>$ = $<value>1 + 20; };\n%%\nstart: wrap(NUM) { $<value>$ = $<value>1; printf(\"value=%d\\n\", $<value>$); };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"4\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  value->value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"parameterized\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%token <Int32> NUM\n%type <Int32> start\n%lexer {\n token NUM /[0-9]/ int\n}\n%rule wrap(X) <Int32>: X { $<Int32>$ = $<Int32>1 + 20; };\n%%\nstart: wrap(NUM) { $$ = $<Int32>1; puts \"value=#{$$}\"; };\n"
+  },
+  {
+    "mode": "inline",
+    "input": "24",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%union { int value; }\n%token <value> NUM\n%type <value> start\n%rule %inline pick(X): X { $<value>1 + 10 };\n%%\nstart: pick(NUM) NUM { $<value>$ = $1 + $<value>2; printf(\"value=%d\\n\", $<value>$); };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"24\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  value->value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"inline\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%token <Int32> NUM\n%type <Int32> start\n%lexer {\n token NUM /[0-9]/ int\n}\n%rule %inline pick(X): X { $<Int32>1 + 10 };\n%%\nstart: pick(NUM) NUM { $$ = $1 + $<Int32>2; puts \"value=#{$$}\"; };\n"
+  },
+  {
+    "mode": "midrule",
+    "input": "24",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%union { int value; }\n%token <value> NUM\n%type <value> start\n%%\nstart: NUM { $<value>$ = $<value>1 + 10; } NUM { $<value>$ = $<value>2 + $<value>3; printf(\"value=%d\\n\", $<value>$); };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"24\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  value->value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"midrule\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%token <Int32> NUM\n%type <Int32> start\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: NUM { $$ = $<Int32>1 + 10; } NUM { $$ = $<Int32>2 + $<Int32>3; puts \"value=#{$$}\"; };\n"
+  }
+]

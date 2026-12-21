@@ -29,7 +29,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "%}"
       token = expect_token(lexer, :C_DECLARATION, "\n// Prologue\n")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 7,
         first_column: 2,
@@ -57,7 +57,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, "\n    print_int();\n")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 16,
         first_column: 10,
@@ -74,7 +74,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, "\n    print_token();\n")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 19,
         first_column: 10,
@@ -92,7 +92,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, "struct lex_params *p")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 23,
         first_column: 12,
@@ -108,7 +108,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, "struct parse_params *p")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 24,
         first_column: 14,
@@ -124,7 +124,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, "\n    initial_action_func(@$);\n")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 27,
         first_column: 1,
@@ -142,7 +142,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, "\n    int i;\n    long l;\n    char *str;\n")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 31,
         first_column: 8,
@@ -226,7 +226,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, " code 1 ")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 64,
         first_column: 11,
@@ -243,7 +243,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, " code 2 ")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 65,
         first_column: 23,
@@ -261,7 +261,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, " code 3 ")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 65,
         first_column: 58,
@@ -280,7 +280,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, " code 4 ")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 66,
         first_column: 23,
@@ -298,7 +298,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "}"
       token = expect_token(lexer, :C_DECLARATION, " code 5 ")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 66,
         first_column: 58,
@@ -355,7 +355,7 @@ describe Lrama::Lexer do
       lexer.status = :c_declaration
       lexer.end_symbol = "%}"
       token = expect_token(lexer, :C_DECLARATION, "\n// Prologue\n")
-      token[1].location.should eq Lrama::Lexer::Location.new(
+      token[1].location!.should eq Lrama::Lexer::Location.new(
         grammar_file: grammar_file,
         first_line: 7,
         first_column: 2,
@@ -499,7 +499,7 @@ describe Lrama::Lexer do
     lexer = Lrama::Lexer.new(grammar_file)
 
     token = lexer.next_token.as(Lrama::Lexer::TokenValue)
-    token[1].location.should eq Lrama::Lexer::Location.new(
+    token[1].location!.should eq Lrama::Lexer::Location.new(
       grammar_file: grammar_file,
       first_line: 2,
       first_column: 0,
@@ -530,9 +530,9 @@ describe Lrama::Lexer do
     lexer.status = :initial
     expect_token(lexer, "}", "}")
     token = expect_token(lexer, :IDENT_COLON, "rule")
-    token[1].location.first_line.should eq(3)
-    token[1].location.first_column.should eq("} /* β */ ".size)
-    token[1].location.last_column.should eq("} /* β */ rule".size)
+    token[1].location!.first_line.should eq(3)
+    token[1].location!.first_column.should eq("} /* β */ ".size)
+    token[1].location!.last_column.should eq("} /* β */ rule".size)
     expect_token(lexer, "[", "[")
     expect_token(lexer, :IDENTIFIER, "label")
     expect_token(lexer, "]", "]")

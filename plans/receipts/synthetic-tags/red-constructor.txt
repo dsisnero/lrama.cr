@@ -1,0 +1,10 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/synthetic_tags_spec.cr:5:36
+
+ 5 | tag = Lrama::Lexer::Token::Tag.new("<value>")
+                                    ^--
+Error: wrong number of arguments for 'Lrama::Lexer::Token::Tag.new' (given 1, expected 2..3)
+
+Overloads are:
+ - Lrama::Lexer::Token::Base.new(s_value : String, location : Location, alias_name : String | ::Nil = nil)

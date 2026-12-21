@@ -3,8 +3,8 @@ require "../../src/lrama"
 
 alias DeclarationContractRecord = Lrama::Grammar::Printer | Lrama::Grammar::Destructor | Lrama::Grammar::ErrorToken
 
-private def site(location : Lrama::Lexer::Location)
-  {location.first_line, location.first_column, location.last_line, location.last_column}
+private def site(location : Lrama::Lexer::Location?)
+  location.try { |value| {value.first_line, value.first_column, value.last_line, value.last_column} }
 end
 
 private def token(value : Lrama::Lexer::Token::Base)

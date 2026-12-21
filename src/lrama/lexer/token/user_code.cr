@@ -110,8 +110,7 @@ module Lrama
 
         private def build_tag(raw_tag : String?)
           return unless raw_tag
-          tag_location = location
-          Lexer::Token::Tag.new(raw_tag, tag_location)
+          Lexer::Token::Tag.new(raw_tag)
         end
 
         private def build_dollar_reference(scanner : StringScanner, start : Int32)

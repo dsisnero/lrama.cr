@@ -1,0 +1,25 @@
+.F
+
+Failures:
+
+  1) Locationless synthetic tags gives explicit reference tags nil locations while retaining the code site
+     Failure/Error: tag.location.should be_nil
+
+       Expected: #<Lrama::Lexer::Location:0x107537640
+        @first_column=0,
+        @first_line=1,
+        @grammar_file=
+         <Lrama::Lexer::GrammarFile: @path=tags.y, @text="$<value>$ = $<value>1;">,
+        @last_column=22,
+        @last_line=1,
+        @text=nil,
+        @text_lines=nil> to be nil
+
+     # spec/synthetic_tags_spec.cr:21
+
+Finished in 554 microseconds
+2 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/synthetic_tags_spec.cr:12 # Locationless synthetic tags gives explicit reference tags nil locations while retaining the code site

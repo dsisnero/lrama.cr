@@ -265,5 +265,15 @@ or reorder/clear/reappend before preparation: declarations apply in order, and a
 later nil tag clears an earlier tag. `add_type` appends to the current array and
 returns it; source token input allocates an Id while retaining the tag. Replacing
 types after preparation does not reassign existing symbol tags. Synthetic explicit
-reference tags retain an existing metadata difference: Ruby has nil locations,
-native uses the containing action site. See [complete snapshots and scoped checks](../plans/parity/type-declaration-registry.md).
+reference tags now have nil sites in both implementations; the prior phase
+archive retains its original metadata difference. See [complete snapshots and scoped checks](../plans/parity/type-declaration-registry.md).
+
+## Locationless synthetic tags
+
+Token `location` and `loc` now return an optional Location. Base/Tag construction
+can omit it or pass nil; explicit action-reference tags carry nil while parsed
+action/token sites remain intact. Use the native `location!` guard where a source
+occurrence is required, or handle nil when inspecting synthetic metadata. Parser
+nodes still require actual locations. Coordinate access without one raises
+`Token has no source location`; Ruby raises NoMethodError for that case.
+See [paired provenance, lowering and execution](../plans/parity/synthetic-tag-locations.md).

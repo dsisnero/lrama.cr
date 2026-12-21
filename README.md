@@ -112,6 +112,10 @@ records have [documented boundaries](plans/parity/linked-diagrams.md).
 - `spec/` - Crystal specs and fixtures
 - `docs/` - Architecture and workflow documentation
 
+Programmatic token metadata may have a nil `location`/`loc`, including synthetic
+action-reference tags. Use `location!` when a real source occurrence is required.
+[Migration details](docs/migration.md#locationless-synthetic-tags).
+
 ## Documentation
 
 | Document | Purpose |

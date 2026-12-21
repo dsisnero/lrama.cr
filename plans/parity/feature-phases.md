@@ -272,6 +272,16 @@ sixteen LALR/IELR graphs. Two full synthetic reference-tag metadata boundaries
 remain separate; four source C and sixteen native parses exercise effective tags.
 Three reviewed rows stay partial. Next is locationless synthetic tag contracts.
 
+## Phase 17 — Locationless synthetic tags (complete)
+
+[Construction, reference provenance and located consumers](synthetic-tag-locations.md).
+Two Reds lead to optional Base locations, nil synthetic reference tags and explicit
+located-consumer guards. Forty-one paired observations retain full metadata and
+eight LALR/IELR graphs. Four source C / sixteen native parses cover ordinary,
+parameterized, inline and midrule actions. Earlier raw boundary fixtures remain
+historical; current type integration now matches source provenance. Fourteen rows
+remain partial for documented native exception/input domains. Next is Empty tokens.
+
 ## Checkpoint history
 
 Historical implementation checkpoints, retained from the live plan; current focus

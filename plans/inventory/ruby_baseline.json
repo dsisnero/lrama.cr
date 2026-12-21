@@ -5327,7 +5327,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md. Registry phase: canonical root/stored-resolver array, helper returns and prefix/alias rules match source in 21 complete scoped direct/lowering/cache observations per frontend. Six Red/Green specs cover storage and injected-cycle validation before expansion. Created-LHS IDs and lowered rules are not implicitly invalidated by later edits; programmatic replacement/injection/prepending execute in separate native/source C gates. Native typed/module/numeric/String/reflection and lifecycle/validation depth domains remain partial; see plans/parity/parameterized-registry-projections.md. Feature-flag phase: bare Bool locations/required/no_stdlib readers preserve stored state independently of native predicate overrides; source-compatible warning/library/template consumers use them. Twenty-seven complete paired Boolean/directive/reference-inference/library observations, nine exact CLI cases per frontend and separate generated location execution cover this scoped contract. Native Bool/typed token/Int32, dynamic Ruby truthiness, whole Grammar and C/Crystal output boundaries remain explicit; see plans/parity/grammar-feature-flags.md. Normalized-rule phase: typed replacement rules/sym_to_rules stores preserve supplied array/hash and shared rule/bucket identities independently. Explicit fill appends without clearing and returns the current rules array. Sixteen complete direct/query/metadata/LALR/IELR graph observations per frontend and separate native/source C execution cover copied stores, index selection and cloned-action edits with explicit refill. Native optional queries ignore Hash defaults; fill skips unresolved LHS where source raises. Dynamic/nil/uninitialized/Int32/custom Hash domains and invalidation/repeated-prepare behavior remain partial; no new ported completion is claimed. See plans/parity/normalized-rule-projections.md. Rule-builder registry phase: typed replacement-array and shared builder identities, clear/reappend helper return and factory counter/resolver linkage have direct evidence. Thirty-nine complete paired observations cover pre-prepare selection/order, factory RHS/action/line/precedence edits, explicit and implicit starts, inline replacement, parameterized cache reuse, midrule/empty lowering, exact empty-registry errors, sixteen LALR/IELR graphs and post-prepare projection independence. Separate generated execution covers selection, factory edits and inline/parameterized preparation in both frontend/generated lexer modes. Ruby frozen RHS/normalized arrays versus native writable collections, dynamic/nil/foreign-builder inputs, Int32 rule IDs and repeated prepare remain outside the shared domain; all reviewed rows remain partial. See plans/parity/rule-builder-registry.md. Type registry phase: typed replacement arrays retain shared Type identities; add_type appends to the current array and retains tags while constructing an Id from a source token. Thirty-nine complete shared observations cover ordered last-wins and nil tags, record replacement, accept/generated parameterized/inline/midrule lowering, source-token locations, exact supported errors, sixteen LALR/IELR graphs and post-prepare projection independence. Two complete source/native prepared midrule snapshots separately retain a synthetic explicit-reference tag location difference (source nil, native containing-action site), excluded from shared receipt counts. Four source C and sixteen native parses check reordered/rebuilt tags and parameterized/inline execution. Dynamic/nil records, arbitrary integer domains, foreign ownership, repeated prepare and automatic invalidation remain outside scope. Existing Type/fill_nterm_type historical claims are unchanged; no new ported completion. See plans/parity/type-declaration-registry.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::class::Grammar; original notes: auto-generated; Grammar projection phase: 20 full paired root/wrapper/setter/equality/translation observations per frontend preserve hook/code token identity, metadata, last-declaration/order behavior and prepare invariance. Shared generated execution remains unchanged. Native type/numeric/record/hash and source-language boundaries remain explicit; see plans/parity/grammar-projections.md. Declaration-code phase: Printer typed setters and replaceable public printer/error-token arrays preserve canonical records through prepare/binding. Source-compatible append helpers share tokens/selectors. Seventy-four complete direct paired observations per frontend cover mutation, identity, spans, bindings and translations; generated native repair consumers are checked separately. Required typed fields, Int32/String/location domains, broader Ruby Struct/object APIs and native printer/destructor runtime conventions remain partial. Source destructor storage is inspected by the collector; its native reader is an extension. See plans/parity/declaration-code-projections.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Parameterized-contract phase: source is_inline keyword, native compatibility flags, captured arity/shared arrays/display/RHS fields and real declaration lowering have 24 complete scoped observations per frontend. Character-based inline substitution preserves multibyte text; scanner/cache/reference isolation algorithms are unchanged. Five Red/Green specs and separately executed native/source C programs cover ordinary and Unicode inline rules. Native class/module/type/integer/String/registry and runtime-language boundaries remain explicit; see plans/parity/parameterized-rule-contracts.md. Registry phase: canonical root/stored-resolver array, helper returns and prefix/alias rules match source in 21 complete scoped direct/lowering/cache observations per frontend. Six Red/Green specs cover storage and injected-cycle validation before expansion. Created-LHS IDs and lowered rules are not implicitly invalidated by later edits; programmatic replacement/injection/prepending execute in separate native/source C gates. Native typed/module/numeric/String/reflection and lifecycle/validation depth domains remain partial; see plans/parity/parameterized-registry-projections.md. Feature-flag phase: bare Bool locations/required/no_stdlib readers preserve stored state independently of native predicate overrides; source-compatible warning/library/template consumers use them. Twenty-seven complete paired Boolean/directive/reference-inference/library observations, nine exact CLI cases per frontend and separate generated location execution cover this scoped contract. Native Bool/typed token/Int32, dynamic Ruby truthiness, whole Grammar and C/Crystal output boundaries remain explicit; see plans/parity/grammar-feature-flags.md. Normalized-rule phase: typed replacement rules/sym_to_rules stores preserve supplied array/hash and shared rule/bucket identities independently. Explicit fill appends without clearing and returns the current rules array. Sixteen complete direct/query/metadata/LALR/IELR graph observations per frontend and separate native/source C execution cover copied stores, index selection and cloned-action edits with explicit refill. Native optional queries ignore Hash defaults; fill skips unresolved LHS where source raises. Dynamic/nil/uninitialized/Int32/custom Hash domains and invalidation/repeated-prepare behavior remain partial; no new ported completion is claimed. See plans/parity/normalized-rule-projections.md. Rule-builder registry phase: typed replacement-array and shared builder identities, clear/reappend helper return and factory counter/resolver linkage have direct evidence. Thirty-nine complete paired observations cover pre-prepare selection/order, factory RHS/action/line/precedence edits, explicit and implicit starts, inline replacement, parameterized cache reuse, midrule/empty lowering, exact empty-registry errors, sixteen LALR/IELR graphs and post-prepare projection independence. Separate generated execution covers selection, factory edits and inline/parameterized preparation in both frontend/generated lexer modes. Ruby frozen RHS/normalized arrays versus native writable collections, dynamic/nil/foreign-builder inputs, Int32 rule IDs and repeated prepare remain outside the shared domain; all reviewed rows remain partial. See plans/parity/rule-builder-registry.md. Type registry phase: typed replacement arrays retain shared Type identities; add_type appends to the current array and retains tags while constructing an Id from a source token. Thirty-nine complete shared observations cover ordered last-wins and nil tags, record replacement, accept/generated parameterized/inline/midrule lowering, source-token locations, exact supported errors, sixteen LALR/IELR graphs and post-prepare projection independence. Two complete source/native prepared midrule snapshots separately retain a synthetic explicit-reference tag location difference (source nil, native containing-action site), excluded from shared receipt counts. Four source C and sixteen native parses check reordered/rebuilt tags and parameterized/inline execution. Dynamic/nil records, arbitrary integer domains, foreign ownership, repeated prepare and automatic invalidation remain outside scope. Existing Type/fill_nterm_type historical claims are unchanged; no new ported completion. See plans/parity/type-declaration-registry.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -5673,6 +5673,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/type-declaration-registry.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/user_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -16989,7 +17029,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::first_column; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::first_column; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -17020,6 +17060,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/lexer-tokens.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/user_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -17032,7 +17112,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::Lrama.first_line; original notes: Unaudited current-baseline declaration; area=grammar-frontend Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::Lrama.first_line; original notes: Unaudited current-baseline declaration; area=grammar-frontend Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -17063,6 +17143,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/lexer-tokens.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/user_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -17075,7 +17195,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::Base.initialize; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::Base.initialize; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -17106,6 +17226,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/lexer-tokens.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/user_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -17118,7 +17278,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::invalid_ref; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::invalid_ref; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -17149,6 +17309,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/lexer-tokens.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/user_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -17161,7 +17361,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::last_column; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::last_column; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -17192,6 +17392,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/lexer-tokens.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/user_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -17204,7 +17444,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::last_line; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::last_line; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -17235,6 +17475,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/lexer-tokens.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/user_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -17247,7 +17527,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::Token.to_s; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::method::Token.to_s; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -17278,6 +17558,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/lexer-tokens.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/user_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -17369,7 +17689,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::class::Base; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/base.rb::class::Base; original notes: auto-generated Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -17400,6 +17720,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/lexer-tokens.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/user_code.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -18065,7 +18425,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/tag.rb::class::Tag; original notes: Raw member path retained for lexically valid tags in both frontends and bound typed refs. Direct malformed/unlocated token and broader Base/object contracts remain partial. See plans/parity/lexer-strings-tags.md. Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/tag.rb::class::Tag; original notes: Raw member path retained for lexically valid tags in both frontends and bound typed refs. Direct malformed/unlocated token and broader Base/object contracts remain partial. See plans/parity/lexer-strings-tags.md. Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -18116,6 +18476,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/lexer-tokens.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -18207,7 +18607,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/user_code.rb::method::Token._references; original notes: Quote/comment exclusions, typed refs, character coordinates and cache identity characterized; 25 complete shared observations and 12 native extension selections. Crystal interpolation/hash comments intentionally extend C scanning. Other literal modes/numeric/object domains and earlier body-capture phase remain partial. See plans/parity/action-reference-quoting.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/user_code.rb::method::Token._references; original notes: Quote/comment exclusions, typed refs, character coordinates and cache identity characterized; 25 complete shared observations and 12 native extension selections. Crystal interpolation/hash comments intentionally extend C scanning. Other literal modes/numeric/object domains and earlier body-capture phase remain partial. See plans/parity/action-reference-quoting.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -18228,6 +18628,46 @@
         {
           "role": "implementation",
           "locator": "spec/integration/action_reference_quoting.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -18240,7 +18680,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/user_code.rb::method::UserCode.references; original notes: Quote/comment exclusions, typed refs, character coordinates and cache identity characterized; 25 complete shared observations and 12 native extension selections. Crystal interpolation/hash comments intentionally extend C scanning. Other literal modes/numeric/object domains and earlier body-capture phase remain partial. See plans/parity/action-reference-quoting.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/user_code.rb::method::UserCode.references; original notes: Quote/comment exclusions, typed refs, character coordinates and cache identity characterized; 25 complete shared observations and 12 native extension selections. Crystal interpolation/hash comments intentionally extend C scanning. Other literal modes/numeric/object domains and earlier body-capture phase remain partial. See plans/parity/action-reference-quoting.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -18261,6 +18701,46 @@
         {
           "role": "implementation",
           "locator": "spec/integration/action_reference_quoting.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -18273,7 +18753,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/user_code.rb::method::scan_reference; original notes: Quote/comment exclusions, typed refs, character coordinates and cache identity characterized; 25 complete shared observations and 12 native extension selections. Crystal interpolation/hash comments intentionally extend C scanning. Other literal modes/numeric/object domains and earlier body-capture phase remain partial. See plans/parity/action-reference-quoting.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/user_code.rb::method::scan_reference; original notes: Quote/comment exclusions, typed refs, character coordinates and cache identity characterized; 25 complete shared observations and 12 native extension selections. Crystal interpolation/hash comments intentionally extend C scanning. Other literal modes/numeric/object domains and earlier body-capture phase remain partial. See plans/parity/action-reference-quoting.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -18294,6 +18774,46 @@
         {
           "role": "implementation",
           "locator": "spec/integration/action_reference_quoting.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]
@@ -18375,7 +18895,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/lexer/token/user_code.rb::class::UserCode; original notes: Quote/comment exclusions, typed refs, character coordinates and cache identity characterized; 25 complete shared observations and 12 native extension selections. Crystal interpolation/hash comments intentionally extend C scanning. Other literal modes/numeric/object domains and earlier body-capture phase remain partial. See plans/parity/action-reference-quoting.md. Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md."
+        "notes": "Legacy declaration decision: lib/lrama/lexer/token/user_code.rb::class::UserCode; original notes: Quote/comment exclusions, typed refs, character coordinates and cache identity characterized; 25 complete shared observations and 12 native extension selections. Crystal interpolation/hash comments intentionally extend C scanning. Other literal modes/numeric/object domains and earlier body-capture phase remain partial. See plans/parity/action-reference-quoting.md. Lexer-token phase: 67 complete paired String/location/metadata/equality/tag/validation/consumer observations per frontend plus three separately asserted source/native domain outputs. IO display and loc alias integrate; leading-zero numbers use eager octal conversion. Tag member covers empty/short/Unicode strings independently of location. Required Location/String, initial referred Boolean, Int32, freezing/hash and native exception-class conventions remain explicit; see plans/parity/lexer-tokens.md. Synthetic-tag phase: omitted/explicit nil token locations are stored as nil; explicit action-reference tags no longer borrow the action site. Located tokens retain their source sites and full diagnostics through checked native location! consumers. Forty-one complete paired direct/translation/lowering/state observations include eight LALR/IELR graphs; generated ordinary/parameterized/inline/midrule programs and existing located lexer/declaration/diagnostic consumers are checked. The type-registry phase's two complete midrule metadata snapshots now match the source without normalization; historical native fixtures/receipts are retained. Native coordinate/invalid_ref access with no site raises an explicit guard exception rather than Ruby NoMethodError. Dynamic input, freezing, wider numerics, subclass-specific constructors and broader token/Grammar APIs remain partial; no new ported completion. See plans/parity/synthetic-tag-locations.md."
       },
       "references": [
         {
@@ -18421,6 +18941,46 @@
         {
           "role": "documentation",
           "locator": "plans/parity/lexer-tokens.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer/token/base.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/synthetic_tags_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/synthetic_tags.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/tag_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/synthetic_tags.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/synthetic-tag-locations.md",
           "scheme": "path"
         }
       ]

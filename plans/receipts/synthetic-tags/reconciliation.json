@@ -1,0 +1,235 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/grammar.rb::type::Lrama::Grammar",
+      "source_name": "Lrama::Grammar",
+      "source_kind": "type",
+      "canonical": "grammar",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::method::Lrama::Lexer::Token::Base#first_column",
+      "source_name": "Lrama::Lexer::Token::Base#first_column",
+      "source_kind": "method",
+      "canonical": "base_first_column",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::method::Lrama::Lexer::Token::Base#first_line",
+      "source_name": "Lrama::Lexer::Token::Base#first_line",
+      "source_kind": "method",
+      "canonical": "base_first_line",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::method::Lrama::Lexer::Token::Base#initialize",
+      "source_name": "Lrama::Lexer::Token::Base#initialize",
+      "source_kind": "method",
+      "canonical": "base_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::method::Lrama::Lexer::Token::Base#invalid_ref",
+      "source_name": "Lrama::Lexer::Token::Base#invalid_ref",
+      "source_kind": "method",
+      "canonical": "base_invalid_ref",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::method::Lrama::Lexer::Token::Base#last_column",
+      "source_name": "Lrama::Lexer::Token::Base#last_column",
+      "source_kind": "method",
+      "canonical": "base_last_column",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::method::Lrama::Lexer::Token::Base#last_line",
+      "source_name": "Lrama::Lexer::Token::Base#last_line",
+      "source_kind": "method",
+      "canonical": "base_last_line",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::method::Lrama::Lexer::Token::Base#to_s",
+      "source_name": "Lrama::Lexer::Token::Base#to_s",
+      "source_kind": "method",
+      "canonical": "base_to_s",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/base.rb::type::Lrama::Lexer::Token::Base",
+      "source_name": "Lrama::Lexer::Token::Base",
+      "source_kind": "type",
+      "canonical": "base",
+      "target_id": "src/lrama/lexer/token/base.cr::type::Lrama.Lexer.Token.Base",
+      "target_name": "Lrama.Lexer.Token.Base",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "token",
+      "target_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/tag.rb::type::Lrama::Lexer::Token::Tag",
+      "source_name": "Lrama::Lexer::Token::Tag",
+      "source_kind": "type",
+      "canonical": "tag",
+      "target_id": "src/lrama/lexer/token/tag.cr::type::Lrama.Lexer.Token.Tag",
+      "target_name": "Lrama.Lexer.Token.Tag",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "token",
+      "target_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/user_code.rb::method::Lrama::Lexer::Token::UserCode#_references",
+      "source_name": "Lrama::Lexer::Token::UserCode#_references",
+      "source_kind": "method",
+      "canonical": "user_code_references",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/user_code.rb::method::Lrama::Lexer::Token::UserCode#references",
+      "source_name": "Lrama::Lexer::Token::UserCode#references",
+      "source_kind": "method",
+      "canonical": "user_code_references",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/user_code.rb::method::Lrama::Lexer::Token::UserCode#scan_reference",
+      "source_name": "Lrama::Lexer::Token::UserCode#scan_reference",
+      "source_kind": "method",
+      "canonical": "user_code_scan_reference",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "token"
+    },
+    {
+      "source_id": "lib/lrama/lexer/token/user_code.rb::type::Lrama::Lexer::Token::UserCode",
+      "source_name": "Lrama::Lexer::Token::UserCode",
+      "source_kind": "type",
+      "canonical": "user_code",
+      "target_id": "src/lrama/lexer/token/user_code.cr::type::Lrama.Lexer.Token.UserCode",
+      "target_name": "Lrama.Lexer.Token.UserCode",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "token",
+      "target_owner": "token"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.initialize",
+      "signature": "(String @s_value, Location? @location, String? @alias_name)"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.location!",
+      "name": "location!",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.location!",
+      "signature": "() -> Location"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.to_s",
+      "name": "to_s",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.to_s",
+      "signature": "(IO io) -> Nil"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.first_line",
+      "name": "first_line",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.first_line",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.first_column",
+      "name": "first_column",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.first_column",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.last_line",
+      "name": "last_line",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.last_line",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.last_column",
+      "name": "last_column",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.last_column",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/lexer/token/base.cr::method::Lrama.Lexer.Token.Base.invalid_ref",
+      "name": "invalid_ref",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/base.cr",
+      "qualified_name": "Lrama.Lexer.Token.Base.invalid_ref",
+      "signature": "(Grammar::Reference ref, String message)"
+    },
+    {
+      "id": "src/lrama/lexer/token/user_code.cr::method::Lrama.Lexer.Token.UserCode.references",
+      "name": "references",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/user_code.cr",
+      "qualified_name": "Lrama.Lexer.Token.UserCode.references",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/lexer/token/user_code.cr::method::Lrama.Lexer.Token.UserCode.build_references",
+      "name": "build_references",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/user_code.cr",
+      "qualified_name": "Lrama.Lexer.Token.UserCode.build_references",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/lexer/token/user_code.cr::method::Lrama.Lexer.Token.UserCode.scan_reference",
+      "name": "scan_reference",
+      "kind": "method",
+      "file": "src/lrama/lexer/token/user_code.cr",
+      "qualified_name": "Lrama.Lexer.Token.UserCode.scan_reference",
+      "signature": "(StringScanner scanner)"
+    }
+  ],
+  "manual_review": "Source-only Ruby owner mapping remains explicit; native methods and constructor/reference behavior are manually reviewed with paired execution. Ruby _references maps to native build_references; location! is a tested native checked-location extension with no invented source occurrence ID. Fourteen reviewed rows remain partial for documented exception/input domains; Tag#member historical status is unchanged. No automatic qualified-owner or full-class equivalence is inferred; no ported completion applied."
+}
