@@ -3,7 +3,7 @@ module Lrama
     STDLIB_PATH = File.expand_path(File.join(__DIR__, "grammar", "stdlib.y"))
 
     def self.merge_into(grammar : Grammar)
-      return if grammar.no_stdlib?
+      return if grammar.no_stdlib
 
       stdlib_text = File.read(STDLIB_PATH)
       stdlib_file = Lexer::GrammarFile.new(STDLIB_PATH, stdlib_text)

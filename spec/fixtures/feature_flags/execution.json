@@ -1,0 +1,23 @@
+[
+  {
+    "name": "disabled",
+    "constructor": false,
+    "locations": false,
+    "native": "%token NUM\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: NUM { puts \"value=#{$1}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%code provides {\nstatic int yylex(YYSTYPE *value);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%token NUM\n%%\nstart: NUM { printf(\"value=%d\\n\", $1); };\n%%\nstatic int yylex(YYSTYPE *value) { static int done = 0; *value = 4;  return done++ ? 0 : NUM; }\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"disabled\"); puts(\"locations=false\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n"
+  },
+  {
+    "name": "explicit",
+    "constructor": true,
+    "locations": true,
+    "native": "%token NUM\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: NUM { puts \"value=#{$1}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%token NUM\n%%\nstart: NUM { printf(\"value=%d\\n\", $1); };\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) { static int done = 0; *value = 4; location->first_line = location->last_line = 1; location->first_column = 1; location->last_column = 2; return done++ ? 0 : NUM; }\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"explicit\"); puts(\"locations=true\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n"
+  },
+  {
+    "name": "inferred",
+    "constructor": false,
+    "locations": true,
+    "native": "%token NUM\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: NUM { loc = @1.as(Lrama::Runtime::Location); puts \"span=#{loc.first_line}:#{loc.first_column}-#{loc.last_line}:#{loc.last_column}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%token NUM\n%%\nstart: NUM { printf(\"span=%d:%d-%d:%d\\n\", @1.first_line, @1.first_column, @1.last_line, @1.last_column); };\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) { static int done = 0; *value = 4; location->first_line = location->last_line = 1; location->first_column = 1; location->last_column = 2; return done++ ? 0 : NUM; }\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"inferred\"); puts(\"locations=true\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n"
+  }
+]

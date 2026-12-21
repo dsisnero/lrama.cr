@@ -2,14 +2,14 @@
 
 ## Where we are
 
-- **Current focus:** [Programmatic registry edits](parity/parameterized-registry-projections.md),
-  complete: one current registry, source inline-cycle guard and cache lifecycle;
-  21 paired observations and twelve native / three source C parses pass.
+- **Current focus:** [Feature-flag views](parity/grammar-feature-flags.md), complete:
+  bare Boolean readers, directive/inference state and CLI/generated consumers.
 - **Next up — feature-sized phases:**
-  1. [Feature-flag views](parity/grammar-feature-flags.md), queued: start with Red
-     for source bare Boolean readers, then directives/inference/CLI/generated consumers.
-  2. Use exact policies/receipts with new claims; retain native reference bounds.
-     Resolver re-audit remains deferred; preserve existing selection evidence.
+  1. [Normalized-rule projections](parity/normalized-rule-projections.md), queued:
+     Red replacement `rules` array / `sym_to_rules` hash identity, then canonical
+     edits, independent index/query lifecycle and generated state/execution checks.
+  2. Complete that phase's gates, scoped parity and concrete next steps; commit/sync.
+     Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
 - **Status by area:**
@@ -55,17 +55,17 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 232 `ported`, 289 `partial`, 13 `intentional_divergence`,
-    1,448 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 233 `ported`, 290 `partial`, 13 `intentional_divergence`,
+    1,446 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `f1e2316` parameter contracts; `8e44ca5` aux; `8dbbd56` declarations.
+- **Last checkpoints:** `6af732b` registry edits; `f1e2316` parameter contracts; `8e44ca5` aux.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-20):** `make lint` (199 files), `make test` (1,388 examples),
+- **Gates (2026-12-20):** `make lint` (200 files), `make test` (1,396 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
@@ -97,6 +97,7 @@
   upstream conflict RSpec passes 51 examples.
   `make spec-rule-values`: 41 full paired observations; native hashing/Item/default
   arrays asserted separately; 24 focused source grammar/trace examples.
+  `make spec-feature-flags`: 27 paired / nine CLI observations per frontend; twelve native / three C parses.
   `make spec-directives`: 426 paired observations, eight native `%lexer` cases and generated execution.
   `make spec-trivia` compares 41 complete observations with Ruby in both frontends,
   bounds seven malformed comments and executes generated commented-LHS programs.

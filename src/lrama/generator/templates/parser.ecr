@@ -29,7 +29,7 @@ class <%= @class_name %> < Lrama::Runtime::Parser
   YYTABLE_NINF = <%= @tables.yytable_ninf %>
   YYFINAL = <%= @tables.yyfinal %>
   ERROR_RECOVERY = <%= @error_recovery ? "true" : "false" %>
-  HAS_LOCATIONS = <%= @grammar.locations? ? "true" : "false" %>
+  HAS_LOCATIONS = <%= @grammar.locations ? "true" : "false" %>
 
   def yypact : Array(Int32)
     YYPACT
@@ -206,7 +206,7 @@ class <%= @class_name %>Lexer
     @bytes = @input.to_slice
     @length = @bytes.size
     @state = STATE_INITIAL
-<% if @grammar.locations? %>
+<% if @grammar.locations %>
     @location_index = 0
     @line = 1
     @column = 1
@@ -297,14 +297,14 @@ class <%= @class_name %>Lexer
 {% end %}
 
   private def eof_token
-<% if @grammar.locations? %>
+<% if @grammar.locations %>
     Lrama::Runtime::Token.new(<%= @class_name %>::YYEOF, location: token_location(@length, 0))
 <% else %>
     Lrama::Runtime::Token.new(<%= @class_name %>::YYEOF)
 <% end %>
   end
 
-<% if @grammar.locations? %>
+<% if @grammar.locations %>
   private def token_location(start : Int32, length : Int32)
     advance_location(start)
     first_line, first_column = @line, @column
@@ -328,7 +328,7 @@ class <%= @class_name %>Lexer
 
   private def build_token(rule_index : Int32, start : Int32, length : Int32)
     token_id = YYLEX_TOKEN[rule_index]
-<% if @grammar.locations? %>
+<% if @grammar.locations %>
     location = token_location(start, length)
 <% else %>
     location = nil

@@ -222,3 +222,14 @@ Make definition edits before prepare; later edits update the registry but do not
 rewrite lowered rules or clear created-LHS IDs. Inline cycle validation runs before
 expansion and rejects injected recursion with the source message. See
 [the contract and lifecycle bounds](../plans/parity/parameterized-registry-projections.md).
+
+## Feature-flag readers
+
+`Grammar#locations`, `#required` and `#no_stdlib` now expose the source bare
+Boolean readers. Existing native predicate readers and Bool setters remain.
+Stdlib loading, Required warnings and generated location branches use the bare
+readers; overriding a native predicate alone does not alter those consumers.
+Location inference retains an explicit true flag or detects actual normalized
+rule action references, excluding protected strings/comments and initial-action
+code. Ruby's arbitrary truthy values are outside the native Bool contract.
+See [the completed phase and evidence](../plans/parity/grammar-feature-flags.md).

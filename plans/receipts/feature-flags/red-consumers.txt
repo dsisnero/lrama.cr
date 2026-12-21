@@ -1,0 +1,196 @@
+.....FFF
+
+Failures:
+
+  1) Source flag consumers uses bare no_stdlib for library loading
+     Failure/Error: grammar.parameterized_rules.should_not be_empty
+
+       Expected: [] not to be empty
+
+     # spec/grammar_feature_flags_spec.cr:74
+
+  2) Source flag consumers uses bare required for warning dispatch
+     Failure/Error: output.to_s.should eq("")
+
+       Expected: ""
+            got: "warning: currently, %require is simply valid as a grammar but does nothing\n"
+
+     # spec/grammar_feature_flags_spec.cr:81
+
+  3) Source flag consumers uses bare locations in generated output
+     Failure/Error: rendered.should contain("HAS_LOCATIONS = false")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "class Parser < Lrama::Runtime::Parser\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 3\n" +
+       "\n" +
+       "  YYSYMBOL_start = 4\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 3\n" +
+       "\n" +
+       "  YYPACT = [-1, 0, -1]\n" +
+       "  YYPGOTO = [-1, -1]\n" +
+       "  YYDEFACT = [2, 0, 1]\n" +
+       "  YYDEFGOTO = [0, 1]\n" +
+       "  YYTABLE = [2]\n" +
+       "  YYCHECK = [0]\n" +
+       "  YYR1 = [0, 3, 4]\n" +
+       "  YYR2 = [0, 2, 0]\n" +
+       "  YYLAST = 0\n" +
+       "  YYPACT_NINF = -1\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 2\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = true\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(Lrama::Runtime::Value), locations : Array(Lrama::Runtime::Location?)) : Lrama::Runtime::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # start -> ε\n" +
+       "      result = nil\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: "HAS_LOCATIONS = false"
+
+     # spec/grammar_feature_flags_spec.cr:94
+
+Finished in 4.56 milliseconds
+8 examples, 3 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/grammar_feature_flags_spec.cr:71 # Source flag consumers uses bare no_stdlib for library loading
+crystal spec spec/grammar_feature_flags_spec.cr:77 # Source flag consumers uses bare required for warning dispatch
+crystal spec spec/grammar_feature_flags_spec.cr:84 # Source flag consumers uses bare locations in generated output

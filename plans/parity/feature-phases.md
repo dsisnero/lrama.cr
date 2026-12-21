@@ -230,6 +230,18 @@ Cache/lowered-state retention and existing selection outcomes are explicit. Shar
 gates, 196 unchanged source examples and 192 runtime parses pass. Next is the
 feature-flag reader/directive/inference/consumer phase with its first Red and exits.
 
+## Phase 13 — Source bare feature-flag readers (complete)
+
+Completed 2026-12-20: [reader, directive, inference and consumer evidence](grammar-feature-flags.md).
+Bare Boolean readers coexist with native predicates; library/warning/template
+consumers use source reader dispatch. Eight Red/Green specs, 27 complete scoped
+observations and nine CLI results per frontend cover state and inference.
+Twelve native and three source C parses compare generated location execution.
+The typed inference method has a current completion receipt; broader Grammar and
+rule reference domains remain partial. Shared gates, 241 source examples and the
+192-parse runtime replay pass. Makefile now honors explicit cache overrides.
+Next is normalized-rule replacement and independent index/query lifecycle.
+
 ## Checkpoint history
 
 Historical implementation checkpoints, retained from the live plan; current focus

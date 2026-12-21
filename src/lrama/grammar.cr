@@ -166,6 +166,19 @@ module Lrama
       @error_tokens << ErrorToken.new(ident_or_tags, token_code, lineno)
     end
 
+    # Source-compatible bare readers retain native predicate/setter APIs.
+    def locations : Bool
+      @locations
+    end
+
+    def required : Bool
+      @required
+    end
+
+    def no_stdlib : Bool
+      @no_stdlib
+    end
+
     def parameterized_rules : Array(Parameterized::Rule)
       @parameterized_resolver.rules
     end

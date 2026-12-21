@@ -184,3 +184,11 @@ of the stored typed registry; helpers/validation/broader Grammar domains remain
 partial. `make spec-parameterized-registry` separately runs twelve native and
 three source C parses for replacement, injection and prepending. Probe/runtime
 subprocesses are bounded; generated execution is excluded from receipt counts.
+
+The [feature-flag profile](../plans/flags-workflow.json) and
+[receipt archive](../plans/receipts/feature-flags/README.md) certify the typed
+`Grammar#set_locations` contract with 27 complete source and native observations.
+The bare-reader/API phase also compares nine actual CLI results per frontend and
+executes source C/native generated location modes; those separate acceptance checks
+are excluded from receipt counts. Broader Grammar and dynamic Ruby domains remain
+partial. `CRYSTAL_CACHE_DIR` can now override Makefile's default for isolated gates.

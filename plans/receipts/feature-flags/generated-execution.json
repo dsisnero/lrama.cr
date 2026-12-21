@@ -1,0 +1,12 @@
+{
+  "command": "CRYSTAL_CACHE_DIR=\"$PWD/.crystal-cache/flags-integration\" make spec-feature-flags",
+  "source_parses": 3,
+  "native_parses": 12,
+  "source_stdout": "disabled\nlocations=false\nvalue=4\nstatus=0\nexplicit\nlocations=true\nvalue=4\nstatus=0\ninferred\nlocations=true\nspan=1:1-1:2\nstatus=0\n",
+  "native_stdout": {
+    "default-default": "disabled\nlocations=false\nvalue=4\nstatus=0\nexplicit\nlocations=true\nvalue=4\nstatus=0\ninferred\nlocations=true\nspan=1:1-1:2\nstatus=0\n",
+    "default-logos": "disabled\nlocations=false\nvalue=4\nstatus=0\nexplicit\nlocations=true\nvalue=4\nstatus=0\ninferred\nlocations=true\nspan=1:1-1:2\nstatus=0\n",
+    "logos-default": "disabled\nlocations=false\nvalue=4\nstatus=0\nexplicit\nlocations=true\nvalue=4\nstatus=0\ninferred\nlocations=true\nspan=1:1-1:2\nstatus=0\n",
+    "logos-logos": "disabled\nlocations=false\nvalue=4\nstatus=0\nexplicit\nlocations=true\nvalue=4\nstatus=0\ninferred\nlocations=true\nspan=1:1-1:2\nstatus=0\n"
+  }
+}

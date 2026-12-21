@@ -1,7 +1,7 @@
 .PHONY: lint test spec-logos spec-alys spec-precedence inventory inventory-preflight update help build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
 
 # Crystal cache for faster builds
-export CRYSTAL_CACHE_DIR := $(PWD)/.crystal-cache
+export CRYSTAL_CACHE_DIR ?= $(PWD)/.crystal-cache
 
 # Canonical installed tooling; override for a different skill installation.
 PARITY_SKILL_DIR ?= $(HOME)/.agents/skills/cross-language-crystal-parity
@@ -120,7 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
-.PHONY: spec-parameterized-registry spec-parameterized-contracts spec-auxiliary-code spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams porting-readiness porting-adoption porting-worklist inventory-legacy
+.PHONY: spec-feature-flags spec-parameterized-registry spec-parameterized-contracts spec-auxiliary-code spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams porting-readiness porting-adoption porting-worklist inventory-legacy
+spec-feature-flags:
+	bash spec/integration/feature_flags.sh
+
 spec-parameterized-registry:
 	bash spec/integration/parameterized_registry.sh
 
@@ -423,6 +426,7 @@ help:
 	@echo "  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers"
 	@echo "  spec-bodies        - Compare protected action/prologue/EOF captures and generated programs"
 	@echo "  inventory          - Audit SQLite, source pin and reference paths"
+	@echo "  spec-feature-flags - Compare bare flags, directives, CLI and location execution"
 	@echo "  spec-parameterized-registry - Compare registry lifecycle, lowering and execution"
 	@echo "  spec-parameterized-contracts - Compare rule constructors, lowering and execution"
 	@echo "  spec-auxiliary-code - Compare aux projections and execute updated output snippets"

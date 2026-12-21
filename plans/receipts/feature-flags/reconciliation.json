@@ -1,0 +1,24 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mapping": {
+    "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#set_locations",
+    "source_name": "Lrama::Grammar#set_locations",
+    "source_kind": "method",
+    "canonical": "grammar_set_locations",
+    "status": "unmapped_source",
+    "basis": "direct",
+    "source_owner": "lrama"
+  },
+  "target_entities": [
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.set_locations",
+      "name": "set_locations",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.set_locations",
+      "signature": "()"
+    }
+  ],
+  "manual_review": "Source assignment preserves true or tests normalized rules for actual at references; native method uses the same Bool short-circuit assignment and typed rule query. Automatic qualified-owner correspondence is not inferred; Ruby discovery remains source-only. Bare attr accessors have no separate method occurrence IDs. Broader class/dynamic domains remain partial."
+}

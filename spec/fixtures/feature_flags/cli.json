@@ -1,0 +1,62 @@
+[
+  {
+    "name": "default",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "cli-locations",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": [
+      "--locations"
+    ],
+    "status": 0
+  },
+  {
+    "name": "directive-locations",
+    "source": "%locations\n%token A\n%%\nstart: A;\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "required-warning",
+    "source": "%require \"3.8\"\n%token A\n%%\nstart: A;\n",
+    "args": [
+      "-W"
+    ],
+    "status": 0
+  },
+  {
+    "name": "required-disabled",
+    "source": "%require \"3.8\"\n%token A\n%%\nstart: A;\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "library-enabled",
+    "source": "%token A\n%%\nstart: option(A);\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "library-disabled",
+    "source": "%no-stdlib\n%token A\n%%\nstart: option(A);\n",
+    "args": [],
+    "status": 1
+  },
+  {
+    "name": "user-library",
+    "source": "%no-stdlib\n%token A\n%rule user(X): X;\n%%\nstart: user(A);\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "all-flags",
+    "source": "%require \"3.8\"\n%locations\n%no-stdlib\n%token A\n%%\nstart: A;\n",
+    "args": [
+      "-W"
+    ],
+    "status": 0
+  }
+]

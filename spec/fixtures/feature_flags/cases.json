@@ -1,0 +1,102 @@
+[
+  {
+    "name": "default",
+    "source": "%%\nstart: %empty;\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "locations",
+    "source": "%locations\n%%\nstart: %empty;\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "required",
+    "source": "%require \"3.8\"\n%%\nstart: %empty;\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "no-stdlib",
+    "source": "%no-stdlib\n%%\nstart: %empty;\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "all",
+    "source": "%require \"3.8\"\n%locations\n%no-stdlib\n%%\nstart: %empty;\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "constructor",
+    "source": "%%\nstart: %empty;\n",
+    "locations": true,
+    "override": null
+  },
+  {
+    "name": "reset-directives",
+    "source": "%require \"3.8\"\n%locations\n%no-stdlib\n%%\nstart: %empty;\n",
+    "locations": false,
+    "override": [
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "name": "dollar",
+    "source": "%token A\n%%\nstart: A { $$ = $1; };\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "rhs-location",
+    "source": "%token A\n%%\nstart: A { @1; };\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "lhs-location",
+    "source": "%%\nstart: %empty { @$; };\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "named-location",
+    "source": "%token A\n%%\nstart: A[item] { @item; };\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "quoted-location",
+    "source": "%token A\n%%\nstart: A { \"@1\"; };\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "comment-location",
+    "source": "%token A\n%%\nstart: A { /* @1 */ // @$\n $$ = $1; };\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "parameter-location",
+    "source": "%token A\n%rule wrap(X): X { @$ = @1; };\n%%\nstart: wrap(A);\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "inline-location",
+    "source": "%token A\n%rule %inline point(X): X { @1 };\n%%\nstart: point(A) { $1; };\n",
+    "locations": false,
+    "override": null
+  },
+  {
+    "name": "initial-only",
+    "source": "%initial-action { @$ = point; }\n%%\nstart: %empty;\n",
+    "locations": false,
+    "override": null
+  }
+]

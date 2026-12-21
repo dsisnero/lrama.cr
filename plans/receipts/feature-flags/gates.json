@@ -1,0 +1,51 @@
+{
+  "results": {
+    "lint": {
+      "passed_marker": "200 inspected, 0 failures",
+      "summary": "200 inspected, 0 failures"
+    },
+    "audit-lint": {
+      "passed_marker": "3 inspected, 0 failures",
+      "summary": "3 inspected, 0 failures"
+    },
+    "test": {
+      "passed_marker": "1396 examples, 0 failures",
+      "summary": "1396 examples, 0 failures, 0 errors, 0 pending"
+    },
+    "logos": {
+      "passed_marker": "Generated lexer contracts pass",
+      "summary": "1396 examples, 0 failures, 0 errors, 0 pending\nGenerated lexer contracts pass for default and Logos backends."
+    },
+    "paired-execution-final": {
+      "passed_marker": "27 scoped flag observations and nine CLI results",
+      "summary": "27 scoped flag observations and nine CLI results match both frontends; twelve native and three source C parses execute location modes."
+    },
+    "runtime": {
+      "passed_marker": "15 runtime scenarios / 24 parses pass across eight programs",
+      "summary": "15 runtime scenarios / 24 parses pass across eight programs; complete default, midrule/location and recovery hook traces match six source-generated C programs"
+    },
+    "consumers": {
+      "passed_marker": "106 complete warning observations and 34 CLI workflows match Ruby",
+      "summary": "106 complete warning observations and 34 CLI workflows match Ruby in both frontends; four generated programs pass for empty and numeric input"
+    },
+    "build": {
+      "passed_marker": "Alys traced lrama successfully",
+      "summary": "Alys traced lrama successfully: 1555 events; JSON, pprof, and folded stacks verified"
+    },
+    "source-rspec": {
+      "passed_marker": "206 examples, 0 failures",
+      "summary": "206 examples, 0 failures"
+    },
+    "source-warning-rspec": {
+      "passed_marker": "35 examples, 0 failures",
+      "summary": "35 examples, 0 failures"
+    },
+    "worklist": {
+      "passed_marker": "SQLite inventory passed (1982 rows",
+      "summary": "SQLite inventory passed (1982 rows; source pin/digest, references and export match)."
+    }
+  },
+  "runtime_total_native_parses": 192,
+  "main_plan_lines": 198,
+  "main_plan_bytes": 15371
+}
