@@ -1,0 +1,43 @@
+{
+  "gates": [
+    {
+      "command": "make lint test",
+      "exit_status": 0,
+      "log": "temp/independent-review/fix-gates.log",
+      "sha256": "b6d0533281758635f505587e6e9fa970ccbf406e27bd38261c5046c830d2ea0c"
+    },
+    {
+      "command": "make spec-logos",
+      "exit_status": 0,
+      "log": "temp/independent-review/fix-logos.log",
+      "sha256": "f6f6af40be5052c0be1d300e060df528dd5b3a2b61a74f58e6a4f6ffbe7019ed"
+    },
+    {
+      "command": "make spec-cli-lifecycle spec-cli-report",
+      "exit_status": 0,
+      "log": "temp/independent-review/fix-cli-gates.log",
+      "sha256": "d8539bd01cbd5be82e2630251a74f0b1dafe30454cb69dd51fd74a132244a2c8"
+    },
+    {
+      "command": "make inventory-preflight inventory",
+      "exit_status": 0,
+      "log": "temp/independent-review/fix-inventory.log",
+      "sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    },
+    {
+      "command": "make inventory (after ledger export)",
+      "exit_status": 0,
+      "log": "temp/independent-review/fix-inventory-final.log",
+      "sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ],
+  "known_warnings": "17 source test-provider reports; inventory passes",
+  "counts": {
+    "native": 1620,
+    "logos": 1620,
+    "shared_option_records": 55,
+    "option_boundaries": 15,
+    "report_records": 70,
+    "report_boundaries": 5
+  }
+}

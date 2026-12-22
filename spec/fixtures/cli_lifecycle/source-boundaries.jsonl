@@ -5,6 +5,8 @@
 ["stdin-missing-name","exit","SystemExit",1,"File name for STDIN should be specified\n",[]]
 ["invalid-option","error","OptionParser::InvalidOption","invalid option: --nope",["-","virtual.y"]]
 ["missing-option","error","OptionParser::MissingArgument","missing argument: -r",[]]
+["invalid-after-consumption","error","OptionParser::InvalidOption","invalid option: --nope",["-","virtual.y"]]
+["missing-after-empty-optional","error","OptionParser::MissingArgument","missing argument: --output",[]]
 ["invalid-report","error","RuntimeError","Invalid report option \"bogus\".",["-","virtual.y"]]
 ["invalid-trace","error","RuntimeError","Invalid trace option \"bogus\".\nValid options are [automaton, closure, rules, only-explicit-rules, actions, time].",["-","virtual.y"]]
 ["invalid-profile","error","RuntimeError","Invalid profile option \"bogus\".\nValid options are [call-stack, memory].",["-","virtual.y"]]

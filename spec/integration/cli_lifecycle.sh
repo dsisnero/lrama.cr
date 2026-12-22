@@ -64,4 +64,4 @@ for mode in default lalr ielr comma; do
   done
 done
 
-echo "43 option/lifecycle observations and 13 boundaries match both frontends; 17 CLI outcomes and 10 CLI boundaries match; four define modes execute in source C and sixteen native frontend/backend parsers with LALR/IELR distinction; stdin stays open."
+echo "55 option/lifecycle observations and 15 boundaries match both frontends; 17 CLI outcomes and 10 CLI boundaries match; four define modes execute in source C and sixteen native frontend/backend parsers with LALR/IELR distinction; stdin stays open."

@@ -45,8 +45,6 @@ module Lrama
       "memory"     => :memory,
     }
 
-    EMPTY_OPTIONAL_ARGUMENT_SENTINEL = "\u0000"
-
     def self.parse(argv : Array(String)) : Options
       new.parse(argv)
     end
@@ -104,7 +102,9 @@ module Lrama
     end
 
     private def parse_by_option_parser(argv : Array(String)) : Nil
+      current_argument = ""
       @parser = ::OptionParser.new(gnu_optional_args: true) do |parser|
+        parser.before_each { |argument| current_argument = argument }
         parser.banner = "Lrama is LALR (1) parser generator written in Crystal.\n\nUsage: lrama [options] FILE\n"
         parser.separator ""
         parser.separator "STDIN mode:"
@@ -123,7 +123,7 @@ module Lrama
         parser.on("-H [FILE]", "--header [FILE]", "also produce a header file named FILE") do |value|
           @options.header = true
           @options.header_file =
-            if value == EMPTY_OPTIONAL_ARGUMENT_SENTINEL
+            if current_argument == "--header="
               ""
             elsif value.empty?
               nil
@@ -165,7 +165,7 @@ module Lrama
         parser.separator "    none                             disable all traces"
         parser.on("--diagram [FILE]", "generate a diagram of the rules") do |value|
           @options.diagram = true
-          if value == EMPTY_OPTIONAL_ARGUMENT_SENTINEL
+          if current_argument == "--diagram="
             @options.diagram_file = ""
           elsif !value.empty?
             @options.diagram_file = value
@@ -173,7 +173,7 @@ module Lrama
         end
         parser.on("--cst [FILE]", "generate Concrete Syntax Tree (CST) output") do |value|
           @options.cst = true
-          if value == EMPTY_OPTIONAL_ARGUMENT_SENTINEL
+          if current_argument == "--cst="
             @options.cst_file = ""
           elsif !value.empty?
             @options.cst_file = value
@@ -204,20 +204,7 @@ module Lrama
       end
 
       parser = @parser || raise "OptionParser not initialized"
-      parse_argv = normalize_optional_arguments(argv)
-      parser.parse(parse_argv)
-      argv.replace(parse_argv)
-    end
-
-    private def normalize_optional_arguments(argv : Array(String)) : Array(String)
-      argv.map do |argument|
-        case argument
-        when "--header="  then "--header=#{EMPTY_OPTIONAL_ARGUMENT_SENTINEL}"
-        when "--diagram=" then "--diagram=#{EMPTY_OPTIONAL_ARGUMENT_SENTINEL}"
-        when "--cst="     then "--cst=#{EMPTY_OPTIONAL_ARGUMENT_SENTINEL}"
-        else                   argument
-        end
-      end
+      parser.parse(argv)
     end
 
     private def parse_define(value : String) : Nil

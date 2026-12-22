@@ -154,6 +154,8 @@ def boundary_observations
   observations << exit_record('stdin-missing-name', ['-'])
   observations << error_record('invalid-option', ['--nope', '-', 'virtual.y'])
   observations << error_record('missing-option', ['-r'])
+  observations << error_record('invalid-after-consumption', ['--locations', '--header=', '--nope', '-', 'virtual.y'])
+  observations << error_record('missing-after-empty-optional', ['--header=', '--output'])
   observations << error_record('invalid-report', ['--report=bogus', '-', 'virtual.y'])
   observations << error_record('invalid-trace', ['--trace=bogus', '-', 'virtual.y'])
   observations << error_record('invalid-profile', ['--profile=bogus', '-', 'virtual.y'])

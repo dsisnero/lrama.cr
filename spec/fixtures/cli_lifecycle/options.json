@@ -155,5 +155,17 @@
   {
     "name": "diagram-explicit-empty",
     "argv": ["-S", "shared", "-o", "{root}/out.c", "--diagram=", "{root}/input.y"]
-  }
+  },
+  {"name": "header-operand-after-terminator", "argv": ["-S", "shared", "-o", "out.c", "--", "-", "--header=", "remaining"]},
+  {"name": "header-output-operand--o", "argv": ["-S", "shared", "-o", "--header=", "-", "virtual.y"]},
+  {"name": "header-output-operand---output", "argv": ["-S", "shared", "--output", "--header=", "-", "virtual.y"]},
+  {"name": "header-output-operand--vo", "argv": ["-S", "shared", "-vo", "--header=", "-", "virtual.y"]},
+  {"name": "header-required-operand---skeleton", "argv": ["-S", "shared", "-o", "out.c", "--skeleton", "--header=", "-", "virtual.y"]},
+  {"name": "header-required-operand---report-file", "argv": ["-S", "shared", "-o", "out.c", "--report-file", "--header=", "-", "virtual.y"]},
+  {"name": "diagram-operand-after-terminator", "argv": ["-S", "shared", "-o", "out.c", "--", "-", "--diagram=", "remaining"]},
+  {"name": "diagram-output-operand--o", "argv": ["-S", "shared", "-o", "--diagram=", "-", "virtual.y"]},
+  {"name": "diagram-output-operand---output", "argv": ["-S", "shared", "--output", "--diagram=", "-", "virtual.y"]},
+  {"name": "diagram-output-operand--vo", "argv": ["-S", "shared", "-vo", "--diagram=", "-", "virtual.y"]},
+  {"name": "diagram-required-operand---skeleton", "argv": ["-S", "shared", "-o", "out.c", "--skeleton", "--diagram=", "-", "virtual.y"]},
+  {"name": "diagram-required-operand---report-file", "argv": ["-S", "shared", "-o", "out.c", "--report-file", "--diagram=", "-", "virtual.y"]}
 ]

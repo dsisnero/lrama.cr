@@ -1,0 +1,102 @@
+...........EFEFEFF..
+
+Failures:
+
+  1) preserves --header= as a required output argument, including short bundles
+     Failure/Error: {% for optional in ["header", "diagram", "cst"] %}
+
+       Expected: "--header="
+            got: "--header=\u0000"
+
+     # spec/cli_lifecycle_spec.cr:116
+
+  2) preserves --diagram= as a required output argument, including short bundles
+     Failure/Error: {% for optional in ["header", "diagram", "cst"] %}
+
+       Expected: "--diagram="
+            got: "--diagram=\u0000"
+
+     # spec/cli_lifecycle_spec.cr:116
+
+  3) preserves --cst= as a required output argument, including short bundles
+     Failure/Error: {% for optional in ["header", "diagram", "cst"] %}
+
+       Expected: "--cst="
+            got: "--cst=\u0000"
+
+     # spec/cli_lifecycle_spec.cr:116
+
+  4) keeps native partial argv consumption when a later option is invalid
+     Failure/Error: argv.should eq(["--not-real-option", "-", "virtual.y"])
+
+       Expected: ["--not-real-option", "-", "virtual.y"]
+            got: ["--locations", "--header=", "--not-real-option", "-", "virtual.y"]
+
+     # spec/cli_lifecycle_spec.cr:145
+
+  5) preserves --header= as a positional filename after the option terminator
+
+       String contains null byte (Lrama::OptionParser::OptionError)
+         from src/lrama/option_parser.cr:81:11 in 'parse'
+         from src/lrama/option_parser.cr:51:7 in 'parse'
+         from spec/cli_lifecycle_spec.cr:116:1 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+  6) preserves --diagram= as a positional filename after the option terminator
+
+       String contains null byte (Lrama::OptionParser::OptionError)
+         from src/lrama/option_parser.cr:81:11 in 'parse'
+         from src/lrama/option_parser.cr:51:7 in 'parse'
+         from spec/cli_lifecycle_spec.cr:116:1 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+  7) preserves --cst= as a positional filename after the option terminator
+
+       String contains null byte (Lrama::OptionParser::OptionError)
+         from src/lrama/option_parser.cr:81:11 in 'parse'
+         from src/lrama/option_parser.cr:51:7 in 'parse'
+         from spec/cli_lifecycle_spec.cr:116:1 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+Finished in 18.48 milliseconds
+20 examples, 4 failures, 3 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/cli_lifecycle_spec.cr:116 # preserves --header= as a required output argument, including short bundles
+crystal spec spec/cli_lifecycle_spec.cr:116 # preserves --diagram= as a required output argument, including short bundles
+crystal spec spec/cli_lifecycle_spec.cr:116 # preserves --cst= as a required output argument, including short bundles
+crystal spec spec/cli_lifecycle_spec.cr:142 # keeps native partial argv consumption when a later option is invalid
+crystal spec spec/cli_lifecycle_spec.cr:116 # preserves --header= as a positional filename after the option terminator
+crystal spec spec/cli_lifecycle_spec.cr:116 # preserves --diagram= as a positional filename after the option terminator
+crystal spec spec/cli_lifecycle_spec.cr:116 # preserves --cst= as a positional filename after the option terminator

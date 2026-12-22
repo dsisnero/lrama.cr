@@ -1,0 +1,155 @@
+{
+  "command": "ruby scripts/porting.rb reconcile --typed --source-language ruby --include-tests --target-include src --rules plans/parity_rules.yml --out temp/independent-review/reconciliation",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::ALIASED_REPORTS",
+      "source_name": "Lrama::OptionParser::ALIASED_REPORTS",
+      "source_kind": "constant",
+      "canonical": "aliased_reports",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::NOT_SUPPORTED_TRACES",
+      "source_name": "Lrama::OptionParser::NOT_SUPPORTED_TRACES",
+      "source_kind": "constant",
+      "canonical": "not_supported_traces",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::SUPPORTED_TRACES",
+      "source_name": "Lrama::OptionParser::SUPPORTED_TRACES",
+      "source_kind": "constant",
+      "canonical": "supported_traces",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::VALID_PROFILES",
+      "source_name": "Lrama::OptionParser::VALID_PROFILES",
+      "source_kind": "constant",
+      "canonical": "valid_profiles",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::VALID_REPORTS",
+      "source_name": "Lrama::OptionParser::VALID_REPORTS",
+      "source_kind": "constant",
+      "canonical": "valid_reports",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::VALID_TRACES",
+      "source_name": "Lrama::OptionParser::VALID_TRACES",
+      "source_kind": "constant",
+      "canonical": "valid_traces",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#aliased_report_option",
+      "source_name": "Lrama::OptionParser#aliased_report_option",
+      "source_kind": "method",
+      "canonical": "option_parser_aliased_report_option",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#initialize",
+      "source_name": "Lrama::OptionParser#initialize",
+      "source_kind": "method",
+      "canonical": "option_parser_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#parse",
+      "source_name": "Lrama::OptionParser#parse",
+      "source_kind": "method",
+      "canonical": "option_parser_parse",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#parse_by_option_parser",
+      "source_name": "Lrama::OptionParser#parse_by_option_parser",
+      "source_kind": "method",
+      "canonical": "option_parser_parse_by_option_parser",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#validate_profile",
+      "source_name": "Lrama::OptionParser#validate_profile",
+      "source_kind": "method",
+      "canonical": "option_parser_validate_profile",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#validate_report",
+      "source_name": "Lrama::OptionParser#validate_report",
+      "source_kind": "method",
+      "canonical": "option_parser_validate_report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#validate_trace",
+      "source_name": "Lrama::OptionParser#validate_trace",
+      "source_kind": "method",
+      "canonical": "option_parser_validate_trace",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser.parse",
+      "source_name": "Lrama::OptionParser.parse",
+      "source_kind": "method",
+      "canonical": "parse",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::type::Lrama::OptionParser",
+      "source_name": "Lrama::OptionParser",
+      "source_kind": "type",
+      "canonical": "option_parser",
+      "target_id": "src/lrama/option_parser.cr::type::Lrama.OptionParser",
+      "target_name": "Lrama.OptionParser",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "lrama",
+      "target_owner": "lrama"
+    }
+  ],
+  "limitation": "Structural source-only Ruby mapping remains partial; paired execution provides behavior evidence, with explicit native CLI error boundaries."
+}

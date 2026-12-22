@@ -148,6 +148,8 @@ private def boundary_observations
   observations << JSON.parse(native_exit_record("stdin-missing-name", ["-"]).to_json)
   observations << JSON.parse(error_record("invalid-option", ["--nope", "-", "virtual.y"]).to_json)
   observations << JSON.parse(error_record("missing-option", ["-r"]).to_json)
+  observations << JSON.parse(error_record("invalid-after-consumption", ["--locations", "--header=", "--nope", "-", "virtual.y"]).to_json)
+  observations << JSON.parse(error_record("missing-after-empty-optional", ["--header=", "--output"]).to_json)
   observations << JSON.parse(error_record("invalid-report", ["--report=bogus", "-", "virtual.y"]).to_json)
   observations << JSON.parse(error_record("invalid-trace", ["--trace=bogus", "-", "virtual.y"]).to_json)
   observations << JSON.parse(error_record("invalid-profile", ["--profile=bogus", "-", "virtual.y"]).to_json)

@@ -1,7 +1,16 @@
-# Full acceptance and ledger closeout — complete
+# Full acceptance and ledger closeout — historical scoped acceptance
 
 Reference: ruby/lrama `v0.8.0-193-g6e5d75d9`
 (`6e5d75d9679195e0973e87b7d0736da0dfb6549c`). Completed 2026-12-22.
+
+## Subsequent independent review
+
+The review of `6944836..4868b45` reproduced two CLI argument regressions despite
+these passing gates. [Repair and follow-up](cli-argument-regressions.md) records
+current evidence. This archive records the gates run at closeout; classification
+of every row and a passing source suite do not establish native equivalence for
+all partial rows or imported historical completions. The independent review does
+not certify the entire port or every residual boundary.
 
 ## Delivered scope
 
@@ -21,8 +30,8 @@ occurrences link to the passing 803-example upstream suite and native suites;
 41 documentation example rows are skipped; 231 missing rows became explicit
 intentional divergences (C context/output/ERB, Racc parser internals, package
 version); all other residual rows are partial with native implementations,
-phase evidence and explicit typed/backend boundaries documented. No whole-class
-or missing behavior is hidden behind a generic completion claim.
+phase evidence and explicit typed/backend boundaries documented. These classifications require further feature-level verification before they
+can support a whole-port completion claim.
 
 ## Acceptance fixes and gates
 

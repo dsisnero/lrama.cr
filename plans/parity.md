@@ -4,17 +4,22 @@
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 
-- **Current focus:** none — scoped closeout complete. All 1,982 occurrences are reviewed
-  at ledger revision 2079 (missing 0; 244 ported / 1,449 partial / 248 intentional divergence /
-  41 skipped). [Residual API boundaries](parity/residual-api-boundaries.md) and
-  [full acceptance](parity/full-acceptance-closeout.md) state exact delivered scope.
-- **Next up — feature-sized phases:** none queued. Resolver lookup/validation re-audit
-  stays deferred at the user's request; preserve existing selection evidence and native
-  boundaries. [Completed phase scopes](parity/feature-phases.md) retain prior work.
-- **Final closeout:** [full acceptance](parity/full-acceptance-closeout.md) complete with
-  clean-checkout/build, full upstream 803/native 1,611/integration/sample gates and
-  [receipts](receipts/full-acceptance/README.md). 604 upstream tests map to native suites;
-  41 doc example rows are skipped; 231 replaced internals are intentional divergences.
+- **Current focus:** optional-argument/argv regression repair complete; independent
+  review handoff ready. [Repair evidence and handoff](parity/cli-argument-regressions.md).
+- **Next up — feature-sized phases:**
+  1. Review Command failure/input ownership: first run paired source/native probes
+     for read failures, successful file reads, closed input and grammar errors;
+     add a Red test for any observed supported-input mismatch, then check output
+     preservation through both frontends and actual CLI execution.
+     [Source evidence, integration scope and exit checks](parity/cli-argument-regressions.md#next-review-phase).
+  2. Qualify remaining residual API claims by coherent capability, starting from
+     concrete source/native observations; keep partial rows partial until verified.
+  Resolver lookup/validation re-audit remains deferred at the user's request.
+- **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
+  records historical scoped gates and classification of all 1,982 occurrences at
+  revision 2079. Independent review found two CLI regressions in that closeout; missing 0
+  and passing upstream tests do not certify all native behavior. The 1,449 partial
+  rows and imported historical claims still limit whole-port completion claims.
 - **Status by area:**
   - Tooling: Chiasmus `601b89e` / Porting `a310f07` fix declaration coverage;
     full reviewed imports, evidence completion, fresh-clone bootstrap and rejection
@@ -74,14 +79,21 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [Full acceptance and ledger closeout](parity/full-acceptance-closeout.md), complete.
-- **Next phases:** none queued; resolver re-audit deferred at user request.
+- **Latest phase:** [CLI argument regression repair](parity/cli-argument-regressions.md), complete.
+- **Next phase:** Command failure/input ownership review; resolver re-audit deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Last completed phase gates (2026-12-22 UTC):** `make lint` (223 files), `make test`
+- **Latest repair gates (2026-12-22 UTC):** lint (223 files), default/Logos tests
+  (1,620 examples each), generated lexer contracts, CLI lifecycle (55 shared /
+  15 boundary records, 17 CLI workflows, 16 generated parsers), CLI report (70 shared /
+  five boundaries), preflight/inventory and typed reconciliation pass at their
+  documented boundaries. Fresh primary OptionParser verification/check passes all
+  165 observations; two partial rows gain evidence at revision 2081, counts unchanged.
+  [Receipts](receipts/cli-argument-regressions/README.md). Known 17 provider warnings persist.
+- **Prior full acceptance gates (2026-12-22 UTC):** `make lint` (223 files), `make test`
   (1,611 examples), `make spec-logos`, `make spec-alys`, `make build-examples`,
   `make samples-all`, all integration scripts, full upstream RSpec (803 examples,
   isolated git config), `make porting-worklist`, `make inventory` (1,982 rows) and

@@ -1,4 +1,4 @@
-# Complete-port goal — closeout complete
+# Complete-port goal — scoped acceptance under review
 
 Objective requested by the user: complete lrama.cr against the pinned source,
 with code gates and commit/sync after each coherent phase. The reference remains
@@ -7,6 +7,12 @@ Progress lives in the canonical SQLite ledger and exported inventory; all
 1,982 occurrences are reviewed at revision 2079 (missing 0; 244 ported, 1,449
 partial, 248 intentional divergence, 41 skipped) with explicit native boundaries
 in [residual API boundaries](residual-api-boundaries.md).
+
+The prior closeout is historical scoped acceptance. Independent review found CLI
+argument regressions and has not certified every partial row or residual boundary.
+[Current repair and next review](cli-argument-regressions.md) owns the handoff.
+The broader goal remains paused; this regression task does not reopen automatic
+feature execution beyond the requested review and repairs.
 
 ## Exit criteria
 

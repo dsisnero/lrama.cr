@@ -5,6 +5,8 @@
 ["stdin-missing-name","error","Lrama::OptionParser::OptionError","File name for STDIN should be specified",[]]
 ["invalid-option","error","OptionParser::InvalidOption","Invalid option: --nope",["--nope","-","virtual.y"]]
 ["missing-option","error","OptionParser::MissingOption","Missing option: -r",["-r"]]
+["invalid-after-consumption","error","OptionParser::InvalidOption","Invalid option: --nope",["--nope","-","virtual.y"]]
+["missing-after-empty-optional","error","OptionParser::MissingOption","Missing option: --output",["--header=","--output"]]
 ["invalid-report","error","Lrama::OptionParser::OptionError","Invalid report option \"bogus\".",["-","virtual.y"]]
 ["invalid-trace","error","Lrama::OptionParser::OptionError","Invalid trace option \"bogus\".\nValid options are [automaton, closure, rules, only-explicit-rules, actions, time].",["-","virtual.y"]]
 ["invalid-profile","error","Lrama::OptionParser::OptionError","Invalid profile option \"bogus\".\nValid options are [call-stack, memory].",["-","virtual.y"]]

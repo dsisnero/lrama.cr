@@ -112,3 +112,48 @@ it "retains the existing input stream when a reused parser selects named STDIN" 
     input.close
   end
 end
+
+{% for optional in ["header", "diagram", "cst"] %}
+  it "preserves --{{ optional.id }}= as a positional filename after the option terminator" do
+    Dir.mkdir_p("temp/cli-lifecycle/operands")
+    Dir.cd("temp/cli-lifecycle/operands") do
+      filename = "--{{ optional.id }}="
+      File.write(filename, "%%\nstart:;\n")
+      argv = ["--", filename, "remaining"]
+      options = Lrama::OptionParser.parse(argv)
+      begin
+        options.grammar_file.should eq(filename)
+        options.y.gets_to_end.should eq("%%\nstart:;\n")
+        argv.should eq(["remaining"])
+      ensure
+        options.y.close
+      end
+    end
+  end
+
+  it "preserves --{{ optional.id }}= as a required output argument, including short bundles" do
+    ["-o", "--output", "-vo"].each do |flag|
+      options = cli_lifecycle_options([flag, "--{{ optional.id }}="])
+      options.outfile.should eq("--{{ optional.id }}=")
+    end
+  end
+{% end %}
+
+it "keeps native partial argv consumption when a later option is invalid" do
+  argv = ["--locations", "--header=", "--not-real-option", "-", "virtual.y"]
+  expect_raises(::OptionParser::InvalidOption) { Lrama::OptionParser.parse(argv) }
+  argv.should eq(["--not-real-option", "-", "virtual.y"])
+end
+
+it "preserves original argv when a required argument is missing before deletion" do
+  argv = ["--header=", "--output"]
+  expect_raises(::OptionParser::MissingOption) { Lrama::OptionParser.parse(argv) }
+  argv.should eq(["--header=", "--output"])
+end
+
+it "keeps explicit empty optional arguments distinct across interspersed and bundled options" do
+  options = cli_lifecycle_options(["--header=", "-vH", "--diagram=", "--cst="])
+  options.header_file.should eq("./y.tab.h")
+  options.diagram_file.should eq("")
+  options.cst_file.should eq("")
+end

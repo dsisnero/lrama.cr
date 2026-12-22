@@ -38,13 +38,17 @@ crystal spec
 The Crystal port implements the grammar frontend, LALR/IELR state analysis,
 conflict/counterexample diagnostics, linked diagrams, CLI/option lifecycle,
 reporters/tracers, Crystal code generation and the generated parser runtime.
-The full unchanged upstream RSpec suite passes 803 examples, both native spec
-frontends pass 1,611 examples, and the complete integration/sample matrices pass.
+Independent review reran the unchanged upstream RSpec suite (803 examples).
+After repairing two CLI argument regressions, both native spec frontends pass
+1,620 examples; historical full integration/sample results remain archived.
 All 1,982 ledger occurrences are reviewed; explicit native boundaries (C/Crystal
 generated text, optional Ruby profile gems, C templates/header output, Ruby-only
 internal parser/context helpers and deferred resolver lookup re-audit) are
 recorded in [full acceptance](plans/parity/full-acceptance-closeout.md) and
 [residual API boundaries](plans/parity/residual-api-boundaries.md).
+Reviewed classifications include 1,449 partial rows and do not establish
+whole-port equivalence. [Current evidence and next review](plans/parity/cli-argument-regressions.md)
+qualify the delivered scope.
 
 ## Development
 
