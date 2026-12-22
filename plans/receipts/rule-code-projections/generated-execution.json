@@ -1,0 +1,54 @@
+{
+  "command": "make spec-rule-code-projections",
+  "status": "passed",
+  "source_c_parsers": 4,
+  "source_c_parses": 4,
+  "native_crystal_programs": 4,
+  "native_crystal_parses": 16,
+  "parser_stdout": {
+    "source": "default-int\nvalue=13\nstatus=0\nzero-context\nvalue=10\nstatus=0\nempty-context\nvalue=7\nstatus=0\nindex\nvalue=2\nstatus=0\n",
+    "default-default": "default-int\nvalue=13\nstatus=0\nzero-context\nvalue=10\nstatus=0\nempty-context\nvalue=7\nstatus=0\nindex\nvalue=2\nstatus=0\n",
+    "default-logos": "default-int\nvalue=13\nstatus=0\nzero-context\nvalue=10\nstatus=0\nempty-context\nvalue=7\nstatus=0\nindex\nvalue=2\nstatus=0\n",
+    "logos-default": "default-int\nvalue=13\nstatus=0\nzero-context\nvalue=10\nstatus=0\nempty-context\nvalue=7\nstatus=0\nindex\nvalue=2\nstatus=0\n",
+    "logos-logos": "default-int\nvalue=13\nstatus=0\nzero-context\nvalue=10\nstatus=0\nempty-context\nvalue=7\nstatus=0\nindex\nvalue=2\nstatus=0\n"
+  },
+  "source_action_c_programs": 7,
+  "native_projected_c_programs": 14,
+  "action_stdout": {
+    "source": "default-int=13\nzero-default=10\nempty-zero=7\ntyped-zero=10\nmidrule=13\noriginal-rule=17\nlocation-index=2\n",
+    "default": "default-int=13\nzero-default=10\nempty-zero=7\ntyped-zero=10\nmidrule=13\noriginal-rule=17\nlocation-index=2\n",
+    "logos": "default-int=13\nzero-default=10\nempty-zero=7\ntyped-zero=10\nmidrule=13\noriginal-rule=17\nlocation-index=2\n"
+  },
+  "boundary_fixtures": {
+    "source": {
+      "exceptions": {
+        "records": 31,
+        "path": "spec/fixtures/rule_code_projections/source-exceptions.jsonl",
+        "sha256": "d15c1a79245997ed18852bf3e80cadbbe0657ff98657ff0fc13945b79025dc47"
+      },
+      "backend": {
+        "records": 11,
+        "path": "spec/fixtures/rule_code_projections/source-backend.jsonl",
+        "sha256": "43cdbed49bad33da07262ac8db8c6dc77da975f48090df516b0853327267a30b"
+      }
+    },
+    "native": {
+      "exceptions": {
+        "records": 31,
+        "path": "spec/fixtures/rule_code_projections/native-exceptions.jsonl",
+        "sha256": "865069876e77885587e82425c18e56934ef872f707d0fe9ececbbf1a9a789c8e"
+      },
+      "backend": {
+        "records": 11,
+        "path": "spec/fixtures/rule_code_projections/native-backend.jsonl",
+        "sha256": "d32545043e646c604856e903bb02b2af8004dc40524083e0f39b2b4c430908bd"
+      }
+    }
+  },
+  "arithmetic_cli": {
+    "generated_file": "temp/parser-status/parser.cr",
+    "stdout": "result=42\nstatus=0\n",
+    "generation_stderr": "",
+    "recipe": "plans/receipts/rule-code-projections/arithmetic.txt"
+  }
+}

@@ -70,3 +70,11 @@ in [the main plan](../parity.md) and each phase receipt archive.
   Integer/directive/trivia/flag/diagnostic consumer gates are tracked in the phase receipt.
   [Earlier scoped gate results](parity/gate-history.md) retain prior acceptance evidence,
   runtime traces and the last full upstream baseline (803 passing, 2026-11-28).
+
+## Token metadata checkpoint (`886c133`)
+
+  Reference metadata compares 56 paired snapshots and twenty native / five C executions.
+  Lowering, mixed-reference, quoting and full runtime-trace gates pass.
+  Upstream Lexer/UserCode/RuleBuilder RSpec passes 107 examples with mise Ruby 4.0.10.
+  [Earlier scoped gate results](parity/gate-history.md) retain declaration/CLI acceptance,
+  prior runtime traces and the last full upstream baseline (803 passing, 2026-11-28).

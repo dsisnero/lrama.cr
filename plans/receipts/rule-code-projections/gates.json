@@ -1,0 +1,65 @@
+{
+  "gates": [
+    {
+      "command": "make lint test",
+      "status": "passed",
+      "evidence": "1563 examples, 0 failures, 0 errors, 0 pending",
+      "log_sha256": "8c006e24410ca0280ec6760a4269fce7a41a012e4d96f92158f173ad534b0775"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "Generated lexer contracts pass",
+      "log_sha256": "80c3468e9830b761d5711c67b5b54bbf2ab00417e27077a957bea761c45f26d8"
+    },
+    {
+      "command": "make build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully: 1120 events",
+      "log_sha256": "dcb5df0bdc0f7c4aa76ad924e077475ca185a4dcbb0a5a0857db59993a67b615"
+    },
+    {
+      "command": "make spec-rule-code-projections",
+      "status": "passed",
+      "evidence": "104 rule/code/diagram/state observations match",
+      "log_sha256": "c371a1d3ec105c1fd6001175f4026193f13cb52ce43b807d6d3e5bbd07d5eced"
+    },
+    {
+      "command": "make spec-linked-diagrams spec-quoting spec-declaration-code (staged reference gem RUBYLIB)",
+      "status": "passed",
+      "evidence": "74 complete declaration observations match both frontends; 48 parses and 16 repair probes pass",
+      "log_sha256": "15a1a2028d60547970000a3c07b5c191e1d89b563e06e8125b1c513dc58e4f3b"
+    },
+    {
+      "command": "source RSpec: Code/Grammar/UserCode",
+      "status": "passed",
+      "evidence": "60 examples, 0 failures",
+      "log_sha256": "b91d31e0cb010b3034e790bdb40f2fffed89343d841e2650da17e340afd65a36"
+    },
+    {
+      "command": "make inventory porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    },
+    {
+      "command": "ameba collectors; Ruby/bash syntax",
+      "status": "passed",
+      "evidence": "3 inspected, 0 failures",
+      "log_sha256": "febafaeb4cf7d5ea3e85328906930e27e3724ef41f36c1dbb89e37e9251b0885"
+    }
+  ],
+  "revision": 189,
+  "reference_libraries": [
+    {
+      "name": "railroad_diagrams",
+      "version": "1.1.0"
+    },
+    {
+      "name": "rexml",
+      "version": "3.5.1"
+    }
+  ],
+  "inventory_baseline_warning": "declaration discovery is complete; 17 test-provider report(s) failed (unchanged baseline)",
+  "parity": "233 ported / 310 partial / 13 intentional_divergence / 1426 missing; no ported completion applied"
+}

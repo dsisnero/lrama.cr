@@ -1,0 +1,101 @@
+[
+  {
+    "name": "upstream-code-suite",
+    "grammar": "%union {\n    int i;\n    int str;\n    int l;\n    int expr;\n    int integer;\n    int rule1;\n    int rule2;\n    int rule3;\n    int rule4;\n    int rule5;\n    int rule6;\n    int rule7;\n    struct { int integer; } value;\n}\n\n%token <i> keyword_class\n%token <str> tSTRING\n%token <l> keyword_end\n%token <expr> expr\n\n%type <rule1> rule1\n%type <rule2> rule2\n%type <rule3> rule3\n%type <rule4> rule4\n%nterm <rule5> rule5\n%nterm <rule6> rule6\n%nterm <rule7> rule7\n\n%%\n\nprogram: rule1\n       | rule2\n       | rule3\n       | rule4\n       | rule5\n       | rule6\n       | rule7\n       | rule8\n       | rule9\n       | rule10\n       | rule11\n       | rule12\n       | rule13\n       ;\n\nrule1: expr '+' expr { $$ = 0; }\n     ;\n\nrule2: expr '+' expr { @$ = 0; }\n     ;\n\nrule3: expr '+' expr[expr-right] { $1 + $[expr-right]; }\n     ;\n\nrule4: expr '+' expr[expr-right] { @1 + @[expr-right]; @0; }\n     ;\n\nrule5: expr '+' expr { $1 + $<value.integer>3; }\n     ;\n\nrule6: expr '+' { $<integer>$ = $1; @$ = @1; } expr { $1 + $<integer>4; }\n     ;\n\nrule7: expr { $$ = $1 } '+' expr { $2; }\n     ;\n\nrule8: expr { $$ = $1 } '+' expr { $2; }\n     ;\n\nrule9: expr '+' expr { $:1; $:2; $:3; }\n     ;\n\nrule10: expr '+' expr { $:$; }\n      ;\n\nrule11: expr { $:1; } '+' expr { $:1; $:2; $:3; $:4; }\n      ;\n\nrule12: expr '+' expr[expr-right] { $:1; $:2; $:[expr-right]; }\n      ;\n\nrule13: expr '+' { $$ = $1; @$ = @1; }<integer> expr { $1 + $3; }\n      ;\n%%\n"
+  },
+  {
+    "name": "no-action",
+    "grammar": "%%\nstart:;\n",
+    "svg": true
+  },
+  {
+    "name": "default-int",
+    "grammar": "%token NUM\n%%\nstart: NUM { $$ = $1 + 10; };\n",
+    "svg": false
+  },
+  {
+    "name": "zero-default",
+    "grammar": "%token <value> NUM\n%%\nstart: NUM { $0; };\n",
+    "svg": false
+  },
+  {
+    "name": "empty-zero-default",
+    "grammar": "%%\nstart: %empty { $$ = $0; };\n",
+    "svg": false
+  },
+  {
+    "name": "zero-union-0-0",
+    "grammar": "%union { int value; }\n%token <value> NUM\n%type <value> start\n%%\nstart: NUM { $$ = $0; };\n",
+    "svg": false
+  },
+  {
+    "name": "zero-union-0-1",
+    "grammar": "%union { int value; }\n%token <value> NUM\n%type <value> start\n%%\nstart: NUM { $$ = $<value>0; };\n",
+    "svg": false
+  },
+  {
+    "name": "zero-union-1-0",
+    "grammar": "%union { int value; }\n%token <value> NUM\n%type <value> start\n%%\nstart: %empty { $$ = $0; };\n",
+    "svg": false
+  },
+  {
+    "name": "zero-union-1-1",
+    "grammar": "%union { int value; }\n%token <value> NUM\n%type <value> start\n%%\nstart: %empty { $$ = $<value>0; };\n",
+    "svg": false
+  },
+  {
+    "name": "zero-midrule",
+    "grammar": "%union { int value; }\n%token <value> NUM\n%%\nstart: { $0; } NUM;\n",
+    "svg": false
+  },
+  {
+    "name": "empty-location",
+    "grammar": "%locations\n%%\nstart: %empty { @$ = @0; };\n",
+    "svg": false
+  },
+  {
+    "name": "explicit-members",
+    "grammar": "%union { struct { int n; } value; }\n%token NUM\n%%\nstart: NUM { $<value.n>$ = $<value.n>1; };\n",
+    "svg": false
+  },
+  {
+    "name": "unicode-quotes",
+    "grammar": "%token NUM\n%%\nstart: NUM { /* 日本語 é🙂 $$ */ printf(\"$1\"); $$ = $1; };\n",
+    "svg": false
+  },
+  {
+    "name": "named-index",
+    "grammar": "%token NUM\n%%\nstart[result]: NUM[left] NUM[right] { $result = $left + $right + $:[right]; @$ = @[left]; };\n",
+    "svg": true
+  },
+  {
+    "name": "no-lhs-tag",
+    "grammar": "%union { int value; }\n%token <value> NUM\n%%\nstart: NUM { $$ = $1; };\n",
+    "svg": false
+  },
+  {
+    "name": "no-rhs-tag",
+    "grammar": "%union { int value; }\n%type <value> start\n%token NUM\n%%\nstart: NUM { $$ = $1; };\n",
+    "svg": false
+  },
+  {
+    "name": "parameterized",
+    "grammar": "%token NUM\n%rule identity(X): X { $$ = $1; }\n%%\nstart: identity(NUM) { $$ = $1 + 1; };\n",
+    "svg": false
+  },
+  {
+    "name": "inline",
+    "grammar": "%token NUM\n%rule %inline one(X): X { $1 + 1 };\n%%\nstart: one(NUM) NUM { $$ = $1 + $2; };\n",
+    "svg": false
+  },
+  {
+    "name": "tree-mixed",
+    "grammar": "%token NUM\n%%\nstart: NUM other;\nother: '<' | %empty;\n",
+    "svg": true
+  },
+  {
+    "name": "midrule",
+    "grammar": "%token NUM\n%%\nstart: NUM { $$ = $1 + 10; }[mid] NUM { $$ = $mid + $3; };\n",
+    "svg": true
+  }
+]

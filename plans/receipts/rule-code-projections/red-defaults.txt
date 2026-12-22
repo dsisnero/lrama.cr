@@ -1,0 +1,50 @@
+.EFF.
+
+Failures:
+
+  1) Public rule code projections does not infer a tag from the last RHS symbol for a zero index
+     Failure/Error: grammar.rules.last.translated_code(grammar).should eq(" (yyvsp[-1]); ")
+
+       Expected: " (yyvsp[-1]); "
+            got: " (yyvsp[-1].value); "
+
+     # spec/rule_code_projections_spec.cr:22
+
+  2) Public rule code projections requires an explicit zero-index tag with a union
+     Failure/Error: expect_raises(Exception, "Tag is not specified for '$0' in 'start -> NUM'") do
+
+       Expected Exception but nothing was raised
+
+     # spec/rule_code_projections_spec.cr:27
+
+  3) Public rule code projections uses the default integer semantic type without a union
+
+       Tag is not specified for '$1' in 'start -> NUM' (Exception)
+         from src/lrama/grammar/code/rule_action.cr:54:11 in 'raise_tag_not_found_error'
+         from src/lrama/grammar/code/rule_action.cr:24:13 in 'reference_to_c'
+         from src/lrama/grammar/code.cr:51:23 in 'replace_reference'
+         from src/lrama/grammar/code.cr:43:20 in 'translated_code'
+         from src/lrama/grammar/rule.cr:109:9 in 'translated_code'
+         from spec/rule_code_projections_spec.cr:17:5 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+Finished in 1.31 milliseconds
+5 examples, 2 failures, 1 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/rule_code_projections_spec.cr:20 # Public rule code projections does not infer a tag from the last RHS symbol for a zero index
+crystal spec spec/rule_code_projections_spec.cr:25 # Public rule code projections requires an explicit zero-index tag with a union
+crystal spec spec/rule_code_projections_spec.cr:15 # Public rule code projections uses the default integer semantic type without a union

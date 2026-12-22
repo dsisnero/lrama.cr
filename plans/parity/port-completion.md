@@ -35,13 +35,17 @@ means unreviewed, and counts are not completion percentages.
 3. [Raw token metadata/reference marking](token-reference-metadata.md), complete: start with source Base#referred on a fresh
    token (nil), then mutation and derived/midrule reference marking. Preserve native
    Boolean convenience readers without replacing the source's observable value.
-4. [Remaining public rule projections](rule-code-projections.md), queued: begin with source Rule#translated_code and its
+4. [Remaining public rule projections](rule-code-projections.md), complete: begin with source Rule#translated_code and its
    source Code::RuleAction counterpart; reconcile diagram/action query capability,
    tags, source sites and generated execution together.
-5. State/report/counterexample and command/options closeout: use the reviewed ledger
+5. [Declared semantic value types](semantic-value-types.md), queued: real user-defined
+   AST values through tokens, stacks, reductions and both lexer modes.
+6. [Sparse rule construction/query contracts](sparse-rule-contracts.md), queued:
+   omitted/nil versus explicit RHS arrays, identity, guarded lowering and consumers.
+7. State/report/counterexample and command/options closeout: use the reviewed ledger
    to reconcile outstanding callable surfaces with complete source graphs, reports,
    CLI outcomes and runtime traces. Existing completed phase evidence stays intact.
-6. Full acceptance and ledger closeout: account for residual inventory occurrences,
+8. Full acceptance and ledger closeout: account for residual inventory occurrences,
    qualify clean installation, update public docs and record the exact final scope.
 
 At activation each phase gets its concrete failing contract and observable exit

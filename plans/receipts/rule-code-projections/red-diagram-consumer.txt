@@ -1,0 +1,18 @@
+..........F
+
+Failures:
+
+  1) Public rule code projections uses rule diagram projections in linked rendering while preserving the original RHS
+     Failure/Error: diagram.linked_sections.first[:svg].should contain(">CUSTOM</text>")
+
+       Expected:   "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"railroad-diagram\" viewBox=\"0 0 168 50\" width=\"168\" height=\"50\" role=\"img\" aria-label=\"start syntax diagram\"><title>start syntax diagram</title><path d=\"M10 25 H30 V25 M138 25 V25 H158\"/><circle cx=\"10\" cy=\"25\" r=\"3\"/><circle cx=\"158\" cy=\"25\" r=\"3\"/><path d=\"M30 25 H50\"/><g class=\"terminal\"><rect x=\"50\" y=\"11\" width=\"48\" height=\"28\" rx=\"10\"/><text x=\"74\" y=\"30\">NUM</text></g><path d=\"M98 25 h20\"/><path d=\"M118 25 H138\"/></svg>\n"
+       to include: ">CUSTOM</text>"
+
+     # spec/rule_code_projections_spec.cr:95
+
+Finished in 6.22 milliseconds
+11 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/rule_code_projections_spec.cr:88 # Public rule code projections uses rule diagram projections in linked rendering while preserving the original RHS

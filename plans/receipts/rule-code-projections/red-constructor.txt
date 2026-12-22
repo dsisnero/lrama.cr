@@ -1,0 +1,10 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/rule_code_projections_spec.cr:40:47
+
+ 40 | action = Lrama::Grammar::Code::RuleAction.new(type: :rule_action, token_code: code, rule: rule, grammar: grammar)
+                                                ^--
+Error: no parameter named 'grammar'
+
+Overloads are:
+ - Lrama::Grammar::Code::RuleAction.new(type : ::Symbol, token_code : Lexer::Token::UserCode, rule : Rule)

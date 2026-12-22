@@ -1,3 +1,5 @@
+require "../diagram/projection"
+
 module Lrama
   class Grammar
     class Rule
@@ -72,6 +74,18 @@ module Lrama
         "#{lhs_name} -> #{rhs_names}"
       end
 
+      def to_diagrams : Lrama::Diagram::Railroad::Skip | Lrama::Diagram::Railroad::Sequence
+        return Lrama::Diagram::Railroad::Skip.new if rhs.empty?
+        items = rhs.map do |symbol|
+          if symbol.term?
+            Lrama::Diagram::Railroad::Terminal.new(symbol.name)
+          else
+            Lrama::Diagram::Railroad::NonTerminal.new(symbol.name)
+          end.as(Lrama::Diagram::Railroad::Node)
+        end
+        Lrama::Diagram::Railroad::Sequence.new(items)
+      end
+
       def as_comment
         lhs_name = lhs.try(&.name) || _lhs.try(&.name) || ""
         rhs_names =
@@ -101,6 +115,12 @@ module Lrama
 
       def contains_at_reference?
         token_code.try(&.references.any? { |ref| ref.type == :at }) || false
+      end
+
+      def translated_code(grammar : Grammar) : String?
+        code = token_code
+        return unless code
+        Code::RuleAction.new(:rule_action, code, self, grammar).translated_code
       end
     end
   end

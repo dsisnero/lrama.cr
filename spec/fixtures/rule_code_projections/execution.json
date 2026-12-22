@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "default-int",
+    "input": "3",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%expect 0\n%token NUM 300\n%%\nstart: NUM { $$ = $1 + 10; printf(\"value=%d\\n\", $$); };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"3\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  *value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"default-int\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%expect 0\n%token NUM 300\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: NUM { $$ = $<Int32>1 + 10; puts \"value=\" + $$.to_s; };\n"
+  },
+  {
+    "mode": "zero-context",
+    "input": "73",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%expect 0\n%token NUM 300\n%%\nstart: NUM inner { $$ = $2; printf(\"value=%d\\n\", $$); };\ninner: NUM { $$ = $0 + $1; };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"73\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  *value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"zero-context\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%expect 0\n%token NUM 300\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: NUM inner { $$ = $<Int32>2; puts \"value=\" + $$.to_s; };\ninner: NUM { $$ = $<Int32>0 + $<Int32>1; };\n"
+  },
+  {
+    "mode": "empty-context",
+    "input": "7",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%expect 0\n%token NUM 300\n%%\nstart: NUM inner { $$ = $2; printf(\"value=%d\\n\", $$); };\ninner: %empty { $$ = $0; };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"7\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  *value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"empty-context\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%expect 0\n%token NUM 300\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: NUM inner { $$ = $<Int32>2; puts \"value=\" + $$.to_s; };\ninner: %empty { $$ = $<Int32>0; };\n"
+  },
+  {
+    "mode": "index",
+    "input": "3",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, const char *message);\n}\n%expect 0\n%token NUM 300\n%%\nstart: NUM { $$ = $1 + $:1; printf(\"value=%d\\n\", $$); };\n\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static const char *input = \"3\";\n  static int pos = 0;\n  int c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  if (!c) { location->last_column = pos; return 0; }\n  pos++;\n  location->last_column = pos;\n  *value = c - '0';\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, const char *message) { (void)location; (void)message; puts(\"error\"); }\nint main(void) { puts(\"index\"); int status = yyparse(); printf(\"status=%d\\n\", status); return status; }\n",
+    "native": "%expect 0\n%token NUM 300\n%lexer {\n token NUM /[0-9]/ int\n}\n%%\nstart: NUM { $$ = $<Int32>1 + $:1; puts \"value=\" + $$.to_s; };\n"
+  }
+]

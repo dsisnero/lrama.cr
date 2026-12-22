@@ -1,0 +1,12 @@
+default-int
+value=13
+status=0
+zero-context
+value=10
+status=0
+empty-context
+value=7
+status=0
+index
+value=2
+status=0

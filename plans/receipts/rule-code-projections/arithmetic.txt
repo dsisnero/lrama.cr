@@ -1,0 +1,7 @@
+mkdir -p temp/parser-status
+cp plans/receipts/rule-code-projections/arithmetic.y temp/parser-status/add.y
+CRYSTAL_CACHE_DIR=.crystal-cache/flags-build crystal run src/lrama/main.cr -- -o temp/parser-status/parser.cr temp/parser-status/add.y
+CRYSTAL_CACHE_DIR=.crystal-cache/flags-build crystal build temp/parser-status/parser.cr -o temp/parser-status/add
+temp/parser-status/add
+result=42
+status=0

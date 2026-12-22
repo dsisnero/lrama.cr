@@ -1,0 +1,72 @@
+[
+  {
+    "name": "default-int",
+    "grammar": "%token NUM\n%%\nstart: NUM { $$ = $1 + 10; };\n",
+    "values": [
+      3
+    ],
+    "expected": 13,
+    "union": false,
+    "midrule": false
+  },
+  {
+    "name": "zero-default",
+    "grammar": "%token NUM\n%%\nstart: NUM { $$ = $0 + $1; };\n",
+    "values": [
+      3
+    ],
+    "expected": 10,
+    "union": false,
+    "midrule": false
+  },
+  {
+    "name": "empty-zero",
+    "grammar": "%%\nstart: %empty { $$ = $0; };\n",
+    "values": [],
+    "expected": 7,
+    "union": false,
+    "midrule": false
+  },
+  {
+    "name": "typed-zero",
+    "grammar": "%union { int value; int other; }\n%token <other> NUM\n%type <value> start\n%%\nstart: NUM { $$ = $<value>0 + $1; };\n",
+    "values": [
+      3
+    ],
+    "expected": 10,
+    "union": true,
+    "midrule": false
+  },
+  {
+    "name": "midrule",
+    "grammar": "%union { int value; }\n%token <value> NUM\n%type <value> start\n%%\nstart: NUM { $<value>$ = $1 + 10; } NUM { $$ = $<value>2 + $3; };\n",
+    "values": [
+      3
+    ],
+    "expected": 13,
+    "union": true,
+    "midrule": true
+  },
+  {
+    "name": "original-rule",
+    "grammar": "%union { int value; }\n%token <value> NUM\n%type <value> start\n%%\nstart: NUM { $<value>$ = $1 + 10; } NUM { $$ = $<value>2 + $3; };\n",
+    "values": [
+      3,
+      13,
+      4
+    ],
+    "expected": 17,
+    "union": true,
+    "midrule": false
+  },
+  {
+    "name": "location-index",
+    "grammar": "%locations\n%token NUM\n%%\nstart: NUM { $$ = @1.first_column + $:1; };\n",
+    "values": [
+      3
+    ],
+    "expected": 2,
+    "union": false,
+    "midrule": false
+  }
+]

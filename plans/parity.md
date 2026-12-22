@@ -4,11 +4,13 @@
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 
-- **Current focus:** [Token reference metadata](parity/token-reference-metadata.md), complete:
-  bare reader/nil initialization, mutation and derived-action reference marking.
+- **Current focus:** [Public rule code projections](parity/rule-code-projections.md), complete:
+  nil/action translation, grammar-aware tag defaults, rule queries and consumers.
 - **Next up — feature-sized phases:**
-  1. [Public rule code projections](parity/rule-code-projections.md), queued:
-     Red no-action `translated_code(grammar)` nil result; then typed actions and consumers.
+  1. [Declared semantic value/AST types](parity/semantic-value-types.md), queued:
+     Red generated AstNode action compilation, then typed tokens/stacks/reductions and runtime.
+  2. [Sparse rule contracts](parity/sparse-rule-contracts.md), queued:
+     Red omitted `_rhs`/`rhs` nil defaults, then identity, guards and prepared consumers.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
@@ -42,8 +44,10 @@
     and single-pass relations are integrated. Distinct annotation paths, indexed
     contributions, compatibility, origins, materialization, follow flow and LA aggregation
     are reconciled within the closeout's explicit native boundaries.
-  - Runtime/codegen: integrated execution covers values/locations, midrules, params,
-    hooks and recovery; source C template/public APIs remain explicit native boundaries.
+  - Runtime/codegen: native generation compiles and executes real Crystal parsers.
+    Integrated execution covers values/locations, midrules, params,
+    hooks and recovery; declared AST/object values are next (runtime union is currently primitive-based).
+    Source C template/public APIs remain explicit native boundaries.
   - CLI/reporters: integrated warning/diagnostic phase complete at native boundaries;
     complete report/trace/CLI and IELR/annotation text has scoped Phase 3 evidence.
     Linked SVG diagram navigation now has eight paired cases per frontend and
@@ -56,24 +60,25 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 233 `ported`, 304 `partial`, 13 `intentional_divergence`,
-    1,432 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 233 `ported`, 310 `partial`, 13 `intentional_divergence`,
+    1,426 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `a45d77f` declaration syntax; `d47ba94` integer values; `6c52aa9` Empty tokens.
+- **Last checkpoints:** `886c133` reference metadata; `a45d77f` declaration syntax; `d47ba94` integers.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-21):** `make lint` (208 files), `make test` (1,552 examples),
+- **Gates (2026-12-22 UTC):** `make lint` (210 files), `make test` (1,563 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, and `make spec-alys` pass. These native results prove
   regression integrity, not complete parity with the new reference.
-  Reference metadata compares 56 paired snapshots and twenty native / five C executions.
-  Lowering, mixed-reference, quoting and full runtime-trace gates pass.
-  Upstream Lexer/UserCode/RuleBuilder RSpec passes 107 examples with mise Ruby 4.0.10.
-  [Earlier scoped gate results](parity/gate-history.md) retain declaration/CLI acceptance,
+  Rule/code/diagram projections compare 104 paired records, 31 exception / 11 renderer boundaries,
+  seven source / fourteen native-projected C actions and four C / sixteen Crystal parses.
+  Linked diagram/CLI, quote and declaration consumers pass; source Code/Grammar/UserCode RSpec: 60 examples.
+  Actual CLI generation/compilation executes 12 + 30 as result=42/status=0.
+  [Earlier scoped gate results](parity/gate-history.md) retain metadata/declaration/CLI acceptance,
   prior runtime traces and the last full upstream baseline (803 passing, 2026-11-28).
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native

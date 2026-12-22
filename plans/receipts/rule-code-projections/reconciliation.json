@@ -1,0 +1,274 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/diagram.rb::method::Lrama::Diagram#linked_sections",
+      "source_name": "Lrama::Diagram#linked_sections",
+      "source_kind": "method",
+      "canonical": "diagram_linked_sections",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar/code/rule_action.rb::method::Lrama::Grammar::Code::RuleAction#initialize",
+      "source_name": "Lrama::Grammar::Code::RuleAction#initialize",
+      "source_kind": "method",
+      "canonical": "rule_action_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "code"
+    },
+    {
+      "source_id": "lib/lrama/grammar/code/rule_action.rb::method::Lrama::Grammar::Code::RuleAction#reference_to_c",
+      "source_name": "Lrama::Grammar::Code::RuleAction#reference_to_c",
+      "source_kind": "method",
+      "canonical": "rule_action_reference_to_c",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "code"
+    },
+    {
+      "source_id": "lib/lrama/grammar/code/rule_action.rb::method::Lrama::Grammar::Code::RuleAction#union_not_defined?",
+      "source_name": "Lrama::Grammar::Code::RuleAction#union_not_defined?",
+      "source_kind": "method",
+      "canonical": "rule_action_union_not_defined",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "code"
+    },
+    {
+      "source_id": "lib/lrama/grammar/code/rule_action.rb::type::Lrama::Grammar::Code::RuleAction",
+      "source_name": "Lrama::Grammar::Code::RuleAction",
+      "source_kind": "type",
+      "canonical": "rule_action",
+      "target_id": "src/lrama/grammar/code/rule_action.cr::type::Lrama.Grammar.Code.RuleAction",
+      "target_name": "Lrama.Grammar.Code.RuleAction",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "code",
+      "target_owner": "code"
+    },
+    {
+      "source_id": "lib/lrama/grammar/rule.rb::method::Lrama::Grammar::Rule#rhs_to_diagram",
+      "source_name": "Lrama::Grammar::Rule#rhs_to_diagram",
+      "source_kind": "method",
+      "canonical": "rule_rhs_to_diagram",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "grammar"
+    },
+    {
+      "source_id": "lib/lrama/grammar/rule.rb::method::Lrama::Grammar::Rule#to_diagrams",
+      "source_name": "Lrama::Grammar::Rule#to_diagrams",
+      "source_kind": "method",
+      "canonical": "rule_to_diagrams",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "grammar"
+    },
+    {
+      "source_id": "lib/lrama/grammar/rule.rb::method::Lrama::Grammar::Rule#translated_code",
+      "source_name": "Lrama::Grammar::Rule#translated_code",
+      "source_kind": "method",
+      "canonical": "rule_translated_code",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "grammar"
+    },
+    {
+      "source_id": "lib/lrama/grammar/rule.rb::type::Lrama::Grammar::Rule",
+      "source_name": "Lrama::Grammar::Rule",
+      "source_kind": "type",
+      "canonical": "rule",
+      "target_id": "src/lrama/grammar/rule.cr::type::Lrama.Grammar.Rule",
+      "target_name": "Lrama.Grammar.Rule",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "grammar",
+      "target_owner": "grammar"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/diagram.cr::method::Lrama.Diagram.linked_sections",
+      "name": "linked_sections",
+      "kind": "method",
+      "file": "src/lrama/diagram.cr",
+      "qualified_name": "Lrama.Diagram.linked_sections",
+      "signature": "() -> Array(Section)"
+    },
+    {
+      "id": "src/lrama/diagram/projection.cr::type::Lrama.Diagram",
+      "name": "Diagram",
+      "kind": "type",
+      "file": "src/lrama/diagram/projection.cr",
+      "qualified_name": "Lrama.Diagram",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/diagram/projection.cr::type::Lrama.Diagram.Railroad",
+      "name": "Railroad",
+      "kind": "type",
+      "file": "src/lrama/diagram/projection.cr",
+      "qualified_name": "Lrama.Diagram.Railroad",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/diagram/projection.cr::type::Lrama.Diagram.Railroad.Node",
+      "name": "Node",
+      "kind": "type",
+      "file": "src/lrama/diagram/projection.cr",
+      "qualified_name": "Lrama.Diagram.Railroad.Node",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/diagram/projection.cr::type::Lrama.Diagram.Railroad.Leaf",
+      "name": "Leaf",
+      "kind": "type",
+      "file": "src/lrama/diagram/projection.cr",
+      "qualified_name": "Lrama.Diagram.Railroad.Leaf",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/diagram/projection.cr::type::Lrama.Diagram.Railroad.Terminal",
+      "name": "Terminal",
+      "kind": "type",
+      "file": "src/lrama/diagram/projection.cr",
+      "qualified_name": "Lrama.Diagram.Railroad.Terminal",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/diagram/projection.cr::type::Lrama.Diagram.Railroad.NonTerminal",
+      "name": "NonTerminal",
+      "kind": "type",
+      "file": "src/lrama/diagram/projection.cr",
+      "qualified_name": "Lrama.Diagram.Railroad.NonTerminal",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/diagram/projection.cr::type::Lrama.Diagram.Railroad.Skip",
+      "name": "Skip",
+      "kind": "type",
+      "file": "src/lrama/diagram/projection.cr",
+      "qualified_name": "Lrama.Diagram.Railroad.Skip",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/diagram/projection.cr::type::Lrama.Diagram.Railroad.Sequence",
+      "name": "Sequence",
+      "kind": "type",
+      "file": "src/lrama/diagram/projection.cr",
+      "qualified_name": "Lrama.Diagram.Railroad.Sequence",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::type::Lrama.Grammar",
+      "name": "Grammar",
+      "kind": "type",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama.Grammar",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::type::Lrama.Grammar.Code",
+      "name": "Code",
+      "kind": "type",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama.Grammar.Code",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::type::Lrama.Grammar.Code.RuleAction",
+      "name": "RuleAction",
+      "kind": "type",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama.Grammar.Code.RuleAction",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::method::Lrama.Grammar.Code.RuleAction.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama.Grammar.Code.RuleAction.initialize",
+      "signature": "(::Symbol type, Lexer::Token::UserCode token_code, Rule @rule, Grammar? @grammar)"
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::method::Lrama.Grammar.Code.RuleAction.reference_to_c",
+      "name": "reference_to_c",
+      "kind": "method",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama.Grammar.Code.RuleAction.reference_to_c",
+      "signature": "(Grammar::Reference ref)"
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::method::Lrama.Grammar.Code.RuleAction.position_in_rhs",
+      "name": "position_in_rhs",
+      "kind": "method",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama.Grammar.Code.RuleAction.position_in_rhs",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::method::Lrama.Grammar.Code.RuleAction.rhs",
+      "name": "rhs",
+      "kind": "method",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama.Grammar.Code.RuleAction.rhs",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::method::Lrama.Grammar.Code.RuleAction.lhs",
+      "name": "lhs",
+      "kind": "method",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama.Grammar.Code.RuleAction.lhs",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::method::Lrama.Grammar.Code.RuleAction.union_not_defined?",
+      "name": "union_not_defined?",
+      "kind": "method",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama.Grammar.Code.RuleAction.union_not_defined?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/lrama/grammar/code/rule_action.cr::method::Lrama.Grammar.Code.RuleAction.raise_tag_not_found_error",
+      "name": "raise_tag_not_found_error",
+      "kind": "method",
+      "file": "src/lrama/grammar/code/rule_action.cr",
+      "qualified_name": "Lrama.Grammar.Code.RuleAction.raise_tag_not_found_error",
+      "signature": "(Grammar::Reference ref)"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.to_diagrams",
+      "name": "to_diagrams",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.to_diagrams",
+      "signature": "() -> Lrama::Diagram::Railroad::Skip | Lrama::Diagram::Railroad::Sequence"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.translated_code",
+      "name": "translated_code",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.translated_code",
+      "signature": "(Grammar grammar) -> String?"
+    }
+  ],
+  "manual_review": "Rule action/context and public diagram/code projections are reviewed at the complete shared payload scope. The Ruby private rhs_to_diagram helper is implemented in native to_diagrams mapping, not falsely exposed as a matching private callable. Native renderer classes/interfaces/geometry, strict compatibility constructors, raw/sparse rule defaults, dynamic inputs and source-only signature/owner limitations remain explicit. Nine rows stay partial; no ported transition is applied."
+}

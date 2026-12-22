@@ -77,13 +77,17 @@ module Lrama
       end
       ids = section_ids(groups.keys)
       alternatives = groups.transform_values do |rules|
-        rules.map { |rule| rule.rhs.reject { |symbol| actions.includes?(symbol) } }
+        rules.map do |rule|
+          diagram_rule = rule.dup
+          diagram_rule.rhs = rule.rhs.reject { |symbol| actions.includes?(symbol) }
+          diagram_rule.to_diagrams
+        end
       end
       groups.keys.map do |name|
         references = alternatives.select do |_, branches|
-          branches.any? { |branch| branch.any? { |symbol| !symbol.term? && symbol.name == name } }
+          branches.any? { |branch| branch.leaves.any? { |leaf| !leaf.term? && leaf.text == name } }
         end.keys
-        {name: name, id: ids[name], svg: Railroad.new(name, alternatives[name], ids).render,
+        {name: name, id: ids[name], svg: Railroad.new(name, alternatives[name].map(&.symbols), ids).render,
          referenced_by: references}
       end
     end

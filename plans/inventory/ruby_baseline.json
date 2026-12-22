@@ -2419,7 +2419,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/diagram.rb::method::linked_sections; original notes: Unaudited current-baseline declaration; area=cli-reporting; Linked diagram phase: section order/IDs, labels/edges, reverse references, midrule exclusion and grammar preservation match eight complete scoped Ruby observations in both lexer frontends. Native SVG geometry/style and four-field section records differ; Ruby text projection, ERB templates and gem loading remain outside this scoped contract. See plans/parity/linked-diagrams.md."
+        "notes": "Legacy declaration decision: lib/lrama/diagram.rb::method::linked_sections; original notes: Unaudited current-baseline declaration; area=cli-reporting; Linked diagram phase: section order/IDs, labels/edges, reverse references, midrule exclusion and grammar preservation match eight complete scoped Ruby observations in both lexer frontends. Native SVG geometry/style and four-field section records differ; Ruby text projection, ERB templates and gem loading remain outside this scoped contract. See plans/parity/linked-diagrams.md. Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md."
       },
       "references": [
         {
@@ -2455,6 +2455,66 @@
         {
           "role": "documentation",
           "locator": "plans/parity/linked-diagrams.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/projection.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_code_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_code_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-code-projections.md",
           "scheme": "path"
         }
       ]
@@ -7461,10 +7521,76 @@
         "name": "Lrama::Grammar::Code::RuleAction#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/rule_action.rb::method::RuleAction.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/rule_action.rb::method::RuleAction.initialize; original notes: auto-generated Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/projection.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_code_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_code_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/rule_action.rb::method::Lrama::Grammar::Code::RuleAction#lhs",
@@ -7510,7 +7636,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/rule_action.rb::method::Code.reference_to_c; original notes: Character-indexed replacement now preserves multibyte prefixes; valid tagged C-style LHS/RHS translation compiles and agrees in paired probe. Broader C/union/constructor/object contracts remain unaudited or partial; no whole Code/RuleAction signoff. See plans/parity/action-reference-quoting.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/rule_action.rb::method::Code.reference_to_c; original notes: Character-indexed replacement now preserves multibyte prefixes; valid tagged C-style LHS/RHS translation compiles and agrees in paired probe. Broader C/union/constructor/object contracts remain unaudited or partial; no whole Code/RuleAction signoff. See plans/parity/action-reference-quoting.md. Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md."
       },
       "references": [
         {
@@ -7531,6 +7657,66 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/action_reference_quoting.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/projection.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_code_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_code_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-code-projections.md",
           "scheme": "path"
         }
       ]
@@ -7554,10 +7740,76 @@
         "name": "Lrama::Grammar::Code::RuleAction#union_not_defined?"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/rule_action.rb::method::union_not_defined?; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/rule_action.rb::method::union_not_defined?; original notes: auto-generated Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/projection.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_code_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_code_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/code/rule_action.rb::namespace::Lrama",
@@ -7602,10 +7854,76 @@
         "name": "Lrama::Grammar::Code::RuleAction"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/code/rule_action.rb::class::RuleAction; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/code/rule_action.rb::class::RuleAction; original notes: auto-generated Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/projection.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_code_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_code_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/counter.rb::method::Lrama::Grammar::Counter#increment",
@@ -13949,10 +14267,76 @@
         "name": "Lrama::Grammar::Rule#rhs_to_diagram"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::method::rhs_to_diagram; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::method::rhs_to_diagram; original notes: auto-generated Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/projection.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_code_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_code_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/rule.rb::method::Lrama::Grammar::Rule#to_diagrams",
@@ -13961,10 +14345,76 @@
         "name": "Lrama::Grammar::Rule#to_diagrams"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::method::to_diagrams; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::method::to_diagrams; original notes: auto-generated Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/projection.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_code_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_code_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/rule.rb::method::Lrama::Grammar::Rule#translated_code",
@@ -13973,10 +14423,76 @@
         "name": "Lrama::Grammar::Rule#translated_code"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::method::translated_code; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::method::translated_code; original notes: auto-generated Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/projection.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_code_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_code_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-code-projections.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/rule.rb::method::Lrama::Grammar::Rule#with_actions",
@@ -14120,7 +14636,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::class::Rule; original notes: Raw Id/location lowering evidence retained. Same-class semantic Rule equality and resolved displays now have 41 paired observations; native consistent value hashing, independent empty-array defaults and unresolved-LHS fallback are explicit. Int32 domains, nil array APIs, queries/diagrams/C translation and full aggregate behavior remain outside signoff. See plans/parity/rule-values.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::class::Rule; original notes: Raw Id/location lowering evidence retained. Same-class semantic Rule equality and resolved displays now have 41 paired observations; native consistent value hashing, independent empty-array defaults and unresolved-LHS fallback are explicit. Int32 domains, nil array APIs, queries/diagrams/C translation and full aggregate behavior remain outside signoff. See plans/parity/rule-values.md. Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md."
       },
       "references": [
         {
@@ -14156,6 +14672,66 @@
         {
           "role": "implementation",
           "locator": "spec/integration/rule_values.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/diagram/projection.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/rule_code_projections_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_code_projections.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_c.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/rule_projection_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/rule_code_projections.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/rule-code-projections.md",
           "scheme": "path"
         }
       ]
