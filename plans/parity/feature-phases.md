@@ -300,6 +300,18 @@ ten state graphs; six CLI cases and four C / sixteen native parses cover codes a
 conflicts. Four full range/exception boundaries remain separate. Six rows stay
 partial; the full-port goal continues with strict declaration syntax errors.
 
+## Phase 20 — CLI define values and input lifecycle (complete)
+
+Completed 2026-12-22: [complete paired option/lifecycle, CLI and execution evidence](cli-lifecycle-contracts.md).
+Canonical nullable defines, split-once literal values, parser reuse/retention,
+derived header/report names and explicit-empty optional arguments match source.
+Forty-three shared observations and thirteen option boundaries cover each frontend;
+seventeen CLI workflows and ten CLI boundaries include actual LALR/IELR generation;
+four define modes execute in source C and sixteen native parsers. Nine reviewed
+rows are partial and `Grammar#ielr_defined?` has verified completion evidence.
+Next queued phases: [CLI command/reporter/tracer contracts](cli-report-api-contracts.md)
+and [full acceptance/ledger closeout](full-acceptance-closeout.md).
+
 ## Checkpoint history
 
 Historical implementation checkpoints, retained from the live plan; current focus

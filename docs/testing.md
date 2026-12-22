@@ -182,6 +182,17 @@ compared. Component warning targets retain their original regression coverage.
 Run Crystal integration targets sequentially when sharing `.crystal-cache`;
 concurrent ECR compilation can race on cached object-file renames.
 
+## CLI lifecycle acceptance
+
+`make spec-cli-lifecycle` compares 43 complete option/lifecycle observations and
+13 option boundaries per grammar frontend, 17 actual CLI workflows with complete
+stdout/stderr and output/report projections, ten explicit CLI boundaries, and
+stdin ownership. Four define modes (`default`, `lalr`, `ielr` and the literal
+`lr.type=ielr,custom=value`) are compiled/executed in source C and sixteen native
+parsers across both grammar frontends and generated lexer backends. Scratch files
+stay under `temp/cli-lifecycle/`; set `RUBY`/`CC` to choose tools. See the
+[completed lifecycle scope](../plans/parity/cli-lifecycle-contracts.md).
+
 ## Generated semantic/runtime execution
 
 `make spec-runtime-execution` requires Crystal, Python 3, a working Ruby (RUBY

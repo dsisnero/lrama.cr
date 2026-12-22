@@ -1,0 +1,67 @@
+[
+  {
+    "name": "no-directive-ielr",
+    "source": "%%\nstart: %empty;\n",
+    "argv": [
+      "--define=lr.type=ielr",
+      "--define=first=1",
+      "--define=feature=cli",
+      "--define=second",
+      "--define=empty=",
+      "--define=",
+      "--define=first,second=third,fourth=五",
+      "-", "virtual.y"
+    ]
+  },
+  {
+    "name": "literal-comma-is-not-ielr",
+    "source": "%%\nstart: %empty;\n",
+    "argv": ["--define=lr.type=ielr,custom=value", "-", "virtual.y"]
+  },
+  {
+    "name": "bare-lr-type-is-not-ielr",
+    "source": "%%\nstart: %empty;\n",
+    "argv": ["--define=lr.type", "-", "virtual.y"]
+  },
+  {
+    "name": "empty-lr-type-is-not-ielr",
+    "source": "%%\nstart: %empty;\n",
+    "argv": ["--define=lr.type=", "-", "virtual.y"]
+  },
+  {
+    "name": "duplicate-last-ielr",
+    "source": "%%\nstart: %empty;\n",
+    "argv": ["--define=lr.type=lalr", "--define=lr.type=ielr", "-", "virtual.y"]
+  },
+  {
+    "name": "duplicate-last-lalr",
+    "source": "%%\nstart: %empty;\n",
+    "argv": ["--define=lr.type=ielr", "--define=lr.type=lalr", "-", "virtual.y"]
+  },
+  {
+    "name": "directive-overrides-cli-ielr",
+    "source": "%define lr.type lalr\n%%\nstart: %empty;\n",
+    "argv": ["--define=lr.type=ielr", "-", "virtual.y"]
+  },
+  {
+    "name": "directive-overrides-cli-lalr",
+    "source": "%define lr.type ielr\n%%\nstart: %empty;\n",
+    "argv": ["--define=lr.type=lalr", "-", "virtual.y"]
+  },
+  {
+    "name": "directive-bare-overrides-cli",
+    "source": "%define lr.type\n%%\nstart: %empty;\n",
+    "argv": ["--define=lr.type=ielr", "-", "virtual.y"]
+  },
+  {
+    "name": "directive-preserves-define-order",
+    "source": "%define feature grammar\n%%\nstart: %empty;\n",
+    "argv": [
+      "--define=first=1",
+      "--define=feature=cli",
+      "--define=second",
+      "--define=",
+      "-", "virtual.y"
+    ]
+  }
+]

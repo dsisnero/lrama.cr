@@ -44,12 +44,15 @@ means unreviewed, and counts are not completion percentages.
    omitted/nil versus explicit RHS arrays, identity, guarded lowering and consumers.
 7. [Counterexample paths/derivations](counterexample-contracts.md), complete: nil path
    constructor/readers, identity, cached derivations and complete search/report payloads.
-8. [CLI define/input lifecycle](cli-lifecycle-contracts.md), queued: Red bare -D nil
-   versus explicit empty, then literal values, option/argv identity, IO ownership,
-   actual CLI reports/diagnostics and generated execution. Remaining state/report
-   callable boundaries stay in full acceptance; completed evidence remains intact.
-9. Full acceptance and ledger closeout: account for residual inventory occurrences,
-   qualify clean installation, update public docs and record the exact final scope.
+8. [CLI define/input lifecycle](cli-lifecycle-contracts.md), complete: canonical
+   nullable defines, literal values, option/input ownership, CLI/report behavior
+   and generated LALR/IELR execution qualified in both frontends.
+9. [CLI command/reporter/tracer public contracts](cli-report-api-contracts.md),
+   queued: audit and verify remaining Command, Logger, Reporter, Profile and
+   Tracer callables, preserving explicit C-template/profile/native boundaries.
+10. [Full acceptance and ledger closeout](full-acceptance-closeout.md), queued:
+    review residual Context/Output/Parser rows, qualify clean installation and the
+    full upstream/native suites, update public docs and record the exact final scope.
 
 At activation each phase gets its concrete failing contract and observable exit
 checks before behavior changes. The source resolver selection re-audit remains

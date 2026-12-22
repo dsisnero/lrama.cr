@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "source_root": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/lrama",
+  "target_root": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr",
+  "inventory": {
+    "format": "sqlite",
+    "path": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/plans/project"
+  },
+  "workflow": {
+    "policies": [
+      {
+        "digest_version": 1,
+        "id": "lib/lrama/grammar/counter.rb::method::Lrama::Grammar::Counter#increment",
+        "version": "counter-integer-contract-v1",
+        "source_paths": [
+          "lib/lrama/grammar/counter.rb"
+        ],
+        "targets": [
+          {
+            "role": "implementation",
+            "locator": "src/lrama/grammar/counter.cr",
+            "scheme": "path",
+            "path": "src/lrama/grammar/counter.cr",
+            "root": "target"
+          }
+        ],
+        "requirements": [
+          {
+            "criterion": "reviewed_mapping",
+            "check_id": "counter-source",
+            "selection": {
+              "id": "counter-source",
+              "granularity": "suite"
+            }
+          },
+          {
+            "criterion": "executed_test",
+            "check_id": "counter-native",
+            "selection": {
+              "id": "counter-native",
+              "granularity": "suite"
+            },
+            "link": {
+              "role": "test",
+              "locator": "scripts/audit/counter_receipt.cr",
+              "scheme": "path",
+              "root": "target",
+              "path": "scripts/audit/counter_receipt.cr"
+            }
+          }
+        ]
+      }
+    ],
+    "verification": {
+      "profile": {
+        "digest_version": 1,
+        "id": "lrama-counter",
+        "version": "1",
+        "inputs": [
+          {
+            "root": "source",
+            "role": "source",
+            "path": "lib/lrama/grammar/counter.rb"
+          },
+          {
+            "root": "target",
+            "role": "target",
+            "path": "src/lrama/grammar/counter.cr"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "scripts/audit/counter_receipt.rb"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "scripts/audit/counter_receipt.cr"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "spec/fixtures/counter_seeds.txt"
+          },
+          {
+            "root": "target",
+            "role": "test",
+            "path": "plans/parity/counter-bounds/ruby.txt"
+          },
+          {
+            "root": "target",
+            "role": "configuration",
+            "path": "plans/porting-workflow.json"
+          }
+        ],
+        "checks": [
+          {
+            "id": "counter-source",
+            "tool": {
+              "executable": "/opt/homebrew/Cellar/ruby/4.0.10/bin/ruby",
+              "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [arm64-darwin27]\n"
+            },
+            "argv": [
+              {
+                "value": "scripts/audit/counter_receipt.rb",
+                "root": "target"
+              },
+              {
+                "value": ".",
+                "root": "source"
+              }
+            ],
+            "selections": [
+              {
+                "id": "counter-source",
+                "granularity": "suite"
+              }
+            ],
+            "environment": {
+              "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+              "CRYSTAL_CACHE_DIR": "/private/tmp/lrama-porting-501-8f7d6a35ea61ae96/cache"
+            },
+            "working_root": "target",
+            "working_path": ".",
+            "timeout_nanoseconds": 120000000000,
+            "output_limit": 65536,
+            "collection_protocol": 1
+          },
+          {
+            "id": "counter-native",
+            "tool": {
+              "executable": "/opt/homebrew/Cellar/crystal/1.22.3/bin/crystal",
+              "version": "Crystal 1.22.3 (2026-11-13)\n\nLLVM: 23.1.8\nDefault target: aarch64-apple-darwin27.3.0\n"
+            },
+            "argv": [
+              {
+                "value": "run"
+              },
+              {
+                "value": "scripts/audit/counter_receipt.cr",
+                "root": "target"
+              }
+            ],
+            "selections": [
+              {
+                "id": "counter-native",
+                "granularity": "suite"
+              }
+            ],
+            "environment": {
+              "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+              "CRYSTAL_CACHE_DIR": "/private/tmp/lrama-porting-501-8f7d6a35ea61ae96/cache"
+            },
+            "working_root": "target",
+            "working_path": ".",
+            "timeout_nanoseconds": 120000000000,
+            "output_limit": 65536,
+            "collection_protocol": 1
+          }
+        ]
+      },
+      "receipts": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/plans/receipts-local",
+      "work_directory": "/private/tmp/lrama-porting-501-8f7d6a35ea61ae96"
+    }
+  }
+}

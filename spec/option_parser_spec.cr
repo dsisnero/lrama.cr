@@ -29,7 +29,7 @@ describe Lrama::OptionParser do
       options.define["foo"].should eq("bar")
       options.define["baz"].should be_nil
       options.header?.should be_true
-      options.header_file.should eq(File.dirname(output_path) + "/" + File.basename(output_path, ".*") + ".h")
+      options.header_file.should eq(File.dirname(output_path) + "/" + File.basename(output_path, ".c") + ".h")
       options.report_file.should eq(File.dirname(file.path) + "/" + File.basename(file.path, ".*") + ".output")
       report_opts = options.report_opts || raise "Report opts missing"
       trace_opts = options.trace_opts || raise "Trace opts missing"

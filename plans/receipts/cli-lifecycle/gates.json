@@ -1,0 +1,84 @@
+{
+  "gates": [
+    {
+      "command": "make lint test",
+      "status": "passed",
+      "evidence": "215 inspected, 0 failures; 1597 examples, 0 failures",
+      "log_sha256": "9d696de25b748d3ab0980b34f8a29854d388e6d4313d41bfe750496a5d0be19e"
+    },
+    {
+      "command": "focused CLI/option specs",
+      "status": "passed",
+      "evidence": "17 examples, 0 failures",
+      "log_sha256": "9ff396e5266c1251aca8470c029b2dcdb11cc6d41a449b3bdbff6a083e1aa613"
+    },
+    {
+      "command": "make spec-cli-lifecycle",
+      "status": "passed",
+      "evidence": "43 shared option/lifecycle records and 13 boundaries per frontend; 17 CLI outcomes and 10 CLI boundaries; 4 define modes / 20 generated parsers; stdin open",
+      "log_sha256": "8e8f368af264aa7eb3a4de00371d56d796026d65cd0ef37f1dc0c5166497e497"
+    },
+    {
+      "command": "make spec-feature-flags spec-diagnostics spec-analysis-reports",
+      "status": "passed",
+      "evidence": "27 flag / 106 warning / 294 report observations plus CLI and generated execution matrices pass",
+      "log_sha256": "62054d65633373c76ac9934a4b9a57cd13642efc7c2109b90bdffda60c03b8cd"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "1597 examples in Logos frontend; Generated lexer contracts pass",
+      "log_sha256": "081f0dbec00eb253fc160204b961b2cedb9bec54b08c87741922f217a93344aa"
+    },
+    {
+      "command": "make build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully; JSON, pprof, folded stacks verified",
+      "log_sha256": "b67389b72ac201979a1e1273112617ea79b3a7428fe7dbadd1c5c24330b441d5"
+    },
+    {
+      "command": "source option_parser/command RSpec",
+      "status": "passed",
+      "evidence": "55 examples, 0 failures",
+      "log_sha256": "cf4c0748b311e5c1bc99e32ac49062131af3ec9ba3bb1e8cefe243944644acbd"
+    },
+    {
+      "command": "full upstream RSpec (isolated git config)",
+      "status": "passed",
+      "evidence": "803 examples, 0 failures; GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null bypasses host commit-msg hook length rule",
+      "log_sha256": "faa5f71b4fd7aa8c8b7d2037fd1439d8cead863678c13eef2db7a83cf8592d21"
+    },
+    {
+      "command": "make porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows; source pin/digest, references and export match); 17 provider warnings unchanged",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    },
+    {
+      "command": "make inventory (final)",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows; source pin/digest, references and export match)",
+      "log_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ],
+  "revision": 231,
+  "inventory_counts": {
+    "ported": 234,
+    "partial": 328,
+    "intentional_divergence": 13,
+    "missing": 1407
+  },
+  "verification": {
+    "eligible": true,
+    "checks": [
+      "cli-lifecycle-source",
+      "cli-lifecycle-native",
+      "cli-lifecycle-logos"
+    ],
+    "observations_per_check": 43,
+    "completed_row": "lib/lrama/grammar.rb::method::Lrama::Grammar#ielr_defined?",
+    "completed_evidence_sha256": "f3d3c1fc829eeb3cbd575c8d413d26267c92f41b000c51101969bc6041804c72"
+  },
+  "inventory_baseline_warning": "17 test-provider report(s) failed; unchanged source-only discovery baseline",
+  "environment_note": "Unisolated full source RSpec had one differential fixture git commit rejected by the host global commit-msg hook (minimum 10 chars); isolated global/system git config passes all 803 examples."
+}

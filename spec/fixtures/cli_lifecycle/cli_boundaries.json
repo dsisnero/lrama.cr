@@ -1,0 +1,50 @@
+[
+  {
+    "name": "version",
+    "args": ["--version"]
+  },
+  {
+    "name": "help",
+    "args": ["--help"]
+  },
+  {
+    "name": "missing-grammar",
+    "args": []
+  },
+  {
+    "name": "stdin-missing-name",
+    "args": ["-"]
+  },
+  {
+    "name": "invalid-option",
+    "args": ["--nope"]
+  },
+  {
+    "name": "missing-define",
+    "args": ["--define"]
+  },
+  {
+    "name": "header-file",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": ["-H"],
+    "kind": "header"
+  },
+  {
+    "name": "debug-flag",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": ["-t"],
+    "kind": "debug"
+  },
+  {
+    "name": "custom-skeleton",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": ["-S", "custom.c"],
+    "kind": "skeleton"
+  },
+  {
+    "name": "cst",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": ["--cst"],
+    "kind": "cst"
+  }
+]

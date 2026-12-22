@@ -1,0 +1,4 @@
+FAIL header-extension: expected ./parse.h, got ./parse.c.h
+FAIL header-empty-argument: expected empty header_file, got "./y.tab.cr.h"
+FAIL diagram-empty-argument: expected empty diagram_file, got "diagram.html"
+FAIL header-reuse-reset: expected ./second.h, got "custom.h"

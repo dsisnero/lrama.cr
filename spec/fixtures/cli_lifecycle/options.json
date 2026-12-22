@@ -1,0 +1,159 @@
+[
+  {
+    "name": "all-options-file",
+    "argv": [
+      "-S", "custom/skeleton.ecr",
+      "-t",
+      "--locations",
+      "-Dfoo=bar",
+      "-D", "bare",
+      "--define=empty=",
+      "--define==value",
+      "--define=first,second",
+      "--define=unicode=héllo,世界=a=b=",
+      "--define=dup=one",
+      "--define=dup=two",
+      "--define=dup",
+      "-Hparse.h",
+      "--output={root}/out.c",
+      "--report=states,terms,cex",
+      "--report-file={root}/report.output",
+      "--trace=time,rules",
+      "--profile=memory,call-stack",
+      "-W",
+      "-e",
+      "--diagram={root}/diagram.html",
+      "{root}/dir.name/grammar.name.y"
+    ]
+  },
+  {
+    "name": "long-flags",
+    "argv": [
+      "--skeleton=custom/long.ecr",
+      "--output={root}/long.out",
+      "--header",
+      "--report=all",
+      "--report-file={root}/long.report",
+      "--trace=actions,automaton",
+      "--profile=call-stack",
+      "--warnings",
+      "-e",
+      "--diagram={root}/long.html",
+      "{root}/input.y"
+    ]
+  },
+  {
+    "name": "define-bare",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--define=feature", "-", "virtual.y"]
+  },
+  {
+    "name": "define-empty-value",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--define=feature=", "-", "virtual.y"]
+  },
+  {
+    "name": "define-empty-argument",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--define=", "-", "virtual.y"]
+  },
+  {
+    "name": "define-empty-key",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--define==value", "-", "virtual.y"]
+  },
+  {
+    "name": "define-literal-unicode",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--define=first,second=third,fourth=五=six=七", "-", "virtual.y"]
+  },
+  {
+    "name": "define-duplicates-order",
+    "argv": [
+      "-S", "shared", "-o", "{root}/out.c",
+      "--define=one=1",
+      "--define=two",
+      "--define=one=first",
+      "--define=three=",
+      "--define=one",
+      "-", "virtual.y"
+    ]
+  },
+  {
+    "name": "named-stdin-report-all",
+    "argv": [
+      "-S", "stdin-skeleton", "-o", "{root}/stdin.out", "--report=all",
+      "-", "{root}/dir.name/stdin.name.y"
+    ]
+  },
+  {
+    "name": "named-stdin-report-none",
+    "argv": [
+      "-S", "stdin-skeleton", "-o", "{root}/stdin.out", "--report=none",
+      "-", "{root}/dir.name/stdin.name.y"
+    ]
+  },
+  {
+    "name": "named-stdin-report-explicit",
+    "argv": [
+      "-S", "stdin-skeleton", "-o", "{root}/stdin.out",
+      "--report=all", "--report-file={root}/chosen.output",
+      "-", "{root}/dir.name/stdin.name.y"
+    ]
+  },
+  {
+    "name": "report-none-after-all",
+    "argv": [
+      "-S", "shared", "-o", "{root}/out.c",
+      "--report=all", "--report=none",
+      "-", "{root}/virtual.y"
+    ]
+  },
+  {
+    "name": "header-derived-outfile",
+    "argv": ["-S", "shared", "-H", "-o", "{root}/dir.name/parse.c", "{root}/input.y"]
+  },
+  {
+    "name": "header-explicit-attached",
+    "argv": ["-S", "shared", "-Hparse.h", "-o", "{root}/out.c", "{root}/input.y"]
+  },
+  {
+    "name": "header-explicit-long",
+    "argv": ["-S", "shared", "--header=parse.h", "-o", "{root}/out.c", "{root}/input.y"]
+  },
+  {
+    "name": "header-explicit-empty",
+    "argv": ["-S", "shared", "--header=", "-o", "{root}/out.c", "{root}/input.y"]
+  },
+  {
+    "name": "header-derived-trailing-dot",
+    "argv": ["-S", "shared", "-H", "-o", "{root}/out.", "{root}/input.y"]
+  },
+  {
+    "name": "header-derived-dot-name",
+    "argv": ["-S", "shared", "-H", "-o", "{root}/.a.b", "{root}/input.y"]
+  },
+  {
+    "name": "header-derived-empty-outfile",
+    "argv": ["-S", "shared", "-H", "-o", "", "{root}/input.y"]
+  },
+  {
+    "name": "report-derived-directory-dots",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--report=states", "{root}/dir.name/grammar.name.y"]
+  },
+  {
+    "name": "report-derived-trailing-dot",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--report=states", "{root}/out."]
+  },
+  {
+    "name": "report-derived-no-extension",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--report=states", "{root}/plain"]
+  },
+  {
+    "name": "diagram-default",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--diagram", "{root}/input.y"]
+  },
+  {
+    "name": "diagram-explicit",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--diagram={root}/diagram.html", "{root}/input.y"]
+  },
+  {
+    "name": "diagram-explicit-empty",
+    "argv": ["-S", "shared", "-o", "{root}/out.c", "--diagram=", "{root}/input.y"]
+  }
+]

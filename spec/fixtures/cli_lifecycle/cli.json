@@ -1,0 +1,112 @@
+[
+  {
+    "name": "default-file",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "default-stdin",
+    "source": "%token A\n%%\nstart: A;\n",
+    "stdin": true,
+    "args": [],
+    "status": 0
+  },
+  {
+    "name": "define-ielr-file",
+    "source": "%expect 0\n%token A B C D E\n%%\nstart: A first D | B first E | A second E | B second D;\nfirst: C;\nsecond: C;\n",
+    "args": ["--define=lr.type=ielr", "--report=all"],
+    "status": 0
+  },
+  {
+    "name": "define-comma-literal-file",
+    "source": "%expect 0\n%token A B C D E\n%%\nstart: A first D | B first E | A second E | B second D;\nfirst: C;\nsecond: C;\n",
+    "args": ["--define=lr.type=ielr,custom=value", "--report=all"],
+    "status": 1
+  },
+  {
+    "name": "define-comma-literal-stdin",
+    "source": "%expect 0\n%token A B C D E\n%%\nstart: A first D | B first E | A second E | B second D;\nfirst: C;\nsecond: C;\n",
+    "stdin": true,
+    "args": ["--define=lr.type=ielr,custom=value", "--report=all"],
+    "status": 1
+  },
+  {
+    "name": "define-duplicate-last-ielr",
+    "source": "%expect 0\n%token A B C D E\n%%\nstart: A first D | B first E | A second E | B second D;\nfirst: C;\nsecond: C;\n",
+    "args": ["--define=lr.type=lalr", "--define=lr.type=ielr"],
+    "status": 0
+  },
+  {
+    "name": "define-duplicate-last-lalr",
+    "source": "%expect 0\n%token A B C D E\n%%\nstart: A first D | B first E | A second E | B second D;\nfirst: C;\nsecond: C;\n",
+    "args": ["--define=lr.type=ielr", "--define=lr.type=lalr"],
+    "status": 1
+  },
+  {
+    "name": "define-empty-overrides",
+    "source": "%expect 0\n%token A B C D E\n%%\nstart: A first D | B first E | A second E | B second D;\nfirst: C;\nsecond: C;\n",
+    "args": ["--define=lr.type=ielr", "--define=lr.type="],
+    "status": 1
+  },
+  {
+    "name": "define-bare-overrides",
+    "source": "%expect 0\n%token A B C D E\n%%\nstart: A first D | B first E | A second E | B second D;\nfirst: C;\nsecond: C;\n",
+    "args": ["--define=lr.type=ielr", "--define=lr.type"],
+    "status": 1
+  },
+  {
+    "name": "define-unicode-literals",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": [
+      "--define=feature",
+      "--define=empty=",
+      "--define=first,second=third,fourth=五=a=b",
+      "--define="
+    ],
+    "status": 0
+  },
+  {
+    "name": "directive-overrides-cli",
+    "source": "%define lr.type ielr\n%expect 0\n%token A B C D E\n%%\nstart: A first D | B first E | A second E | B second D;\nfirst: C;\nsecond: C;\n",
+    "args": ["--define=lr.type=lalr", "--report=all"],
+    "status": 0
+  },
+  {
+    "name": "directive-overrides-comma-literal",
+    "source": "%define lr.type ielr\n%expect 0\n%token A B C D E\n%%\nstart: A first D | B first E | A second E | B second D;\nfirst: C;\nsecond: C;\n",
+    "args": ["--define=lr.type=ielr,custom=value", "--report=all"],
+    "status": 0
+  },
+  {
+    "name": "file-report-default",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": ["--report=all"],
+    "status": 0
+  },
+  {
+    "name": "stdin-report-default",
+    "source": "%token A\n%%\nstart: A;\n",
+    "stdin": true,
+    "args": ["--report=all"],
+    "status": 0
+  },
+  {
+    "name": "explicit-report-file",
+    "source": "%expect 0\n%token A B C D E\n%%\nstart: A first D | B first E | A second E | B second D;\nfirst: C;\nsecond: C;\n",
+    "args": ["--define=lr.type=ielr", "--report=ielr", "--report-file={report}"],
+    "status": 0
+  },
+  {
+    "name": "flags-locations-recovery",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": ["--locations", "-e"],
+    "status": 0
+  },
+  {
+    "name": "warnings-simple",
+    "source": "%token A\n%%\nstart: A;\n",
+    "args": ["-W"],
+    "status": 0
+  }
+]

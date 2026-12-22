@@ -1,0 +1,77 @@
+[
+  {
+    "name": "file-then-named-stdin-retains",
+    "steps": [
+      ["-S", "reuse", "-o", "{root}/reuse.c", "{root}/first.y"],
+      ["--define=first", "--define=second=", "-", "{root}/second.y"]
+    ]
+  },
+  {
+    "name": "named-stdin-then-file-replaces",
+    "steps": [
+      ["-S", "reuse", "-o", "{root}/reuse.c", "-", "{root}/virtual.y"],
+      ["{root}/second.y"]
+    ]
+  },
+  {
+    "name": "file-then-file-replaces-leaks-open",
+    "steps": [
+      ["-S", "reuse", "-o", "{root}/reuse.c", "{root}/first.y"],
+      ["{root}/second.y"]
+    ]
+  },
+  {
+    "name": "named-stdin-reuse-retains-stdin",
+    "steps": [
+      ["-S", "reuse", "-o", "{root}/reuse.c", "--define=first=one", "-", "{root}/first-name.y"],
+      ["--define=first", "--define=third=", "-", "{root}/second-name.y"]
+    ]
+  },
+  {
+    "name": "report-trace-profile-retention",
+    "steps": [
+      [
+        "-S", "reuse", "-o", "{root}/one.c",
+        "--report=states",
+        "--trace=time",
+        "--profile=memory",
+        "-W",
+        "--locations",
+        "-H",
+        "--define=first=1",
+        "-", "{root}/first-name.y"
+      ],
+      [
+        "-o", "{root}/two.c",
+        "-r", "terms",
+        "--trace=rules",
+        "--profile=call-stack",
+        "--define=first=2",
+        "--define=second=",
+        "-", "{root}/second-name.y"
+      ]
+    ]
+  },
+  {
+    "name": "header-bare-resets-derived-file",
+    "steps": [
+      ["-S", "reuse", "-o", "{root}/one.c", "-Hcustom.h", "-", "{root}/first-name.y"],
+      ["-o", "{root}/two.c", "-H", "-", "{root}/second-name.y"]
+    ]
+  },
+  {
+    "name": "header-d-short-retains-file",
+    "steps": [
+      ["-S", "reuse", "-o", "{root}/one.c", "-Hcustom.h", "-", "{root}/first-name.y"],
+      ["-o", "{root}/two.c", "-d", "-", "{root}/second-name.y"]
+    ]
+  },
+  {
+    "name": "diagram-reuse-default-and-empty",
+    "steps": [
+      ["-S", "reuse", "-o", "{root}/one.c", "--diagram={root}/first.html", "-", "{root}/first-name.y"],
+      ["-o", "{root}/two.c", "--diagram", "-", "{root}/second-name.y"],
+      ["-o", "{root}/three.c", "--diagram=", "-", "{root}/third-name.y"]
+    ]
+  }
+]

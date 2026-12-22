@@ -5011,10 +5011,106 @@
         "name": "Lrama::Grammar#ielr_defined?"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::ielr_defined?; original notes: auto-generated"
+        "recorded_status": "ported",
+        "notes": "Legacy declaration decision: lib/lrama/grammar.rb::method::ielr_defined?; original notes: auto-generated CLI lifecycle phase: 43 complete paired option/lifecycle observations cover defaults, bare/empty/nil-key, literal comma/equals/Unicode defines, duplicate key order, parser reuse, retained input/file ownership and caller-supplied Grammar define identity across both lexers. 13 option boundaries, 17 CLI workflows, 10 CLI boundaries, four define modes in source C and sixteen native frontend/backend parser executions are qualified separately. Explicit-empty header/diagram and last-extension derivation match source. Native error classes/helpers, CLI help/version/error output, debug/header/custom-skeleton surfaces and the --cst extension remain explicit boundaries. See plans/parity/cli-lifecycle-contracts.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli_boundaries.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_lifecycle_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/option_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli_boundaries.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_lifecycle.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/options.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/lifecycle.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/grammar.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "plans/receipts/cli-lifecycle/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-lifecycle-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#initialize",
@@ -21226,10 +21322,106 @@
         "name": "Lrama::OptionParser#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::Lrama.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::Lrama.initialize; original notes: auto-generated CLI lifecycle phase: 43 complete paired option/lifecycle observations cover defaults, bare/empty/nil-key, literal comma/equals/Unicode defines, duplicate key order, parser reuse, retained input/file ownership and caller-supplied Grammar define identity across both lexers. 13 option boundaries, 17 CLI workflows, 10 CLI boundaries, four define modes in source C and sixteen native frontend/backend parser executions are qualified separately. Explicit-empty header/diagram and last-extension derivation match source. Native error classes/helpers, CLI help/version/error output, debug/header/custom-skeleton surfaces and the --cst extension remain explicit boundaries. See plans/parity/cli-lifecycle-contracts.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/option_parser.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli_boundaries.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_lifecycle_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/option_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli_boundaries.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_lifecycle.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/options.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/lifecycle.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/grammar.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "plans/receipts/cli-lifecycle/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-lifecycle-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#parse",
@@ -21239,7 +21431,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::parse; original notes: Phase 1 diagnostic workflows seed CLI definitions/locations before node evaluation, preserve directive precedence, validate before rendering/warnings and buffer output before replacement. 34 exact source/native CLI observations and native failed-render/option checks; C/Crystal output, debug/trace/report surfaces and constructor/API domains remain scoped. See plans/parity/grammar-diagnostics.md. Phase 3 adds 50 exact CLI workflows per frontend: repeated report selection/none reset, extension removal, explicit report files, repeated trace last-wins and validation failures. Native explicit-rule alias/help/error/C output surfaces remain scoped. See plans/parity/analysis-reports.md."
+        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::parse; original notes: Phase 1 diagnostic workflows seed CLI definitions/locations before node evaluation, preserve directive precedence, validate before rendering/warnings and buffer output before replacement. 34 exact source/native CLI observations and native failed-render/option checks; C/Crystal output, debug/trace/report surfaces and constructor/API domains remain scoped. See plans/parity/grammar-diagnostics.md. Phase 3 adds 50 exact CLI workflows per frontend: repeated report selection/none reset, extension removal, explicit report files, repeated trace last-wins and validation failures. Native explicit-rule alias/help/error/C output surfaces remain scoped. See plans/parity/analysis-reports.md. CLI lifecycle phase: 43 complete paired option/lifecycle observations cover defaults, bare/empty/nil-key, literal comma/equals/Unicode defines, duplicate key order, parser reuse, retained input/file ownership and caller-supplied Grammar define identity across both lexers. 13 option boundaries, 17 CLI workflows, 10 CLI boundaries, four define modes in source C and sixteen native frontend/backend parser executions are qualified separately. Explicit-empty header/diagram and last-extension derivation match source. Native error classes/helpers, CLI help/version/error output, debug/header/custom-skeleton surfaces and the --cst extension remain explicit boundaries. See plans/parity/cli-lifecycle-contracts.md."
       },
       "references": [
         {
@@ -21260,6 +21452,96 @@
         {
           "role": "implementation",
           "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli_boundaries.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_lifecycle_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/option_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli_boundaries.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_lifecycle.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/options.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/lifecycle.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/grammar.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "plans/receipts/cli-lifecycle/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-lifecycle-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
           "scheme": "path"
         }
       ]
@@ -21272,7 +21554,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::parse_by_option_parser; original notes: Phase 1 diagnostic workflows seed CLI definitions/locations before node evaluation, preserve directive precedence, validate before rendering/warnings and buffer output before replacement. 34 exact source/native CLI observations and native failed-render/option checks; C/Crystal output, debug/trace/report surfaces and constructor/API domains remain scoped. See plans/parity/grammar-diagnostics.md. Phase 3 adds 50 exact CLI workflows per frontend: repeated report selection/none reset, extension removal, explicit report files, repeated trace last-wins and validation failures. Native explicit-rule alias/help/error/C output surfaces remain scoped. See plans/parity/analysis-reports.md."
+        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::parse_by_option_parser; original notes: Phase 1 diagnostic workflows seed CLI definitions/locations before node evaluation, preserve directive precedence, validate before rendering/warnings and buffer output before replacement. 34 exact source/native CLI observations and native failed-render/option checks; C/Crystal output, debug/trace/report surfaces and constructor/API domains remain scoped. See plans/parity/grammar-diagnostics.md. Phase 3 adds 50 exact CLI workflows per frontend: repeated report selection/none reset, extension removal, explicit report files, repeated trace last-wins and validation failures. Native explicit-rule alias/help/error/C output surfaces remain scoped. See plans/parity/analysis-reports.md. CLI lifecycle phase: 43 complete paired option/lifecycle observations cover defaults, bare/empty/nil-key, literal comma/equals/Unicode defines, duplicate key order, parser reuse, retained input/file ownership and caller-supplied Grammar define identity across both lexers. 13 option boundaries, 17 CLI workflows, 10 CLI boundaries, four define modes in source C and sixteen native frontend/backend parser executions are qualified separately. Explicit-empty header/diagram and last-extension derivation match source. Native error classes/helpers, CLI help/version/error output, debug/header/custom-skeleton surfaces and the --cst extension remain explicit boundaries. See plans/parity/cli-lifecycle-contracts.md."
       },
       "references": [
         {
@@ -21293,6 +21575,96 @@
         {
           "role": "implementation",
           "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli_boundaries.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_lifecycle_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/option_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli_boundaries.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_lifecycle.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/options.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/lifecycle.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/grammar.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "plans/receipts/cli-lifecycle/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-lifecycle-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
           "scheme": "path"
         }
       ]
@@ -21304,10 +21676,106 @@
         "name": "Lrama::OptionParser#validate_profile"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::validate_profile; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::validate_profile; original notes: auto-generated CLI lifecycle phase: 43 complete paired option/lifecycle observations cover defaults, bare/empty/nil-key, literal comma/equals/Unicode defines, duplicate key order, parser reuse, retained input/file ownership and caller-supplied Grammar define identity across both lexers. 13 option boundaries, 17 CLI workflows, 10 CLI boundaries, four define modes in source C and sixteen native frontend/backend parser executions are qualified separately. Explicit-empty header/diagram and last-extension derivation match source. Native error classes/helpers, CLI help/version/error output, debug/header/custom-skeleton surfaces and the --cst extension remain explicit boundaries. See plans/parity/cli-lifecycle-contracts.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/option_parser.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli_boundaries.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_lifecycle_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/option_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli_boundaries.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_lifecycle.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/options.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/lifecycle.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/grammar.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "plans/receipts/cli-lifecycle/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-lifecycle-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#validate_report",
@@ -21317,7 +21785,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::validate_report; original notes: Phase 3 adds 50 exact CLI workflows per frontend: repeated report selection/none reset, extension removal, explicit report files, repeated trace last-wins and validation failures. Native explicit-rule alias/help/error/C output surfaces remain scoped. See plans/parity/analysis-reports.md."
+        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::validate_report; original notes: Phase 3 adds 50 exact CLI workflows per frontend: repeated report selection/none reset, extension removal, explicit report files, repeated trace last-wins and validation failures. Native explicit-rule alias/help/error/C output surfaces remain scoped. See plans/parity/analysis-reports.md. CLI lifecycle phase: 43 complete paired option/lifecycle observations cover defaults, bare/empty/nil-key, literal comma/equals/Unicode defines, duplicate key order, parser reuse, retained input/file ownership and caller-supplied Grammar define identity across both lexers. 13 option boundaries, 17 CLI workflows, 10 CLI boundaries, four define modes in source C and sixteen native frontend/backend parser executions are qualified separately. Explicit-empty header/diagram and last-extension derivation match source. Native error classes/helpers, CLI help/version/error output, debug/header/custom-skeleton surfaces and the --cst extension remain explicit boundaries. See plans/parity/cli-lifecycle-contracts.md."
       },
       "references": [
         {
@@ -21339,6 +21807,96 @@
           "role": "implementation",
           "locator": "spec/diagnostics_spec.cr",
           "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli_boundaries.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_lifecycle_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/option_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli_boundaries.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_lifecycle.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/options.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/lifecycle.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/grammar.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "plans/receipts/cli-lifecycle/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-lifecycle-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
         }
       ]
     },
@@ -21349,10 +21907,106 @@
         "name": "Lrama::OptionParser#validate_trace"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::validate_trace; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::method::validate_trace; original notes: auto-generated CLI lifecycle phase: 43 complete paired option/lifecycle observations cover defaults, bare/empty/nil-key, literal comma/equals/Unicode defines, duplicate key order, parser reuse, retained input/file ownership and caller-supplied Grammar define identity across both lexers. 13 option boundaries, 17 CLI workflows, 10 CLI boundaries, four define modes in source C and sixteen native frontend/backend parser executions are qualified separately. Explicit-empty header/diagram and last-extension derivation match source. Native error classes/helpers, CLI help/version/error output, debug/header/custom-skeleton surfaces and the --cst extension remain explicit boundaries. See plans/parity/cli-lifecycle-contracts.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/option_parser.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli_boundaries.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_lifecycle_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/option_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli_boundaries.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_lifecycle.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/options.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/lifecycle.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/grammar.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "plans/receipts/cli-lifecycle/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-lifecycle-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser.parse",
@@ -21361,10 +22015,106 @@
         "name": "Lrama::OptionParser.parse"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::func::OptionParser.parse; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/option_parser.rb::func::OptionParser.parse; original notes: auto-generated CLI lifecycle phase: 43 complete paired option/lifecycle observations cover defaults, bare/empty/nil-key, literal comma/equals/Unicode defines, duplicate key order, parser reuse, retained input/file ownership and caller-supplied Grammar define identity across both lexers. 13 option boundaries, 17 CLI workflows, 10 CLI boundaries, four define modes in source C and sixteen native frontend/backend parser executions are qualified separately. Explicit-empty header/diagram and last-extension derivation match source. Native error classes/helpers, CLI help/version/error output, debug/header/custom-skeleton surfaces and the --cst extension remain explicit boundaries. See plans/parity/cli-lifecycle-contracts.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/option_parser.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli_boundaries.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_lifecycle_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/option_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli_boundaries.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_lifecycle.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/options.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/lifecycle.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/grammar.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "plans/receipts/cli-lifecycle/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-lifecycle-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/option_parser.rb::namespace::Lrama",
@@ -21397,10 +22147,106 @@
         "name": "Lrama::Options#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/options.rb::method::Options.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/options.rb::method::Options.initialize; original notes: auto-generated CLI lifecycle phase: 43 complete paired option/lifecycle observations cover defaults, bare/empty/nil-key, literal comma/equals/Unicode defines, duplicate key order, parser reuse, retained input/file ownership and caller-supplied Grammar define identity across both lexers. 13 option boundaries, 17 CLI workflows, 10 CLI boundaries, four define modes in source C and sixteen native frontend/backend parser executions are qualified separately. Explicit-empty header/diagram and last-extension derivation match source. Native error classes/helpers, CLI help/version/error output, debug/header/custom-skeleton surfaces and the --cst extension remain explicit boundaries. See plans/parity/cli-lifecycle-contracts.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli_boundaries.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_lifecycle_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/option_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/diagnostics_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_cli_boundaries.py",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_lifecycle_stdin.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_lifecycle.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/options.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/lifecycle.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/grammar.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_lifecycle/cli.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "plans/receipts/cli-lifecycle/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-lifecycle-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/options.rb::namespace::Lrama",

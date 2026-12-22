@@ -60,6 +60,41 @@ it "preserves option/define identity and argv consumption across parser reuse" d
   second_args.should be_empty
 end
 
+it "distinguishes an explicit empty header or diagram file from an omitted value" do
+  header = cli_lifecycle_options(["--header="])
+  header.header?.should be_true
+  header.header_file.should eq("")
+
+  diagram = cli_lifecycle_options(["--diagram="])
+  diagram.diagram?.should be_true
+  diagram.diagram_file.should eq("")
+end
+
+it "derives report and header names with the source last-extension rule" do
+  Dir.mkdir_p("temp/cli-lifecycle")
+  File.write("temp/cli-lifecycle/trailing.", "%%\nstart: 'a';\n")
+  header = cli_lifecycle_options(["-H", "-o", "temp/cli-lifecycle/parse.", "--report=states"])
+  header.header_file.should eq("temp/cli-lifecycle/parse.h")
+  header.report_file.should eq("./virtual.output")
+
+  dotted = cli_lifecycle_options(["-H", "-o", "temp/cli-lifecycle/.a.b"])
+  dotted.header_file.should eq("temp/cli-lifecycle/.a.h")
+
+  report = cli_lifecycle_options(["--report=states", "temp/cli-lifecycle/trailing."])
+  report.report_file.should eq("temp/cli-lifecycle/trailing.output")
+  report.y.close
+end
+
+it "resets or retains the header file across reused parser calls as source does" do
+  parser = Lrama::OptionParser.new
+  first = parser.parse(["-Hcustom.h", "-", "first.y"])
+  first.header_file.should eq("custom.h")
+  second = parser.parse(["-d", "-o", "second.c", "-", "second.y"])
+  second.header_file.should eq("custom.h")
+  third = parser.parse(["-H", "-o", "third.c", "-", "third.y"])
+  third.header_file.should eq("./third.h")
+end
+
 it "retains the existing input stream when a reused parser selects named STDIN" do
   Dir.mkdir_p("temp/cli-lifecycle")
   path = "temp/cli-lifecycle/reuse.y"

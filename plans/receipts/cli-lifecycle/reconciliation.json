@@ -1,0 +1,1541 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/command.rb::constant::Lrama::Command::LRAMA_LIB",
+      "source_name": "Lrama::Command::LRAMA_LIB",
+      "source_kind": "constant",
+      "canonical": "lrama_lib",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::constant::Lrama::Command::STDLIB_FILE_PATH",
+      "source_name": "Lrama::Command::STDLIB_FILE_PATH",
+      "source_kind": "constant",
+      "canonical": "stdlib_file_path",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#build_grammar",
+      "source_name": "Lrama::Command#build_grammar",
+      "source_kind": "method",
+      "canonical": "command_build_grammar",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#compute_status",
+      "source_name": "Lrama::Command#compute_status",
+      "source_kind": "method",
+      "canonical": "command_compute_status",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#execute_command_workflow",
+      "source_name": "Lrama::Command#execute_command_workflow",
+      "source_kind": "method",
+      "canonical": "command_execute_command_workflow",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#format_error_message",
+      "source_name": "Lrama::Command#format_error_message",
+      "source_kind": "method",
+      "canonical": "command_format_error_message",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#initialize",
+      "source_name": "Lrama::Command#initialize",
+      "source_kind": "method",
+      "canonical": "command_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#merge_stdlib",
+      "source_name": "Lrama::Command#merge_stdlib",
+      "source_kind": "method",
+      "canonical": "command_merge_stdlib",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#prepare_grammar",
+      "source_name": "Lrama::Command#prepare_grammar",
+      "source_kind": "method",
+      "canonical": "command_prepare_grammar",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#read_input",
+      "source_name": "Lrama::Command#read_input",
+      "source_kind": "method",
+      "canonical": "command_read_input",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#render_diagram",
+      "source_name": "Lrama::Command#render_diagram",
+      "source_kind": "method",
+      "canonical": "command_render_diagram",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#render_output",
+      "source_name": "Lrama::Command#render_output",
+      "source_kind": "method",
+      "canonical": "command_render_output",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#render_reports",
+      "source_name": "Lrama::Command#render_reports",
+      "source_kind": "method",
+      "canonical": "command_render_reports",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#run",
+      "source_name": "Lrama::Command#run",
+      "source_kind": "method",
+      "canonical": "command_run",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::type::Lrama::Command",
+      "source_name": "Lrama::Command",
+      "source_kind": "type",
+      "canonical": "command",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/grammar.rb::method::Lrama::Grammar#ielr_defined?",
+      "source_name": "Lrama::Grammar#ielr_defined?",
+      "source_kind": "method",
+      "canonical": "grammar_ielr_defined",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::ALIASED_REPORTS",
+      "source_name": "Lrama::OptionParser::ALIASED_REPORTS",
+      "source_kind": "constant",
+      "canonical": "aliased_reports",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::NOT_SUPPORTED_TRACES",
+      "source_name": "Lrama::OptionParser::NOT_SUPPORTED_TRACES",
+      "source_kind": "constant",
+      "canonical": "not_supported_traces",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::SUPPORTED_TRACES",
+      "source_name": "Lrama::OptionParser::SUPPORTED_TRACES",
+      "source_kind": "constant",
+      "canonical": "supported_traces",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::VALID_PROFILES",
+      "source_name": "Lrama::OptionParser::VALID_PROFILES",
+      "source_kind": "constant",
+      "canonical": "valid_profiles",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::VALID_REPORTS",
+      "source_name": "Lrama::OptionParser::VALID_REPORTS",
+      "source_kind": "constant",
+      "canonical": "valid_reports",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::constant::Lrama::OptionParser::VALID_TRACES",
+      "source_name": "Lrama::OptionParser::VALID_TRACES",
+      "source_kind": "constant",
+      "canonical": "valid_traces",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#aliased_report_option",
+      "source_name": "Lrama::OptionParser#aliased_report_option",
+      "source_kind": "method",
+      "canonical": "option_parser_aliased_report_option",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#initialize",
+      "source_name": "Lrama::OptionParser#initialize",
+      "source_kind": "method",
+      "canonical": "option_parser_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#parse",
+      "source_name": "Lrama::OptionParser#parse",
+      "source_kind": "method",
+      "canonical": "option_parser_parse",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#parse_by_option_parser",
+      "source_name": "Lrama::OptionParser#parse_by_option_parser",
+      "source_kind": "method",
+      "canonical": "option_parser_parse_by_option_parser",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#validate_profile",
+      "source_name": "Lrama::OptionParser#validate_profile",
+      "source_kind": "method",
+      "canonical": "option_parser_validate_profile",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#validate_report",
+      "source_name": "Lrama::OptionParser#validate_report",
+      "source_kind": "method",
+      "canonical": "option_parser_validate_report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#validate_trace",
+      "source_name": "Lrama::OptionParser#validate_trace",
+      "source_kind": "method",
+      "canonical": "option_parser_validate_trace",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser.parse",
+      "source_name": "Lrama::OptionParser.parse",
+      "source_kind": "method",
+      "canonical": "parse",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/option_parser.rb::type::Lrama::OptionParser",
+      "source_name": "Lrama::OptionParser",
+      "source_kind": "type",
+      "canonical": "option_parser",
+      "target_id": "src/lrama/option_parser.cr::type::Lrama.OptionParser",
+      "target_name": "Lrama.OptionParser",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "lrama",
+      "target_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/options.rb::method::Lrama::Options#initialize",
+      "source_name": "Lrama::Options#initialize",
+      "source_kind": "method",
+      "canonical": "options_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/options.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/options.rb::type::Lrama::Options",
+      "source_name": "Lrama::Options",
+      "source_kind": "type",
+      "canonical": "options",
+      "target_id": "src/lrama/options.cr::type::Lrama.Options",
+      "target_name": "Lrama.Options",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "lrama",
+      "target_owner": "lrama"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/cli.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/cli.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/cli.cr::type::Lrama.CLI",
+      "name": "CLI",
+      "kind": "type",
+      "file": "src/lrama/cli.cr",
+      "qualified_name": "Lrama.CLI",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/cli.cr::method::Lrama.CLI.run",
+      "name": "run",
+      "kind": "method",
+      "file": "src/lrama/cli.cr",
+      "qualified_name": "Lrama.CLI.run",
+      "signature": "(args, io, err)"
+    },
+    {
+      "id": "src/lrama/cli.cr::method::Lrama.CLI.parser_class_name",
+      "name": "parser_class_name",
+      "kind": "method",
+      "file": "src/lrama/cli.cr",
+      "qualified_name": "Lrama.CLI.parser_class_name",
+      "signature": "(String output_path)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar.cr::type::Lrama.Grammar",
+      "name": "Grammar",
+      "kind": "type",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.initialize",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.union_code",
+      "name": "union_code",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.union_code",
+      "signature": "() -> Lexer::Token::UserCode?"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.union_code=",
+      "name": "union_code=",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.union_code=",
+      "signature": "(Lexer::Token::UserCode? token)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.initial_action=",
+      "name": "initial_action=",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.initial_action=",
+      "signature": "(Lexer::Token::UserCode token)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.set_union",
+      "name": "set_union",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.set_union",
+      "signature": "(Code::NoReferenceCode code, Int32 lineno) -> Union"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.prologue",
+      "name": "prologue",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.prologue",
+      "signature": "() -> String?"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.prologue=",
+      "name": "prologue=",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.prologue=",
+      "signature": "(String? value) -> String?"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.prologue_first_lineno",
+      "name": "prologue_first_lineno",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.prologue_first_lineno",
+      "signature": "() -> Int32?"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.prologue_first_lineno=",
+      "name": "prologue_first_lineno=",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.prologue_first_lineno=",
+      "signature": "(Int32? value) -> Int32?"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.epilogue",
+      "name": "epilogue",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.epilogue",
+      "signature": "() -> String?"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.epilogue=",
+      "name": "epilogue=",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.epilogue=",
+      "signature": "(String? value) -> String?"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.epilogue_first_lineno",
+      "name": "epilogue_first_lineno",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.epilogue_first_lineno",
+      "signature": "() -> Int32?"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.epilogue_first_lineno=",
+      "name": "epilogue_first_lineno=",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.epilogue_first_lineno=",
+      "signature": "(Int32? value) -> Int32?"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_percent_code",
+      "name": "add_percent_code",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_percent_code",
+      "signature": "(Lexer::Token::Base id, Lexer::Token::UserCode code) -> Array(PercentCode)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_printer",
+      "name": "add_printer",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_printer",
+      "signature": "(Array(Lexer::Token::Base) ident_or_tags, Lexer::Token::UserCode token_code, Int32 lineno) -> Array(Printer)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_destructor",
+      "name": "add_destructor",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_destructor",
+      "signature": "(Array(Lexer::Token::Base) ident_or_tags, Lexer::Token::UserCode token_code, Int32 lineno) -> Array(Destructor)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_error_token",
+      "name": "add_error_token",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_error_token",
+      "signature": "(Array(Lexer::Token::Base) ident_or_tags, Lexer::Token::UserCode token_code, Int32 lineno) -> Array(ErrorToken)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.locations",
+      "name": "locations",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.locations",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.required",
+      "name": "required",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.required",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.no_stdlib",
+      "name": "no_stdlib",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.no_stdlib",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.parameterized_rules",
+      "name": "parameterized_rules",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.parameterized_rules",
+      "signature": "() -> Array(Parameterized::Rule)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_parameterized_rule",
+      "name": "add_parameterized_rule",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_parameterized_rule",
+      "signature": "(Parameterized::Rule rule) -> Array(Parameterized::Rule)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_rule_builder",
+      "name": "add_rule_builder",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_rule_builder",
+      "signature": "(Grammar::RuleBuilder builder)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.create_rule_builder",
+      "name": "create_rule_builder",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.create_rule_builder",
+      "signature": "(Grammar::Counter rule_counter, Grammar::Counter midrule_action_counter)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.start_symbol",
+      "name": "start_symbol",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.start_symbol",
+      "signature": "() -> String?"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.set_start_nterm",
+      "name": "set_start_nterm",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.set_start_nterm",
+      "signature": "(Lexer::Token::Base id)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_type",
+      "name": "add_type",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_type",
+      "signature": "(Grammar::Symbol::Id | Lexer::Token::Base id, Lexer::Token::Tag? tag)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_left",
+      "name": "add_left",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_left",
+      "signature": "(Grammar::Symbol sym, Int32 precedence, Int32 lineno)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_right",
+      "name": "add_right",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_right",
+      "signature": "(Grammar::Symbol sym, Int32 precedence, Int32 lineno)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_precedence",
+      "name": "add_precedence",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_precedence",
+      "signature": "(Grammar::Symbol sym, Int32 precedence, Int32 lineno)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_nonassoc",
+      "name": "add_nonassoc",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_nonassoc",
+      "signature": "(Grammar::Symbol sym, Int32 precedence, Int32 lineno)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.set_precedence",
+      "name": "set_precedence",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.set_precedence",
+      "signature": "(Grammar::Symbol sym, Precedence precedence)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.tokens_for",
+      "name": "tokens_for",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.tokens_for",
+      "signature": "(::Symbol section)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.declarations_tokens",
+      "name": "declarations_tokens",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.declarations_tokens",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.rules_tokens",
+      "name": "rules_tokens",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.rules_tokens",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.epilogue_tokens",
+      "name": "epilogue_tokens",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.epilogue_tokens",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.token_declarations",
+      "name": "token_declarations",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.token_declarations",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.type_declarations",
+      "name": "type_declarations",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.type_declarations",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.nterm_declarations",
+      "name": "nterm_declarations",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.nterm_declarations",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.precedence_declarations",
+      "name": "precedence_declarations",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.precedence_declarations",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.lex_param",
+      "name": "lex_param",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.lex_param",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.parse_param",
+      "name": "parse_param",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.parse_param",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.symbols",
+      "name": "symbols",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.symbols",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.nterms",
+      "name": "nterms",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.nterms",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.terms",
+      "name": "terms",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.terms",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_nterm",
+      "name": "add_nterm",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_nterm",
+      "signature": "(Grammar::Symbol::Id | Lexer::Token::Base id, String? alias_name, Lexer::Token::Tag? tag, Lexer::Location? location)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_term",
+      "name": "add_term",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_term",
+      "signature": "(Grammar::Symbol::Id | Lexer::Token::Base id, String? alias_name, Lexer::Token::Tag? tag, Int32? token_id, Bool replace, Lexer::Location? location)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.find_term_by_s_value",
+      "name": "find_term_by_s_value",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.find_term_by_s_value",
+      "signature": "(String s_value)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.find_symbol_by_s_value!",
+      "name": "find_symbol_by_s_value!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.find_symbol_by_s_value!",
+      "signature": "(String s_value)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.find_symbol_by_id!",
+      "name": "find_symbol_by_id!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.find_symbol_by_id!",
+      "signature": "(Grammar::Symbol::Id | Lexer::Token::Base id, Lexer::Location? location)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.find_symbol_by_number!",
+      "name": "find_symbol_by_number!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.find_symbol_by_number!",
+      "signature": "(Int32 number)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.token_to_symbol",
+      "name": "token_to_symbol",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.token_to_symbol",
+      "signature": "(Lexer::Token::Base token)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.fill_symbol_number",
+      "name": "fill_symbol_number",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.fill_symbol_number",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.sort_symbols_by_number!",
+      "name": "sort_symbols_by_number!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.sort_symbols_by_number!",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.append_special_symbols",
+      "name": "append_special_symbols",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.append_special_symbols",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.eof_symbol!",
+      "name": "eof_symbol!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.eof_symbol!",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.error_symbol!",
+      "name": "error_symbol!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.error_symbol!",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.undef_symbol!",
+      "name": "undef_symbol!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.undef_symbol!",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.accept_symbol!",
+      "name": "accept_symbol!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.accept_symbol!",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.resolve_inline_rules",
+      "name": "resolve_inline_rules",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.resolve_inline_rules",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.validate_inline_rules!",
+      "name": "validate_inline_rules!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.validate_inline_rules!",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.validate_inline_rule!",
+      "name": "validate_inline_rule!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.validate_inline_rule!",
+      "signature": "(Parameterized::Rule rule, Hash(Parameterized::Rule, Bool) visiting, Hash(Parameterized::Rule, Bool) visited)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.normalize_rules",
+      "name": "normalize_rules",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.normalize_rules",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.setup_rules",
+      "name": "setup_rules",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.setup_rules",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.add_accept_rule",
+      "name": "add_accept_rule",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.add_accept_rule",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.collect_symbols",
+      "name": "collect_symbols",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.collect_symbols",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.set_lhs_and_rhs",
+      "name": "set_lhs_and_rhs",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.set_lhs_and_rhs",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.fill_default_precedence",
+      "name": "fill_default_precedence",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.fill_default_precedence",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.fill_symbols",
+      "name": "fill_symbols",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.fill_symbols",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.prepend_parameterized_rules",
+      "name": "prepend_parameterized_rules",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.prepend_parameterized_rules",
+      "signature": "(Array(Parameterized::Rule) rules) -> Array(Parameterized::Rule)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.prepare",
+      "name": "prepare",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.prepare",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.validate!",
+      "name": "validate!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.validate!",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.find_rules_by_symbol!",
+      "name": "find_rules_by_symbol!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.find_rules_by_symbol!",
+      "signature": "(Grammar::Symbol sym)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.find_rules_by_symbol",
+      "name": "find_rules_by_symbol",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.find_rules_by_symbol",
+      "signature": "(Grammar::Symbol sym)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.select_rules_by_s_value",
+      "name": "select_rules_by_s_value",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.select_rules_by_s_value",
+      "signature": "(String value)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.unique_rule_s_values",
+      "name": "unique_rule_s_values",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.unique_rule_s_values",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.ielr_defined?",
+      "name": "ielr_defined?",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.ielr_defined?",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.fill_sym_to_rules",
+      "name": "fill_sym_to_rules",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.fill_sym_to_rules",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.validate_no_precedence_for_nterm!",
+      "name": "validate_no_precedence_for_nterm!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.validate_no_precedence_for_nterm!",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.validate_rule_lhs_is_nterm!",
+      "name": "validate_rule_lhs_is_nterm!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.validate_rule_lhs_is_nterm!",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.validate_duplicated_precedence!",
+      "name": "validate_duplicated_precedence!",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.validate_duplicated_precedence!",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.set_locations",
+      "name": "set_locations",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.set_locations",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.sort_precedence",
+      "name": "sort_precedence",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.sort_precedence",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.compute_nullable",
+      "name": "compute_nullable",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.compute_nullable",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.compute_first_set",
+      "name": "compute_first_set",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.compute_first_set",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar.cr::type::Lrama.Grammar.PercentCode",
+      "name": "PercentCode",
+      "kind": "type",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.PercentCode",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.PercentCode.initialize#decl:v1:d8a8ae2000ddb040386786d98ed42433a620934f8815ffd6639e386c62f2ad1b",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.PercentCode.initialize",
+      "signature": "(String @name, String @code)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.PercentCode.initialize#decl:v1:2d6680ddde7637a6fc8a8da6bc6beba8c9bc76173e9bad01a9922ab033fccdf6",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.PercentCode.initialize",
+      "signature": "(String name, Lexer::Token::UserCode code)"
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.PercentCode.id",
+      "name": "id",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.PercentCode.id",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/lrama/grammar.cr::type::Lrama.Grammar.CodeDeclaration",
+      "name": "CodeDeclaration",
+      "kind": "type",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.CodeDeclaration",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar.cr::method::Lrama.Grammar.CodeDeclaration.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/grammar.cr",
+      "qualified_name": "Lrama.Grammar.CodeDeclaration.initialize",
+      "signature": "(Array(Lexer::Token::Base) @targets, Lexer::Token::UserCode @code, Int32? lineno)"
+    },
+    {
+      "id": "src/lrama/logger.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/logger.cr::type::Lrama.Logger",
+      "name": "Logger",
+      "kind": "type",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/logger.cr::method::Lrama.Logger.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger.initialize",
+      "signature": "(IO @out)"
+    },
+    {
+      "id": "src/lrama/logger.cr::method::Lrama.Logger.line_break",
+      "name": "line_break",
+      "kind": "method",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger.line_break",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/logger.cr::method::Lrama.Logger.trace",
+      "name": "trace",
+      "kind": "method",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger.trace",
+      "signature": "(String message)"
+    },
+    {
+      "id": "src/lrama/logger.cr::method::Lrama.Logger.warn",
+      "name": "warn",
+      "kind": "method",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger.warn",
+      "signature": "(String message)"
+    },
+    {
+      "id": "src/lrama/logger.cr::method::Lrama.Logger.error",
+      "name": "error",
+      "kind": "method",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger.error",
+      "signature": "(String message)"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::type::Lrama.OptionParser",
+      "name": "OptionParser",
+      "kind": "type",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::type::Lrama.OptionParser.OptionError",
+      "name": "OptionError",
+      "kind": "type",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.OptionError",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::constant::Lrama.OptionParser.ALIASED_REPORTS",
+      "name": "ALIASED_REPORTS",
+      "kind": "constant",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.ALIASED_REPORTS",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::constant::Lrama.OptionParser.REPORT_OPTION_MAP",
+      "name": "REPORT_OPTION_MAP",
+      "kind": "constant",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.REPORT_OPTION_MAP",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::constant::Lrama.OptionParser.VALID_TRACES",
+      "name": "VALID_TRACES",
+      "kind": "constant",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.VALID_TRACES",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::constant::Lrama.OptionParser.NOT_SUPPORTED_TRACES",
+      "name": "NOT_SUPPORTED_TRACES",
+      "kind": "constant",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.NOT_SUPPORTED_TRACES",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::constant::Lrama.OptionParser.SUPPORTED_TRACES",
+      "name": "SUPPORTED_TRACES",
+      "kind": "constant",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.SUPPORTED_TRACES",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::constant::Lrama.OptionParser.TRACE_OPTION_MAP",
+      "name": "TRACE_OPTION_MAP",
+      "kind": "constant",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.TRACE_OPTION_MAP",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::constant::Lrama.OptionParser.VALID_PROFILES",
+      "name": "VALID_PROFILES",
+      "kind": "constant",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.VALID_PROFILES",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::constant::Lrama.OptionParser.PROFILE_OPTION_MAP",
+      "name": "PROFILE_OPTION_MAP",
+      "kind": "constant",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.PROFILE_OPTION_MAP",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::constant::Lrama.OptionParser.EMPTY_OPTIONAL_ARGUMENT_SENTINEL",
+      "name": "EMPTY_OPTIONAL_ARGUMENT_SENTINEL",
+      "kind": "constant",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.EMPTY_OPTIONAL_ARGUMENT_SENTINEL",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.parse#occ:v1:e65c4be65ae504e457f0058bd30150e205e525a61f6fed09d1d8c4f9812b525a",
+      "name": "parse",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.parse",
+      "signature": "(Array(String) argv) -> Options"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.initialize",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.parse#occ:v1:973b220eb4f51b40e071a3f721ca666e32c7be06bcc42325883f33eb300da7de",
+      "name": "parse",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.parse",
+      "signature": "(Array(String) argv) -> Options"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.to_s#decl:v1:87db6c2ca8a32443cf604c8e56fee60342e2e3563cf1c1f40cba4ed172d62c74",
+      "name": "to_s",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.to_s",
+      "signature": "(IO io) -> Nil"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.to_s#decl:v1:96217d55625cc34a5e91684c5a8c156e4f37c8573f4d19c9d5160df141481665",
+      "name": "to_s",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.to_s",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.parse_by_option_parser",
+      "name": "parse_by_option_parser",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.parse_by_option_parser",
+      "signature": "(Array(String) argv) -> Nil"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.normalize_optional_arguments",
+      "name": "normalize_optional_arguments",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.normalize_optional_arguments",
+      "signature": "(Array(String) argv) -> Array(String)"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.parse_define",
+      "name": "parse_define",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.parse_define",
+      "signature": "(String value) -> Nil"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.parse_csv",
+      "name": "parse_csv",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.parse_csv",
+      "signature": "(String value) -> Array(String)"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.validate_report",
+      "name": "validate_report",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.validate_report",
+      "signature": "(Array(String) report) -> Hash(Symbol, Bool)"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.validate_trace",
+      "name": "validate_trace",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.validate_trace",
+      "signature": "(Array(String) trace) -> Hash(Symbol, Bool)"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.validate_profile",
+      "name": "validate_profile",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.validate_profile",
+      "signature": "(Array(String) profile) -> Hash(Symbol, Bool)"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.default_report_file",
+      "name": "default_report_file",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.default_report_file",
+      "signature": "(String grammar_file) -> String"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.default_header_file",
+      "name": "default_header_file",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.default_header_file",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/lrama/option_parser.cr::method::Lrama.OptionParser.basename_without_extension",
+      "name": "basename_without_extension",
+      "kind": "method",
+      "file": "src/lrama/option_parser.cr",
+      "qualified_name": "Lrama.OptionParser.basename_without_extension",
+      "signature": "(String path) -> String"
+    },
+    {
+      "id": "src/lrama/options.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/options.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/options.cr::type::Lrama.Options",
+      "name": "Options",
+      "kind": "type",
+      "file": "src/lrama/options.cr",
+      "qualified_name": "Lrama.Options",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/options.cr::method::Lrama.Options.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/options.cr",
+      "qualified_name": "Lrama.Options.initialize",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/reporter.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/reporter.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter.cr::type::Lrama.Reporter",
+      "name": "Reporter",
+      "kind": "type",
+      "file": "src/lrama/reporter.cr",
+      "qualified_name": "Lrama.Reporter",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter.cr::method::Lrama.Reporter.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/reporter.cr",
+      "qualified_name": "Lrama.Reporter.initialize",
+      "signature": "(Hash(Symbol, Bool) @options)"
+    },
+    {
+      "id": "src/lrama/reporter.cr::method::Lrama.Reporter.report",
+      "name": "report",
+      "kind": "method",
+      "file": "src/lrama/reporter.cr",
+      "qualified_name": "Lrama.Reporter.report",
+      "signature": "(io, states)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer.cr::type::Lrama.Tracer",
+      "name": "Tracer",
+      "kind": "type",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.initialize",
+      "signature": "(IO? @io, Hash(Symbol, Bool) @options)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace",
+      "name": "trace",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace",
+      "signature": "(Grammar grammar)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace_closure",
+      "name": "trace_closure",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace_closure",
+      "signature": "(State state)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace_state",
+      "name": "trace_state",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace_state",
+      "signature": "(State state)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace_state_list_append",
+      "name": "trace_state_list_append",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace_state_list_append",
+      "signature": "(Int32 state_count, State state)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.enable_duration",
+      "name": "enable_duration",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.enable_duration",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace_rules",
+      "name": "trace_rules",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace_rules",
+      "signature": "(Grammar grammar) -> Nil"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace_only_explicit_rules",
+      "name": "trace_only_explicit_rules",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace_only_explicit_rules",
+      "signature": "(Grammar grammar) -> Nil"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace_actions",
+      "name": "trace_actions",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace_actions",
+      "signature": "(Grammar grammar) -> Nil"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.previous_symbol_for_trace",
+      "name": "previous_symbol_for_trace",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.previous_symbol_for_trace",
+      "signature": "(State state) -> Grammar::Symbol?"
+    }
+  ],
+  "manual_review": "CLI lifecycle scope: option_parser/options/command/ielr_defined? source declarations are audited against native typed/structural surfaces; Ruby discovery remains source-only. Broader CLI/report API rows are queued. Verification is in verify.json/check.json and additional verify-*/check-*.json receipts."
+}

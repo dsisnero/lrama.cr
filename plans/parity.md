@@ -4,20 +4,20 @@
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 
-- **Current focus:** [CLI define values and input lifecycle](parity/cli-lifecycle-contracts.md), active:
-  bare -D nil/empty distinctions, literal values, option/argv identity and IO ownership.
+- **Current focus:** [CLI command and reporter/tracer public contracts](parity/cli-report-api-contracts.md), queued:
+  audit Command/Logger/Reporter/Profile/Tracer callables and explicit native boundaries.
 - **Next up — feature-sized phases:**
-  1. [CLI define/input lifecycle](parity/cli-lifecycle-contracts.md), active:
-     Eight define/identity/input contracts are Green; next add paired options/lifecycle
-     collectors and actual CLI/generated execution per the reset handoff.
-     Full acceptance and remaining state/report/API review stay in the goal roadmap.
-     Resolver re-audit stays deferred; retain existing selection evidence.
+  1. [CLI command/reporter/tracer contracts](parity/cli-report-api-contracts.md), queued:
+     Red/audit remaining public Command/Logger/Reporter/Profile/Tracer contracts with paired
+     fixtures and explicit profile/C-template/error-format boundaries; resolver re-audit stays deferred.
+  2. [Full acceptance and ledger closeout](parity/full-acceptance-closeout.md), queued:
+     review residual Context/Output/Parser rows, clean install/build, full upstream suite and final docs.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
-- **Reset checkpoint — CLI phase still active:** default suite 1,594, lint 215 files,
-  14 focused specs and inventory pass. CLI ledger remains revision 221; full source/
-  Logos/CLI/generated qualification is pending. Read the
-  [exact reset handoff](parity/cli-lifecycle-contracts.md#reset-handoff--start-here).
+- **Completed CLI lifecycle:** revision 231; default/Logos suites 1,597, lint 215 files,
+  43 shared observations/13 option boundaries, 17 CLI workflows/10 boundaries and 20 parsed
+  generated programs pass; source option/command RSpec passes 55 examples. Read the
+  [completed scope and receipts](parity/cli-lifecycle-contracts.md).
 - **Status by area:**
   - Tooling: Chiasmus `601b89e` / Porting `a310f07` fix declaration coverage;
     full reviewed imports, evidence completion, fresh-clone bootstrap and rejection
@@ -57,6 +57,9 @@
     Source C template/public APIs remain explicit native boundaries.
   - CLI/reporters: integrated warning/diagnostic phase complete at native boundaries;
     complete report/trace/CLI and IELR/annotation text has scoped Phase 3 evidence.
+    CLI define/input lifecycle now has full option/lifecycle, boundary, actual CLI and
+    generated LALR/IELR execution evidence with `Grammar#ielr_defined?` completed;
+    Command/Logger/Reporter/Tracer public rows are the next queued phase.
     Linked SVG diagram navigation now has eight paired cases per frontend and
     eight generated parses; four native API rows remain partial.
 - **Pins and scope:**
@@ -67,33 +70,37 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 233 `ported`, 323 `partial`, 13 `intentional_divergence`,
-    1,413 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 234 `ported`, 328 `partial`, 13 `intentional_divergence`,
+    1,407 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [Counterexample paths/derivations](parity/counterexample-contracts.md), complete.
+- **Latest phase:** [CLI define values and input lifecycle](parity/cli-lifecycle-contracts.md), complete.
+- **Next phases:** [CLI command/reporter/tracer contracts](parity/cli-report-api-contracts.md) and
+  [full acceptance/ledger closeout](parity/full-acceptance-closeout.md), queued.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Last completed phase gates (2026-12-22 UTC):** `make lint` (214 files), `make test` (1,586 examples),
+- **Last completed phase gates (2026-12-22 UTC):** `make lint` (215 files), `make test` (1,597 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
-  `make spec-logos`, `make spec-alys` and `make porting-worklist` pass.
-  Counterexample contracts compare 93 full shared records and ten exact backend
-  invalid-query records across both frontends. Fresh verify/check is eligible at
-  revision 221 for 103 records per collector; thirteen decisions remain partial.
-  Report/CLI acceptance passes 294 observations and 50 workflows per frontend;
-  eight generated programs connect reported states to 40 parse outcomes.
-  Nearest upstream counterexample/Node RSpec passes eight examples.
-  [Counterexample receipts](receipts/counterexample-contracts/README.md) retain Reds/Green,
+  `make spec-logos` (1,597 examples + generated lexer contracts), `make spec-alys`,
+  `make spec-cli-lifecycle`, `make spec-feature-flags`, `make spec-diagnostics`,
+  `make spec-analysis-reports` and `make porting-worklist` pass.
+  CLI lifecycle compares 43 shared records and 13 option boundaries per frontend;
+  17 CLI workflows and 10 boundaries; four define modes execute in 20 generated parsers.
+  Nine reviewed OptionParser/Options/Grammar rows are partial at revision 230;
+  `Grammar#ielr_defined?` completed to `ported` at revision 231.
+  Fresh source/native/Logos verify/check is archived with completion previews;
+  nearest upstream option/command RSpec passes 55 examples and full upstream RSpec
+  passes 803 examples with isolated global git config (host hook otherwise affects one fixture).
+  [CLI lifecycle receipts](receipts/cli-lifecycle/README.md) retain Reds/Green,
   complete payloads, source-only limits and native boundaries.
-  [Sparse receipts](receipts/sparse-rules/README.md),
-  [semantic receipts](receipts/semantic-values/README.md) and
+  [Counterexample receipts](receipts/counterexample-contracts/README.md) and
   [earlier gates](parity/gate-history.md) retain prior runtime/CLI acceptance.
-  The last full upstream baseline is 803 passing (2026-11-28); current scoped
-  native/discovery gates do not prove complete parity with the new reference.
+  Full upstream RSpec now passes 803 examples (2026-12-22, isolated git config);
+  scoped native/discovery gates still do not prove complete parity with the new reference.
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and other native root record projections. Generated params preserve
@@ -106,7 +113,9 @@
   action-body protection now has paired evidence. Top-level
   unterminated trivia and commented rule lookahead now match the pinned source.
   The empty-rule-section gap is resolved; its intake snapshots remain linked
-  from the completed declaration guide.
+  from the completed declaration guide. Native CLI error classes/help/version/
+  debug/header/custom-skeleton/profile and `--cst` surfaces are explicit boundaries;
+  never claim those as source parity.
 - **Tooling integration (2026-12-19):** strict reviewed transfer preserves every
   original decision; [exact rebuild evidence](parity/porting-discovery-rebuild.md).
   `make porting-readiness` and adoption acceptance pass. Both real Counter
@@ -120,6 +129,7 @@
 
 ## Current work and evidence
 
+- **Complete feature group:** [CLI define values and input lifecycle](parity/cli-lifecycle-contracts.md).
 - **Complete feature group:** [Programmatic registry edits](parity/parameterized-registry-projections.md).
 - **Complete feature group:** [Parameterized rule contracts](parity/parameterized-rule-contracts.md).
 - **Complete feature group:** [Auxiliary code projections](parity/auxiliary-code-projections.md).

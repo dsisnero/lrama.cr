@@ -51,6 +51,30 @@ rendering also completes before replacing an existing output file. Source C and
 native Crystal output syntax differ; diagnostic status, streams and generation behavior are
 compared directly for supported workflows.
 
+## CLI define and input lifecycle
+
+`-D NAME=VALUE` / `--define=NAME=VALUE` splits once at the first equals sign;
+bare definitions remain nil, explicit trailing `=` is empty, and commas/equal
+signs/Unicode stay literal. Repeated keys keep their first insertion position
+while taking the last value. Grammar `%define` directives mutate the same
+canonical nullable define hash as the supplied options. `%define lr.type`
+overrides CLI `lr.type`; a literal comma value such as
+`--define=lr.type=ielr,custom=value` is not IELR.
+
+Fresh option parsing starts on `STDIN`; reusing an `OptionParser` retains its
+options/report/trace/profile state and the prior input stream when named-STDIN
+mode is selected. File inputs stay open for the caller until read and closed;
+the CLI closes files but not `STDIN`. Explicit `--header=` and `--diagram=`
+preserve empty filenames, while omitted optional arguments follow the source
+derivation/reuse rules. Header/report defaults replace the last extension
+including trailing-dot and multi-dot basenames.
+
+Run `make spec-cli-lifecycle` for complete option/lifecycle snapshots, source/
+native boundaries, CLI workflows, table projections and generated LALR/IELR
+execution across both grammar frontends and generated lexer backends. Help/
+version/error/debug/header/custom-skeleton/profile and native `--cst` surfaces
+remain explicit language boundaries.
+
 ## Generated runtime execution
 
 Default semantic actions forward the first RHS value. Use native Crystal types

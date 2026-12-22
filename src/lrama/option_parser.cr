@@ -45,6 +45,8 @@ module Lrama
       "memory"     => :memory,
     }
 
+    EMPTY_OPTIONAL_ARGUMENT_SENTINEL = "\u0000"
+
     def self.parse(argv : Array(String)) : Options
       new.parse(argv)
     end
@@ -120,7 +122,14 @@ module Lrama
         parser.separator "Output:"
         parser.on("-H [FILE]", "--header [FILE]", "also produce a header file named FILE") do |value|
           @options.header = true
-          @options.header_file = value unless value.empty?
+          @options.header_file =
+            if value == EMPTY_OPTIONAL_ARGUMENT_SENTINEL
+              ""
+            elsif value.empty?
+              nil
+            else
+              value
+            end
         end
         parser.on("-d", "also produce a header file") { @options.header = true }
         parser.on("-r REPORTS", "--report=REPORTS", "also produce details on the automaton") do |value|
@@ -156,11 +165,19 @@ module Lrama
         parser.separator "    none                             disable all traces"
         parser.on("--diagram [FILE]", "generate a diagram of the rules") do |value|
           @options.diagram = true
-          @options.diagram_file = value unless value.empty?
+          if value == EMPTY_OPTIONAL_ARGUMENT_SENTINEL
+            @options.diagram_file = ""
+          elsif !value.empty?
+            @options.diagram_file = value
+          end
         end
         parser.on("--cst [FILE]", "generate Concrete Syntax Tree (CST) output") do |value|
           @options.cst = true
-          @options.cst_file = value unless value.empty?
+          if value == EMPTY_OPTIONAL_ARGUMENT_SENTINEL
+            @options.cst_file = ""
+          elsif !value.empty?
+            @options.cst_file = value
+          end
         end
         parser.on("--profile=PROFILES", "profiles parser generation parts") { |value| @profile = parse_csv(value) }
         parser.separator ""
@@ -187,7 +204,20 @@ module Lrama
       end
 
       parser = @parser || raise "OptionParser not initialized"
-      parser.parse(argv)
+      parse_argv = normalize_optional_arguments(argv)
+      parser.parse(parse_argv)
+      argv.replace(parse_argv)
+    end
+
+    private def normalize_optional_arguments(argv : Array(String)) : Array(String)
+      argv.map do |argument|
+        case argument
+        when "--header="  then "--header=#{EMPTY_OPTIONAL_ARGUMENT_SENTINEL}"
+        when "--diagram=" then "--diagram=#{EMPTY_OPTIONAL_ARGUMENT_SENTINEL}"
+        when "--cst="     then "--cst=#{EMPTY_OPTIONAL_ARGUMENT_SENTINEL}"
+        else                   argument
+        end
+      end
     end
 
     private def parse_define(value : String) : Nil
@@ -263,13 +293,21 @@ module Lrama
     end
 
     private def default_report_file(grammar_file : String) : String
-      File.dirname(grammar_file) + "/" + File.basename(grammar_file, File.extname(grammar_file)) + ".output"
+      File.dirname(grammar_file) + "/" + basename_without_extension(grammar_file) + ".output"
     end
 
     private def default_header_file : String
       source = @options.outfile
-      source = @options.grammar_file if source.empty?
-      File.dirname(source) + "/" + File.basename(source, ".*") + ".h"
+      File.dirname(source) + "/" + basename_without_extension(source) + ".h"
+    end
+
+    private def basename_without_extension(path : String) : String
+      base = File.basename(path)
+      dot = base.rindex('.')
+      return base unless dot && dot > 0
+      prefix = base[0...dot]
+      return base unless prefix.each_char.any? { |character| character != '.' }
+      prefix
     end
   end
 end
