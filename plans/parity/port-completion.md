@@ -48,8 +48,9 @@ means unreviewed, and counts are not completion percentages.
    nullable defines, literal values, option/input ownership, CLI/report behavior
    and generated LALR/IELR execution qualified in both frontends.
 9. [CLI command/reporter/tracer public contracts](cli-report-api-contracts.md),
-   queued: audit and verify remaining Command, Logger, Reporter, Profile and
-   Tracer callables, preserving explicit C-template/profile/native boundaries.
+   complete: source-shaped Command workflow, Logger contracts, Reporter/Tracer
+   keyword/option routing, public sub-tracers, scoped completion and explicit
+   profile/header/C-output/error boundaries.
 10. [Full acceptance and ledger closeout](full-acceptance-closeout.md), queued:
     review residual Context/Output/Parser rows, qualify clean installation and the
     full upstream/native suites, update public docs and record the exact final scope.

@@ -1,0 +1,10 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/cli_report_contracts_spec.cr:30:32
+
+ 30 | returned = Lrama::Reporter.new(grammar: true).report(output, states)
+                                 ^--
+Error: no parameter named 'grammar'
+
+Overloads are:
+ - Lrama::Reporter.new(options : Hash(Symbol, Bool) = {} of Symbol => Bool)

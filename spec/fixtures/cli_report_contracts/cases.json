@@ -1,0 +1,74 @@
+{
+  "grammars": {
+    "conflict": "%left '+'\n%token NUM\n%%\nexpr: expr '+' expr | NUM;\nunused: NUM;\n",
+    "ielr": "%define lr.type ielr\n%token a b c\n%%\ns: a x a | a y b | b x b | b y a;\nx: c;\ny: c;\n"
+  },
+  "reporter_profiles": [
+    {},
+    {"grammar": true},
+    {"rules": true},
+    {"terms": true},
+    {"ielr": true},
+    {"states": true},
+    {"itemsets": true},
+    {"lookaheads": true},
+    {"solved": true},
+    {"verbose": true},
+    {"counterexamples": true},
+    {"grammar": true, "rules": true, "terms": true, "itemsets": true, "lookaheads": true, "solved": true, "ielr": true, "verbose": true},
+    {"unknown": true}
+  ],
+  "tracer_profiles": [
+    {},
+    {"rules": true},
+    {"actions": true},
+    {"only_explicit": true},
+    {"automaton": true},
+    {"closure": true},
+    {"rules": true, "only_explicit": true},
+    {"rules": true, "actions": true},
+    {"automaton": true, "unknown": true}
+  ],
+  "subtraces": [
+    {"name": "actions-enabled", "class": "actions", "options": {"actions": true}, "operation": "grammar"},
+    {"name": "actions-disabled", "class": "actions", "options": {"actions": false}, "operation": "grammar"},
+    {"name": "actions-empty", "class": "actions", "options": {}, "operation": "grammar"},
+    {"name": "rules-enabled", "class": "rules", "options": {"rules": true, "only_explicit": false}, "operation": "grammar"},
+    {"name": "rules-disabled", "class": "rules", "options": {"rules": false, "only_explicit": false}, "operation": "grammar"},
+    {"name": "rules-explicit-suppressed", "class": "rules", "options": {"rules": true, "only_explicit": true}, "operation": "grammar"},
+    {"name": "only-explicit-enabled", "class": "only_explicit_rules", "options": {"only_explicit": true}, "operation": "grammar"},
+    {"name": "only-explicit-disabled", "class": "only_explicit_rules", "options": {"only_explicit": false}, "operation": "grammar"},
+    {"name": "only-explicit-alias-ignored", "class": "only_explicit_rules", "options": {"only_explicit_rules": true}, "operation": "grammar"},
+    {"name": "closure-automaton", "class": "closure", "options": {"automaton": true}, "operation": "state"},
+    {"name": "closure-closure", "class": "closure", "options": {"closure": true}, "operation": "state"},
+    {"name": "closure-disabled", "class": "closure", "options": {}, "operation": "state"},
+    {"name": "closure-both", "class": "closure", "options": {"automaton": true, "closure": true}, "operation": "state"},
+    {"name": "state-automaton", "class": "state", "options": {"automaton": true}, "operation": "state-and-list"},
+    {"name": "state-closure", "class": "state", "options": {"closure": true}, "operation": "state-and-list"},
+    {"name": "state-disabled", "class": "state", "options": {}, "operation": "state-and-list"},
+    {"name": "state-both", "class": "state", "options": {"automaton": true, "closure": true}, "operation": "state-and-list"}
+  ],
+  "command_cases": [
+    {
+      "name": "basic-file",
+      "source": "%token A\n%%\nstart: A;\n",
+      "args": []
+    },
+    {
+      "name": "report-and-diagram",
+      "source": "%token A\n%%\nstart: A;\n",
+      "args": ["--report=states", "--report-file={report}", "--diagram={diagram}"]
+    },
+    {
+      "name": "named-stdin",
+      "source": "%token A\n%%\nstart: A;\n",
+      "stdin": true,
+      "args": []
+    },
+    {
+      "name": "no-stdlib",
+      "source": "%no-stdlib\n%token A\n%%\nstart: A;\n",
+      "args": []
+    }
+  ]
+}

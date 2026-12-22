@@ -193,6 +193,17 @@ parsers across both grammar frontends and generated lexer backends. Scratch file
 stay under `temp/cli-lifecycle/`; set `RUBY`/`CC` to choose tools. See the
 [completed lifecycle scope](../plans/parity/cli-lifecycle-contracts.md).
 
+## CLI command and reporter/tracer acceptance
+
+`make spec-cli-report` compares 70 complete Logger/Reporter/Tracer/sub-tracer/
+duration/Command workflow observations per frontend and five explicit boundaries
+(CLI-only tracer alias, profile gem modules, Command conflict exception and
+header handling). Command workflow events, STDIN retention, output preservation,
+report text and option routing are checked; source C template/header/profile gem
+surfaces remain explicit boundaries. Scratch files stay under
+`temp/cli-report-contracts/`. See the
+[completed API scope](../plans/parity/cli-report-api-contracts.md).
+
 ## Generated semantic/runtime execution
 
 `make spec-runtime-execution` requires Crystal, Python 3, a working Ruby (RUBY

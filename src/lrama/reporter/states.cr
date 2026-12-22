@@ -29,6 +29,7 @@ module Lrama
           report_verbose_info(io, state, states) if @verbose
           io << "\n"
         end
+        states.states
       end
 
       private def report_split_states(io, states)

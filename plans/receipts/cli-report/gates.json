@@ -1,0 +1,91 @@
+{
+  "gates": [
+    {
+      "command": "make lint test",
+      "status": "passed",
+      "evidence": "223 inspected, 0 failures; 1611 examples, 0 failures",
+      "log_sha256": "d23a4f2e887279338b17636363251b35fd7667a98b67e3225940945d74699096"
+    },
+    {
+      "command": "focused CLI report/command specs",
+      "status": "passed",
+      "evidence": "14 examples, 0 failures",
+      "log_sha256": "1b5ffc59838618fdf7b6554aefc16ead5ab40fd044ab6c21a4636cf17029dbb8"
+    },
+    {
+      "command": "make spec-cli-report",
+      "status": "passed",
+      "evidence": "70 reporter/tracer/logger/duration/command observations and five explicit boundaries match source in both frontends",
+      "log_sha256": "15dfde1efd5970b5ac47e1043cb866fe81fd1d496cbb00fe0bd0204278fe0267"
+    },
+    {
+      "command": "make spec-cli-lifecycle",
+      "status": "passed",
+      "evidence": "43 records/13 boundaries; 17 CLI outcomes/10 boundaries; 20 generated parsers pass",
+      "log_sha256": "8e8f368af264aa7eb3a4de00371d56d796026d65cd0ef37f1dc0c5166497e497"
+    },
+    {
+      "command": "make spec-feature-flags spec-diagnostics spec-analysis-reports",
+      "status": "passed",
+      "evidence": "27 flag / 106 warning / 294 report observations and CLI/generated matrices pass",
+      "log_sha256": "62054d65633373c76ac9934a4b9a57cd13642efc7c2109b90bdffda60c03b8cd"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "1611 examples in Logos frontend; Generated lexer contracts pass",
+      "log_sha256": "7de06ca65c52dab3d4e2edd9c8bfe6e6eee2677e14637179a51052229e72f0a7"
+    },
+    {
+      "command": "make build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully; JSON, pprof, folded stacks verified",
+      "log_sha256": "fb98b64c0a4fe0d8f43a5f4f3b8d2b884935d12f10eef4466d7c3d8ae7ad05b2"
+    },
+    {
+      "command": "full upstream RSpec (isolated git config)",
+      "status": "passed",
+      "evidence": "803 examples, 0 failures",
+      "log_sha256": "3e135453c0d81fcdda5a2eb889b3c4abd1bebeccc14076f7dca9209a849d7b52"
+    },
+    {
+      "command": "make porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows); 17 provider warnings unchanged",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    },
+    {
+      "command": "make inventory (final)",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows; source pin/digest, references and export match)",
+      "log_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ],
+  "revision": 358,
+  "inventory_counts": {
+    "ported": 244,
+    "partial": 363,
+    "intentional_divergence": 17,
+    "missing": 1358
+  },
+  "reviewed_rows": 117,
+  "completed_rows": 10,
+  "intentional_divergences": 4,
+  "verification": {
+    "eligible": true,
+    "checks": [
+      "cli-report-source",
+      "cli-report-native",
+      "cli-report-logos"
+    ],
+    "observations_per_check": 70
+  },
+  "inventory_baseline_warning": "17 test-provider report(s) failed; unchanged source-only discovery baseline",
+  "fresh_current_check": {
+    "revision": 358,
+    "eligible": true,
+    "evidence_sha256": "347c4b0344eada7d29d6e3e947b62cac279bddb09d05aadf19982f5e8088a360",
+    "verification": "verify-current.json",
+    "check": "check-current.json"
+  }
+}

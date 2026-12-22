@@ -1,40 +1,70 @@
-# CLI command and reporter/tracer public contracts (queued)
+# CLI command, logger, reporter and tracer public contracts — complete
 
 Reference: ruby/lrama `v0.8.0-193-g6e5d75d9`
-(`6e5d75d9679195e0973e87b7d0736da0dfb6549c`). Queued after the completed
+(`6e5d75d9679195e0973e87b7d0736da0dfb6549c`). Completed 2026-12-22 after the
 [CLI define/input lifecycle](cli-lifecycle-contracts.md).
 
-## Capability and source evidence
+## Capability
 
-The lifecycle phase completed option parsing, define/argv identity, input
-ownership, actual CLI generation/report behavior and generated execution. The
-ledger still carries missing/partial public rows for `Lrama::Command`,
-`Lrama::Logger`, `Lrama::Reporter`, `Lrama::Reporter::Profile` and
-`Lrama::Tracer` (source `lrama/lib/lrama/{command,logger,reporter,tracer}.rb`
-and child files). Existing diagnostics/report phases cover their integrated CLI
-and text outputs, not every public constructor/callable contract.
+- `Lrama::Command` now exposes the source workflow API (`initialize(argv)`,
+  `run`, `read_input`, `build_grammar`, `merge_stdlib`, `prepare_grammar`,
+  `compute_status`, `render_reports`, `render_diagram`, `render_output`,
+  `format_error_message`, command constants) and `Lrama::CLI.run` delegates to
+  it. Successful runs return nil, close file inputs, retain STDIN, preserve
+  existing output on render/validation failures, and execute the source method
+  order. The private method set is adapted to native Crystal tables/runtime.
+- `Lrama::Logger` methods match source output, caller-owned IO ownership and
+  returned stream identity; all five methods have verified completion evidence.
+- `Lrama::Reporter` accepts source-style keyword options in addition to the
+  existing Hash adapter; option routing/order and report return value match
+  source (`states.states`). `Reporter::States#report` returns the reported state
+  array.
+- `Lrama::Tracer` accepts keyword options in addition to the Hash adapter, keeps
+  the working native `only_explicit_rules` alias while source `only_explicit`
+  semantics remain exact, and composes the five public source sub-tracers:
+  `Actions`, `Rules`, `OnlyExplicitRules`, `Closure` and `State`. Each subclass
+  constructor/trace contract and disabled `enable_duration` behavior is verified;
+  all five subclass constructors have completion evidence.
 
-## First actionable task
+## Shared acceptance
 
-Audit those rows against the pinned source, then build a paired source/native
-collector for the observable public surface: Logger methods and IO ownership;
-`Command#read_input`/workflow ordering; Reporter constructor option routing and
-`report` ordering; Tracer constructor options, trace routing and
-`enable_duration` when disabled. Start with a source-derived Red for the first
-real behavioral mismatch found in that corpus. Profile gems (`stackprof`,
-`memory_profiler`) and C-template/header paths are not required to execute;
-capture complete source/native boundary records for those surfaces and native
-`CLI` error/help formatting. Reuse lifecycle fixtures where equivalent rather
-than duplicating the option corpus.
+`make spec-cli-report` passes 70 complete shared observations per grammar
+frontend and five explicit per-language boundary records:
 
-## Exit checks
+- 26 Reporter profiles over conflict/IELR grammars (including `states`, unknown
+  keys and combined reports) verify option routing, complete report text, return
+  identity and report ordering.
+- 18 Tracer profiles and 17 direct sub-tracer cases verify routing, unknown
+  keyword ignoring, closure/state/list-append output and grammar/action traces.
+- Logger output/return identity, duration-disabled return/enable flags and four
+  Command workflow cases (file, report+diagram, named STDIN, no-stdlib) capture
+  complete events, outputs and report text with STDIN retained and file inputs
+  closed.
+- Boundaries preserve direct `Tracer` `only_explicit_rules` alias behavior,
+  absent `Reporter::Profile` gem modules, source `SystemExit` versus native
+  `States::ConflictError` on Command conflicts, and source header success versus
+  native explicit header error. Existing CLI help/error boundaries remain linked
+  from the lifecycle phase.
+- Focused specs cover Command workflow/order, output preservation, Reporter/
+  Tracer keyword APIs, Logger returns and each public sub-tracer. Full native
+  specs and source/native/Logos collector receipts pass.
 
-- All remaining `Command`, `Logger`, `Reporter`, `Reporter::Profile` and
-  `Tracer` public rows have current evidence, verified completion or an explicit
-  partial/intentional-divergence boundary with rationale.
-- Complete paired helper/stderr/IO outputs and generated CLI behavior agree in
-  both grammar frontends; existing warning/report/CLI suites remain green.
-- Scoped Porting verification/check, refreshed ledger export, receipts, plan,
-  commit/rebase/push and clean synchronization pass.
-- `Context` table/query and `Output` template internals remain in the final
-  acceptance review unless a concrete CLI/report dependency requires them.
+## Ledger and boundaries
+
+Revision **358** review updates 117 Command/Logger/Reporter/Profile/Tracer
+non-namespace rows: ten methods complete to `ported` (five Logger methods and
+five tracer sub-tracer constructors), four optional profile-gem methods are
+explicit `intentional_divergence` (native `Profiler.run` and GC/time summaries
+replace Ruby `stackprof`/`memory_profiler`), and remaining partial rows carry
+current notes/references. Canonical ledger: 244 `ported`, 363 `partial`, 17
+`intentional_divergence`, 1,358 `missing`. Fresh source/native/Logos verify,
+check and completion receipts are archived in
+[the CLI report receipts](../receipts/cli-report/README.md).
+
+Explicit boundaries: source C template header/output and TTY error styling,
+native Crystal output, optional profile gems, source Ruby `.read` versus native
+`gets_to_end`, native Hash positional adapters and `Command` error exceptions,
+native Reporter/Tracer typed options, source Terms `each` lookahead quirk,
+independent counterexample/state partial boundaries, and scheduler-specific
+duration formatting/timing. The resolver re-audit stays deferred; the remaining
+[full acceptance and ledger closeout](full-acceptance-closeout.md) is next.

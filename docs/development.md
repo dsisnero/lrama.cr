@@ -75,6 +75,26 @@ execution across both grammar frontends and generated lexer backends. Help/
 version/error/debug/header/custom-skeleton/profile and native `--cst` surfaces
 remain explicit language boundaries.
 
+## CLI command and reporter/tracer APIs
+
+`Lrama::Command.new(argv[, stdout, stderr])` exposes the source-shaped workflow
+methods and `run` returns nil on success; `Lrama::CLI.run` parses options then
+delegates to it. Invalid options still print the option error plus native help
+from the CLI boundary; grammar/conflict/render errors propagate from Command
+without replacing existing output, and header output remains explicitly
+unsupported for Crystal output.
+
+`Lrama::Logger` writes exact helper prefixes and returns the caller-owned IO.
+`Lrama::Reporter` and `Lrama::Tracer` accept source-style keyword options as well
+as the existing positional Hash adapter; `Reporter#report` and
+`Reporter::States#report` return the reported state array. `Lrama::Tracer`
+composes the public `Actions`, `Rules`, `OnlyExplicitRules`, `Closure` and
+`State` classes; `only_explicit` follows source while the native CLI
+`only_explicit_rules` alias remains a documented extension. Optional
+`Reporter::Profile` Ruby gems are replaced by native `Profiler.run`/GC summaries
+(intentional divergence), and timing output remains wall-clock nondeterministic.
+Run `make spec-cli-report` for the 70 paired observations and explicit boundaries.
+
 ## Generated runtime execution
 
 Default semantic actions forward the first RHS value. Use native Crystal types

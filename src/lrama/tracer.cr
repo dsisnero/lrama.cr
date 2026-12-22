@@ -1,98 +1,47 @@
+require "./tracer/actions"
+require "./tracer/closure"
 require "./tracer/duration"
+require "./tracer/only_explicit_rules"
+require "./tracer/rules"
+require "./tracer/state"
 
 module Lrama
   class Tracer
-    def initialize(@io : IO? = nil, @options : Hash(Symbol, Bool) = {} of Symbol => Bool)
-      @time_enabled = @options[:time]? ? true : false
-      @automaton = @options[:automaton]? ? true : false
-      @closure = @options[:closure]? ? true : false
-      @rules = @options[:rules]? ? true : false
-      @only_explicit_rules = (@options[:only_explicit]? || @options[:only_explicit_rules]?) ? true : false
-      @actions = @options[:actions]? ? true : false
+    def initialize(@io : IO? = nil, @options : Hash(Symbol, Bool) = {} of Symbol => Bool, **named_options)
+      unless named_options.empty?
+        @options = {} of Symbol => Bool
+        named_options.each { |key, value| @options[key] = value.as(Bool) }
+      end
+
+      io = @io || IO::Memory.new
+      only_explicit = (@options[:only_explicit]? || @options[:only_explicit_rules]?) == true
+      @only_explicit_rules = OnlyExplicitRules.new(io, only_explicit: only_explicit)
+      @rules = Rules.new(io, rules: @options[:rules]? == true, only_explicit: only_explicit)
+      @actions = Actions.new(io, actions: @options[:actions]? == true)
+      @closure = Closure.new(io, automaton: @options[:automaton]? == true, closure: @options[:closure]? == true)
+      @state = State.new(io, automaton: @options[:automaton]? == true, closure: @options[:closure]? == true)
     end
 
     def trace(grammar : Grammar)
-      trace_only_explicit_rules(grammar)
-      trace_rules(grammar)
-      trace_actions(grammar)
+      @only_explicit_rules.trace(grammar)
+      @rules.trace(grammar)
+      @actions.trace(grammar)
     end
 
-    def trace_closure(state : State)
-      return unless @closure || @automaton
-      return unless io = @io
-
-      io << "Closure: input" << "\n"
-      state.kernels.each do |item|
-        io << "  #{item.display_rest}" << "\n"
-      end
-      io << "\n\n"
-      io << "Closure: output" << "\n"
-      state.items.each do |item|
-        io << "  #{item.display_rest}" << "\n"
-      end
-      io << "\n\n"
+    def trace_closure(state : Lrama::State)
+      @closure.trace(state)
     end
 
-    def trace_state(state : State)
-      return unless @automaton || @closure
-      return unless io = @io
-
-      previous = previous_symbol_for_trace(state)
-      return unless previous
-
-      io << "Processing state #{state.id} (reached by #{previous.display_name})" << "\n"
+    def trace_state(state : Lrama::State)
+      @state.trace(state)
     end
 
-    def trace_state_list_append(state_count : Int32, state : State)
-      return unless @automaton || @closure
-      return unless io = @io
-
-      previous = previous_symbol_for_trace(state)
-      return unless previous
-
-      number = previous.number || 0
-      io << sprintf("state_list_append (state = %d, symbol = %d (%s))",
-        state_count, number, previous.display_name) << "\n"
+    def trace_state_list_append(state_count : Int32, state : Lrama::State)
+      @state.trace_list_append(state_count, state)
     end
 
     def enable_duration
-      Duration.enable if @time_enabled
-    end
-
-    private def trace_rules(grammar : Grammar) : Nil
-      return unless @rules
-      return if @only_explicit_rules
-      return unless io = @io
-
-      io << "Grammar rules:" << "\n"
-      grammar.rules.each { |rule| io << rule.display_name << "\n" }
-    end
-
-    private def trace_only_explicit_rules(grammar : Grammar) : Nil
-      return unless @only_explicit_rules
-      return unless io = @io
-
-      io << "Grammar rules:" << "\n"
-      grammar.rules.each do |rule|
-        lhs = rule.lhs
-        next unless lhs
-        next if lhs.first_set.empty?
-        io << rule.display_name_without_action << "\n"
-      end
-    end
-
-    private def trace_actions(grammar : Grammar) : Nil
-      return unless @actions
-      return unless io = @io
-
-      io << "Grammar rules with actions:" << "\n"
-      grammar.rules.each { |rule| io << rule.with_actions << "\n" }
-    end
-
-    private def previous_symbol_for_trace(state : State) : Grammar::Symbol?
-      item = state.kernels.first?
-      return unless item
-      item.previous_sym || item.rule.rhs!.last?
+      Duration.enable if @options[:time]? == true
     end
   end
 end

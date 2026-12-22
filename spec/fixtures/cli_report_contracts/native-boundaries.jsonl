@@ -1,0 +1,5 @@
+["tracer-alias","Grammar rules:\n$accept -> expr YYEOF\nexpr -> expr '+' expr\nexpr -> NUM\nunused -> NUM\n"]
+["profile-call-stack-disabled","unsupported"]
+["profile-memory-disabled","unsupported"]
+["command-conflict","error","Lrama::States::ConflictError","Conflict counts do not match %expect",false]
+["command-header","error","Exception","Header output (-d/-H) is not supported for Crystal output. Use the generated parser constants instead.",false,false]

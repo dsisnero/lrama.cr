@@ -11,7 +11,12 @@ module Lrama
   class Reporter
     include Tracer::Duration
 
-    def initialize(@options : Hash(Symbol, Bool) = {} of Symbol => Bool)
+    def initialize(@options : Hash(Symbol, Bool) = {} of Symbol => Bool, **named_options)
+      unless named_options.empty?
+        @options = {} of Symbol => Bool
+        named_options.each { |key, value| @options[key] = value.as(Bool) }
+      end
+
       @rules = Rules.new(@options[:rules]? || false)
       @terms = Terms.new(@options[:terms]? || false)
       @conflicts = Conflicts.new

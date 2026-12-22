@@ -1,0 +1,2482 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/command.rb::constant::Lrama::Command::LRAMA_LIB",
+      "source_name": "Lrama::Command::LRAMA_LIB",
+      "source_kind": "constant",
+      "canonical": "lrama_lib",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::constant::Lrama::Command::STDLIB_FILE_PATH",
+      "source_name": "Lrama::Command::STDLIB_FILE_PATH",
+      "source_kind": "constant",
+      "canonical": "stdlib_file_path",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#build_grammar",
+      "source_name": "Lrama::Command#build_grammar",
+      "source_kind": "method",
+      "canonical": "command_build_grammar",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#compute_status",
+      "source_name": "Lrama::Command#compute_status",
+      "source_kind": "method",
+      "canonical": "command_compute_status",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#execute_command_workflow",
+      "source_name": "Lrama::Command#execute_command_workflow",
+      "source_kind": "method",
+      "canonical": "command_execute_command_workflow",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#format_error_message",
+      "source_name": "Lrama::Command#format_error_message",
+      "source_kind": "method",
+      "canonical": "command_format_error_message",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#initialize",
+      "source_name": "Lrama::Command#initialize",
+      "source_kind": "method",
+      "canonical": "command_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#merge_stdlib",
+      "source_name": "Lrama::Command#merge_stdlib",
+      "source_kind": "method",
+      "canonical": "command_merge_stdlib",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#prepare_grammar",
+      "source_name": "Lrama::Command#prepare_grammar",
+      "source_kind": "method",
+      "canonical": "command_prepare_grammar",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#read_input",
+      "source_name": "Lrama::Command#read_input",
+      "source_kind": "method",
+      "canonical": "command_read_input",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#render_diagram",
+      "source_name": "Lrama::Command#render_diagram",
+      "source_kind": "method",
+      "canonical": "command_render_diagram",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#render_output",
+      "source_name": "Lrama::Command#render_output",
+      "source_kind": "method",
+      "canonical": "command_render_output",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#render_reports",
+      "source_name": "Lrama::Command#render_reports",
+      "source_kind": "method",
+      "canonical": "command_render_reports",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#run",
+      "source_name": "Lrama::Command#run",
+      "source_kind": "method",
+      "canonical": "command_run",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::type::Lrama::Command",
+      "source_name": "Lrama::Command",
+      "source_kind": "type",
+      "canonical": "command",
+      "target_id": "src/lrama/command.cr::type::Lrama.Command",
+      "target_name": "Lrama.Command",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "lrama",
+      "target_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/logger.rb::method::Lrama::Logger#error",
+      "source_name": "Lrama::Logger#error",
+      "source_kind": "method",
+      "canonical": "logger_error",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/logger.rb::method::Lrama::Logger#initialize",
+      "source_name": "Lrama::Logger#initialize",
+      "source_kind": "method",
+      "canonical": "logger_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/logger.rb::method::Lrama::Logger#line_break",
+      "source_name": "Lrama::Logger#line_break",
+      "source_kind": "method",
+      "canonical": "logger_line_break",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/logger.rb::method::Lrama::Logger#trace",
+      "source_name": "Lrama::Logger#trace",
+      "source_kind": "method",
+      "canonical": "logger_trace",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/logger.rb::method::Lrama::Logger#warn",
+      "source_name": "Lrama::Logger#warn",
+      "source_kind": "method",
+      "canonical": "logger_warn",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/logger.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/logger.rb::type::Lrama::Logger",
+      "source_name": "Lrama::Logger",
+      "source_kind": "type",
+      "canonical": "logger",
+      "target_id": "src/lrama/logger.cr::type::Lrama.Logger",
+      "target_name": "Lrama.Logger",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "lrama",
+      "target_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/reporter.rb::method::Lrama::Reporter#initialize",
+      "source_name": "Lrama::Reporter#initialize",
+      "source_kind": "method",
+      "canonical": "reporter_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/reporter.rb::method::Lrama::Reporter#report",
+      "source_name": "Lrama::Reporter#report",
+      "source_kind": "method",
+      "canonical": "reporter_report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/reporter.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/reporter.rb::type::Lrama::Reporter",
+      "source_name": "Lrama::Reporter",
+      "source_kind": "type",
+      "canonical": "reporter",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/reporter/conflicts.rb::method::Lrama::Reporter::Conflicts#report",
+      "source_name": "Lrama::Reporter::Conflicts#report",
+      "source_kind": "method",
+      "canonical": "conflicts_report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/conflicts.rb::method::Lrama::Reporter::Conflicts#report_conflicts",
+      "source_name": "Lrama::Reporter::Conflicts#report_conflicts",
+      "source_kind": "method",
+      "canonical": "conflicts_report_conflicts",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/conflicts.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/conflicts.rb::type::Lrama::Reporter",
+      "source_name": "Lrama::Reporter",
+      "source_kind": "type",
+      "canonical": "reporter",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/conflicts.rb::type::Lrama::Reporter::Conflicts",
+      "source_name": "Lrama::Reporter::Conflicts",
+      "source_kind": "type",
+      "canonical": "conflicts",
+      "target_id": "src/lrama/reporter/conflicts.cr::type::Lrama.Reporter.Conflicts",
+      "target_name": "Lrama.Reporter.Conflicts",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "reporter",
+      "target_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/grammar.rb::method::Lrama::Reporter::Grammar#initialize",
+      "source_name": "Lrama::Reporter::Grammar#initialize",
+      "source_kind": "method",
+      "canonical": "grammar_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/grammar.rb::method::Lrama::Reporter::Grammar#report",
+      "source_name": "Lrama::Reporter::Grammar#report",
+      "source_kind": "method",
+      "canonical": "grammar_report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/grammar.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/grammar.rb::type::Lrama::Reporter",
+      "source_name": "Lrama::Reporter",
+      "source_kind": "type",
+      "canonical": "reporter",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/grammar.rb::type::Lrama::Reporter::Grammar",
+      "source_name": "Lrama::Reporter::Grammar",
+      "source_kind": "type",
+      "canonical": "grammar",
+      "target_id": "src/lrama/reporter/grammar.cr::type::Lrama.Reporter.Grammar",
+      "target_name": "Lrama.Reporter.Grammar",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "reporter",
+      "target_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#build_incoming_transitions",
+      "source_name": "Lrama::Reporter::Ielr#build_incoming_transitions",
+      "source_kind": "method",
+      "canonical": "ielr_build_incoming_transitions",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#format_action",
+      "source_name": "Lrama::Reporter::Ielr#format_action",
+      "source_kind": "method",
+      "canonical": "ielr_format_action",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#format_dominant_contribution",
+      "source_name": "Lrama::Reporter::Ielr#format_dominant_contribution",
+      "source_kind": "method",
+      "canonical": "ielr_format_dominant_contribution",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#initialize",
+      "source_name": "Lrama::Reporter::Ielr#initialize",
+      "source_kind": "method",
+      "canonical": "ielr_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#isocore_label",
+      "source_name": "Lrama::Reporter::Ielr#isocore_label",
+      "source_kind": "method",
+      "canonical": "ielr_isocore_label",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#lalr_isocores_with_splits",
+      "source_name": "Lrama::Reporter::Ielr#lalr_isocores_with_splits",
+      "source_kind": "method",
+      "canonical": "ielr_lalr_isocores_with_splits",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#report",
+      "source_name": "Lrama::Reporter::Ielr#report",
+      "source_kind": "method",
+      "canonical": "ielr_report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#report_dominant_contributions",
+      "source_name": "Lrama::Reporter::Ielr#report_dominant_contributions",
+      "source_kind": "method",
+      "canonical": "ielr_report_dominant_contributions",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#report_incoming_transitions",
+      "source_name": "Lrama::Reporter::Ielr#report_incoming_transitions",
+      "source_kind": "method",
+      "canonical": "ielr_report_incoming_transitions",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#report_isocore_set",
+      "source_name": "Lrama::Reporter::Ielr#report_isocore_set",
+      "source_kind": "method",
+      "canonical": "ielr_report_isocore_set",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#report_item_lookahead_differences",
+      "source_name": "Lrama::Reporter::Ielr#report_item_lookahead_differences",
+      "source_kind": "method",
+      "canonical": "ielr_report_item_lookahead_differences",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::type::Lrama::Reporter",
+      "source_name": "Lrama::Reporter",
+      "source_kind": "type",
+      "canonical": "reporter",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/ielr.rb::type::Lrama::Reporter::Ielr",
+      "source_name": "Lrama::Reporter::Ielr",
+      "source_kind": "type",
+      "canonical": "ielr",
+      "target_id": "src/lrama/reporter/ielr.cr::type::Lrama.Reporter.Ielr",
+      "target_name": "Lrama.Reporter.Ielr",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "reporter",
+      "target_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/precedences.rb::method::Lrama::Reporter::Precedences#report",
+      "source_name": "Lrama::Reporter::Precedences#report",
+      "source_kind": "method",
+      "canonical": "precedences_report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/precedences.rb::method::Lrama::Reporter::Precedences#report_precedences",
+      "source_name": "Lrama::Reporter::Precedences#report_precedences",
+      "source_kind": "method",
+      "canonical": "precedences_report_precedences",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/precedences.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/precedences.rb::type::Lrama::Reporter",
+      "source_name": "Lrama::Reporter",
+      "source_kind": "type",
+      "canonical": "reporter",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/precedences.rb::type::Lrama::Reporter::Precedences",
+      "source_name": "Lrama::Reporter::Precedences",
+      "source_kind": "type",
+      "canonical": "precedences",
+      "target_id": "src/lrama/reporter/precedences.cr::type::Lrama.Reporter.Precedences",
+      "target_name": "Lrama.Reporter.Precedences",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "reporter",
+      "target_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/call_stack.rb::method::Lrama::Reporter::Profile::CallStack.report",
+      "source_name": "Lrama::Reporter::Profile::CallStack.report",
+      "source_kind": "method",
+      "canonical": "report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/call_stack.rb::method::Lrama::Reporter::Profile::CallStack.require_stackprof",
+      "source_name": "Lrama::Reporter::Profile::CallStack.require_stackprof",
+      "source_kind": "method",
+      "canonical": "require_stackprof",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/call_stack.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/call_stack.rb::namespace::Lrama::Reporter::Profile",
+      "source_name": "Lrama::Reporter::Profile",
+      "source_kind": "namespace",
+      "canonical": "profile",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/call_stack.rb::namespace::Lrama::Reporter::Profile::CallStack",
+      "source_name": "Lrama::Reporter::Profile::CallStack",
+      "source_kind": "namespace",
+      "canonical": "call_stack",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/call_stack.rb::type::Lrama::Reporter",
+      "source_name": "Lrama::Reporter",
+      "source_kind": "type",
+      "canonical": "reporter",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/memory.rb::method::Lrama::Reporter::Profile::Memory.report",
+      "source_name": "Lrama::Reporter::Profile::Memory.report",
+      "source_kind": "method",
+      "canonical": "report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/memory.rb::method::Lrama::Reporter::Profile::Memory.require_memory_profiler",
+      "source_name": "Lrama::Reporter::Profile::Memory.require_memory_profiler",
+      "source_kind": "method",
+      "canonical": "require_memory_profiler",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/memory.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/memory.rb::namespace::Lrama::Reporter::Profile",
+      "source_name": "Lrama::Reporter::Profile",
+      "source_kind": "namespace",
+      "canonical": "profile",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/memory.rb::namespace::Lrama::Reporter::Profile::Memory",
+      "source_name": "Lrama::Reporter::Profile::Memory",
+      "source_kind": "namespace",
+      "canonical": "memory",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/profile/memory.rb::type::Lrama::Reporter",
+      "source_name": "Lrama::Reporter",
+      "source_kind": "type",
+      "canonical": "reporter",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "profile"
+    },
+    {
+      "source_id": "lib/lrama/reporter/rules.rb::method::Lrama::Reporter::Rules#initialize",
+      "source_name": "Lrama::Reporter::Rules#initialize",
+      "source_kind": "method",
+      "canonical": "rules_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/rules.rb::method::Lrama::Reporter::Rules#report",
+      "source_name": "Lrama::Reporter::Rules#report",
+      "source_kind": "method",
+      "canonical": "rules_report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/rules.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/rules.rb::type::Lrama::Reporter",
+      "source_name": "Lrama::Reporter",
+      "source_kind": "type",
+      "canonical": "reporter",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/rules.rb::type::Lrama::Reporter::Rules",
+      "source_name": "Lrama::Reporter::Rules",
+      "source_kind": "type",
+      "canonical": "rules",
+      "target_id": "src/lrama/reporter/rules.cr::type::Lrama.Reporter.Rules",
+      "target_name": "Lrama.Reporter.Rules",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "reporter",
+      "target_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#initialize",
+      "source_name": "Lrama::Reporter::States#initialize",
+      "source_kind": "method",
+      "canonical": "states_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report",
+      "source_name": "Lrama::Reporter::States#report",
+      "source_kind": "method",
+      "canonical": "states_report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_conflict_resolutions",
+      "source_name": "Lrama::Reporter::States#report_conflict_resolutions",
+      "source_kind": "method",
+      "canonical": "states_report_conflict_resolutions",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_conflicts",
+      "source_name": "Lrama::Reporter::States#report_conflicts",
+      "source_kind": "method",
+      "canonical": "states_report_conflicts",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_counterexamples",
+      "source_name": "Lrama::Reporter::States#report_counterexamples",
+      "source_kind": "method",
+      "canonical": "states_report_counterexamples",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_direct_read_sets",
+      "source_name": "Lrama::Reporter::States#report_direct_read_sets",
+      "source_kind": "method",
+      "canonical": "states_report_direct_read_sets",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_follow_sets",
+      "source_name": "Lrama::Reporter::States#report_follow_sets",
+      "source_kind": "method",
+      "canonical": "states_report_follow_sets",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_includes_relation",
+      "source_name": "Lrama::Reporter::States#report_includes_relation",
+      "source_kind": "method",
+      "canonical": "states_report_includes_relation",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_items",
+      "source_name": "Lrama::Reporter::States#report_items",
+      "source_kind": "method",
+      "canonical": "states_report_items",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_look_ahead_sets",
+      "source_name": "Lrama::Reporter::States#report_look_ahead_sets",
+      "source_kind": "method",
+      "canonical": "states_report_look_ahead_sets",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_lookback_relation",
+      "source_name": "Lrama::Reporter::States#report_lookback_relation",
+      "source_kind": "method",
+      "canonical": "states_report_lookback_relation",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_nonassoc_errors",
+      "source_name": "Lrama::Reporter::States#report_nonassoc_errors",
+      "source_kind": "method",
+      "canonical": "states_report_nonassoc_errors",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_nterm_transitions",
+      "source_name": "Lrama::Reporter::States#report_nterm_transitions",
+      "source_kind": "method",
+      "canonical": "states_report_nterm_transitions",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_read_sets",
+      "source_name": "Lrama::Reporter::States#report_read_sets",
+      "source_kind": "method",
+      "canonical": "states_report_read_sets",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_reads_relation",
+      "source_name": "Lrama::Reporter::States#report_reads_relation",
+      "source_kind": "method",
+      "canonical": "states_report_reads_relation",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_reduces",
+      "source_name": "Lrama::Reporter::States#report_reduces",
+      "source_kind": "method",
+      "canonical": "states_report_reduces",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_shifts",
+      "source_name": "Lrama::Reporter::States#report_shifts",
+      "source_kind": "method",
+      "canonical": "states_report_shifts",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_split_states",
+      "source_name": "Lrama::Reporter::States#report_split_states",
+      "source_kind": "method",
+      "canonical": "states_report_split_states",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_state_header",
+      "source_name": "Lrama::Reporter::States#report_state_header",
+      "source_kind": "method",
+      "canonical": "states_report_state_header",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::method::Lrama::Reporter::States#report_verbose_info",
+      "source_name": "Lrama::Reporter::States#report_verbose_info",
+      "source_kind": "method",
+      "canonical": "states_report_verbose_info",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::type::Lrama::Reporter",
+      "source_name": "Lrama::Reporter",
+      "source_kind": "type",
+      "canonical": "reporter",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/states.rb::type::Lrama::Reporter::States",
+      "source_name": "Lrama::Reporter::States",
+      "source_kind": "type",
+      "canonical": "states",
+      "target_id": "src/lrama/reporter/states.cr::type::Lrama.Reporter.States",
+      "target_name": "Lrama.Reporter.States",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "reporter",
+      "target_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/terms.rb::method::Lrama::Reporter::Terms#initialize",
+      "source_name": "Lrama::Reporter::Terms#initialize",
+      "source_kind": "method",
+      "canonical": "terms_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/terms.rb::method::Lrama::Reporter::Terms#report",
+      "source_name": "Lrama::Reporter::Terms#report",
+      "source_kind": "method",
+      "canonical": "terms_report",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/terms.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/terms.rb::type::Lrama::Reporter",
+      "source_name": "Lrama::Reporter",
+      "source_kind": "type",
+      "canonical": "reporter",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/reporter/terms.rb::type::Lrama::Reporter::Terms",
+      "source_name": "Lrama::Reporter::Terms",
+      "source_kind": "type",
+      "canonical": "terms",
+      "target_id": "src/lrama/reporter/terms.cr::type::Lrama.Reporter.Terms",
+      "target_name": "Lrama.Reporter.Terms",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "reporter",
+      "target_owner": "reporter"
+    },
+    {
+      "source_id": "lib/lrama/tracer.rb::method::Lrama::Tracer#enable_duration",
+      "source_name": "Lrama::Tracer#enable_duration",
+      "source_kind": "method",
+      "canonical": "tracer_enable_duration",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/tracer.rb::method::Lrama::Tracer#initialize",
+      "source_name": "Lrama::Tracer#initialize",
+      "source_kind": "method",
+      "canonical": "tracer_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/tracer.rb::method::Lrama::Tracer#trace",
+      "source_name": "Lrama::Tracer#trace",
+      "source_kind": "method",
+      "canonical": "tracer_trace",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/tracer.rb::method::Lrama::Tracer#trace_closure",
+      "source_name": "Lrama::Tracer#trace_closure",
+      "source_kind": "method",
+      "canonical": "tracer_trace_closure",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/tracer.rb::method::Lrama::Tracer#trace_state",
+      "source_name": "Lrama::Tracer#trace_state",
+      "source_kind": "method",
+      "canonical": "tracer_trace_state",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/tracer.rb::method::Lrama::Tracer#trace_state_list_append",
+      "source_name": "Lrama::Tracer#trace_state_list_append",
+      "source_kind": "method",
+      "canonical": "tracer_trace_state_list_append",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/tracer.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/tracer.rb::type::Lrama::Tracer",
+      "source_name": "Lrama::Tracer",
+      "source_kind": "type",
+      "canonical": "tracer",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/tracer/actions.rb::method::Lrama::Tracer::Actions#initialize",
+      "source_name": "Lrama::Tracer::Actions#initialize",
+      "source_kind": "method",
+      "canonical": "actions_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/actions.rb::method::Lrama::Tracer::Actions#trace",
+      "source_name": "Lrama::Tracer::Actions#trace",
+      "source_kind": "method",
+      "canonical": "actions_trace",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/actions.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/actions.rb::type::Lrama::Tracer",
+      "source_name": "Lrama::Tracer",
+      "source_kind": "type",
+      "canonical": "tracer",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/actions.rb::type::Lrama::Tracer::Actions",
+      "source_name": "Lrama::Tracer::Actions",
+      "source_kind": "type",
+      "canonical": "actions",
+      "target_id": "src/lrama/tracer/actions.cr::type::Lrama.Tracer.Actions",
+      "target_name": "Lrama.Tracer.Actions",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "tracer",
+      "target_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/closure.rb::method::Lrama::Tracer::Closure#initialize",
+      "source_name": "Lrama::Tracer::Closure#initialize",
+      "source_kind": "method",
+      "canonical": "closure_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/closure.rb::method::Lrama::Tracer::Closure#trace",
+      "source_name": "Lrama::Tracer::Closure#trace",
+      "source_kind": "method",
+      "canonical": "closure_trace",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/closure.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/closure.rb::type::Lrama::Tracer",
+      "source_name": "Lrama::Tracer",
+      "source_kind": "type",
+      "canonical": "tracer",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/closure.rb::type::Lrama::Tracer::Closure",
+      "source_name": "Lrama::Tracer::Closure",
+      "source_kind": "type",
+      "canonical": "closure",
+      "target_id": "src/lrama/tracer/closure.cr::type::Lrama.Tracer.Closure",
+      "target_name": "Lrama.Tracer.Closure",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "tracer",
+      "target_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/duration.rb::method::Lrama::Tracer::Duration#report_duration",
+      "source_name": "Lrama::Tracer::Duration#report_duration",
+      "source_kind": "method",
+      "canonical": "duration_report_duration",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/duration.rb::method::Lrama::Tracer::Duration.enable",
+      "source_name": "Lrama::Tracer::Duration.enable",
+      "source_kind": "method",
+      "canonical": "enable",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/duration.rb::method::Lrama::Tracer::Duration.enabled?",
+      "source_name": "Lrama::Tracer::Duration.enabled?",
+      "source_kind": "method",
+      "canonical": "enabled",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/duration.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/duration.rb::namespace::Lrama::Tracer::Duration",
+      "source_name": "Lrama::Tracer::Duration",
+      "source_kind": "namespace",
+      "canonical": "duration",
+      "target_id": "src/lrama/tracer/duration.cr::namespace::Lrama.Tracer.Duration",
+      "target_name": "Lrama.Tracer.Duration",
+      "target_kind": "namespace",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "tracer",
+      "target_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/duration.rb::type::Lrama::Tracer",
+      "source_name": "Lrama::Tracer",
+      "source_kind": "type",
+      "canonical": "tracer",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/only_explicit_rules.rb::method::Lrama::Tracer::OnlyExplicitRules#initialize",
+      "source_name": "Lrama::Tracer::OnlyExplicitRules#initialize",
+      "source_kind": "method",
+      "canonical": "only_explicit_rules_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/only_explicit_rules.rb::method::Lrama::Tracer::OnlyExplicitRules#trace",
+      "source_name": "Lrama::Tracer::OnlyExplicitRules#trace",
+      "source_kind": "method",
+      "canonical": "only_explicit_rules_trace",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/only_explicit_rules.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/only_explicit_rules.rb::type::Lrama::Tracer",
+      "source_name": "Lrama::Tracer",
+      "source_kind": "type",
+      "canonical": "tracer",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/only_explicit_rules.rb::type::Lrama::Tracer::OnlyExplicitRules",
+      "source_name": "Lrama::Tracer::OnlyExplicitRules",
+      "source_kind": "type",
+      "canonical": "only_explicit_rules",
+      "target_id": "src/lrama/tracer/only_explicit_rules.cr::type::Lrama.Tracer.OnlyExplicitRules",
+      "target_name": "Lrama.Tracer.OnlyExplicitRules",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "tracer",
+      "target_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/rules.rb::method::Lrama::Tracer::Rules#initialize",
+      "source_name": "Lrama::Tracer::Rules#initialize",
+      "source_kind": "method",
+      "canonical": "rules_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/rules.rb::method::Lrama::Tracer::Rules#trace",
+      "source_name": "Lrama::Tracer::Rules#trace",
+      "source_kind": "method",
+      "canonical": "rules_trace",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/rules.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/rules.rb::type::Lrama::Tracer",
+      "source_name": "Lrama::Tracer",
+      "source_kind": "type",
+      "canonical": "tracer",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/rules.rb::type::Lrama::Tracer::Rules",
+      "source_name": "Lrama::Tracer::Rules",
+      "source_kind": "type",
+      "canonical": "rules",
+      "target_id": "src/lrama/tracer/rules.cr::type::Lrama.Tracer.Rules",
+      "target_name": "Lrama.Tracer.Rules",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "tracer",
+      "target_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/state.rb::method::Lrama::Tracer::State#initialize",
+      "source_name": "Lrama::Tracer::State#initialize",
+      "source_kind": "method",
+      "canonical": "state_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/state.rb::method::Lrama::Tracer::State#trace",
+      "source_name": "Lrama::Tracer::State#trace",
+      "source_kind": "method",
+      "canonical": "state_trace",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/state.rb::method::Lrama::Tracer::State#trace_list_append",
+      "source_name": "Lrama::Tracer::State#trace_list_append",
+      "source_kind": "method",
+      "canonical": "state_trace_list_append",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/state.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/state.rb::type::Lrama::Tracer",
+      "source_name": "Lrama::Tracer",
+      "source_kind": "type",
+      "canonical": "tracer",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "tracer"
+    },
+    {
+      "source_id": "lib/lrama/tracer/state.rb::type::Lrama::Tracer::State",
+      "source_name": "Lrama::Tracer::State",
+      "source_kind": "type",
+      "canonical": "state",
+      "target_id": "src/lrama/tracer/state.cr::type::Lrama.Tracer.State",
+      "target_name": "Lrama.Tracer.State",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "tracer",
+      "target_owner": "tracer"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/cli.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/cli.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/cli.cr::type::Lrama.CLI",
+      "name": "CLI",
+      "kind": "type",
+      "file": "src/lrama/cli.cr",
+      "qualified_name": "Lrama.CLI",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/cli.cr::method::Lrama.CLI.run",
+      "name": "run",
+      "kind": "method",
+      "file": "src/lrama/cli.cr",
+      "qualified_name": "Lrama.CLI.run",
+      "signature": "(args, io, err)"
+    },
+    {
+      "id": "src/lrama/command.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/command.cr::type::Lrama.Command",
+      "name": "Command",
+      "kind": "type",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/command.cr::constant::Lrama.Command.LRAMA_LIB",
+      "name": "LRAMA_LIB",
+      "kind": "constant",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.LRAMA_LIB",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/command.cr::constant::Lrama.Command.STDLIB_FILE_PATH",
+      "name": "STDLIB_FILE_PATH",
+      "kind": "constant",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.STDLIB_FILE_PATH",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.initialize#decl:v1:4bb98f2ba5076b584ffc0a0a3d9692779f58830626ae91cfaf4fd662c4fbc6eb",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.initialize",
+      "signature": "(Array(String) argv, IO @stdout, IO @stderr)"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.initialize#decl:v1:c5e6cfcf0ca22902e9ecf8d01780133efdc3c6481c8b83be946c7430c820f50d",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.initialize",
+      "signature": "(Options options, IO @stdout, IO @stderr)"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.run",
+      "name": "run",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.run",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.execute_command_workflow",
+      "name": "execute_command_workflow",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.execute_command_workflow",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.read_input",
+      "name": "read_input",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.read_input",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.build_grammar",
+      "name": "build_grammar",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.build_grammar",
+      "signature": "(String text) -> Grammar"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.format_error_message",
+      "name": "format_error_message",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.format_error_message",
+      "signature": "(String message) -> String"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.merge_stdlib",
+      "name": "merge_stdlib",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.merge_stdlib",
+      "signature": "(Grammar grammar)"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.prepare_grammar",
+      "name": "prepare_grammar",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.prepare_grammar",
+      "signature": "(Grammar grammar)"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.compute_status",
+      "name": "compute_status",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.compute_status",
+      "signature": "(Grammar grammar)"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.render_reports",
+      "name": "render_reports",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.render_reports",
+      "signature": "(States states)"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.render_diagram",
+      "name": "render_diagram",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.render_diagram",
+      "signature": "(Grammar grammar)"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.render_output",
+      "name": "render_output",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.render_output",
+      "signature": "(Generator::Crystal::Tables tables, Grammar grammar)"
+    },
+    {
+      "id": "src/lrama/command.cr::method::Lrama.Command.parser_class_name",
+      "name": "parser_class_name",
+      "kind": "method",
+      "file": "src/lrama/command.cr",
+      "qualified_name": "Lrama.Command.parser_class_name",
+      "signature": "(String output_path) -> String"
+    },
+    {
+      "id": "src/lrama/logger.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/logger.cr::type::Lrama.Logger",
+      "name": "Logger",
+      "kind": "type",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/logger.cr::method::Lrama.Logger.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger.initialize",
+      "signature": "(IO @out)"
+    },
+    {
+      "id": "src/lrama/logger.cr::method::Lrama.Logger.line_break",
+      "name": "line_break",
+      "kind": "method",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger.line_break",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/logger.cr::method::Lrama.Logger.trace",
+      "name": "trace",
+      "kind": "method",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger.trace",
+      "signature": "(String message)"
+    },
+    {
+      "id": "src/lrama/logger.cr::method::Lrama.Logger.warn",
+      "name": "warn",
+      "kind": "method",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger.warn",
+      "signature": "(String message)"
+    },
+    {
+      "id": "src/lrama/logger.cr::method::Lrama.Logger.error",
+      "name": "error",
+      "kind": "method",
+      "file": "src/lrama/logger.cr",
+      "qualified_name": "Lrama.Logger.error",
+      "signature": "(String message)"
+    },
+    {
+      "id": "src/lrama/profiler.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/profiler.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/profiler.cr::type::Lrama.Profiler",
+      "name": "Profiler",
+      "kind": "type",
+      "file": "src/lrama/profiler.cr",
+      "qualified_name": "Lrama.Profiler",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/profiler.cr::method::Lrama.Profiler.run",
+      "name": "run",
+      "kind": "method",
+      "file": "src/lrama/profiler.cr",
+      "qualified_name": "Lrama.Profiler.run",
+      "signature": "(Hash(Symbol, Bool)? options, IO io)"
+    },
+    {
+      "id": "src/lrama/profiler.cr::method::Lrama.Profiler.report_call_stack",
+      "name": "report_call_stack",
+      "kind": "method",
+      "file": "src/lrama/profiler.cr",
+      "qualified_name": "Lrama.Profiler.report_call_stack",
+      "signature": "(IO io)"
+    },
+    {
+      "id": "src/lrama/profiler.cr::method::Lrama.Profiler.format_seconds",
+      "name": "format_seconds",
+      "kind": "method",
+      "file": "src/lrama/profiler.cr",
+      "qualified_name": "Lrama.Profiler.format_seconds",
+      "signature": "(Float64 seconds)"
+    },
+    {
+      "id": "src/lrama/profiler.cr::method::Lrama.Profiler.report_gc_stats",
+      "name": "report_gc_stats",
+      "kind": "method",
+      "file": "src/lrama/profiler.cr",
+      "qualified_name": "Lrama.Profiler.report_gc_stats",
+      "signature": "(IO io, GC::Stats before, GC::Stats after)"
+    },
+    {
+      "id": "src/lrama/profiler.cr::method::Lrama.Profiler.report_stat",
+      "name": "report_stat",
+      "kind": "method",
+      "file": "src/lrama/profiler.cr",
+      "qualified_name": "Lrama.Profiler.report_stat",
+      "signature": "(IO io, String name, Int64 before, Int64 after)"
+    },
+    {
+      "id": "src/lrama/reporter.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/reporter.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter.cr::type::Lrama.Reporter",
+      "name": "Reporter",
+      "kind": "type",
+      "file": "src/lrama/reporter.cr",
+      "qualified_name": "Lrama.Reporter",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter.cr::method::Lrama.Reporter.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/reporter.cr",
+      "qualified_name": "Lrama.Reporter.initialize",
+      "signature": "(Hash(Symbol, Bool) @options, named_options)"
+    },
+    {
+      "id": "src/lrama/reporter.cr::method::Lrama.Reporter.report",
+      "name": "report",
+      "kind": "method",
+      "file": "src/lrama/reporter.cr",
+      "qualified_name": "Lrama.Reporter.report",
+      "signature": "(io, states)"
+    },
+    {
+      "id": "src/lrama/reporter/conflicts.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/reporter/conflicts.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/conflicts.cr::type::Lrama.Reporter",
+      "name": "Reporter",
+      "kind": "type",
+      "file": "src/lrama/reporter/conflicts.cr",
+      "qualified_name": "Lrama.Reporter",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/conflicts.cr::type::Lrama.Reporter.Conflicts",
+      "name": "Conflicts",
+      "kind": "type",
+      "file": "src/lrama/reporter/conflicts.cr",
+      "qualified_name": "Lrama.Reporter.Conflicts",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/conflicts.cr::method::Lrama.Reporter.Conflicts.report",
+      "name": "report",
+      "kind": "method",
+      "file": "src/lrama/reporter/conflicts.cr",
+      "qualified_name": "Lrama.Reporter.Conflicts.report",
+      "signature": "(io, states)"
+    },
+    {
+      "id": "src/lrama/reporter/conflicts.cr::method::Lrama.Reporter.Conflicts.report_conflicts",
+      "name": "report_conflicts",
+      "kind": "method",
+      "file": "src/lrama/reporter/conflicts.cr",
+      "qualified_name": "Lrama.Reporter.Conflicts.report_conflicts",
+      "signature": "(io, states)"
+    },
+    {
+      "id": "src/lrama/reporter/grammar.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/reporter/grammar.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/grammar.cr::type::Lrama.Reporter",
+      "name": "Reporter",
+      "kind": "type",
+      "file": "src/lrama/reporter/grammar.cr",
+      "qualified_name": "Lrama.Reporter",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/grammar.cr::type::Lrama.Reporter.Grammar",
+      "name": "Grammar",
+      "kind": "type",
+      "file": "src/lrama/reporter/grammar.cr",
+      "qualified_name": "Lrama.Reporter.Grammar",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/grammar.cr::method::Lrama.Reporter.Grammar.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/reporter/grammar.cr",
+      "qualified_name": "Lrama.Reporter.Grammar.initialize",
+      "signature": "(Bool grammar, _options)"
+    },
+    {
+      "id": "src/lrama/reporter/grammar.cr::method::Lrama.Reporter.Grammar.report",
+      "name": "report",
+      "kind": "method",
+      "file": "src/lrama/reporter/grammar.cr",
+      "qualified_name": "Lrama.Reporter.Grammar.report",
+      "signature": "(io, states)"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::type::Lrama.Reporter",
+      "name": "Reporter",
+      "kind": "type",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::type::Lrama.Reporter.Ielr",
+      "name": "Ielr",
+      "kind": "type",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::type::Lrama.Reporter.Ielr.Transition",
+      "name": "Transition",
+      "kind": "type",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.Transition",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.initialize",
+      "signature": "(Bool ielr, _options)"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.report",
+      "name": "report",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.report",
+      "signature": "(IO io, Lrama::States states) -> Nil"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.lalr_isocores_with_splits",
+      "name": "lalr_isocores_with_splits",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.lalr_isocores_with_splits",
+      "signature": "(Lrama::States states)"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.build_incoming_transitions",
+      "name": "build_incoming_transitions",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.build_incoming_transitions",
+      "signature": "(Lrama::States states)"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.report_isocore_set",
+      "name": "report_isocore_set",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.report_isocore_set",
+      "signature": "(IO io, Lrama::State core, Hash(Int32, String) token_names) -> Nil"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.report_incoming_transitions",
+      "name": "report_incoming_transitions",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.report_incoming_transitions",
+      "signature": "(IO io, Array(Lrama::State) isocores) -> Nil"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.lookahead_numbers",
+      "name": "lookahead_numbers",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.lookahead_numbers",
+      "signature": "(Lrama::State isocore, Lrama::State::Item kernel)"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.report_item_lookahead_differences",
+      "name": "report_item_lookahead_differences",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.report_item_lookahead_differences",
+      "signature": "(IO io, Array(Lrama::State) isocores, Hash(Int32, String) token_names) -> Nil"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.report_dominant_contributions",
+      "name": "report_dominant_contributions",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.report_dominant_contributions",
+      "signature": "(IO io, Array(Lrama::State) isocores) -> Nil"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.format_dominant_contribution",
+      "name": "format_dominant_contribution",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.format_dominant_contribution",
+      "signature": "(Array(Lrama::State::InadequacyAnnotation::Action)? contribution) -> String"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.format_action",
+      "name": "format_action",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.format_action",
+      "signature": "(Lrama::State::InadequacyAnnotation::Action action) -> String"
+    },
+    {
+      "id": "src/lrama/reporter/ielr.cr::method::Lrama.Reporter.Ielr.isocore_label",
+      "name": "isocore_label",
+      "kind": "method",
+      "file": "src/lrama/reporter/ielr.cr",
+      "qualified_name": "Lrama.Reporter.Ielr.isocore_label",
+      "signature": "(Lrama::State isocore) -> String"
+    },
+    {
+      "id": "src/lrama/reporter/precedences.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/reporter/precedences.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/precedences.cr::type::Lrama.Reporter",
+      "name": "Reporter",
+      "kind": "type",
+      "file": "src/lrama/reporter/precedences.cr",
+      "qualified_name": "Lrama.Reporter",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/precedences.cr::type::Lrama.Reporter.Precedences",
+      "name": "Precedences",
+      "kind": "type",
+      "file": "src/lrama/reporter/precedences.cr",
+      "qualified_name": "Lrama.Reporter.Precedences",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/precedences.cr::method::Lrama.Reporter.Precedences.report",
+      "name": "report",
+      "kind": "method",
+      "file": "src/lrama/reporter/precedences.cr",
+      "qualified_name": "Lrama.Reporter.Precedences.report",
+      "signature": "(io, states)"
+    },
+    {
+      "id": "src/lrama/reporter/precedences.cr::method::Lrama.Reporter.Precedences.report_precedences",
+      "name": "report_precedences",
+      "kind": "method",
+      "file": "src/lrama/reporter/precedences.cr",
+      "qualified_name": "Lrama.Reporter.Precedences.report_precedences",
+      "signature": "(io, states)"
+    },
+    {
+      "id": "src/lrama/reporter/rules.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/reporter/rules.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/rules.cr::type::Lrama.Reporter",
+      "name": "Reporter",
+      "kind": "type",
+      "file": "src/lrama/reporter/rules.cr",
+      "qualified_name": "Lrama.Reporter",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/rules.cr::type::Lrama.Reporter.Rules",
+      "name": "Rules",
+      "kind": "type",
+      "file": "src/lrama/reporter/rules.cr",
+      "qualified_name": "Lrama.Reporter.Rules",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/rules.cr::method::Lrama.Reporter.Rules.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/reporter/rules.cr",
+      "qualified_name": "Lrama.Reporter.Rules.initialize",
+      "signature": "(Bool rules, _options)"
+    },
+    {
+      "id": "src/lrama/reporter/rules.cr::method::Lrama.Reporter.Rules.report",
+      "name": "report",
+      "kind": "method",
+      "file": "src/lrama/reporter/rules.cr",
+      "qualified_name": "Lrama.Reporter.Rules.report",
+      "signature": "(io, states)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::type::Lrama.Reporter",
+      "name": "Reporter",
+      "kind": "type",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::type::Lrama.Reporter.States",
+      "name": "States",
+      "kind": "type",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.initialize",
+      "signature": "(Bool @itemsets, Bool @lookaheads, Bool @solved, Bool @counterexamples, Bool @verbose, _options)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report",
+      "name": "report",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report",
+      "signature": "(io, states, Bool ielr)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_split_states",
+      "name": "report_split_states",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_split_states",
+      "signature": "(io, states)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_state_header",
+      "name": "report_state_header",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_state_header",
+      "signature": "(io, state)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_items",
+      "name": "report_items",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_items",
+      "signature": "(io, state)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_conflicts",
+      "name": "report_conflicts",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_conflicts",
+      "signature": "(io, state)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_shifts",
+      "name": "report_shifts",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_shifts",
+      "signature": "(io, state)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_nonassoc_errors",
+      "name": "report_nonassoc_errors",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_nonassoc_errors",
+      "signature": "(io, state)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_reduces",
+      "name": "report_reduces",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_reduces",
+      "signature": "(io, state)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_nterm_transitions",
+      "name": "report_nterm_transitions",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_nterm_transitions",
+      "signature": "(io, state)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_conflict_resolutions",
+      "name": "report_conflict_resolutions",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_conflict_resolutions",
+      "signature": "(io, state)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_counterexamples",
+      "name": "report_counterexamples",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_counterexamples",
+      "signature": "(io, state, cex)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_verbose_info",
+      "name": "report_verbose_info",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_verbose_info",
+      "signature": "(io, state, states)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_direct_read_sets",
+      "name": "report_direct_read_sets",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_direct_read_sets",
+      "signature": "(io, state, states)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_reads_relation",
+      "name": "report_reads_relation",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_reads_relation",
+      "signature": "(io, state, states)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_read_sets",
+      "name": "report_read_sets",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_read_sets",
+      "signature": "(io, state, states)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_includes_relation",
+      "name": "report_includes_relation",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_includes_relation",
+      "signature": "(io, state, states)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_lookback_relation",
+      "name": "report_lookback_relation",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_lookback_relation",
+      "signature": "(io, state, states)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_follow_sets",
+      "name": "report_follow_sets",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_follow_sets",
+      "signature": "(io, state, states)"
+    },
+    {
+      "id": "src/lrama/reporter/states.cr::method::Lrama.Reporter.States.report_look_ahead_sets",
+      "name": "report_look_ahead_sets",
+      "kind": "method",
+      "file": "src/lrama/reporter/states.cr",
+      "qualified_name": "Lrama.Reporter.States.report_look_ahead_sets",
+      "signature": "(io, state, states)"
+    },
+    {
+      "id": "src/lrama/reporter/terms.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/reporter/terms.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/terms.cr::type::Lrama.Reporter",
+      "name": "Reporter",
+      "kind": "type",
+      "file": "src/lrama/reporter/terms.cr",
+      "qualified_name": "Lrama.Reporter",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/terms.cr::type::Lrama.Reporter.Terms",
+      "name": "Terms",
+      "kind": "type",
+      "file": "src/lrama/reporter/terms.cr",
+      "qualified_name": "Lrama.Reporter.Terms",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/reporter/terms.cr::method::Lrama.Reporter.Terms.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/reporter/terms.cr",
+      "qualified_name": "Lrama.Reporter.Terms.initialize",
+      "signature": "(Bool terms, _options)"
+    },
+    {
+      "id": "src/lrama/reporter/terms.cr::method::Lrama.Reporter.Terms.report",
+      "name": "report",
+      "kind": "method",
+      "file": "src/lrama/reporter/terms.cr",
+      "qualified_name": "Lrama.Reporter.Terms.report",
+      "signature": "(io, states)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer.cr::type::Lrama.Tracer",
+      "name": "Tracer",
+      "kind": "type",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.initialize",
+      "signature": "(IO? @io, Hash(Symbol, Bool) @options, named_options)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace",
+      "name": "trace",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace",
+      "signature": "(Grammar grammar)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace_closure",
+      "name": "trace_closure",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace_closure",
+      "signature": "(Lrama::State state)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace_state",
+      "name": "trace_state",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace_state",
+      "signature": "(Lrama::State state)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.trace_state_list_append",
+      "name": "trace_state_list_append",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.trace_state_list_append",
+      "signature": "(Int32 state_count, Lrama::State state)"
+    },
+    {
+      "id": "src/lrama/tracer.cr::method::Lrama.Tracer.enable_duration",
+      "name": "enable_duration",
+      "kind": "method",
+      "file": "src/lrama/tracer.cr",
+      "qualified_name": "Lrama.Tracer.enable_duration",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/tracer/actions.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/tracer/actions.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/actions.cr::type::Lrama.Tracer",
+      "name": "Tracer",
+      "kind": "type",
+      "file": "src/lrama/tracer/actions.cr",
+      "qualified_name": "Lrama.Tracer",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/actions.cr::type::Lrama.Tracer.Actions",
+      "name": "Actions",
+      "kind": "type",
+      "file": "src/lrama/tracer/actions.cr",
+      "qualified_name": "Lrama.Tracer.Actions",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/actions.cr::method::Lrama.Tracer.Actions.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/tracer/actions.cr",
+      "qualified_name": "Lrama.Tracer.Actions.initialize",
+      "signature": "(IO @io, Bool actions, _options)"
+    },
+    {
+      "id": "src/lrama/tracer/actions.cr::method::Lrama.Tracer.Actions.trace",
+      "name": "trace",
+      "kind": "method",
+      "file": "src/lrama/tracer/actions.cr",
+      "qualified_name": "Lrama.Tracer.Actions.trace",
+      "signature": "(Grammar grammar)"
+    },
+    {
+      "id": "src/lrama/tracer/closure.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/tracer/closure.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/closure.cr::type::Lrama.Tracer",
+      "name": "Tracer",
+      "kind": "type",
+      "file": "src/lrama/tracer/closure.cr",
+      "qualified_name": "Lrama.Tracer",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/closure.cr::type::Lrama.Tracer.Closure",
+      "name": "Closure",
+      "kind": "type",
+      "file": "src/lrama/tracer/closure.cr",
+      "qualified_name": "Lrama.Tracer.Closure",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/closure.cr::method::Lrama.Tracer.Closure.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/tracer/closure.cr",
+      "qualified_name": "Lrama.Tracer.Closure.initialize",
+      "signature": "(IO @io, Bool automaton, Bool closure, _options)"
+    },
+    {
+      "id": "src/lrama/tracer/closure.cr::method::Lrama.Tracer.Closure.trace",
+      "name": "trace",
+      "kind": "method",
+      "file": "src/lrama/tracer/closure.cr",
+      "qualified_name": "Lrama.Tracer.Closure.trace",
+      "signature": "(Lrama::State state)"
+    },
+    {
+      "id": "src/lrama/tracer/duration.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/tracer/duration.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/duration.cr::type::Lrama.Tracer",
+      "name": "Tracer",
+      "kind": "type",
+      "file": "src/lrama/tracer/duration.cr",
+      "qualified_name": "Lrama.Tracer",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/duration.cr::namespace::Lrama.Tracer.Duration",
+      "name": "Duration",
+      "kind": "namespace",
+      "file": "src/lrama/tracer/duration.cr",
+      "qualified_name": "Lrama.Tracer.Duration",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/duration.cr::method::Lrama.Tracer.Duration.enable",
+      "name": "enable",
+      "kind": "method",
+      "file": "src/lrama/tracer/duration.cr",
+      "qualified_name": "Lrama.Tracer.Duration.enable",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/tracer/duration.cr::method::Lrama.Tracer.Duration.enabled?",
+      "name": "enabled?",
+      "kind": "method",
+      "file": "src/lrama/tracer/duration.cr",
+      "qualified_name": "Lrama.Tracer.Duration.enabled?",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/tracer/duration.cr::method::Lrama.Tracer.Duration.report_duration",
+      "name": "report_duration",
+      "kind": "method",
+      "file": "src/lrama/tracer/duration.cr",
+      "qualified_name": "Lrama.Tracer.Duration.report_duration",
+      "signature": "(message)"
+    },
+    {
+      "id": "src/lrama/tracer/only_explicit_rules.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/tracer/only_explicit_rules.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/only_explicit_rules.cr::type::Lrama.Tracer",
+      "name": "Tracer",
+      "kind": "type",
+      "file": "src/lrama/tracer/only_explicit_rules.cr",
+      "qualified_name": "Lrama.Tracer",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/only_explicit_rules.cr::type::Lrama.Tracer.OnlyExplicitRules",
+      "name": "OnlyExplicitRules",
+      "kind": "type",
+      "file": "src/lrama/tracer/only_explicit_rules.cr",
+      "qualified_name": "Lrama.Tracer.OnlyExplicitRules",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/only_explicit_rules.cr::method::Lrama.Tracer.OnlyExplicitRules.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/tracer/only_explicit_rules.cr",
+      "qualified_name": "Lrama.Tracer.OnlyExplicitRules.initialize",
+      "signature": "(IO @io, Bool only_explicit, _options)"
+    },
+    {
+      "id": "src/lrama/tracer/only_explicit_rules.cr::method::Lrama.Tracer.OnlyExplicitRules.trace",
+      "name": "trace",
+      "kind": "method",
+      "file": "src/lrama/tracer/only_explicit_rules.cr",
+      "qualified_name": "Lrama.Tracer.OnlyExplicitRules.trace",
+      "signature": "(Grammar grammar)"
+    },
+    {
+      "id": "src/lrama/tracer/rules.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/tracer/rules.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/rules.cr::type::Lrama.Tracer",
+      "name": "Tracer",
+      "kind": "type",
+      "file": "src/lrama/tracer/rules.cr",
+      "qualified_name": "Lrama.Tracer",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/rules.cr::type::Lrama.Tracer.Rules",
+      "name": "Rules",
+      "kind": "type",
+      "file": "src/lrama/tracer/rules.cr",
+      "qualified_name": "Lrama.Tracer.Rules",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/rules.cr::method::Lrama.Tracer.Rules.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/tracer/rules.cr",
+      "qualified_name": "Lrama.Tracer.Rules.initialize",
+      "signature": "(IO @io, Bool rules, Bool only_explicit, _options)"
+    },
+    {
+      "id": "src/lrama/tracer/rules.cr::method::Lrama.Tracer.Rules.trace",
+      "name": "trace",
+      "kind": "method",
+      "file": "src/lrama/tracer/rules.cr",
+      "qualified_name": "Lrama.Tracer.Rules.trace",
+      "signature": "(Grammar grammar)"
+    },
+    {
+      "id": "src/lrama/tracer/state.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/tracer/state.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/state.cr::type::Lrama.Tracer",
+      "name": "Tracer",
+      "kind": "type",
+      "file": "src/lrama/tracer/state.cr",
+      "qualified_name": "Lrama.Tracer",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/state.cr::type::Lrama.Tracer.State",
+      "name": "State",
+      "kind": "type",
+      "file": "src/lrama/tracer/state.cr",
+      "qualified_name": "Lrama.Tracer.State",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/tracer/state.cr::method::Lrama.Tracer.State.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/tracer/state.cr",
+      "qualified_name": "Lrama.Tracer.State.initialize",
+      "signature": "(IO @io, Bool automaton, Bool closure, _options)"
+    },
+    {
+      "id": "src/lrama/tracer/state.cr::method::Lrama.Tracer.State.trace",
+      "name": "trace",
+      "kind": "method",
+      "file": "src/lrama/tracer/state.cr",
+      "qualified_name": "Lrama.Tracer.State.trace",
+      "signature": "(Lrama::State state)"
+    },
+    {
+      "id": "src/lrama/tracer/state.cr::method::Lrama.Tracer.State.trace_list_append",
+      "name": "trace_list_append",
+      "kind": "method",
+      "file": "src/lrama/tracer/state.cr",
+      "qualified_name": "Lrama.Tracer.State.trace_list_append",
+      "signature": "(Int32 state_count, Lrama::State state)"
+    }
+  ],
+  "manual_review": "CLI report API scope: Command/Logger/Reporter/Profile/Tracer methods plus type/constant rows audited; profile-gem modules are intentional divergences, partial rows retain explicit C/Crystal/header/error/Hash-adapter boundaries. Runtime verification is in verify*.json/check*.json/complete*.json."
+}

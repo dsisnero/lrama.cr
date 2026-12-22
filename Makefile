@@ -120,12 +120,15 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
-.PHONY: spec-counterexample-contracts spec-sparse-rules spec-semantic-values spec-rule-code-projections spec-token-reference-metadata spec-declaration-syntax spec-integer-tokens spec-empty-tokens spec-synthetic-tags spec-type-registry spec-rule-builders spec-normalized-rules spec-feature-flags spec-parameterized-registry spec-parameterized-contracts spec-auxiliary-code spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams spec-cli-lifecycle porting-readiness porting-adoption porting-worklist inventory-legacy
+.PHONY: spec-counterexample-contracts spec-sparse-rules spec-semantic-values spec-rule-code-projections spec-token-reference-metadata spec-declaration-syntax spec-integer-tokens spec-empty-tokens spec-synthetic-tags spec-type-registry spec-rule-builders spec-normalized-rules spec-feature-flags spec-parameterized-registry spec-parameterized-contracts spec-auxiliary-code spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams spec-cli-lifecycle spec-cli-report porting-readiness porting-adoption porting-worklist inventory-legacy
 spec-counterexample-contracts:
 	bash spec/integration/counterexample_contracts.sh
 
 spec-cli-lifecycle:
 	bash spec/integration/cli_lifecycle.sh
+
+spec-cli-report:
+	bash spec/integration/cli_report_contracts.sh
 
 spec-sparse-rules:
 	bash spec/integration/sparse_rules.sh
@@ -487,6 +490,7 @@ help:
 	@echo "  spec-source-locations - Compare source files, partial spans and exact caret diagnostics"
 	@echo "  spec-linked-diagrams - Compare linked SVG semantics and execute diagram CLI output"
 	@echo "  spec-cli-lifecycle - Compare CLI options, input lifecycle, boundaries and execution"
+	@echo "  spec-cli-report - Compare command/logger/reporter/tracer contracts and boundaries"
 	@echo "  porting-adoption - Exercise receipts, fresh clones and rejection checks"
 	@echo "  inventory-legacy - Validate frozen regex migration inputs"
 	@echo "  porting-readiness - Replay full-scope discovery and strict migration provenance"

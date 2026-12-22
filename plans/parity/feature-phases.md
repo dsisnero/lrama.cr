@@ -312,6 +312,16 @@ rows are partial and `Grammar#ielr_defined?` has verified completion evidence.
 Next queued phases: [CLI command/reporter/tracer contracts](cli-report-api-contracts.md)
 and [full acceptance/ledger closeout](full-acceptance-closeout.md).
 
+## Phase 21 — CLI command, logger, reporter and tracer contracts (complete)
+
+Completed 2026-12-22: [command workflow, public helpers, receipts and boundaries](cli-report-api-contracts.md).
+`Lrama::Command` now mirrors the source workflow and CLI delegates to it; Logger,
+Reporter and Tracer expose source keyword APIs alongside native Hash adapters;
+five public tracer subclasses exist and verify against source. Seventy shared
+observations per frontend and five explicit boundaries pass; ten methods complete
+through Porting evidence at revision 358. Next is the queued [full acceptance and
+ledger closeout](full-acceptance-closeout.md).
+
 ## Checkpoint history
 
 Historical implementation checkpoints, retained from the live plan; current focus
