@@ -164,7 +164,6 @@ module Lrama
         find_shift_conflict_shortest_path(path2, conflict_state, shift_conflict_item)
       end
 
-      return unless path1 && path2
       Example.new(path1, path2, conflict, conflict_symbol, self)
     end
 
@@ -179,7 +178,6 @@ module Lrama
         shortest_path(conflict_state, conflict.reduce2.item, conflict_symbol)
       end
 
-      return unless path1 && path2
       Example.new(path1, path2, conflict, conflict_symbol, self)
     end
 

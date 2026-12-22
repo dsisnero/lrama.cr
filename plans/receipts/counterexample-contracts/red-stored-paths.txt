@@ -1,0 +1,17 @@
+......F
+
+Failures:
+
+  1) keeps stored item paths distinct from projected derivation paths
+     Failure/Error: expect_raises(Exception, "Counterexample path1 is missing") { example.path1_item }
+
+       Expected Exception but nothing was raised
+
+     # spec/counterexample_contracts_spec.cr:110
+
+Finished in 6.76 milliseconds
+7 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/counterexample_contracts_spec.cr:106 # keeps stored item paths distinct from projected derivation paths

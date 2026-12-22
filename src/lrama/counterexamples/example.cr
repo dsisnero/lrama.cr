@@ -1,8 +1,8 @@
 module Lrama
   class Counterexamples
     class Example
-      getter path1 : Array(StateItem)
-      getter path2 : Array(StateItem)
+      getter path1 : Array(StateItem)?
+      getter path2 : Array(StateItem)?
       getter conflict : State::ShiftReduceConflict | State::ReduceReduceConflict
       getter conflict_symbol : Grammar::Symbol
 
@@ -10,8 +10,8 @@ module Lrama
       @derivations2 : Derivation?
 
       def initialize(
-        @path1 : Array(StateItem),
-        @path2 : Array(StateItem),
+        @path1 : Array(StateItem)?,
+        @path2 : Array(StateItem)?,
         @conflict : State::ShiftReduceConflict | State::ReduceReduceConflict,
         @conflict_symbol : Grammar::Symbol,
         @counterexamples : Counterexamples,
@@ -23,19 +23,19 @@ module Lrama
       end
 
       def path1_item
-        @path1.last.item
+        (@path1 || raise "Counterexample path1 is missing").last.item
       end
 
       def path2_item
-        @path2.last.item
+        (@path2 || raise "Counterexample path2 is missing").last.item
       end
 
       def derivations1
-        @derivations1 ||= build_derivations(@path1)
+        @derivations1 ||= build_derivations(path1 || raise "Counterexample path1 is missing")
       end
 
       def derivations2
-        @derivations2 ||= build_derivations(@path2)
+        @derivations2 ||= build_derivations(path2 || raise "Counterexample path2 is missing")
       end
 
       # ameba:disable Metrics/CyclomaticComplexity

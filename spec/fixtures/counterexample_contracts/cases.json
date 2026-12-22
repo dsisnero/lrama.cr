@@ -1,0 +1,42 @@
+[
+  {
+    "name": "sr",
+    "source": "%%\nstart: start start | 'a';\n"
+  },
+  {
+    "name": "rr",
+    "source": "%%\nstart: first 'b' | second 'b';\nfirst: 'a';\nsecond: 'a';\n"
+  },
+  {
+    "name": "duplicate-terminal",
+    "source": "%%\nstart: item;\nitem: 'a' | 'a';\n"
+  },
+  {
+    "name": "duplicate-empty",
+    "source": "%%\nstart: item;\nitem: |;\n"
+  },
+  {
+    "name": "paper",
+    "source": "%token keyword_if keyword_then keyword_else arr tEQ \":=\" digit\n%%\nstmt: keyword_if expr keyword_then stmt keyword_else stmt | keyword_if expr keyword_then stmt | expr '?' stmt stmt | arr '[' expr ']' tEQ expr;\nexpr: num | expr '+' expr;\nnum: digit | num digit;\n"
+  },
+  {
+    "name": "long-name",
+    "source": "%token digit\n%%\nstmt: expr1 | long_long_long_name_expr2;\nexpr1: digit '+' digit;\nlong_long_long_name_expr2: digit '+' digit;\n"
+  },
+  {
+    "name": "start-target",
+    "source": "%token digit\n%%\nstmt: expr '+';\nexpr: digit '+' digit | digit;\n"
+  },
+  {
+    "name": "nullable",
+    "source": "%token digit\n%%\nstmt: expr;\nexpr: num | expr opt_nl '+' expr;\nnum: digit | num digit;\nopt_nl: | '\\n';\n"
+  },
+  {
+    "name": "unicode-alias",
+    "source": "%token ID \"café\"\n%%\nstart: first | second;\nfirst: ID;\nsecond: ID;\n"
+  },
+  {
+    "name": "split",
+    "source": "%{\n// Prologue\n%}\n\n%define lr.type ielr\n\n%token a\n%token b\n%token c\n\n%%\n\nS: S2\n ;\n\nS2: a A1 a\n  | a A2 b\n  | b A1 b\n  | b A2 a\n  ;\n\nA1: c\n ;\n\nA2: c\n ;\n\n%%\n"
+  }
+]

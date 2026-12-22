@@ -274,3 +274,17 @@ checked context errors when metadata is missing; they never manufacture arrays.
 Sparse literal, LHS-location and explicitly tagged/positioned action projections
 remain lazy and do not require unrelated resolved symbols. Invalid sparse queries
 retain documented Ruby NoMethodError versus Crystal checked-error boundaries.
+
+## Counterexample paths
+
+Counterexamples::Example retains missing paths as nil and preserves supplied path
+array identities, including explicit empty arrays. A failed shortest-path search
+still produces an example with its conflict metadata, matching the source.
+Path-item and uncached derivation queries require a real path: missing paths raise
+checked context errors; empty paths raise IndexError. Source invalid calls raise
+NoMethodError instead. Valid derivations are cached independently and keep their
+identity if callers later mutate the shared input path arrays; public path getters
+still reflect those mutations. Item queries use stored paths; derivation queries honor overridden public path projections.
+Run `make spec-counterexample-contracts` for complete source/native paths, search
+maps, derivation trees, reports and invalid-call boundaries, and
+`make spec-analysis-reports` for report/CLI/generated-parser acceptance.

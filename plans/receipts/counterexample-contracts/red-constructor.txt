@@ -1,0 +1,10 @@
+Showing last frame. Use --error-trace for full trace.
+
+In spec/counterexample_contracts_spec.cr:15:49
+
+ 15 | example = Lrama::Counterexamples::Example.new(nil, nil, original.conflict, original.conflict_symbol, engine)
+                                                    ^
+Error: expected argument #1 to 'Lrama::Counterexamples::Example.new' to be Array(Lrama::Counterexamples::StateItem), not Nil
+
+Overloads are:
+ - Lrama::Counterexamples::Example.new(path1 : Array(StateItem), path2 : Array(StateItem), conflict : State::ShiftReduceConflict | State::ReduceReduceConflict, conflict_symbol : Grammar::Symbol, counterexamples : Counterexamples)

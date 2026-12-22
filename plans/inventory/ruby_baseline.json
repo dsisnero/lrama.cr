@@ -1528,7 +1528,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples.rb::method::compute; original notes: Phase 3 complete text/annotation/trace matrix: 294 observations per frontend over nine LALR/IELR grammars, repeat rendering and complete table invariance. Prepared native graph domain; see plans/parity/analysis-reports.md. Explicit generic block return preserves shortest paths/exceptions through fibers; transitions match production IDs even for equal-valued rules. Cooperative native timeout is not Ruby preemptive Timeout; remaining search/public API domains are unaudited."
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples.rb::method::compute; original notes: Phase 3 complete text/annotation/trace matrix: 294 observations per frontend over nine LALR/IELR grammars, repeat rendering and complete table invariance. Prepared native graph domain; see plans/parity/analysis-reports.md. Explicit generic block return preserves shortest paths/exceptions through fibers; transitions match production IDs even for equal-valued rules. Cooperative native timeout is not Ruby preemptive Timeout; remaining search/public API domains are unaudited. Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
       "references": [
         {
@@ -1549,6 +1549,46 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/analysis_reports.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
           "scheme": "path"
         }
       ]
@@ -1644,10 +1684,56 @@
         "name": "Lrama::Counterexamples#reduce_reduce_examples"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples.rb::method::reduce_reduce_examples; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples.rb::method::reduce_reduce_examples; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples.rb::method::Lrama::Counterexamples#setup_productions",
@@ -1713,10 +1799,56 @@
         "name": "Lrama::Counterexamples#shift_reduce_example"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples.rb::method::shift_reduce_example; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples.rb::method::shift_reduce_example; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples.rb::method::Lrama::Counterexamples#shortest_path",
@@ -1795,7 +1927,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples.rb::class::Counterexamples; original notes: Phase 3 complete text/annotation/trace matrix: 294 observations per frontend over nine LALR/IELR grammars, repeat rendering and complete table invariance. Prepared native graph domain; see plans/parity/analysis-reports.md. Explicit generic block return preserves shortest paths/exceptions through fibers; transitions match production IDs even for equal-valued rules. Cooperative native timeout is not Ruby preemptive Timeout; remaining search/public API domains are unaudited."
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples.rb::class::Counterexamples; original notes: Phase 3 complete text/annotation/trace matrix: 294 observations per frontend over nine LALR/IELR grammars, repeat rendering and complete table invariance. Prepared native graph domain; see plans/parity/analysis-reports.md. Explicit generic block return preserves shortest paths/exceptions through fibers; transitions match production IDs even for equal-valued rules. Cooperative native timeout is not Ruby preemptive Timeout; remaining search/public API domains are unaudited. Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
       "references": [
         {
@@ -1816,6 +1948,46 @@
         {
           "role": "implementation",
           "locator": "scripts/audit/analysis_reports.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
           "scheme": "path"
         }
       ]
@@ -1986,10 +2158,56 @@
         "name": "Lrama::Counterexamples::Example#_derivations"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::_derivations; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::_derivations; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#derivations1",
@@ -1998,10 +2216,56 @@
         "name": "Lrama::Counterexamples::Example#derivations1"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::derivations1; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::derivations1; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#derivations2",
@@ -2010,10 +2274,56 @@
         "name": "Lrama::Counterexamples::Example#derivations2"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::derivations2; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::derivations2; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#find_derivation_for_symbol",
@@ -2022,10 +2332,56 @@
         "name": "Lrama::Counterexamples::Example#find_derivation_for_symbol"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::find_derivation_for_symbol; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::find_derivation_for_symbol; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#initialize",
@@ -2034,10 +2390,56 @@
         "name": "Lrama::Counterexamples::Example#initialize"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::Example.initialize; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::Example.initialize; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#path1_item",
@@ -2046,10 +2448,56 @@
         "name": "Lrama::Counterexamples::Example#path1_item"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::Lrama.path1_item; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::Lrama.path1_item; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#path2_item",
@@ -2058,10 +2506,56 @@
         "name": "Lrama::Counterexamples::Example#path2_item"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::path2_item; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::path2_item; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#type",
@@ -2070,10 +2564,56 @@
         "name": "Lrama::Counterexamples::Example#type"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::Counterexamples.type; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::method::Counterexamples.type; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples/example.rb::namespace::Lrama",
@@ -2106,10 +2646,56 @@
         "name": "Lrama::Counterexamples::Example"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::class::Example; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/counterexamples/example.rb::class::Example; original notes: auto-generated Counterexample path/derivation phase: Example retains optional nil, explicit empty and actual supplied path arrays by identity. Item queries read stored paths, while derivation queries use projected public readers and lazy checked cache context; independent derivation caches retain source behavior after shared path mutation. Separate shift/reduce and reduce/reduce Reds show compute previously discarded nil-search examples; both factories now retain them like source. Ninety-three complete paired records cover ten grammars under LALR/IELR: full state/conflict graphs, ordered transition/production maps, StateItem path sequences, recursive derivation trees, complete repeated reports/state stability, nine constructor cases, cache mutation and two missing-search cases. Ten complete invalid-query records retain Ruby NoMethodError versus checked/IndexError Crystal boundaries. Source private _derivations maps to native build_derivations; native Item value types, typed/dynamic domains, checked missing-map/invalid-item guards, timing/timeout and broader engine behavior remain scoped. Historical Derivation ported rows are not reclassified or newly completed. These reviewed rows stay partial; no whole-Example/Counterexamples or new ported claim. See plans/parity/counterexample-contracts.md. The stored-item versus projected-derivation distinction has its own source-backed Red/Green and complete paired payload."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/example.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/counterexamples/derivation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexample_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/counterexamples_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/counterexample_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/counterexample_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/counterexample-contracts.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/counterexamples/node.rb::method::Lrama::Counterexamples::Node#initialize",

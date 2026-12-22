@@ -1,0 +1,74 @@
+{
+  "gates": [
+    {
+      "command": "make lint test",
+      "status": "passed",
+      "evidence": "1586 examples, 0 failures",
+      "log_sha256": "465b44362a00e885ad09a0171dfea9bb7ecf91a5667afa65fc0e6a8163178b8f"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "Generated lexer contracts pass",
+      "log_sha256": "d3cf36552c79eb6cd27692a27f191db87f94db3a7d6ea8f5a47c3eba01985950"
+    },
+    {
+      "command": "focused counterexample specs",
+      "status": "passed",
+      "evidence": "9 examples, 0 failures",
+      "log_sha256": "cde19ede8fcfeaae9c7f7bb7baa6abe94add3eb51d2577b4b7a23256315cfa5a"
+    },
+    {
+      "command": "make spec-counterexample-contracts",
+      "status": "passed",
+      "evidence": "93 complete counterexample",
+      "log_sha256": "07460c318f5fc7a4490491a9438bfdc83031477e96db411cc98119172cebad62"
+    },
+    {
+      "command": "make spec-analysis-reports",
+      "status": "passed",
+      "evidence": "294 complete report/annotation/trace observations and 50 CLI workflows",
+      "log_sha256": "cbaf6f34235b652772950e32c7f5c6e16a01b0ee64d235dea6a32cca04975c7b"
+    },
+    {
+      "command": "make build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully",
+      "log_sha256": "39c56d1d0f9eed07ac4e78096cffa329db86892f04dab6b9b06ae1efcbb3812d"
+    },
+    {
+      "command": "source counterexample/Node RSpec",
+      "status": "passed",
+      "evidence": "8 examples, 0 failures",
+      "log_sha256": "f6497ebf1eb50c0b0696f739acf065b9e371936cca02586cf3c25b44c352f970"
+    },
+    {
+      "command": "audit collector Ameba; Ruby/bash syntax",
+      "status": "passed",
+      "evidence": "1 inspected, 0 failures",
+      "log_sha256": "e3e6c4f1dac76baa03b9dd5f5ad637acd775dd96dc5e50c3cb400e4a0cdfb3fe"
+    },
+    {
+      "command": "make inventory porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    },
+    {
+      "command": "make inventory (final plan/receipts)",
+      "status": "passed",
+      "evidence": "1982 rows; source pin/digest, references and export match",
+      "log_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ],
+  "revision": 221,
+  "inventory_counts": {
+    "missing": 1413,
+    "intentional_divergence": 13,
+    "partial": 323,
+    "ported": 233
+  },
+  "parity": "Thirteen reviewed decisions stay partial; eleven missing to partial. No ported transition; historical Derivation claims are not reclassified.",
+  "verification_scope": "93 full shared records plus ten complete invalid-call records per collector. CLI/generated executions are separate gates.",
+  "inventory_baseline_warning": "17 test-provider report(s) failed; unchanged source-only discovery baseline"
+}

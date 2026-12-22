@@ -1,0 +1,290 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/counterexamples.rb::method::Lrama::Counterexamples#compute",
+      "source_name": "Lrama::Counterexamples#compute",
+      "source_kind": "method",
+      "canonical": "counterexamples_compute",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples.rb::method::Lrama::Counterexamples#reduce_reduce_examples",
+      "source_name": "Lrama::Counterexamples#reduce_reduce_examples",
+      "source_kind": "method",
+      "canonical": "counterexamples_reduce_reduce_examples",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples.rb::method::Lrama::Counterexamples#shift_reduce_example",
+      "source_name": "Lrama::Counterexamples#shift_reduce_example",
+      "source_kind": "method",
+      "canonical": "counterexamples_shift_reduce_example",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples.rb::type::Lrama::Counterexamples",
+      "source_name": "Lrama::Counterexamples",
+      "source_kind": "type",
+      "canonical": "counterexamples",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#_derivations",
+      "source_name": "Lrama::Counterexamples::Example#_derivations",
+      "source_kind": "method",
+      "canonical": "example_derivations",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "counterexamples"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#derivations1",
+      "source_name": "Lrama::Counterexamples::Example#derivations1",
+      "source_kind": "method",
+      "canonical": "example_derivations1",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "counterexamples"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#derivations2",
+      "source_name": "Lrama::Counterexamples::Example#derivations2",
+      "source_kind": "method",
+      "canonical": "example_derivations2",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "counterexamples"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#find_derivation_for_symbol",
+      "source_name": "Lrama::Counterexamples::Example#find_derivation_for_symbol",
+      "source_kind": "method",
+      "canonical": "example_find_derivation_for_symbol",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "counterexamples"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#initialize",
+      "source_name": "Lrama::Counterexamples::Example#initialize",
+      "source_kind": "method",
+      "canonical": "example_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "counterexamples"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#path1_item",
+      "source_name": "Lrama::Counterexamples::Example#path1_item",
+      "source_kind": "method",
+      "canonical": "example_path1_item",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "counterexamples"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#path2_item",
+      "source_name": "Lrama::Counterexamples::Example#path2_item",
+      "source_kind": "method",
+      "canonical": "example_path2_item",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "counterexamples"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples/example.rb::method::Lrama::Counterexamples::Example#type",
+      "source_name": "Lrama::Counterexamples::Example#type",
+      "source_kind": "method",
+      "canonical": "example_type",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "counterexamples"
+    },
+    {
+      "source_id": "lib/lrama/counterexamples/example.rb::type::Lrama::Counterexamples::Example",
+      "source_name": "Lrama::Counterexamples::Example",
+      "source_kind": "type",
+      "canonical": "example",
+      "target_id": "src/lrama/counterexamples/example.cr::type::Lrama.Counterexamples.Example",
+      "target_name": "Lrama.Counterexamples.Example",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "counterexamples",
+      "target_owner": "counterexamples"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/counterexamples/derivation.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/counterexamples/derivation.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/counterexamples/derivation.cr::type::Lrama.Counterexamples",
+      "name": "Counterexamples",
+      "kind": "type",
+      "file": "src/lrama/counterexamples/derivation.cr",
+      "qualified_name": "Lrama.Counterexamples",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/counterexamples/derivation.cr::type::Lrama.Counterexamples.Derivation",
+      "name": "Derivation",
+      "kind": "type",
+      "file": "src/lrama/counterexamples/derivation.cr",
+      "qualified_name": "Lrama.Counterexamples.Derivation",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/counterexamples/derivation.cr::method::Lrama.Counterexamples.Derivation.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/derivation.cr",
+      "qualified_name": "Lrama.Counterexamples.Derivation.initialize",
+      "signature": "(State::Item @item, Derivation? @left)"
+    },
+    {
+      "id": "src/lrama/counterexamples/derivation.cr::method::Lrama.Counterexamples.Derivation.to_s",
+      "name": "to_s",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/derivation.cr",
+      "qualified_name": "Lrama.Counterexamples.Derivation.to_s",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/counterexamples/derivation.cr::method::Lrama.Counterexamples.Derivation.inspect",
+      "name": "inspect",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/derivation.cr",
+      "qualified_name": "Lrama.Counterexamples.Derivation.inspect",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/counterexamples/derivation.cr::method::Lrama.Counterexamples.Derivation.render_strings_for_report",
+      "name": "render_strings_for_report",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/derivation.cr",
+      "qualified_name": "Lrama.Counterexamples.Derivation.render_strings_for_report",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/counterexamples/derivation.cr::method::Lrama.Counterexamples.Derivation.render_for_report#decl:v1:83e29f040cfe78646943a93ec4090ff63df89319034933b60dc2504e11fc06d6",
+      "name": "render_for_report",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/derivation.cr",
+      "qualified_name": "Lrama.Counterexamples.Derivation.render_for_report",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/counterexamples/derivation.cr::method::Lrama.Counterexamples.Derivation.render_for_report#decl:v1:bcce14e9aab8acd907de31bab930ad14b9f58d6aaf20b80b109c719d4ae370b1",
+      "name": "render_for_report",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/derivation.cr",
+      "qualified_name": "Lrama.Counterexamples.Derivation.render_for_report",
+      "signature": "(Derivation derivation, Int32 offset, Array(String) strings, Int32 index)"
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::type::Lrama.Counterexamples",
+      "name": "Counterexamples",
+      "kind": "type",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama.Counterexamples",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::type::Lrama.Counterexamples.Example",
+      "name": "Example",
+      "kind": "type",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama.Counterexamples.Example",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::method::Lrama.Counterexamples.Example.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama.Counterexamples.Example.initialize",
+      "signature": "(Array(StateItem)? @path1, Array(StateItem)? @path2, State::ShiftReduceConflict | State::ReduceReduceConflict @conflict, Grammar::Symbol @conflict_symbol, Counterexamples @counterexamples)"
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::method::Lrama.Counterexamples.Example.type",
+      "name": "type",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama.Counterexamples.Example.type",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::method::Lrama.Counterexamples.Example.path1_item",
+      "name": "path1_item",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama.Counterexamples.Example.path1_item",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::method::Lrama.Counterexamples.Example.path2_item",
+      "name": "path2_item",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama.Counterexamples.Example.path2_item",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::method::Lrama.Counterexamples.Example.derivations1",
+      "name": "derivations1",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama.Counterexamples.Example.derivations1",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::method::Lrama.Counterexamples.Example.derivations2",
+      "name": "derivations2",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama.Counterexamples.Example.derivations2",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::method::Lrama.Counterexamples.Example.build_derivations",
+      "name": "build_derivations",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama.Counterexamples.Example.build_derivations",
+      "signature": "(Array(StateItem) state_items)"
+    },
+    {
+      "id": "src/lrama/counterexamples/example.cr::method::Lrama.Counterexamples.Example.find_derivation_for_symbol",
+      "name": "find_derivation_for_symbol",
+      "kind": "method",
+      "file": "src/lrama/counterexamples/example.cr",
+      "qualified_name": "Lrama.Counterexamples.Example.find_derivation_for_symbol",
+      "signature": "(StateItem state_item, Grammar::Symbol sym) -> Derivation?"
+    }
+  ],
+  "manual_review": "Optional paths, identity, stored item queries versus public derivation projections, actual missing-search examples and complete recursive tree/report payloads have reviewed source evidence. Source _derivations is implemented as native build_derivations, not a fabricated callable-name match. Ruby discovery has no typed callable proof. Native Item value types, checked/IndexError invalid calls, dynamic domains and wider search/timing guards remain scoped. All thirteen reviewed rows stay partial; no new ported claim."
+}

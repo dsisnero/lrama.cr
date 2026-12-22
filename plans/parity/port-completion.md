@@ -42,11 +42,12 @@ means unreviewed, and counts are not completion percentages.
    AST values through tokens, stacks, reductions and both lexer modes.
 6. [Sparse rule construction/query contracts](sparse-rule-contracts.md), complete:
    omitted/nil versus explicit RHS arrays, identity, guarded lowering and consumers.
-7. [Counterexample paths/derivations](counterexample-contracts.md), queued: nil path
+7. [Counterexample paths/derivations](counterexample-contracts.md), complete: nil path
    constructor/readers, identity, cached derivations and complete search/report payloads.
-8. State/report and command/options closeout: use the reviewed ledger
-   to reconcile outstanding callable surfaces with complete source graphs, reports,
-   CLI outcomes and runtime traces. Existing completed phase evidence stays intact.
+8. [CLI define/input lifecycle](cli-lifecycle-contracts.md), queued: Red bare -D nil
+   versus explicit empty, then literal values, option/argv identity, IO ownership,
+   actual CLI reports/diagnostics and generated execution. Remaining state/report
+   callable boundaries stay in full acceptance; completed evidence remains intact.
 9. Full acceptance and ledger closeout: account for residual inventory occurrences,
    qualify clean installation, update public docs and record the exact final scope.
 

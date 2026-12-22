@@ -1,0 +1,27 @@
+FF.
+
+Failures:
+
+  1) retains computed shift_reduce examples when a search returns no path
+     Failure/Error: examples.size.should eq(1)
+
+       Expected: 1
+            got: 0
+
+     # spec/counterexample_contracts_spec.cr:31
+
+  2) retains computed reduce_reduce examples when a search returns no path
+     Failure/Error: examples.size.should eq(1)
+
+       Expected: 1
+            got: 0
+
+     # spec/counterexample_contracts_spec.cr:31
+
+Finished in 7.58 milliseconds
+3 examples, 2 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/counterexample_contracts_spec.cr:28 # retains computed shift_reduce examples when a search returns no path
+crystal spec spec/counterexample_contracts_spec.cr:28 # retains computed reduce_reduce examples when a search returns no path
