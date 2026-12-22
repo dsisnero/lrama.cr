@@ -1,0 +1,18 @@
+.....F
+
+Failures:
+
+  1) shares canonical option defines with the parsed grammar and later edits
+     Failure/Error: grammar.define.same?(options.define).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/cli_lifecycle_spec.cr:42
+
+Finished in 2.5 milliseconds
+6 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/cli_lifecycle_spec.cr:38 # shares canonical option defines with the parsed grammar and later edits

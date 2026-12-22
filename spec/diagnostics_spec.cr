@@ -95,7 +95,7 @@ end
     options = Lrama::OptionParser.parse(arguments)
     options.warnings?.should eq(!flags.empty?)
     options.locations?.should be_true
-    options.define.should eq({"lr.type" => "ielr", "custom" => "value"})
+    options.define.should eq({"lr.type" => "ielr,custom=value"})
     options.y.close
   end
 end

@@ -4,15 +4,20 @@
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 
-- **Current focus:** [CLI define values and input lifecycle](parity/cli-lifecycle-contracts.md), queued:
+- **Current focus:** [CLI define values and input lifecycle](parity/cli-lifecycle-contracts.md), active:
   bare -D nil/empty distinctions, literal values, option/argv identity and IO ownership.
 - **Next up — feature-sized phases:**
-  1. [CLI define/input lifecycle](parity/cli-lifecycle-contracts.md), queued:
-     Red bare -Dfeature retaining nil, then literal comma/equals values and actual CLI execution.
+  1. [CLI define/input lifecycle](parity/cli-lifecycle-contracts.md), active:
+     Eight define/identity/input contracts are Green; next add paired options/lifecycle
+     collectors and actual CLI/generated execution per the reset handoff.
      Full acceptance and remaining state/report/API review stay in the goal roadmap.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
+- **Reset checkpoint — CLI phase still active:** default suite 1,594, lint 215 files,
+  14 focused specs and inventory pass. CLI ledger remains revision 221; full source/
+  Logos/CLI/generated qualification is pending. Read the
+  [exact reset handoff](parity/cli-lifecycle-contracts.md#reset-handoff--start-here).
 - **Status by area:**
   - Tooling: Chiasmus `601b89e` / Porting `a310f07` fix declaration coverage;
     full reviewed imports, evidence completion, fresh-clone bootstrap and rejection
@@ -73,7 +78,7 @@
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-22 UTC):** `make lint` (214 files), `make test` (1,586 examples),
+- **Last completed phase gates (2026-12-22 UTC):** `make lint` (214 files), `make test` (1,586 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, `make spec-alys` and `make porting-worklist` pass.
   Counterexample contracts compare 93 full shared records and ten exact backend

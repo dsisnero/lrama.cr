@@ -1,0 +1,35 @@
+F.FF
+
+Failures:
+
+  1) preserves a bare CLI define as a present key with nil value
+     Failure/Error: options.define["feature"].should be_nil
+
+       Expected: "" to be nil
+
+     # spec/cli_lifecycle_spec.cr:10
+
+  2) preserves commas and further equals signs inside a define value
+     Failure/Error: options.define.to_a.should eq([{"feature", "one,two=3"}])
+
+       Expected: [{"feature", "one,two=3"}]
+            got: [{"feature", "one"}, {"two", "3"}]
+
+     # spec/cli_lifecycle_spec.cr:21
+
+  3) preserves a literal comma-containing bare define key
+     Failure/Error: options.define.keys.should eq(["first,second"])
+
+       Expected: ["first,second"]
+            got: ["first", "second"]
+
+     # spec/cli_lifecycle_spec.cr:26
+
+Finished in 6.38 milliseconds
+4 examples, 3 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/cli_lifecycle_spec.cr:7 # preserves a bare CLI define as a present key with nil value
+crystal spec spec/cli_lifecycle_spec.cr:19 # preserves commas and further equals signs inside a define value
+crystal spec spec/cli_lifecycle_spec.cr:24 # preserves a literal comma-containing bare define key

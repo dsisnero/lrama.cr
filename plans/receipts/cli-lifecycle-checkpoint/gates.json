@@ -1,0 +1,27 @@
+{
+  "checkpoint_only": true,
+  "phase_status": "active; source/backend/CLI/generated integration and reviewed ledger evidence remain",
+  "gates": [
+    {
+      "command": "make lint test",
+      "status": "passed",
+      "evidence": "1594 examples, 0 failures",
+      "log_sha256": "cb653d145976371143fbcbd014385b925caa48b9d7375a9d4b07876953f7159d"
+    },
+    {
+      "command": "focused CLI/option specs",
+      "status": "passed",
+      "evidence": "14 examples, 0 failures",
+      "log_sha256": "925f537fe51b6a66d589b6013ff2266d5ebf65b72099a3b1733f5f0a8f076d7c"
+    },
+    {
+      "command": "make inventory",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows",
+      "log_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ],
+  "ledger_revision": 221,
+  "ledger_changed": false,
+  "baseline_warning": "17 source test-provider reports failed, unchanged"
+}

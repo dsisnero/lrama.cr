@@ -27,7 +27,7 @@ describe Lrama::OptionParser do
       options.debug?.should be_true
       options.locations?.should be_true
       options.define["foo"].should eq("bar")
-      options.define["baz"].should eq("")
+      options.define["baz"].should be_nil
       options.header?.should be_true
       options.header_file.should eq(File.dirname(output_path) + "/" + File.basename(output_path, ".*") + ".h")
       options.report_file.should eq(File.dirname(file.path) + "/" + File.basename(file.path, ".*") + ".output")

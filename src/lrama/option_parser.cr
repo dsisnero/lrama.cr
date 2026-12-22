@@ -71,7 +71,6 @@ module Lrama
         stdin_name = argv.shift?
         raise OptionError.new("File name for STDIN should be specified") unless stdin_name
         @options.grammar_file = stdin_name
-        @options.y = STDIN
       else
         @options.grammar_file = grammar_file
         begin
@@ -192,12 +191,8 @@ module Lrama
     end
 
     private def parse_define(value : String) : Nil
-      parse_csv(value).each do |item|
-        parts = item.split("=", 2)
-        key = parts[0]
-        val = parts[1]? || ""
-        @options.define[key] = val
-      end
+      parts = value.empty? ? [] of String : value.split("=", 2)
+      @options.define[parts[0]?] = parts[1]?
     end
 
     private def parse_csv(value : String) : Array(String)

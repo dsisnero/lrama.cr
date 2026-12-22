@@ -42,10 +42,17 @@ module Lrama
     @rule_section_items : Int32 = 0
     @bison_declaration_seen : Bool = false
 
-    def initialize(@lexer : Lexer, locations : Bool = false, define = {} of String => String?)
+    def initialize(@lexer : Lexer, locations : Bool = false, define = {} of String? => String?)
       @grammar = Grammar.new
       @grammar.locations = locations
-      @grammar.define.merge!(define)
+      @grammar.define = if define.is_a?(Hash(String?, String?))
+                          define
+                        else
+                          # Compatibility conversion for narrower Crystal Hash types.
+                          values = {} of String? => String?
+                          define.each { |key, value| values[key] = value }
+                          values
+                        end
       @declaration_location = @lexer.location
       @section = :declarations
       @pending_token = nil

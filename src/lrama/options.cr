@@ -13,7 +13,7 @@ module Lrama
     property? warnings : Bool
     property y : IO
     property? debug : Bool
-    property define : Hash(String, String)
+    property define : Hash(String?, String?)
     property? diagram : Bool
     property diagram_file : String
     property profile_opts : Hash(Symbol, Bool)?
@@ -23,7 +23,7 @@ module Lrama
     def initialize
       @skeleton = "crystal/parser.ecr"
       @locations = false
-      @define = {} of String => String
+      @define = {} of String? => String?
       @header = false
       @header_file = nil
       @report_file = nil

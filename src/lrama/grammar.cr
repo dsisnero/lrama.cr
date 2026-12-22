@@ -31,7 +31,7 @@ module Lrama
     @undef_symbol : Grammar::Symbol?
     @accept_symbol : Grammar::Symbol?
     property? required : Bool
-    property define : Hash(String, String?)
+    property define : Hash(String?, String?)
     property expect : Int32?
     property? no_stdlib : Bool
     property? locations : Bool
@@ -64,7 +64,7 @@ module Lrama
 
     def initialize
       @required = false
-      @define = {} of String => String?
+      @define = {} of String? => String?
       @expect = nil
       @no_stdlib = false
       @locations = false

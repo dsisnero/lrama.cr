@@ -1,0 +1,18 @@
+.......F
+
+Failures:
+
+  1) retains the existing input stream when a reused parser selects named STDIN
+     Failure/Error: second.y.same?(input).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/cli_lifecycle_spec.cr:74
+
+Finished in 4.99 milliseconds
+8 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/cli_lifecycle_spec.cr:63 # retains the existing input stream when a reused parser selects named STDIN

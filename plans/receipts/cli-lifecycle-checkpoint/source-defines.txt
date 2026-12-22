@@ -1,0 +1,4 @@
+["--define=feature", [["feature", nil]], [], true]
+["--define=feature=", [["feature", ""]], [], true]
+["--define=feature=one,two=3", [["feature", "one,two=3"]], [], true]
+["--define=first,second", [["first,second", nil]], [], true]
