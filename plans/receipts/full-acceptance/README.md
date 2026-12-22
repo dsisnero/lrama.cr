@@ -73,7 +73,16 @@ SHA-256. Archived logs are under `logs/`.
 
 ## Clean-checkout qualification
 
-CLEAN_CLONE_SECTION
+A fresh clone of implementation commit `bf4a3ed6ad56eb49e8bb305aa11736c22d676cfa`
+was created outside the working tree (`git clone --no-hardlinks`, with submodules
+initialized from their pinned local gitdirs) and passed, in order:
+`make install`, `make build`, `make lint` (223 files), `make test` (1,611
+examples), `make spec-logos` (1,611 examples plus generated lexer contracts),
+`make build-examples`, `make samples-all` (Crystal and Ruby C binaries), and
+`make inventory-preflight` / `make inventory` (1,982 rows). The complete
+transcript is archived as [logs/fresh-clone.txt](logs/fresh-clone.txt), with its
+commit and hash recorded in [gates.json](gates.json); the final fresh result was
+`FRESH_CHECK_PASS commit=bf4a3ed6ad56eb49e8bb305aa11736c22d676cfa`.
 
 ## Remaining explicit boundaries
 

@@ -115,5 +115,24 @@
     "crystal": "1.22.3",
     "ruby": "4.0.10 (mise for upstream RSpec)",
     "git_config": "GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null for upstream RSpec and fresh-clone shards install"
+  },
+  "fresh_checkout": {
+    "status": "passed",
+    "commit": "bf4a3ed6ad56eb49e8bb305aa11736c22d676cfa",
+    "log": "logs/fresh-clone.txt",
+    "log_sha256": "4eff57b0395ae753479c69cd36f63a66e6bc628db7fafd286a752c4b107b3c16",
+    "commands": [
+      "git clone --no-hardlinks <repo> <fresh-dir> (submodules initialized from pinned local gitdirs)",
+      "make install",
+      "make build",
+      "make lint",
+      "make test",
+      "make spec-logos",
+      "make build-examples",
+      "make samples-all",
+      "make inventory-preflight",
+      "make inventory"
+    ],
+    "evidence": "fresh clone installed dependencies, built, linted 223 files, passed 1,611 default and Logos examples, generated/built examples and Crystal/Ruby C samples, and passed SQLite inventory (1,982 rows)"
   }
 }

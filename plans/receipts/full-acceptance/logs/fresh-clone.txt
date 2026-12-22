@@ -1,0 +1,169 @@
+FRESH_REPO=/private/tmp/lrama-fresh.31p4Mz
+Cloning into '/private/tmp/lrama-fresh.31p4Mz'...
+done.
+COMMIT=bf4a3ed6ad56eb49e8bb305aa11736c22d676cfa
+Cloning into '/private/tmp/lrama-fresh.31p4Mz/logos'...
+Cloning into '/private/tmp/lrama-fresh.31p4Mz/lrama'...
+Cloning into '/private/tmp/lrama-fresh.31p4Mz/racc'...
+Cloning into '/private/tmp/lrama-fresh.31p4Mz/vendor/lelwel'...
+Submodule path 'logos': checked out '8c77ac03c9de98b87d5a8317d441e6a9b4c4b9b2'
+Submodule path 'lrama': checked out '6e5d75d9679195e0973e87b7d0736da0dfb6549c'
+Submodule path 'racc': checked out 'a16078324a1f1605219fe01d9011cc08cfcaba83'
+Submodule path 'vendor/lelwel': checked out '328acd73bfbcfba6690f3d77358ff6449ee6e4f9'
+=== make install
+GIT_CONFIG_GLOBAL=/dev/null shards install
+I: Resolving dependencies
+I: Fetching https://github.com/dsisnero/logos.git
+I: Fetching https://github.com/dsisnero/codespan.git
+I: Fetching https://github.com/dsisnero/alys.git
+I: Fetching https://github.com/crystal-ameba/ameba.git
+I: Fetching https://github.com/dsisnero/regex-automata.git
+I: Fetching https://github.com/dsisnero/regex-syntax.git
+I: Fetching https://github.com/jeromegn/protobuf.cr.git
+I: Fetching https://github.com/crystal-community/msgpack-crystal.git
+I: Installing regex-syntax (0.5.0 at 1623e24)
+I: Installing regex-automata (0.2.1 at f950388)
+I: Installing logos (0.1.0 at 42318ee)
+I: Installing codespan (0.1.0 at e6f6b83)
+I: Installing msgpack (1.3.5)
+I: Installing protobuf (2.2.3 at ce742d9)
+I: Postinstall of protobuf: shards build
+I: Installing alys (0.2.1 at f614736)
+I: Postinstall of alys: tools/detect_libunwind.sh; shards build --release
+I: Installing ameba (1.7.0)
+=== make build
+shards build
+I: Dependencies are satisfied
+I: Building: lrama
+=== make lint
+mkdir -p bin
+crystal build lib/ameba/src/cli.cr -o bin/ameba
+crystal tool format --check src spec
+./bin/ameba src spec
+Inspecting 223 files
+
+[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m[32m.[39m
+
+Finished in 643.48 milliseconds
+[32m223 inspected, 0 failures[39m
+=== make test
+crystal spec
+...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+
+Finished in 761.26 milliseconds
+1611 examples, 0 failures, 0 errors, 0 pending
+=== make spec-logos
+crystal spec -Duse_logos_lexer
+...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+
+Finished in 914.86 milliseconds
+1611 examples, 0 failures, 0 errors, 0 pending
+bash spec/integration/logos_generated_lexer.sh
+Generated lexer contracts pass for default and Logos backends.
+=== make build-examples
+crystal build examples/sql_parser.cr -o examples/sql_parser
+Built all examples in examples/
+=== make samples-all
+CRYSTAL_CACHE_DIR=/private/tmp/lrama-fresh.31p4Mz/.crystal-cache crystal run src/lrama/main.cr -- samples/calc.y -o samples/calc_parser.cr
+CRYSTAL_CACHE_DIR=/private/tmp/lrama-fresh.31p4Mz/.crystal-cache crystal run src/lrama/main.cr -- samples/json.y -o samples/json_parser.cr
+CRYSTAL_CACHE_DIR=/private/tmp/lrama-fresh.31p4Mz/.crystal-cache crystal run src/lrama/main.cr -- samples/sql.y -o samples/sql_parser.cr
+CRYSTAL_CACHE_DIR=/private/tmp/lrama-fresh.31p4Mz/.crystal-cache crystal run src/lrama/main.cr -- samples/parse.y -o samples/parse_parser.cr
+Generated Crystal sample parsers
+CRYSTAL_CACHE_DIR=/private/tmp/lrama-fresh.31p4Mz/.crystal-cache crystal build --release samples/calc_parser.cr -o temp/calc_parser
+CRYSTAL_CACHE_DIR=/private/tmp/lrama-fresh.31p4Mz/.crystal-cache crystal build --release samples/json_parser.cr -o temp/json_parser
+CRYSTAL_CACHE_DIR=/private/tmp/lrama-fresh.31p4Mz/.crystal-cache crystal build --release samples/sql_parser.cr -o temp/sql_parser
+CRYSTAL_CACHE_DIR=/private/tmp/lrama-fresh.31p4Mz/.crystal-cache crystal build --release samples/parse_parser.cr -o temp/parse_parser
+Built Crystal sample binaries
+Enter the formula:
+=> 1
+=> 7
+=> 9
+JSON parsed successfully!
+Unexpected literal: invalid
+SELECT
+  DISTINCT
+  COLUMNS
+    COLUMNS
+      COLUMNS
+        COLUMN id
+        COLUMN name
+      COLUMN age
+  FROM
+    TABLE users
+  JOINS
+    LEFT OUTER JOIN
+      TABLE orders
+      ON
+        COMPARE =
+          IDENT id
+          IDENT user_id
+  WHERE
+    AND
+      COMPARE >
+        IDENT age
+        NUMBER 18
+      OR
+        COMPARE =
+          IDENT active
+          NUMBER 1
+        COMPARE !=
+          IDENT plan
+          STRING 'free'
+  GROUP BY
+    GROUP BY
+      GROUP BY
+        COLUMN id
+        COLUMN name
+      COLUMN age
+  ORDER BY
+    ORDER BY
+      ORDER ASC
+        COLUMN name
+      ORDER DESC
+        COLUMN id
+  LIMIT 10
+    OFFSET 5
+Ran Crystal sample binaries
+ruby lrama/exe/lrama -d lrama/sample/calc.y -o temp/calc.c
+ruby lrama/exe/lrama -d lrama/sample/json.y -o temp/json.c
+ruby lrama/exe/lrama -d lrama/sample/sql.y -o temp/sql.c
+ruby lrama/exe/lrama -d lrama/sample/parse.y -o temp/parse.c
+Generated Ruby C sample parsers
+cc -Wall temp/calc.c -I . -o temp/calc_c
+cc -Wall temp/json.c -I . -o temp/json_c
+cc -Wall temp/sql.c -I . -o temp/sql_c
+cc -Wall temp/parse.c -I . -o temp/parse_c
+Built Ruby C sample binaries
+Enter the formula:
+=> 1
+=> 7
+=> 9
+JSON parsed successfully!
+Unexpected literal: invalid
+SQL Parser started. Enter SQL statements (end with semicolon):
+SQL statement parsed successfully
+SELECT (Type: 0)
+  id (Type: 3)
+    name (Type: 3)
+  FROM (Type: 1)
+    users (Type: 4)
+    WHERE (Type: 2)
+      AND (Type: 6)
+        > (Type: 5)
+          age (Type: 3)
+          18 (Type: 7)
+        < (Type: 5)
+          age (Type: 3)
+          32 (Type: 7)
+Ran Ruby C sample binaries
+=== make inventory-preflight
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+=== make inventory
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+ruby scripts/porting.rb inventory
+declaration discovery is complete; 17 test-provider report(s) failed
+SQLite inventory passed (1982 rows; source pin/digest, references and export match).
+FRESH_CHECK_PASS commit=bf4a3ed6ad56eb49e8bb305aa11736c22d676cfa
+fresh_rc=0
