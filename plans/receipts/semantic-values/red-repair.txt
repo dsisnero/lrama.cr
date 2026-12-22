@@ -1,0 +1,10 @@
+--- spec/fixtures/semantic_values/execution.expected	2026-12-21 18:03:19
++++ temp/semantic-values/native.txt	2026-12-21 18:02:26
+@@ -25,6 +25,5 @@
+ token=8
+ status=0
+ repair-object
+-repair=9
+-status=0
++status=1
+ diagnostics=1

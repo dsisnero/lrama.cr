@@ -21396,7 +21396,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/output.rb::method::user_actions; original notes: Phase 2 native executable projection: first-RHS defaults, midrule frames, typed values, locations/initial action and five ordered hooks execute with parse parameters. 192 parses across eight configurations and complete normal/midrule/recovery traces agree with six source-generated C programs. Ruby Output API, C formatting, unsupported code/destructor/printer/CST surfaces remain outside scope. See plans/parity/generated-runtime-execution.md."
+        "notes": "Legacy declaration decision: lib/lrama/output.rb::method::user_actions; original notes: Phase 2 native executable projection: first-RHS defaults, midrule frames, typed values, locations/initial action and five ordered hooks execute with parse parameters. 192 parses across eight configurations and complete normal/midrule/recovery traces agree with six source-generated C programs. Ruby Output API, C formatting, unsupported code/destructor/printer/CST surfaces remain outside scope. See plans/parity/generated-runtime-execution.md. Declared semantic-value phase: nonprimitive constant tags select a per-parser nullable semantic union and typed token/lexer/parser channel. Existing Runtime::Parser/Token/Lexer and primitive generated signatures remain compatible. ParserCore shares the algorithm; actual class/struct values, identity through default and midrule actions, nullable values, namespace-local aliases, parameters/hooks and object-valued repaired tokens are qualified through paired source C and Crystal execution. Repair simulation now drains default reductions after consuming a simulated token, as source yy_process_repairs does; the stale immediate-shift unit expectation is updated to the exact completed closure. Sixteen full paired LALR/IELR state graphs are verified separately from generated execution, not represented as semantic runtime coverage. Complete output fixtures include source eighteen and native seventy-two parses plus four CLI AST parses across both lexer modes. Native CST check covers typed entrypoint initialization only, not complete CST construction. Generated SemanticTypes module names are reserved; native type-tag and lexer converter syntax, source C output/public APIs, wider runtime/callable domains and remaining compatibility boundaries stay partial. No ported completion is claimed. See plans/parity/semantic-value-types.md."
       },
       "references": [
         {
@@ -21432,6 +21432,61 @@
         {
           "role": "implementation",
           "locator": "spec/integration/runtime_execution.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/runtime/token.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/runtime/lexer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/semantic_values_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/runtime_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/semantic_values.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/semantic_values.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/semantic_value_states.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/semantic_value_states.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/semantic_values.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/semantic-value-types.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
           "scheme": "path"
         }
       ]
@@ -21623,10 +21678,81 @@
         "name": "Lrama::Output"
       },
       "decision": {
-        "recorded_status": "missing",
-        "notes": "Legacy declaration decision: lib/lrama/output.rb::class::Output; original notes: auto-generated"
+        "recorded_status": "partial",
+        "notes": "Legacy declaration decision: lib/lrama/output.rb::class::Output; original notes: auto-generated Declared semantic-value phase: nonprimitive constant tags select a per-parser nullable semantic union and typed token/lexer/parser channel. Existing Runtime::Parser/Token/Lexer and primitive generated signatures remain compatible. ParserCore shares the algorithm; actual class/struct values, identity through default and midrule actions, nullable values, namespace-local aliases, parameters/hooks and object-valued repaired tokens are qualified through paired source C and Crystal execution. Repair simulation now drains default reductions after consuming a simulated token, as source yy_process_repairs does; the stale immediate-shift unit expectation is updated to the exact completed closure. Sixteen full paired LALR/IELR state graphs are verified separately from generated execution, not represented as semantic runtime coverage. Complete output fixtures include source eighteen and native seventy-two parses plus four CLI AST parses across both lexer modes. Native CST check covers typed entrypoint initialization only, not complete CST construction. Generated SemanticTypes module names are reserved; native type-tag and lexer converter syntax, source C output/public APIs, wider runtime/callable domains and remaining compatibility boundaries stay partial. No ported completion is claimed. See plans/parity/semantic-value-types.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/crystal.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/templates/parser.ecr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/runtime/parser.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/runtime/token.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/runtime/lexer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/semantic_values_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/runtime_parser_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/semantic_values.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/semantic_values.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/semantic_value_states.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/semantic_value_states.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/semantic_values.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/semantic-value-types.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/parser.rb::constant::Lrama::Parser::Racc_arg",

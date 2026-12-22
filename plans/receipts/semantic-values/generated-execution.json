@@ -1,0 +1,30 @@
+{
+  "source": {
+    "lalr": "tree\ntree=(add (add 1 2) 3)\nstatus=0\ntree=(add (add 1 2) 3)\nidentity\nsame=true\nn=9\nstatus=0\nhooks=2:3\nmidrule\nsame=true\nn=5\nspan=2:2\nstatus=0\nstruct\nbox=4\nstatus=0\nempty\nnil=true\nstatus=0\nscoped\nscoped=5\nstatus=0\nobject-token\ntoken=8\nstatus=0\nrepair-object\nrepair=9\nstatus=0\ndiagnostics=1\n",
+    "ielr": "tree\ntree=(add (add 1 2) 3)\nstatus=0\ntree=(add (add 1 2) 3)\nidentity\nsame=true\nn=9\nstatus=0\nhooks=2:3\nmidrule\nsame=true\nn=5\nspan=2:2\nstatus=0\nstruct\nbox=4\nstatus=0\nempty\nnil=true\nstatus=0\nscoped\nscoped=5\nstatus=0\nobject-token\ntoken=8\nstatus=0\nrepair-object\nrepair=9\nstatus=0\ndiagnostics=1\n"
+  },
+  "native": {
+    "lalr-default-default": "tree\ntree=(add (add 1 2) 3)\nstatus=0\ntree=(add (add 1 2) 3)\nidentity\nsame=true\nn=9\nstatus=0\nhooks=2:3\nmidrule\nsame=true\nn=5\nspan=2:2\nstatus=0\nstruct\nbox=4\nstatus=0\nempty\nnil=true\nstatus=0\nscoped\nscoped=5\nstatus=0\nobject-token\ntoken=8\nstatus=0\nrepair-object\nrepair=9\nstatus=0\ndiagnostics=1\n",
+    "lalr-default-logos": "tree\ntree=(add (add 1 2) 3)\nstatus=0\ntree=(add (add 1 2) 3)\nidentity\nsame=true\nn=9\nstatus=0\nhooks=2:3\nmidrule\nsame=true\nn=5\nspan=2:2\nstatus=0\nstruct\nbox=4\nstatus=0\nempty\nnil=true\nstatus=0\nscoped\nscoped=5\nstatus=0\nobject-token\ntoken=8\nstatus=0\nrepair-object\nrepair=9\nstatus=0\ndiagnostics=1\n",
+    "lalr-logos-default": "tree\ntree=(add (add 1 2) 3)\nstatus=0\ntree=(add (add 1 2) 3)\nidentity\nsame=true\nn=9\nstatus=0\nhooks=2:3\nmidrule\nsame=true\nn=5\nspan=2:2\nstatus=0\nstruct\nbox=4\nstatus=0\nempty\nnil=true\nstatus=0\nscoped\nscoped=5\nstatus=0\nobject-token\ntoken=8\nstatus=0\nrepair-object\nrepair=9\nstatus=0\ndiagnostics=1\n",
+    "lalr-logos-logos": "tree\ntree=(add (add 1 2) 3)\nstatus=0\ntree=(add (add 1 2) 3)\nidentity\nsame=true\nn=9\nstatus=0\nhooks=2:3\nmidrule\nsame=true\nn=5\nspan=2:2\nstatus=0\nstruct\nbox=4\nstatus=0\nempty\nnil=true\nstatus=0\nscoped\nscoped=5\nstatus=0\nobject-token\ntoken=8\nstatus=0\nrepair-object\nrepair=9\nstatus=0\ndiagnostics=1\n",
+    "ielr-default-default": "tree\ntree=(add (add 1 2) 3)\nstatus=0\ntree=(add (add 1 2) 3)\nidentity\nsame=true\nn=9\nstatus=0\nhooks=2:3\nmidrule\nsame=true\nn=5\nspan=2:2\nstatus=0\nstruct\nbox=4\nstatus=0\nempty\nnil=true\nstatus=0\nscoped\nscoped=5\nstatus=0\nobject-token\ntoken=8\nstatus=0\nrepair-object\nrepair=9\nstatus=0\ndiagnostics=1\n",
+    "ielr-default-logos": "tree\ntree=(add (add 1 2) 3)\nstatus=0\ntree=(add (add 1 2) 3)\nidentity\nsame=true\nn=9\nstatus=0\nhooks=2:3\nmidrule\nsame=true\nn=5\nspan=2:2\nstatus=0\nstruct\nbox=4\nstatus=0\nempty\nnil=true\nstatus=0\nscoped\nscoped=5\nstatus=0\nobject-token\ntoken=8\nstatus=0\nrepair-object\nrepair=9\nstatus=0\ndiagnostics=1\n",
+    "ielr-logos-default": "tree\ntree=(add (add 1 2) 3)\nstatus=0\ntree=(add (add 1 2) 3)\nidentity\nsame=true\nn=9\nstatus=0\nhooks=2:3\nmidrule\nsame=true\nn=5\nspan=2:2\nstatus=0\nstruct\nbox=4\nstatus=0\nempty\nnil=true\nstatus=0\nscoped\nscoped=5\nstatus=0\nobject-token\ntoken=8\nstatus=0\nrepair-object\nrepair=9\nstatus=0\ndiagnostics=1\n",
+    "ielr-logos-logos": "tree\ntree=(add (add 1 2) 3)\nstatus=0\ntree=(add (add 1 2) 3)\nidentity\nsame=true\nn=9\nstatus=0\nhooks=2:3\nmidrule\nsame=true\nn=5\nspan=2:2\nstatus=0\nstruct\nbox=4\nstatus=0\nempty\nnil=true\nstatus=0\nscoped\nscoped=5\nstatus=0\nobject-token\ntoken=8\nstatus=0\nrepair-object\nrepair=9\nstatus=0\ndiagnostics=1\n"
+  },
+  "cli": {
+    "cli-default-default": "(add 12 30)\nstatus=0\n",
+    "cli-default-logos": "(add 12 30)\nstatus=0\n",
+    "cli-logos-default": "(add 12 30)\nstatus=0\n",
+    "cli-logos-logos": "(add 12 30)\nstatus=0\n"
+  },
+  "counts": {
+    "source_programs": 16,
+    "source_parses": 18,
+    "native_programs": 8,
+    "native_parses": 72,
+    "cli_parses": 4
+  },
+  "scope": "Eight semantic scenarios; the tree case parses twice. CST proves typed entrypoint compatibility only."
+}

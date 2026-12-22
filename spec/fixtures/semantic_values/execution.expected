@@ -1,0 +1,30 @@
+tree
+tree=(add (add 1 2) 3)
+status=0
+tree=(add (add 1 2) 3)
+identity
+same=true
+n=9
+status=0
+hooks=2:3
+midrule
+same=true
+n=5
+span=2:2
+status=0
+struct
+box=4
+status=0
+empty
+nil=true
+status=0
+scoped
+scoped=5
+status=0
+object-token
+token=8
+status=0
+repair-object
+repair=9
+status=0
+diagnostics=1

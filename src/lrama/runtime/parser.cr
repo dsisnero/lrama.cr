@@ -2,7 +2,8 @@ require "codespan"
 
 module Lrama
   module Runtime
-    abstract class Parser
+    # Shared parser engine parameterized by semantic values, tokens and lexer interface.
+    abstract class ParserCore(V, T, L)
       include CstParser
 
       getter? debug : Bool
@@ -10,12 +11,12 @@ module Lrama
 
       def initialize(@debug : Bool = false)
         @state_stack = [] of Int32
-        @value_stack = [] of Value
+        @value_stack = [] of V
         @location_stack = [] of Location?
         @error_status = 0
         @in_error_state = false # Active error state to prevent cascading errors
         @diagnostics = [] of Codespan::Reporting::Diagnostic
-        @lookahead_buffer = [] of Token
+        @lookahead_buffer = [] of T
         @lookahead_pos = 0
       end
 
@@ -34,19 +35,19 @@ module Lrama
       abstract def yyfinal : Int32
       abstract def error_symbol : Int32
       abstract def eof_symbol : Int32
-      abstract def reduce(rule : Int32, values : Array(Value), locations : Array(Location?)) : Value
+      abstract def reduce(rule : Int32, values : Array(V), locations : Array(Location?)) : V
       abstract def error_recovery? : Bool
       abstract def has_locations? : Bool
 
       # Get current lookahead token (for semantic predicates)
       # Returns nil if no lookahead available
-      protected def lookahead_token : Token?
+      protected def lookahead_token : T?
         peek_token(1)
       end
 
       # Peek ahead N tokens (for semantic predicates)
       # Returns nil if not enough lookahead available
-      protected def peek_token(n : Int32 = 1) : Token?
+      protected def peek_token(n : Int32 = 1) : T?
         # Ensure we have enough tokens in buffer
         while @lookahead_buffer.size < @lookahead_pos + n
           # Fetch next token from lexer
@@ -62,7 +63,7 @@ module Lrama
       end
 
       # Consume lookahead token (advance buffer position)
-      protected def consume_lookahead : Token?
+      protected def consume_lookahead : T?
         return if @lookahead_pos >= @lookahead_buffer.size
         token = @lookahead_buffer[@lookahead_pos]
         @lookahead_pos += 1
@@ -97,9 +98,9 @@ module Lrama
       end
 
       # Lookahead buffer for semantic predicates
-      @lookahead_buffer : Array(Token)
+      @lookahead_buffer : Array(T)
       @lookahead_pos : Int32
-      @current_lexer : Lexer?
+      @current_lexer : L?
 
       protected property reduction_location : Location?
       protected property initial_location : Location? = Location.new(1, 1, 1, 1)
@@ -125,16 +126,16 @@ module Lrama
       private EMPTY_LOCATIONS = [] of Location?
 
       # ameba:disable Metrics/CyclomaticComplexity
-      def parse(lexer : Lexer) : Int32
+      def parse(lexer : L) : Int32
         reset_stacks
         reset_lookahead
         @current_lexer = lexer
         runtime_initial_action
         state = 0
-        lookahead = nil.as(Token?)
-        repair_tokens = nil.as(Array(Token)?)
+        lookahead = nil.as(T?)
+        repair_tokens = nil.as(Array(T)?)
         repair_index = 0
-        repair_backup = nil.as(Token?)
+        repair_backup = nil.as(T?)
         parser_action = :push_state
         next_state = nil.as(Int32?)
         rule = nil.as(Int32?)
@@ -142,7 +143,7 @@ module Lrama
         loop do
           case parser_action
           when :syntax_error
-            token = lookahead || Token.new(error_symbol)
+            token = lookahead || T.new(error_symbol)
             if @error_status == 0
               on_error(token, expected_tokens(state))
             end
@@ -345,11 +346,11 @@ module Lrama
         Location.merge(rhs_locations.first?, rhs_locations.last?)
       end
 
-      protected def on_error(_token : Token)
+      protected def on_error(_token : T)
       end
 
-      protected def build_repair_token(sym : Int32) : Token
-        Token.new(sym)
+      protected def build_repair_token(sym : Int32) : T
+        T.new(sym)
       end
 
       # Return an explicit table action without applying default reductions.
@@ -363,7 +364,7 @@ module Lrama
         yytable[index]
       end
 
-      private def recover_from_error(_token : Token)
+      private def recover_from_error(_token : T)
         # Pop states until an error-token shift is possible.
         loop do
           state = @state_stack.last?
@@ -382,7 +383,7 @@ module Lrama
       end
 
       # Enhanced error recovery with multiple strategies
-      private def enhanced_recover_from_error(token : Token, lookahead : Token?) : Int32?
+      private def enhanced_recover_from_error(token : T, lookahead : T?) : Int32?
         # Strategy 1: Try basic recovery first
         if state = recover_from_error(token)
           return state
@@ -443,7 +444,7 @@ module Lrama
       end
 
       # Enhanced recovery: try to synchronize on common tokens
-      private def sync_recovery(current_state : Int32, lookahead : Token?) : Int32?
+      private def sync_recovery(current_state : Int32, lookahead : T?) : Int32?
         return unless lookahead
 
         # Try to find a state where we can shift the lookahead
@@ -532,23 +533,28 @@ module Lrama
       end
 
       private def process_repairs(state_stack : Array(Int32), token : Int32) : Bool
-        yystate = state_stack.last? || return false
-
+        pending_token = token.as(Int32?)
         loop do
-          if action = table_action(yystate, token)
-            return false if action == yytable_ninf
-            if action > 0
-              state_stack << action
-              return true
-            end
-            rule = -action
-          else
-            rule = yydefact[yystate]
+          state = state_stack.last? || return false
+          if yypact[state] == yypact_ninf
+            rule = yydefact[state]
             return false if rule == 0
+          else
+            return true unless pending_token
+            if action = table_action(state, pending_token)
+              return false if action == yytable_ninf
+              if action > 0
+                state_stack << action
+                pending_token = nil
+                next
+              end
+              rule = -action
+            else
+              rule = yydefact[state]
+              return false if rule == 0
+            end
           end
-
-          yystate = reduce_state(state_stack, rule)
-          return false unless yystate
+          return false unless reduce_state(state_stack, rule)
         end
       end
 
@@ -579,7 +585,7 @@ module Lrama
       end
 
       private def pop_values(count : Int32)
-        return [] of Value if count <= 0
+        return [] of V if count <= 0
         @value_stack.pop(count)
       end
 
@@ -607,7 +613,7 @@ module Lrama
       end
 
       # Report syntax error using codespan diagnostics
-      protected def on_error(token : Token, expected_tokens : Array(String)?)
+      protected def on_error(token : T, expected_tokens : Array(String)?)
         return if in_error_state?
 
         on_error(token)
@@ -638,6 +644,14 @@ module Lrama
         return unless @debug
         STDERR.puts(message)
       end
+    end
+
+    # Existing primitive runtime API.
+    abstract class Parser < ParserCore(Value, Token, Lexer)
+    end
+
+    # A nullable semantic channel whose token and lexer retain declared values.
+    abstract class TypedParser(V) < ParserCore(V?, TypedToken(V), TypedLexer(V))
     end
   end
 end

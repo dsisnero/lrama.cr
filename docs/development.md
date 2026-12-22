@@ -54,7 +54,17 @@ compared directly for supported workflows.
 ## Generated runtime execution
 
 Default semantic actions forward the first RHS value. Use native Crystal types
-in explicit tags such as `$<Int32>1`; Runtime::Value retains its primitive union.
+in explicit tags such as `$<Int32>1`. Runtime::Value retains its primitive union
+for existing parsers. Declared nonprimitive constant tags such as `%type <AstNode>`
+add object/struct types to a per-parser semantic channel. The generated
+`ParserNameSemanticTypes` module exposes Value, Token and Lexer aliases; this
+module name is reserved for generated code. Namespace-local type aliases work.
+Generated lexers retain their converters; manual object-valued lexers implement
+Runtime::TypedLexer(ParserNameSemanticTypes::Value) and return its typed Token.
+Typed tokens preserve object identity, nullable values and locations. Primitive
+parsers continue to use Runtime::Parser/Token/Lexer unchanged.
+Run `make spec-semantic-values` for the C/Crystal object-value execution matrix
+and actual CLI generation of the [AST example](../spec/fixtures/semantic_values/ast.y).
 Midrule actions address the original production, including positional/named values
 and supported left context. Ordinary false values and names containing predicate
 are semantic values, not automatically inferred guards.
@@ -69,7 +79,10 @@ The five `%after-shift`, `%before-reduce`, `%after-reduce`,
 function with all parse parameters; reduction/pop callbacks receive length first.
 Initial action, prologue and epilogue code use native Crystal syntax. Parser reuse
 clears diagnostics/error state; fail-fast errors still report through the callback.
-Native insertion heuristics are an extension beyond the compared panic paths.
+Repair simulation drains default reductions after each simulated shift, matching
+the source insertion path. Object-valued `%error-token` initializers use the same
+semantic channel as normal tokens; compared fixtures include EOF insertion.
+Broader insertion heuristics remain scoped separately from the compared panic paths.
 Run `make spec-runtime-execution` for the complete execution/backend matrix and
 source-generated hook-trace comparisons. See the phase evidence for exclusions.
 

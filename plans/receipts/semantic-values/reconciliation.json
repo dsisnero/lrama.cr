@@ -1,0 +1,555 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#after_pop_stack_function",
+      "source_name": "Lrama::Output#after_pop_stack_function",
+      "source_kind": "method",
+      "canonical": "output_after_pop_stack_function",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#after_reduce_function",
+      "source_name": "Lrama::Output#after_reduce_function",
+      "source_kind": "method",
+      "canonical": "output_after_reduce_function",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#after_shift_error_token_function",
+      "source_name": "Lrama::Output#after_shift_error_token_function",
+      "source_kind": "method",
+      "canonical": "output_after_shift_error_token_function",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#after_shift_function",
+      "source_name": "Lrama::Output#after_shift_function",
+      "source_kind": "method",
+      "canonical": "output_after_shift_function",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#aux",
+      "source_name": "Lrama::Output#aux",
+      "source_kind": "method",
+      "canonical": "output_aux",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#b4_cpp_guard__b4_spec_mapped_header_file",
+      "source_name": "Lrama::Output#b4_cpp_guard__b4_spec_mapped_header_file",
+      "source_kind": "method",
+      "canonical": "output_b4_cpp_guard_b4_spec_mapped_header_file",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#before_reduce_function",
+      "source_name": "Lrama::Output#before_reduce_function",
+      "source_kind": "method",
+      "canonical": "output_before_reduce_function",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#eval_template",
+      "source_name": "Lrama::Output#eval_template",
+      "source_kind": "method",
+      "canonical": "output_eval_template",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#extract_param_name",
+      "source_name": "Lrama::Output#extract_param_name",
+      "source_kind": "method",
+      "canonical": "output_extract_param_name",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#header_template_file",
+      "source_name": "Lrama::Output#header_template_file",
+      "source_kind": "method",
+      "canonical": "output_header_template_file",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#include_header_path",
+      "source_name": "Lrama::Output#include_header_path",
+      "source_kind": "method",
+      "canonical": "output_include_header_path",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#initialize",
+      "source_name": "Lrama::Output#initialize",
+      "source_kind": "method",
+      "canonical": "output_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#int_array_to_string",
+      "source_name": "Lrama::Output#int_array_to_string",
+      "source_kind": "method",
+      "canonical": "output_int_array_to_string",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#int_type_for",
+      "source_name": "Lrama::Output#int_type_for",
+      "source_kind": "method",
+      "canonical": "output_int_type_for",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#lex_param",
+      "source_name": "Lrama::Output#lex_param",
+      "source_kind": "method",
+      "canonical": "output_lex_param",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#lex_param_name",
+      "source_name": "Lrama::Output#lex_param_name",
+      "source_kind": "method",
+      "canonical": "output_lex_param_name",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#omit_blanks",
+      "source_name": "Lrama::Output#omit_blanks",
+      "source_kind": "method",
+      "canonical": "output_omit_blanks",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#parse_param",
+      "source_name": "Lrama::Output#parse_param",
+      "source_kind": "method",
+      "canonical": "output_parse_param",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#parse_param_name",
+      "source_name": "Lrama::Output#parse_param_name",
+      "source_kind": "method",
+      "canonical": "output_parse_param_name",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#parse_param_use",
+      "source_name": "Lrama::Output#parse_param_use",
+      "source_kind": "method",
+      "canonical": "output_parse_param_use",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#partial_file",
+      "source_name": "Lrama::Output#partial_file",
+      "source_kind": "method",
+      "canonical": "output_partial_file",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#percent_code",
+      "source_name": "Lrama::Output#percent_code",
+      "source_kind": "method",
+      "canonical": "output_percent_code",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#render",
+      "source_name": "Lrama::Output#render",
+      "source_kind": "method",
+      "canonical": "output_render",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#render_partial",
+      "source_name": "Lrama::Output#render_partial",
+      "source_kind": "method",
+      "canonical": "output_render_partial",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#replace_special_variables",
+      "source_name": "Lrama::Output#replace_special_variables",
+      "source_kind": "method",
+      "canonical": "output_replace_special_variables",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#spec_mapped_header_file",
+      "source_name": "Lrama::Output#spec_mapped_header_file",
+      "source_kind": "method",
+      "canonical": "output_spec_mapped_header_file",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#string_array_to_string",
+      "source_name": "Lrama::Output#string_array_to_string",
+      "source_kind": "method",
+      "canonical": "output_string_array_to_string",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#symbol_actions_for_destructor",
+      "source_name": "Lrama::Output#symbol_actions_for_destructor",
+      "source_kind": "method",
+      "canonical": "output_symbol_actions_for_destructor",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#symbol_actions_for_error_token",
+      "source_name": "Lrama::Output#symbol_actions_for_error_token",
+      "source_kind": "method",
+      "canonical": "output_symbol_actions_for_error_token",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#symbol_actions_for_printer",
+      "source_name": "Lrama::Output#symbol_actions_for_printer",
+      "source_kind": "method",
+      "canonical": "output_symbol_actions_for_printer",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#symbol_enum",
+      "source_name": "Lrama::Output#symbol_enum",
+      "source_kind": "method",
+      "canonical": "output_symbol_enum",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#table_value_equals",
+      "source_name": "Lrama::Output#table_value_equals",
+      "source_kind": "method",
+      "canonical": "output_table_value_equals",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#template_basename",
+      "source_name": "Lrama::Output#template_basename",
+      "source_kind": "method",
+      "canonical": "output_template_basename",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#template_dir",
+      "source_name": "Lrama::Output#template_dir",
+      "source_kind": "method",
+      "canonical": "output_template_dir",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#template_file",
+      "source_name": "Lrama::Output#template_file",
+      "source_kind": "method",
+      "canonical": "output_template_file",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#token_enums",
+      "source_name": "Lrama::Output#token_enums",
+      "source_kind": "method",
+      "canonical": "output_token_enums",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#user_actions",
+      "source_name": "Lrama::Output#user_actions",
+      "source_kind": "method",
+      "canonical": "output_user_actions",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#user_args",
+      "source_name": "Lrama::Output#user_args",
+      "source_kind": "method",
+      "canonical": "output_user_args",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#user_formals",
+      "source_name": "Lrama::Output#user_formals",
+      "source_kind": "method",
+      "canonical": "output_user_formals",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#user_initial_action",
+      "source_name": "Lrama::Output#user_initial_action",
+      "source_kind": "method",
+      "canonical": "output_user_initial_action",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#yyerror_args",
+      "source_name": "Lrama::Output#yyerror_args",
+      "source_kind": "method",
+      "canonical": "output_yyerror_args",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#yylex_formals",
+      "source_name": "Lrama::Output#yylex_formals",
+      "source_kind": "method",
+      "canonical": "output_yylex_formals",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#yyrline",
+      "source_name": "Lrama::Output#yyrline",
+      "source_kind": "method",
+      "canonical": "output_yyrline",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#yytname",
+      "source_name": "Lrama::Output#yytname",
+      "source_kind": "method",
+      "canonical": "output_yytname",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#yytranslate",
+      "source_name": "Lrama::Output#yytranslate",
+      "source_kind": "method",
+      "canonical": "output_yytranslate",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#yytranslate_inverted",
+      "source_name": "Lrama::Output#yytranslate_inverted",
+      "source_kind": "method",
+      "canonical": "output_yytranslate_inverted",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:1192]",
+      "source_name": "Lrama::Output.erb [ruby:1192]",
+      "source_kind": "method",
+      "canonical": "erb_ruby_1192",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:1276]",
+      "source_name": "Lrama::Output.erb [ruby:1276]",
+      "source_kind": "method",
+      "canonical": "erb_ruby_1276",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::namespace::Lrama",
+      "source_name": "Lrama",
+      "source_kind": "namespace",
+      "canonical": "lrama",
+      "status": "ambiguous",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::type::Lrama::Output",
+      "source_name": "Lrama::Output",
+      "source_kind": "type",
+      "canonical": "output",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/generator/crystal.cr::method::Lrama.Generator.Crystal.declared_value_types",
+      "name": "declared_value_types",
+      "kind": "method",
+      "file": "src/lrama/generator/crystal.cr",
+      "qualified_name": "Lrama.Generator.Crystal.declared_value_types",
+      "signature": "() -> Array(String)"
+    },
+    {
+      "id": "src/lrama/generator/crystal.cr::method::Lrama.Generator.Crystal.typed_values?",
+      "name": "typed_values?",
+      "kind": "method",
+      "file": "src/lrama/generator/crystal.cr",
+      "qualified_name": "Lrama.Generator.Crystal.typed_values?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/lrama/generator/crystal.cr::method::Lrama.Generator.Crystal.semantic_value_type",
+      "name": "semantic_value_type",
+      "kind": "method",
+      "file": "src/lrama/generator/crystal.cr",
+      "qualified_name": "Lrama.Generator.Crystal.semantic_value_type",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/lrama/generator/crystal.cr::method::Lrama.Generator.Crystal.semantic_token_type",
+      "name": "semantic_token_type",
+      "kind": "method",
+      "file": "src/lrama/generator/crystal.cr",
+      "qualified_name": "Lrama.Generator.Crystal.semantic_token_type",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/lrama/generator/crystal.cr::method::Lrama.Generator.Crystal.semantic_lexer_type",
+      "name": "semantic_lexer_type",
+      "kind": "method",
+      "file": "src/lrama/generator/crystal.cr",
+      "qualified_name": "Lrama.Generator.Crystal.semantic_lexer_type",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/lrama/generator/crystal.cr::method::Lrama.Generator.Crystal.runtime_parser_type",
+      "name": "runtime_parser_type",
+      "kind": "method",
+      "file": "src/lrama/generator/crystal.cr",
+      "qualified_name": "Lrama.Generator.Crystal.runtime_parser_type",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/lrama/runtime/lexer.cr::namespace::Lrama.Runtime.Lexer",
+      "name": "Lexer",
+      "kind": "namespace",
+      "file": "src/lrama/runtime/lexer.cr",
+      "qualified_name": "Lrama.Runtime.Lexer",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/runtime/parser.cr::method::Lrama.Runtime.ParserCore(V, T, L).reduce",
+      "name": "reduce",
+      "kind": "method",
+      "file": "src/lrama/runtime/parser.cr",
+      "qualified_name": "Lrama.Runtime.ParserCore(V, T, L).reduce",
+      "signature": "(Int32 rule, Array(V) values, Array(Location?) locations) -> V"
+    },
+    {
+      "id": "src/lrama/runtime/parser.cr::method::Lrama.Runtime.ParserCore(V, T, L).parse",
+      "name": "parse",
+      "kind": "method",
+      "file": "src/lrama/runtime/parser.cr",
+      "qualified_name": "Lrama.Runtime.ParserCore(V, T, L).parse",
+      "signature": "(L lexer) -> Int32"
+    },
+    {
+      "id": "src/lrama/runtime/parser.cr::method::Lrama.Runtime.ParserCore(V, T, L).process_repairs",
+      "name": "process_repairs",
+      "kind": "method",
+      "file": "src/lrama/runtime/parser.cr",
+      "qualified_name": "Lrama.Runtime.ParserCore(V, T, L).process_repairs",
+      "signature": "(Array(Int32) state_stack, Int32 token) -> Bool"
+    },
+    {
+      "id": "src/lrama/runtime/parser.cr::type::Lrama.Runtime.Parser",
+      "name": "Parser",
+      "kind": "type",
+      "file": "src/lrama/runtime/parser.cr",
+      "qualified_name": "Lrama.Runtime.Parser",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/runtime/token.cr::type::Lrama.Runtime.Token",
+      "name": "Token",
+      "kind": "type",
+      "file": "src/lrama/runtime/token.cr",
+      "qualified_name": "Lrama.Runtime.Token",
+      "signature": null
+    }
+  ],
+  "manual_review": "Output and user_actions stay partial. Native typed runtime/generator interfaces replace C YYSTYPE; Ruby discovery has no typed callable proof. ParserCore/TypedParser/TypedToken/TypedLexer are native interfaces. Execution gates certify the eight paired semantic cases, not all Output APIs; the receipt separately verifies sixteen LALR/IELR graph records."
+}

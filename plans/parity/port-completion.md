@@ -38,7 +38,7 @@ means unreviewed, and counts are not completion percentages.
 4. [Remaining public rule projections](rule-code-projections.md), complete: begin with source Rule#translated_code and its
    source Code::RuleAction counterpart; reconcile diagram/action query capability,
    tags, source sites and generated execution together.
-5. [Declared semantic value types](semantic-value-types.md), queued: real user-defined
+5. [Declared semantic value types](semantic-value-types.md), complete: real user-defined
    AST values through tokens, stacks, reductions and both lexer modes.
 6. [Sparse rule construction/query contracts](sparse-rule-contracts.md), queued:
    omitted/nil versus explicit RHS arrays, identity, guarded lowering and consumers.

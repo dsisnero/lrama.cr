@@ -1,0 +1,80 @@
+{
+  "gates": [
+    {
+      "command": "make lint test",
+      "status": "passed",
+      "evidence": "1570 examples, 0 failures",
+      "log_sha256": "a9e7c895abe73e4b4e795c65dfabb17816beeeac85842c7819d6a42dc1e6c903"
+    },
+    {
+      "command": "make lint (final documented runtime interfaces)",
+      "status": "passed",
+      "evidence": "212 inspected, 0 failures",
+      "log_sha256": "f34892cb8bfe62891d3224a10da362bfb40aa34104dfdc75466d44d454c3b007"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "Generated lexer contracts pass",
+      "log_sha256": "42bcb80ac66465fc8c5fd3efcba47f9856b87c314e2c775f5d5f537589769c5a"
+    },
+    {
+      "command": "make build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully",
+      "log_sha256": "081809b55a226f417af99426f35e25b0c28d6f49d02b8a09b4e1f1b30e09fcb8"
+    },
+    {
+      "command": "make spec-semantic-values",
+      "status": "passed",
+      "evidence": "72 typed Crystal parses plus four real CLI AST parses pass",
+      "log_sha256": "6cb4ad072bc1f5dc160734b2cd0ff085cfa68d8e99e9a61c2e7a7727ec806fc3"
+    },
+    {
+      "command": "make spec-runtime-execution",
+      "status": "passed",
+      "evidence": "24 parses pass across eight programs",
+      "log_sha256": "ebfda43d13a0a743b5b49a086d61fe73d30a8aa96e5d35f83020235aafe206a2"
+    },
+    {
+      "command": "source RSpec: Code/Grammar",
+      "status": "passed",
+      "evidence": "55 examples, 0 failures",
+      "log_sha256": "31b23fae0a85fee5f18d3a2ef49048ddfdf44bc20bb290f343820e488d051301"
+    },
+    {
+      "command": "make inventory porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    },
+    {
+      "command": "ameba audit collectors; Ruby/bash syntax",
+      "status": "passed",
+      "evidence": "2 inspected, 0 failures",
+      "log_sha256": "9b6481cd60c5f57c3ac25157afb634f80ed8fdfbdec222a77b5cbc1072b26980"
+    },
+    {
+      "command": "crystal spec spec/semantic_values_spec.cr",
+      "status": "passed",
+      "evidence": "7 examples, 0 failures",
+      "log_sha256": "693c6f542520621b06921e30950472ae99560d18bb0e44ba312db0d8efa01a8e"
+    },
+    {
+      "command": "make inventory (final plans/receipts)",
+      "status": "passed",
+      "evidence": "1982 rows; source pin/digest, references and export match",
+      "log_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ],
+  "revision": 191,
+  "inventory_counts": {
+    "missing": 1425,
+    "intentional_divergence": 13,
+    "partial": 311,
+    "ported": 233
+  },
+  "inventory_baseline_warning": "17 test-provider report(s) failed; unchanged discovery-only baseline",
+  "parity": "Output and user_actions remain partial; no ported transition applied",
+  "verification_scope": "16 complete LALR/IELR graph records per collector, separate from generated semantic execution"
+}

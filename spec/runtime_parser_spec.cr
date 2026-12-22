@@ -240,7 +240,8 @@ describe "runtime recovery contracts" do
     parser = RecoveryParser.new
     states = [0]
     parser.simulate_token?(states, RuntimeParser::SYM_NUM).should be_true
-    states.should eq([0, 1])
+    # Source yy_process_repairs drains default reductions after consuming NUM.
+    states.should eq([0, 4])
     parser.simulate_token?(states, RuntimeParser::SYM_PLUS).should be_true
     states.should eq([0, 4, 8])
   end

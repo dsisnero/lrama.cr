@@ -4,7 +4,14 @@
 <%= prologue %>
 <% end %>
 
-class <%= @class_name %> < Lrama::Runtime::Parser
+<% if typed_values? %>
+module <%= @class_name %>SemanticTypes
+  alias Value = Lrama::Runtime::Value | <%= declared_value_types.join(" | ") %>
+  alias Token = Lrama::Runtime::TypedToken(Value)
+  alias Lexer = Lrama::Runtime::TypedLexer(Value)
+end
+<% end %>
+class <%= @class_name %> < <%= runtime_parser_type %>
 <% parse_params.each do |parse_param| %>
   getter <%= parse_param[:name] %> : <%= parse_param[:type] %>
 <% end %>
@@ -114,7 +121,7 @@ class <%= @class_name %> < Lrama::Runtime::Parser
   # CST support
   CST_ENABLED = true
 
-  def parse_with_cst(lexer : Lexer, source : String) : Tuple(Int32, Lrama::Runtime::CstData?)
+  def parse_with_cst(lexer : <%= typed_values? ? semantic_lexer_type : "Lexer" %>, source : String) : Tuple(Int32, Lrama::Runtime::CstData?)
     enable_cst(source)
     result = parse(lexer)
     {result, cst_data}
@@ -132,20 +139,20 @@ class <%= @class_name %> < Lrama::Runtime::Parser
 <% error_cases = error_token_cases %>
 <% if !error_cases.empty? %>
 
-  protected def build_repair_token(sym : Int32) : Lrama::Runtime::Token
+  protected def build_repair_token(sym : Int32) : <%= semantic_token_type %>
     case sym
 <% error_cases.each do |error_case| %>
 <%= error_case %>
 <% end %>
     else
-      Lrama::Runtime::Token.new(sym)
+      <%= semantic_token_type %>.new(sym)
     end
   end
 <% end %>
 
 <%= runtime_hooks %>
 
-  def reduce(rule : Int32, values : Array(Lrama::Runtime::Value), locations : Array(Lrama::Runtime::Location?)) : Lrama::Runtime::Value
+  def reduce(rule : Int32, values : Array(<%= semantic_value_type %>), locations : Array(Lrama::Runtime::Location?)) : <%= semantic_value_type %>
     stack_base = values.size - yyr2[rule]
     case rule
     when 0
@@ -173,7 +180,7 @@ end
 {% end %}
 
 class <%= @class_name %>Lexer
-  include Lrama::Runtime::Lexer
+  include <%= semantic_lexer_type %>
 <% lex_params.each do |lex_param| %>
   getter <%= lex_param[:name] %> : <%= lex_param[:type] %>
 <% end %>
@@ -225,7 +232,7 @@ class <%= @class_name %>Lexer
 {% end %}
   end
 
-  def next_token : Lrama::Runtime::Token
+  def next_token : <%= semantic_token_type %>
 {% if flag?(:use_logos_generated_lexer) %}
     lexer = @logos_lexer ||= <%= @class_name %>LogosToken.lexer(@input)
     loop do
@@ -298,9 +305,9 @@ class <%= @class_name %>Lexer
 
   private def eof_token
 <% if @grammar.locations %>
-    Lrama::Runtime::Token.new(<%= @class_name %>::YYEOF, location: token_location(@length, 0))
+    <%= semantic_token_type %>.new(<%= @class_name %>::YYEOF, location: token_location(@length, 0))
 <% else %>
-    Lrama::Runtime::Token.new(<%= @class_name %>::YYEOF)
+    <%= semantic_token_type %>.new(<%= @class_name %>::YYEOF)
 <% end %>
   end
 
@@ -337,13 +344,13 @@ class <%= @class_name %>Lexer
     if YYLEX_KEYWORD[rule_index] == 1
       if keyword_id = keyword_token(start, length)
         token_id = keyword_id
-        return Lrama::Runtime::Token.new(token_id, location: location)
+        return <%= semantic_token_type %>.new(token_id, location: location)
       end
     end
     <% end %>
     value_kind = YYLEX_VALUE_KIND[rule_index]
     if value_kind == 0
-      return Lrama::Runtime::Token.new(token_id, location: location)
+      return <%= semantic_token_type %>.new(token_id, location: location)
     end
     value =
       case value_kind
@@ -360,7 +367,7 @@ class <%= @class_name %>Lexer
       else
         nil
       end
-    Lrama::Runtime::Token.new(token_id, value, location)
+    <%= semantic_token_type %>.new(token_id, value, location)
   end
 
   <% unless lexer_keywords.empty? %>

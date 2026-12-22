@@ -4,13 +4,13 @@
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 
-- **Current focus:** [Public rule code projections](parity/rule-code-projections.md), complete:
-  nil/action translation, grammar-aware tag defaults, rule queries and consumers.
+- **Current focus:** [Sparse rule contracts](parity/sparse-rule-contracts.md), queued:
+  omitted/nil RHS metadata, replacement identity and guarded prepared consumers.
 - **Next up — feature-sized phases:**
-  1. [Declared semantic value/AST types](parity/semantic-value-types.md), queued:
-     Red generated AstNode action compilation, then typed tokens/stacks/reductions and runtime.
-  2. [Sparse rule contracts](parity/sparse-rule-contracts.md), queued:
+  1. [Sparse rule contracts](parity/sparse-rule-contracts.md), queued:
      Red omitted `_rhs`/`rhs` nil defaults, then identity, guards and prepared consumers.
+  2. State/report/counterexample and CLI closeout: reconcile remaining callable
+     surfaces against complete source graphs, reports, outcomes and runtime traces.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
@@ -46,7 +46,8 @@
     are reconciled within the closeout's explicit native boundaries.
   - Runtime/codegen: native generation compiles and executes real Crystal parsers.
     Integrated execution covers values/locations, midrules, params,
-    hooks and recovery; declared AST/object values are next (runtime union is currently primitive-based).
+    hooks and recovery. Declared AST/object/struct values now use a typed semantic
+    channel; existing primitive runtime interfaces remain supported.
     Source C template/public APIs remain explicit native boundaries.
   - CLI/reporters: integrated warning/diagnostic phase complete at native boundaries;
     complete report/trace/CLI and IELR/annotation text has scoped Phase 3 evidence.
@@ -60,26 +61,31 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 233 `ported`, 310 `partial`, 13 `intentional_divergence`,
-    1,426 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 233 `ported`, 311 `partial`, 13 `intentional_divergence`,
+    1,425 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Last checkpoints:** `886c133` reference metadata; `a45d77f` declaration syntax; `d47ba94` integers.
+- **Latest phase:** [Declared semantic values](parity/semantic-value-types.md), complete.
+- **Last checkpoints:** `a73e20a` rule projections; `886c133` reference metadata; `a45d77f` syntax.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-22 UTC):** `make lint` (210 files), `make test` (1,563 examples),
+- **Gates (2026-12-22 UTC):** `make lint` (212 files), `make test` (1,570 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
-  `make spec-logos`, and `make spec-alys` pass. These native results prove
-  regression integrity, not complete parity with the new reference.
-  Rule/code/diagram projections compare 104 paired records, 31 exception / 11 renderer boundaries,
-  seven source / fourteen native-projected C actions and four C / sixteen Crystal parses.
-  Linked diagram/CLI, quote and declaration consumers pass; source Code/Grammar/UserCode RSpec: 60 examples.
-  Actual CLI generation/compilation executes 12 + 30 as result=42/status=0.
-  [Earlier scoped gate results](parity/gate-history.md) retain metadata/declaration/CLI acceptance,
-  prior runtime traces and the last full upstream baseline (803 passing, 2026-11-28).
+  `make spec-logos`, `make spec-alys` and `make porting-worklist` pass.
+  Semantic-value execution compares sixteen source C programs / 18 parses with
+  72 typed Crystal parses and four actual CLI-generated AST parses across both
+  frontends/generated lexer modes. Sixteen LALR/IELR graphs agree per collector;
+  fresh verify/check is eligible at revision 191. Output rows remain partial.
+  Existing runtime replay passes 24 parses in each of eight binaries and six
+  source C hook-trace programs; source Code/Grammar RSpec passes 55 examples.
+  [Semantic receipts](receipts/semantic-values/README.md) retain Red/Green and limits.
+  [Earlier scoped gate results](parity/gate-history.md) and
+  [rule projection receipts](receipts/rule-code-projections/README.md) retain earlier acceptance.
+  The last full upstream baseline is 803 passing (2026-11-28); current scoped
+  native/discovery gates do not prove complete parity with the new reference.
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and other native root record projections. Generated params preserve
@@ -115,6 +121,7 @@
 - **Complete feature group:** [Source files, spans and diagnostics](parity/source-locations.md).
 - **Complete feature group:** [Linked grammar diagrams](parity/linked-diagrams.md).
 - **Complete feature group:** [Grammar diagnostics and CLI warning behavior](parity/grammar-diagnostics.md).
+- **Complete feature group:** [Declared semantic values and ASTs](parity/semantic-value-types.md).
 - **Complete feature group:** [Generated parser semantic/runtime behavior](parity/generated-runtime-execution.md).
 - **Complete feature group:** [Parser analysis reports and IELR visibility](parity/analysis-reports.md).
 - **Complete feature group:** [tooling/signoff and reviewed porting adoption](parity/porting-adoption.md);

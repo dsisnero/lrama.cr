@@ -60,6 +60,34 @@ module Lrama
         raise "Custom skeletons are not supported for Crystal output. Use --skeleton=crystal/parser.ecr."
       end
 
+      PRIMITIVE_VALUE_TYPES = %w[Nil Bool Char Float32 Float64 Int32 Int64 String Symbol]
+
+      private def declared_value_types : Array(String)
+        @grammar.symbols.compact_map(&.tag).map(&.member).select do |name|
+          /\A[A-Z][a-zA-Z0-9_]*\z/.matches?(name) && !PRIMITIVE_VALUE_TYPES.includes?(name)
+        end.uniq!.sort!
+      end
+
+      private def typed_values? : Bool
+        !declared_value_types.empty?
+      end
+
+      private def semantic_value_type : String
+        typed_values? ? "::#{@class_name}SemanticTypes::Value" : "Lrama::Runtime::Value"
+      end
+
+      private def semantic_token_type : String
+        typed_values? ? "::#{@class_name}SemanticTypes::Token" : "Lrama::Runtime::Token"
+      end
+
+      private def semantic_lexer_type : String
+        typed_values? ? "::#{@class_name}SemanticTypes::Lexer" : "Lrama::Runtime::Lexer"
+      end
+
+      private def runtime_parser_type : String
+        typed_values? ? "Lrama::Runtime::TypedParser(#{semantic_value_type})" : "Lrama::Runtime::Parser"
+      end
+
       # Helper method for ECR template
       private def runtime_hooks
         output = IO::Memory.new
@@ -76,7 +104,7 @@ module Lrama
         end
         if code = @grammar.initial_action
           output.puts "  protected def runtime_initial_action : Nil"
-          output.puts "    value = nil.as(Lrama::Runtime::Value)"
+          output.puts "    value = nil.as(#{semantic_value_type})"
           output.puts "    location = initial_location"
           output.puts translate_error_token(code.token_code)
           output.puts "    self.initial_location = location"
@@ -264,7 +292,7 @@ module Lrama
               output.puts "      #{line}"
             end
           end
-          output.puts "      return Lrama::Runtime::Token.new(sym, value, location)"
+          output.puts "      return #{semantic_token_type}.new(sym, value, location)"
           cases << output.to_s
         end
         cases

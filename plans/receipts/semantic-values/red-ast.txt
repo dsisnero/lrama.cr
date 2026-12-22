@@ -1,0 +1,7 @@
+Showing last frame. Use --error-trace for full trace.
+
+In temp/semantic-values/ast.cr:169:115
+
+ 169 | def reduce(rule : Int32, values : Array(Lrama::Runtime::Value), locations : Array(Lrama::Runtime::Location?)) : Lrama::Runtime::Value
+                                                                                                                       ^--------------------
+Error: method Ast#reduce must return (Bool | Char | Float32 | Float64 | Int32 | Int64 | Slice(UInt8) | String | Symbol | Nil) but it is returning (AstNode | Bool | Char | Float32 | Float64 | Int32 | Int64 | Slice(UInt8) | String | Symbol | Nil)
