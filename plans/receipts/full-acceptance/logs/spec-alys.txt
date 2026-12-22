@@ -1,0 +1,2 @@
+bash spec/integration/alys_profile.sh
+Alys traced lrama successfully: 1454 events; JSON, pprof, and folded stacks verified

@@ -322,6 +322,17 @@ observations per frontend and five explicit boundaries pass; ten methods complet
 through Porting evidence at revision 358. Next is the queued [full acceptance and
 ledger closeout](full-acceptance-closeout.md).
 
+## Phase 22 — Full acceptance and ledger closeout (complete)
+
+Completed 2026-12-22: [final classification, fixes, clean-clone and gate evidence](full-acceptance-closeout.md).
+Residual Context/Output/Racc/parser/test/doc/namespace occurrences are reviewed
+through Porting: revision 2079 has missing 0 (244 ported / 1,449 partial / 248
+intentional divergence / 41 skipped). Regenerated the stale tracked SQL example
+parser, fixed nullable-location audit probes, corrected the EOF-repair declaration
+fixture from direct source C evidence, and qualified full upstream/native/
+integration/sample/clean-checkout gates. See [residual API boundaries](residual-api-boundaries.md)
+and [receipts](../receipts/full-acceptance/README.md).
+
 ## Checkpoint history
 
 Historical implementation checkpoints, retained from the live plan; current focus

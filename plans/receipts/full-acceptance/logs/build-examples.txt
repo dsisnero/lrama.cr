@@ -1,0 +1,2 @@
+crystal build examples/sql_parser.cr -o examples/sql_parser
+Built all examples in examples/

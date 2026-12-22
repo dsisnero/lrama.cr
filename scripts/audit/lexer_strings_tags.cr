@@ -2,7 +2,8 @@ require "json"
 require "../../src/lrama"
 
 def strings_tags_site(location)
-  [location.first_line, location.first_column, location.last_line, location.last_column]
+  site = location || raise "Missing token location"
+  [site.first_line, site.first_column, site.last_line, site.last_column]
 end
 
 def strings_tags_references(code)

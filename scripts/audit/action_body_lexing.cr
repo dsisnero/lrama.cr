@@ -4,7 +4,7 @@ require "../../src/lrama"
 def action_body_token(token)
   return unless token
   value = token[1]
-  site = value.location
+  site = value.location || raise "Missing token location"
   [token[0].to_s, value.s_value, [site.first_line, site.first_column, site.last_line, site.last_column]]
 end
 

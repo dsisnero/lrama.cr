@@ -1,10 +1,14 @@
 
 
+
+
 require "../src/lrama/runtime"
 
 
 
+
 class SqlParser < Lrama::Runtime::Parser
+
 
   YYSYMBOL_YYEOF = 0
 
@@ -200,6 +204,7 @@ class SqlParser < Lrama::Runtime::Parser
   YYTABLE_NINF = -21
   YYFINAL = 6
   ERROR_RECOVERY = false
+  HAS_LOCATIONS = false
 
   def yypact : Array(Int32)
     YYPACT
@@ -265,45 +270,254 @@ class SqlParser < Lrama::Runtime::Parser
     ERROR_RECOVERY
   end
 
+   def has_locations? : Bool
+     HAS_LOCATIONS
+    end
+
+    protected def token_name(sym : Int32) : String
+    case sym
+
+    when 0
+      "0"
+
+    when 1
+      "256"
+
+    when 2
+      "257"
+
+    when 3
+      "258"
+
+    when 4
+      "259"
+
+    when 5
+      "260"
+
+    when 6
+      "261"
+
+    when 7
+      "262"
+
+    when 8
+      "263"
+
+    when 9
+      "264"
+
+    when 10
+      "265"
+
+    when 11
+      "266"
+
+    when 12
+      "267"
+
+    when 13
+      "268"
+
+    when 14
+      "269"
+
+    when 15
+      "270"
+
+    when 16
+      "271"
+
+    when 17
+      "272"
+
+    when 18
+      "273"
+
+    when 19
+      "274"
+
+    when 20
+      "275"
+
+    when 21
+      "276"
+
+    when 22
+      "277"
+
+    when 23
+      "278"
+
+    when 24
+      "279"
+
+    when 25
+      "280"
+
+    when 26
+      "281"
+
+    when 27
+      "282"
+
+    when 28
+      "283"
+
+    when 29
+      "284"
+
+    when 30
+      "285"
+
+    when 31
+      "286"
+
+    when 32
+      "287"
+
+    when 33
+      "288"
+
+    when 34
+      "289"
+
+    when 35
+      "290"
+
+    when 36
+      "291"
+
+    when 37
+      "292"
+
+    when 38
+      "0"
+
+    when 39
+      "1"
+
+    when 40
+      "2"
+
+    when 41
+      "3"
+
+    when 42
+      "4"
+
+    when 43
+      "5"
+
+    when 44
+      "6"
+
+    when 45
+      "7"
+
+    when 46
+      "8"
+
+    when 47
+      "9"
+
+    when 48
+      "10"
+
+    when 49
+      "11"
+
+    when 50
+      "12"
+
+    when 51
+      "13"
+
+    when 52
+      "14"
+
+    when 53
+      "15"
+
+    when 54
+      "16"
+
+    when 55
+      "17"
+
+    when 56
+      "18"
+
+    when 57
+      "19"
+
+    when 58
+      "20"
+
+    when 59
+      "21"
+
+    when 60
+      "22"
+
+    when 61
+      "23"
+
+    else
+      "token##{sym}"
+    end
+  end
+
+
+  CST_ENABLED = false
+
+
+
+
+
+
+
   def reduce(rule : Int32, values : Array(Lrama::Runtime::Value), locations : Array(Lrama::Runtime::Location?)) : Lrama::Runtime::Value
+    stack_base = values.size - yyr2[rule]
     case rule
     when 0
       nil
 
     when 1
       # $accept -> input YYEOF
-      values.last?
+      result = value_stack[stack_base + 0]?
+      result
 
 
     when 2
       # input -> select_stmt SEMICOLON
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                set_tree(s(values[0]))
+                set_tree(s(value_stack[stack_base + 0]))
 
       result
 
 
     when 3
       # select_stmt -> SELECT distinct_opt select_list FROM table_ref join_list where_clause group_clause order_clause limit_clause
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
                       result = node("SELECT", [
-                        s(values[1]),
-                        s(values[2]),
-                        node("FROM", [s(values[4])]),
-                        s(values[5]),
-                        s(values[6]),
-                        s(values[7]),
-                        s(values[8]),
-                        s(values[9]),
+                        s(value_stack[stack_base + 1]),
+                        s(value_stack[stack_base + 2]),
+                        node("FROM", [s(value_stack[stack_base + 4])]),
+                        s(value_stack[stack_base + 5]),
+                        s(value_stack[stack_base + 6]),
+                        s(value_stack[stack_base + 7]),
+                        s(value_stack[stack_base + 8]),
+                        s(value_stack[stack_base + 9]),
                       ])
 
       result
 
 
     when 4
-      # distinct_opt -> %empty
+      # distinct_opt -> ε
       result = nil
 
                        result = ""
@@ -313,7 +527,7 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 5
       # distinct_opt -> DISTINCT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
                        result = "DISTINCT"
 
@@ -322,7 +536,7 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 6
       # select_list -> STAR
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
                       result = node("STAR", [] of String)
 
@@ -331,87 +545,87 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 7
       # select_list -> column_list
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                      result = node("COLUMNS", [s(values[0])])
+                      result = node("COLUMNS", [s(value_stack[stack_base + 0])])
 
       result
 
 
     when 8
       # column_list -> column_ref
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                      result = s(values[0])
+                      result = s(value_stack[stack_base + 0])
 
       result
 
 
     when 9
       # column_list -> column_list COMMA column_ref
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                      result = node("COLUMNS", [s(values[0]), s(values[2])])
+                      result = node("COLUMNS", [s(value_stack[stack_base + 0]), s(value_stack[stack_base + 2])])
 
       result
 
 
     when 10
       # column_ref -> IDENT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                     result = node("COLUMN #{s(values[0])}", [] of String)
+                     result = node("COLUMN #{s(value_stack[stack_base + 0])}", [] of String)
 
       result
 
 
     when 11
       # column_ref -> IDENT AS IDENT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                     result = node("COLUMN #{s(values[0])}", [node("AS #{s(values[2])}", [] of String)])
+                     result = node("COLUMN #{s(value_stack[stack_base + 0])}", [node("AS #{s(value_stack[stack_base + 2])}", [] of String)])
 
       result
 
 
     when 12
       # column_ref -> IDENT IDENT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                     result = node("COLUMN #{s(values[0])}", [node("ALIAS #{s(values[1])}", [] of String)])
+                     result = node("COLUMN #{s(value_stack[stack_base + 0])}", [node("ALIAS #{s(value_stack[stack_base + 1])}", [] of String)])
 
       result
 
 
     when 13
       # table_ref -> IDENT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                    result = node("TABLE #{s(values[0])}", [] of String)
+                    result = node("TABLE #{s(value_stack[stack_base + 0])}", [] of String)
 
       result
 
 
     when 14
       # table_ref -> IDENT AS IDENT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                    result = node("TABLE #{s(values[0])}", [node("AS #{s(values[2])}", [] of String)])
+                    result = node("TABLE #{s(value_stack[stack_base + 0])}", [node("AS #{s(value_stack[stack_base + 2])}", [] of String)])
 
       result
 
 
     when 15
       # table_ref -> IDENT IDENT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                    result = node("TABLE #{s(values[0])}", [node("ALIAS #{s(values[1])}", [] of String)])
+                    result = node("TABLE #{s(value_stack[stack_base + 0])}", [node("ALIAS #{s(value_stack[stack_base + 1])}", [] of String)])
 
       result
 
 
     when 16
-      # join_list -> %empty
+      # join_list -> ε
       result = nil
 
                     result = ""
@@ -421,35 +635,35 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 17
       # join_list -> join_clause
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                    result = node("JOINS", [s(values[0])])
+                    result = node("JOINS", [s(value_stack[stack_base + 0])])
 
       result
 
 
     when 18
       # join_list -> join_list join_clause
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                    result = node("JOINS", [s(values[0]), s(values[1])])
+                    result = node("JOINS", [s(value_stack[stack_base + 0]), s(value_stack[stack_base + 1])])
 
       result
 
 
     when 19
       # join_clause -> join_type JOIN table_ref ON condition
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                      label = s(values[0])
+                      label = s(value_stack[stack_base + 0])
                       label = label.empty? ? "JOIN" : "#{label} JOIN"
-                      result = node(label, [s(values[2]), node("ON", [s(values[4])])])
+                      result = node(label, [s(value_stack[stack_base + 2]), node("ON", [s(value_stack[stack_base + 4])])])
 
       result
 
 
     when 20
-      # join_type -> %empty
+      # join_type -> ε
       result = nil
 
                     result = ""
@@ -459,7 +673,7 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 21
       # join_type -> INNER
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
                     result = "INNER"
 
@@ -468,7 +682,7 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 22
       # join_type -> LEFT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
                     result = "LEFT"
 
@@ -477,7 +691,7 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 23
       # join_type -> RIGHT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
                     result = "RIGHT"
 
@@ -486,7 +700,7 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 24
       # join_type -> LEFT OUTER
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
                     result = "LEFT OUTER"
 
@@ -495,7 +709,7 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 25
       # join_type -> RIGHT OUTER
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
                     result = "RIGHT OUTER"
 
@@ -503,7 +717,7 @@ class SqlParser < Lrama::Runtime::Parser
 
 
     when 26
-      # where_clause -> %empty
+      # where_clause -> ε
       result = nil
 
                        result = ""
@@ -513,15 +727,15 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 27
       # where_clause -> WHERE condition
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                       result = node("WHERE", [s(values[1])])
+                       result = node("WHERE", [s(value_stack[stack_base + 1])])
 
       result
 
 
     when 28
-      # group_clause -> %empty
+      # group_clause -> ε
       result = nil
 
                        result = ""
@@ -531,33 +745,33 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 29
       # group_clause -> GROUP BY group_list
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                       result = node("GROUP BY", [s(values[2])])
+                       result = node("GROUP BY", [s(value_stack[stack_base + 2])])
 
       result
 
 
     when 30
       # group_list -> column_ref
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                     result = s(values[0])
+                     result = s(value_stack[stack_base + 0])
 
       result
 
 
     when 31
       # group_list -> group_list COMMA column_ref
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                     result = node("GROUP BY", [s(values[0]), s(values[2])])
+                     result = node("GROUP BY", [s(value_stack[stack_base + 0]), s(value_stack[stack_base + 2])])
 
       result
 
 
     when 32
-      # order_clause -> %empty
+      # order_clause -> ε
       result = nil
 
                        result = ""
@@ -567,47 +781,47 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 33
       # order_clause -> ORDER BY order_list
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                       result = node("ORDER BY", [s(values[2])])
+                       result = node("ORDER BY", [s(value_stack[stack_base + 2])])
 
       result
 
 
     when 34
       # order_list -> order_item
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                     result = s(values[0])
+                     result = s(value_stack[stack_base + 0])
 
       result
 
 
     when 35
       # order_list -> order_list COMMA order_item
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                     result = node("ORDER BY", [s(values[0]), s(values[2])])
+                     result = node("ORDER BY", [s(value_stack[stack_base + 0]), s(value_stack[stack_base + 2])])
 
       result
 
 
     when 36
       # order_item -> column_ref order_dir
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                     dir = s(values[1])
+                     dir = s(value_stack[stack_base + 1])
                      if dir.empty?
-                       result = s(values[0])
+                       result = s(value_stack[stack_base + 0])
                      else
-                       result = node("ORDER #{dir.strip}", [s(values[0])])
+                       result = node("ORDER #{dir.strip}", [s(value_stack[stack_base + 0])])
                      end
 
       result
 
 
     when 37
-      # order_dir -> %empty
+      # order_dir -> ε
       result = nil
 
                     result = ""
@@ -617,7 +831,7 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 38
       # order_dir -> ASC
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
                     result = "ASC"
 
@@ -626,7 +840,7 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 39
       # order_dir -> DESC
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
                     result = "DESC"
 
@@ -634,7 +848,7 @@ class SqlParser < Lrama::Runtime::Parser
 
 
     when 40
-      # limit_clause -> %empty
+      # limit_clause -> ε
       result = nil
 
                       result = ""
@@ -644,15 +858,15 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 41
       # limit_clause -> LIMIT NUMBER offset_clause
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                      result = node("LIMIT #{s(values[1])}", [s(values[2])])
+                      result = node("LIMIT #{s(value_stack[stack_base + 1])}", [s(value_stack[stack_base + 2])])
 
       result
 
 
     when 42
-      # offset_clause -> %empty
+      # offset_clause -> ε
       result = nil
 
                        result = ""
@@ -662,132 +876,132 @@ class SqlParser < Lrama::Runtime::Parser
 
     when 43
       # offset_clause -> OFFSET NUMBER
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                       result = node("OFFSET #{s(values[1])}", [] of String)
+                       result = node("OFFSET #{s(value_stack[stack_base + 1])}", [] of String)
 
       result
 
 
     when 44
       # condition -> condition AND condition
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                    result = node("AND", [s(values[0]), s(values[2])])
+                    result = node("AND", [s(value_stack[stack_base + 0]), s(value_stack[stack_base + 2])])
 
       result
 
 
     when 45
       # condition -> condition OR condition
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                    result = node("OR", [s(values[0]), s(values[2])])
+                    result = node("OR", [s(value_stack[stack_base + 0]), s(value_stack[stack_base + 2])])
 
       result
 
 
     when 46
       # condition -> NOT condition
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                    result = node("NOT", [s(values[1])])
+                    result = node("NOT", [s(value_stack[stack_base + 1])])
 
       result
 
 
     when 47
       # condition -> LPAREN condition RPAREN
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                    result = s(values[1])
+                    result = s(value_stack[stack_base + 1])
 
       result
 
 
     when 48
       # condition -> predicate
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                    result = s(values[0])
+                    result = s(value_stack[stack_base + 0])
 
       result
 
 
     when 49
       # predicate -> expr comp_op expr
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-                   result = node("COMPARE #{s(values[1])}", [s(values[0]), s(values[2])])
+                   result = node("COMPARE #{s(value_stack[stack_base + 1])}", [s(value_stack[stack_base + 0]), s(value_stack[stack_base + 2])])
 
       result
 
 
     when 50
       # comp_op -> EQ
-      result = values.last?
+      result = value_stack[stack_base + 0]?
        result = "="
       result
 
 
     when 51
       # comp_op -> NE
-      result = values.last?
+      result = value_stack[stack_base + 0]?
        result = "!="
       result
 
 
     when 52
       # comp_op -> LT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
        result = "<"
       result
 
 
     when 53
       # comp_op -> GT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
        result = ">"
       result
 
 
     when 54
       # comp_op -> LE
-      result = values.last?
+      result = value_stack[stack_base + 0]?
        result = "<="
       result
 
 
     when 55
       # comp_op -> GE
-      result = values.last?
+      result = value_stack[stack_base + 0]?
        result = ">="
       result
 
 
     when 56
       # expr -> IDENT
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-               result = node("IDENT #{s(values[0])}", [] of String)
+               result = node("IDENT #{s(value_stack[stack_base + 0])}", [] of String)
 
       result
 
 
     when 57
       # expr -> NUMBER
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-               result = node("NUMBER #{s(values[0])}", [] of String)
+               result = node("NUMBER #{s(value_stack[stack_base + 0])}", [] of String)
 
       result
 
 
     when 58
       # expr -> STRING
-      result = values.last?
+      result = value_stack[stack_base + 0]?
 
-               result = node("STRING #{s(values[0])}", [] of String)
+               result = node("STRING #{s(value_stack[stack_base + 0])}", [] of String)
 
       result
 
@@ -798,10 +1012,39 @@ class SqlParser < Lrama::Runtime::Parser
   end
 end
 
+{% if flag?(:use_logos_generated_lexer) %}
+
+require "logos"
+{% end %}
+{% if flag?(:use_logos_generated_lexer) %}
+Logos.define SqlParserLogosToken do
+  error_type Nil
+  skip_regex "[ \\t\\r\\n]+", :R0, priority: 15
+  regex "'[^']*'", :R1, priority: 14
+  regex "[0-9]+(?:\\.[0-9]+)?", :R2, priority: 13
+  regex "[A-Za-z_][A-Za-z0-9_]*", :R3, priority: 12
+  token ",", :R4, priority: 11
+  token "*", :R5, priority: 10
+  token ";", :R6, priority: 9
+  token "(", :R7, priority: 8
+  token ")", :R8, priority: 7
+  token "<=", :R9, priority: 6
+  token ">=", :R10, priority: 5
+  token "!=", :R11, priority: 4
+  token "=", :R12, priority: 3
+  token "<", :R13, priority: 2
+  token ">", :R14, priority: 1
+end
+{% end %}
 
 class SqlParserLexer
   include Lrama::Runtime::Lexer
 
+{% if flag?(:use_logos_generated_lexer) %}
+  @logos_lexer : Logos::Lexer(SqlParserLogosToken, String, Logos::NoExtras, Nil)? = nil
+{% end %}
+
+{% unless flag?(:use_logos_generated_lexer) %}
   YYLEX_TABLES = [
     [
     -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1,
@@ -1328,6 +1571,7 @@ class SqlParserLexer
     14, 3, 11, -1, 1, -1, 9, 10, 3, -1, -1, 2
   ]
   ]
+{% end %}
   YYLEX_STATE_COUNT = 1
   YYLEX_KIND = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
   YYLEX_TOKEN = [-1, SqlParser::YYSYMBOL_STRING, SqlParser::YYSYMBOL_NUMBER, SqlParser::YYSYMBOL_IDENT, SqlParser::YYSYMBOL_COMMA, SqlParser::YYSYMBOL_STAR, SqlParser::YYSYMBOL_SEMICOLON, SqlParser::YYSYMBOL_LPAREN, SqlParser::YYSYMBOL_RPAREN, SqlParser::YYSYMBOL_LE, SqlParser::YYSYMBOL_GE, SqlParser::YYSYMBOL_NE, SqlParser::YYSYMBOL_EQ, SqlParser::YYSYMBOL_LT, SqlParser::YYSYMBOL_GT]
@@ -1347,16 +1591,41 @@ class SqlParserLexer
     @bytes = @input.to_slice
     @length = @bytes.size
     @state = STATE_INITIAL
+
   end
 
   def begin(state : Int32)
+{% if flag?(:use_logos_generated_lexer) %}
+    raise "Logos generated lexer currently supports only INITIAL state" unless state == STATE_INITIAL
+    @state = state
+{% else %}
     if state < 0 || state >= YYLEX_STATE_COUNT
       raise "Unknown lexer state: #{state}"
     end
     @state = state
+{% end %}
   end
 
   def next_token : Lrama::Runtime::Token
+{% if flag?(:use_logos_generated_lexer) %}
+    lexer = @logos_lexer ||= SqlParserLogosToken.lexer(@input)
+    loop do
+      token = lexer.next
+      return eof_token if token.is_a?(Iterator::Stop)
+
+      result = token.as(Logos::Result(SqlParserLogosToken, Nil))
+      unless result.ok?
+        bad = lexer.slice.to_slice.first?
+        raise "Unexpected character: #{bad || 0_u8}"
+      end
+
+      span = lexer.span
+      rule_index = logos_rule_index(result.unwrap)
+      raise "Unexpected token: #{lexer.slice}" if rule_index < 0
+      @index = span.end
+      return build_token(rule_index, span.begin, span.end - span.begin)
+    end
+{% else %}
     while @index < @length
       start = @index
       dfa_state = 0
@@ -1394,22 +1663,73 @@ class SqlParserLexer
       return build_token(last_accept, start, last_index - start)
     end
 
-    Lrama::Runtime::Token.new(SqlParser::YYEOF)
+    eof_token
+{% end %}
   end
+
+{% if flag?(:use_logos_generated_lexer) %}
+  private def logos_rule_index(token : SqlParserLogosToken) : Int32
+    case token
+    when .r0?
+      0
+    when .r1?
+      1
+    when .r2?
+      2
+    when .r3?
+      3
+    when .r4?
+      4
+    when .r5?
+      5
+    when .r6?
+      6
+    when .r7?
+      7
+    when .r8?
+      8
+    when .r9?
+      9
+    when .r10?
+      10
+    when .r11?
+      11
+    when .r12?
+      12
+    when .r13?
+      13
+    when .r14?
+      14
+    else
+      -1
+    end
+  end
+{% end %}
+
+  private def eof_token
+
+    Lrama::Runtime::Token.new(SqlParser::YYEOF)
+
+  end
+
+
 
   private def build_token(rule_index : Int32, start : Int32, length : Int32)
     token_id = YYLEX_TOKEN[rule_index]
 
+    location = nil
+
+
     if YYLEX_KEYWORD[rule_index] == 1
       if keyword_id = keyword_token(start, length)
         token_id = keyword_id
-        return Lrama::Runtime::Token.new(token_id)
+        return Lrama::Runtime::Token.new(token_id, location: location)
       end
     end
 
     value_kind = YYLEX_VALUE_KIND[rule_index]
     if value_kind == 0
-      return Lrama::Runtime::Token.new(token_id)
+      return Lrama::Runtime::Token.new(token_id, location: location)
     end
     value =
       case value_kind
@@ -1421,10 +1741,12 @@ class SqlParserLexer
         String.new(@bytes[start, length])
       when 4
         String.new(@bytes[start, length])
+      when 5
+        @bytes[start, length]
       else
         nil
       end
-    Lrama::Runtime::Token.new(token_id, value)
+    Lrama::Runtime::Token.new(token_id, value, location)
   end
 
 
@@ -1677,5 +1999,4 @@ if PROGRAM_NAME.ends_with?("sql_parser")
     end
   end
 end
-
 

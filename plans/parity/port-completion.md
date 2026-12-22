@@ -1,10 +1,12 @@
-# Complete-port goal (active)
+# Complete-port goal — closeout complete
 
 Objective requested by the user: complete lrama.cr against the pinned source,
 with code gates and commit/sync after each coherent phase. The reference remains
 ruby/lrama `v0.8.0-193-g6e5d75d9` (`6e5d75d9679195e0973e87b7d0736da0dfb6549c`).
-Progress stays in the canonical SQLite ledger and exported inventory; missing
-means unreviewed, and counts are not completion percentages.
+Progress lives in the canonical SQLite ledger and exported inventory; all
+1,982 occurrences are reviewed at revision 2079 (missing 0; 244 ported, 1,449
+partial, 248 intentional divergence, 41 skipped) with explicit native boundaries
+in [residual API boundaries](residual-api-boundaries.md).
 
 ## Exit criteria
 
@@ -51,9 +53,10 @@ means unreviewed, and counts are not completion percentages.
    complete: source-shaped Command workflow, Logger contracts, Reporter/Tracer
    keyword/option routing, public sub-tracers, scoped completion and explicit
    profile/header/C-output/error boundaries.
-10. [Full acceptance and ledger closeout](full-acceptance-closeout.md), queued:
-    review residual Context/Output/Parser rows, qualify clean installation and the
-    full upstream/native suites, update public docs and record the exact final scope.
+10. [Full acceptance and ledger closeout](full-acceptance-closeout.md), complete:
+    all residual rows reviewed/classified, stale example parser and audit/location
+    scripts fixed, full upstream/native/integration/sample/clean-clone gates
+    recorded, and public docs updated to the delivered scope.
 
 At activation each phase gets its concrete failing contract and observable exit
 checks before behavior changes. The source resolver selection re-audit remains

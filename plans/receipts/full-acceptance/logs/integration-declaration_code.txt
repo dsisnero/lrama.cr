@@ -1,0 +1,1 @@
+74 complete declaration observations match both frontends; 48 parses and 16 repair probes pass across eight generated programs.

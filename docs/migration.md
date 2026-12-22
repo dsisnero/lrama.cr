@@ -35,18 +35,34 @@ printf "SELECT id, name FROM users WHERE age > 18 AND active = 1;\n" | temp/sql_
 
 ## Current Capabilities
 
-- Lexer + grammar parser for `.y` files.
-- Grammar analysis, LALR state generation, and conflict reporting.
-- Crystal code generation with compressed tables and action translation.
-- Optional report output (`--report` and `--report-file`).
-- Diagram output renders linked railroad SVGs with reverse references (`--diagram`).
+- `.y` lexer/parser with both default and optional Logos grammar frontends.
+- Ordered declarations, parameterized/inline rules, tags/typed values, source
+  spans/carets, warnings, conflict expectations and strict declaration diagnostics.
+- LALR/IELR state construction, conflict selection/counts, counterexample
+  paths/derivations and complete grammar/rule/terms/precedence/state/IELR reports.
+- Source-shaped CLI options/defines/input ownership, `Lrama::Command`,
+  `Logger`, `Reporter` and `Tracer` APIs with actual CLI and generated execution.
+- Crystal parser generation with compressed tables, action translation, typed
+  semantic values, locations, hooks, parameters, error recovery, CST support and
+  both default and Logos generated lexers.
+- Linked SVG railroad diagrams with reverse references (`--diagram`).
 
 ## Gaps And Differences From Ruby Lrama
 
-- The default skeleton is `crystal/parser.ecr`; Ruby C skeletons are not supported
-  in the Crystal CLI yet.
+- Ruby C skeletons and C header output are not supported; native output is
+  Crystal (`crystal/parser.ecr`) with explicit header/error boundaries.
+- Source C template `Output`/`Context`/`ERB` and Racc parser internals are
+  replaced by `Generator::Crystal`/`TableBuilder`/`GrammarParser`; source-shaped
+  aux/code data and equivalent observable behavior are covered by phase evidence.
+- Optional Ruby `stackprof`/`memory_profiler` modules are replaced by native
+  `Profiler` timing/GC summaries; CLI TTY styling and some error/help wording
+  remain deliberate native boundaries.
 - Diagram SVG geometry/style and section records follow the documented native format.
-- Some CLI behaviors are present but are no-ops until codegen completes.
+- Automatic token codes beyond Int32 raise checked overflow; source arbitrary
+  integers, mutable/frozen collection differences and resolver lookup/validation
+  re-audit remain explicit deferred boundaries. See
+  [full acceptance](../plans/parity/full-acceptance-closeout.md) and
+  [residual API boundaries](../plans/parity/residual-api-boundaries.md).
 
 ## Migration Tips
 

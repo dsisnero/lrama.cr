@@ -9,7 +9,8 @@ value=11
 status=0
 input=""
 syntax
-status=1
+value=11
+status=0
 Replaced
 repair=23
 input="4;"
@@ -21,4 +22,5 @@ value=23
 status=0
 input=""
 syntax
-status=1
+value=23
+status=0

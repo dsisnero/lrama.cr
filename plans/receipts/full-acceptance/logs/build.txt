@@ -1,0 +1,3 @@
+shards build
+I: Dependencies are satisfied
+I: Building: lrama

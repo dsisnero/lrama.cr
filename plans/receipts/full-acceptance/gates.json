@@ -1,0 +1,119 @@
+{
+  "reference": "ruby/lrama v0.8.0-193-g6e5d75d9 (6e5d75d9679195e0973e87b7d0736da0dfb6549c)",
+  "date": "2026-12-22",
+  "gates": [
+    {
+      "command": "make lint",
+      "status": "passed",
+      "evidence": "223 files inspected, 0 failures",
+      "log": "logs/lint.txt",
+      "log_sha256": "46fdcb4e3883e132c37e5b3267197e8c6007b662001190982fb2d949d58c7582"
+    },
+    {
+      "command": "make test",
+      "status": "passed",
+      "evidence": "1611 examples, 0 failures, 0 errors, 0 pending",
+      "log": "logs/test.txt",
+      "log_sha256": "7d2ddcd453c755dec3bda9c4bf6aab96b7a284fab797af8db50bf4f85f222291"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "1611 examples plus generated lexer contracts pass in default and Logos backends",
+      "log": "logs/spec-logos.txt",
+      "log_sha256": "efbb8514d7624cd7e0308975ac827dacb44b615f558dff5afefadf40e836012e"
+    },
+    {
+      "command": "make spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully: 1454 events; JSON, pprof and folded stacks verified",
+      "log": "logs/spec-alys.txt",
+      "log_sha256": "5bbdddf3b8bcc6b22b94813e8c5458fb62e3ac637bb4a778a424d616f8ccdb5b"
+    },
+    {
+      "command": "make build",
+      "status": "passed",
+      "evidence": "shards build: dependencies satisfied, lrama built",
+      "log": "logs/build.txt",
+      "log_sha256": "8ea7d907b419beb36a0f6598f8ec264af5fe3911d372b82034b236d89cec33fb"
+    },
+    {
+      "command": "make build-examples",
+      "status": "passed",
+      "evidence": "Built all examples in examples/",
+      "log": "logs/build-examples.txt",
+      "log_sha256": "52129a942a20fa47c0634007f540aabd06b04daf55e3121509fd19c3bc809717"
+    },
+    {
+      "command": "make samples-all",
+      "status": "passed",
+      "evidence": "Crystal and Ruby C sample binaries completed",
+      "log": "logs/samples-all.txt",
+      "log_sha256": "9004de0adec7ccefabd54e6d92872d34804934bd4911d96e5a6a485fd9c8c0f3"
+    },
+    {
+      "command": "full upstream RSpec (isolated git config)",
+      "status": "passed",
+      "evidence": "803 examples, 0 failures (Line coverage 97.31%, branch coverage 87.70%)",
+      "log": "logs/upstream-rspec.txt",
+      "log_sha256": "ee9dc2e670e727342950ad17253b2761495378b2146a20d4f5f7b57828bad647"
+    },
+    {
+      "command": "make porting-worklist",
+      "status": "passed",
+      "evidence": "Reconciliation/worklist emitted; 17 source test-provider warnings unchanged",
+      "log": "logs/porting-worklist.txt",
+      "log_sha256": "ebb9ad9a9e985fb089ef9949e8acb20e6c8df704dfd025cfa4d0d7d239abbc74"
+    },
+    {
+      "command": "make inventory",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows; source pin/digest, references and export match)",
+      "log": "logs/inventory.txt",
+      "log_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    },
+    {
+      "command": "full integration matrix (57 scripts)",
+      "status": "passed",
+      "evidence": "57/57 PASS; declaration_code and linked_diagrams rerun after their fixes and archived",
+      "log": "logs/integration-results.txt",
+      "log_sha256": "13dca48ebefa51c73696e8ff22a88267afdf12f8dc03d57a6b349283a9111ef4"
+    },
+    {
+      "command": "scripts/audit compile sweep",
+      "status": "passed",
+      "evidence": "All scripts/audit/*.cr compile after nullable-location fixes",
+      "log": "logs/script-compile-sweep.txt",
+      "log_sha256": "b58f549dfcb8d38bcce4281bf28eaf457d23f157153c1f94ba842abdb666693f"
+    }
+  ],
+  "revision": 2079,
+  "inventory_counts": {
+    "ported": 244,
+    "partial": 1449,
+    "intentional_divergence": 248,
+    "skipped": 41,
+    "missing": 0,
+    "total": 1982
+  },
+  "residual_review": {
+    "file": "residual-review.json",
+    "sha256": "e7bfc40333c46d458aad04a36c90d7c2c1d5ae651b1558865ed4c76b50cbdee6",
+    "reviewed_rows": 1721,
+    "upstream_test_occurrences": 604,
+    "documentation_example_rows": 41,
+    "replaced_internal_rows": 231,
+    "prior_intentional_divergence_rows": 17
+  },
+  "red_green": [
+    "red-example-parser.txt -> regenerated examples/sql_parser.cr; make build-examples passes",
+    "red-audit-script.txt -> nullable locations fixed; script-compile-sweep and integration scripts pass",
+    "red-declaration-code.txt -> direct source C confirmation; declaration_code integration passes"
+  ],
+  "source_warning_baseline": "17 test-provider report(s) failed; unchanged source-only discovery baseline",
+  "environment": {
+    "crystal": "1.22.3",
+    "ruby": "4.0.10 (mise for upstream RSpec)",
+    "git_config": "GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null for upstream RSpec and fresh-clone shards install"
+  }
+}

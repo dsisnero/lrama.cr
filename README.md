@@ -35,7 +35,16 @@ crystal spec
 
 ## Status
 
-Early scaffolding: lexer, fixtures, and specs are in place to validate token streams and locations. Parser generation is in active development.
+The Crystal port implements the grammar frontend, LALR/IELR state analysis,
+conflict/counterexample diagnostics, linked diagrams, CLI/option lifecycle,
+reporters/tracers, Crystal code generation and the generated parser runtime.
+The full unchanged upstream RSpec suite passes 803 examples, both native spec
+frontends pass 1,611 examples, and the complete integration/sample matrices pass.
+All 1,982 ledger occurrences are reviewed; explicit native boundaries (C/Crystal
+generated text, optional Ruby profile gems, C templates/header output, Ruby-only
+internal parser/context helpers and deferred resolver lookup re-audit) are
+recorded in [full acceptance](plans/parity/full-acceptance-closeout.md) and
+[residual API boundaries](plans/parity/residual-api-boundaries.md).
 
 ## Development
 

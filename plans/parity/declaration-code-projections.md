@@ -60,7 +60,10 @@ by the oracle collector; the native getter remains an extension.
 The same gate compiles eight LALR/IELR × frontend × generated-lexer programs. Each
 executes two record variants: parsed repair value 11 and replacement repair value
 23. Forty-eight parses and sixteen direct repair probes assert full expected
-output: normal value 4, missing-NUM insertion before `;`, and unchanged EOF failure.
+output: normal value 4 and missing-NUM insertion before `;`. Full acceptance later
+confirmed by direct source C execution that empty input also inserts the missing
+NUM/SEMI pair and yields `value=11/23`, status 0 (with syntax diagnostic retained);
+`spec/fixtures/declaration_code/native.expected` was corrected accordingly.
 The [generated helper](../../scripts/audit/declaration_code_execution.cr) checks
 real compiler/runtime behavior; it does not compare native repair to source C.
 

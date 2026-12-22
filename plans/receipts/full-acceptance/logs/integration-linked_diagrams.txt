@@ -1,0 +1,3 @@
+Diagram CLI paths and complete link graph pass.
+Diagram CLI paths and complete link graph pass.
+Linked diagram sections, labels, references, grammar preservation and CLI execution pass in both frontends.

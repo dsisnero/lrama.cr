@@ -4,18 +4,17 @@
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 
-- **Current focus:** [Full acceptance and ledger closeout](parity/full-acceptance-closeout.md), queued:
-  review residual Context/Output/Parser rows, clean install/build, full upstream suite and final docs.
-- **Next up — feature-sized phases:**
-  1. [Full acceptance and ledger closeout](parity/full-acceptance-closeout.md), queued:
-     audit residual in-scope inventory, qualify clean install and full suites, finalize docs/status.
-     Resolver re-audit stays deferred; retain existing selection evidence.
-  [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
-  Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
-- **Completed CLI report APIs:** revision 358; 70 shared observations/5 boundaries per frontend,
-  10 completed rows, four explicit profile-gem divergences, all native/source receipts archived.
-  [CLI lifecycle](parity/cli-lifecycle-contracts.md) and
-  [CLI report APIs](parity/cli-report-api-contracts.md) are complete; read their receipts.
+- **Current focus:** none — scoped closeout complete. All 1,982 occurrences are reviewed
+  at ledger revision 2079 (missing 0; 244 ported / 1,449 partial / 248 intentional divergence /
+  41 skipped). [Residual API boundaries](parity/residual-api-boundaries.md) and
+  [full acceptance](parity/full-acceptance-closeout.md) state exact delivered scope.
+- **Next up — feature-sized phases:** none queued. Resolver lookup/validation re-audit
+  stays deferred at the user's request; preserve existing selection evidence and native
+  boundaries. [Completed phase scopes](parity/feature-phases.md) retain prior work.
+- **Final closeout:** [full acceptance](parity/full-acceptance-closeout.md) complete with
+  clean-checkout/build, full upstream 803/native 1,611/integration/sample gates and
+  [receipts](receipts/full-acceptance/README.md). 604 upstream tests map to native suites;
+  41 doc example rows are skipped; 231 replaced internals are intentional divergences.
 - **Status by area:**
   - Tooling: Chiasmus `601b89e` / Porting `a310f07` fix declaration coverage;
     full reviewed imports, evidence completion, fresh-clone bootstrap and rejection
@@ -70,32 +69,29 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 244 `ported`, 363 `partial`, 17 `intentional_divergence`,
-    1,358 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 244 `ported`, 1,449 `partial`, 248 `intentional_divergence`,
+    41 `skipped`, 0 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [CLI command, logger, reporter and tracer contracts](parity/cli-report-api-contracts.md), complete.
-- **Next phases:** [full acceptance and ledger closeout](parity/full-acceptance-closeout.md), queued.
+- **Latest phase:** [Full acceptance and ledger closeout](parity/full-acceptance-closeout.md), complete.
+- **Next phases:** none queued; resolver re-audit deferred at user request.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Last completed phase gates (2026-12-22 UTC):** `make lint` (215 files), `make test` (1,597 examples),
-  `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
-  `make spec-logos` (1,597 examples + generated lexer contracts), `make spec-alys`,
-  `make spec-cli-lifecycle`, `make spec-feature-flags`, `make spec-diagnostics`,
-  `make spec-analysis-reports`, `make spec-cli-report` and `make porting-worklist` pass.
-  CLI report APIs compare 70 shared observations and five boundaries per frontend;
-  ten Logger/tracer-subclass methods complete to `ported`; four profile-gem methods are
-  explicit intentional divergences. Revision 358 has 244 ported / 363 partial /
-  17 divergence / 1,358 missing. Receipts retain 70-case source/native/Logos evidence.
+- **Last completed phase gates (2026-12-22 UTC):** `make lint` (223 files), `make test`
+  (1,611 examples), `make spec-logos`, `make spec-alys`, `make build-examples`,
+  `make samples-all`, all integration scripts, full upstream RSpec (803 examples,
+  isolated git config), `make porting-worklist`, `make inventory` (1,982 rows) and
+  clean-checkout install/build/sample checks pass. Closeout review maps all rows at
+  revision 2079 with missing 0 in [residual API boundaries](parity/residual-api-boundaries.md);
+  fixed stale tracked SQL example output, nullable-location audit probes and EOF-repair
+  declaration fixture from source C evidence. [Full receipts](receipts/full-acceptance/README.md),
   [CLI lifecycle receipts](receipts/cli-lifecycle/README.md) and
-  [CLI report receipts](receipts/cli-report/README.md) retain Reds/Green, complete payloads,
-  source-only limits and native boundaries. Nearest option/command RSpec passes 55
-  examples; full upstream RSpec passes 803 examples (2026-12-22, isolated git config).
-  Scoped native/discovery gates do not prove complete parity with the new reference.
+  [CLI report receipts](receipts/cli-report/README.md) retain complete evidence; the
+  17 source discovery provider warnings remain the known baseline.
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and other native root record projections. Generated params preserve
@@ -112,6 +108,8 @@
   debug/header/custom-skeleton/profile and `--cst` surfaces are explicit boundaries;
   native profile gems are replaced by Profiler summaries (intentional divergence);
   source C/header/TTY/error-class boundaries and the tracer CLI alias stay explicit.
+  Closeout records all remaining C/Context/Output/Racc/ERB and documentation/test
+  boundaries in residual-api-boundaries.md; no missing ledger rows remain.
 - **Tooling integration (2026-12-19):** strict reviewed transfer preserves every
   original decision; [exact rebuild evidence](parity/porting-discovery-rebuild.md).
   `make porting-readiness` and adoption acceptance pass. Both real Counter
@@ -125,6 +123,8 @@
 
 ## Current work and evidence
 
+- **Complete feature group:** [Full acceptance and ledger closeout](parity/full-acceptance-closeout.md);
+  [residual boundaries](parity/residual-api-boundaries.md).
 - **Complete feature group:** [CLI command, logger, reporter and tracer contracts](parity/cli-report-api-contracts.md).
 - **Complete feature group:** [CLI define values and input lifecycle](parity/cli-lifecycle-contracts.md).
 - **Complete feature group:** [Programmatic registry edits](parity/parameterized-registry-projections.md).

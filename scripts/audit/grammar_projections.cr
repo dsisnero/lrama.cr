@@ -3,7 +3,7 @@ require "../../src/lrama"
 
 def token_value(token : Lrama::Lexer::Token::Base?)
   return unless token
-  loc = token.location
+  loc = token.location || raise "Missing token location"
   {token.class.name.split("::").last, token.s_value, {loc.first_line, loc.first_column, loc.last_line, loc.last_column}}
 end
 

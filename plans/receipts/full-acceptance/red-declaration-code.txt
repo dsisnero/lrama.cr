@@ -1,0 +1,19 @@
+--- spec/fixtures/declaration_code/native.expected	2026-12-20 12:01:26
++++ /Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/declaration-code/lalr-default-default.txt	2026-12-22 02:32:50
+@@ -9,7 +9,8 @@
+ status=0
+ input=""
+ syntax
+-status=1
++value=11
++status=0
+ Replaced
+ repair=23
+ input="4;"
+@@ -21,4 +22,5 @@
+ status=0
+ input=""
+ syntax
+-status=1
++value=23
++status=0

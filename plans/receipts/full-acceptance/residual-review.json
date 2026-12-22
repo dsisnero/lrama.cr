@@ -1,0 +1,71 @@
+{
+  "revision": 2079,
+  "total_rows": 1982,
+  "status_counts": {
+    "skipped": 41,
+    "intentional_divergence": 248,
+    "partial": 1449,
+    "ported": 244
+  },
+  "final_acceptance_reviewed_counts": {
+    "skipped": 41,
+    "partial": 1449,
+    "intentional_divergence": 231
+  },
+  "by_top_directory": {
+    "doc": {
+      "skipped": 41
+    },
+    "lib": {
+      "intentional_divergence": 248,
+      "partial": 797,
+      "ported": 244
+    },
+    "spec": {
+      "partial": 652
+    }
+  },
+  "by_kind": {
+    "constant": {
+      "skipped": 26,
+      "partial": 24,
+      "intentional_divergence": 21
+    },
+    "method": {
+      "skipped": 13,
+      "intentional_divergence": 221,
+      "partial": 434,
+      "ported": 185
+    },
+    "namespace": {
+      "intentional_divergence": 2,
+      "partial": 171,
+      "ported": 25
+    },
+    "test": {
+      "partial": 604
+    },
+    "type": {
+      "skipped": 2,
+      "partial": 216,
+      "intentional_divergence": 4,
+      "ported": 34
+    }
+  },
+  "classification": {
+    "intentional_divergence": {
+      "context": "C table/context API replaced by TableBuilder/Generator::Crystal::Tables",
+      "output": "C ERB template Output helper API replaced by Generator::Crystal ECR output",
+      "parser": "Racc-generated Parser internals replaced by GrammarParser/Lexer",
+      "erb": "Ruby ERB helper replaced by Crystal ECR templates",
+      "version": "native shard version differs deliberately from source 0.8.0",
+      "profile": "optional Ruby stackprof/memory_profiler modules replaced by native Profiler",
+      "bitmap": "source integer bitmap operations replaced by native Set-backed Bitmap",
+      "state_item": "source object identity/pooling replaced by native value semantics"
+    },
+    "skipped": "41 documentation-example rows under lrama/doc/development/compressed_state_table/parser.rb",
+    "partial": "1,449 supported or explicitly bounded rows retaining native implementations, phase evidence and documented typed/backend/test-reference boundaries; see plans/parity/residual-api-boundaries.md",
+    "ported": "244 rows retaining verified evidence from prior phases"
+  },
+  "source_warning_baseline": "17 test-provider report(s) failed; unchanged source-only discovery baseline"
+}

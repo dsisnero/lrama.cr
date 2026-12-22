@@ -6,10 +6,12 @@
 
 ```text
 src/lrama/
-  cli.cr                  # CLI entry + option plumbing
+  cli.cr                  # CLI entry delegating to Command
+  command.cr              # source-shaped command workflow
+  generator/crystal.cr    # Crystal parser code generation from tables
+  table_builder.cr        # compressed parser table construction
   grammar*.cr             # Grammar model and parsing pipeline
   states.cr, state/       # LR/LALR state machine construction and conflicts
-  generator/crystal.cr    # Crystal code generation
   runtime/                # Generated parser runtime (parser, lexer, token, location)
   reporter/               # Human-readable conflict/state/rule reports
   warnings/               # Diagnostic warning emitters
@@ -25,7 +27,7 @@ lrama/, racc/             # Upstream Ruby references (submodules)
 
 ## Data Flow
 
-1. CLI (`src/lrama/main.cr` and `src/lrama/cli.cr`) parses options and loads grammar input.
+1. CLI (`src/lrama/main.cr`, `src/lrama/cli.cr`, `src/lrama/command.cr`) parses options and loads grammar input.
 2. `Lrama::Lexer` tokenizes grammar source and `Lrama::GrammarParser` builds grammar structures.
 3. Grammar normalization/analysis resolves bindings, precedence, parameterized rules, and diagnostics.
 4. State construction (`Lrama::States` and `src/lrama/state/`) computes parser actions and conflict metadata.
@@ -34,7 +36,7 @@ lrama/, racc/             # Upstream Ruby references (submodules)
 
 ## Package/Module Responsibilities
 
-- `Lrama::CLI`, `Lrama::OptionParser`, `Lrama::Options`: parse command-line flags and execution mode.
+- `Lrama::CLI`, `Lrama::Command`, `Lrama::OptionParser`, `Lrama::Options`: parse command-line flags and execute the generation workflow.
 - `Lrama::Grammar*` modules: hold symbols/rules, semantic actions, and directive metadata.
 - `Lrama::States` and `Lrama::State::*`: construct automata and resolve shift/reduce or reduce/reduce conflicts.
 - `Lrama::Reporter::*`: generate grammar, terms, rules, precedence, state, and conflict reports.

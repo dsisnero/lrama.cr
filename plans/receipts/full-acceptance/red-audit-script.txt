@@ -1,0 +1,8 @@
+=== spec/integration/action_body_lexing.sh
+Showing last frame. Use --error-trace for full trace.
+
+In scripts/audit/action_body_lexing.cr:8:40
+
+ 8 | [token[0].to_s, value.s_value, [site.first_line, site.first_column, site.last_line, site.last_column]]
+                                          ^---------
+Error: undefined method 'first_line' for Nil[33;1m (compile-time type is (Lrama::Lexer::Location | Nil))[39;22m

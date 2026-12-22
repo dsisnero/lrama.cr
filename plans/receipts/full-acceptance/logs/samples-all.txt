@@ -1,0 +1,76 @@
+Generated Crystal sample parsers
+Built Crystal sample binaries
+Enter the formula:
+=> 1
+=> 7
+=> 9
+JSON parsed successfully!
+Unexpected literal: invalid
+SELECT
+  DISTINCT
+  COLUMNS
+    COLUMNS
+      COLUMNS
+        COLUMN id
+        COLUMN name
+      COLUMN age
+  FROM
+    TABLE users
+  JOINS
+    LEFT OUTER JOIN
+      TABLE orders
+      ON
+        COMPARE =
+          IDENT id
+          IDENT user_id
+  WHERE
+    AND
+      COMPARE >
+        IDENT age
+        NUMBER 18
+      OR
+        COMPARE =
+          IDENT active
+          NUMBER 1
+        COMPARE !=
+          IDENT plan
+          STRING 'free'
+  GROUP BY
+    GROUP BY
+      GROUP BY
+        COLUMN id
+        COLUMN name
+      COLUMN age
+  ORDER BY
+    ORDER BY
+      ORDER ASC
+        COLUMN name
+      ORDER DESC
+        COLUMN id
+  LIMIT 10
+    OFFSET 5
+Ran Crystal sample binaries
+Generated Ruby C sample parsers
+Built Ruby C sample binaries
+Enter the formula:
+=> 1
+=> 7
+=> 9
+JSON parsed successfully!
+Unexpected literal: invalid
+SQL Parser started. Enter SQL statements (end with semicolon):
+SQL statement parsed successfully
+SELECT (Type: 0)
+  id (Type: 3)
+    name (Type: 3)
+  FROM (Type: 1)
+    users (Type: 4)
+    WHERE (Type: 2)
+      AND (Type: 6)
+        > (Type: 5)
+          age (Type: 3)
+          18 (Type: 7)
+        < (Type: 5)
+          age (Type: 3)
+          32 (Type: 7)
+Ran Ruby C sample binaries
