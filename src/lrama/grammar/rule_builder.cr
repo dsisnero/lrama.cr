@@ -107,7 +107,7 @@ module Lrama
       end
 
       private def build_rules
-        ids = @replaced_rhs || [] of Symbol::Id
+        ids = @replaced_rhs
         return if has_inline_rules?
 
         rule = Rule.new(

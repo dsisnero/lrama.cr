@@ -52,7 +52,7 @@ describe "Locationless empty-production tokens" do
     builder.complete_input
     grammar.rule_builders = [builder]
     grammar.prepare
-    grammar.rules.last._rhs.should be_empty
+    grammar.rules.last._rhs!.should be_empty
     grammar.rules.last.nullable.should eq(true)
     grammar.rules.last.lineno.should eq(site.first_line)
   end
@@ -66,6 +66,6 @@ describe "Locationless empty-production tokens" do
     node.location.first_column.should eq(7)
     grammar.prepare
     grammar.rules.last.nullable.should eq(true)
-    grammar.rules.last.rhs.should be_empty
+    grammar.rules.last.rhs!.should be_empty
   end
 end

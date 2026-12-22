@@ -34,7 +34,7 @@ describe "State Item value contract" do
   it "returns empty native transition tails at completed and empty rules" do
     grammar, _ = ConflictCountCases.build("%%\nstart: optional 'a';\noptional: %empty;\n")
     grammar.rules.each do |rule|
-      item = Lrama::State::Item.new(rule, rule.rhs.size)
+      item = Lrama::State::Item.new(rule, rule.rhs!.size)
       item.symbols_after_dot.should be_empty
       item.symbols_after_transition.should be_empty
     end
@@ -47,9 +47,9 @@ describe "State Item value contract" do
     next_item = initial.new_by_next_position
     next_item.should eq(initial.new_by_next_position)
     next_item.rule.same?(rule).should be_true
-    next_item.previous_sym.should eq(rule.rhs.first)
+    next_item.previous_sym.should eq(rule.rhs!.first)
     if token = next_item.next_sym
-      token.same?(rule.rhs.last).should be_true
+      token.same?(rule.rhs!.last).should be_true
     else
       fail "Missing next symbol"
     end

@@ -41,7 +41,7 @@ describe Lrama::Diagram do
 
   it "hides midrule symbols and productions without changing the grammar" do
     grammar = build_grammar("%token ID\n%%\nstart: { setup(); } value { check(); } empty | actions; value: ID; empty: %empty; actions: { setup(); } { finish(); };\n")
-    before = grammar.rules.map { |rule| {rule.display_name, rule.rhs.dup, rule.original_rule} }
+    before = grammar.rules.map { |rule| {rule.display_name, rule.rhs!.dup, rule.original_rule} }
     output = IO::Memory.new
     diagram = Lrama::Diagram.new(io: output, grammar: grammar)
     sections = diagram.linked_sections
@@ -54,7 +54,7 @@ describe Lrama::Diagram do
     grammar.rules.select(&.original_rule).each do |rule|
       output.to_s.includes?(rule.lhs.try(&.name) || raise "Missing LHS").should be_false
     end
-    grammar.rules.map { |rule| {rule.display_name, rule.rhs.dup, rule.original_rule} }.should eq(before)
+    grammar.rules.map { |rule| {rule.display_name, rule.rhs!.dup, rule.original_rule} }.should eq(before)
   end
 
   it "escapes labels, keeps unknown nonterminals unlinked and disambiguates anchors" do
@@ -64,7 +64,7 @@ describe Lrama::Diagram do
     end
     grammar = Lrama::Grammar.new
     grammar.rules << Lrama::Grammar::Rule.new(lhs: symbols[0], rhs: [symbols[0], symbols[2]])
-    grammar.rules << Lrama::Grammar::Rule.new(lhs: symbols[1])
+    grammar.rules << Lrama::Grammar::Rule.new(lhs: symbols[1], rhs: [] of Lrama::Grammar::Symbol)
     output = IO::Memory.new
     diagram = Lrama::Diagram.new(io: output, grammar: grammar)
     sections = diagram.linked_sections

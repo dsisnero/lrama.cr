@@ -56,7 +56,7 @@ module LookaheadAggregation
       right.id = 7
       @tokens = %w[A B C].map { |name| grammar.find_symbol_by_s_value!(name) }
       @state = State.new(50, grammar.symbols.first, [] of Lrama::State::Item)
-      state.reduces = [left, right].map { |rule| Lrama::State::Action::Reduce.new(Lrama::State::Item.new(rule, rule.rhs.size)) }
+      state.reduces = [left, right].map { |rule| Lrama::State::Action::Reduce.new(Lrama::State::Item.new(rule, rule.rhs!.size)) }
       state.reduces = [state.reduces.last] if mode.in?("single", "shift")
       if mode == "shift"
         state._transitions = [{tokens.first, [] of Lrama::State::Item}]

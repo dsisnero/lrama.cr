@@ -39,15 +39,15 @@ describe Lrama::Grammar::Rule do
     Lrama::State::Item.new(left, 0).should_not eq(Lrama::State::Item.new(right, 0))
   end
 
-  it "keeps native default arrays independent and usable before resolution" do
-    left = Lrama::Grammar::Rule.new
-    right = Lrama::Grammar::Rule.new
-    left.rhs.should be_empty
-    left._rhs.should be_empty
-    left.rhs << RuleValueCases.symbol("NUM", true)
-    right.rhs.should be_empty
-    left._rhs << Lrama::Grammar::Symbol::Id.new(name: "NUM", kind: :ident)
-    right._rhs.should be_empty
+  it "keeps explicitly supplied empty arrays independent and usable before resolution" do
+    left = Lrama::Grammar::Rule.new(rhs: [] of Lrama::Grammar::Symbol, _rhs: [] of Lrama::Grammar::Symbol::Id)
+    right = Lrama::Grammar::Rule.new(rhs: [] of Lrama::Grammar::Symbol, _rhs: [] of Lrama::Grammar::Symbol::Id)
+    left.rhs!.should be_empty
+    left._rhs!.should be_empty
+    left.rhs! << RuleValueCases.symbol("NUM", true)
+    right.rhs!.should be_empty
+    left._rhs! << Lrama::Grammar::Symbol::Id.new(name: "NUM", kind: :ident)
+    right._rhs!.should be_empty
     right.display_name.should eq(" -> ε")
     right.as_comment.should eq(": %empty")
   end

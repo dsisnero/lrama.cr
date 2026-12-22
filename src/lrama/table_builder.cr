@@ -39,7 +39,7 @@ module Lrama
     def yyr2 : Array(Int32)
       values = [0]
       @states.rules.each do |rule|
-        values << rule.rhs.size
+        values << rule.rhs!.size
       end
       values
     end

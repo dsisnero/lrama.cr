@@ -18,7 +18,7 @@ JSON.parse(File.read("spec/fixtures/linked_diagrams/cases.json")).as_a.each do |
               end
               value
             end
-  before = grammar.rules.map { |rule| {rule.display_name, rule.rhs.map(&.object_id), rule.original_rule.try(&.object_id)} }
+  before = grammar.rules.map { |rule| {rule.display_name, rule.rhs!.map(&.object_id), rule.original_rule.try(&.object_id)} }
   output = IO::Memory.new
   diagram = Lrama::Diagram.new(io: output, grammar: grammar)
   sections = diagram.linked_sections.map do |section|
@@ -33,7 +33,7 @@ JSON.parse(File.read("spec/fixtures/linked_diagrams/cases.json")).as_a.each do |
   targets = html.scan(/\bhref="#([^"]+)"/).map { |match| match[1] }
   output.clear
   diagram.render
-  after = grammar.rules.map { |rule| {rule.display_name, rule.rhs.map(&.object_id), rule.original_rule.try(&.object_id)} }
+  after = grammar.rules.map { |rule| {rule.display_name, rule.rhs!.map(&.object_id), rule.original_rule.try(&.object_id)} }
   observations << {entry["name"].as_s, sections, targets - ids, html.includes?("<pre"), html.includes?("<script"), before == after, html == output.to_s}.to_json
 end
 

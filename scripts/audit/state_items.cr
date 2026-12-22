@@ -3,10 +3,10 @@ require "../../spec/support/conflict_counts"
 JSON.parse(File.read("spec/fixtures/state_items/cases.json")).as_a.each do |entry|
   grammar, _ = ConflictCountCases.build(entry["text"].as_s)
   grammar.rules.each do |rule|
-    (0..rule.rhs.size).each do |position|
+    (0..rule.rhs!.size).each do |position|
       item = Lrama::State::Item.new(rule, position)
       puts({
-        "case" => entry["name"].as_s, "rule" => item.rule_id, "position" => position, "length" => rule.rhs.size,
+        "case" => entry["name"].as_s, "rule" => item.rule_id, "position" => position, "length" => rule.rhs!.size,
         "empty" => item.empty_rule?, "remaining" => item.number_of_rest_symbols,
         "next" => item.next_sym.try(&.name), "next_next" => item.next_next_sym.try(&.name), "previous" => item.previous_sym.try(&.name),
         "end" => item.end_of_rule?, "beginning" => item.beginning_of_rule?, "start" => item.start_item?,

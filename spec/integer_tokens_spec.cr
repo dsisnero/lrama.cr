@@ -88,8 +88,8 @@ describe "Integer-valued grammar tokens" do
     text = "%token NUM 0012 \"digit\"\n%%\nstart: \"digit\";\n"
     grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(Lrama::Lexer::GrammarFile.new("numeric.y", text))).parse
     grammar.prepare
-    grammar.rules.last._rhs.first.kind.should eq(:string)
-    grammar.rules.last.rhs.first.name.should eq("NUM")
-    grammar.rules.last.rhs.first.token_id.should eq(10)
+    grammar.rules.last._rhs!.first.kind.should eq(:string)
+    grammar.rules.last.rhs!.first.name.should eq("NUM")
+    grammar.rules.last.rhs!.first.token_id.should eq(10)
   end
 end

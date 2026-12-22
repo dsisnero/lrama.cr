@@ -91,7 +91,7 @@ module Lrama
       end
 
       private def rhs
-        rule.rhs
+        rule.rhs!
       end
     end
   end

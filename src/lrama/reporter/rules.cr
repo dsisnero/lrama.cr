@@ -8,7 +8,7 @@ module Lrama
       def report(io, states)
         return unless @rules
 
-        used_symbols = states.rules.flat_map(&.rhs)
+        used_symbols = states.rules.flat_map(&.rhs!)
         unless used_symbols.empty?
           io << "Rule Usage Frequency\n\n"
           counts = Hash(Lrama::Grammar::Symbol, Int32).new(0)

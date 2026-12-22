@@ -13974,9 +13974,71 @@
         "name": "Lrama::Grammar::Rule#=="
       },
       "decision": {
-        "recorded_status": "missing"
+        "recorded_status": "partial",
+        "notes": " Sparse-rule phase: omitted/explicit nil raw and resolved RHS fields now retain nil, distinct from explicit empty arrays and with replacement/assignment identity preserved. The earlier native default-array extension is retired; supplied-array independence remains tested. Nullable state flows through lowering, symbol resolution, states/items, reports, diagrams, tracers and generated action/table consumers via explicit _rhs!/rhs! guards, never missing-to-empty substitution. Sparse literal/location/explicit-tag and positioned actions preserve lazy context access. Fifty-one complete paired constructor/identity/action/normalized/resolved/prepared/state records agree across both frontends, including ten LALR/IELR graphs; sixteen complete invalid-call records document Ruby NoMethodError versus checked Crystal context errors. Prepared empty-production fixtures now supply explicit arrays. Source dynamic domains/exception classes, native unresolved-LHS fallback, hash semantics and collection freezing remain explicit boundaries. Rows remain partial; no whole-class/ported completion is claimed. See plans/parity/sparse-rule-contracts.md."
       },
-      "references": []
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule_builder.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state/item.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/sparse_rules_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_rule_values_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/sparse_rules.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/sparse_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/sparse_rules.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/sparse-rule-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        }
+      ]
     },
     {
       "id": "lib/lrama/grammar/rule.rb::method::Lrama::Grammar::Rule#as_comment",
@@ -14158,7 +14220,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::method::empty_rule?; original notes: Resolved array-domain displays, comments, action text, filtering, empty rules, parsed collections and traces agree across 41 paired observations in both frontends. Native empty-array defaults and unresolved-LHS fallback remain explicit extensions. See plans/parity/rule-values.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::method::empty_rule?; original notes: Resolved array-domain displays, comments, action text, filtering, empty rules, parsed collections and traces agree across 41 paired observations in both frontends. Native empty-array defaults and unresolved-LHS fallback remain explicit extensions. See plans/parity/rule-values.md. Sparse-rule phase: omitted/explicit nil raw and resolved RHS fields now retain nil, distinct from explicit empty arrays and with replacement/assignment identity preserved. The earlier native default-array extension is retired; supplied-array independence remains tested. Nullable state flows through lowering, symbol resolution, states/items, reports, diagrams, tracers and generated action/table consumers via explicit _rhs!/rhs! guards, never missing-to-empty substitution. Sparse literal/location/explicit-tag and positioned actions preserve lazy context access. Fifty-one complete paired constructor/identity/action/normalized/resolved/prepared/state records agree across both frontends, including ten LALR/IELR graphs; sixteen complete invalid-call records document Ruby NoMethodError versus checked Crystal context errors. Prepared empty-production fixtures now supply explicit arrays. Source dynamic domains/exception classes, native unresolved-LHS fallback, hash semantics and collection freezing remain explicit boundaries. Rows remain partial; no whole-class/ported completion is claimed. See plans/parity/sparse-rule-contracts.md."
       },
       "references": [
         {
@@ -14185,6 +14247,61 @@
           "role": "implementation",
           "locator": "spec/integration/rule_values.sh",
           "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule_builder.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state/item.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/sparse_rules_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_rule_values_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/sparse_rules.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/sparse_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/sparse_rules.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/sparse-rule-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
         }
       ]
     },
@@ -14208,7 +14325,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::method::Rule.initialize; original notes: Raw Id/location lowering evidence retained. Same-class semantic Rule equality and resolved displays now have 41 paired observations; native consistent value hashing, independent empty-array defaults and unresolved-LHS fallback are explicit. Int32 domains, nil array APIs, queries/diagrams/C translation and full aggregate behavior remain outside signoff. See plans/parity/rule-values.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::method::Rule.initialize; original notes: Raw Id/location lowering evidence retained. Same-class semantic Rule equality and resolved displays now have 41 paired observations; native consistent value hashing, independent empty-array defaults and unresolved-LHS fallback are explicit. Int32 domains, nil array APIs, queries/diagrams/C translation and full aggregate behavior remain outside signoff. See plans/parity/rule-values.md. Sparse-rule phase: omitted/explicit nil raw and resolved RHS fields now retain nil, distinct from explicit empty arrays and with replacement/assignment identity preserved. The earlier native default-array extension is retired; supplied-array independence remains tested. Nullable state flows through lowering, symbol resolution, states/items, reports, diagrams, tracers and generated action/table consumers via explicit _rhs!/rhs! guards, never missing-to-empty substitution. Sparse literal/location/explicit-tag and positioned actions preserve lazy context access. Fifty-one complete paired constructor/identity/action/normalized/resolved/prepared/state records agree across both frontends, including ten LALR/IELR graphs; sixteen complete invalid-call records document Ruby NoMethodError versus checked Crystal context errors. Prepared empty-production fixtures now supply explicit arrays. Source dynamic domains/exception classes, native unresolved-LHS fallback, hash semantics and collection freezing remain explicit boundaries. Rows remain partial; no whole-class/ported completion is claimed. See plans/parity/sparse-rule-contracts.md."
       },
       "references": [
         {
@@ -14244,6 +14361,61 @@
         {
           "role": "implementation",
           "locator": "spec/integration/rule_values.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/code/rule_action.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule_builder.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state/item.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/sparse_rules_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_rule_values_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/sparse_rules.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/sparse_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/sparse_rules.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/sparse-rule-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
           "scheme": "path"
         }
       ]
@@ -14636,7 +14808,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::class::Rule; original notes: Raw Id/location lowering evidence retained. Same-class semantic Rule equality and resolved displays now have 41 paired observations; native consistent value hashing, independent empty-array defaults and unresolved-LHS fallback are explicit. Int32 domains, nil array APIs, queries/diagrams/C translation and full aggregate behavior remain outside signoff. See plans/parity/rule-values.md. Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md."
+        "notes": "Legacy declaration decision: lib/lrama/grammar/rule.rb::class::Rule; original notes: Raw Id/location lowering evidence retained. Same-class semantic Rule equality and resolved displays now have 41 paired observations; native consistent value hashing, independent empty-array defaults and unresolved-LHS fallback are explicit. Int32 domains, nil array APIs, queries/diagrams/C translation and full aggregate behavior remain outside signoff. See plans/parity/rule-values.md. Rule code/diagram projection phase: public Rule#translated_code returns nil without an action and delegates to grammar-aware C-style Code::RuleAction otherwise. Required keyword grammar context, live union replacement, no-union default-int values and explicit zero-index tag rules match source; native three-argument constructor remains a strict extension. Rule#to_diagrams creates ordered Skip/Sequence terminal/nonterminal snapshots with source to_s/child_nodes data. Native linked rendering now duplicates each rule, filters action symbols on that duplicate and dispatches to_diagrams, preserving supported custom overrides and original RHS identity. Shared verification compares 104 complete rule/delegate/translation/query/tree/semantic-SVG/state/context records across twenty grammars; 31 complete exception and eleven full renderer records remain separately frozen per language. Source RuntimeError versus native Exception and RailroadDiagrams versus native projection classes/SVG geometry are explicit boundaries; no class names or SVG fields are stripped from those boundary fixtures. Seven source and fourteen native-projected C action runs plus four source C and sixteen Crystal parses qualify scalar/zero/empty/midrule/original/location/index semantics. External renderer object APIs/geometry, native compatibility constructors, dynamic/unprepared rule domains, raw default arrays and freezing remain partial. No new ported completion is claimed. See plans/parity/rule-code-projections.md. Sparse-rule phase: omitted/explicit nil raw and resolved RHS fields now retain nil, distinct from explicit empty arrays and with replacement/assignment identity preserved. The earlier native default-array extension is retired; supplied-array independence remains tested. Nullable state flows through lowering, symbol resolution, states/items, reports, diagrams, tracers and generated action/table consumers via explicit _rhs!/rhs! guards, never missing-to-empty substitution. Sparse literal/location/explicit-tag and positioned actions preserve lazy context access. Fifty-one complete paired constructor/identity/action/normalized/resolved/prepared/state records agree across both frontends, including ten LALR/IELR graphs; sixteen complete invalid-call records document Ruby NoMethodError versus checked Crystal context errors. Prepared empty-production fixtures now supply explicit arrays. Source dynamic domains/exception classes, native unresolved-LHS fallback, hash semantics and collection freezing remain explicit boundaries. Rows remain partial; no whole-class/ported completion is claimed. See plans/parity/sparse-rule-contracts.md."
       },
       "references": [
         {
@@ -14732,6 +14904,56 @@
         {
           "role": "documentation",
           "locator": "plans/parity/rule-code-projections.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/rule_builder.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state/item.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/sparse_rules_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/grammar_rule_values_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/sparse_rules.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/sparse_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/sparse_rules.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/sparse-rule-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
           "scheme": "path"
         }
       ]

@@ -9,8 +9,8 @@ module Lrama
       property _rhs_locations : Array(Lexer::Location?)?
       property lhs : Grammar::Symbol?
       property lhs_tag : Lexer::Token::Tag?
-      property _rhs : Array(Symbol::Id)
-      property rhs : Array(Grammar::Symbol)
+      property _rhs : Array(Symbol::Id)?
+      property rhs : Array(Grammar::Symbol)?
       property token_code : Lexer::Token::UserCode?
       property position_in_original_rule_rhs : Int32?
       property nullable : Bool?
@@ -23,8 +23,8 @@ module Lrama
         @_lhs : Symbol::Id? = nil,
         @lhs : Grammar::Symbol? = nil,
         @lhs_tag : Lexer::Token::Tag? = nil,
-        @_rhs : Array(Symbol::Id) = [] of Symbol::Id,
-        @rhs : Array(Grammar::Symbol) = [] of Grammar::Symbol,
+        @_rhs : Array(Symbol::Id)? = nil,
+        @rhs : Array(Grammar::Symbol)? = nil,
         @token_code : Lexer::Token::UserCode? = nil,
         @position_in_original_rule_rhs : Int32? = nil,
         @nullable : Bool? = nil,
@@ -34,6 +34,16 @@ module Lrama
         @_rhs_locations : Array(Lexer::Location?)? = nil,
       )
         @original_rule = nil
+      end
+
+      # Require raw lowering metadata, retaining the stored array's identity.
+      def _rhs! : Array(Symbol::Id)
+        _rhs || raise "Rule raw RHS is missing"
+      end
+
+      # Require resolved symbols without treating missing metadata as an empty rule.
+      def rhs! : Array(Grammar::Symbol)
+        rhs || raise "Rule RHS is not resolved"
       end
 
       def ==(other : Rule) : Bool
@@ -58,7 +68,7 @@ module Lrama
           if empty_rule?
             "ε"
           else
-            rhs.map(&.name).join(" ")
+            rhs!.map(&.name).join(" ")
           end
         "#{lhs_name} -> #{rhs_names}"
       end
@@ -69,14 +79,15 @@ module Lrama
           if empty_rule?
             "ε"
           else
-            rhs.compact_map { |sym| sym.first_set.empty? ? nil : sym.name }.join(" ")
+            rhs!.compact_map { |sym| sym.first_set.empty? ? nil : sym.name }.join(" ")
           end
         "#{lhs_name} -> #{rhs_names}"
       end
 
       def to_diagrams : Lrama::Diagram::Railroad::Skip | Lrama::Diagram::Railroad::Sequence
-        return Lrama::Diagram::Railroad::Skip.new if rhs.empty?
-        items = rhs.map do |symbol|
+        symbols = rhs!
+        return Lrama::Diagram::Railroad::Skip.new if symbols.empty?
+        items = symbols.map do |symbol|
           if symbol.term?
             Lrama::Diagram::Railroad::Terminal.new(symbol.name)
           else
@@ -92,7 +103,7 @@ module Lrama
           if empty_rule?
             "%empty"
           else
-            rhs.map(&.display_name).join(" ")
+            rhs!.map(&.display_name).join(" ")
           end
         "#{lhs_name}: #{rhs_names}"
       end
@@ -102,7 +113,7 @@ module Lrama
       end
 
       def empty_rule?
-        rhs.empty?
+        rhs!.empty?
       end
 
       def precedence

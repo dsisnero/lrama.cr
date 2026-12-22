@@ -23,7 +23,7 @@ module RuleValueCases
     right = left.dup
     case name
     when "copy"
-    when "rhs_copy" then right.rhs = left.rhs.dup
+    when "rhs_copy" then right.rhs = left.rhs!.dup
     when "lhs"      then right.lhs = symbol("expr")
     when "lhs_tag"  then right.lhs_tag = Lrama::Lexer::Token::Tag.new("<int>", site)
     when "equal_tags"
@@ -32,7 +32,7 @@ module RuleValueCases
     when "rhs" then right.rhs = [symbol("NUM", true)]
     when "rhs_order"
       left.rhs = [symbol("A", true), symbol("B", true)]
-      right.rhs = left.rhs.reverse
+      right.rhs = left.rhs!.reverse
     when "code" then right.token_code = Lrama::Lexer::Token::UserCode.new("1", site)
     when "equal_code"
       left.token_code = Lrama::Lexer::Token::UserCode.new("1", site)
@@ -60,11 +60,11 @@ module RuleValueCases
 
   def self.display(name : String)
     value = rule
-    num = value.rhs.first
+    num = value.rhs!.first
     num.alias_name = "number"
     num.first_set << num
     case name
-    when "empty" then value.rhs.clear
+    when "empty" then value.rhs!.clear
     when "nonempty"
     when "filtered"
       value.rhs = [symbol("$@1"), num, symbol("$@2")]

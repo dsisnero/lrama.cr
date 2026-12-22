@@ -106,7 +106,7 @@ describe Lrama::Grammar::RuleBuilder do
     builder.setup_rules
     builder.rules.map(&.id).should eq([0, 1])
     builder.rules.first._lhs.try(&.name).should eq("$@#{seed}")
-    builder.rules.last._rhs.map(&.name).should eq(["first", "$@#{seed}", "second"])
+    builder.rules.last._rhs!.map(&.name).should eq(["first", "$@#{seed}", "second"])
     builder.midrule_action_counter.increment.should eq(seed + 1)
   end
 end

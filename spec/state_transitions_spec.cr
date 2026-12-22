@@ -25,7 +25,7 @@ describe "State transition replacement" do
     transition = current.nterm_transitions.first
     count = current.transitions.size
     kernels = {current.kernels.first => true}
-    tokens = [grammar.rules.last.rhs.first]
+    tokens = [grammar.rules.last.rhs!.first]
     current.follow_kernel_items[transition] = kernels
     current.always_follows[transition] = tokens
     current.goto_follows[transition] = tokens.dup
@@ -106,12 +106,12 @@ describe "State transition replacement" do
     equivalent = rule.dup
     equivalent.id = (rule.id || raise "Missing rule ID") + 100
     different = rule.dup
-    different.rhs = rule.rhs.reverse
+    different.rhs = rule.rhs!.reverse
     item = Lrama::State::Item.new(rule, 0)
     equal_item = Lrama::State::Item.new(equivalent, 0)
     unequal_item = Lrama::State::Item.new(different, 0)
-    origin = Lrama::State.new(0, rule.rhs.first, [item, equal_item, unequal_item])
-    successor = Lrama::State.new(1, rule.rhs.first, [] of Lrama::State::Item)
+    origin = Lrama::State.new(0, rule.rhs!.first, [item, equal_item, unequal_item])
+    successor = Lrama::State.new(1, rule.rhs!.first, [] of Lrama::State::Item)
     successor.append_predecessor(origin)
     successor.predecessors_with_item(item.new_by_next_position).should eq([{origin, item}, {origin, equal_item}])
     origin.items_for_rule(rule, 0).should eq([item, equal_item])
@@ -139,9 +139,9 @@ describe "State transition replacement" do
     grammar, states = ConflictCountCases.build("%%\nstart: maybe required maybe;\nmaybe: %empty | 'a';\nrequired: 'b';\n")
     rule = grammar.rules[1]
     initial = states.states.first
-    middle = initial.transition(rule.rhs[0])
-    last = middle.transition(rule.rhs[1])
-    target = last.transition(rule.rhs[2])
+    middle = initial.transition(rule.rhs![0])
+    last = middle.transition(rule.rhs![1])
+    target = last.transition(rule.rhs![2])
     includes = states.includes_relation.map do |key, gotos|
       { {key.from_state.id, key.next_sym.name}, gotos.map { |entry| {entry.from_state.id, entry.next_sym.name} } }
     end
@@ -158,7 +158,7 @@ describe "State transition replacement" do
     end
     reduction = grammar.rules.find { |entry| entry.lhs.try(&.name) == "maybe" && !entry.empty_rule? } || raise "Missing reduction"
     reduction_id = reduction.id || raise "Missing reduction ID"
-    reduced = initial.transition(reduction.rhs.first)
+    reduced = initial.transition(reduction.rhs!.first)
     states.lookback_relation[reduced.id][reduction_id].map(&.from_state.id).should eq([initial.id, last.id])
   end
 

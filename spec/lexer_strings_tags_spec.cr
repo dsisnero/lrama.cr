@@ -41,7 +41,7 @@ describe "Quoted aliases and member tags" do
     grammar.validate!
     token = grammar.find_symbol_by_s_value!("QUOTE")
     token.alias_name.should eq(literal)
-    grammar.rules.last.rhs.first.same?(token).should be_true
+    grammar.rules.last.rhs!.first.same?(token).should be_true
   end
 
   it "retains member tags in declarations, types and bound action references" do

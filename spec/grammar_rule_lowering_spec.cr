@@ -16,8 +16,8 @@ describe "Rule identity and source locations" do
     rule = grammar.rules.find { |entry| entry.lhs.try(&.name) == "expr" } || raise "Expected rule"
     rule._lhs.same?(builder.lhs).should be_true
     rule._lhs_location.same?(builder.lhs_location).should be_true
-    rule._rhs.map(&.name).should eq(["NUM"])
-    rule._rhs.first.should eq(Lrama::Grammar::Symbol::Id.new(name: "NUM", kind: :ident))
+    rule._rhs!.map(&.name).should eq(["NUM"])
+    rule._rhs!.first.should eq(Lrama::Grammar::Symbol::Id.new(name: "NUM", kind: :ident))
     rule._rhs_locations.try(&.first.try(&.first_line)).should eq(3)
     rule.lhs.try(&.alias_name).should be_nil
     references = rule.token_code.try(&.references) || raise "Expected action"
@@ -29,12 +29,12 @@ describe "Rule identity and source locations" do
     grammar = lowering_grammar("%token NUM\n%rule pair(X): X;\n%%\nexpr: pair(NUM) pair(NUM);\n%%\n")
     grammar.prepare
     rule = grammar.rules.find { |entry| entry.lhs.try(&.name) == "expr" } || raise "Expected rule"
-    rule._rhs.map(&.name).should eq(["pair_NUM", "pair_NUM"])
-    rule._rhs.first.same?(rule._rhs.last).should be_true
+    rule._rhs!.map(&.name).should eq(["pair_NUM", "pair_NUM"])
+    rule._rhs!.first.same?(rule._rhs!.last).should be_true
     locations = rule._rhs_locations || raise "Expected locations"
     locations.first.try(&.first_column).should_not eq(locations.last.try(&.first_column))
     cached = grammar.parameterized_resolver.created_lhs_list.first
-    cached.same?(rule._rhs.first).should be_true
+    cached.same?(rule._rhs!.first).should be_true
     cached.responds_to?(:location).should be_false
   end
 
@@ -59,7 +59,7 @@ describe "Rule identity and source locations" do
     accept = grammar.rules.first
     accept._lhs.try(&.name).should eq("$accept")
     accept._lhs_location.should be_nil
-    accept._rhs.map(&.name).should eq(["expr", "YYEOF"])
+    accept._rhs!.map(&.name).should eq(["expr", "YYEOF"])
     accept._rhs_locations.try(&.first.try(&.first_line)).should eq(1)
     accept._rhs_locations.try(&.last).should be_nil
     accept.lineno.should eq(1)
@@ -77,9 +77,9 @@ describe "Rule identity and source locations" do
     grammar = lowering_grammar("%%\nexpr: '+' '+';\n%%\n")
     grammar.prepare
     rule = grammar.rules.find { |entry| entry.lhs.try(&.name) == "expr" } || raise "Expected rule"
-    rule._rhs.map(&.kind).should eq([:char, :char])
-    rule._rhs.first.should eq(rule._rhs.last)
-    rule._rhs.first.same?(rule._rhs.last).should be_false
+    rule._rhs!.map(&.kind).should eq([:char, :char])
+    rule._rhs!.first.should eq(rule._rhs!.last)
+    rule._rhs!.first.same?(rule._rhs!.last).should be_false
     sites = rule._rhs_locations || raise "Expected sites"
     sites.first.should_not eq(sites.last)
   end

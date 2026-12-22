@@ -1,0 +1,193 @@
+{
+  "command": "make porting-worklist",
+  "report_status": "partial",
+  "source_mappings": [
+    {
+      "source_id": "lib/lrama/grammar/rule.rb::method::Lrama::Grammar::Rule#==",
+      "source_name": "Lrama::Grammar::Rule#==",
+      "source_kind": "method",
+      "canonical": "rule",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "grammar"
+    },
+    {
+      "source_id": "lib/lrama/grammar/rule.rb::method::Lrama::Grammar::Rule#empty_rule?",
+      "source_name": "Lrama::Grammar::Rule#empty_rule?",
+      "source_kind": "method",
+      "canonical": "rule_empty_rule",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "grammar"
+    },
+    {
+      "source_id": "lib/lrama/grammar/rule.rb::method::Lrama::Grammar::Rule#initialize",
+      "source_name": "Lrama::Grammar::Rule#initialize",
+      "source_kind": "method",
+      "canonical": "rule_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "grammar"
+    },
+    {
+      "source_id": "lib/lrama/grammar/rule.rb::type::Lrama::Grammar::Rule",
+      "source_name": "Lrama::Grammar::Rule",
+      "source_kind": "type",
+      "canonical": "rule",
+      "target_id": "src/lrama/grammar/rule.cr::type::Lrama.Grammar.Rule",
+      "target_name": "Lrama.Grammar.Rule",
+      "target_kind": "type",
+      "status": "matched",
+      "basis": "owner",
+      "source_owner": "grammar",
+      "target_owner": "grammar"
+    }
+  ],
+  "target_entities": [
+    {
+      "id": "src/lrama/grammar/rule.cr::namespace::Lrama",
+      "name": "Lrama",
+      "kind": "namespace",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::type::Lrama.Grammar",
+      "name": "Grammar",
+      "kind": "type",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::type::Lrama.Grammar.Rule",
+      "name": "Rule",
+      "kind": "type",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule",
+      "signature": null
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.initialize",
+      "signature": "(Int32? @id, Symbol::Id? @_lhs, Grammar::Symbol? @lhs, Lexer::Token::Tag? @lhs_tag, Array(Symbol::Id)? @_rhs, Array(Grammar::Symbol)? @rhs, Lexer::Token::UserCode? @token_code, Int32? @position_in_original_rule_rhs, Bool? @nullable, Grammar::Symbol? @precedence_sym, Int32? @lineno, Lexer::Location? @_lhs_location, Array(Lexer::Location?)? @_rhs_locations)"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule._rhs!",
+      "name": "_rhs!",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule._rhs!",
+      "signature": "() -> Array(Symbol::Id)"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.rhs!",
+      "name": "rhs!",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.rhs!",
+      "signature": "() -> Array(Grammar::Symbol)"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.==",
+      "name": "==",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.==",
+      "signature": "(Rule other) -> Bool"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.hash",
+      "name": "hash",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.hash",
+      "signature": "(hasher)"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.display_name",
+      "name": "display_name",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.display_name",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.display_name_without_action",
+      "name": "display_name_without_action",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.display_name_without_action",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.to_diagrams",
+      "name": "to_diagrams",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.to_diagrams",
+      "signature": "() -> Lrama::Diagram::Railroad::Skip | Lrama::Diagram::Railroad::Sequence"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.as_comment",
+      "name": "as_comment",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.as_comment",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.with_actions",
+      "name": "with_actions",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.with_actions",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.empty_rule?",
+      "name": "empty_rule?",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.empty_rule?",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.precedence",
+      "name": "precedence",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.precedence",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.initial_rule?",
+      "name": "initial_rule?",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.initial_rule?",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.contains_at_reference?",
+      "name": "contains_at_reference?",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.contains_at_reference?",
+      "signature": "()"
+    },
+    {
+      "id": "src/lrama/grammar/rule.cr::method::Lrama.Grammar.Rule.translated_code",
+      "name": "translated_code",
+      "kind": "method",
+      "file": "src/lrama/grammar/rule.cr",
+      "qualified_name": "Lrama.Grammar.Rule.translated_code",
+      "signature": "(Grammar grammar) -> String?"
+    }
+  ],
+  "manual_review": "Nullable raw/resolved RHS readers, checked guards and constructor/equality/query semantics are reviewed through complete paired payloads. Checked guards honor overridden public readers. Existing primitive/runtime, source dynamic-domain, invalid-call exception, unresolved-LHS display, native Hash and collection freezing boundaries remain explicit. Four rows stay partial; no ported completion. Ruby extraction is source-only and does not prove callable signature equivalence."
+}

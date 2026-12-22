@@ -17,7 +17,7 @@ module Lrama
             if rule.empty_rule?
               "ε"
             else
-              rule.rhs.map(&.display_name).join(" ")
+              rule.rhs!.map(&.display_name).join(" ")
             end
 
           if lhs == last_lhs

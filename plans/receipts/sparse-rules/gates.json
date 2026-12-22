@@ -1,0 +1,80 @@
+{
+  "gates": [
+    {
+      "command": "make lint test",
+      "status": "passed",
+      "evidence": "1579 examples, 0 failures",
+      "log_sha256": "2a47abf435f0f3b6ae998bd5dfd8c58811d49322cfb947acdf1a1c47f21ae91b"
+    },
+    {
+      "command": "make spec-logos",
+      "status": "passed",
+      "evidence": "Generated lexer contracts pass",
+      "log_sha256": "ea47149eafbac08abc6e32f8b95c41832eff1c5c04d3f3fd6e0a2ddac2c3867a"
+    },
+    {
+      "command": "make spec-sparse-rules",
+      "status": "passed",
+      "evidence": "51 sparse constructor/identity/action/lowering/state observations match",
+      "log_sha256": "6a69a73cc32bbfc066dbdcd71a4c3961adb128009fd634c7cbebeea6e01ddb21"
+    },
+    {
+      "command": "make spec-rule-code-projections spec-rule-builders spec-normalized-rules",
+      "status": "passed",
+      "evidence": "twelve native and three source C parses",
+      "log_sha256": "f5f414b0acb0677d97b587dba245aadc72e1f41797c1438f280e54c9d17e7879"
+    },
+    {
+      "command": "make spec-runtime-execution",
+      "status": "passed",
+      "evidence": "24 parses pass across eight programs",
+      "log_sha256": "ebfda43d13a0a743b5b49a086d61fe73d30a8aa96e5d35f83020235aafe206a2"
+    },
+    {
+      "command": "make spec-semantic-values build spec-alys",
+      "status": "passed",
+      "evidence": "Alys traced lrama successfully",
+      "log_sha256": "1fced9c288eab60b797c661a6663c0bf13e791a717f631856ec2db97e6ab8c8a"
+    },
+    {
+      "command": "source Code/Grammar RSpec",
+      "status": "passed",
+      "evidence": "55 examples, 0 failures",
+      "log_sha256": "57b351844caaaa96d1bd8b3f0370a348ba6fb6d21efb104bd49a34130a8a4d54"
+    },
+    {
+      "command": "focused sparse/Rule value specs",
+      "status": "passed",
+      "evidence": "41 examples, 0 failures",
+      "log_sha256": "da6722dd7d4c503f7dbf30e5fcd3c8d10b5a799760e28dfc75e7a2ed5487ac07"
+    },
+    {
+      "command": "ameba audit collector; Ruby/bash syntax",
+      "status": "passed",
+      "evidence": "1 inspected, 0 failures",
+      "log_sha256": "c2782797cf02c15465158edbe1d9c2a03863f1f6653805180917b3e4a4767a1a"
+    },
+    {
+      "command": "make inventory porting-worklist",
+      "status": "passed",
+      "evidence": "SQLite inventory passed (1982 rows",
+      "log_sha256": "1bf38a41e528bc416f6cfa7c6a84e55915061dc0904fcbc1514b6205471b905a"
+    },
+    {
+      "command": "make inventory (final plan/receipts)",
+      "status": "passed",
+      "evidence": "1982 rows; source pin/digest, references and export match",
+      "log_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ],
+  "revision": 195,
+  "inventory_counts": {
+    "missing": 1424,
+    "intentional_divergence": 13,
+    "partial": 312,
+    "ported": 233
+  },
+  "parity": "Four scoped decisions remain partial; equality changes missing to partial. No ported transition.",
+  "inventory_baseline_warning": "17 test-provider report(s) failed; unchanged source-only discovery baseline",
+  "verification_scope": "51 complete shared records plus 16 backend-specific invalid-call records per collector; generated runtime checks are separate."
+}

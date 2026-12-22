@@ -24,12 +24,12 @@ module ItemOrigins
     def initialize
       @grammar, _ = ConflictCountCases.build("%%\nstart: 'a' 'b' target;\ntarget: 'c';\n")
       @rule = @grammar.rules[1]
-      token = @rule.rhs.first
+      token = @rule.rhs!.first
       @first = State.new(1, token, [Item.new(@rule, 0)])
       @second = State.new(2, token, [Item.new(@rule, 0)])
       @left = State.new(3, token, [Item.new(@rule, 1)])
       @right = State.new(4, token, [Item.new(@rule, 1)])
-      @tail = State.new(5, @rule.rhs[1], [Item.new(@rule, 2)])
+      @tail = State.new(5, @rule.rhs![1], [Item.new(@rule, 2)])
       [@left, @right].each do |middle|
         middle.append_predecessor(@first)
         middle.append_predecessor(@second)
@@ -37,7 +37,7 @@ module ItemOrigins
       @tail.append_predecessor(@left)
       @tail.append_predecessor(@right)
       [@first, @second].each { |state| origin_goto(state) }
-      @tail._transitions = [{@rule.rhs.last, [] of Item}]
+      @tail._transitions = [{@rule.rhs!.last, [] of Item}]
       @tail.set_items_to_state([] of Item, @tail)
     end
 

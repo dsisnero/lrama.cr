@@ -458,7 +458,7 @@ module Lrama
     end
 
     def collect_symbols
-      @rules.flat_map(&._rhs).each do |id|
+      @rules.flat_map(&._rhs!).each do |id|
         add_term(id) if id.char?
       end
     end
@@ -468,7 +468,7 @@ module Lrama
         if lhs_id = rule._lhs
           rule.lhs = find_symbol_by_id!(lhs_id, location: rule._lhs_location)
         end
-        rule.rhs = rule._rhs.map_with_index do |id, index|
+        rule.rhs = rule._rhs!.map_with_index do |id, index|
           location = rule._rhs_locations.try { |locations| locations[index]? }
           find_symbol_by_id!(id, location: location)
         end
@@ -479,7 +479,7 @@ module Lrama
       @rules.each do |rule|
         next if rule.precedence_sym
         precedence_sym = nil
-        rule.rhs.each do |sym|
+        rule.rhs!.each do |sym|
           precedence_sym = sym if sym.term?
         end
         rule.precedence_sym = precedence_sym
@@ -621,7 +621,7 @@ module Lrama
       @rules.each do |rule|
         if rule.empty_rule?
           rule.nullable = true
-        elsif rule.rhs.any?(&.term?)
+        elsif rule.rhs!.any?(&.term?)
           rule.nullable = false
         end
       end
@@ -633,7 +633,7 @@ module Lrama
         nterm_count_1 = nterms_without_nullable.size
 
         rules_without_nullable.each do |rule|
-          rule.nullable = true if rule.rhs.all? { |sym| sym.nullable == true }
+          rule.nullable = true if rule.rhs!.all? { |sym| sym.nullable == true }
         end
 
         nterms_without_nullable.each do |nterm|
@@ -671,7 +671,7 @@ module Lrama
         @rules.each do |rule|
           lhs = rule.lhs
           next unless lhs
-          rule.rhs.each do |sym|
+          rule.rhs!.each do |sym|
             lhs_bitmap = lhs.first_set_bitmap || Bitmap.from_array([] of Int32)
             sym_bitmap = sym.first_set_bitmap || Bitmap.from_array([] of Int32)
             merged = lhs_bitmap | sym_bitmap

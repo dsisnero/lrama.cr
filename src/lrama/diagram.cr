@@ -79,7 +79,7 @@ module Lrama
       alternatives = groups.transform_values do |rules|
         rules.map do |rule|
           diagram_rule = rule.dup
-          diagram_rule.rhs = rule.rhs.reject { |symbol| actions.includes?(symbol) }
+          diagram_rule.rhs = rule.rhs!.reject { |symbol| actions.includes?(symbol) }
           diagram_rule.to_diagrams
         end
       end

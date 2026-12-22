@@ -120,7 +120,10 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
-.PHONY: spec-semantic-values spec-rule-code-projections spec-token-reference-metadata spec-declaration-syntax spec-integer-tokens spec-empty-tokens spec-synthetic-tags spec-type-registry spec-rule-builders spec-normalized-rules spec-feature-flags spec-parameterized-registry spec-parameterized-contracts spec-auxiliary-code spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams porting-readiness porting-adoption porting-worklist inventory-legacy
+.PHONY: spec-sparse-rules spec-semantic-values spec-rule-code-projections spec-token-reference-metadata spec-declaration-syntax spec-integer-tokens spec-empty-tokens spec-synthetic-tags spec-type-registry spec-rule-builders spec-normalized-rules spec-feature-flags spec-parameterized-registry spec-parameterized-contracts spec-auxiliary-code spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams porting-readiness porting-adoption porting-worklist inventory-legacy
+spec-sparse-rules:
+	bash spec/integration/sparse_rules.sh
+
 spec-semantic-values:
 	bash spec/integration/semantic_values.sh
 
@@ -456,6 +459,7 @@ help:
 	@echo "  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers"
 	@echo "  spec-bodies        - Compare protected action/prologue/EOF captures and generated programs"
 	@echo "  inventory          - Audit SQLite, source pin and reference paths"
+	@echo "  spec-sparse-rules   - Compare nullable rule metadata, identity, actions and prepared states"
 	@echo "  spec-semantic-values - Execute object/struct/nullable values, hooks and typed repair"
 	@echo "  spec-rule-code-projections - Compare rule C/code/diagram queries, states and execution"
 	@echo "  spec-token-reference-metadata - Compare nullable reference flags, marking and execution"

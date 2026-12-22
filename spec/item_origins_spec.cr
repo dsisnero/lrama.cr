@@ -25,7 +25,7 @@ describe "IELR origin cache lifetime and ordering" do
     fixture = ItemOrigins::Fixture.new
     cache = Lrama::State::ItemOriginsCache.new
     fixture.tail.predecessor_dependencies(fixture.target_goto, cache)
-    third = ItemOrigins::State.new(6, fixture.rule.rhs.first, fixture.first.kernels)
+    third = ItemOrigins::State.new(6, fixture.rule.rhs!.first, fixture.first.kernels)
     fixture.origin_goto(third)
     fixture.right.append_predecessor(third)
     fixture.tail.predecessor_dependencies(fixture.target_goto, cache).map(&.from_state.id).should eq([2, 1])
@@ -36,15 +36,15 @@ describe "IELR origin cache lifetime and ordering" do
     fixture = ItemOrigins::Fixture.new
     rule = fixture.rule.dup
     rule.rhs = [fixture.target_goto.next_sym]
-    initial = ItemOrigins::State.new(0, fixture.rule.rhs.first, [ItemOrigins::Item.new(rule, 0)])
-    transition = Lrama::State::Action::Goto.new(initial, rule.rhs.first, [] of ItemOrigins::Item, fixture.tail)
+    initial = ItemOrigins::State.new(0, fixture.rule.rhs!.first, [ItemOrigins::Item.new(rule, 0)])
+    transition = Lrama::State::Action::Goto.new(initial, rule.rhs!.first, [] of ItemOrigins::Item, fixture.tail)
     initial.predecessor_dependencies(transition).should be_empty
     initial.predecessor_queries.should eq(0)
   end
 
   it "caches empty origins for an item without a matching predecessor" do
     fixture = ItemOrigins::Fixture.new
-    isolated = ItemOrigins::State.new(9, fixture.rule.rhs.first, fixture.tail.kernels)
+    isolated = ItemOrigins::State.new(9, fixture.rule.rhs!.first, fixture.tail.kernels)
     cache = Lrama::State::ItemOriginsCache.new
     isolated.item_origins(isolated.kernels.first, cache).should be_empty
     isolated.item_origins(isolated.kernels.first, cache).should be_empty
@@ -53,7 +53,7 @@ describe "IELR origin cache lifetime and ordering" do
 
   it "keeps distinct state objects with the same ID as separate cache keys and origins" do
     fixture = ItemOrigins::Fixture.new
-    other = ItemOrigins::State.new(fixture.first.id, fixture.rule.rhs.first, fixture.first.kernels)
+    other = ItemOrigins::State.new(fixture.first.id, fixture.rule.rhs!.first, fixture.first.kernels)
     fixture.right.append_predecessor(other)
     cache = Lrama::State::ItemOriginsCache.new
     origins = fixture.tail.item_origins(fixture.tail.kernels.first, cache)
@@ -66,9 +66,9 @@ describe "IELR origin cache lifetime and ordering" do
   it "finds origins across 2000 dot positions without recursion" do
     fixture = ItemOrigins::Fixture.new
     rule = fixture.rule.dup
-    rule.rhs = Array.new(2000, fixture.rule.rhs.first)
+    rule.rhs = Array.new(2000, fixture.rule.rhs!.first)
     chain = Array.new(2001) do |position|
-      ItemOrigins::State.new(position, rule.rhs.first, [ItemOrigins::Item.new(rule, position)])
+      ItemOrigins::State.new(position, rule.rhs!.first, [ItemOrigins::Item.new(rule, position)])
     end
     chain.each_cons_pair { |previous, following| following.append_predecessor(previous) }
     cache = Lrama::State::ItemOriginsCache.new
@@ -80,9 +80,9 @@ describe "IELR origin cache lifetime and ordering" do
   it "memoizes every shared layer of a converging predecessor graph" do
     fixture = ItemOrigins::Fixture.new
     rule = fixture.rule.dup
-    rule.rhs = Array.new(21, fixture.rule.rhs.first)
+    rule.rhs = Array.new(21, fixture.rule.rhs!.first)
     layers = Array.new(21) do |position|
-      Array.new(2) { |branch| ItemOrigins::State.new(position * 2 + branch, rule.rhs.first, [ItemOrigins::Item.new(rule, position)]) }
+      Array.new(2) { |branch| ItemOrigins::State.new(position * 2 + branch, rule.rhs!.first, [ItemOrigins::Item.new(rule, position)]) }
     end
     layers.each_cons_pair do |previous, following|
       following.each { |state| previous.each { |predecessor| state.append_predecessor(predecessor) } }
@@ -97,7 +97,7 @@ describe "IELR origin cache lifetime and ordering" do
   it "skips terminal suffixes and nonmatching transition symbols" do
     fixture = ItemOrigins::Fixture.new
     fixture.left.predecessor_dependencies(fixture.target_goto).should be_empty
-    terminal = Lrama::State::Action::Goto.new(fixture.tail, fixture.rule.rhs.first, [] of ItemOrigins::Item, fixture.tail)
+    terminal = Lrama::State::Action::Goto.new(fixture.tail, fixture.rule.rhs!.first, [] of ItemOrigins::Item, fixture.tail)
     fixture.tail.predecessor_dependencies(terminal).should be_empty
     fixture.left.predecessor_queries.should eq(0)
     fixture.tail.predecessor_queries.should eq(0)
@@ -112,7 +112,7 @@ describe "IELR dependency construction cache scope" do
     engine.dependencies[fixture.target_goto].map(&.from_state.id).should eq([2, 1])
     caches = [fixture.first, fixture.second, fixture.tail].map(&.dependency_caches.last)
     caches.each(&.same?(caches.first).should(be_true))
-    third = ItemOrigins::State.new(6, fixture.rule.rhs.first, fixture.first.kernels)
+    third = ItemOrigins::State.new(6, fixture.rule.rhs!.first, fixture.first.kernels)
     fixture.origin_goto(third)
     fixture.right.append_predecessor(third)
     engine.states << third

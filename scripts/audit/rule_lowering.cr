@@ -13,7 +13,7 @@ end
 def lowering_signature(rule)
   lhs = rule._lhs
   locations = rule._rhs_locations
-  [lhs ? lhs.name : nil, rule._rhs.map { |id| [id.name, id.kind.to_s] }, lowering_site(rule._lhs_location), locations ? locations.map { |location| lowering_site(location) } : nil, rule.lineno]
+  [lhs ? lhs.name : nil, rule._rhs!.map { |id| [id.name, id.kind.to_s] }, lowering_site(rule._lhs_location), locations ? locations.map { |location| lowering_site(location) } : nil, rule.lineno]
 end
 
 def lowering_parent(grammar)
@@ -50,7 +50,7 @@ cached = lowering_parse("%token NUM\n%rule pair(X): X;\n%%\nexpr: pair(NUM) pair
 cached.prepare
 parent = lowering_parent(cached)
 puts "cache.parent=#{lowering_signature(parent).inspect}"
-puts "cache.shared=#{[parent._rhs.first.same?(parent._rhs.last), cached.parameterized_resolver.created_lhs_list.first.same?(parent._rhs.first)].inspect}"
+puts "cache.shared=#{[parent._rhs!.first.same?(parent._rhs!.last), cached.parameterized_resolver.created_lhs_list.first.same?(parent._rhs!.first)].inspect}"
 child = cached.rules.find { |rule| rule._lhs.try(&.name) == "pair_NUM" } || raise("Expected expansion")
 puts "cache.child=#{lowering_signature(child).inspect}"
 
@@ -64,7 +64,7 @@ literal = lowering_parse("%%\nexpr: '+' '+';\n%%\n")
 literal.prepare
 parent = lowering_parent(literal)
 puts "literal.raw=#{lowering_signature(parent).inspect}"
-puts "literal.identity=#{[parent._rhs.first == parent._rhs.last, parent._rhs.first.same?(parent._rhs.last)].inspect}"
+puts "literal.identity=#{[parent._rhs!.first == parent._rhs!.last, parent._rhs!.first.same?(parent._rhs!.last)].inspect}"
 
 inline = lowering_parse("%rule %inline one: 'a' | 'b';\n%%\nexpr[result]: one { $result = 1; };\n%%\n")
 inline.prepare

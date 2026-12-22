@@ -40,7 +40,7 @@ private def lowered(grammar : Lrama::Grammar)
   grammar.rules.map do |value|
     code = value.token_code
     refs = code.try(&.references.map { |ref| {ref.type.to_s, ref.name, ref.number, ref.index, ref.ex_tag.try(&.s_value), ref.first_column, ref.last_column} })
-    {value._lhs.try(&.name), value._rhs.map { |id| {id.name, id.kind.to_s} }, site(value._lhs_location), value._rhs_locations.try(&.map { |loc| site(loc) }), value.lineno, token(value.lhs_tag), token(code), refs, value.precedence_sym.try(&.id.name)}
+    {value._lhs.try(&.name), value._rhs!.map { |id| {id.name, id.kind.to_s} }, site(value._lhs_location), value._rhs_locations.try(&.map { |loc| site(loc) }), value.lineno, token(value.lhs_tag), token(code), refs, value.precedence_sym.try(&.id.name)}
   end
 end
 

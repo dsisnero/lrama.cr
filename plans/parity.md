@@ -4,13 +4,12 @@
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 
-- **Current focus:** [Sparse rule contracts](parity/sparse-rule-contracts.md), queued:
-  omitted/nil RHS metadata, replacement identity and guarded prepared consumers.
+- **Current focus:** [Counterexample paths and derivations](parity/counterexample-contracts.md), queued:
+  nil path construction/readers, shared-array identity, cached derivations and full reports.
 - **Next up — feature-sized phases:**
-  1. [Sparse rule contracts](parity/sparse-rule-contracts.md), queued:
-     Red omitted `_rhs`/`rhs` nil defaults, then identity, guards and prepared consumers.
-  2. State/report/counterexample and CLI closeout: reconcile remaining callable
-     surfaces against complete source graphs, reports, outcomes and runtime traces.
+  1. [Counterexample paths and derivations](parity/counterexample-contracts.md), queued:
+     Red nil path constructor/readers, then complete search/derivation/report integration.
+     Later state/report/CLI and full acceptance are ordered in the goal roadmap.
      Resolver re-audit stays deferred; retain existing selection evidence.
   [Completed phase scopes](parity/feature-phases.md) retain earlier integration work.
   Correctness/runtime remain priorities; Set storage and deferred resolver scope stay.
@@ -31,7 +30,7 @@
     body literal/comment capture agrees in supported modes; top-level trivia
     and comment-aware lookahead have bounded paired evidence. Complete directive
     names, suffixes and diagnostics agree across both frontends. Rule equality
-    and resolved displays have current evidence; native default arrays remain.
+    and resolved displays have current evidence; sparse RHS fields now preserve nil.
     Destructor binding gives named selectors priority over tag defaults. Source
     file/span APIs have 55 complete paired observations; token APIs have 67 paired
     and three boundary observations, with source octal conversion. Reference metadata
@@ -61,36 +60,38 @@
   - Delta: 205 commits, 214 changed files. All 43 previously reviewed rows are
     accounted for; five ported claims were downgraded. See
     [per-row decisions and delta reports](parity/upstream-upgrade.md#transition-evidence).
-  - Canonical ledger: 233 `ported`, 311 `partial`, 13 `intentional_divergence`,
-    1,425 `missing` rows; 1,982 occurrences including 604 lexical test rows.
+  - Canonical ledger: 233 `ported`, 312 `partial`, 13 `intentional_divergence`,
+    1,424 `missing` rows; 1,982 occurrences including 604 lexical test rows.
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [Declared semantic values](parity/semantic-value-types.md), complete.
-- **Last checkpoints:** `a73e20a` rule projections; `886c133` reference metadata; `a45d77f` syntax.
+- **Latest phase:** [Sparse rule contracts](parity/sparse-rule-contracts.md), complete.
+- **Last checkpoints:** `be42ee6` semantic values; `a73e20a` rule projections; `886c133` metadata.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Gates (2026-12-22 UTC):** `make lint` (212 files), `make test` (1,570 examples),
+- **Gates (2026-12-22 UTC):** `make lint` (213 files), `make test` (1,579 examples),
   `make inventory` (1,982 rows; native discovery / SQLite), `make build`,
   `make spec-logos`, `make spec-alys` and `make porting-worklist` pass.
-  Semantic-value execution compares sixteen source C programs / 18 parses with
-  72 typed Crystal parses and four actual CLI-generated AST parses across both
-  frontends/generated lexer modes. Sixteen LALR/IELR graphs agree per collector;
-  fresh verify/check is eligible at revision 191. Output rows remain partial.
-  Existing runtime replay passes 24 parses in each of eight binaries and six
-  source C hook-trace programs; source Code/Grammar RSpec passes 55 examples.
-  [Semantic receipts](receipts/semantic-values/README.md) retain Red/Green and limits.
-  [Earlier scoped gate results](parity/gate-history.md) and
-  [rule projection receipts](receipts/rule-code-projections/README.md) retain earlier acceptance.
+  Sparse rule contracts compare 51 full shared observations and sixteen complete
+  source/native exception boundaries; fresh verify/check is eligible at revision 195.
+  Rule/code/diagram, builder and normalized-registry integrations pass (104/39/16
+  observations respectively). Runtime replay passes 24 parses in each of eight
+  binaries plus six source C trace programs. Typed AST execution passes 72 parses
+  and four actual CLI parses across both frontend/generated lexer modes.
+  Source Code/Grammar RSpec passes 55 examples. Rule rows remain partial.
+  [Sparse receipts](receipts/sparse-rules/README.md) retain Red/Green and limits.
+  [Semantic receipts](receipts/semantic-values/README.md),
+  [rule projection receipts](receipts/rule-code-projections/README.md) and
+  [earlier gates](parity/gate-history.md) retain prior acceptance.
   The last full upstream baseline is 803 passing (2026-11-28); current scoped
   native/discovery gates do not prove complete parity with the new reference.
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and other native root record projections. Generated params preserve
   all blocks; native name/type syntax differs from C signatures. Native Rule
-  default arrays and unresolved-LHS displays are explicit extensions; its Hash
+  unresolved-LHS displays are explicit extensions; its Hash
   follows Crystal value equality. Collection freezing, remaining Rule queries
   and broader resolver/state behavior remain partial or unaudited. Materialization
   returns writable copies of private cached arrays instead of Ruby frozen arrays. Reference
@@ -121,6 +122,7 @@
 - **Complete feature group:** [Source files, spans and diagnostics](parity/source-locations.md).
 - **Complete feature group:** [Linked grammar diagrams](parity/linked-diagrams.md).
 - **Complete feature group:** [Grammar diagnostics and CLI warning behavior](parity/grammar-diagnostics.md).
+- **Complete feature group:** [Sparse rule contracts](parity/sparse-rule-contracts.md).
 - **Complete feature group:** [Declared semantic values and ASTs](parity/semantic-value-types.md).
 - **Complete feature group:** [Generated parser semantic/runtime behavior](parity/generated-runtime-execution.md).
 - **Complete feature group:** [Parser analysis reports and IELR visibility](parity/analysis-reports.md).

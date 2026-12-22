@@ -261,3 +261,16 @@ flags keep the last selection. Native `--trace=only-explicit-rules` preserves th
 working native filter; the source library calls its corresponding key
 `only_explicit`, while the pinned Ruby CLI's alias is ineffective. Native library
 Tracer accepts both keys. See [Phase 3 evidence and boundaries](../plans/parity/analysis-reports.md).
+
+## Programmatic rule metadata
+
+A fresh Grammar::Rule preserves nil for `_rhs` (raw symbol IDs) and `rhs`
+(resolved symbols). Supply explicit empty arrays for an empty production;
+missing metadata is distinct from an empty RHS in equality and public readers.
+Constructors and setters retain supplied array identities, including later nil
+replacement. Normal lowering initializes raw arrays and resolution initializes
+resolved arrays. Native prepared consumers use `_rhs!` and `rhs!`, which raise
+checked context errors when metadata is missing; they never manufacture arrays.
+Sparse literal, LHS-location and explicitly tagged/positioned action projections
+remain lazy and do not require unrelated resolved symbols. Invalid sparse queries
+retain documented Ruby NoMethodError versus Crystal checked-error boundaries.

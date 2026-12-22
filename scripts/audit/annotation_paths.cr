@@ -51,7 +51,7 @@ flags = [fixture.receiver.compatible?(incoming)]
 fixture.receiver.lookaheads_recomputed = true
 flags << fixture.receiver.compatible?(current.dup)
 2.times { flags << fixture.receiver.compatible?(incoming) }
-replacement = fixture.lookaheads([] of AnnotationPaths::Symbol, [fixture.token, fixture.rule.rhs.last])
+replacement = fixture.lookaheads([] of AnnotationPaths::Symbol, [fixture.token, fixture.rule.rhs!.last])
 fixture.receiver.item_lookahead_set = replacement
 flags << fixture.receiver.compatible?(incoming)
 puts ["cache", flags, [current, incoming, replacement].map { |lookaheads| entry.evaluations.count(lookaheads.object_id) }].to_json

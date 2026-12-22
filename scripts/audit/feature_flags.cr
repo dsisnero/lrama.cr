@@ -55,7 +55,7 @@ end
   library = grammar.parameterized_rules.map { |rule| {rule.name, rule.required_parameters_count, rule.inline?} }
   outcome = begin
     grammar.prepare
-    {"ok", grammar.rules.map { |rule| {rule._lhs.try(&.name), rule._rhs.map(&.name)} }}
+    {"ok", grammar.rules.map { |rule| {rule._lhs.try(&.name), rule._rhs!.map(&.name)} }}
   rescue error
     {"error", error.message}
   end

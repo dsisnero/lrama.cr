@@ -41,7 +41,7 @@ fixture["parsed"].as_a.each do |entry|
     message = error.message
   end
   rule = grammar.try(&.rules.last?)
-  puts [entry["name"].as_s, phase, message, grammar.try { |value| value.terms.map { |sym| [sym.name, sym.alias_name, sym.tag.try(&.s_value)] } }, rule.try { |value| value.rhs.map { |sym| [sym.name, sym.tag.try(&.s_value)] } }, rule.try(&.token_code).try { |code| strings_tags_references(code) }].to_json
+  puts [entry["name"].as_s, phase, message, grammar.try { |value| value.terms.map { |sym| [sym.name, sym.alias_name, sym.tag.try(&.s_value)] } }, rule.try { |value| value.rhs!.map { |sym| [sym.name, sym.tag.try(&.s_value)] } }, rule.try(&.token_code).try { |code| strings_tags_references(code) }].to_json
 end
 fixture["references"].as_a.each_with_index do |entry, index|
   text = entry.as_s

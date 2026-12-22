@@ -92,7 +92,7 @@ module Lrama
     private def previous_symbol_for_trace(state : State) : Grammar::Symbol?
       item = state.kernels.first?
       return unless item
-      item.previous_sym || item.rule.rhs.last?
+      item.previous_sym || item.rule.rhs!.last?
     end
   end
 end

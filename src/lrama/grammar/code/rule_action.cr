@@ -49,11 +49,11 @@ module Lrama
         # ameba:enable Metrics/CyclomaticComplexity
 
         private def position_in_rhs
-          @rule.position_in_original_rule_rhs || @rule.rhs.size
+          @rule.position_in_original_rule_rhs || @rule.rhs!.size
         end
 
         private def rhs
-          (original = @rule.original_rule) ? original.rhs : @rule.rhs
+          (original = @rule.original_rule) ? original.rhs! : @rule.rhs!
         end
 
         private def lhs

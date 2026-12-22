@@ -309,7 +309,7 @@ module Lrama
           @grammar.find_rules_by_symbol!(goto.next_sym).each do |rule|
             includes = [] of State::Action::Goto
             current = state
-            rule.rhs.each do |symbol|
+            rule.rhs!.each do |symbol|
               step = current.transitions_by_symbol_number[symbol.number]?
               raise "Can not transit by #{symbol} #{current}" unless step
               includes.clear unless symbol.nullable

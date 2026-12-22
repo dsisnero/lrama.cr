@@ -49,7 +49,7 @@ module AnnotationPaths
     def initialize
       @grammar, _ = ConflictCountCases.build("%%\nstart: 'a' 'b';\n")
       @rule = @grammar.rules.last
-      @token = @rule.rhs.first
+      @token = @rule.rhs!.first
       @item = Item.new(@rule, 0)
       @next_item = @item.new_by_next_position
       @last_item = @next_item.new_by_next_position

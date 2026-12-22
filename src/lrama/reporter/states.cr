@@ -52,7 +52,7 @@ module Lrama
 
         list.sort_by { |item| {item.rule_id, item.position} }.each do |item|
           lhs = item.rule.lhs || raise "Rule lhs missing"
-          rhs = item.rule.rhs.map(&.display_name).insert(item.position, "•").join(" ")
+          rhs = item.rule.rhs!.map(&.display_name).insert(item.position, "•").join(" ")
           rhs = "ε •" if item.empty_rule?
           label =
             if lhs == last_lhs

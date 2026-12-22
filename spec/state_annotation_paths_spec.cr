@@ -122,7 +122,7 @@ describe "IELR dominance and containing kernel order" do
     2.times { fixture.receiver.compatible?(incoming).should be_false }
     entry.evaluations.count(current.object_id).should eq(1)
     entry.evaluations.count(incoming.object_id).should eq(2)
-    replacement = fixture.lookaheads([] of AnnotationPaths::Symbol, [fixture.token, fixture.rule.rhs.last])
+    replacement = fixture.lookaheads([] of AnnotationPaths::Symbol, [fixture.token, fixture.rule.rhs!.last])
     fixture.receiver.item_lookahead_set = replacement
     fixture.receiver.compatible?(incoming).should be_true
     entry.evaluations.count(replacement.object_id).should eq(1)
@@ -173,8 +173,8 @@ describe "IELR dominance and containing kernel order" do
   it "unions filter tokens without duplicates and shares isocore filters" do
     fixture = AnnotationPaths::Fixture.new
     receiver = fixture.receiver
-    receiver.annotation_list.concat([fixture.entry([1]), fixture.entry(nil), fixture.entry([0], on: fixture.rule.rhs.last), fixture.entry([0]), fixture.entry([0])])
-    receiver.lookahead_set_filters.should eq(fixture.lookaheads([fixture.token, fixture.rule.rhs.last], [fixture.token]))
+    receiver.annotation_list.concat([fixture.entry([1]), fixture.entry(nil), fixture.entry([0], on: fixture.rule.rhs!.last), fixture.entry([0]), fixture.entry([0])])
+    receiver.lookahead_set_filters.should eq(fixture.lookaheads([fixture.token, fixture.rule.rhs!.last], [fixture.token]))
     split = AnnotationPaths::State.new(2, fixture.token, receiver.kernels)
     split.lalr_isocore = receiver
     split.lookahead_set_filters.same?(receiver.lookahead_set_filters).should be_true
@@ -241,7 +241,7 @@ describe "IELR predecessor annotation propagation" do
     predecessor.lhs_inputs[{fixture.lhs, fixture.token}] = {} of AnnotationPaths::Item => Bool
     current.annotate_predecessor(predecessor).should be_false
     predecessor.lhs_calls.should eq([{fixture.lhs, fixture.token}])
-    other = fixture.rule.rhs.last
+    other = fixture.rule.rhs!.last
     predecessor.lhs_inputs[{fixture.lhs, other}] = {fixture.item => true}
     current.annotation_list << fixture.entry([0], on: other)
     current.annotate_predecessor(predecessor).should be_true
@@ -399,8 +399,8 @@ describe "IELR split compatibility integration" do
     first.lookaheads_recomputed = true
     second.lookaheads_recomputed = false
     third.lookaheads_recomputed = true
-    token = grammar.rules[1].rhs.last
-    other = grammar.rules.last.rhs.last
+    token = grammar.rules[1].rhs!.last
+    other = grammar.rules.last.rhs!.last
     original = current.kernels.to_h { |kernel| {kernel, [token]} }
     incoming = current.kernels.to_h { |kernel| {kernel, [token, other]} }
     current.item_lookahead_set = original
@@ -458,7 +458,7 @@ describe "IELR cache reuse during insertion and splitting" do
     receiver.lookaheads_recomputed = true
     split = AnnotationPaths::State.new(2, fixture.token, receiver.kernels)
     split.lalr_isocore = receiver
-    replacement = fixture.lookaheads([] of AnnotationPaths::Symbol, [fixture.token, fixture.rule.rhs.last])
+    replacement = fixture.lookaheads([] of AnnotationPaths::Symbol, [fixture.token, fixture.rule.rhs!.last])
     split.item_lookahead_set = replacement
     split.lookaheads_recomputed = true
     receiver.ielr_isocores << split

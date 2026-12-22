@@ -49,7 +49,7 @@ describe "Character codes and allocation" do
   it "allows equivalent spellings to share a code and retains explicit character codes" do
     grammar = character_parse("%token '\\x41' 300\n%%\nstart: 'A' '\\101' '\\x41';\n")
     grammar.prepare
-    grammar.rules.last.rhs.map(&.token_id).should eq([65, 65, 300])
+    grammar.rules.last.rhs!.map(&.token_id).should eq([65, 65, 300])
   end
 
   it "skips initially reserved symbol numbers across terminals and nonterminals" do

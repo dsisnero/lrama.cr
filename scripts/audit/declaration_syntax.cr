@@ -19,7 +19,7 @@ observations = JSON.parse(File.read("spec/fixtures/declaration_syntax/cases.json
         {state.id, state.kernels.map { |item| {item.rule.id, item.position} }, state.transitions.map { |edge| {edge.next_sym.number, edge.to_state.id} }, state.reduces.map { |reduce| {reduce.rule.id, reduce.look_ahead.try(&.map(&.number))} }, state.default_reduction_rule.try(&.id)}
       end}
     end
-    {"ok", nodes, effects, grammar.rules.map { |rule| {rule.id, (rule.lhs || raise "Missing LHS").name, rule.rhs.map(&.name), rule.nullable} }, graphs}
+    {"ok", nodes, effects, grammar.rules.map { |rule| {rule.id, (rule.lhs || raise "Missing LHS").name, rule.rhs!.map(&.name), rule.nullable} }, graphs}
   rescue error
     exceptions << {entry["name"].as_s, error.class.name, error.message}
     {"error", error.message}

@@ -15,8 +15,8 @@ end
 
 private def rule(value : Lrama::Grammar::Rule)
   lhs = value.lhs || raise "Missing LHS"
-  {value.id, value._lhs.try(&.name), site(value._lhs_location), value._rhs.map { |id| {id.name, id.kind.to_s} }, value._rhs_locations.try(&.map { |loc| site(loc) }),
-   lhs.number, lhs.name, value.rhs.map { |sym| {sym.number, sym.name} }, token(value.lhs_tag), token(value.token_code),
+  {value.id, value._lhs.try(&.name), site(value._lhs_location), value._rhs!.map { |id| {id.name, id.kind.to_s} }, value._rhs_locations.try(&.map { |loc| site(loc) }),
+   lhs.number, lhs.name, value.rhs!.map { |sym| {sym.number, sym.name} }, token(value.lhs_tag), token(value.token_code),
    value.position_in_original_rule_rhs, value.nullable, value.precedence_sym.try(&.number), value.lineno, value.original_rule.try(&.id)}
 end
 

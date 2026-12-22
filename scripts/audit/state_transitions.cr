@@ -55,7 +55,7 @@ grammar, states = build_transition_states("stale")
 current = states.states.first
 transition = current.nterm_transitions.first
 kernels = {current.kernels.first => true}
-token = grammar.rules.last.rhs.first
+token = grammar.rules.last.rhs!.first
 current.follow_kernel_items[transition] = kernels
 current.always_follows[transition] = [token]
 2.times do |pass|
@@ -71,9 +71,9 @@ item = Lrama::State::Item.new(rule, 0)
 equivalent = rule.dup
 equivalent.id = (rule.id || raise "Missing rule ID") + 100
 different = rule.dup
-different.rhs = rule.rhs.reverse
-origin = Lrama::State.new(0, rule.rhs.first, [item, Lrama::State::Item.new(equivalent, 0), Lrama::State::Item.new(different, 0)])
-successor = Lrama::State.new(1, rule.rhs.first, [] of Lrama::State::Item)
+different.rhs = rule.rhs!.reverse
+origin = Lrama::State.new(0, rule.rhs!.first, [item, Lrama::State::Item.new(equivalent, 0), Lrama::State::Item.new(different, 0)])
+successor = Lrama::State.new(1, rule.rhs!.first, [] of Lrama::State::Item)
 successor.append_predecessor(origin)
 matching = successor.predecessors_with_item(item.new_by_next_position).map { |state, entry| [state.id, entry.rule.id, entry.position] }
 origin.closure = [item.new_by_next_position]
@@ -91,8 +91,8 @@ empty = initial.internal_dependencies(target).map { |entry| goto_key(entry) }
 initial.closure = closure
 puts ["closure", before, empty, initial.internal_dependencies(target).map { |entry| goto_key(entry) }].to_json
 
-receiver = Lrama::State.new(0, rule.rhs.first, [] of Lrama::State::Item)
-first = Lrama::State.new(1, rule.rhs.first, [] of Lrama::State::Item)
-second = Lrama::State.new(1, rule.rhs.first, [] of Lrama::State::Item)
+receiver = Lrama::State.new(0, rule.rhs!.first, [] of Lrama::State::Item)
+first = Lrama::State.new(1, rule.rhs!.first, [] of Lrama::State::Item)
+second = Lrama::State.new(1, rule.rhs!.first, [] of Lrama::State::Item)
 [first, second, first, second].each { |entry| receiver.append_predecessor(entry) }
 puts ["predecessors", receiver.predecessors.map { |entry| [entry.same?(first), entry.same?(second)] }].to_json

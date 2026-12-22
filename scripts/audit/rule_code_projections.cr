@@ -15,8 +15,8 @@ end
 
 private def rule(value : Lrama::Grammar::Rule)
   lhs = value.lhs || raise "Missing LHS"
-  {value.id, value._lhs.try(&.name), site(value._lhs_location), value._rhs.map { |id| {id.name, id.kind.to_s} }, value._rhs_locations.try(&.map { |loc| site(loc) }),
-   lhs.number, lhs.name, value.rhs.map { |sym| {sym.number, sym.name} }, token(value.lhs_tag), token(value.token_code),
+  {value.id, value._lhs.try(&.name), site(value._lhs_location), value._rhs!.map { |id| {id.name, id.kind.to_s} }, value._rhs_locations.try(&.map { |loc| site(loc) }),
+   lhs.number, lhs.name, value.rhs!.map { |sym| {sym.number, sym.name} }, token(value.lhs_tag), token(value.token_code),
    value.position_in_original_rule_rhs, value.nullable, value.precedence_sym.try(&.number), value.lineno, value.original_rule.try(&.id)}
 end
 
@@ -114,7 +114,7 @@ view = Lrama::Grammar.new
 view.rules = [value] of Lrama::Grammar::Rule
 original = value.rhs
 sections = Lrama::Diagram.new(io: IO::Memory.new, grammar: view).linked_sections.map { |section| {section[:name], section[:id], svg_nodes(section[:svg]), section[:referenced_by]} }
-observations << {"diagram-override", sections, value.display_name, value.rhs.map(&.name), value.rhs.same?(original)}.to_json
+observations << {"diagram-override", sections, value.display_name, value.rhs!.map(&.name), value.rhs.same?(original)}.to_json
 if ARGV.includes?("--exceptions")
   puts errors.map(&.to_json).join('\n')
 elsif ARGV.includes?("--backend")

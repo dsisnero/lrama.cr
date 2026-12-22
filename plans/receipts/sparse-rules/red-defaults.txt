@@ -1,0 +1,62 @@
+FFF.
+
+Failures:
+
+  1) Sparse rule RHS contracts retains nil for omitted raw RHS metadata
+     Failure/Error: Lrama::Grammar::Rule.new._rhs.should be_nil
+
+       Expected: [] to be nil
+
+     # spec/sparse_rules_spec.cr:5
+
+  2) Sparse rule RHS contracts retains nil for an omitted resolved RHS
+     Failure/Error: Lrama::Grammar::Rule.new.rhs.should be_nil
+
+       Expected: [] to be nil
+
+     # spec/sparse_rules_spec.cr:9
+
+  3) Sparse rule RHS contracts distinguishes absent RHS metadata from an explicit empty production
+     Failure/Error: missing.should_not eq(empty)
+
+       Expected: actual_value != #<Lrama::Grammar::Rule:0x102fa5aa0
+        @_lhs=nil,
+        @_lhs_location=nil,
+        @_rhs=[],
+        @_rhs_locations=nil,
+        @id=nil,
+        @lhs=nil,
+        @lhs_tag=nil,
+        @lineno=nil,
+        @nullable=nil,
+        @original_rule=nil,
+        @position_in_original_rule_rhs=nil,
+        @precedence_sym=nil,
+        @rhs=[],
+        @token_code=nil>
+            got: #<Lrama::Grammar::Rule:0x102fa5b40
+        @_lhs=nil,
+        @_lhs_location=nil,
+        @_rhs=[],
+        @_rhs_locations=nil,
+        @id=nil,
+        @lhs=nil,
+        @lhs_tag=nil,
+        @lineno=nil,
+        @nullable=nil,
+        @original_rule=nil,
+        @position_in_original_rule_rhs=nil,
+        @precedence_sym=nil,
+        @rhs=[],
+        @token_code=nil>
+
+     # spec/sparse_rules_spec.cr:15
+
+Finished in 815 microseconds
+4 examples, 3 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/sparse_rules_spec.cr:4 # Sparse rule RHS contracts retains nil for omitted raw RHS metadata
+crystal spec spec/sparse_rules_spec.cr:8 # Sparse rule RHS contracts retains nil for an omitted resolved RHS
+crystal spec spec/sparse_rules_spec.cr:12 # Sparse rule RHS contracts distinguishes absent RHS metadata from an explicit empty production

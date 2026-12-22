@@ -1,0 +1,23 @@
+{
+  "actions": [
+    {"code":"literal();","position":null},
+    {"code":"@$;","position":null},
+    {"code":"$<value>$;","position":null},
+    {"code":"$<value>1; @1; $:1;","position":2},
+    {"code":"$0; @0; $:0;","position":0},
+    {"code":"$<value>0; @0;","position":2}
+  ],
+  "invalid_actions": [
+    {"code":"@1;","position":null},
+    {"code":"$<value>1;","position":null},
+    {"code":"$1;","position":2},
+    {"code":"$$;","position":null}
+  ],
+  "grammars": [
+    {"name":"ordinary","grammar":"%token NUM\n%%\nstart: NUM;\n"},
+    {"name":"empty","grammar":"%%\nstart: %empty;\n"},
+    {"name":"midrule","grammar":"%token NUM\n%%\nstart: NUM { $<value>$ = $1; } NUM { $1; };\n"},
+    {"name":"parameterized","grammar":"%token NUM\n%rule pair(X): X X;\n%%\nstart: pair(NUM);\n"},
+    {"name":"inline","grammar":"%token NUM\n%rule %inline wrap(X): X;\n%%\nstart: wrap(NUM);\n"}
+  ]
+}

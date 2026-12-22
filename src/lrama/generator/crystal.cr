@@ -156,7 +156,7 @@ module Lrama
       end
 
       private def default_result(rule : Grammar::Rule)
-        rule.rhs.empty? ? "nil" : "value_stack[stack_base + 0]?"
+        rule.rhs!.empty? ? "nil" : "value_stack[stack_base + 0]?"
       end
 
       private def translate_action(rule : Grammar::Rule, code : Lexer::Token::UserCode)
@@ -215,7 +215,7 @@ module Lrama
           "location_stack[stack_base + #{index - 1}]"
         when ref.type == :index
           index = ref.index || raise "Reference index missing. #{ref}"
-          position_in_rhs = rule.position_in_original_rule_rhs || rule.rhs.size
+          position_in_rhs = rule.position_in_original_rule_rhs || rule.rhs!.size
           (index - position_in_rhs - 1).to_s
         else
           raise "Unexpected. #{self}, #{ref}"

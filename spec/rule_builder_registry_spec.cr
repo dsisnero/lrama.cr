@@ -27,7 +27,7 @@ describe "Rule-builder registry contracts" do
     grammar.add_rule_builder(previous.last).same?(replacement).should be_true
     replacement.first.same?(previous.last).should be_true
     grammar.prepare
-    grammar.rules.last._rhs.map(&.name).should eq(["B"])
+    grammar.rules.last._rhs!.map(&.name).should eq(["B"])
   end
 
   it "creates a detached builder with the supplied counters and grammar resolver" do
@@ -47,7 +47,7 @@ describe "Rule-builder registry contracts" do
     grammar.rule_builders = [created]
     grammar.prepare
     grammar.rule_builders.first.same?(created).should be_true
-    grammar.rules.last._rhs.map(&.name).should eq(["B"])
+    grammar.rules.last._rhs!.map(&.name).should eq(["B"])
     grammar.rules.last.lineno.should eq(42)
   end
 
@@ -61,14 +61,14 @@ describe "Rule-builder registry contracts" do
     replacement.first.same?(original).should be_true
     replacement.size.should eq(1)
     grammar.rule_builders.size.should eq(2)
-    grammar.rules.map(&._rhs.map(&.name)).should eq([["start", "YYEOF"], ["A"], ["B"]])
+    grammar.rules.map(&._rhs!.map(&.name)).should eq([["start", "YYEOF"], ["A"], ["B"]])
   end
 
   it "uses the explicit start directive after reversing builders" do
     grammar = builder_registry_grammar("%start start\n%token A B\n%%\nother: B;\nstart: A;\n")
     grammar.rule_builders = grammar.rule_builders.reverse
     grammar.prepare
-    grammar.rules.first._rhs.map(&.name).should eq(["start", "YYEOF"])
+    grammar.rules.first._rhs!.map(&.name).should eq(["start", "YYEOF"])
     grammar.rules.first.lineno.should eq(1)
   end
 
