@@ -111,4 +111,52 @@ for backend in default logos; do
   "$scratch/driver_$backend" > "$scratch/$backend.out"
   diff -u "$scratch/expected" "$scratch/$backend.out"
 done
+cat > "$scratch/advanced.crg" <<'CRG'
+grammar AdvancedCrg
+  start start
+  locations
+  require "../../src/lrama/runtime"
+
+  tokens do
+    skip /[ \t\r\n]+/
+    token WORD : String = /[a-z]+/
+    token NUM : Int32 = /[0-9]+/ do |text|
+      text.to_i32
+    end
+  end
+
+  @[inline]
+  rule bang : String
+    | w: WORD => w + "!"
+  end
+
+  rule pair(item) : String
+    | a: item, "-", b: item => a.to_s + "/" + b.to_s
+  end
+
+  rule start : String
+    | p: pair(WORD), ":", q: pair(NUM), "=", b: bang => "#{p}|#{q}|#{b}|#{@span.try(&.first_line)}"
+  end
+end
+CRG
+
+crystal run src/lrama/main.cr -- "$scratch/advanced.crg" -o "$scratch/advanced_parser.cr"
+cat > "$scratch/advanced_driver.cr" <<'CR'
+require "./advanced_parser"
+
+parser = AdvancedParser.new
+status = parser.parse(AdvancedParserLexer.new("foo-bar:1-2=zap"))
+puts "status=#{status} result=#{parser.result.inspect}"
+CR
+cat > "$scratch/advanced.expected" <<'EXPECTED'
+status=0 result="foo/bar|1/2|zap!|1"
+EXPECTED
+for backend in default logos; do
+  flags=()
+  if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/advanced_parser.cr" -o "$scratch/advanced_$backend"
+  crystal build "$scratch/advanced_driver.cr" -o "$scratch/advanced_driver_$backend"
+  "$scratch/advanced_driver_$backend" > "$scratch/advanced_$backend.out"
+  diff -u "$scratch/advanced.expected" "$scratch/advanced_$backend.out"
+done
 echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends."

@@ -78,7 +78,7 @@ module Lrama
             next unless ref_index && ref_index >= inline_index
             reference = code[ref.first_column...ref.last_column]
             replacement = if ref.type == :dollar && ref_index == inline_index
-                            rhs_action.code.s_value
+                            shift_action_code(rhs_action.code, inline_index - 1)
                           else
                             reference.sub(/\d+\z/, (ref_index + offset).to_s)
                           end
@@ -86,6 +86,21 @@ module Lrama
           end
           resolved = Lexer::Token::UserCode.new(code, location: action.code.location)
           Node::RuleRhs::Action.new(code: resolved, alias_name: action.alias_name, tag: action.tag, location: action.location)
+        end
+
+        private def shift_action_code(code : Lexer::Token::UserCode, shift : Int32) : String
+          return code.s_value if shift == 0
+          text = code.s_value.dup
+          code.references.reverse_each do |ref|
+            start = ref.first_column
+            finish = ref.last_column
+            reference = text[start...finish]
+            digits = reference[/\d+\z/]?
+            next unless digits
+            replacement = reference.sub(/\d+\z/, (digits.to_i + shift).to_s)
+            text = text[0...start] + replacement + text[finish..]
+          end
+          text
         end
       end
     end

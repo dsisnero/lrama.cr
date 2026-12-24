@@ -8,11 +8,12 @@ the `.crg` frontend is developed.
 
 Implementation status: Phase 1 core is implemented in `src/lrama/crg/` (typed
 tokens/converters/keywords, precedence, params/hooks/initial, rules with named
-bindings/actions/fences, EBNF and built-in combinators, locations, error
+bindings/actions/fences, EBNF and built-in combinators, parameterized user rules,
+`@[inline]` expansion, locations including string interpolation, error
 productions, annotations, CLI `.crg` detection) with unit specs and
 `make spec-crg` execution coverage. Remaining Phase 1 items are listed in
-`docs/crystal-generator.md` (notably real `@[inline]` expansion, parameterized
-user rules, and richer location/error-token handling).
+`docs/crystal-generator.md` (notably type-parameterized rules, richer
+error-token repair declarations, and synthetic helper hiding in reports).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly

@@ -154,25 +154,46 @@ describe Lrama::Crg::Lowerer do
     grammar.find_symbol_by_s_value!("WORD").tag.try(&.member).should eq("String")
 
     doc_rule = grammar.rules.find!(&.display_name.starts_with?("doc ->"))
-    native = doc_rule.native_action || raise "Missing native action"
-    native.bindings.map(&.name).should eq(["items"])
-    native.bindings.first.type.should eq("Array(String)")
-    native.code.should eq("items")
+    doc_code = doc_rule.token_code.try(&.s_value).to_s
+    doc_code.should contain("items = ($1).as(Array(String))")
+    doc_code.should contain("items")
 
     item_rules = grammar.rules.select(&.display_name.starts_with?("item ->"))
     location_rule = item_rules.find!(&.display_name.includes?("WORD"))
-    location_native = location_rule.native_action || raise "Missing location action"
-    location_native.bindings.map(&.name).should eq(["w"])
-    location_native.location_bindings.map(&.name).should eq(["w"])
-    location_native.code.should contain("__loc_w")
+    location_code = location_rule.token_code.try(&.s_value).to_s
+    location_code.should contain("w = ($1).as(String)")
+    location_code.should contain("@1")
 
     fenced_rule = item_rules.find!(&.display_name.includes?("INT"))
-    fenced_native = fenced_rule.native_action || raise "Missing fenced action"
-    fenced_native.fenced?.should be_true
-    fenced_native.code.should contain("value = n + 1")
+    fenced_code = fenced_rule.token_code.try(&.s_value).to_s
+    fenced_code.should contain("value = n + 1")
 
     grammar.rules.any? { |rule| rule.display_name.includes?("crg_sep_list") || rule.lhs.try(&.name).try(&.starts_with?("crg_sep_list")) }.should be_true
     grammar.find_symbol_by_s_value!("BEGIN").tag.try(&.member).should eq("String")
+    grammar.parameterized_rules.any? { |rule| rule.name == "wrapped" && rule.inline? }.should be_true
+  end
+
+  it "lowers parameterized rules to concrete instantiations" do
+    text = <<-CRG
+      grammar Params
+        start start
+        tokens do
+          token WORD : String = /[a-z]+/
+          token NUM : Int32 = /[0-9]+/
+        end
+        rule pair(item) : String
+          | a: item, "-", b: item => a.to_s + "/" + b.to_s
+        end
+        rule start : String
+          | p: pair(WORD), ":", q: pair(NUM) => p + "|" + q
+        end
+      end
+      CRG
+    grammar = lower_crg(text)
+    grammar.parameterized_rules.should be_empty
+    instantiations = grammar.rules.select { |rule| rule.lhs.try(&.name).try(&.starts_with?("crg_inst_pair")) }
+    instantiations.size.should eq(2)
+    instantiations.map { |rule| rule.lhs.try(&.name) }.uniq!.size.should eq(2)
   end
 
   it "lowers error productions and precedence annotations" do

@@ -44,14 +44,19 @@ phased implementation plan.
   productions, and `@[inline]`/`@[public]`/`@[precedence(:x)]` annotations.
   `spec/crg_grammar_spec.cr` covers parser/lowerer contracts and
   `make spec-crg` compiles/runs generated parsers on default and Logos lexer backends.
+- `.crg` parameterized user rules instantiate concrete typed helper rules (cached
+  by argument signature, including recursive templates); `@[inline]` rules lower
+  through Lrama's existing inline rule expansion with compiled Crystal action
+  expressions; numeric references inside inline actions are shifted correctly
+  for inline positions beyond the first slot; `@span`/`@name` locations are
+  rewritten inside Crystal string interpolation as well as ordinary code.
 
 ## Next milestones
 
 1. **Finish Phase 1 `.crg` gaps**
-   - Real inline-rule expansion and `@[inline]` semantics.
-   - Parameterized user rules and type-parameter substitution.
-   - Location rewriting inside Crystal string interpolation; richer error-token
-     declarations.
+   - Type-parameterized user rules (`rule separated<T>(...) : Array(T)`), richer
+     error-token/value repair declarations, and explicit `--crystal-grammar` CLI
+     flag beyond `.crg` extension detection.
    - Report/diagram hiding of synthetic EBNF helpers and better generated source comments.
 2. **Phase 2 `.crg` parity**
    - `fragment` regex definitions, lexer states/modes, `@[public]`/module composition,

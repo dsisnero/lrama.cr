@@ -37,6 +37,10 @@ module Lrama
         end
       end
 
+      private class LocationRewriteState
+        property? uses_span : Bool = false
+      end
+
       def initialize(
         @ast : GrammarDecl,
         @file : Lrama::Lexer::GrammarFile,
@@ -56,9 +60,12 @@ module Lrama
         @token_nodes = [] of Grammar::Node::Base
         @type_nodes = [] of Grammar::Node::Base
         @precedence_nodes = [] of Grammar::Node::Base
+        @inline_nodes = [] of Grammar::Node::Base
         @rule_nodes = [] of Grammar::Node::Base
         @param_hook_nodes = [] of Grammar::Node::Base
         @precedence_names = {} of String => String
+        @rule_templates = {} of String => RuleDecl
+        @instantiated_rules = {} of String => Tuple(String, String)
         @synthetic_counter = 0
       end
 
@@ -75,6 +82,7 @@ module Lrama
         @grammar.nodes.concat(@precedence_nodes)
         @grammar.nodes.concat(@type_nodes)
         @grammar.nodes.concat(@param_hook_nodes)
+        @grammar.nodes.concat(@inline_nodes)
         @grammar.nodes.concat(@rule_nodes)
         @grammar.evaluate_nodes
         @grammar
@@ -121,15 +129,20 @@ module Lrama
       end
 
       private def collect_types
+        seen_rules = Set(String).new
         @ast.rules.each do |rule|
-          unless rule.parameters.empty?
-            error("parameterized rules are not supported in .crg yet", rule.location)
-          end
-          if @types.has_key?(rule.name) && @ast.rules.count { |candidate| candidate.name == rule.name } > 1
+          if seen_rules.includes?(rule.name)
             error("duplicate rule definition: #{rule.name}", rule.location)
           end
-          @types[rule.name] = rule.return_type
+          seen_rules.add(rule.name)
           @used_names.add(rule.name)
+          if rule.parameters.empty?
+            @types[rule.name] = rule.return_type
+          elsif rule.inline?
+            error("parameterized inline rules are not supported yet", rule.location)
+          else
+            @rule_templates[rule.name] = rule
+          end
         end
         @ast.tokens.each do |entry|
           case entry
@@ -443,34 +456,51 @@ module Lrama
       private def build_rules
         seen_rules = Set(String).new
         @ast.rules.each do |rule|
+          next unless rule.parameters.empty?
           if seen_rules.includes?(rule.name)
             error("duplicate rule definition: #{rule.name}", rule.location)
           end
           seen_rules.add(rule.name)
-          add_type_node(rule.name, rule.return_type, rule.location)
-          rule.alternatives.each do |alt|
-            seq = lower_sequence(alt.elements, true, rule.location)
-            if action = alt.action
-              rewritten, uses_span, location_bindings = rewrite_locations(action.code, seq.location_slots, @grammar.locations?, action.location)
-              native = Grammar::NativeAction.new(
-                code: rewritten,
-                bindings: seq.bindings,
-                location_bindings: location_bindings,
-                uses_span: uses_span,
-                fenced: action.fenced?,
-                line: action.location.first_line,
-              )
-            else
-              default_bindings, default_code = default_action(seq.values)
-              native = Grammar::NativeAction.new(
-                code: default_code,
-                bindings: default_bindings,
-                line: alt.location.first_line,
-              )
+          if rule.inline?
+            lower_inline_rule(rule)
+          else
+            add_type_node(rule.name, rule.return_type, rule.location)
+            rule.alternatives.each do |alt|
+              seq = lower_sequence(alt.elements, true, rule.location)
+              native = build_native_action(alt, seq, alt.location)
+              append_rule_node(rule.name, seq.rhs, native, alt.location, rule)
             end
-            append_rule_node(rule.name, seq.rhs, native, alt.location, rule)
           end
         end
+      end
+
+      private def lower_inline_rule(rule : RuleDecl)
+        rhs_list = [] of Array(Grammar::Node::Base)
+        rule.alternatives.each do |alt|
+          seq = lower_sequence(alt.elements, true, rule.location)
+          native = build_native_action(alt, seq, alt.location)
+          elements = [] of Grammar::Node::Base
+          seq.rhs.each { |node| elements << node }
+          if override = rule.precedence_override
+            token_name = @precedence_names[override]?
+            error("unknown precedence level :#{override}", alt.location) unless token_name
+            elements << Grammar::Node::RuleRhs::Prec.new(
+              token: Lrama::Lexer::Token::Ident.new(token_name, alt.location),
+              location: alt.location,
+            )
+          end
+          elements << action_node(native, alt.location, true)
+          rhs_list << elements
+        end
+        tag = Lrama::Lexer::Token::Tag.new("<#{rule.return_type}>", rule.location)
+        @inline_nodes << Grammar::Node::ParameterizedRule.new(
+          name: rule.name,
+          parameters: [] of Lrama::Lexer::Token::Base,
+          tag: tag,
+          rhs_list: rhs_list,
+          is_inline: true,
+          location: rule.location,
+        )
       end
 
       private def append_rule_node(
@@ -489,15 +519,38 @@ module Lrama
             location: location,
           )
         end
-        if final_rhs.empty?
-          final_rhs << Grammar::Node::RuleRhs::Empty.new(location: location)
-        end
+        final_rhs << action_node(native, location, false)
         @rule_nodes << Grammar::Node::Rule.new(
           id: Lrama::Lexer::Token::Ident.new(name, location),
           rhs: final_rhs,
-          native_action: native,
           location: location,
         )
+      end
+
+      private def action_node(native : Grammar::NativeAction, location : Lrama::Lexer::Location, expression : Bool) : Grammar::Node::RuleRhs::Action
+        code = native_to_code(native, expression)
+        Grammar::Node::RuleRhs::Action.new(
+          code: Lrama::Lexer::Token::UserCode.new(code, location),
+          location: location,
+        )
+      end
+
+      private def native_to_code(native : Grammar::NativeAction, expression : Bool) : String
+        lines = native.bindings.map do |binding|
+          if binding.type == "Lrama::Runtime::Value"
+            "#{binding.name} = $#{binding.slot}"
+          else
+            "#{binding.name} = ($#{binding.slot}).as(#{binding.type})"
+          end
+        end
+        lines << native.code unless native.code.empty?
+        body = lines.join("\n")
+        body = body.lines.map { |line| line.strip.empty? ? "" : "  #{line}" }.join("\n")
+        if expression
+          "begin\n#{body}\nend"
+        else
+          "$$ = begin\n#{body}\nend"
+        end
       end
 
       private def default_action(values : Array(ValueSlot)) : Tuple(Array(Grammar::NativeBinding), String)
@@ -659,8 +712,123 @@ module Lrama
         end
       end
 
+      private def instantiate_parameterized(template : RuleDecl, call : CallElement) : ElementResult
+        unless template.parameters.size == call.args.size
+          error("rule #{template.name} expects #{template.parameters.size} arguments", call.location)
+        end
+        substitutions = {} of String => Element
+        template.parameters.each_with_index do |parameter, index|
+          substitutions[parameter] = call.args[index]
+        end
+        signature = "#{template.name}(#{call.args.map { |arg| element_signature(arg) }.join(",")})"
+        if existing = @instantiated_rules[signature]?
+          helper_name, type = existing
+          token = Lrama::Lexer::Token::Ident.new(helper_name, call.location)
+          node = Grammar::Node::RuleRhs::Symbol.new(token: token, location: call.location)
+          return ElementResult.new(node, type, true)
+        end
+
+        helper_name = unique_name("crg_inst_#{template.name}")
+        type = template.return_type
+        @instantiated_rules[signature] = {helper_name, type}
+        add_type_node(helper_name, type, call.location)
+        template.alternatives.each do |alt|
+          substituted = alt.elements.map { |element| substitute_element(element, substitutions) }
+          seq = lower_sequence(substituted, true, template.location)
+          native = build_native_action(alt, seq, template.location)
+          append_synthetic_rule(helper_name, seq.rhs, native, call.location, template)
+        end
+        token = Lrama::Lexer::Token::Ident.new(helper_name, call.location)
+        node = Grammar::Node::RuleRhs::Symbol.new(token: token, location: call.location)
+        ElementResult.new(node, type, true)
+      end
+
+      private def substitute_element(element : Element, substitutions : Hash(String, Element)) : Element
+        case element
+        when SymbolRef
+          substitutions[element.name]? || element
+        when BoundElement
+          BoundElement.new(element.name, substitute_element(element.element, substitutions), element.location)
+        when GroupElement
+          GroupElement.new(element.elements.map { |child| substitute_element(child, substitutions) }, element.location)
+        when QuantifiedElement
+          QuantifiedElement.new(substitute_element(element.element, substitutions), element.operator, element.location)
+        when CallElement
+          CallElement.new(element.name, element.args.map { |arg| substitute_element(arg, substitutions) }, element.location)
+        else
+          element
+        end
+      end
+
+      private def element_signature(element : Element) : String
+        case element
+        when SymbolRef
+          element.name
+        when LiteralRef
+          "lit(#{element.text.inspect})"
+        when BoundElement
+          "#{element.name}:#{element_signature(element.element)}"
+        when GroupElement
+          "(#{element.elements.map { |child| element_signature(child) }.join(",")})"
+        when QuantifiedElement
+          "#{element_signature(element.element)}#{element.operator}"
+        when CallElement
+          "#{element.name}(#{element.args.map { |arg| element_signature(arg) }.join(",")})"
+        else
+          "?"
+        end
+      end
+
+      private def build_native_action(alt : Alternative, seq : SequenceResult, fallback_location : Lrama::Lexer::Location) : Grammar::NativeAction
+        if action = alt.action
+          rewritten, uses_span, location_bindings = rewrite_locations(action.code, seq.location_slots, @grammar.locations?, action.location)
+          Grammar::NativeAction.new(
+            code: rewritten,
+            bindings: seq.bindings,
+            location_bindings: location_bindings,
+            uses_span: uses_span,
+            fenced: action.fenced?,
+            line: action.location.first_line,
+          )
+        else
+          default_bindings, default_code = default_action(seq.values)
+          Grammar::NativeAction.new(
+            code: default_code,
+            bindings: default_bindings,
+            line: fallback_location.first_line,
+          )
+        end
+      end
+
+      private def append_synthetic_rule(
+        name : String,
+        rhs : Array(Grammar::Node::RuleRhs::Rhs),
+        native : Grammar::NativeAction,
+        location : Lrama::Lexer::Location,
+        template : RuleDecl,
+      )
+        final_rhs = rhs.dup
+        if override = template.precedence_override
+          token_name = @precedence_names[override]?
+          error("unknown precedence level :#{override}", location) unless token_name
+          final_rhs << Grammar::Node::RuleRhs::Prec.new(
+            token: Lrama::Lexer::Token::Ident.new(token_name, location),
+            location: location,
+          )
+        end
+        final_rhs << action_node(native, location, false)
+        @rule_nodes << Grammar::Node::Rule.new(
+          id: Lrama::Lexer::Token::Ident.new(name, location),
+          rhs: final_rhs,
+          location: location,
+        )
+      end
+
       private def lower_call(element : CallElement, allow_bindings : Bool) : ElementResult
         args = element.args
+        if template = @rule_templates[element.name]?
+          return instantiate_parameterized(template, element)
+        end
         case element.name
         when "option"
           error("option expects 1 argument", element.location) unless args.size == 1
@@ -749,13 +917,10 @@ module Lrama
         add_type_node(name, type, location)
         alternatives.each do |rhs, action|
           final_rhs = rhs.dup
-          if final_rhs.empty?
-            final_rhs << Grammar::Node::RuleRhs::Empty.new(location: location)
-          end
+          final_rhs << action_node(action, location, false)
           @rule_nodes << Grammar::Node::Rule.new(
             id: Lrama::Lexer::Token::Ident.new(name, location),
             rhs: final_rhs,
-            native_action: action,
             location: location,
           )
         end
@@ -771,47 +936,79 @@ module Lrama
         @type_nodes << Grammar::Node::TypeDecl.new(symbols: [symbol], location: location)
       end
 
-      # ameba:disable Metrics/CyclomaticComplexity
       private def rewrite_locations(
         code : String,
         location_slots : Hash(String, Int32),
         locations_enabled : Bool,
         location : Lrama::Lexer::Location,
       ) : Tuple(String, Bool, Array(Grammar::NativeLocationBinding))
-        out = String::Builder.new
-        chars = code.chars
-        index = 0
-        uses_span = false
-        location_bindings = [] of Grammar::NativeLocationBinding
-        used_names = Set(String).new
+        output = String::Builder.new
+        state = LocationRewriteState.new
+        rewrite_location_chars(code.chars, 0, location_slots, locations_enabled, location, output, state, false)
+        {output.to_s, state.uses_span?, [] of Grammar::NativeLocationBinding}
+      end
+
+      # ameba:disable Metrics/CyclomaticComplexity
+      private def rewrite_location_chars(
+        chars : Array(Char),
+        index : Int32,
+        location_slots : Hash(String, Int32),
+        locations_enabled : Bool,
+        location : Lrama::Lexer::Location,
+        output : String::Builder,
+        state : LocationRewriteState,
+        stop_at_brace : Bool,
+      ) : Int32
+        depth = stop_at_brace ? 1 : 0
         while index < chars.size
           char = chars[index]
           if char == '#'
             while index < chars.size
-              out << chars[index]
-              break if chars[index] == '\n'
+              current = chars[index]
+              output << current
               index += 1
+              break if current == '\n'
             end
-            index += 1
-            next
-          elsif char == '"' || char == '\''
-            quote = char
-            out << char
+          elsif char == '\''
+            output << char
             index += 1
             while index < chars.size
               current = chars[index]
-              out << current
+              output << current
               index += 1
-              if current == '\\'
-                if index < chars.size
-                  out << chars[index]
-                  index += 1
-                end
-              elsif current == quote
+              if current == '\\' && index < chars.size
+                output << chars[index]
+                index += 1
+              elsif current == '\''
                 break
               end
             end
-            next
+          elsif char == '"'
+            output << char
+            index += 1
+            while index < chars.size
+              current = chars[index]
+              if current == '\\'
+                output << current
+                index += 1
+                if index < chars.size
+                  output << chars[index]
+                  index += 1
+                end
+              elsif current == '#' && index + 1 < chars.size && chars[index + 1] == '{'
+                output << current
+                output << chars[index + 1]
+                index += 2
+                index = rewrite_location_chars(chars, index, location_slots, locations_enabled, location, output, state, true)
+              elsif current == '"'
+                output << current
+                index += 1
+                break
+              else
+                output << current
+                index += 1
+              end
+            end
           elsif char == '@'
             start = index + 1
             stop = start
@@ -821,33 +1018,35 @@ module Lrama
             name = chars[start...stop].join
             if name == "span"
               error("@span requires `locations`", location) unless locations_enabled
-              uses_span = true
-              out << "__span"
+              state.uses_span = true
+              output << "@$"
               index = stop
-              next
             elsif slot = location_slots[name]?
               error("@#{name} requires `locations`", location) unless locations_enabled
-              unless used_names.includes?(name)
-                used_names.add(name)
-                location_bindings << Grammar::NativeLocationBinding.new(name, slot)
-              end
-              out << "__loc_#{name}"
+              output << "@#{slot}"
               index = stop
-              next
             elsif !name.empty?
-              out << '@'
+              output << '@'
               index = start
-              next
+            else
+              output << '@'
+              index += 1
             end
-            out << '@'
+          elsif stop_at_brace && char == '{'
+            depth += 1
+            output << char
             index += 1
-            next
+          elsif stop_at_brace && char == '}'
+            depth -= 1
+            output << char
+            index += 1
+            return index if depth == 0
           else
-            out << char
+            output << char
             index += 1
           end
         end
-        {out.to_s, uses_span, location_bindings}
+        index
       end
 
       private def type_for(name : String, location : Lrama::Lexer::Location) : String
