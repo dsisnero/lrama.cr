@@ -183,8 +183,8 @@ module Lrama
         scanner = StringScanner.new(line)
         kind = scan_word(scanner, line_number, "rule")
         if kind == "skip"
-          pattern_text, value_kind, keyword, states_override = split_pattern_and_kind(scanner, line_number)
-          pattern = parse_pattern(pattern_text, line_number)
+          pattern_text, literal, value_kind, keyword, states_override = split_pattern_and_kind(scanner, line_number)
+          pattern = parse_pattern(pattern_text, literal, line_number)
           rule_states = resolve_rule_states(states, states_override, line_number)
           return Rule.new(:skip, nil, pattern_text, pattern, value_kind, keyword, rule_states, line_number)
         end
@@ -194,14 +194,14 @@ module Lrama
         end
 
         name = scan_word(scanner, line_number, "token name")
-        pattern_text, value_kind, keyword, states_override = split_pattern_and_kind(scanner, line_number)
-        pattern = parse_pattern(pattern_text, line_number)
+        pattern_text, literal, value_kind, keyword, states_override = split_pattern_and_kind(scanner, line_number)
+        pattern = parse_pattern(pattern_text, literal, line_number)
         rule_states = resolve_rule_states(states, states_override, line_number)
         Rule.new(:token, name, pattern_text, pattern, value_kind, keyword, rule_states, line_number)
       end
 
       private def split_pattern_and_kind(scanner : StringScanner, line_number : Int32)
-        pattern_text = parse_pattern_text(scanner, line_number)
+        pattern_text, literal = parse_pattern_text(scanner, line_number)
         options = scanner.rest.to_s.strip
         value_kind = ValueKind::None
         keyword = false
@@ -218,7 +218,7 @@ module Lrama
             end
           end
         end
-        {pattern_text, value_kind, keyword, states_override}
+        {pattern_text, literal, value_kind, keyword, states_override}
       end
 
       private def scan_word(scanner : StringScanner, line_number : Int32, label : String)
@@ -279,23 +279,23 @@ module Lrama
         end
       end
 
-      private def parse_pattern_text(scanner : StringScanner, line_number : Int32)
+      private def parse_pattern_text(scanner : StringScanner, line_number : Int32) : Tuple(String, Bool)
         scanner.skip(/\s+/)
         if scanner.scan(/\//)
           pattern = scanner.scan_until(/(?<!\\)\//)
           raise ParseError.new("Unterminated pattern at line #{line_number}") unless pattern
-          pattern[0...-1]
+          {pattern[0...-1], false}
         elsif scanner.scan(/"/)
           pattern = scanner.scan_until(/(?<!\\)"/)
           raise ParseError.new("Unterminated string at line #{line_number}") unless pattern
-          "\"#{pattern[0...-1]}\""
+          {"\"#{pattern[0...-1]}\"", true}
         else
           raise ParseError.new("Expected pattern at line #{line_number}")
         end
       end
 
-      private def parse_pattern(pattern_text : String, line_number : Int32)
-        if pattern_text.starts_with?("\"") && pattern_text.ends_with?("\"")
+      private def parse_pattern(pattern_text : String, literal : Bool, line_number : Int32)
+        if literal
           content = unescape_string(pattern_text[1...-1])
           parts = content.bytes.map { |byte| Literal.new(byte).as(RegexAst) }
           return Sequence.new(parts)

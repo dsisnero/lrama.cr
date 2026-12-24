@@ -1,0 +1,37 @@
+# Crystal generator branch
+
+`main` remains the vendor-tracking parity branch. This branch (`feat/crystal-idiomatic-generator`)
+is for making the generated Crystal parser and its authoring experience easier to use,
+more idiomatic, correct, and fast. Grammar compatibility with upstream lrama is kept where
+it does not conflict with those goals; new conveniences should be additive.
+
+## Principles
+
+1. Generated code should read like hand-written Crystal.
+2. Common grammars should need few or no type casts in actions.
+3. Malformed input should produce diagnostics and recovery, not uncaught exceptions.
+4. Generator conveniences must not change parser table semantics or regress runtime speed.
+5. `main` stays available as the reference/parity baseline.
+
+## Current branch changes
+
+- Readable generated `token_name` values (`BEGIN`, `STRING`, aliases) instead of numeric token IDs.
+- Inferred Crystal casts for action references from declared symbol tags. Non-nullable symbols
+  use `.as(Type)`; nullable symbols use `.as?(Type)`. Explicit `$<Type>n` still overrides.
+- `Lrama::Runtime::Parser#result : V?` exposes the accepted start-symbol value and resets per parse.
+- Lexer DSL pattern parsing distinguishes `/regex/` from `"literal"` by delimiter, so quoted regex
+  patterns no longer become literal strings.
+- Generated `parse_float` uses Crystal's `String#to_f64` instead of manual decimal accumulation,
+  preserving input precision.
+
+## Next milestones
+
+1. **Correctness**
+   - Optional typed lexer error result instead of raising on unmatched bytes.
+2. **Idiomatic authoring**
+   - Native type declarations (`%type name : Type`, generic type expressions).
+   - Typed result accessor generated from the start symbol tag.
+   - Configurable generated runtime require.
+3. **Performance and validation**
+   - Benchmark generated LALR/IELR parsers and lexer modes before/after each change.
+   - Keep full specs, semantic-value matrix, generator-params matrix, and sample builds green.

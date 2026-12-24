@@ -131,6 +131,16 @@ private class RuntimeParser < Lrama::Runtime::Parser
   end
 end
 
+private class RuntimeResultParser < RuntimeParser
+  def reduce(
+    rule : Int32,
+    values : Array(Lrama::Runtime::Value),
+    locations : Array(Lrama::Runtime::Location?),
+  ) : Lrama::Runtime::Value
+    42
+  end
+end
+
 describe Lrama::Runtime::Parser do
   it "parses a basic token stream" do
     tokens = [
@@ -146,6 +156,22 @@ describe Lrama::Runtime::Parser do
     parser = RuntimeParser.new
 
     parser.parse(lexer).should eq 0
+  end
+
+  it "exposes the accepted start value and clears it on reuse" do
+    tokens = [
+      RuntimeParser::SYM_NUM,
+      RuntimeParser::SYM_PLUS,
+      RuntimeParser::SYM_NUM,
+      RuntimeParser::SYM_LF,
+    ].map { |sym| Lrama::Runtime::Token.new(sym) }
+
+    parser = RuntimeResultParser.new
+    parser.parse(RuntimeLexer.new(tokens)).should eq 0
+    parser.result.should eq 42
+
+    parser.parse(RuntimeLexer.new([Lrama::Runtime::Token.new(RuntimeParser::SYM_UNDEF)])).should eq 1
+    parser.result.should be_nil
   end
 end
 

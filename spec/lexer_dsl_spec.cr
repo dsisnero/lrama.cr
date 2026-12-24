@@ -73,6 +73,32 @@ describe Lrama::LexerSpec::Parser do
     spec.rules[1].states.should eq(["STRING"])
   end
 
+  it "keeps double-quoted regex patterns as regexes" do
+    source = <<-LEXER
+      token QSTRING /"[^"]*"/ string
+      LEXER
+    spec = Lrama::LexerSpec::Parser.new(source, 1).parse
+    rule = spec.rules.first
+    rule.pattern_source.should eq("\"[^\"]*\"")
+    seq = rule.pattern.as(Lrama::LexerSpec::Sequence)
+    seq.parts.size.should eq(3)
+    seq.parts[0].should be_a(Lrama::LexerSpec::Literal)
+    repeat = seq.parts[1].as(Lrama::LexerSpec::Repeat)
+    repeat.node.should be_a(Lrama::LexerSpec::CharClass)
+    seq.parts[2].should be_a(Lrama::LexerSpec::Literal)
+  end
+
+  it "keeps double-quoted token patterns as literals" do
+    source = <<-LEXER
+      token PLUS "+" string
+      LEXER
+    spec = Lrama::LexerSpec::Parser.new(source, 1).parse
+    rule = spec.rules.first
+    seq = rule.pattern.as(Lrama::LexerSpec::Sequence)
+    seq.parts.size.should eq(1)
+    seq.parts.first.as(Lrama::LexerSpec::Literal).byte.should eq('+'.ord.to_u8)
+  end
+
   it "parses patterns with whitespace inside regex literals" do
     source = <<-'LEXER'
       skip /[ \\t]+/

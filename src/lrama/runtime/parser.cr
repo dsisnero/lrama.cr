@@ -8,6 +8,7 @@ module Lrama
 
       getter? debug : Bool
       getter diagnostics : Array(Codespan::Reporting::Diagnostic)
+      getter result : V?
 
       def initialize(@debug : Bool = false)
         @state_stack = [] of Int32
@@ -18,6 +19,7 @@ module Lrama
         @diagnostics = [] of Codespan::Reporting::Diagnostic
         @lookahead_buffer = [] of T
         @lookahead_pos = 0
+        @result = nil.as(V?)
       end
 
       abstract def yypact : Array(Int32)
@@ -178,6 +180,9 @@ module Lrama
             end
           when :accept
             debug_print("accept")
+            # The accept state is reached after the EOF token is shifted; the
+            # start symbol's value sits immediately below that EOF value.
+            @result = @value_stack.size >= 2 ? @value_stack[@value_stack.size - 2] : @value_stack.last?
             return 0
           when :push_state
             debug_print("push_state #{state}")
@@ -601,6 +606,7 @@ module Lrama
         @error_status = 0
         @in_error_state = false
         @diagnostics.clear
+        @result = nil.as(V?)
         if has_locations?
           @initial_location = Location.new(1, 1, 1, 1)
           @reduction_location = nil

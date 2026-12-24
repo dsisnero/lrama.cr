@@ -98,9 +98,12 @@ Run `make spec-cli-report` for the 70 paired observations and explicit boundarie
 ## Generated runtime execution
 
 Default semantic actions forward the first RHS value. Use native Crystal types
-in explicit tags such as `$<Int32>1`. Runtime::Value retains its primitive union
+in explicit tags such as `$<Int32>1`. Action references also infer declared symbol
+tags for Crystal types: non-nullable symbols use `.as(T)` and nullable symbols use
+`.as?(T)`, while explicit `$<T>n` tags still override inference. Runtime::Value retains its primitive union
 for existing parsers. Declared nonprimitive constant tags such as `%type <AstNode>`
-add object/struct types to a per-parser semantic channel. The generated
+add object/struct types to a per-parser semantic channel. `Parser#result` exposes
+the accepted start-symbol value and resets at the start of each parse. The generated
 `ParserNameSemanticTypes` module exposes Value, Token and Lexer aliases; this
 module name is reserved for generated code. Namespace-local type aliases work.
 Generated lexers retain their converters; manual object-valued lexers implement

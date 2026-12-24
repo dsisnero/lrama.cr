@@ -119,15 +119,11 @@ module Lrama
           number = sym.number
           next unless number
 
-          if token_id = sym.token_id
-            names[number] = token_id.to_s
-          elsif sym.id && sym.name.starts_with?("'")
-            # Character literal token
-            names[number] = sym.name
-          else
-            # Default name
-            names[number] = sym.name
+          name = sym.display_name
+          if name.starts_with?('"') && name.ends_with?('"') && name.size >= 2
+            name = name[1...-1]
           end
+          names[number] = name
         end
         names
       end
@@ -207,6 +203,8 @@ module Lrama
           value = "value_stack[stack_base + #{index - 1}]"
           if tag = ref.ex_tag
             "#{value}.as(#{tag.as(Lexer::Token::Tag).member})"
+          elsif cast = inferred_cast(rule, index)
+            "#{value}#{cast}"
           else
             value
           end
@@ -220,6 +218,25 @@ module Lrama
         else
           raise "Unexpected. #{self}, #{ref}"
         end
+      end
+
+      private def crystal_value_tag(tag : Lexer::Token::Tag?) : String?
+        return unless tag
+        member = tag.member
+        return member if PRIMITIVE_VALUE_TYPES.includes?(member)
+        return member if /\A[A-Z][a-zA-Z0-9_]*\z/.matches?(member)
+        nil
+      end
+
+      private def inferred_cast(rule : Grammar::Rule, index : Int32) : String?
+        return unless index > 0
+        rhs = (original = rule.original_rule) ? original.rhs : rule.rhs
+        return unless rhs
+        symbol = rhs[index - 1]?
+        return unless symbol
+        member = crystal_value_tag(symbol.tag)
+        return unless member
+        symbol.nullable == true ? ".as?(#{member})" : ".as(#{member})"
       end
 
       private def error_token_reference_to_crystal(ref : Grammar::Reference)
