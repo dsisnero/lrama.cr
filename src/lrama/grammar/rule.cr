@@ -12,6 +12,7 @@ module Lrama
       property _rhs : Array(Symbol::Id)?
       property rhs : Array(Grammar::Symbol)?
       property token_code : Lexer::Token::UserCode?
+      property native_action : Grammar::NativeAction?
       property position_in_original_rule_rhs : Int32?
       property nullable : Bool?
       property precedence_sym : Grammar::Symbol?
@@ -26,6 +27,7 @@ module Lrama
         @_rhs : Array(Symbol::Id)? = nil,
         @rhs : Array(Grammar::Symbol)? = nil,
         @token_code : Lexer::Token::UserCode? = nil,
+        @native_action : Grammar::NativeAction? = nil,
         @position_in_original_rule_rhs : Int32? = nil,
         @nullable : Bool? = nil,
         @precedence_sym : Grammar::Symbol? = nil,
@@ -49,6 +51,7 @@ module Lrama
       def ==(other : Rule) : Bool
         self.class == other.class && lhs == other.lhs && lhs_tag == other.lhs_tag &&
           rhs == other.rhs && token_code == other.token_code &&
+          native_action.try(&.code) == other.native_action.try(&.code) &&
           position_in_original_rule_rhs == other.position_in_original_rule_rhs &&
           nullable == other.nullable && precedence_sym == other.precedence_sym && lineno == other.lineno
       end
@@ -58,7 +61,7 @@ module Lrama
         code = token_code
         # Token equality uses runtime class and text; ignore raw lowering metadata.
         {self.class, lhs, tag.try(&.class), tag.try(&.s_value), rhs,
-         code.try(&.class), code.try(&.s_value), position_in_original_rule_rhs,
+         code.try(&.class), code.try(&.s_value), native_action.try(&.code), position_in_original_rule_rhs,
          nullable, precedence_sym, lineno}.hash(hasher)
       end
 

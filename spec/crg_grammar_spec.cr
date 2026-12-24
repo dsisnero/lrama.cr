@@ -1,0 +1,202 @@
+require "./spec_helper"
+
+private def parse_crg(text : String) : Lrama::Crg::GrammarDecl
+  file = Lrama::Lexer::GrammarFile.new("test.crg", text)
+  Lrama::Crg::Parser.new(file).parse
+end
+
+private def lower_crg(text : String, locations : Bool = false) : Lrama::Grammar
+  file = Lrama::Lexer::GrammarFile.new("test.crg", text)
+  ast = Lrama::Crg::Parser.new(file).parse
+  grammar = Lrama::Crg::Lowerer.new(ast, file, {} of String? => String?, locations).lower
+  grammar.prepare
+  grammar.validate!
+  grammar
+end
+
+private def sample_crg : String
+  <<-'CRG'
+    grammar Demo
+      start doc
+      locations
+      lr :ielr
+      expect 0
+
+      require "lrama/runtime"
+
+      tokens do
+        skip /[ \t\r\n]+/
+        token INT : Int32 = /[0-9]+/ do |text|
+          text.to_i32
+        end
+        token WORD : String = /[a-z]+/
+        keywords case_insensitive: BEGIN
+      end
+
+      precedence do
+        left "+"
+        precedence :unary
+      end
+
+      params do
+        common context : Array(Int32)
+        parse prefix : String
+      end
+
+      hooks do
+        after_shift :track_shift
+      end
+
+      initial do
+        context << 1
+      end
+
+      rule doc : Array(String)
+        | items: separated_list(",", WORD) => items
+      end
+
+      rule item : String
+        | w: WORD => w + @w.inspect
+        | n: INT => <<<
+            value = n + 1
+            value.to_s
+          >>>
+      end
+
+      @[inline]
+      rule wrapped : String
+        | w: WORD => w
+      end
+    end
+    CRG
+end
+
+describe Lrama::Crg::Parser do
+  it "parses the Crystal grammar DSL" do
+    ast = parse_crg(sample_crg)
+    ast.name.should eq("Demo")
+    ast.start_symbol.should eq("doc")
+    ast.locations?.should be_true
+    ast.lr_type.should eq("ielr")
+    ast.expect.should eq(0)
+    ast.requires.map(&.first).should eq(["lrama/runtime"])
+
+    tokens = ast.tokens
+    tokens.size.should eq(4)
+    skip_decl = tokens[0].as(Lrama::Crg::SkipDecl)
+    skip_decl.pattern.kind.should eq(:regex)
+    token_decl = tokens[1].as(Lrama::Crg::TokenDecl)
+    token_decl.name.should eq("INT")
+    token_decl.type_name.should eq("Int32")
+    token_decl.converter.try(&.param).should eq("text")
+    token_decl.converter.try(&.code).should eq("text.to_i32")
+    keyword_decl = tokens[3].as(Lrama::Crg::KeywordDecl)
+    keyword_decl.names.should eq(["BEGIN"])
+    keyword_decl.case_insensitive?.should be_true
+
+    ast.precedences.size.should eq(2)
+    ast.precedences[1].kind.should eq(:named)
+    ast.precedences[1].name.should eq("unary")
+
+    ast.params.map { |param| {param.kind, param.declaration} }.should eq([
+      {:common, "context : Array(Int32)"},
+      {:parse, "prefix : String"},
+    ])
+    ast.hooks.first.kind.should eq(:after_shift)
+    ast.initial_action.try(&.code).should eq("context << 1")
+
+    doc = ast.rules.find! { |rule| rule.name == "doc" }
+    alt = doc.alternatives.first
+    binding = alt.elements.first.as(Lrama::Crg::BoundElement)
+    binding.name.should eq("items")
+    call = binding.element.as(Lrama::Crg::CallElement)
+    call.name.should eq("separated_list")
+    call.args.size.should eq(2)
+
+    item = ast.rules.find! { |rule| rule.name == "item" }
+    fenced = item.alternatives[1]
+    fenced.action.try(&.fenced?).should be_true
+    fenced.action.try(&.code).to_s.should contain("value = n + 1")
+    ast.rules.find! { |rule| rule.name == "wrapped" }.inline?.should be_true
+  end
+
+  it "reports source locations for syntax errors" do
+    ex = expect_raises(ParseError, "expected") { parse_crg("grammar Bad\n  rule x String\nend\n") }
+    ex.message.to_s.should contain("test.crg")
+  end
+
+  it "rejects unsupported PSLR lexical declarations for now" do
+    ex = expect_raises(ParseError, "PSLR lexical declarations") do
+      parse_crg("grammar Bad\n  tokens do\n    lex_prec A <~ B\n  end\nend\n")
+    end
+    ex.message.to_s.should contain("PSLR lexical declarations")
+  end
+end
+
+describe Lrama::Crg::Lowerer do
+  it "lowers tokens, lexer rules, rules, bindings and EBNF helpers" do
+    grammar = lower_crg(sample_crg)
+
+    grammar.start_symbol.should eq("doc")
+    grammar.locations?.should be_true
+    grammar.ielr_defined?.should be_true
+    grammar.expect.should eq(0)
+    grammar.lex_params.map(&.strip).should eq(["context : Array(Int32)"])
+    grammar.parse_params.map(&.strip).should eq(["context : Array(Int32)", "prefix : String"])
+    grammar.prologue.to_s.should contain("require \"lrama/runtime\"")
+
+    lexer = grammar.lexer_spec || raise "Missing lexer spec"
+    lexer.rules.any? { |rule| rule.name == "INT" && rule.converter_code == "text.to_i32" }.should be_true
+    lexer.rules.any? { |rule| rule.name == "BEGIN" && rule.value_kind == Lrama::LexerSpec::ValueKind::String }.should be_true
+    lexer.rules.any?(&.skip?).should be_true
+
+    grammar.find_symbol_by_s_value!("INT").tag.try(&.member).should eq("Int32")
+    grammar.find_symbol_by_s_value!("WORD").tag.try(&.member).should eq("String")
+
+    doc_rule = grammar.rules.find!(&.display_name.starts_with?("doc ->"))
+    native = doc_rule.native_action || raise "Missing native action"
+    native.bindings.map(&.name).should eq(["items"])
+    native.bindings.first.type.should eq("Array(String)")
+    native.code.should eq("items")
+
+    item_rules = grammar.rules.select(&.display_name.starts_with?("item ->"))
+    location_rule = item_rules.find!(&.display_name.includes?("WORD"))
+    location_native = location_rule.native_action || raise "Missing location action"
+    location_native.bindings.map(&.name).should eq(["w"])
+    location_native.location_bindings.map(&.name).should eq(["w"])
+    location_native.code.should contain("__loc_w")
+
+    fenced_rule = item_rules.find!(&.display_name.includes?("INT"))
+    fenced_native = fenced_rule.native_action || raise "Missing fenced action"
+    fenced_native.fenced?.should be_true
+    fenced_native.code.should contain("value = n + 1")
+
+    grammar.rules.any? { |rule| rule.display_name.includes?("crg_sep_list") || rule.lhs.try(&.name).try(&.starts_with?("crg_sep_list")) }.should be_true
+    grammar.find_symbol_by_s_value!("BEGIN").tag.try(&.member).should eq("String")
+  end
+
+  it "lowers error productions and precedence annotations" do
+    text = <<-CRG
+      grammar Errors
+        start start
+        precedence do
+          precedence :unary
+        end
+        tokens do
+          token NUM : Int32 = /[0-9]+/
+        end
+        @[precedence(:unary)]
+        rule start : Int32
+          | n: NUM => n
+          | error => 99
+        end
+      end
+      CRG
+    grammar = lower_crg(text)
+    start_rules = grammar.rules.select { |rule| rule.lhs.try(&.name) == "start" }
+    start_rules.size.should eq(2)
+    start_rules.any?(&.display_name.includes?("YYerror")).should be_true
+    start_rules.all? { |rule| !rule.precedence_sym.nil? }.should be_true
+    grammar.find_symbol_by_s_value!("NUM").tag.try(&.member).should eq("Int32")
+  end
+end

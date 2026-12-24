@@ -23,6 +23,9 @@ module Lrama
       getter? keyword
       getter states : Array(String)
       getter line : Int32
+      getter? literal : Bool
+      getter converter_param : String?
+      getter converter_code : String?
 
       def initialize(
         @kind : Symbol,
@@ -33,6 +36,9 @@ module Lrama
         @keyword : Bool,
         @states : Array(String),
         @line : Int32,
+        @literal : Bool = false,
+        @converter_param : String? = nil,
+        @converter_code : String? = nil,
       )
       end
 
@@ -186,7 +192,7 @@ module Lrama
           pattern_text, literal, value_kind, keyword, states_override = split_pattern_and_kind(scanner, line_number)
           pattern = parse_pattern(pattern_text, literal, line_number)
           rule_states = resolve_rule_states(states, states_override, line_number)
-          return Rule.new(:skip, nil, pattern_text, pattern, value_kind, keyword, rule_states, line_number)
+          return Rule.new(:skip, nil, pattern_text, pattern, value_kind, keyword, rule_states, line_number, literal: literal)
         end
 
         unless kind == "token"
@@ -197,7 +203,7 @@ module Lrama
         pattern_text, literal, value_kind, keyword, states_override = split_pattern_and_kind(scanner, line_number)
         pattern = parse_pattern(pattern_text, literal, line_number)
         rule_states = resolve_rule_states(states, states_override, line_number)
-        Rule.new(:token, name, pattern_text, pattern, value_kind, keyword, rule_states, line_number)
+        Rule.new(:token, name, pattern_text, pattern, value_kind, keyword, rule_states, line_number, literal: literal)
       end
 
       private def split_pattern_and_kind(scanner : StringScanner, line_number : Int32)

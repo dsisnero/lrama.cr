@@ -64,6 +64,12 @@ module Lrama
 
     private def build_grammar(text : String) : Grammar
       grammar_file = Lexer::GrammarFile.new(@options.grammar_file, text)
+      if File.extname(@options.grammar_file) == ".crg"
+        ast = Crg::Parser.new(grammar_file).parse
+        grammar = Crg::Lowerer.new(ast, grammar_file, @options.define, @options.locations?).lower
+        prepare_grammar(grammar)
+        return grammar
+      end
       grammar = GrammarParser.new(Lexer.new(grammar_file), @options.locations?, @options.define).parse
       merge_stdlib(grammar)
       prepare_grammar(grammar)

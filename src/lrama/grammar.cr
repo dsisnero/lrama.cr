@@ -1,5 +1,6 @@
 require "set"
 require "./bitmap"
+require "./grammar/native_action"
 require "./grammar/node"
 require "./grammar/evaluation"
 require "./grammar/binding"

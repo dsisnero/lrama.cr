@@ -281,6 +281,26 @@ builds `bin/ameba` from the locked dependency when needed, then checks formattin
 and runs that executable. It does not depend on the Ameba version on `PATH`.
 Use `make bin/ameba` to build the tool without running lint.
 
+## Crystal grammar files (`.crg`)
+
+On `feat/crystal-idiomatic-generator`, the CLI detects `.crg` files by extension
+and lowers them into the existing grammar/state/table/generator pipeline:
+
+```bash
+crystal run src/lrama/main.cr -- temp/grammar.crg -o temp/parser.cr
+```
+
+`.crg` grammars use `grammar Name ... end`, typed `tokens do` blocks (regex/
+literal patterns, skip/layout, converter blocks, keywords), `precedence do`,
+`params do`, `hooks do`, `initial do`, typed `rule name : Type` alternatives,
+named bindings (`name: symbol`), EBNF (`?`, `*`, `+`, groups, built-in list
+combinators), single-line `=>` actions, multi-statement `<<< ... >>>` fences,
+`@span`/`@name` locations, and `@[inline]`/`@[precedence(:x)]` annotations.
+See [Crystal grammar DSL](crystal-grammar.md) for the full proposal and
+`docs/crystal-generator.md` for current implementation status and remaining
+Phase 1 gaps. `make spec-crg` compiles and executes generated `.crg` parsers on
+both default and Logos lexer backends.
+
 ## Generated Crystal parameters
 
 Use native `name : Type` declarations. Every block is emitted in source order:

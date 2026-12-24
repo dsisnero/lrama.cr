@@ -33,15 +33,34 @@ phased implementation plan.
   `%nterm ... : Type`) support composite/nullable types in the generated semantic channel.
 - Generated `result` accessor narrows to the start-symbol type when it has a Crystal tag.
 - `%define native.require "path"` configures the generated runtime require.
+- `.crg` Core Phase 1 frontend: `Crg::Lexer`/`Parser`/`Lowerer` with direct CLI
+  `.crg` detection and lowering through the existing `Grammar`/`States`/`TableBuilder`/
+  `Generator::Crystal` pipeline. Supports typed `tokens do` (regex/literal patterns,
+  skip/layout, converter blocks, keywords), `precedence do` (including named levels),
+  `params do`, `hooks do`, `initial do`, `rule ... : Type ... end` alternatives,
+  named bindings, EBNF `? * +`, groups, built-in combinators (`separated_list`,
+  `separated_nonempty_list`, `option`, `preceded`, `terminated`, `delimited`),
+  single-line and `<<< ... >>>` action fences, `@span`/`@name` locations, `error`
+  productions, and `@[inline]`/`@[public]`/`@[precedence(:x)]` annotations.
+  `spec/crg_grammar_spec.cr` covers parser/lowerer contracts and
+  `make spec-crg` compiles/runs generated parsers on default and Logos lexer backends.
 
 ## Next milestones
 
-1. **Correctness**
-   - Further diagnostics/source-range integration for lexer errors and parser errors.
-2. **Idiomatic authoring**
-   - Native type declarations (`%type name : Type`, generic type expressions).
-   - Typed result accessor generated from the start symbol tag.
-   - Configurable generated runtime require.
-3. **Performance and validation**
-   - Benchmark generated LALR/IELR parsers and lexer modes before/after each change.
-   - Keep full specs, semantic-value matrix, generator-params matrix, and sample builds green.
+1. **Finish Phase 1 `.crg` gaps**
+   - Real inline-rule expansion and `@[inline]` semantics.
+   - Parameterized user rules and type-parameter substitution.
+   - Location rewriting inside Crystal string interpolation; richer error-token
+     declarations.
+   - Report/diagram hiding of synthetic EBNF helpers and better generated source comments.
+2. **Phase 2 `.crg` parity**
+   - `fragment` regex definitions, lexer states/modes, `@[public]`/module composition,
+     fallible actions, full location API, and docs/migration guide.
+3. **Phase 3 PSLR lexical foundation**
+   - Structured `TokenPattern` IR, `lex_prec`/`lex_tie`/`lex_no_tie`, layout tokens,
+     lexical conflict analysis, and state-profile scanner generation aligned with upstream
+     Lrama PSLR.
+4. **Performance and validation**
+   - Benchmark `.crg` codegen and generated parsers against `.y` baselines.
+   - Keep full specs, semantic-value matrix, generator-params matrix, `make spec-crg`,
+     and sample builds green.

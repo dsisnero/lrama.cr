@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export CRYSTAL_CACHE_DIR="${CRYSTAL_CACHE_DIR:-$PWD/.crystal-cache}"
+scratch="$PWD/temp/crg-frontend"
+mkdir -p "$scratch"
+
+cat > "$scratch/features.crg" <<'CRG'
+grammar CrgFeatures
+  start document
+  locations
+  require "../../src/lrama/runtime"
+
+  prologue <<<
+    class CrgDocument
+      getter entries : Array(String)
+      getter words : Array(String)
+      getter span : Lrama::Runtime::Location?
+
+      def initialize(@entries : Array(String), @words : Array(String), @span : Lrama::Runtime::Location?)
+      end
+    end
+
+    def track_shift(context : Array(Int32), prefix : String)
+      context << prefix.size
+    end
+  >>>
+
+  tokens do
+    skip /[ \t\r\n]+/
+    token WORD : String = /[a-z]+/
+    token NUM : Int32 = /[0-9]+/ do |text|
+      text.to_i32
+    end
+    keywords case_insensitive: BEGIN, END
+    keyword SELECT
+  end
+
+  precedence do
+    left "+"
+    precedence :unary
+  end
+
+  params do
+    common context : Array(Int32)
+    parse prefix : String
+    lex source_name : String
+  end
+
+  hooks do
+    after_shift :track_shift
+  end
+
+  initial do
+    context << 1
+  end
+
+  rule document : CrgDocument
+    | entries: entry*, "|", words: separated_list(",", WORD) => <<<
+        doc = CrgDocument.new(entries, words, @span)
+        doc
+      >>>
+  end
+
+  rule entry : String
+    | w: WORD => w + ":" + (@w.try(&.first_column) || -1).to_s
+    | n: NUM => "num:" + n.to_s
+    | b: BEGIN => b
+    | SELECT => <<<
+        val = "select"
+        val.upcase
+      >>>
+  end
+
+  @[precedence(:unary)]
+  rule unary : String
+    | "-", w: WORD => w
+  end
+end
+CRG
+
+crystal run src/lrama/main.cr -- "$scratch/features.crg" -o "$scratch/crg_parser.cr"
+cat > "$scratch/driver.cr" <<'CR'
+require "./crg_parser"
+
+ctx = [] of Int32
+parser = CrgParser.new(ctx, "pre")
+lexer = CrgParserLexer.new("hello 42 begin SELECT | alpha, beta, gamma", ctx, "src")
+status = parser.parse(lexer)
+document = parser.result
+puts "status=#{status} diag=#{parser.diagnostics.size}"
+puts "entries=#{document.try(&.entries.inspect)}"
+puts "words=#{document.try(&.words.inspect)}"
+span = document.try(&.span)
+puts "span=#{span.try(&.first_line)}:#{span.try(&.first_column)}-#{span.try(&.last_column)}"
+puts "initial=#{ctx.first?} hook=#{ctx.size > 1}"
+CR
+cat > "$scratch/expected" <<'EXPECTED'
+status=0 diag=0
+entries=["hello:1", "num:42", "begin", "SELECT"]
+words=["alpha", "beta", "gamma"]
+span=1:1-43
+initial=1 hook=true
+EXPECTED
+
+for backend in default logos; do
+  flags=()
+  if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/crg_parser.cr" -o "$scratch/crg_$backend"
+  crystal build "$scratch/driver.cr" -o "$scratch/driver_$backend"
+  "$scratch/driver_$backend" > "$scratch/$backend.out"
+  diff -u "$scratch/expected" "$scratch/$backend.out"
+done
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends."

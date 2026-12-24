@@ -11,6 +11,7 @@ module Lrama
       getter lhs_tag : Lexer::Token::Tag?
       getter rhs : Array(Node::RuleRhs::Rhs)
       getter action : Node::RuleRhs::Action?
+      property native_action : Grammar::NativeAction?
       @trailing_precedence : Bool = false
       property precedence_sym : Grammar::Symbol?
       @replaced_rhs : Array(Symbol::Id)?
@@ -34,6 +35,7 @@ module Lrama
         @lhs_alias_name = nil
         @rhs = [] of Node::RuleRhs::Rhs
         @action = nil
+        @native_action = nil
         @precedence_sym = nil
         @line = nil
         @rules = [] of Grammar::Rule
@@ -118,6 +120,7 @@ module Lrama
           _rhs_locations: @replaced_rhs_locations,
           lhs_tag: lhs_tag,
           token_code: user_code,
+          native_action: native_action,
           position_in_original_rule_rhs: @position_in_original_rule_rhs,
           precedence_sym: precedence_sym,
           lineno: line

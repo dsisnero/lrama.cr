@@ -46,6 +46,7 @@ module Lrama
       builder.lhs = Symbol::Id.from_token(node.id)
       builder.lhs_location = node.id.location
       builder.lhs_alias_name = node.alias_name
+      builder.native_action = node.native_action
       node.rhs.each do |part|
         case part
         when Node::RuleRhs::Empty, Node::RuleRhs::InstantiateRule

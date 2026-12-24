@@ -140,6 +140,10 @@ module Lrama
       end
 
       private def reduce_case(rule : Grammar::Rule, rule_id : Int32)
+        if native = rule.native_action
+          return native_reduce_case(rule, rule_id, native)
+        end
+
         output = IO::Memory.new
         output.puts "    when #{rule_id}"
         output.puts "      # #{rule.display_name}"
@@ -154,6 +158,28 @@ module Lrama
           end
           output.puts "      self.reduction_location = location" if needs_lhs_location?(code)
         end
+        output.puts "      result"
+        output.to_s
+      end
+
+      private def native_reduce_case(rule : Grammar::Rule, rule_id : Int32, native : Grammar::NativeAction)
+        output = IO::Memory.new
+        output.puts "    when #{rule_id}"
+        output.puts "      # #{rule.display_name}"
+        if native.uses_span? || !native.location_bindings.empty?
+          output.puts "      __span = reduce_location(rule, locations)"
+        end
+        native.bindings.each do |binding|
+          output.puts "      #{binding.name} = value_stack[stack_base + #{binding.slot - 1}].as(#{binding.type})"
+        end
+        native.location_bindings.each do |binding|
+          output.puts "      __loc_#{binding.name} = location_stack[stack_base + #{binding.slot - 1}]"
+        end
+        output.puts "      result = begin"
+        native.code.each_line do |line|
+          output.puts(line.rstrip.empty? ? "" : "        #{line.rstrip}")
+        end
+        output.puts "      end"
         output.puts "      result"
         output.to_s
       end
@@ -489,8 +515,15 @@ module Lrama
       end
 
       private def lexer_rule_literal?(rule : LexerSpec::Rule)
-        pattern = rule.pattern_source
-        pattern.starts_with?("\"") && pattern.ends_with?("\"")
+        rule.literal?
+      end
+
+      private def lexer_converters
+        lexer_rules.each_with_index.compact_map do |rule, index|
+          code = rule.converter_code
+          next unless code
+          {index: index, param: rule.converter_param || "text", code: code}
+        end
       end
 
       private def lexer_rule_pattern_expr(rule : LexerSpec::Rule)

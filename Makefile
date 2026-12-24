@@ -1,4 +1,4 @@
-.PHONY: lint test spec-logos spec-alys spec-precedence inventory inventory-preflight update help build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
+.PHONY: lint test spec-logos spec-alys spec-precedence spec-crg inventory inventory-preflight update help build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
 
 # Crystal cache for faster builds
 export CRYSTAL_CACHE_DIR ?= $(PWD)/.crystal-cache
@@ -63,6 +63,10 @@ spec-alys:
 
 spec-precedence:
 	python3 scripts/audit/precedence_contracts.py
+
+.PHONY: spec-crg
+spec-crg:
+	bash spec/integration/crg_frontend.sh
 
 .PHONY: spec-identity
 spec-identity:
@@ -491,6 +495,7 @@ help:
 	@echo "  spec-linked-diagrams - Compare linked SVG semantics and execute diagram CLI output"
 	@echo "  spec-cli-lifecycle - Compare CLI options, input lifecycle, boundaries and execution"
 	@echo "  spec-cli-report - Compare command/logger/reporter/tracer contracts and boundaries"
+	@echo "  spec-crg           - Generate and execute .crg grammar parsers across lexer backends"
 	@echo "  porting-adoption - Exercise receipts, fresh clones and rejection checks"
 	@echo "  inventory-legacy - Validate frozen regex migration inputs"
 	@echo "  porting-readiness - Replay full-scope discovery and strict migration provenance"

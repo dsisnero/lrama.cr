@@ -379,6 +379,17 @@ class <%= @class_name %>Lexer
       end
     end
     <% end %>
+<% lexer_converters.each do |converter| %>
+    if rule_index == <%= converter[:index] %>
+      <%= converter[:param] %> = String.new(@bytes[start, length])
+      value = begin
+<% converter[:code].each_line do |line| %>
+        <%= line.rstrip %>
+<% end %>
+      end
+      return <%= semantic_token_type %>.new(token_id, value, location)
+    end
+<% end %>
     value_kind = YYLEX_VALUE_KIND[rule_index]
     if value_kind == 0
       return <%= semantic_token_type %>.new(token_id, location: location)

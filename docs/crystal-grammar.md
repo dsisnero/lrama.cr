@@ -6,6 +6,14 @@ Crystal-native parser-generator syntax on branch
 parity branch; the existing `.y` frontend stays supported on this branch while
 the `.crg` frontend is developed.
 
+Implementation status: Phase 1 core is implemented in `src/lrama/crg/` (typed
+tokens/converters/keywords, precedence, params/hooks/initial, rules with named
+bindings/actions/fences, EBNF and built-in combinators, locations, error
+productions, annotations, CLI `.crg` detection) with unit specs and
+`make spec-crg` execution coverage. Remaining Phase 1 items are listed in
+`docs/crystal-generator.md` (notably real `@[inline]` expansion, parameterized
+user rules, and richer location/error-token handling).
+
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly
 onto the existing LR/LALR/IELR engine and future PSLR(1) work.
@@ -267,6 +275,7 @@ grammar MiniLang
   precedence do
     left  "+", "-"
     left  "*", "/"
+    precedence :unary
     right "^"
     nonassoc "<", ">", "<=", ">="
   end

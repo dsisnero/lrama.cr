@@ -96,8 +96,9 @@ module Lrama
         getter id : Lexer::Token::Base
         getter alias_name : String?
         getter rhs : Array(Base)
+        property native_action : Grammar::NativeAction?
 
-        def initialize(*, @id : Lexer::Token::Base, @alias_name : String? = nil, @rhs : Array(Base), location : Lexer::Location)
+        def initialize(*, @id : Lexer::Token::Base, @alias_name : String? = nil, @rhs : Array(Base), @native_action : Grammar::NativeAction? = nil, location : Lexer::Location)
           super(location: location)
         end
       end
