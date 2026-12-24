@@ -59,8 +59,8 @@ phased implementation plan.
      flag beyond `.crg` extension detection.
    - Report/diagram hiding of synthetic EBNF helpers and better generated source comments.
 2. **Phase 2 `.crg` parity**
-   - Lexer states/modes, `@[public]`/module composition, fallible actions, full
-     location API, and docs/migration guide.
+   - `@[public]`/module composition, fallible actions, full location API, and
+     docs/migration guide.
 3. **Phase 3 PSLR lexical foundation**
    - Structured `TokenPattern` IR, `lex_prec`/`lex_tie`/`lex_no_tie`, layout tokens,
      lexical conflict analysis, and state-profile scanner generation aligned with upstream

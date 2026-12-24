@@ -30,6 +30,7 @@ module Lrama
       getter type_name : String?
       getter pattern : Pattern
       getter converter : Converter?
+      getter states : Array(String)
       getter location : Location
 
       def initialize(
@@ -38,6 +39,7 @@ module Lrama
         @pattern : Pattern,
         @converter : Converter?,
         @location : Location,
+        @states : Array(String) = ["INITIAL"],
       )
       end
     end
@@ -45,9 +47,18 @@ module Lrama
     class SkipDecl
       getter pattern : Pattern
       getter? layout : Bool
+      getter states : Array(String)
       getter location : Location
 
-      def initialize(@pattern : Pattern, @layout : Bool, @location : Location)
+      def initialize(@pattern : Pattern, @layout : Bool, @location : Location, @states : Array(String) = ["INITIAL"])
+      end
+    end
+
+    class StateDecl
+      getter name : String
+      getter location : Location
+
+      def initialize(@name : String, @location : Location)
       end
     end
 
@@ -69,7 +80,7 @@ module Lrama
       end
     end
 
-    alias TokenEntry = TokenDecl | SkipDecl | KeywordDecl | FragmentDecl
+    alias TokenEntry = TokenDecl | SkipDecl | KeywordDecl | FragmentDecl | StateDecl
 
     class PrecedenceItem
       getter? literal : Bool

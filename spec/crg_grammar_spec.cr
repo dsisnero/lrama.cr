@@ -196,6 +196,38 @@ describe Lrama::Crg::Lowerer do
     instantiations.map { |rule| rule.lhs.try(&.name) }.uniq!.size.should eq(2)
   end
 
+  it "lowers lexer states and state-filtered token rules" do
+    text = <<-'CRG'
+      grammar States
+        start start
+        tokens do
+          skip /[ \t\r\n]+/
+          state STRING
+          token OPEN : String = /"/ in: INITIAL do |text|
+            self.begin(STATE_STRING)
+            text
+          end
+          token CONTENT : String = /[a-z ]+/ in: STRING
+          token CLOSE : String = /"/ in: STRING do |text|
+            self.begin(STATE_INITIAL)
+            text
+          end
+        end
+        rule start : String
+          | OPEN, content: CONTENT, CLOSE => content
+        end
+      end
+      CRG
+    grammar = lower_crg(text)
+    lexer = grammar.lexer_spec || raise "Missing lexer spec"
+    lexer.states.should eq(["INITIAL", "STRING"])
+    content = lexer.rules.find! { |rule| rule.name == "CONTENT" }
+    content.states.should eq(["STRING"])
+    open = lexer.rules.find! { |rule| rule.name == "OPEN" }
+    open.states.should eq(["INITIAL"])
+    open.converter_code.to_s.should contain("self.begin(STATE_STRING)")
+  end
+
   it "resolves regex fragments in token patterns" do
     text = <<-'CRG'
       grammar Fragments

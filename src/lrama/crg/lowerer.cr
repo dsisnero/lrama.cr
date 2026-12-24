@@ -161,7 +161,7 @@ module Lrama
               @keyword_flags[name] = entry.case_insensitive?
               @used_names.add(name)
             end
-          when SkipDecl, FragmentDecl
+          when SkipDecl, FragmentDecl, StateDecl
           end
         end
         @types["error"] = "Lrama::Runtime::Value"
@@ -257,8 +257,19 @@ module Lrama
           )
         end
 
+        states = ["INITIAL"]
+        @ast.tokens.each do |entry|
+          if entry.is_a?(StateDecl)
+            error("duplicate lexer state: #{entry.name}", entry.location) if states.includes?(entry.name)
+            states << entry.name
+          end
+        end
         fragments = {} of String => String
         @ast.tokens.each do |entry|
+          state_override = entry.is_a?(TokenDecl) || entry.is_a?(SkipDecl) ? entry.states : ["INITIAL"]
+          state_override.each do |state_name|
+            error("unknown lexer state: #{state_name}", entry.location) unless states.includes?(state_name)
+          end
           case entry
           when FragmentDecl
             unless entry.pattern.kind == :regex
@@ -281,7 +292,7 @@ module Lrama
               ast,
               kind,
               false,
-              ["INITIAL"],
+              state_override,
               pattern.location.first_line,
               literal: pattern.literal?,
               converter_param: entry.converter.try(&.param),
@@ -299,15 +310,15 @@ module Lrama
               ast,
               LexerSpec::ValueKind::None,
               false,
-              ["INITIAL"],
+              state_override,
               pattern.location.first_line,
               literal: pattern.literal?,
             )
-          when KeywordDecl
+          when KeywordDecl, StateDecl
           end
         end
 
-        @grammar.lexer_spec = LexerSpec.new(rules, [] of String, false, ["INITIAL"]) unless rules.empty?
+        @grammar.lexer_spec = LexerSpec.new(rules, [] of String, false, states) unless rules.empty?
       end
 
       private def add_token_node(name : String, type : String, alias_name : String?, location : Lrama::Lexer::Location)

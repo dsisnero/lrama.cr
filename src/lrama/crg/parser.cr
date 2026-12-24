@@ -139,7 +139,8 @@ module Lrama
             layout = @current.word?("layout")
             consume
             pattern = parse_pattern
-            grammar.tokens << SkipDecl.new(pattern, layout, loc)
+            states = parse_rule_states
+            grammar.tokens << SkipDecl.new(pattern, layout, loc, states)
           elsif @current.word?("token")
             consume
             name = expect_ident
@@ -150,13 +151,14 @@ module Lrama
             end
             expect_punct("=")
             pattern = parse_pattern
+            states = parse_rule_states
             converter : Converter? = nil
             if @current.word?("do")
               block = @lexer.read_do_block
               advance_raw
               converter = Converter.new(block.param, block.code, block.location)
             end
-            grammar.tokens << TokenDecl.new(name.text, type_name, pattern, converter, name.location)
+            grammar.tokens << TokenDecl.new(name.text, type_name, pattern, converter, name.location, states)
           elsif @current.word?("keywords")
             consume
             case_insensitive = false
@@ -171,6 +173,10 @@ module Lrama
             consume
             names = parse_ident_list
             grammar.tokens << KeywordDecl.new(names.map(&.text), false, loc)
+          elsif @current.word?("state")
+            consume
+            name = expect_ident
+            grammar.tokens << StateDecl.new(name.text, name.location)
           elsif @current.word?("fragment")
             consume
             name = expect_ident
@@ -184,6 +190,21 @@ module Lrama
           end
         end
         consume # end
+      end
+
+      private def parse_rule_states : Array(String)
+        states = ["INITIAL"]
+        if @current.word?("in")
+          consume
+          expect_punct(":")
+          states = [] of String
+          states << expect_ident.text
+          while @current.punct?(",")
+            consume
+            states << expect_ident.text
+          end
+        end
+        states
       end
 
       private def parse_ident_list : Array(Token)

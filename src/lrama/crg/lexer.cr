@@ -140,7 +140,12 @@ module Lrama
           elsif ascii_letter?(char) || char == '_'
             word_start = @index
             word = consume_word
-            if BLOCK_OPENERS.includes?(word)
+            next_index = @index
+            while next_index < @chars.size && (@chars[next_index] == ' ' || @chars[next_index] == '\t' || @chars[next_index] == '\r' || @chars[next_index] == '\n')
+              next_index += 1
+            end
+            method_call = next_index < @chars.size && @chars[next_index] == '('
+            if BLOCK_OPENERS.includes?(word) && !method_call
               depth += 1
             elsif word == "end"
               depth -= 1

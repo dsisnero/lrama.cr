@@ -164,4 +164,40 @@ for backend in default logos; do
   "$scratch/advanced_driver_$backend" > "$scratch/advanced_$backend.out"
   diff -u "$scratch/advanced.expected" "$scratch/advanced_$backend.out"
 done
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends."
+cat > "$scratch/state.crg" <<'CRG'
+grammar StateCrg
+  start start
+  require "../../src/lrama/runtime"
+  tokens do
+    skip /[ \t\r\n]+/
+    state STRING
+    token OPEN : String = /"/ in: INITIAL do |text|
+      self.begin(STATE_STRING)
+      text
+    end
+    token CONTENT : String = /[a-z ]+/ in: STRING
+    token CLOSE : String = /"/ in: STRING do |text|
+      self.begin(STATE_INITIAL)
+      text
+    end
+  end
+  rule start : String
+    | OPEN, content: CONTENT, CLOSE => content
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/state.crg" -o "$scratch/state_parser.cr"
+cat > "$scratch/state_driver.cr" <<'CR'
+require "./state_parser"
+parser = StateParser.new
+status = parser.parse(StateParserLexer.new("\"hello world\""))
+puts "status=#{status} result=#{parser.result.inspect}"
+CR
+cat > "$scratch/state.expected" <<'EXPECTED'
+status=0 result="hello world"
+EXPECTED
+crystal build "$scratch/state_parser.cr" -o "$scratch/state_default"
+crystal build "$scratch/state_driver.cr" -o "$scratch/state_driver_default"
+"$scratch/state_driver_default" > "$scratch/state.out"
+diff -u "$scratch/state.expected" "$scratch/state.out"
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend)."

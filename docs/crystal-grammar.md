@@ -10,7 +10,7 @@ Implementation status: Phase 1 core is implemented in `src/lrama/crg/` (typed
 tokens/converters/keywords, precedence, params/hooks/initial, rules with named
 bindings/actions/fences, EBNF and built-in combinators, parameterized user rules,
 `@[inline]` expansion, locations including string interpolation, parameterized and type-parameterized user
-rules, regex fragments, error productions, annotations, CLI `.crg` detection) with unit specs and
+rules, regex fragments, lexer states, error productions, annotations, CLI `.crg` detection) with unit specs and
 `make spec-crg` execution coverage. Remaining Phase 1 items are listed in
 `docs/crystal-generator.md` (notably type-parameterized rules, richer
 error-token repair declarations, and synthetic helper hiding in reports).
@@ -422,6 +422,17 @@ tokens do
   keywords case_insensitive: SELECT, FROM
   keyword BEGIN, END
 
+  state STRING
+  token STRING_OPEN : String = /"/ in: INITIAL do |text|
+    self.begin(STATE_STRING)
+    text
+  end
+  token STRING_BODY : String = /[^"]*/ in: STRING
+  token STRING_CLOSE : String = /"/ in: STRING do |text|
+    self.begin(STATE_INITIAL)
+    text
+  end
+
   lex_prec IDENT <~ KEYWORDS
   lex_tie IDENT, KEYWORDS
   lex_no_tie ANGLE, RSHIFT
@@ -440,8 +451,12 @@ end
 - `lex_prec`, `lex_tie`, `lex_no_tie` are placeholders for the PSLR lexical
   conflict model; syntax will be finalized when upstream PSLR semantics are
   ported.
-- Future: `fragment NAME = /.../` reusable regex definitions, lexer states
-  (`state :string do ... end`), and token modes.
+- `fragment NAME = /.../` declares reusable regex definitions referenced as
+  `{NAME}` in token/skip patterns (references must be defined earlier).
+- `state NAME` declares lexer states; rules default to `INITIAL` and can use
+  `in: STATE` (or comma-separated states). Converter blocks execute in the
+  generated lexer, so `self.begin(STATE_NAME)` switches states for following
+  tokens. Logos-generated lexers still support only `INITIAL`.
 
 ### 4.3 Precedence block
 
