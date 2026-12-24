@@ -1,13 +1,149 @@
-# Crystal generator branch
+# Crystal generator branch — resume and plan
 
-`main` remains the vendor-tracking parity branch. This branch (`feat/crystal-idiomatic-generator`)
-is for making the generated Crystal parser and its authoring experience easier to use,
-more idiomatic, correct, and fast. Grammar compatibility with upstream lrama is kept where
-it does not conflict with those goals; new conveniences should be additive.
+## Resume here
 
-See [Crystal grammar DSL research and plan](crystal-grammar.md) for the proposed `.crg`
-syntax, inspiration from LALRPOP/Ragel/ANTLR/Menhir/Lemon, PSLR considerations, and the
-phased implementation plan.
+- **Working branch:** `feat/crystal-idiomatic-generator`
+- **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
+- **Current branch tip:** `c808767` (local; branch has not been pushed)
+- **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix`
+- **Design/research:** [crystal-grammar.md](crystal-grammar.md)
+- **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer}.cr`
+
+Start a resumed session with:
+
+```bash
+git switch feat/crystal-idiomatic-generator
+git status
+crystal spec spec/crg_grammar_spec.cr
+make spec-crg
+make lint && make test
+```
+
+Latest verified gates (2026-12-24):
+- full specs: **1,637 examples, 0 failures**
+- lint: **229 files, 0 failures**
+- `make spec-crg`: passes across default and Logos backends (stateful grammar on default backend)
+- `spec/integration/logos_generated_lexer.sh`: passes
+- `spec/integration/generator_params.sh`: passes
+- `spec/integration/parameterized_contracts.sh`: passes after inline resolver change
+
+## Branch goal
+
+Make the Crystal parser generator easy to use, idiomatic, correct, and fast while
+keeping `main` available as the vendor/parity baseline. The `%`/`$1`-heavy `.y`
+frontend stays supported; the Crystal-native `.crg` frontend lowers into the
+existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
+
+## Completed commits
+
+| Commit | Summary |
+|---|---|
+| `c76c323` | Readable token names, inferred semantic casts (`.as?` for nullable), `Parser#result`, lexer regex/literal delimiter fix, `parse_float` precision fix |
+| `f4f8b8f` | Opt-in `lexer.error_token` lexer errors, native Crystal type declarations (`%type name : Array(T)`), typed result accessor, `%define native.require` |
+| `36d5400` | Research and design doc for `.crg` syntax and phased plan |
+| `0d60f35` | `.crg` Phase 1 core frontend: lexer/parser/lowerer, tokens/converters/keywords, precedence, params/hooks/initial, rules/bindings/EBNF/combinators/fences/locations/error, CLI `.crg` detection, specs + `make spec-crg` |
+| `8bca584` | Parameterized user rules with cached concrete instantiation, `@[inline]` through existing inline expansion with numeric-reference shifting, location rewriting inside string interpolation |
+| `d3e390d` | Generic type parameters (`rule wrap<T>(item : T) : Array(T)`) + regex fragments (`fragment NAME = /.../`, `{NAME}`) |
+| `c808767` | Lexer `state NAME` declarations, `in: STATE` filters, converter-driven `self.begin(STATE_NAME)`, method-call-aware converter scanning |
+
+## Current `.crg` capabilities
+
+- `grammar Name ... end`, `require`, `prologue <<< ... >>>`, `epilogue <<< ... >>>`,
+  `start`, `locations`, `lr :lalr`/`:ielr`, `expect`.
+- `tokens do`: regex/literal patterns, `skip`/`layout`, typed tokens, converter
+  `do |text| ... end` blocks, keywords (case-sensitive/case-insensitive),
+  `fragment NAME = /.../` with later `{NAME}` references, `state NAME`,
+  `in: STATE` filters.
+- `precedence do`: `left`/`right`/`nonassoc`/`precedence`, plus named levels such
+  as `precedence :unary`.
+- `params do` (`common`/`parse`/`lex`), `hooks do` (all five hooks), `initial do`.
+- `rule name ... : ReturnType ... end`, named bindings `name: symbol`,
+  `@[inline]`, `@[public]` (parsed; no module effect yet), `@[precedence(:name)]`.
+- EBNF `?`, `*`, `+`, groups, `separated_list`, `separated_nonempty_list`,
+  `option`, `preceded`, `terminated`, `delimited`.
+- Single-line `=> expression` actions and `<<< ... >>>` multi-statement fences;
+  actions compile through typed `$n` preludes and support `@span`/`@name`
+  locations, including inside Crystal string interpolation.
+- Parameterized rules, recursive parameterized instantiations, generic type
+  parameters with explicit parameter type annotations, and inline rule expansion.
+- `error` terminal productions lower to existing recovery; primitive typed tokens
+  get safe default repair values; diagnostics/status available on parser.
+- Generated `result` typed from the start rule; `.crg` CLI detection by extension;
+  stateful lexers on the default DFA backend; Logos remains `INITIAL`-only.
+
+## Known gaps / limitations
+
+1. **PSLR not implemented**: `lr :pslr` errors; `lex_prec`/`lex_tie`/`lex_no_tie`
+   parse errors. Token definitions still live mainly in `LexerSpec::Rule`, not a
+   structured PSLR `TokenPattern` model. No lexical conflict analysis, tie
+   closure, layout-token semantics beyond skip, state profiles, LAC, or PSLR
+   reports.
+2. **Type inference limits**: generic type params need explicit `item : T`
+   annotations; no unification for composite annotations; parameterized inline
+   rules are rejected; type-parameterized closures/higher-order args unsupported.
+3. **Error repair declarations**: automatic primitive repair values exist, but
+   no `.crg` syntax for custom `%error-token`/value declarations; nonprimitive
+   repair insertion may produce nil and fail a strict `.as(T)` cast.
+4. **Crystal scanner limits**: action/converter scanners handle basic strings,
+   chars, comments, interpolation and nested `#{}`; heredocs and more exotic
+   Crystal syntax inside actions are not fully lexed yet. `@[inline]` locations
+   use the parent span rather than an inline-rule span.
+5. **Reports/diagrams**: synthetic EBNF/instantiation helpers (`crg_ebnf`,
+   `crg_sep_*`, `crg_inst_*`) are visible; generated source comments have no
+   `.crg` line mapping. Generated action preludes can emit redundant casts
+   (`((...).as(T)).as(T)`) because inferred casts and explicit prelude casts both fire.
+6. **Annotations/CLI**: `@[public]` has no module composition yet; no explicit
+   `--crystal-grammar` flag (extension detection only; adding it changes CLI
+   lifecycle snapshot fixtures). Logos generated lexers reject non-INITIAL states.
+7. **Docs/examples**: design doc has MiniLang/iCalendar sketches but no committed
+   `.crg` example suite/migration guide yet.
+
+## Ordered Next up
+
+### 1. PSLR lexical foundation (highest priority per vendor direction)
+
+Align with upstream Lrama's experimental PSLR branch (do not implement the
+simplified bitmask sketch blindly; PSLR is pseudo-scannerless with identity/length
+lexical conflicts, precedence/tie closure, layout tokens, fallback rows, LAC,
+and IELR-style state splitting).
+
+1. **Token-pattern IR**: add structured token-pattern metadata (regex AST/literal,
+   priority, payload type/converter, skip/layout flag, lexical precedence/tie
+   relations) and lower `.crg` token/skip/fragment/state declarations into it.
+2. **Lexical declarations**: parse and lower `lex_prec`, `lex_tie`, `lex_no_tie`
+   (and layout aliases) in `.crg`; validate contradictions/cycles with source
+   locations and report tests.
+3. **Scanner profiles**: design/extend runtime lexer API for parser-state token
+   profiles alongside existing `next_token`; generate profile tables using the
+   existing NFA→DFA builder. Keep Logos optional and stateless fallback intact.
+4. **PSLR parser integration**: once vendor semantics/tests are pinned, extend
+   existing IELR annotations/splitting with lexical inadequacies, add
+   `lr :pslr`, `--report=pslr`, and compare against upstream PSLR fixtures.
+5. **Acceptance**: lexer ambiguity witnesses, state-splitting tests, default/Logos
+   stateless compatibility, stateful default lexer tests, and performance/code-size
+   benchmarks vs LALR/IELR `.y`.
+
+### 2. Remaining `.crg` Phase 1/2 polish
+
+- Custom error-token/value repair declarations (or safe fallback behavior for
+  nonprimitive typed repair tokens).
+- Harden Crystal action scanning for heredocs and complex expressions; preserve
+  `.crg` line mapping in generated source comments; avoid redundant action casts.
+- `@[public]`/module composition and fallible actions (`=>?`) if needed.
+- Synthetic helper hiding in reports/diagrams; optionally hide generated helper
+  names while keeping link targets valid.
+- Explicit `--crystal-grammar` flag only if CLI lifecycle fixtures are updated.
+- Port a committed `.crg` example (e.g., MiniLang or iCalendar) and add a short
+  migration guide from `.y` to `.crg`; `stash@{0}` contains the older `.y` iCalendar
+  example if useful as a reference.
+
+### 3. Performance and validation
+
+- Benchmark `.crg` vs `.y` code generation and generated parser runtime under
+  LALR/IELR, default/Logos lexers, and stateful lexer mode.
+- Keep gates green: `make lint`, `make test`, `make spec-crg`, `make spec-logos`
+  (when touching grammar lexer/generator), and `spec/integration/parameterized_contracts.sh`
+  (when touching inline/parameterized rules).
 
 ## Principles
 
@@ -16,56 +152,3 @@ phased implementation plan.
 3. Malformed input should produce diagnostics and recovery, not uncaught exceptions.
 4. Generator conveniences must not change parser table semantics or regress runtime speed.
 5. `main` stays available as the reference/parity baseline.
-
-## Current branch changes
-
-- Readable generated `token_name` values (`BEGIN`, `STRING`, aliases) instead of numeric token IDs.
-- Inferred Crystal casts for action references from declared symbol tags. Non-nullable symbols
-  use `.as(Type)`; nullable symbols use `.as?(Type)`. Explicit `$<Type>n` still overrides.
-- `Lrama::Runtime::Parser#result : V?` exposes the accepted start-symbol value and resets per parse.
-- Lexer DSL pattern parsing distinguishes `/regex/` from `"literal"` by delimiter, so quoted regex
-  patterns no longer become literal strings.
-- Generated `parse_float` uses Crystal's `String#to_f64` instead of manual decimal accumulation,
-  preserving input precision.
-- `%define lexer.error_token true` returns located lexer error tokens for parser diagnostics and
-  recovery instead of raising on unmatched bytes; default behavior stays compatible.
-- Native Crystal type declarations (`%token NAME : String`, `%type rule : Array(Node)`,
-  `%nterm ... : Type`) support composite/nullable types in the generated semantic channel.
-- Generated `result` accessor narrows to the start-symbol type when it has a Crystal tag.
-- `%define native.require "path"` configures the generated runtime require.
-- `.crg` Core Phase 1 frontend: `Crg::Lexer`/`Parser`/`Lowerer` with direct CLI
-  `.crg` detection and lowering through the existing `Grammar`/`States`/`TableBuilder`/
-  `Generator::Crystal` pipeline. Supports typed `tokens do` (regex/literal patterns,
-  skip/layout, converter blocks, keywords), `precedence do` (including named levels),
-  `params do`, `hooks do`, `initial do`, `rule ... : Type ... end` alternatives,
-  named bindings, EBNF `? * +`, groups, built-in combinators (`separated_list`,
-  `separated_nonempty_list`, `option`, `preceded`, `terminated`, `delimited`),
-  single-line and `<<< ... >>>` action fences, `@span`/`@name` locations, `error`
-  productions, and `@[inline]`/`@[public]`/`@[precedence(:x)]` annotations.
-  `spec/crg_grammar_spec.cr` covers parser/lowerer contracts and
-  `make spec-crg` compiles/runs generated parsers on default and Logos lexer backends.
-- `.crg` parameterized user rules instantiate concrete typed helper rules (cached
-  by argument signature, including recursive templates and generic type parameter
-  substitution such as `rule wrap<T>(item : T) : Array(T)`); `@[inline]` rules lower
-  through Lrama's existing inline rule expansion with compiled Crystal action
-  expressions; numeric references inside inline actions are shifted correctly
-  for inline positions beyond the first slot; `@span`/`@name` locations are
-  rewritten inside Crystal string interpolation as well as ordinary code.
-
-## Next milestones
-
-1. **Finish Phase 1 `.crg` gaps**
-   - Richer error-token/value repair declarations and explicit `--crystal-grammar` CLI
-     flag beyond `.crg` extension detection.
-   - Report/diagram hiding of synthetic EBNF helpers and better generated source comments.
-2. **Phase 2 `.crg` parity**
-   - `@[public]`/module composition, fallible actions, full location API, and
-     docs/migration guide.
-3. **Phase 3 PSLR lexical foundation**
-   - Structured `TokenPattern` IR, `lex_prec`/`lex_tie`/`lex_no_tie`, layout tokens,
-     lexical conflict analysis, and state-profile scanner generation aligned with upstream
-     Lrama PSLR.
-4. **Performance and validation**
-   - Benchmark `.crg` codegen and generated parsers against `.y` baselines.
-   - Keep full specs, semantic-value matrix, generator-params matrix, `make spec-crg`,
-     and sample builds green.

@@ -1,5 +1,10 @@
 # lrama
 
+> **Branch note:** on `feat/crystal-idiomatic-generator`, read
+> [docs/crystal-generator.md](docs/crystal-generator.md) first for the current
+> focus, resume commands, known gaps, and ordered **Next up** list. `main`
+> remains the vendor-tracking parity branch.
+>
 > **How to resume:** read [plans/parity.md](plans/parity.md), starting with its
 > **Where we are** block and ordered **Next up** list. Run `make lint`,
 > `make test`, and `make inventory`; compare failures with the recorded baseline.
