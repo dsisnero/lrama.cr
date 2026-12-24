@@ -63,9 +63,20 @@ module Lrama
       PRIMITIVE_VALUE_TYPES = %w[Nil Bool Char Float32 Float64 Int32 Int64 String Symbol]
 
       private def declared_value_types : Array(String)
-        @grammar.symbols.compact_map(&.tag).map(&.member).select do |name|
-          /\A[A-Z][a-zA-Z0-9_]*\z/.matches?(name) && !PRIMITIVE_VALUE_TYPES.includes?(name)
+        @grammar.symbols.compact_map(&.tag).compact_map do |tag|
+          type = crystal_value_tag(tag)
+          next unless type
+          next if primitive_value_type?(type)
+          type
         end.uniq!.sort!
+      end
+
+      private def primitive_value_type?(type : String) : Bool
+        type.split('|').all? do |part|
+          name = part.strip
+          name = name[0...-1] if name.ends_with?('?')
+          PRIMITIVE_VALUE_TYPES.includes?(name)
+        end
       end
 
       private def typed_values? : Bool
@@ -223,8 +234,7 @@ module Lrama
       private def crystal_value_tag(tag : Lexer::Token::Tag?) : String?
         return unless tag
         member = tag.member
-        return member if PRIMITIVE_VALUE_TYPES.includes?(member)
-        return member if /\A[A-Z][a-zA-Z0-9_]*\z/.matches?(member)
+        return member if /\A[A-Z][A-Za-z0-9_]*(?:[A-Za-z0-9_(),?\s\[\]\|:]*)\z/.matches?(member)
         nil
       end
 
@@ -236,7 +246,38 @@ module Lrama
         return unless symbol
         member = crystal_value_tag(symbol.tag)
         return unless member
-        symbol.nullable == true ? ".as?(#{member})" : ".as(#{member})"
+        if member.ends_with?('?') || symbol.nullable != true
+          ".as(#{member})"
+        else
+          ".as?(#{member})"
+        end
+      end
+
+      private def start_result_type : String?
+        accept_rule = @grammar.rules.find { |rule| rule.lhs.try(&.accept_symbol?) } || @grammar.rules.find(&.initial_rule?)
+        return unless accept_rule
+        start_symbol = accept_rule.rhs.try(&.first?)
+        return unless start_symbol
+        crystal_value_tag(start_symbol.tag)
+      end
+
+      private def generated_require_path : String?
+        return unless @grammar.define.has_key?("native.require")
+        raw = @grammar.define["native.require"]
+        return "lrama/runtime" if raw.nil?
+        value = raw.strip
+        case value.downcase
+        when "", "0", "false", "no", "off", "nil"
+          nil
+        when "1", "true", "yes", "on"
+          "lrama/runtime"
+        else
+          if value.starts_with?('"') && value.ends_with?('"') && value.size >= 2
+            value[1...-1].gsub(/\\"/, "\"").gsub(/\\\\/, "\\")
+          else
+            value
+          end
+        end
       end
 
       private def error_token_reference_to_crystal(ref : Grammar::Reference)
@@ -562,6 +603,10 @@ module Lrama
       private def use_row_dedup?
         default_value = false
         define_bool("lexer.row_dedup", default_value)
+      end
+
+      private def lexer_error_token?
+        define_bool("lexer.error_token", false)
       end
 
       private def define_bool(key : String, default_value : Bool)

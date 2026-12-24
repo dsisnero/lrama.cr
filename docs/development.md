@@ -98,12 +98,21 @@ Run `make spec-cli-report` for the 70 paired observations and explicit boundarie
 ## Generated runtime execution
 
 Default semantic actions forward the first RHS value. Use native Crystal types
-in explicit tags such as `$<Int32>1`. Action references also infer declared symbol
-tags for Crystal types: non-nullable symbols use `.as(T)` and nullable symbols use
-`.as?(T)`, while explicit `$<T>n` tags still override inference. Runtime::Value retains its primitive union
-for existing parsers. Declared nonprimitive constant tags such as `%type <AstNode>`
-add object/struct types to a per-parser semantic channel. `Parser#result` exposes
-the accepted start-symbol value and resets at the start of each parse. The generated
+in explicit tags such as `$<Int32>1`. Declarations also accept native Crystal type
+syntax: `%token NAME : String`, `%type component : IcalComponent`, and composite
+types such as `%type items : Array(IcalComponent)` or `%type maybe : String?`.
+Action references infer declared symbol tags for Crystal types: non-nullable symbols
+use `.as(T)` and nullable symbols use `.as?(T)`, while explicit `$<T>n` tags still
+override inference. Runtime::Value retains its primitive union for existing parsers.
+Declared nonprimitive types such as `%type <AstNode>` or `%type items : Array(AstNode)`
+add object/struct/composite types to a per-parser semantic channel. `Parser#result`
+exposes the accepted start-symbol value, is typed from the start symbol's tag when
+available, and resets at the start of each parse.
+
+Generated files can include their runtime require automatically with
+`%define native.require "lrama/runtime"`. Unmatched lexer bytes raise by default
+for compatibility; `%define lexer.error_token true` instead emits an error token
+with locations so parser diagnostics and `-e` recovery can handle lexical errors. The generated
 `ParserNameSemanticTypes` module exposes Value, Token and Lexer aliases; this
 module name is reserved for generated code. Namespace-local type aliases work.
 Generated lexers retain their converters; manual object-valued lexers implement

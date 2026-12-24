@@ -78,6 +78,33 @@ describe Lrama::GrammarParser do
     grammar.epilogue_first_lineno.should eq 9
   end
 
+  it "parses native Crystal type declarations" do
+    text = [
+      "%token NAME : String",
+      "%type start : AstNode",
+      "%type items : Array(AstNode)",
+      "%type maybe : String?",
+      "%nterm mapping : Hash(String, Array(Int32))",
+      "%%",
+      "start: items ;",
+      "items: NAME ;",
+      "maybe: %empty ;",
+      "mapping: %empty ;",
+      "%%",
+      "",
+    ].join("\n")
+    grammar_file = Lrama::Lexer::GrammarFile.new("native_types.y", text)
+    grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(grammar_file)).parse
+
+    grammar.find_symbol_by_s_value!("NAME").tag.try(&.member).should eq("String")
+    grammar.terms.find! { |term| term.name == "NAME" }.tag.try(&.member).should eq("String")
+    grammar.types.find! { |type| type.id.name == "start" }.tag.try(&.member).should eq("AstNode")
+    grammar.types.find! { |type| type.id.name == "items" }.tag.try(&.member).should eq("Array(AstNode)")
+    grammar.types.find! { |type| type.id.name == "maybe" }.tag.try(&.member).should eq("String?")
+    grammar.types.find! { |type| type.id.name == "mapping" }.tag.try(&.member).should eq("Hash(String, Array(Int32))")
+    grammar.types.find! { |type| type.id.name == "mapping" }.tag.try(&.location).should_not be_nil
+  end
+
   it "parses parameterized rules and rule rhs variants" do
     text = [
       "%rule expr(a, b): a b",

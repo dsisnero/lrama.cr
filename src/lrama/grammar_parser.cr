@@ -569,8 +569,19 @@ module Lrama
         if token[0] == :TAG
           current_tag = token[1].as(Lexer::Token::Tag)
           following = next_token || syntax_error(nil)
+          if following[0] == :IDENT_COLON
+            unread_token(following)
+            next
+          end
           syntax_error(following) unless id_token_from(following)
           unread_token(following)
+          next
+        end
+        if token[0] == :IDENT_COLON
+          id = token[1]
+          expect_token(":")
+          tag = parse_native_type
+          tokens << Grammar::Node::Token.new(id: id, tag: tag, location: merge_rhs_locations(id.location!, tag.location!))
           next
         end
         if id = id_token_from(token)
@@ -612,8 +623,19 @@ module Lrama
         if token[0] == :TAG
           tag = token[1].as(Lexer::Token::Tag)
           following = next_token || syntax_error(nil)
+          if following[0] == :IDENT_COLON
+            unread_token(following)
+            next
+          end
           syntax_error(following) unless symbol_token_from(following)
           unread_token(following)
+          next
+        end
+        if token[0] == :IDENT_COLON
+          id = token[1]
+          expect_token(":")
+          native_tag = parse_native_type
+          symbols << Grammar::Node::Symbol.new(id: id, tag: native_tag, location: merge_rhs_locations(id.location!, native_tag.location!))
           next
         end
         if id = symbol_token_from(token)
@@ -625,6 +647,82 @@ module Lrama
       end
       syntax_error(@pending_token) if symbols.empty?
       symbols
+    end
+
+    private def parse_native_type : Lexer::Token::Tag
+      value, first_location, last_location = parse_native_type_union
+      Lexer::Token::Tag.new("<#{value}>", location: merge_rhs_locations(first_location, last_location))
+    end
+
+    private def parse_native_type_union : Tuple(String, Lexer::Location, Lexer::Location)
+      value, first_location, last_location = parse_native_type_primary
+      loop do
+        token = next_token
+        if token && token[0] == "|"
+          right, _, right_last = parse_native_type_primary
+          value = "#{value} | #{right}"
+          last_location = right_last
+          next
+        end
+        unread_token(token) if token
+        break
+      end
+      {value, first_location, last_location}
+    end
+
+    private def parse_native_type_primary : Tuple(String, Lexer::Location, Lexer::Location)
+      token = next_token || syntax_error(nil)
+      syntax_error(token) unless token[0] == :IDENTIFIER
+      ident = token[1].as(Lexer::Token::Ident)
+      value = ident.text_value.dup
+      first_location = ident.location!
+      last_location = first_location
+      if peek_token_value == "("
+        expect_token("(")
+        args = [] of String
+        loop do
+          arg_token = next_token || syntax_error(nil)
+          if arg_token[0] == ")"
+            last_location = arg_token[1].location!
+            break
+          end
+          unread_token(arg_token)
+          arg_value, _, arg_last = parse_native_type_argument
+          args << arg_value
+          last_location = arg_last
+          separator = next_token || syntax_error(nil)
+          if separator[0] == ","
+            next
+          elsif separator[0] == ")"
+            last_location = separator[1].location!
+            break
+          else
+            syntax_error(separator)
+          end
+        end
+        value = "#{value}(#{args.join(", ")})"
+      end
+      loop do
+        suffix = next_token
+        if suffix && suffix[0] == "?"
+          value = "#{value}?"
+          last_location = suffix[1].location!
+          next
+        end
+        unread_token(suffix) if suffix
+        break
+      end
+      {value, first_location, last_location}
+    end
+
+    private def parse_native_type_argument : Tuple(String, Lexer::Location, Lexer::Location)
+      token = next_token || syntax_error(nil)
+      if token[0] == :INTEGER
+        integer = token[1].as(Lexer::Token::Int)
+        return {integer.s_value.to_s, integer.location!, integer.location!}
+      end
+      unread_token(token)
+      parse_native_type_union
     end
 
     private def parse_precedence_declarations(kind : Symbol)

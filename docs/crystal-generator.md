@@ -23,11 +23,17 @@ it does not conflict with those goals; new conveniences should be additive.
   patterns no longer become literal strings.
 - Generated `parse_float` uses Crystal's `String#to_f64` instead of manual decimal accumulation,
   preserving input precision.
+- `%define lexer.error_token true` returns located lexer error tokens for parser diagnostics and
+  recovery instead of raising on unmatched bytes; default behavior stays compatible.
+- Native Crystal type declarations (`%token NAME : String`, `%type rule : Array(Node)`,
+  `%nterm ... : Type`) support composite/nullable types in the generated semantic channel.
+- Generated `result` accessor narrows to the start-symbol type when it has a Crystal tag.
+- `%define native.require "path"` configures the generated runtime require.
 
 ## Next milestones
 
 1. **Correctness**
-   - Optional typed lexer error result instead of raising on unmatched bytes.
+   - Further diagnostics/source-range integration for lexer errors and parser errors.
 2. **Idiomatic authoring**
    - Native type declarations (`%type name : Type`, generic type expressions).
    - Typed result accessor generated from the start symbol tag.

@@ -1,5 +1,9 @@
 <% parse_params = parse_param_decls %>
 <% lex_params = lex_param_decls %>
+<% if require_path = generated_require_path %>
+require <%= require_path.inspect %>
+
+<% end %>
 <% if prologue = @grammar.aux.prologue %>
 <%= prologue %>
 <% end %>
@@ -105,6 +109,12 @@ class <%= @class_name %> < <%= runtime_parser_type %>
    def has_locations? : Bool
      HAS_LOCATIONS
     end
+<% if result_type = start_result_type %>
+
+  def result : <%= result_type.ends_with?('?') ? result_type : "#{result_type}?" %>
+    super.as?(<%= result_type %>)
+  end
+<% end %>
 
     protected def token_name(sym : Int32) : String
     case sym
@@ -241,8 +251,19 @@ class <%= @class_name %>Lexer
 
       result = token.as(Logos::Result(<%= @class_name %>LogosToken, Nil))
       unless result.ok?
+<% if lexer_error_token? %>
+        span = lexer.span
+        @index = span.end
+<% if @grammar.locations %>
+        location = token_location(span.begin, span.end - span.begin)
+<% else %>
+        location = nil
+<% end %>
+        return <%= semantic_token_type %>.new(<%= @class_name %>::YYERROR, location: location)
+<% else %>
         bad = lexer.slice.to_slice.first?
         raise "Unexpected character: #{bad || 0_u8}"
+<% end %>
       end
 
       span = lexer.span
@@ -278,8 +299,18 @@ class <%= @class_name %>Lexer
       end
 
       if last_accept < 0
+<% if lexer_error_token? %>
+        @index = start + 1
+<% if @grammar.locations %>
+        location = token_location(start, 1)
+<% else %>
+        location = nil
+<% end %>
+        return <%= semantic_token_type %>.new(<%= @class_name %>::YYERROR, location: location)
+<% else %>
         byte = @bytes[start]
         raise "Unexpected character: #{byte}"
+<% end %>
       end
 
       @index = last_index
