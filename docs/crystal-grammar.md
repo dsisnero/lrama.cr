@@ -12,10 +12,12 @@ bindings/actions/fences, EBNF and built-in combinators, parameterized and
 type-parameterized user rules, `@[inline]` expansion, locations including string
 interpolation, regex fragments, lexer states, error productions, annotations,
 CLI `.crg` detection) with unit specs and `make spec-crg` execution coverage.
-Remaining work and the ordered next steps are tracked in
-[docs/crystal-generator.md](crystal-generator.md) (PSLR lexical foundation,
-richer error-token repair declarations, scanner hardening, helper hiding, and
-benchmarks).
+Structured `LexerSpec::TokenPattern` metadata and PSLR lexical declarations
+(`symbol_set`, `lex_prec`, `lex_tie`, `lex_no_tie`, and `layout`) are parsed,
+lowered and validated. Remaining work and the ordered next steps are tracked in
+[docs/crystal-generator.md](crystal-generator.md) (lexical conflict analysis,
+scanner profiles, PSLR parser integration, richer error-token repair
+declarations, scanner hardening, helper hiding, and benchmarks).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly
@@ -412,7 +414,7 @@ end
 ```crystal
 tokens do
   skip /[ \t\r\n]+/
-  layout /\r?\n[ \t]/          # explicit layout alias for PSLR later
+  layout /\r?\n[ \t]/          # stored as an explicit :layout token pattern
 
   token INT : Int32 = /[0-9]+/ do |text|
     text.to_i32
@@ -423,6 +425,7 @@ tokens do
 
   keywords case_insensitive: SELECT, FROM
   keyword BEGIN, END
+  symbol_set KEYWORDS = SELECT, FROM, BEGIN, END
 
   state STRING
   token STRING_OPEN : String = /"/ in: INITIAL do |text|
@@ -445,20 +448,51 @@ end
 - Optional `do |text| ... end` converter block maps matched text to `Type`; the
   generator emits it as a per-token converter, matching PSLR `%token-action`
   capabilities.
-- `skip` / `layout` patterns are consumed and not returned to the parser.
 - `keywords` declares keyword terminals; `case_insensitive` controls matching.
 - Literal terminals (`"+"`, `"{"`, `";"`) used directly in rules are
   auto-registered. They have `String` matched-text values when bound and are
   ignored for grouping results unless explicitly bound.
-- `lex_prec`, `lex_tie`, `lex_no_tie` are placeholders for the PSLR lexical
-  conflict model; syntax will be finalized when upstream PSLR semantics are
-  ported.
+- `skip` and `layout` patterns are consumed and not returned to the parser;
+  `layout` is preserved as kind `:layout` in the structured `TokenPattern` IR
+  while generated lexers currently treat it like `skip`.
+- `symbol_set NAME = TOKEN, ...` declares a reusable set of terminal names for
+  lexical declarations (members must be declared tokens/keywords). `yyall` is a
+  built-in operand meaning every token pattern in declaration order.
+- `lex_prec LEFT OP RIGHT` declares PSLR lexical precedence using upstream
+  operator spellings:
+
+  | Operator | Identity conflict | Length conflict |
+  |---|---|---|
+  | `<~` | right token wins | longest match wins |
+  | `<-` | right token wins | — |
+  | `-~` | — | longest match wins |
+  | `<<` | right token wins | right token wins |
+  | `-<` | — | right token wins |
+  | `<s` | right token wins | shortest match wins |
+  | `-s` | — | shortest match wins |
+
+  Operands may be a token name, a `symbol_set`, or `yyall`; set operands expand
+  to token pairs (self pairs from expansion are ignored, while identical
+  operands such as `A <~ A` are rejected). Lowering validates unknown operands,
+  contradictory length modes for a token pair, and cycles in identity or
+  right-wins length precedence, reporting source locations and both conflicting
+  declarations.
+- `lex_tie LEFT, RIGHT` and `lex_no_tie LEFT, RIGHT` record lexical tie and
+  explicit no-tie declarations for operands (token, set, or `yyall`); lowering
+  validates operands and stores the declaration in the structured IR. Runtime
+  tie closure and conflict reporting are part of the pending PSLR scanner work.
 - `fragment NAME = /.../` declares reusable regex definitions referenced as
   `{NAME}` in token/skip patterns (references must be defined earlier).
 - `state NAME` declares lexer states; rules default to `INITIAL` and can use
   `in: STATE` (or comma-separated states). Converter blocks execute in the
   generated lexer, so `self.begin(STATE_NAME)` switches states for following
   tokens. Logos-generated lexers still support only `INITIAL`.
+- Lowered lexer metadata is available through `LexerSpec#token_patterns`
+  (structured `TokenPattern` values: name, kind, source/regex AST, literal,
+  value type/kind, converter, states, priority, line),
+  `#lexical_precedences`, `#lexical_ties`, `#lexical_no_ties` and
+  `#symbol_sets`. `LexerSpec::Rule` is a compatibility view over a
+  `TokenPattern` for the existing generator and lexer builder.
 
 ### 4.3 Precedence block
 
@@ -762,21 +796,30 @@ substitution. `.crg` should avoid that path:
 
 ### 5.4 Token/lexer IR and converters
 
-- Extend/replace `LexerSpec` rule metadata with a structured token pattern
-  representation:
+- `LexerSpec` now stores structured token patterns alongside compatibility
+  rules:
 
   ```crystal
-  class TokenPattern
+  class LexerSpec::TokenPattern
     getter name : String?
-    getter kind : :token | :skip | :layout
+    getter kind : Symbol        # :token | :skip | :layout
+    getter pattern_source : String
     getter pattern : RegexAst
     getter literal : String?
     getter value_type : String?
-    getter converter : UserCode?   # Crystal action for payload conversion
-    getter keywords : Array(String)
-    getter priority : Int32
+    getter value_kind : ValueKind
+    getter? keyword : Bool
+    getter converter_param : String?
+    getter converter_code : String?
+    getter states : Array(String)
+    getter priority : Int32     # declaration order in the lowered rule list
+    getter line : Int32
   end
   ```
+
+  Lexical relations are stored on `LexerSpec` as `lexical_precedences`
+  (expanded per-pair edges with identity/length modes and operator/line),
+  `lexical_ties`, `lexical_no_ties` and `symbol_sets`.
 
 - Reuse `LexerBuilder`'s NFA -> DFA table generation for the default lexer;
   converters are emitted as generated helper code called from `build_token`.
@@ -907,11 +950,13 @@ substitution. `.crg` should avoid that path:
   contracts.
 - Reports/diagrams remain readable with synthetic EBNF helpers hidden.
 
-### Phase 3 — PSLR/state-profile scanner foundation
+### Phase 3 — PSLR/state-profile scanner foundation (in progress)
 
 **Scope**
 
 - Structured `TokenPattern` and pairwise lexical conflict analysis.
+  (`TokenPattern` IR and `lex_prec`/`lex_tie`/`lex_no_tie`/`symbol_set`/layout
+  lowering and validation are implemented; conflict analysis/witnesses remain.)
 - `lex_prec`, `lex_tie`, `lex_no_tie`, layout/layout-token handling.
 - State-aware scanner API and generated profile tables.
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
