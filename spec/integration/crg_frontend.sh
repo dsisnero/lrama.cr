@@ -28,7 +28,8 @@ grammar CrgFeatures
 
   tokens do
     skip /[ \t\r\n]+/
-    token WORD : String = /[a-z]+/
+    fragment LETTER = /[a-z]/
+    token WORD : String = /{LETTER}+/
     token NUM : Int32 = /[0-9]+/ do |text|
       text.to_i32
     end
@@ -134,8 +135,12 @@ grammar AdvancedCrg
     | a: item, "-", b: item => a.to_s + "/" + b.to_s
   end
 
+  rule singleton<T>(item : T) : Array(T)
+    | x: item => [x]
+  end
+
   rule start : String
-    | p: pair(WORD), ":", q: pair(NUM), "=", b: bang => "#{p}|#{q}|#{b}|#{@span.try(&.first_line)}"
+    | p: pair(WORD), ":", q: pair(NUM), "=", b: bang, ",", s: singleton(WORD) => "#{p}|#{q}|#{b}|#{@span.try(&.first_line)}|#{s.join}"
   end
 end
 CRG
@@ -145,11 +150,11 @@ cat > "$scratch/advanced_driver.cr" <<'CR'
 require "./advanced_parser"
 
 parser = AdvancedParser.new
-status = parser.parse(AdvancedParserLexer.new("foo-bar:1-2=zap"))
+status = parser.parse(AdvancedParserLexer.new("foo-bar:1-2=zap,hi"))
 puts "status=#{status} result=#{parser.result.inspect}"
 CR
 cat > "$scratch/advanced.expected" <<'EXPECTED'
-status=0 result="foo/bar|1/2|zap!|1"
+status=0 result="foo/bar|1/2|zap!|1|hi"
 EXPECTED
 for backend in default logos; do
   flags=()

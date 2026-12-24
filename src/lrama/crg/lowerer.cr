@@ -57,6 +57,7 @@ module Lrama
         @literal_names = {} of String => String
         @literal_raw = {} of String => String
         @literal_order = [] of String
+        @fragments = {} of String => String
         @token_nodes = [] of Grammar::Node::Base
         @type_nodes = [] of Grammar::Node::Base
         @precedence_nodes = [] of Grammar::Node::Base
@@ -160,7 +161,7 @@ module Lrama
               @keyword_flags[name] = entry.case_insensitive?
               @used_names.add(name)
             end
-          when SkipDecl
+          when SkipDecl, FragmentDecl
           end
         end
         @types["error"] = "Lrama::Runtime::Value"
@@ -256,14 +257,22 @@ module Lrama
           )
         end
 
+        fragments = {} of String => String
         @ast.tokens.each do |entry|
           case entry
+          when FragmentDecl
+            unless entry.pattern.kind == :regex
+              error("fragment #{entry.name} must use a regex pattern", entry.location)
+            end
+            source = resolve_fragments(entry.pattern.text, fragments, entry.location)
+            fragments[entry.name] = source
           when TokenDecl
             type = entry.type_name || "String"
             add_token_node(entry.name, type, nil, entry.location)
             pattern = entry.pattern
-            source = pattern.literal? ? pattern.raw : pattern.text
-            ast = pattern.literal? ? literal_pattern(pattern.text) : parse_regex_pattern(pattern.text, pattern.location)
+            resolved_text = pattern.literal? ? nil : resolve_fragments(pattern.text, fragments, pattern.location)
+            source = pattern.literal? ? pattern.raw : (resolved_text || pattern.text)
+            ast = pattern.literal? ? literal_pattern(pattern.text) : parse_regex_pattern(resolved_text || pattern.text, pattern.location)
             kind = lexer_value_kind(type, entry.converter, entry.location)
             rules << LexerSpec::Rule.new(
               :token,
@@ -280,8 +289,9 @@ module Lrama
             )
           when SkipDecl
             pattern = entry.pattern
-            source = pattern.literal? ? pattern.raw : pattern.text
-            ast = pattern.literal? ? literal_pattern(pattern.text) : parse_regex_pattern(pattern.text, pattern.location)
+            resolved_text = pattern.literal? ? nil : resolve_fragments(pattern.text, fragments, pattern.location)
+            source = pattern.literal? ? pattern.raw : (resolved_text || pattern.text)
+            ast = pattern.literal? ? literal_pattern(pattern.text) : parse_regex_pattern(resolved_text || pattern.text, pattern.location)
             rules << LexerSpec::Rule.new(
               :skip,
               nil,
@@ -309,6 +319,19 @@ module Lrama
           location: location,
         )
         @token_nodes << Grammar::Node::TokenDecl.new(tokens: [token], location: location)
+      end
+
+      private def resolve_fragments(source : String, fragments : Hash(String, String), location : Lrama::Lexer::Location) : String
+        result = source
+        loop do
+          match = result.match(/\{([A-Za-z_][A-Za-z0-9_]*)\}/)
+          break unless match
+          name = match[1]
+          fragment = fragments[name]?
+          error("unknown regex fragment: #{name}", location) unless fragment
+          result = result.sub("{#{name}}") { "(#{fragment})" }
+        end
+        result
       end
 
       private def lexer_value_kind(type : String, converter : Converter?, location : Lrama::Lexer::Location) : LexerSpec::ValueKind
@@ -716,11 +739,26 @@ module Lrama
         unless template.parameters.size == call.args.size
           error("rule #{template.name} expects #{template.parameters.size} arguments", call.location)
         end
+        resolved_args = call.args.map { |arg| resolve_parameter_argument(arg) }
+        arg_types = resolved_args.map { |arg| parameter_argument_type(arg, call.location) }
         substitutions = {} of String => Element
         template.parameters.each_with_index do |parameter, index|
-          substitutions[parameter] = call.args[index]
+          substitutions[parameter] = resolved_args[index]
         end
-        signature = "#{template.name}(#{call.args.map { |arg| element_signature(arg) }.join(",")})"
+        type_bindings = {} of String => String
+        template.parameters.each_with_index do |parameter, index|
+          if type_annotation = template.parameter_types[parameter]?
+            if template.type_parameters.includes?(type_annotation)
+              type_bindings[type_annotation] = arg_types[index]
+            end
+          end
+        end
+        unbound = template.type_parameters.reject { |name| type_bindings.has_key?(name) }
+        unless unbound.empty?
+          error("cannot infer type parameter(s) #{unbound.join(", ")} for rule #{template.name}; annotate a parameter type", call.location)
+        end
+        substituted_type = substitute_type_parameters(template.return_type, type_bindings)
+        signature = "#{template.name}(#{resolved_args.map { |arg| element_signature(arg) }.join(",")})"
         if existing = @instantiated_rules[signature]?
           helper_name, type = existing
           token = Lrama::Lexer::Token::Ident.new(helper_name, call.location)
@@ -729,7 +767,7 @@ module Lrama
         end
 
         helper_name = unique_name("crg_inst_#{template.name}")
-        type = template.return_type
+        type = substituted_type
         @instantiated_rules[signature] = {helper_name, type}
         add_type_node(helper_name, type, call.location)
         template.alternatives.each do |alt|
@@ -741,6 +779,42 @@ module Lrama
         token = Lrama::Lexer::Token::Ident.new(helper_name, call.location)
         node = Grammar::Node::RuleRhs::Symbol.new(token: token, location: call.location)
         ElementResult.new(node, type, true)
+      end
+
+      private def resolve_parameter_argument(element : Element) : Element
+        case element
+        when SymbolRef, LiteralRef
+          element
+        when BoundElement
+          BoundElement.new(element.name, resolve_parameter_argument(element.element), element.location)
+        else
+          result = lower_element(element, false)
+          token = result.node.token
+          name = token.text_value
+          @types[name] ||= result.type
+          SymbolRef.new(name, element.location)
+        end
+      end
+
+      private def parameter_argument_type(element : Element, location : Lrama::Lexer::Location) : String
+        case element
+        when SymbolRef
+          type_for(element.name, location)
+        when LiteralRef
+          "String"
+        when BoundElement
+          parameter_argument_type(element.element, location)
+        else
+          error("could not determine type of rule argument", location)
+        end
+      end
+
+      private def substitute_type_parameters(type : String, bindings : Hash(String, String)) : String
+        result = type
+        bindings.each do |name, replacement|
+          result = result.gsub(/\b#{Regex.escape(name)}\b/, replacement)
+        end
+        result
       end
 
       private def substitute_element(element : Element, substitutions : Hash(String, Element)) : Element
@@ -914,6 +988,7 @@ module Lrama
         alternatives : Array(Tuple(Array(Grammar::Node::RuleRhs::Rhs), Grammar::NativeAction)),
         location : Lrama::Lexer::Location,
       )
+        @types[name] = type
         add_type_node(name, type, location)
         alternatives.each do |rhs, action|
           final_rhs = rhs.dup

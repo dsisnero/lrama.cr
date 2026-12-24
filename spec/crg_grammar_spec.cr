@@ -196,6 +196,51 @@ describe Lrama::Crg::Lowerer do
     instantiations.map { |rule| rule.lhs.try(&.name) }.uniq!.size.should eq(2)
   end
 
+  it "resolves regex fragments in token patterns" do
+    text = <<-'CRG'
+      grammar Fragments
+        start start
+        tokens do
+          skip /[ \t\r\n]+/
+          fragment DIGIT = /[0-9]/
+          token NUM : Int32 = /{DIGIT}+/ do |text|
+            text.to_i32
+          end
+        end
+        rule start : Int32
+          | n: NUM => n
+        end
+      end
+      CRG
+    grammar = lower_crg(text)
+    lexer = grammar.lexer_spec || raise "Missing lexer spec"
+    rule = lexer.rules.find! { |candidate| candidate.name == "NUM" }
+    rule.pattern_source.should eq("([0-9])+")
+  end
+
+  it "substitutes type parameters for generic rules" do
+    text = <<-CRG
+      grammar Generics
+        start start
+        tokens do
+          token WORD : String = /[a-z]+/
+          token NUM : Int32 = /[0-9]+/
+        end
+        rule wrap<T>(item : T) : Array(T)
+          | x: item => [x]
+        end
+        rule start : String
+          | a: wrap(WORD), b: wrap(NUM) => a.size.to_s + ":" + b.size.to_s
+        end
+      end
+      CRG
+    grammar = lower_crg(text)
+    start_rule = grammar.rules.find!(&.lhs.try(&.name).==("start"))
+    code = start_rule.token_code.try(&.s_value).to_s
+    code.should contain("Array(String)")
+    code.should contain("Array(Int32)")
+  end
+
   it "lowers error productions and precedence annotations" do
     text = <<-CRG
       grammar Errors

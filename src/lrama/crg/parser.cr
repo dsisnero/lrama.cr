@@ -171,6 +171,12 @@ module Lrama
             consume
             names = parse_ident_list
             grammar.tokens << KeywordDecl.new(names.map(&.text), false, loc)
+          elsif @current.word?("fragment")
+            consume
+            name = expect_ident
+            expect_punct("=")
+            pattern = parse_pattern
+            grammar.tokens << FragmentDecl.new(name.text, pattern, name.location)
           elsif @current.word?("lex_prec") || @current.word?("lex_tie") || @current.word?("lex_no_tie")
             error("PSLR lexical declarations are planned for a later phase")
           else
@@ -293,13 +299,32 @@ module Lrama
         loc = @current.location
         expect_word("rule")
         name = expect_ident
-        parameters = [] of String
-        if @current.punct?("(")
+        type_parameters = [] of String
+        if @current.punct?("<")
           consume
-          parameters << expect_ident.text
+          type_parameters << expect_ident.text
           while @current.punct?(",")
             consume
-            parameters << expect_ident.text
+            type_parameters << expect_ident.text
+          end
+          expect_punct(">")
+        end
+        parameters = [] of String
+        parameter_types = {} of String => String
+        if @current.punct?("(")
+          consume
+          loop do
+            parameter = expect_ident
+            parameters << parameter.text
+            if @current.punct?(":")
+              consume
+              parameter_types[parameter.text] = parse_type
+            end
+            if @current.punct?(",")
+              consume
+              next
+            end
+            break
           end
           expect_punct(")")
         end
@@ -329,7 +354,7 @@ module Lrama
             error("expected `|` or `end` in rule #{name.text}")
           end
         end
-        RuleDecl.new(name.text, parameters, return_type, alternatives, inline, public_rule, precedence_override, loc)
+        RuleDecl.new(name.text, type_parameters, parameters, parameter_types, return_type, alternatives, inline, public_rule, precedence_override, loc)
       end
 
       private def parse_elements_until_alternative_end : Array(Element)

@@ -60,7 +60,16 @@ module Lrama
       end
     end
 
-    alias TokenEntry = TokenDecl | SkipDecl | KeywordDecl
+    class FragmentDecl
+      getter name : String
+      getter pattern : Pattern
+      getter location : Location
+
+      def initialize(@name : String, @pattern : Pattern, @location : Location)
+      end
+    end
+
+    alias TokenEntry = TokenDecl | SkipDecl | KeywordDecl | FragmentDecl
 
     class PrecedenceItem
       getter? literal : Bool
@@ -197,7 +206,9 @@ module Lrama
 
     class RuleDecl
       getter name : String
+      getter type_parameters : Array(String)
       getter parameters : Array(String)
+      getter parameter_types : Hash(String, String)
       getter return_type : String
       getter alternatives : Array(Alternative)
       getter? inline : Bool
@@ -207,7 +218,9 @@ module Lrama
 
       def initialize(
         @name : String,
+        @type_parameters : Array(String),
         @parameters : Array(String),
+        @parameter_types : Hash(String, String),
         @return_type : String,
         @alternatives : Array(Alternative),
         @inline : Bool,

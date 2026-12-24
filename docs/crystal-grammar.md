@@ -9,8 +9,8 @@ the `.crg` frontend is developed.
 Implementation status: Phase 1 core is implemented in `src/lrama/crg/` (typed
 tokens/converters/keywords, precedence, params/hooks/initial, rules with named
 bindings/actions/fences, EBNF and built-in combinators, parameterized user rules,
-`@[inline]` expansion, locations including string interpolation, error
-productions, annotations, CLI `.crg` detection) with unit specs and
+`@[inline]` expansion, locations including string interpolation, parameterized and type-parameterized user
+rules, regex fragments, error productions, annotations, CLI `.crg` detection) with unit specs and
 `make spec-crg` execution coverage. Remaining Phase 1 items are listed in
 `docs/crystal-generator.md` (notably type-parameterized rules, richer
 error-token repair declarations, and synthetic helper hiding in reports).
