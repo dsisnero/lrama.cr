@@ -141,6 +141,7 @@ String/value adapter remains available. [Migration details](docs/migration.md#in
 | [Testing](docs/testing.md) | Test commands and patterns |
 | [PR Workflow](docs/pr-workflow.md) | Commits, PRs, and review process |
 | [Migration](docs/migration.md) | Ruby-to-Crystal migration guidance |
+| [Crystal grammar DSL](docs/crystal-grammar.md) | Research, proposed `.crg` syntax, and implementation plan |
 
 ## Contributing
 

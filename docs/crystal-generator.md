@@ -5,6 +5,10 @@ is for making the generated Crystal parser and its authoring experience easier t
 more idiomatic, correct, and fast. Grammar compatibility with upstream lrama is kept where
 it does not conflict with those goals; new conveniences should be additive.
 
+See [Crystal grammar DSL research and plan](crystal-grammar.md) for the proposed `.crg`
+syntax, inspiration from LALRPOP/Ragel/ANTLR/Menhir/Lemon, PSLR considerations, and the
+phased implementation plan.
+
 ## Principles
 
 1. Generated code should read like hand-written Crystal.
