@@ -4,7 +4,7 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** `c765832` (local; branch has not been pushed)
+- **Current branch tip:** `c4643e8` (local; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix`
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer}.cr`
@@ -20,8 +20,8 @@ make lint && make test
 ```
 
 Latest verified gates (2026-12-24):
-- full specs: **1,647 examples, 0 failures**
-- lint: **229 files, 0 failures**
+- full specs: **1,654 examples, 0 failures**
+- lint: **231 files, 0 failures**
 - `make spec-crg`: passes across default and Logos backends (stateful grammar on default backend)
 - `make spec-logos`: default/Logos lexer specs and `logos_generated_lexer.sh` pass
 - `spec/integration/parameterized_contracts.sh`: passes across both frontends/backends
@@ -45,6 +45,7 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 | `d3e390d` | Generic type parameters (`rule wrap<T>(item : T) : Array(T)`) + regex fragments (`fragment NAME = /.../`, `{NAME}`) |
 | `c808767` | Lexer `state NAME` declarations, `in: STATE` filters, converter-driven `self.begin(STATE_NAME)`, method-call-aware converter scanning |
 | `c765832` | Structured `LexerSpec::TokenPattern` IR, `layout` kind, `symbol_set`, `lex_prec`/`lex_tie`/`lex_no_tie` parsing/lowering, precedence validation and cycle/contradiction diagnostics |
+| `c4643e8` | `LexicalConflictAnalyzer` over `TokenPattern` IR: per-pattern DFAs, paired product witness search for identity/length conflicts, shared-state filtering, skip/layout exclusion, and `lex_prec`/`lex_tie`/`lex_no_tie` resolution |
 
 ## Current `.crg` capabilities
 
@@ -57,7 +58,9 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
   `lex_prec LEFT OP RIGHT` (`<~`, `<-`, `-~`, `<<`, `-<`, `<s`, `-s`),
   `lex_tie`, `lex_no_tie` with `yyall` and set expansion/validation. Lowering
   produces structured `TokenPattern` metadata plus lexical precedence/tie IR on
-  `LexerSpec`.
+  `LexerSpec`. `Lrama::LexicalConflictAnalyzer` finds pairwise identity/length
+  conflicts with witnesses over shared lexer states (excluding skip/layout
+  patterns) and records precedence/tie/no-tie resolution.
 - `precedence do`: `left`/`right`/`nonassoc`/`precedence`, plus named levels such
   as `precedence :unary`.
 - `params do` (`common`/`parse`/`lex`), `hooks do` (all five hooks), `initial do`.
@@ -78,13 +81,13 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 ## Known gaps / limitations
 
 1. **PSLR runtime/scanner not implemented**: `lr :pslr` still errors. Structured
-   `LexerSpec::TokenPattern` IR and `lex_prec`/`lex_tie`/`lex_no_tie`/
-   `symbol_set`/`layout` parsing, lowering and validation exist, but there is no
-   lexical conflict analysis/witnesses, tie closure, state-profile scanner API,
-   PSLR state splitting, LAC, or `--report=pslr`. `layout` patterns are stored
-   as kind `:layout` yet generated lexers still treat them like `skip`; token
-   names starting `YYLAYOUT` are not auto-layout yet, and `lex_tie`/
-   `lex_no_tie` metadata does not affect runtime matching yet.
+   `LexerSpec::TokenPattern` IR, lexical declarations and pairwise conflict
+   analysis with witnesses/resolution statuses exist, but there is no state
+   profile scanner API, transitive tie closure, PSLR state splitting, LAC, or
+   `--report=pslr`. `layout` patterns are stored as kind `:layout` yet generated
+   lexers still treat them like `skip`; token names starting `YYLAYOUT` are not
+   auto-layout yet, and `lex_tie`/`lex_no_tie`/conflict metadata does not affect
+   runtime matching yet.
 2. **Type inference limits**: generic type params need explicit `item : T`
    annotations; no unification for composite annotations; parameterized inline
    rules are rejected; type-parameterized closures/higher-order args unsupported.
@@ -124,24 +127,34 @@ Completed in `c765832`:
   precedence operands expand across sets/`yyall`, contradictory length modes and
   identity/right-wins cycles report both declarations and source locations.
 
+Completed in `c4643e8`:
+- **Lexical conflict analysis**: `LexerBuilder.pattern_dfa` builds standalone
+  pattern DFAs and `Lrama::LexicalConflictAnalyzer#analyze` returns pairwise
+  `LexicalConflict` records (`:identity`/`:length`, left/right tokens, witness,
+  matched lengths, shared states) for tokens active in a common lexer state.
+  Skip/layout patterns are excluded; `lex_prec` resolves identity/length modes,
+  while `lex_tie`/`lex_no_tie` record `:tied`/`:no_tie`; otherwise
+  `:unresolved`. Specs cover `>` vs `>>`, case-insensitive keyword `IF` vs
+  `[a-z]+`, longest/shortest/right-wins precedence, ties/no-ties, and state
+  filtering.
+
 Next:
-1. **Lexical conflict analysis**: first add a Red spec for `>` vs `>>` (length
-   conflict witness `>>`), keyword `if` vs `[a-z]+` (identity conflict witness
-   `if`), and skip/layout exclusion; expect pairwise conflict records with
-   witnesses and resolution from `lex_prec`/`lex_tie`/`lex_no_tie`. Then
-   implement product-NFA/DFA overlap analysis over `LexerSpec::TokenPattern`
-   (source evidence: upstream PSLR NEWS / PR #774 semantics retained in
-   [crystal-grammar.md](crystal-grammar.md#16-lrama-pslr-direction)). Integration
-   touches `LexerSpec`/`LexerBuilder` analysis only; no parser table changes yet.
-   Exit: analysis specs pass with witnesses/resolutions, existing lexer/generator
-   output and tests are unchanged, and lint/test/spec-crg stay green.
-2. **Scanner profiles**: design/extend runtime lexer API for parser-state token
-   profiles alongside existing `next_token`; generate profile tables using the
-   existing NFA→DFA builder. Keep Logos optional and stateless fallback intact.
-3. **PSLR parser integration**: once vendor semantics/tests are pinned, extend
+1. **Scanner profiles**: first add a Red spec showing the same input `>>` can
+   select `>` or `>>` under different parser-state accepted-token profiles on
+   the default generated lexer, plus a Logos fallback/INITIAL check. Then design
+   and extend the runtime lexer API with a profile-aware scan path alongside
+   `next_token`, and generate profile tables from `LexerSpec` token patterns
+   using `LexerBuilder` (source evidence: upstream PSLR NEWS / PR #774 semantics
+   retained in [crystal-grammar.md](crystal-grammar.md#16-lrama-pslr-direction)).
+   Integration touches `LexerSpec`/`LexerBuilder`/generated lexer runtime only;
+   no parser table changes yet. Exit: profile-aware scanning specs pass on the
+   default backend while existing `next_token`, stateful lexer, Logos
+   INITIAL-only fallback, and generated parser outputs are unchanged, and
+   lint/test/spec-crg/spec-logos stay green.
+2. **PSLR parser integration**: once vendor semantics/tests are pinned, extend
    existing IELR annotations/splitting with lexical inadequacies, add
    `lr :pslr`, `--report=pslr`, and compare against upstream PSLR fixtures.
-4. **Acceptance**: lexer ambiguity witnesses, state-splitting tests, default/Logos
+3. **Acceptance**: lexer ambiguity witnesses, state-splitting tests, default/Logos
    stateless compatibility, stateful default lexer tests, and performance/code-size
    benchmarks vs LALR/IELR `.y`.
 

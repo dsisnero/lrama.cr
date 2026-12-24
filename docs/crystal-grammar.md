@@ -14,10 +14,12 @@ interpolation, regex fragments, lexer states, error productions, annotations,
 CLI `.crg` detection) with unit specs and `make spec-crg` execution coverage.
 Structured `LexerSpec::TokenPattern` metadata and PSLR lexical declarations
 (`symbol_set`, `lex_prec`, `lex_tie`, `lex_no_tie`, and `layout`) are parsed,
-lowered and validated. Remaining work and the ordered next steps are tracked in
-[docs/crystal-generator.md](crystal-generator.md) (lexical conflict analysis,
-scanner profiles, PSLR parser integration, richer error-token repair
-declarations, scanner hardening, helper hiding, and benchmarks).
+lowered and validated, and `Lrama::LexicalConflictAnalyzer` reports pairwise
+identity/length conflicts with witnesses and precedence/tie resolution.
+Remaining work and the ordered next steps are tracked in
+[docs/crystal-generator.md](crystal-generator.md) (scanner profiles, PSLR
+parser integration, richer error-token repair declarations, scanner hardening,
+helper hiding, and benchmarks).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly
@@ -480,7 +482,17 @@ end
 - `lex_tie LEFT, RIGHT` and `lex_no_tie LEFT, RIGHT` record lexical tie and
   explicit no-tie declarations for operands (token, set, or `yyall`); lowering
   validates operands and stores the declaration in the structured IR. Runtime
-  tie closure and conflict reporting are part of the pending PSLR scanner work.
+  transitive tie closure and state-profile scanning are part of the pending PSLR
+  scanner work.
+- `Lrama::LexicalConflictAnalyzer.new(lexer_spec).analyze` analyzes token
+  patterns pairwise within shared lexer states (skip/layout patterns excluded)
+  and returns `Lrama::LexicalConflict` records with kind `:identity` or
+  `:length`, token names, shortest byte-string `witness`, matched lengths,
+  states, and resolution (`:resolved` with winner/operator, `:tied`, `:no_tie`,
+  or `:unresolved`). Identity precedence resolves the right token; length
+  precedence resolves `:longest`/`:shortest` by witness match lengths or
+  `:right` by token. Tie/no-tie matching expands `symbol_set` and `yyall`
+  operands.
 - `fragment NAME = /.../` declares reusable regex definitions referenced as
   `{NAME}` in token/skip patterns (references must be defined earlier).
 - `state NAME` declares lexer states; rules default to `INITIAL` and can use
@@ -955,10 +967,11 @@ substitution. `.crg` should avoid that path:
 **Scope**
 
 - Structured `TokenPattern` and pairwise lexical conflict analysis.
-  (`TokenPattern` IR and `lex_prec`/`lex_tie`/`lex_no_tie`/`symbol_set`/layout
-  lowering and validation are implemented; conflict analysis/witnesses remain.)
+  (`TokenPattern` IR, `lex_prec`/`lex_tie`/`lex_no_tie`/`symbol_set`/layout
+  lowering/validation, and pairwise identity/length conflict witnesses with
+  precedence/tie/no-tie statuses are implemented.)
 - `lex_prec`, `lex_tie`, `lex_no_tie`, layout/layout-token handling.
-- State-aware scanner API and generated profile tables.
+- State-aware scanner API and generated profile tables (next).
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
 
 **Acceptance**
