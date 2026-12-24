@@ -20,6 +20,20 @@ module Lrama
       @states = [] of NFAState
     end
 
+    def self.pattern_dfa(pattern : LexerSpec::RegexAst) : Tables
+      spec = LexerSpec.new([] of LexerSpec::Rule, [] of String, false, ["INITIAL"])
+      new(spec).build_pattern_dfa(pattern)
+    end
+
+    # Builds a standalone DFA for one regex pattern. Accepting states use rule 0.
+    def build_pattern_dfa(pattern : LexerSpec::RegexAst) : Tables
+      start_state = new_state
+      fragment = build_nfa(pattern)
+      @states[start_state].epsilons << fragment[:start]
+      @states[fragment[:accept]].accept_rule = 0
+      DfaBuilder.new(@states, start_state).build
+    end
+
     def build : TablesByState
       start_states = {} of String => Int32
       @spec.states.each do |name|
