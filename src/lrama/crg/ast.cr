@@ -82,6 +82,43 @@ module Lrama
 
     alias TokenEntry = TokenDecl | SkipDecl | KeywordDecl | FragmentDecl | StateDecl
 
+    class SymbolSetDecl
+      getter name : String
+      getter names : Array(String)
+      getter location : Location
+
+      def initialize(@name : String, @names : Array(String), @location : Location)
+      end
+    end
+
+    class LexPrecDecl
+      getter left : String
+      getter operator : String
+      getter right : String
+      getter location : Location
+
+      def initialize(@left : String, @operator : String, @right : String, @location : Location)
+      end
+    end
+
+    class LexTieDecl
+      getter left : String
+      getter right : String
+      getter location : Location
+
+      def initialize(@left : String, @right : String, @location : Location)
+      end
+    end
+
+    class LexNoTieDecl
+      getter left : String
+      getter right : String
+      getter location : Location
+
+      def initialize(@left : String, @right : String, @location : Location)
+      end
+    end
+
     class PrecedenceItem
       getter? literal : Bool
       getter text : String
@@ -253,6 +290,10 @@ module Lrama
       property lr_type : String?
       property expect : Int32?
       property tokens : Array(TokenEntry)
+      property symbol_sets : Array(SymbolSetDecl)
+      property lex_precs : Array(LexPrecDecl)
+      property lex_ties : Array(LexTieDecl)
+      property lex_no_ties : Array(LexNoTieDecl)
       property precedences : Array(PrecedenceGroup)
       property params : Array(ParamDecl)
       property hooks : Array(HookDecl)
@@ -269,6 +310,10 @@ module Lrama
         @lr_type = nil
         @expect = nil
         @tokens = [] of TokenEntry
+        @symbol_sets = [] of SymbolSetDecl
+        @lex_precs = [] of LexPrecDecl
+        @lex_ties = [] of LexTieDecl
+        @lex_no_ties = [] of LexNoTieDecl
         @precedences = [] of PrecedenceGroup
         @params = [] of ParamDecl
         @hooks = [] of HookDecl

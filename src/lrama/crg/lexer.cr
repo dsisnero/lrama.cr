@@ -240,7 +240,7 @@ module Lrama
           return Token.new(:PUNCT, raw, raw, location(start_line, start_column))
         end
         char = current_char
-        unless ",|(){}[]:@?*+;.=<>-!".includes?(char)
+        unless ",|(){}[]:@?*+;.=<>-!~".includes?(char)
           error("unexpected character #{char.inspect}")
         end
         consume_char

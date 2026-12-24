@@ -125,11 +125,65 @@ describe Lrama::Crg::Parser do
     ex.message.to_s.should contain("test.crg")
   end
 
-  it "rejects unsupported PSLR lexical declarations for now" do
-    ex = expect_raises(ParseError, "PSLR lexical declarations") do
-      parse_crg("grammar Bad\n  tokens do\n    lex_prec A <~ B\n  end\nend\n")
+  it "parses PSLR lexical declarations, symbol sets and layout aliases" do
+    text = <<-'CRG'
+      grammar Lexical
+        tokens do
+          token A : String = /a/
+          token B : String = /b/
+          token C : String = /c/
+          symbol_set AB = A, B
+          lex_prec A <~ B
+          lex_prec A << C
+          lex_tie A, AB
+          lex_no_tie B, C
+          layout /[ \t]+/
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    ast = parse_crg(text)
+    ast.symbol_sets.map { |set| {set.name, set.names} }.should eq([{"AB", ["A", "B"]}])
+    ast.lex_precs.map { |decl| {decl.left, decl.operator, decl.right} }.should eq([
+      {"A", "<~", "B"},
+      {"A", "<<", "C"},
+    ])
+    ast.lex_ties.map { |decl| {decl.left, decl.right} }.should eq([{"A", "AB"}])
+    ast.lex_no_ties.map { |decl| {decl.left, decl.right} }.should eq([{"B", "C"}])
+    layout = ast.tokens.find! { |entry| entry.is_a?(Lrama::Crg::SkipDecl) && entry.as(Lrama::Crg::SkipDecl).layout? }
+    layout.as(Lrama::Crg::SkipDecl).layout?.should be_true
+  end
+
+  it "parses all PSLR lexical precedence operators" do
+    operators = ["<~", "<-", "-~", "<<", "-<", "<s", "-s"]
+    lines = operators.each_with_index.map do |operator, index|
+      "    lex_prec A #{operator} T#{index}"
     end
-    ex.message.to_s.should contain("PSLR lexical declarations")
+    text = String.build do |io|
+      io.puts "grammar Operators"
+      io.puts "  tokens do"
+      io << "    token A : String = /a/\n"
+      operators.each_with_index do |_, index|
+        io << "    token T#{index} : String = /t#{index}/\n"
+      end
+      lines.each { |line| io << line << '\n' }
+      io << "  end\n"
+      io << "  rule start : String\n"
+      io << "    | a: A => a\n"
+      io << "  end\n"
+      io << "end\n"
+    end
+    ast = parse_crg(text)
+    ast.lex_precs.map(&.operator).should eq(operators)
+  end
+
+  it "reports invalid PSLR lexical declaration syntax with source location" do
+    ex = expect_raises(ParseError, "lexical precedence operator") do
+      parse_crg("grammar Bad\n  tokens do\n    token A : String = /a/\n    lex_prec A = B\n  end\nend\n")
+    end
+    ex.message.to_s.should contain("test.crg:4")
   end
 end
 
@@ -271,6 +325,341 @@ describe Lrama::Crg::Lowerer do
     code = start_rule.token_code.try(&.s_value).to_s
     code.should contain("Array(String)")
     code.should contain("Array(Int32)")
+  end
+
+  it "lowers structured token patterns and PSLR lexical relations" do
+    text = <<-'CRG'
+      grammar Lexical
+        start start
+        tokens do
+          skip /[ \t]+/
+          layout /[\r\n]+/
+          token A : String = /a/
+          token B : Int32 = /[0-9]+/ do |text|
+            text.to_i32
+          end
+          token PLUS : String = "+"
+          symbol_set AB = A, B
+          lex_prec A <~ B
+          lex_prec A << PLUS
+          lex_tie A, AB
+          lex_no_tie A, PLUS
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    grammar = lower_crg(text)
+    lexer = grammar.lexer_spec || raise "Missing lexer spec"
+    patterns = lexer.token_patterns
+
+    skip = patterns.find!(&.skip?)
+    skip.kind.should eq(:skip)
+    skip.name.should be_nil
+    skip.pattern.should be_a(Lrama::LexerSpec::RegexAst)
+    skip.states.should eq(["INITIAL"])
+
+    layout = patterns.find!(&.layout?)
+    layout.kind.should eq(:layout)
+    layout.name.should be_nil
+    layout.priority.should be > skip.priority
+
+    token_a = patterns.find! { |pattern| pattern.name == "A" }
+    token_a.kind.should eq(:token)
+    token_a.value_type.should eq("String")
+    token_a.pattern_source.should eq("a")
+    token_a.literal.should be_nil
+    token_a.states.should eq(["INITIAL"])
+    token_a.priority.should be > layout.priority
+
+    token_b = patterns.find! { |pattern| pattern.name == "B" }
+    token_b.value_type.should eq("Int32")
+    token_b.value_kind.should eq(Lrama::LexerSpec::ValueKind::None)
+    token_b.converter_param.should eq("text")
+    token_b.converter_code.should eq("text.to_i32")
+
+    literal = patterns.find! { |pattern| pattern.name == "PLUS" }
+    literal.literal.should eq("+")
+    literal.literal?.should be_true
+    literal.pattern_source.should eq("\"+\"")
+    literal.value_type.should eq("String")
+
+    rules = lexer.rules
+    rules.any?(&.layout?).should be_true
+    rules.find!(&.layout?).skip?.should be_true
+    rules.map(&.token_pattern).should eq(patterns)
+
+    lexer.symbol_sets["AB"].should eq(["A", "B"])
+    precedences = lexer.lexical_precedences
+    precedences.size.should eq(2)
+    identity = precedences.find! { |entry| entry.left == "A" && entry.right == "B" }
+    identity.operator.should eq("<~")
+    identity.identity?.should be_true
+    identity.length_mode.should eq(:longest)
+    plus = precedences.find! { |entry| entry.left == "A" && entry.right == "PLUS" }
+    plus.operator.should eq("<<")
+    plus.identity?.should be_true
+    plus.length_mode.should eq(:right)
+
+    lexer.lexical_ties.map { |tie| {tie.left, tie.right} }.should eq([{"A", "AB"}])
+    lexer.lexical_no_ties.map { |tie| {tie.left, tie.right} }.should eq([{"A", "PLUS"}])
+  end
+
+  it "maps all lexical precedence operators to identity and length modes" do
+    text = <<-CRG
+      grammar Modes
+        start start
+        tokens do
+          token A : String = /a/
+          token B : String = /b/
+          token C : String = /c/
+          token D : String = /d/
+          token E : String = /e/
+          token F : String = /f/
+          token G : String = /g/
+          lex_prec A <~ B
+          lex_prec B <- C
+          lex_prec C -~ D
+          lex_prec D << E
+          lex_prec E -< F
+          lex_prec F <s G
+          lex_prec A -s G
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    grammar = lower_crg(text)
+    lexer = grammar.lexer_spec || raise "Missing lexer spec"
+    by_operator = {} of String => Lrama::LexerSpec::LexicalPrecedence
+    lexer.lexical_precedences.each { |entry| by_operator[entry.operator] = entry }
+    by_operator["<~"].identity?.should be_true
+    by_operator["<~"].length_mode.should eq(:longest)
+    by_operator["<-"].identity?.should be_true
+    by_operator["<-"].length_mode.should be_nil
+    by_operator["-~"].identity?.should be_false
+    by_operator["-~"].length_mode.should eq(:longest)
+    by_operator["<<"].identity?.should be_true
+    by_operator["<<"].length_mode.should eq(:right)
+    by_operator["-<"].identity?.should be_false
+    by_operator["-<"].length_mode.should eq(:right)
+    by_operator["<s"].identity?.should be_true
+    by_operator["<s"].length_mode.should eq(:shortest)
+    by_operator["-s"].identity?.should be_false
+    by_operator["-s"].length_mode.should eq(:shortest)
+  end
+
+  it "expands lexical precedence across symbol sets and yyall" do
+    text = <<-CRG
+      grammar Expand
+        start start
+        tokens do
+          token A : String = /a/
+          token B : String = /b/
+          token C : String = /c/
+          token D : String = /d/
+          symbol_set BC = B, C
+          lex_prec A <~ BC
+          lex_prec yyall -< D
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    grammar = lower_crg(text)
+    lexer = grammar.lexer_spec || raise "Missing lexer spec"
+    precedences = lexer.lexical_precedences
+    precedences.any? { |entry| entry.left == "A" && entry.right == "B" && entry.operator == "<~" }.should be_true
+    precedences.any? { |entry| entry.left == "A" && entry.right == "C" && entry.operator == "<~" }.should be_true
+    precedences.any? { |entry| entry.left == "A" && entry.right == "D" && entry.operator == "-<" }.should be_true
+    precedences.any? { |entry| entry.left == "B" && entry.right == "D" && entry.operator == "-<" }.should be_true
+    precedences.any? { |entry| entry.left == "C" && entry.right == "D" && entry.operator == "-<" }.should be_true
+    precedences.any? { |entry| entry.left == "A" && entry.right == "A" }.should be_false
+    precedences.any? { |entry| entry.left == "D" && entry.right == "D" }.should be_false
+  end
+
+  it "reports unknown tokens in lexical declarations and symbol sets" do
+    unknown_prec = <<-CRG
+      grammar Unknown
+        start start
+        tokens do
+          token A : String = /a/
+          lex_prec A <~ MISSING
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    ex = expect_raises(ParseError, "unknown token in lex_prec: MISSING") { lower_crg(unknown_prec) }
+    ex.message.to_s.should contain("test.crg:5")
+
+    unknown_tie = <<-CRG
+      grammar UnknownTie
+        start start
+        tokens do
+          token A : String = /a/
+          lex_tie A, MISSING
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    ex = expect_raises(ParseError, "unknown token in lex_tie: MISSING") { lower_crg(unknown_tie) }
+    ex.message.to_s.should contain("test.crg:5")
+
+    unknown_set = <<-CRG
+      grammar UnknownSet
+        start start
+        tokens do
+          token A : String = /a/
+          symbol_set BAD = A, MISSING
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    ex = expect_raises(ParseError, "unknown token in symbol set BAD: MISSING") { lower_crg(unknown_set) }
+    ex.message.to_s.should contain("test.crg:5")
+  end
+
+  it "rejects duplicate symbol sets and self lexical precedence" do
+    duplicate_set = <<-CRG
+      grammar DuplicateSet
+        start start
+        tokens do
+          token A : String = /a/
+          token B : String = /b/
+          symbol_set S = A
+          symbol_set S = B
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    ex = expect_raises(ParseError, "duplicate symbol set: S") { lower_crg(duplicate_set) }
+    ex.message.to_s.should contain("test.crg:7")
+
+    self_prec = <<-CRG
+      grammar SelfPrec
+        start start
+        tokens do
+          token A : String = /a/
+          lex_prec A <~ A
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    ex = expect_raises(ParseError, "lexical precedence cannot relate token A to itself") { lower_crg(self_prec) }
+    ex.message.to_s.should contain("test.crg:5")
+
+    expanded = <<-CRG
+      grammar ExpandedSelf
+        start start
+        tokens do
+          token A : String = /a/
+          token B : String = /b/
+          symbol_set AB = A, B
+          lex_prec A <~ AB
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    lexer = (lower_crg(expanded).lexer_spec || raise "Missing lexer spec")
+    lexer.lexical_precedences.any? { |entry| entry.left == "A" && entry.right == "A" }.should be_false
+    lexer.lexical_precedences.any? { |entry| entry.left == "A" && entry.right == "B" }.should be_true
+  end
+
+  it "rejects contradictory length lexical precedence with both declarations" do
+    text = <<-CRG
+      grammar Contradiction
+        start start
+        tokens do
+          token A : String = /a/
+          token B : String = /b/
+          lex_prec A -~ B
+          lex_prec A -s B
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    ex = expect_raises(ParseError, "contradictory lexical length precedence for A and B") { lower_crg(text) }
+    message = ex.message.to_s
+    message.should contain("test.crg:7")
+    message.should contain("A -~ B")
+    message.should contain("A -s B")
+    message.should contain("line 6")
+    message.should contain("line 7")
+  end
+
+  it "rejects opposing right-wins length precedence" do
+    text = <<-CRG
+      grammar Opposing
+        start start
+        tokens do
+          token A : String = /a/
+          token B : String = /b/
+          lex_prec A -< B
+          lex_prec B -< A
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    ex = expect_raises(ParseError, "contradictory lexical length precedence for A and B") { lower_crg(text) }
+    ex.message.to_s.should contain("test.crg:7")
+  end
+
+  it "rejects cyclic identity and right-wins lexical precedence" do
+    identity = <<-CRG
+      grammar IdentityCycle
+        start start
+        tokens do
+          token A : String = /a/
+          token B : String = /b/
+          lex_prec A <~ B
+          lex_prec B <- A
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    ex = expect_raises(ParseError, "cyclic lexical precedence (identity)") { lower_crg(identity) }
+    ex.message.to_s.should contain("test.crg:7")
+    ex.message.to_s.should contain("A")
+
+    length = <<-CRG
+      grammar LengthCycle
+        start start
+        tokens do
+          token A : String = /a/
+          token B : String = /b/
+          token C : String = /c/
+          lex_prec A -< B
+          lex_prec B -< C
+          lex_prec C -< A
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    ex = expect_raises(ParseError, "cyclic lexical precedence (length)") { lower_crg(length) }
+    ex.message.to_s.should contain("test.crg:9")
   end
 
   it "lowers error productions and precedence annotations" do

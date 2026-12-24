@@ -28,6 +28,7 @@ grammar CrgFeatures
 
   tokens do
     skip /[ \t\r\n]+/
+    layout /\f/
     fragment LETTER = /[a-z]/
     token WORD : String = /{LETTER}+/
     token NUM : Int32 = /[0-9]+/ do |text|
@@ -35,6 +36,10 @@ grammar CrgFeatures
     end
     keywords case_insensitive: BEGIN, END
     keyword SELECT
+    symbol_set KEYWORDS = BEGIN, END, SELECT
+    lex_prec WORD <~ KEYWORDS
+    lex_tie WORD, KEYWORDS
+    lex_no_tie BEGIN, END
   end
 
   precedence do

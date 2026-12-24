@@ -3,6 +3,9 @@ require "./ast"
 
 module Lrama
   module Crg
+    record LexicalEdge, from : String, to : String, operator : String, location : Lrama::Lexer::Location
+    record LengthPrecedenceRelation, mode : Symbol, left : String, right : String, operator : String, location : Lrama::Lexer::Location
+
     class Lowerer
       RESERVED_BINDINGS = Set{"result", "values", "locations", "stack_base", "rule", "__span"}
 
@@ -222,14 +225,15 @@ module Lrama
 
       # ameba:disable Metrics/CyclomaticComplexity
       private def build_token_and_lexer
-        rules = [] of LexerSpec::Rule
+        patterns = [] of LexerSpec::TokenPattern
         @literal_order.each do |text|
           name = @literal_names[text]
           raw = @literal_raw[text]
           line = @default_location.first_line
           pattern = literal_pattern(text)
-          rules << LexerSpec::Rule.new(
-            :token, name, raw, pattern, LexerSpec::ValueKind::String, false, ["INITIAL"], line, literal: true
+          patterns << LexerSpec::TokenPattern.new(
+            name, :token, raw, pattern, LexerSpec::ValueKind::String, false, ["INITIAL"], line,
+            literal: text, value_type: "String", priority: patterns.size
           )
         end
 
@@ -252,8 +256,9 @@ module Lrama
           end
           source = keyword_pattern_source(name, case_insensitive)
           pattern = parse_regex_pattern(source, location)
-          rules << LexerSpec::Rule.new(
-            :token, name, source, pattern, LexerSpec::ValueKind::String, false, ["INITIAL"], location.first_line, literal: false
+          patterns << LexerSpec::TokenPattern.new(
+            name, :token, source, pattern, LexerSpec::ValueKind::String, false, ["INITIAL"], location.first_line,
+            value_type: "String", priority: patterns.size
           )
         end
 
@@ -285,40 +290,226 @@ module Lrama
             source = pattern.literal? ? pattern.raw : (resolved_text || pattern.text)
             ast = pattern.literal? ? literal_pattern(pattern.text) : parse_regex_pattern(resolved_text || pattern.text, pattern.location)
             kind = lexer_value_kind(type, entry.converter, entry.location)
-            rules << LexerSpec::Rule.new(
-              :token,
+            patterns << LexerSpec::TokenPattern.new(
               entry.name,
+              :token,
               source,
               ast,
               kind,
               false,
               state_override,
               pattern.location.first_line,
-              literal: pattern.literal?,
+              literal: pattern.literal? ? pattern.text : nil,
+              value_type: type,
               converter_param: entry.converter.try(&.param),
               converter_code: entry.converter.try(&.code),
+              priority: patterns.size,
             )
           when SkipDecl
             pattern = entry.pattern
             resolved_text = pattern.literal? ? nil : resolve_fragments(pattern.text, fragments, pattern.location)
             source = pattern.literal? ? pattern.raw : (resolved_text || pattern.text)
             ast = pattern.literal? ? literal_pattern(pattern.text) : parse_regex_pattern(resolved_text || pattern.text, pattern.location)
-            rules << LexerSpec::Rule.new(
-              :skip,
+            patterns << LexerSpec::TokenPattern.new(
               nil,
+              entry.layout? ? :layout : :skip,
               source,
               ast,
               LexerSpec::ValueKind::None,
               false,
               state_override,
               pattern.location.first_line,
-              literal: pattern.literal?,
+              literal: pattern.literal? ? pattern.text : nil,
+              priority: patterns.size,
             )
           when KeywordDecl, StateDecl
           end
         end
 
-        @grammar.lexer_spec = LexerSpec.new(rules, [] of String, false, states) unless rules.empty?
+        rules = patterns.map { |pattern| LexerSpec::Rule.new(pattern) }
+        symbol_sets = build_symbol_sets(patterns)
+        precedences, ties, no_ties = build_lexical_relations(patterns, symbol_sets)
+        unless rules.empty?
+          @grammar.lexer_spec = LexerSpec.new(
+            rules, [] of String, false, states,
+            token_patterns: patterns,
+            lexical_precedences: precedences,
+            lexical_ties: ties,
+            lexical_no_ties: no_ties,
+            symbol_sets: symbol_sets,
+          )
+        end
+      end
+
+      private def build_symbol_sets(patterns : Array(LexerSpec::TokenPattern)) : Hash(String, Array(String))
+        known = Set(String).new
+        patterns.each do |pattern|
+          if name = pattern.name
+            known.add(name)
+          end
+        end
+        symbol_sets = {} of String => Array(String)
+        @ast.symbol_sets.each do |decl|
+          if symbol_sets.has_key?(decl.name)
+            error("duplicate symbol set: #{decl.name}", decl.location)
+          end
+          if decl.name == "yyall" || known.includes?(decl.name)
+            error("symbol set name conflicts with token: #{decl.name}", decl.location)
+          end
+          members = [] of String
+          decl.names.each do |name|
+            unless known.includes?(name)
+              error("unknown token in symbol set #{decl.name}: #{name}", decl.location)
+            end
+            members << name unless members.includes?(name)
+          end
+          symbol_sets[decl.name] = members
+        end
+        symbol_sets
+      end
+
+      # ameba:disable Metrics/CyclomaticComplexity
+      private def build_lexical_relations(
+        patterns : Array(LexerSpec::TokenPattern),
+        symbol_sets : Hash(String, Array(String)),
+      )
+        ordered_terminals = [] of String
+        patterns.each do |pattern|
+          if name = pattern.name
+            ordered_terminals << name unless ordered_terminals.includes?(name)
+          end
+        end
+        known_terminals = Set(String).new
+        ordered_terminals.each { |name| known_terminals.add(name) }
+
+        precedences = [] of LexerSpec::LexicalPrecedence
+        identity_edges = [] of LexicalEdge
+        length_right_edges = [] of LexicalEdge
+        length_relations = {} of Tuple(String, String) => LengthPrecedenceRelation
+
+        @ast.lex_precs.each do |decl|
+          operator = lexical_precedence_operator(decl.operator, decl.location)
+          if decl.left == decl.right
+            error("lexical precedence cannot relate token #{decl.left} to itself", decl.location)
+          end
+          lefts = resolve_lex_operand(decl.left, "lex_prec", decl.location, known_terminals, ordered_terminals, symbol_sets)
+          rights = resolve_lex_operand(decl.right, "lex_prec", decl.location, known_terminals, ordered_terminals, symbol_sets)
+          lefts.each do |left|
+            rights.each do |right|
+              next if left == right
+              precedences << LexerSpec::LexicalPrecedence.new(
+                left, right, decl.operator, operator[:identity], operator[:length_mode], decl.location.first_line
+              )
+              identity_edges << LexicalEdge.new(left, right, decl.operator, decl.location) if operator[:identity]
+              mode = operator[:length_mode]
+              next unless mode
+              key = left < right ? {left, right} : {right, left}
+              relation = LengthPrecedenceRelation.new(mode, left, right, decl.operator, decl.location)
+              if existing = length_relations[key]?
+                if existing.mode != mode || (mode == :right && (existing.left != left || existing.right != right))
+                  error(
+                    "contradictory lexical length precedence for #{key[0]} and #{key[1]}: " \
+                    "#{existing.left} #{existing.operator} #{existing.right} at line #{existing.location.first_line} vs " \
+                    "#{left} #{decl.operator} #{right} at line #{decl.location.first_line} (#{existing.mode} vs #{mode})",
+                    decl.location,
+                  )
+                end
+              else
+                length_relations[key] = relation
+              end
+              length_right_edges << LexicalEdge.new(left, right, decl.operator, decl.location) if mode == :right
+            end
+          end
+        end
+
+        validate_lexical_cycles(identity_edges, "identity")
+        validate_lexical_cycles(length_right_edges, "length")
+
+        ties = [] of LexerSpec::LexicalTie
+        @ast.lex_ties.each do |decl|
+          resolve_lex_operand(decl.left, "lex_tie", decl.location, known_terminals, ordered_terminals, symbol_sets)
+          resolve_lex_operand(decl.right, "lex_tie", decl.location, known_terminals, ordered_terminals, symbol_sets)
+          ties << LexerSpec::LexicalTie.new(decl.left, decl.right, decl.location.first_line)
+        end
+        no_ties = [] of LexerSpec::LexicalNoTie
+        @ast.lex_no_ties.each do |decl|
+          resolve_lex_operand(decl.left, "lex_no_tie", decl.location, known_terminals, ordered_terminals, symbol_sets)
+          resolve_lex_operand(decl.right, "lex_no_tie", decl.location, known_terminals, ordered_terminals, symbol_sets)
+          no_ties << LexerSpec::LexicalNoTie.new(decl.left, decl.right, decl.location.first_line)
+        end
+        {precedences, ties, no_ties}
+      end
+
+      private def lexical_precedence_operator(
+        operator : String,
+        location : Lrama::Lexer::Location,
+      ) : NamedTuple(identity: Bool, length_mode: Symbol?)
+        case operator
+        when "<~" then {identity: true, length_mode: :longest}
+        when "<-" then {identity: true, length_mode: nil}
+        when "-~" then {identity: false, length_mode: :longest}
+        when "<<" then {identity: true, length_mode: :right}
+        when "-<" then {identity: false, length_mode: :right}
+        when "<s" then {identity: true, length_mode: :shortest}
+        when "-s" then {identity: false, length_mode: :shortest}
+        else
+          error("unknown lexical precedence operator: #{operator}", location)
+          {identity: false, length_mode: nil}
+        end
+      end
+
+      private def resolve_lex_operand(
+        name : String,
+        label : String,
+        location : Lrama::Lexer::Location,
+        known_terminals : Set(String),
+        ordered_terminals : Array(String),
+        symbol_sets : Hash(String, Array(String)),
+      ) : Array(String)
+        return ordered_terminals.dup if name == "yyall"
+        if members = symbol_sets[name]?
+          return members.dup
+        end
+        return [name] if known_terminals.includes?(name)
+        error("unknown token in #{label}: #{name}", location)
+        [] of String
+      end
+
+      private def validate_lexical_cycles(edges : Array(LexicalEdge), label : String)
+        return if edges.empty?
+        adjacency = {} of String => Array(String)
+        indegree = {} of String => Int32
+        edges.each do |edge|
+          adjacency[edge.from] ||= [] of String
+          adjacency[edge.from] << edge.to
+          indegree[edge.to] ||= 0
+          indegree[edge.to] += 1
+          indegree[edge.from] ||= 0
+        end
+        queue = [] of String
+        indegree.each do |node, degree|
+          queue << node if degree == 0
+        end
+        visited = Set(String).new
+        until queue.empty?
+          node = queue.shift
+          visited.add(node)
+          if targets = adjacency[node]?
+            targets.each do |target|
+              indegree[target] -= 1
+              queue << target if indegree[target] == 0
+            end
+          end
+        end
+        cycle_nodes = indegree.keys.reject { |candidate| visited.includes?(candidate) }
+        return if cycle_nodes.empty?
+        cycle_set = cycle_nodes.to_set
+        cycle_edges = edges.select { |candidate| cycle_set.includes?(candidate.from) && cycle_set.includes?(candidate.to) }
+        edge = cycle_edges.max_by(&.location.first_line) || edges.first
+        error(
+          "cyclic lexical precedence (#{label}) involving #{cycle_nodes.sort.join(", ")} through #{edge.operator}",
+          edge.location,
+        )
       end
 
       private def add_token_node(name : String, type : String, alias_name : String?, location : Lrama::Lexer::Location)

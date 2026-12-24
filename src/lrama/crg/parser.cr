@@ -183,13 +183,78 @@ module Lrama
             expect_punct("=")
             pattern = parse_pattern
             grammar.tokens << FragmentDecl.new(name.text, pattern, name.location)
-          elsif @current.word?("lex_prec") || @current.word?("lex_tie") || @current.word?("lex_no_tie")
-            error("PSLR lexical declarations are planned for a later phase")
+          elsif @current.word?("symbol_set")
+            consume
+            name = expect_ident
+            expect_punct("=")
+            names = parse_ident_list
+            grammar.symbol_sets << SymbolSetDecl.new(name.text, names.map(&.text), name.location)
+          elsif @current.word?("lex_prec")
+            consume
+            left = expect_ident
+            operator = parse_lexical_operator
+            right = expect_ident
+            grammar.lex_precs << LexPrecDecl.new(left.text, operator, right.text, loc)
+          elsif @current.word?("lex_tie")
+            consume
+            left, right = parse_lexical_pair("lex_tie")
+            grammar.lex_ties << LexTieDecl.new(left, right, loc)
+          elsif @current.word?("lex_no_tie")
+            consume
+            left, right = parse_lexical_pair("lex_no_tie")
+            grammar.lex_no_ties << LexNoTieDecl.new(left, right, loc)
           else
             error("unexpected token in tokens block: #{@current.text.inspect}")
           end
         end
         consume # end
+      end
+
+      private def parse_lexical_operator : String
+        first = @current
+        unless first.punct?("<") || first.punct?("-")
+          error("expected lexical precedence operator, got #{first.text.inspect}")
+        end
+        consume
+        second = @current
+        if first.text == "<"
+          if second.punct?("~")
+            consume
+            "<~"
+          elsif second.punct?("-")
+            consume
+            "<-"
+          elsif second.punct?("<")
+            consume
+            "<<"
+          elsif second.word?("s")
+            consume
+            "<s"
+          else
+            error("unknown lexical precedence operator `<#{second.text}`")
+          end
+        else
+          if second.punct?("~")
+            consume
+            "-~"
+          elsif second.punct?("<")
+            consume
+            "-<"
+          elsif second.word?("s")
+            consume
+            "-s"
+          else
+            error("unknown lexical precedence operator `-#{second.text}`")
+          end
+        end
+      end
+
+      private def parse_lexical_pair(label : String) : Tuple(String, String)
+        left = expect_ident
+        error("expected comma in #{label}") unless @current.punct?(",")
+        consume
+        right = expect_ident
+        {left.text, right.text}
       end
 
       private def parse_rule_states : Array(String)

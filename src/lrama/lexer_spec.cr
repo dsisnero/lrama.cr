@@ -14,31 +14,35 @@ module Lrama
       Slice
     end
 
-    struct Rule
-      getter kind : Symbol
+    class TokenPattern
       getter name : String?
+      getter kind : Symbol # :token, :skip, or :layout
       getter pattern_source : String
       getter pattern : RegexAst
+      getter literal : String?
+      getter value_type : String?
       getter value_kind : ValueKind
-      getter? keyword
-      getter states : Array(String)
-      getter line : Int32
-      getter? literal : Bool
+      getter? keyword : Bool
       getter converter_param : String?
       getter converter_code : String?
+      getter states : Array(String)
+      getter priority : Int32
+      getter line : Int32
 
       def initialize(
-        @kind : Symbol,
         @name : String?,
+        @kind : Symbol,
         @pattern_source : String,
         @pattern : RegexAst,
         @value_kind : ValueKind,
         @keyword : Bool,
         @states : Array(String),
         @line : Int32,
-        @literal : Bool = false,
+        @literal : String? = nil,
+        @value_type : String? = nil,
         @converter_param : String? = nil,
         @converter_code : String? = nil,
+        @priority : Int32 = 0,
       )
       end
 
@@ -48,6 +52,172 @@ module Lrama
 
       def skip?
         kind == :skip
+      end
+
+      def layout?
+        kind == :layout
+      end
+
+      def skipped?
+        skip? || layout?
+      end
+
+      def literal?
+        !@literal.nil?
+      end
+
+      def converter?
+        !@converter_code.nil?
+      end
+    end
+
+    struct Rule
+      getter token_pattern : TokenPattern
+
+      def initialize(@token_pattern : TokenPattern)
+      end
+
+      def initialize(
+        kind : Symbol,
+        name : String?,
+        pattern_source : String,
+        pattern : RegexAst,
+        value_kind : ValueKind,
+        keyword : Bool,
+        states : Array(String),
+        line : Int32,
+        literal : Bool = false,
+        converter_param : String? = nil,
+        converter_code : String? = nil,
+      )
+        literal_text = literal ? Rule.literal_text(pattern_source) : nil
+        @token_pattern = TokenPattern.new(
+          name, kind, pattern_source, pattern, value_kind, keyword, states, line,
+          literal: literal_text,
+          converter_param: converter_param,
+          converter_code: converter_code,
+        )
+      end
+
+      def self.literal_text(source : String) : String
+        return source unless source.size >= 2 && source.starts_with?('"') && source.ends_with?('"')
+        source[1...-1]
+          .gsub(/\\n/, "\n")
+          .gsub(/\\t/, "\t")
+          .gsub(/\\r/, "\r")
+          .gsub(/\\f/, "\f")
+          .gsub(/\\v/, "\v")
+          .gsub(/\\\\/, "\\")
+          .gsub(/\\"/, "\"")
+      end
+
+      def kind
+        token_pattern.kind
+      end
+
+      def name
+        token_pattern.name
+      end
+
+      def pattern_source
+        token_pattern.pattern_source
+      end
+
+      def pattern
+        token_pattern.pattern
+      end
+
+      def literal
+        token_pattern.literal
+      end
+
+      def literal?
+        token_pattern.literal?
+      end
+
+      def value_type
+        token_pattern.value_type
+      end
+
+      def value_kind
+        token_pattern.value_kind
+      end
+
+      def keyword?
+        token_pattern.keyword?
+      end
+
+      def converter_param
+        token_pattern.converter_param
+      end
+
+      def converter_code
+        token_pattern.converter_code
+      end
+
+      def states
+        token_pattern.states
+      end
+
+      def priority
+        token_pattern.priority
+      end
+
+      def line
+        token_pattern.line
+      end
+
+      def token?
+        token_pattern.token?
+      end
+
+      def skip?
+        token_pattern.skipped?
+      end
+
+      def layout?
+        token_pattern.layout?
+      end
+
+      def converter?
+        token_pattern.converter?
+      end
+    end
+
+    struct LexicalPrecedence
+      getter left : String
+      getter right : String
+      getter operator : String
+      getter? identity : Bool
+      getter length_mode : Symbol? # :longest, :shortest, or :right
+      getter line : Int32
+
+      def initialize(
+        @left : String,
+        @right : String,
+        @operator : String,
+        @identity : Bool,
+        @length_mode : Symbol?,
+        @line : Int32,
+      )
+      end
+    end
+
+    struct LexicalTie
+      getter left : String
+      getter right : String
+      getter line : Int32
+
+      def initialize(@left : String, @right : String, @line : Int32)
+      end
+    end
+
+    struct LexicalNoTie
+      getter left : String
+      getter right : String
+      getter line : Int32
+
+      def initialize(@left : String, @right : String, @line : Int32)
       end
     end
 
@@ -142,16 +312,27 @@ module Lrama
     end
 
     getter rules : Array(Rule)
+    getter token_patterns : Array(TokenPattern)
     getter keywords : Array(String)
     getter? keywords_case_insensitive
     getter states : Array(String)
+    getter lexical_precedences : Array(LexicalPrecedence)
+    getter lexical_ties : Array(LexicalTie)
+    getter lexical_no_ties : Array(LexicalNoTie)
+    getter symbol_sets : Hash(String, Array(String))
 
     def initialize(
       @rules : Array(Rule),
       @keywords : Array(String),
       @keywords_case_insensitive : Bool,
       @states : Array(String),
+      token_patterns : Array(TokenPattern)? = nil,
+      @lexical_precedences : Array(LexicalPrecedence) = [] of LexicalPrecedence,
+      @lexical_ties : Array(LexicalTie) = [] of LexicalTie,
+      @lexical_no_ties : Array(LexicalNoTie) = [] of LexicalNoTie,
+      @symbol_sets : Hash(String, Array(String)) = {} of String => Array(String),
     )
+      @token_patterns = token_patterns || @rules.map(&.token_pattern)
     end
 
     class Parser
