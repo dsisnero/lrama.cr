@@ -52,10 +52,10 @@ module Lrama
       states_count_before_split = @states.size
       report_duration(:split_states) { split_states }
       finalize_pslr_lexical_inadequacies if pslr
-      if @states.size != states_count_before_split
+      if pslr || @states.size != states_count_before_split
         @nterm_transitions = nil
         report_duration(:clear_look_ahead_sets) { clear_look_ahead_sets }
-        report_duration(:compute_look_ahead_sets) { compute_look_ahead_sets }
+        report_duration(:compute_look_ahead_sets) { compute_look_ahead_sets(all_states: pslr) }
       end
       lr_type = pslr ? :pslr : :ielr
       report_duration(:compute_conflicts) { compute_conflicts(lr_type) }
@@ -295,13 +295,13 @@ module Lrama
       @nterm_transitions ||= @states.flat_map(&.nterm_transitions)
     end
 
-    private def compute_look_ahead_sets
+    private def compute_look_ahead_sets(all_states : Bool = false)
       compute_direct_read_sets
       compute_reads_relation
       compute_read_sets
       compute_includes_and_lookback_relations
       compute_follow_sets
-      compute_la
+      compute_la(all_states)
     end
 
     private def compute_direct_read_sets
@@ -362,12 +362,12 @@ module Lrama
       @follow_sets = Digraph(State::Action::Goto, Bitmap::Bitmap).new(nterm_transitions, @includes_relation, base).compute
     end
 
-    private def compute_la
+    private def compute_la(all_states : Bool = false)
       rules_by_id = rules.to_h { |rule| {rule.id, rule} }
       @states.each do |state|
         lookbacks = @lookback_relation[state.id]?
         next unless lookbacks
-        needs_look_ahead = !(state.reduces.size == 1 && state.term_transitions.empty?)
+        needs_look_ahead = all_states || !(state.reduces.size == 1 && state.term_transitions.empty?)
         lookbacks.each do |rule_id, gotos|
           look_ahead = Bitmap::Bitmap.new
           gotos.each do |goto|
@@ -634,29 +634,45 @@ module Lrama
         end
       end
 
-      resolved = [] of Tuple(LexicalConflict, Grammar::Symbol, Grammar::Symbol)
+      resolved = [] of Tuple(LexicalConflict, Grammar::Symbol, Grammar::Symbol, Int32, Int32)
+      groups = {} of Tuple(String, String) => {Int32, Int32, Array(LexicalConflict)}
       conflicts.each do |conflict|
         left = symbols[conflict.left]?
         right = symbols[conflict.right]?
         next unless left && right
-        resolved << {conflict, left, right}
+        left_number = left.number
+        right_number = right.number
+        next unless left_number && right_number
+        if conflict.left <= conflict.right
+          left_name, right_name, left_value, right_value = conflict.left, conflict.right, left_number, right_number
+        else
+          left_name, right_name, left_value, right_value = conflict.right, conflict.left, right_number, left_number
+        end
+        key = {left_name, right_name}
+        entry = groups[key] ||= {left_value, right_value, [] of LexicalConflict}
+        entry[2] << conflict
+        resolved << {conflict, left, right, left_number, right_number}
       end
       return if resolved.empty?
+
+      bindings = groups.map do |key, entry|
+        LexicalConflictBinding.new(key[0], key[1], entry[0], entry[1], entry[2])
+      end
+      @states.each(&.lexical_conflict_bindings=(bindings))
 
       @states.each do |state|
         actions = lexical_acceptance_actions(state)
         next if actions.empty?
         annotated = Set(Int32).new
-        resolved.each do |conflict, left, right|
-          left_number = left.number
-          right_number = right.number
-          next unless left_number && right_number
+        resolved.each do |conflict, left, right, left_number, right_number|
           left_actions = actions[left_number]?
           right_actions = actions[right_number]?
-          next unless left_actions && right_actions
-          @pslr_lexical_inadequacies << PslrLexicalInadequacy.new(state.id, conflict)
+          next unless left_actions || right_actions
+          if left_actions && right_actions
+            @pslr_lexical_inadequacies << PslrLexicalInadequacy.new(state.id, conflict)
+          end
           [{left, left_number, left_actions}, {right, right_number, right_actions}].each do |sym, number, token_actions|
-            next if token_actions.all?(State::Action::Shift)
+            next unless token_actions
             next unless annotated.add?(number)
             state.annotate_lexical_acceptance(sym, token_actions)
           end

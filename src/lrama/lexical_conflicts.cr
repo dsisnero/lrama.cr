@@ -30,6 +30,23 @@ module Lrama
     end
   end
 
+  class LexicalConflictBinding
+    getter left_name : String
+    getter right_name : String
+    getter left_number : Int32
+    getter right_number : Int32
+    getter conflicts : Array(LexicalConflict)
+
+    def initialize(
+      @left_name : String,
+      @right_name : String,
+      @left_number : Int32,
+      @right_number : Int32,
+      @conflicts : Array(LexicalConflict),
+    )
+    end
+  end
+
   class PslrLexicalInadequacy
     getter state_id : Int32
     getter conflict : LexicalConflict
