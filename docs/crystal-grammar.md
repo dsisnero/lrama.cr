@@ -228,8 +228,9 @@ Design consequences:
   currently evaluates conflict-pair accepted match sets per annotated origin
   with Definition 3.4.1 empty-side compatibility and Theorem 3.4.2
   merge-stability, propagated through all-state lookahead paths; exhaustive
-  scanner-FSA prefix groups, fallback-row/one-character-token behavior and LAC
-  (§3.5) remain pending.
+  scanner-FSA prefix groups, explicit `lex_prec`/tie runtime resolution tables
+  and LAC (§3.5.2) remain pending; PSLR profile fallback to full-universe
+  longest match and one-byte `YYUNDEF` (§3.5.1) is implemented.
 
 ### 1.7 Logos as lexer inspiration
 
@@ -559,7 +560,11 @@ end
   when the current state has a non-empty profile; `Runtime::Lexer#next_token_for`
   defaults to `next_token`, and generated default lexers fall back to plain
   `next_token` (with index/location rollback) when a profile scan matches no
-  token. Custom lexers and Logos therefore keep their plain lexing behavior.
+  token. PSLR (`lr :pslr`) profile fallback scans the full token universe by
+  longest match/rule order after a profile miss, then consumes one byte and
+  returns `YYUNDEF` when no token matches (paper §3.5.1); explicit `lex_prec`
+  and tie conflict-resolution tables at runtime are still pending. Custom
+  lexers and Logos therefore keep their plain lexing behavior.
 - `--report=pslr` is an explicit opt-in report (excluded from `--report=all` to
   preserve existing snapshot output) that prints `PSLR Lexical Inadequacies`
   entries with state, conflict kind/tokens, witness, resolution and split state
@@ -1038,9 +1043,11 @@ substitution. `.crg` should avoid that path:
   lookups, profile-aware parser lookahead, `lr :pslr` lexical-inadequacy
   splitting with `PslrLexicalInadequacy` witness/split records, PSLR
   accepted-token profiles with reduce/tie/layout/error handling,
-  `--report=pslr`/validation diagnostics, all-state late lookahead propagation,
-  and Definition 3.4.1 conflict-pair path compatibility; scanner profiles,
-  fallback rows and PSLR runtime semantics are next).
+  `--report=pslr`/validation diagnostics with profile tokens, all-state late
+  lookahead propagation, Definition 3.4.1 conflict-pair path compatibility, and
+  PSLR profile-aware full-universe longest-match plus one-byte `YYUNDEF`
+  fallback; scanner conflict resolution tables, LAC and runtime precedence are
+  next).
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
 
 **Acceptance**
