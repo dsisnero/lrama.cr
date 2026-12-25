@@ -224,10 +224,12 @@ Design consequences:
 - Align `.crg` lexical declarations with upstream PSLR directive semantics when
   the vendor implementation is ported.
 - Ground compatibility and fallback decisions in the dissertation definitions
-  (local copies in [papers/README.md](papers/README.md)): current same-state
-  lexical annotations approximate Definition 3.4.1's `∀ξ` match-set
-  compatibility and still need full path propagation; fallback/character-token
-  behavior and LAC (§3.5) remain pending.
+  (local copies in [papers/README.md](papers/README.md)): PSLR compatibility
+  currently evaluates conflict-pair accepted match sets per annotated origin
+  with Definition 3.4.1 empty-side compatibility and Theorem 3.4.2
+  merge-stability, propagated through all-state lookahead paths; exhaustive
+  scanner-FSA prefix groups, fallback-row/one-character-token behavior and LAC
+  (§3.5) remain pending.
 
 ### 1.7 Logos as lexer inspiration
 
@@ -1035,9 +1037,10 @@ substitution. `.crg` should avoid that path:
   `next_token(profile)`, accept-rule tables, generated `state_token_profile`
   lookups, profile-aware parser lookahead, `lr :pslr` lexical-inadequacy
   splitting with `PslrLexicalInadequacy` witness/split records, PSLR
-  accepted-token profiles with reduce/tie/layout/error handling, and
-  `--report=pslr`/validation diagnostics; full pseudo-scanner path compatibility
-  and PSLR runtime semantics are next).
+  accepted-token profiles with reduce/tie/layout/error handling,
+  `--report=pslr`/validation diagnostics, all-state late lookahead propagation,
+  and Definition 3.4.1 conflict-pair path compatibility; scanner profiles,
+  fallback rows and PSLR runtime semantics are next).
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
 
 **Acceptance**
