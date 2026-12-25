@@ -18,11 +18,12 @@ lowered and validated, `Lrama::LexicalConflictAnalyzer` reports pairwise
 identity/length conflicts with witnesses and precedence/tie resolution, default
 generated lexers support profile-aware `next_token(profile)` scanning with
 `Lrama::Runtime::TokenProfile`, generated parsers expose per-state
-shift-action profiles via `state_token_profile(state)`, and parser lookahead
-uses those profiles through `next_token_for` with plain `next_token` fallback.
+shift-action profiles via `state_token_profile(state)`, parser lookahead uses
+those profiles through `next_token_for` with plain `next_token` fallback, and
+`lr :pslr` splits lexical-inadequacy states with witness/split-state records.
 Remaining work and the ordered next steps are tracked in
-[docs/crystal-generator.md](crystal-generator.md) (PSLR lexical inadequacy
-state splitting, PSLR reports/runtime completeness, richer error-token repair
+[docs/crystal-generator.md](crystal-generator.md) (reduce-lookahead profile
+expansion, PSLR reports/runtime completeness, richer error-token repair
 declarations, scanner hardening, helper hiding, and benchmarks).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
@@ -411,8 +412,10 @@ end
   compatibility; a later setting can override it.
 - `start symbol`: equivalent to `%start`.
 - `locations`: enables location tracking and `@span`/`@name` refs.
-- `lr :lalr | :ielr | :pslr`: analysis algorithm; only `:lalr` and `:ielr` until
-  PSLR is ported.
+- `lr :lalr | :ielr | :pslr`: analysis algorithm. `:pslr` currently adds
+  lexical-inadequacy acceptance annotations over IELR splitting for
+  lookahead-dependent conflicts; expandable scanner profiles, reports and LAC
+  remain later work.
 - `expect N`: equivalent to `%expect N`.
 
 ### 4.2 Tokens block
@@ -996,8 +999,10 @@ substitution. `.crg` should avoid that path:
 - `lex_prec`, `lex_tie`, `lex_no_tie`, layout/layout-token handling.
 - State-aware scanner API and generated profile tables (implemented as manual
   `next_token(profile)`, accept-rule tables, generated shift-action
-  `state_token_profile(state)` lookups, and profile-aware parser lookahead;
-  PSLR lexical-inadequacy state splitting and expanded profiles are next).
+  `state_token_profile(state)` lookups, profile-aware parser lookahead, and
+  `lr :pslr` lexical-inadequacy splitting with `PslrLexicalInadequacy`
+  witness/split records; reduce-lookahead profile expansion and PSLR reports are
+  next).
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
 
 **Acceptance**
