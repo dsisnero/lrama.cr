@@ -19,12 +19,13 @@ identity/length conflicts with witnesses and precedence/tie resolution, default
 generated lexers support profile-aware `next_token(profile)` scanning with
 `Lrama::Runtime::TokenProfile`, generated parsers expose per-state
 profiles via `state_token_profile(state)`, parser lookahead uses those profiles
-through `next_token_for` with plain `next_token` fallback, and `lr :pslr` splits
+through `next_token_for` with plain `next_token` fallback, `lr :pslr` splits
 lexical-inadequacy states with witness/split-state records and accepted-token
-profiles. Remaining work and the ordered next steps are tracked in
-[docs/crystal-generator.md](crystal-generator.md) (PSLR inadequacy reports and
-diagnostics, PSLR runtime completeness, richer error-token repair declarations,
-scanner hardening, helper hiding, and benchmarks).
+profiles, and `--report=pslr` plus validation expose unresolved inherent
+conflicts. Remaining work and the ordered next steps are tracked in
+[docs/crystal-generator.md](crystal-generator.md) (full pseudo-scanner path
+compatibility, PSLR runtime semantics/fixtures, richer error-token repair
+declarations, scanner hardening, helper hiding, and benchmarks).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly
@@ -534,6 +535,13 @@ end
   defaults to `next_token`, and generated default lexers fall back to plain
   `next_token` (with index/location rollback) when a profile scan matches no
   token. Custom lexers and Logos therefore keep their plain lexing behavior.
+- `--report=pslr` is an explicit opt-in report (excluded from `--report=all` to
+  preserve existing snapshot output) that prints `PSLR Lexical Inadequacies`
+  entries with state, conflict kind/tokens, witness, resolution and split state
+  ids from `States#pslr_lexical_inadequacies`. `States#validate!` logs
+  `unresolved PSLR lexical conflict: ...` for inherent conflicts that state
+  splitting cannot separate and raises `States::ConflictError`; split-resolved
+  conflicts validate cleanly.
 
 ### 4.3 Precedence block
 
@@ -1003,9 +1011,10 @@ substitution. `.crg` should avoid that path:
 - State-aware scanner API and generated profile tables (implemented as manual
   `next_token(profile)`, accept-rule tables, generated `state_token_profile`
   lookups, profile-aware parser lookahead, `lr :pslr` lexical-inadequacy
-  splitting with `PslrLexicalInadequacy` witness/split records, and PSLR
-  accepted-token profiles with reduce/tie/layout/error handling; PSLR reports
-  and runtime completeness are next).
+  splitting with `PslrLexicalInadequacy` witness/split records, PSLR
+  accepted-token profiles with reduce/tie/layout/error handling, and
+  `--report=pslr`/validation diagnostics; full pseudo-scanner path compatibility
+  and PSLR runtime semantics are next).
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
 
 **Acceptance**
