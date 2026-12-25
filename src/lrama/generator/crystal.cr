@@ -20,6 +20,7 @@ module Lrama
         getter error_symbol : Int32
         getter eof_symbol : Int32
         getter yyntokens : Int32
+        getter state_token_profiles : Array(Array(Int32))
 
         def initialize(
           @yypact : Array(Int32),
@@ -37,6 +38,7 @@ module Lrama
           @error_symbol : Int32,
           @eof_symbol : Int32,
           @yyntokens : Int32,
+          @state_token_profiles : Array(Array(Int32)) = [] of Array(Int32),
         )
         end
       end

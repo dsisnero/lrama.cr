@@ -39,6 +39,7 @@ class <%= @class_name %> < <%= runtime_parser_type %>
   YYPACT_NINF = <%= @tables.yypact_ninf %>
   YYTABLE_NINF = <%= @tables.yytable_ninf %>
   YYFINAL = <%= @tables.yyfinal %>
+  STATE_TOKEN_PROFILES = <%= format_array_of_arrays(@tables.state_token_profiles) %>
   ERROR_RECOVERY = <%= @error_recovery ? "true" : "false" %>
   HAS_LOCATIONS = <%= @grammar.locations ? "true" : "false" %>
 
@@ -92,6 +93,13 @@ class <%= @class_name %> < <%= runtime_parser_type %>
 
   def yyfinal : Int32
     YYFINAL
+  end
+
+  def state_token_profile(state : Int32) : Lrama::Runtime::TokenProfile
+    if state < 0 || state >= STATE_TOKEN_PROFILES.size
+      raise "Unknown parser state: #{state}"
+    end
+    Lrama::Runtime::TokenProfile.new(STATE_TOKEN_PROFILES[state])
   end
 
   def error_symbol : Int32

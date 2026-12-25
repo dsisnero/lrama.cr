@@ -12,6 +12,7 @@ module Lrama
     getter yylast : Int32
     getter yypact_ninf : Int32
     getter yytable_ninf : Int32
+    getter state_token_profiles : Array(Array(Int32))
 
     def initialize(@states : States, @grammar : Grammar)
       @yydefact = [] of Int32
@@ -26,6 +27,7 @@ module Lrama
       @actions = [] of ActionVector
       @sorted_actions = [] of ActionVector
       compute_tables
+      @state_token_profiles = compute_state_token_profiles
     end
 
     def yyr1 : Array(Int32)
@@ -80,8 +82,26 @@ module Lrama
         yyfinal: yyfinal,
         error_symbol: error_symbol,
         eof_symbol: eof_symbol,
-        yyntokens: yyntokens
+        yyntokens: yyntokens,
+        state_token_profiles: @state_token_profiles
       )
+    end
+
+    private def compute_state_token_profiles : Array(Array(Int32))
+      profiles = Array.new(@states.states.size) { [] of Int32 }
+      @states.states.each do |state|
+        next if state.id < 0 || state.id >= profiles.size
+        symbols = [] of Int32
+        state.selected_term_transitions.each do |shift|
+          if number = shift.next_sym.number
+            symbols << number
+          end
+        end
+        symbols.uniq!
+        symbols.sort!
+        profiles[state.id] = symbols
+      end
+      profiles
     end
 
     private struct ActionVector

@@ -274,4 +274,73 @@ crystal build -Duse_logos_generated_lexer "$scratch/profile_parser.cr" -o "$scra
 crystal build -Duse_logos_generated_lexer "$scratch/profile_logos_driver.cr" -o "$scratch/profile_driver_logos"
 "$scratch/profile_driver_logos" > "$scratch/profile_logos.out"
 diff -u "$scratch/profile_logos.expected" "$scratch/profile_logos.out"
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend)."
+
+cat > "$scratch/state_profile.crg" <<'CRG'
+grammar StateProfileCrg
+  start start
+  require "../../src/lrama/runtime"
+  tokens do
+    skip /[ \t]+/
+    token ANGLE : String = ">"
+    token RSHIFT : String = ">>"
+  end
+  rule start : String
+    | a: ANGLE, r: RSHIFT => a + r
+    | r: RSHIFT => r
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/state_profile.crg" -o "$scratch/state_profile_parser.cr"
+cat > "$scratch/state_profile_driver.cr" <<'CR'
+require "./state_profile_parser"
+parser = StateProfileParser.new
+angle = StateProfileParser::YYSYMBOL_ANGLE
+shift = StateProfileParser::YYSYMBOL_RSHIFT
+start_profile = parser.state_token_profile(0)
+puts "start=#{start_profile.includes?(angle)}:#{start_profile.includes?(shift)}"
+profiles = (0...parser.yypact.size).map { |state| parser.state_token_profile(state) }
+puts "after_angle=#{profiles.any? { |profile| profile.symbols == [shift] }}"
+lexer = StateProfileParserLexer.new(">>")
+profile_token = lexer.next_token(start_profile)
+puts "profile_token=#{profile_token.sym == shift}:#{profile_token.value.inspect}"
+parser = StateProfileParser.new
+lexer = StateProfileParserLexer.new(">>")
+status = parser.parse(lexer)
+puts "parse=#{status}:#{parser.result.inspect}"
+begin
+  parser.state_token_profile(-1)
+  puts "invalid=unexpected"
+rescue ex
+  puts "invalid=#{ex.message}"
+end
+CR
+cat > "$scratch/state_profile.expected" <<'EXPECTED'
+start=true:true
+after_angle=true
+profile_token=true:">>"
+parse=0:">>"
+invalid=Unknown parser state: -1
+EXPECTED
+crystal build "$scratch/state_profile_parser.cr" -o "$scratch/state_profile_default"
+crystal build "$scratch/state_profile_driver.cr" -o "$scratch/state_profile_driver_default"
+"$scratch/state_profile_driver_default" > "$scratch/state_profile.out"
+diff -u "$scratch/state_profile.expected" "$scratch/state_profile.out"
+
+cat > "$scratch/state_profile_logos_driver.cr" <<'CR'
+require "./state_profile_parser"
+parser = StateProfileParser.new
+lexer = StateProfileParserLexer.new(">>")
+status = parser.parse(lexer)
+profile = parser.state_token_profile(0)
+puts "parse=#{status}:#{parser.result.inspect}"
+puts "start=#{profile.includes?(StateProfileParser::YYSYMBOL_ANGLE)}:#{profile.includes?(StateProfileParser::YYSYMBOL_RSHIFT)}"
+CR
+cat > "$scratch/state_profile_logos.expected" <<'EXPECTED'
+parse=0:">>"
+start=true:true
+EXPECTED
+crystal build -Duse_logos_generated_lexer "$scratch/state_profile_parser.cr" -o "$scratch/state_profile_logos"
+crystal build -Duse_logos_generated_lexer "$scratch/state_profile_logos_driver.cr" -o "$scratch/state_profile_driver_logos"
+"$scratch/state_profile_driver_logos" > "$scratch/state_profile_logos.out"
+diff -u "$scratch/state_profile_logos.expected" "$scratch/state_profile_logos.out"
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles)."
