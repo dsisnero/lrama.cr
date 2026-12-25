@@ -690,6 +690,18 @@ module Lrama
         end
       end
 
+      private def lac_enabled? : Bool
+        return true if @grammar.pslr_defined?
+        value = @grammar.define["parse.lac"]?
+        return false unless value
+        case value.strip.downcase
+        when "full", "1", "true", "yes", "on"
+          true
+        else
+          false
+        end
+      end
+
       private def state_const_name(name : String)
         sanitized = name.gsub(/[^A-Za-z0-9]/, "_")
         sanitized.upcase

@@ -503,6 +503,65 @@ crystal build "$scratch/pslr_fallback_driver.cr" -o "$scratch/pslr_fallback_driv
 "$scratch/pslr_fallback_driver_default" > "$scratch/pslr_fallback.out"
 diff -u "$scratch/pslr_fallback.expected" "$scratch/pslr_fallback.out"
 
+cat > "$scratch/pslr_lac.crg" <<'CRG'
+grammar PslrLac
+  start start
+  lr :pslr
+  require "../../src/lrama/runtime"
+  tokens do
+    token A : String = "a"
+    token B : String = "b"
+    token C : String = "c"
+    token D : String = "d"
+    token E : String = "e"
+    token X : String = "x"
+    token F : String = "f"
+  end
+  params do
+    parse counter : Array(Int32)
+  end
+  rule start : String
+    | A, n: n, D => n
+    | B, n: n, E => n
+    | A, m: m, F => m
+    | B, m: m, F => m
+  end
+  rule n : String
+    | C => <<<
+        counter << 1
+        "c"
+      >>>
+  end
+  rule m : String
+    | C, X => "x"
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/pslr_lac.crg" -o "$scratch/pslr_lac_parser.cr"
+cat > "$scratch/pslr_lac_driver.cr" <<'CR'
+require "./pslr_lac_parser"
+invalid_counter = [] of Int32
+invalid = PslrLacParser.new(invalid_counter)
+status = invalid.parse(PslrLacParserLexer.new("ace"))
+puts "invalid=#{status}:#{invalid_counter.size}:#{invalid.diagnostics.map(&.message).join("|")}"
+valid_counter = [] of Int32
+valid = PslrLacParser.new(valid_counter)
+status = valid.parse(PslrLacParserLexer.new("acd"))
+puts "valid=#{status}:#{valid_counter.size}:#{valid.result.inspect}"
+CR
+cat > "$scratch/pslr_lac.expected" <<'EXPECTED'
+invalid=1:0:syntax error, expected one of: D, X
+valid=0:1:"c"
+EXPECTED
+for backend in default logos; do
+  flags=()
+  if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/pslr_lac_parser.cr" -o "$scratch/pslr_lac_parser_$backend"
+  crystal build "$scratch/pslr_lac_driver.cr" -o "$scratch/pslr_lac_driver_$backend"
+  "$scratch/pslr_lac_driver_$backend" > "$scratch/pslr_lac_$backend.out"
+  diff -u "$scratch/pslr_lac.expected" "$scratch/pslr_lac_$backend.out"
+done
+
 cat > "$scratch/precedence.crg" <<'CRG'
 grammar PrecedenceCrg
   start start
@@ -555,4 +614,4 @@ crystal build "$scratch/precedence_parser.cr" -o "$scratch/precedence_parser_def
 crystal build "$scratch/precedence_driver.cr" -o "$scratch/precedence_driver_default"
 "$scratch/precedence_driver_default" > "$scratch/precedence.out"
 diff -u "$scratch/precedence.expected" "$scratch/precedence.out"
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr)."
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC)."

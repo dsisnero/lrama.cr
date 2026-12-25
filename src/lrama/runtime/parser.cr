@@ -45,6 +45,11 @@ module Lrama
         nil
       end
 
+      # PSLR enables LAC by default; LALR/IELR subclasses must opt in.
+      protected def lookahead_correction? : Bool
+        false
+      end
+
       # Get current lookahead token (for semantic predicates)
       # Returns nil if no lookahead available
       protected def lookahead_token : T?
@@ -115,6 +120,7 @@ module Lrama
       @lookahead_buffer : Array(T)
       @lookahead_pos : Int32
       @current_lexer : L?
+      @lac_stack = [] of Int32
 
       protected property reduction_location : Location?
       protected property initial_location : Location? = Location.new(1, 1, 1, 1)
@@ -228,11 +234,15 @@ module Lrama
                 end
               end
             end
-            lookahead ||= consume_lookahead
+            fetched_lookahead = false
             unless lookahead
-              # Fetch token if buffer is empty
-              lookahead = peek_token(1)
-              @lookahead_pos += 1 if lookahead
+              lookahead = consume_lookahead
+              unless lookahead
+                # Fetch token if buffer is empty
+                lookahead = peek_token(1)
+                @lookahead_pos += 1 if lookahead
+              end
+              fetched_lookahead = !lookahead.nil?
             end
 
             unless lookahead
@@ -244,6 +254,13 @@ module Lrama
             if token_sym == error_symbol
               parser_action = :syntax_error
               next
+            end
+
+            if fetched_lookahead && lookahead_correction? && @error_status == 0
+              unless lac_accepts?(@state_stack, token_sym)
+                parser_action = :syntax_error
+                next
+              end
             end
 
             idx = offset + token_sym
@@ -330,17 +347,7 @@ module Lrama
             @location_stack.pop(rhs_length) if has_locations?
             runtime_after_reduce(rhs_length)
 
-            offset = yypgoto[lhs_nterm]
-            if offset == yypact_ninf
-              state = yydefgoto[lhs_nterm]
-            else
-              idx = offset + state
-              if idx < 0 || idx > yylast || yycheck[idx] != state
-                state = yydefgoto[lhs_nterm]
-              else
-                state = yytable[idx]
-              end
-            end
+            state = goto_state(state, lhs_nterm)
 
             @value_stack << value
             @location_stack << location if has_locations?
@@ -379,6 +386,62 @@ module Lrama
         return if index < 0 || index > yylast || yycheck[index] != token
 
         yytable[index]
+      end
+
+      private def goto_state(state : Int32, lhs_nterm : Int32) : Int32
+        offset = yypgoto[lhs_nterm]
+        return yydefgoto[lhs_nterm] if offset == yypact_ninf
+
+        index = offset + state
+        if index < 0 || index > yylast || yycheck[index] != state
+          yydefgoto[lhs_nterm]
+        else
+          yytable[index]
+        end
+      end
+
+      # -1 means shift/accept, 0 means syntax error, positive values are rules.
+      private def lac_action_rule(state : Int32, token : Int32) : Int32
+        offset = yypact[state]
+        return yydefact[state] if offset == yypact_ninf
+
+        index = offset + token
+        if index >= 0 && index <= yylast && yycheck[index] == token
+          action = yytable[index]
+          return 0 if action == yytable_ninf
+          return -1 if action > 0
+          return -action if action < 0
+        end
+        yydefact[state]
+      end
+
+      # Purely syntactic exploratory parse for LAC (paper section 3.5.2). The
+      # permanent state stack is copied into a reusable buffer; no semantic
+      # actions, hooks, or lexer calls are performed.
+      private def lac_accepts?(stack : Array(Int32), token : Int32) : Bool
+        return false if stack.empty?
+
+        scratch = @lac_stack
+        scratch.clear
+        scratch.concat(stack)
+
+        loop do
+          rule = lac_action_rule(scratch.last, token)
+          return true if rule < 0
+          return false if rule == 0
+
+          rhs_length = yyr2[rule]
+          return false if rhs_length > scratch.size
+          scratch.pop(rhs_length) if rhs_length > 0
+          previous = scratch.last?
+          return false unless previous
+
+          lhs_nterm = yyr1[rule] - yyntokens
+          return false if lhs_nterm < 0 || lhs_nterm >= yydefgoto.size
+          next_state = goto_state(previous, lhs_nterm)
+          return false if next_state <= 0
+          scratch << next_state
+        end
       end
 
       private def recover_from_error(_token : T)
@@ -495,6 +558,10 @@ module Lrama
 
       # Compute expected tokens for current state
       private def expected_tokens(state : Int32) : Array(String)
+        if lookahead_correction?
+          return expected_tokens_with_lac
+        end
+
         tokens = [] of String
 
         offset = yypact[state]
@@ -513,6 +580,16 @@ module Lrama
           token += 1
         end
 
+        tokens
+      end
+
+      private def expected_tokens_with_lac : Array(String)
+        tokens = [] of String
+        yyntokens.times do |token|
+          next if token == error_symbol
+          next unless lac_accepts?(@state_stack, token)
+          tokens << token_name(token)
+        end
         tokens
       end
 
@@ -583,20 +660,7 @@ module Lrama
 
         lhs_symbol = yyr1[rule]
         lhs_nterm = lhs_symbol - yyntokens
-
-        offset = yypgoto[lhs_nterm]
-        next_state =
-          if offset == yypact_ninf
-            yydefgoto[lhs_nterm]
-          else
-            idx = offset + prev_state
-            if idx < 0 || idx > yylast || yycheck[idx] != prev_state
-              yydefgoto[lhs_nterm]
-            else
-              yytable[idx]
-            end
-          end
-
+        next_state = goto_state(prev_state, lhs_nterm)
         state_stack << next_state
         next_state
       end
