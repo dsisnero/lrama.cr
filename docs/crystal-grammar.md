@@ -228,9 +228,11 @@ Design consequences:
   currently evaluates conflict-pair accepted match sets per annotated origin
   with Definition 3.4.1 empty-side compatibility and Theorem 3.4.2
   merge-stability, propagated through all-state lookahead paths; exhaustive
-  scanner-FSA prefix groups and LAC (§3.5.2) remain pending; PSLR profile
+  scanner-FSA prefix groups remain pending; PSLR profile
   fallback to full-universe lexically-resolved scanning and one-byte `YYUNDEF`
-  (§3.5.1) plus runtime `lex_prec`/tie candidate diagnostics are implemented.
+  (§3.5.1), runtime `lex_prec`/tie candidate diagnostics, and parser-side LAC
+  (§3.5.2, enabled for `lr :pslr` and opt-in via `%define parse.lac full`) are
+  implemented.
 
 ### 1.7 Logos as lexer inspiration
 
@@ -439,10 +441,11 @@ end
   compatibility; a later setting can override it.
 - `start symbol`: equivalent to `%start`.
 - `locations`: enables location tracking and `@span`/`@name` refs.
-- `lr :lalr | :ielr | :pslr`: analysis algorithm. `:pslr` currently adds
+- `lr :lalr | :ielr | :pslr`: analysis algorithm. `:pslr` adds
   lexical-inadequacy acceptance annotations over IELR splitting for
-  lookahead-dependent conflicts; expandable scanner profiles, reports and LAC
-  remain later work.
+  lookahead-dependent conflicts, expanded scanner profiles, reports, and
+  default-on parser LAC (§3.5.2); scanner-FSA rows/metrics and upstream
+  fixtures remain later work.
 - `expect N`: equivalent to `%expect N`.
 
 ### 4.2 Tokens block
@@ -564,8 +567,9 @@ end
   rule-pair `lex_prec` identity/length precedence matrices (shortest,
   right-token, identity winners) before consuming one byte and returning
   `YYUNDEF` when no token matches (paper §3.5.1); full scanner-FSA/profile
-  resolver metrics and LAC remain pending. Custom lexers and Logos therefore
-  keep their plain lexing behavior.
+  resolver metrics remain pending. Parser-side LAC (§3.5.2) is enabled for
+  `lr :pslr` by default and opt-in via `%define parse.lac full` for LALR/IELR.
+  Custom lexers and Logos therefore keep their plain lexing behavior.
 - `--report=pslr` is an explicit opt-in report (excluded from `--report=all` to
   preserve existing snapshot output) that prints `PSLR Lexical Inadequacies`
   entries with state, conflict kind/tokens, witness, resolution and split state
@@ -1047,8 +1051,9 @@ substitution. `.crg` should avoid that path:
   `--report=pslr`/validation diagnostics with profile tokens, all-state late
   lookahead propagation, Definition 3.4.1 conflict-pair path compatibility, and
   PSLR profile-aware full-universe fallback with one-byte `YYUNDEF`, runtime
-  `lex_prec` precedence selection, and `--report=pslr` lexical tie candidates;
-  LAC, scanner-accept metrics and fixtures are next).
+  `lex_prec` precedence selection, `--report=pslr` lexical tie candidates, and
+  default-on PSLR LAC with canonical expected tokens; scanner-accept metrics
+  and fixtures are next).
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
 
 **Acceptance**
