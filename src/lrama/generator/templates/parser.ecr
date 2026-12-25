@@ -203,6 +203,7 @@ class <%= @class_name %>Lexer
   YYLEX_ROW_WIDTH = 256
   YYLEX_ROW_MAP = <%= format_array_of_arrays(lexer_row_maps) %>
   YYLEX_ACCEPTS = <%= format_array_of_arrays(lexer.tables.map(&.accept)) %>
+  YYLEX_ACCEPT_RULES = <%= format_tables(lexer.tables.map(&.accept_rules)) %>
 {% end %}
   YYLEX_STATE_COUNT = <%= lexer.states.size %>
   YYLEX_KIND = [<%= lexer_rules.map { |rule| rule.skip? ? 0 : 1 }.join(", ") %>]
@@ -273,6 +274,20 @@ class <%= @class_name %>Lexer
       return build_token(rule_index, span.begin, span.end - span.begin)
     end
 {% else %}
+    scan_token(nil)
+{% end %}
+  end
+
+  def next_token(profile : Lrama::Runtime::TokenProfile) : <%= semantic_token_type %>
+{% if flag?(:use_logos_generated_lexer) %}
+    raise "Logos generated lexer does not support token profiles"
+{% else %}
+    scan_token(profile)
+{% end %}
+  end
+
+{% unless flag?(:use_logos_generated_lexer) %}
+  private def scan_token(profile : Lrama::Runtime::TokenProfile?) : <%= semantic_token_type %>
     while @index < @length
       start = @index
       dfa_state = 0
@@ -282,6 +297,7 @@ class <%= @class_name %>Lexer
       row_map = YYLEX_ROW_MAP[@state]
       use_row_map = !row_map.empty?
       accept = YYLEX_ACCEPTS[@state]
+      accept_rules = YYLEX_ACCEPT_RULES[@state]
 
       while @index < @length
         byte = @bytes[@index]
@@ -291,7 +307,11 @@ class <%= @class_name %>Lexer
         break if next_state < 0
         dfa_state = next_state
         @index += 1
-        rule = accept[dfa_state]
+        rule = if profile
+          accepted_rule(accept_rules[dfa_state], profile)
+        else
+          accept[dfa_state]
+        end
         if rule >= 0
           last_accept = rule
           last_index = @index
@@ -321,8 +341,17 @@ class <%= @class_name %>Lexer
     end
 
     eof_token
-{% end %}
   end
+
+  private def accepted_rule(candidates : Array(Int32), profile : Lrama::Runtime::TokenProfile) : Int32
+    candidates.each do |rule_index|
+      if YYLEX_KIND[rule_index] == 0 || profile.includes?(YYLEX_TOKEN[rule_index])
+        return rule_index
+      end
+    end
+    -1
+  end
+{% end %}
 
 {% if flag?(:use_logos_generated_lexer) %}
   private def logos_rule_index(token : <%= @class_name %>LogosToken) : Int32

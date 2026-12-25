@@ -205,4 +205,73 @@ crystal build "$scratch/state_parser.cr" -o "$scratch/state_default"
 crystal build "$scratch/state_driver.cr" -o "$scratch/state_driver_default"
 "$scratch/state_driver_default" > "$scratch/state.out"
 diff -u "$scratch/state.expected" "$scratch/state.out"
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend)."
+
+cat > "$scratch/profile.crg" <<'CRG'
+grammar ProfileCrg
+  start start
+  require "../../src/lrama/runtime"
+  tokens do
+    skip /[ \t]+/
+    token ANGLE : String = ">"
+    token RSHIFT : String = ">>"
+  end
+  rule start : String
+    | a: ANGLE => a
+    | r: RSHIFT => r
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/profile.crg" -o "$scratch/profile_parser.cr"
+cat > "$scratch/profile_driver.cr" <<'CR'
+require "./profile_parser"
+
+def check_profile(symbols : Array(Int32), expected : Int32, input : String) : String
+  lexer = ProfileParserLexer.new(input)
+  token = lexer.next_token(Lrama::Runtime::TokenProfile.new(symbols))
+  "#{token.sym == expected}:#{token.value.inspect}"
+end
+
+angle = ProfileParser::YYSYMBOL_ANGLE
+shift = ProfileParser::YYSYMBOL_RSHIFT
+puts "angle=#{check_profile([angle], angle, ">>")}"
+puts "shift=#{check_profile([shift], shift, ">>")}"
+puts "both=#{check_profile([angle, shift], shift, ">>")}"
+lexer = ProfileParserLexer.new(">>")
+normal = lexer.next_token
+puts "normal=#{normal.sym == shift}:#{normal.value.inspect}"
+CR
+cat > "$scratch/profile.expected" <<'EXPECTED'
+angle=true:">"
+shift=true:">>"
+both=true:">>"
+normal=true:">>"
+EXPECTED
+crystal build "$scratch/profile_parser.cr" -o "$scratch/profile_default"
+crystal build "$scratch/profile_driver.cr" -o "$scratch/profile_driver_default"
+"$scratch/profile_driver_default" > "$scratch/profile.out"
+diff -u "$scratch/profile.expected" "$scratch/profile.out"
+
+cat > "$scratch/profile_logos_driver.cr" <<'CR'
+require "./profile_parser"
+angle = ProfileParser::YYSYMBOL_ANGLE
+shift = ProfileParser::YYSYMBOL_RSHIFT
+lexer = ProfileParserLexer.new(">>")
+normal = lexer.next_token
+puts "normal=#{normal.sym == shift}:#{normal.value.inspect}"
+begin
+  lexer = ProfileParserLexer.new(">>")
+  lexer.next_token(Lrama::Runtime::TokenProfile.new([angle]))
+  puts "profile=unexpected"
+rescue ex
+  puts "profile=#{ex.message}"
+end
+CR
+cat > "$scratch/profile_logos.expected" <<'EXPECTED'
+normal=true:">>"
+profile=Logos generated lexer does not support token profiles
+EXPECTED
+crystal build -Duse_logos_generated_lexer "$scratch/profile_parser.cr" -o "$scratch/profile_logos"
+crystal build -Duse_logos_generated_lexer "$scratch/profile_logos_driver.cr" -o "$scratch/profile_driver_logos"
+"$scratch/profile_driver_logos" > "$scratch/profile_logos.out"
+diff -u "$scratch/profile_logos.expected" "$scratch/profile_logos.out"
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend)."

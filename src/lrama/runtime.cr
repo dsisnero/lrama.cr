@@ -1,5 +1,6 @@
 require "./runtime/location"
 require "./runtime/token"
+require "./runtime/token_profile"
 require "./runtime/lexer"
 require "./runtime/cst"
 require "./runtime/parser"

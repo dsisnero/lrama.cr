@@ -3,8 +3,13 @@ module Lrama
     struct Tables
       getter transitions : Array(Array(Int32))
       getter accept : Array(Int32)
+      getter accept_rules : Array(Array(Int32))
 
-      def initialize(@transitions : Array(Array(Int32)), @accept : Array(Int32))
+      def initialize(
+        @transitions : Array(Array(Int32)),
+        @accept : Array(Int32),
+        @accept_rules : Array(Array(Int32)) = [] of Array(Int32),
+      )
       end
     end
 
@@ -214,12 +219,15 @@ module Lrama
       def build : Tables
         dfa_states = [] of Array(Int32)
         dfa_accept = [] of Int32
+        dfa_accept_rules = [] of Array(Int32)
         transitions = [] of Array(Int32)
         queue = [] of Array(Int32)
 
         start_set = epsilon_closure([@start_state])
         dfa_states << start_set
-        dfa_accept << accept_rule_for(start_set)
+        start_rules = accept_rules_for(start_set)
+        dfa_accept << (start_rules.first? || -1)
+        dfa_accept_rules << start_rules
         queue << start_set
 
         while current = queue.shift?
@@ -235,7 +243,9 @@ module Lrama
             target_id = dfa_states.index(closure)
             unless target_id
               dfa_states << closure
-              dfa_accept << accept_rule_for(closure)
+              closure_rules = accept_rules_for(closure)
+              dfa_accept << (closure_rules.first? || -1)
+              dfa_accept_rules << closure_rules
               queue << closure
               target_id = dfa_states.size - 1
             end
@@ -248,7 +258,7 @@ module Lrama
           end
         end
 
-        Tables.new(transitions, dfa_accept)
+        Tables.new(transitions, dfa_accept, dfa_accept_rules)
       end
 
       private def epsilon_closure(states : Array(Int32))
@@ -275,14 +285,16 @@ module Lrama
         result
       end
 
-      private def accept_rule_for(states : Array(Int32))
-        rule = nil.as(Int32?)
+      private def accept_rules_for(states : Array(Int32)) : Array(Int32)
+        rules = [] of Int32
         states.each do |state|
-          accept = @nfa_states[state].accept_rule
-          next unless accept
-          rule = accept if rule.nil? || accept < rule
+          if accept = @nfa_states[state].accept_rule
+            rules << accept
+          end
         end
-        rule || -1
+        rules.sort!
+        rules.uniq!
+        rules
       end
     end
   end
