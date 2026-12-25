@@ -41,6 +41,10 @@ module Lrama
       abstract def error_recovery? : Bool
       abstract def has_locations? : Bool
 
+      protected def state_profile_for(_state : Int32) : TokenProfile?
+        nil
+      end
+
       # Get current lookahead token (for semantic predicates)
       # Returns nil if no lookahead available
       protected def lookahead_token : T?
@@ -54,7 +58,7 @@ module Lrama
         while @lookahead_buffer.size < @lookahead_pos + n
           # Fetch next token from lexer
           if lexer = @current_lexer
-            token = lexer.next_token
+            token = next_lexer_token(lexer)
             @lookahead_buffer << token
           else
             return
@@ -62,6 +66,14 @@ module Lrama
         end
 
         @lookahead_buffer[@lookahead_pos + n - 1] if @lookahead_pos + n - 1 < @lookahead_buffer.size
+      end
+
+      private def next_lexer_token(lexer : L) : T
+        state = @state_stack.last? || 0
+        if profile = state_profile_for(state)
+          return lexer.next_token_for(profile) unless profile.empty?
+        end
+        lexer.next_token
       end
 
       # Consume lookahead token (advance buffer position)

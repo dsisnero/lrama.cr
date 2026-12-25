@@ -343,4 +343,87 @@ crystal build -Duse_logos_generated_lexer "$scratch/state_profile_parser.cr" -o 
 crystal build -Duse_logos_generated_lexer "$scratch/state_profile_logos_driver.cr" -o "$scratch/state_profile_driver_logos"
 "$scratch/state_profile_driver_logos" > "$scratch/state_profile_logos.out"
 diff -u "$scratch/state_profile_logos.expected" "$scratch/state_profile_logos.out"
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles)."
+
+cat > "$scratch/lookahead.crg" <<'CRG'
+grammar LookaheadCrg
+  start document
+  require "../../src/lrama/runtime"
+  tokens do
+    skip /[ \t]+/
+    token OPEN : String = "<"
+    token ANGLE : String = ">"
+    token RSHIFT : String = ">>"
+  end
+  rule document : String
+    | p: prefix_pair => "pair:" + p
+    | r: RSHIFT => "shift:" + r
+  end
+  rule prefix_pair : String
+    | o: OPEN, a: ANGLE, b: ANGLE => a + b
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/lookahead.crg" -o "$scratch/lookahead_parser.cr"
+cat > "$scratch/lookahead_driver.cr" <<'CR'
+require "./lookahead_parser"
+
+class ManualLookaheadLexer
+  include Lrama::Runtime::Lexer
+
+  def initialize(@tokens : Array(Lrama::Runtime::Token))
+    @index = 0
+  end
+
+  def next_token : Lrama::Runtime::Token
+    token = @tokens[@index]?
+    @index += 1
+    token || Lrama::Runtime::Token.new(LookaheadParser::YYEOF)
+  end
+end
+
+parser = LookaheadParser.new
+status = parser.parse(LookaheadParserLexer.new("<>>"))
+puts "pair=#{status}:#{parser.result.inspect}"
+
+parser = LookaheadParser.new
+status = parser.parse(LookaheadParserLexer.new(">>"))
+puts "shift=#{status}:#{parser.result.inspect}"
+
+lexer = LookaheadParserLexer.new(">>")
+fallback = lexer.next_token_for(Lrama::Runtime::TokenProfile.new([LookaheadParser::YYSYMBOL_OPEN]))
+puts "fallback=#{fallback.sym == LookaheadParser::YYSYMBOL_RSHIFT}:#{fallback.value.inspect}"
+
+tokens = [
+  Lrama::Runtime::Token.new(LookaheadParser::YYSYMBOL_OPEN, "<"),
+  Lrama::Runtime::Token.new(LookaheadParser::YYSYMBOL_ANGLE, ">"),
+  Lrama::Runtime::Token.new(LookaheadParser::YYSYMBOL_ANGLE, ">"),
+]
+parser = LookaheadParser.new
+status = parser.parse(ManualLookaheadLexer.new(tokens))
+puts "manual=#{status}:#{parser.result.inspect}"
+CR
+cat > "$scratch/lookahead.expected" <<'EXPECTED'
+pair=0:"pair:>>"
+shift=0:"shift:>>"
+fallback=true:">>"
+manual=0:"pair:>>"
+EXPECTED
+crystal build "$scratch/lookahead_parser.cr" -o "$scratch/lookahead_default"
+crystal build "$scratch/lookahead_driver.cr" -o "$scratch/lookahead_driver_default"
+"$scratch/lookahead_driver_default" > "$scratch/lookahead.out"
+diff -u "$scratch/lookahead.expected" "$scratch/lookahead.out"
+
+cat > "$scratch/lookahead_logos_driver.cr" <<'CR'
+require "./lookahead_parser"
+parser = LookaheadParser.new
+status = parser.parse(LookaheadParserLexer.new(">>"))
+puts "shift=#{status}:#{parser.result.inspect}"
+CR
+cat > "$scratch/lookahead_logos.expected" <<'EXPECTED'
+shift=0:"shift:>>"
+EXPECTED
+crystal build -Duse_logos_generated_lexer "$scratch/lookahead_parser.cr" -o "$scratch/lookahead_logos"
+crystal build -Duse_logos_generated_lexer "$scratch/lookahead_logos_driver.cr" -o "$scratch/lookahead_driver_logos"
+"$scratch/lookahead_driver_logos" > "$scratch/lookahead_logos.out"
+diff -u "$scratch/lookahead_logos.expected" "$scratch/lookahead_logos.out"
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead)."

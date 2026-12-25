@@ -102,6 +102,10 @@ class <%= @class_name %> < <%= runtime_parser_type %>
     Lrama::Runtime::TokenProfile.new(STATE_TOKEN_PROFILES[state])
   end
 
+  protected def state_profile_for(state : Int32) : Lrama::Runtime::TokenProfile?
+    state_token_profile(state)
+  end
+
   def error_symbol : Int32
     YYERROR
   end
@@ -295,36 +299,45 @@ class <%= @class_name %>Lexer
   end
 
 {% unless flag?(:use_logos_generated_lexer) %}
+  def next_token_for(profile : Lrama::Runtime::TokenProfile) : <%= semantic_token_type %>
+    next_token_with_fallback(profile)
+  end
+
+  private def scan_match(profile : Lrama::Runtime::TokenProfile?) : Tuple(Int32, Int32, Int32)
+    start = @index
+    dfa_state = 0
+    last_accept = -1
+    last_index = start
+    table = YYLEX_TABLES[@state]
+    row_map = YYLEX_ROW_MAP[@state]
+    use_row_map = !row_map.empty?
+    accept = YYLEX_ACCEPTS[@state]
+    accept_rules = YYLEX_ACCEPT_RULES[@state]
+
+    while @index < @length
+      byte = @bytes[@index]
+      byte_value = byte.to_i
+      row_index = use_row_map ? row_map[dfa_state] : dfa_state
+      next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]
+      break if next_state < 0
+      dfa_state = next_state
+      @index += 1
+      rule = if profile
+        accepted_rule(accept_rules[dfa_state], profile)
+      else
+        accept[dfa_state]
+      end
+      if rule >= 0
+        last_accept = rule
+        last_index = @index
+      end
+    end
+    {last_accept, last_index, start}
+  end
+
   private def scan_token(profile : Lrama::Runtime::TokenProfile?) : <%= semantic_token_type %>
     while @index < @length
-      start = @index
-      dfa_state = 0
-      last_accept = -1
-      last_index = start
-      table = YYLEX_TABLES[@state]
-      row_map = YYLEX_ROW_MAP[@state]
-      use_row_map = !row_map.empty?
-      accept = YYLEX_ACCEPTS[@state]
-      accept_rules = YYLEX_ACCEPT_RULES[@state]
-
-      while @index < @length
-        byte = @bytes[@index]
-        byte_value = byte.to_i
-        row_index = use_row_map ? row_map[dfa_state] : dfa_state
-        next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]
-        break if next_state < 0
-        dfa_state = next_state
-        @index += 1
-        rule = if profile
-          accepted_rule(accept_rules[dfa_state], profile)
-        else
-          accept[dfa_state]
-        end
-        if rule >= 0
-          last_accept = rule
-          last_index = @index
-        end
-      end
+      last_accept, last_index, start = scan_match(profile)
 
       if last_accept < 0
 <% if lexer_error_token? %>
@@ -348,6 +361,33 @@ class <%= @class_name %>Lexer
       return build_token(last_accept, start, last_index - start)
     end
 
+    eof_token
+  end
+
+  private def next_token_with_fallback(profile : Lrama::Runtime::TokenProfile) : <%= semantic_token_type %>
+    saved_index = @index
+<% if @grammar.locations %>
+    saved_location_index = @location_index
+    saved_line = @line
+    saved_column = @column
+<% end %>
+    while @index < @length
+      last_accept, last_index, start = scan_match(profile)
+      if last_accept < 0
+        @index = saved_index
+<% if @grammar.locations %>
+        @location_index = saved_location_index
+        @line = saved_line
+        @column = saved_column
+<% end %>
+        return next_token
+      end
+      @index = last_index
+      if YYLEX_KIND[last_accept] == 0
+        next
+      end
+      return build_token(last_accept, start, last_index - start)
+    end
     eof_token
   end
 
