@@ -63,6 +63,36 @@ module Lrama
       split_state_ids.size > 1
     end
 
+    def unresolved? : Bool
+      !resolved_by_split? && resolution != :resolved
+    end
+
+    def resolution_description : String
+      if conflict.resolved?
+        winner = conflict.winner
+        operator = conflict.operator
+        if winner && operator
+          "resolved to #{winner} by #{operator}"
+        elsif winner
+          "resolved to #{winner}"
+        else
+          "resolved"
+        end
+      else
+        resolution.to_s
+      end
+    end
+
+    def split_states_description : String
+      return "(none)" if split_state_ids.empty?
+      "[#{split_state_ids.join(", ")}]"
+    end
+
+    def description : String
+      "State #{state_id}: #{kind} conflict #{left} / #{right}, witness #{witness.inspect}, " \
+      "resolution #{resolution_description}, split states #{split_states_description}"
+    end
+
     def to_s(io : IO) : Nil
       io << "state " << state_id << " " << kind << " conflict " << left << "/" << right
       io << " witness=" << witness.inspect << " resolution=" << resolution

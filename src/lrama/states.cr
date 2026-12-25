@@ -76,6 +76,17 @@ module Lrama
 
     def validate!(logger : Logger) : Nil
       validate_conflicts_within_threshold!(logger)
+      validate_pslr_lexical_inadequacies!(logger)
+    end
+
+    private def validate_pslr_lexical_inadequacies!(logger : Logger) : Nil
+      return unless pslr_defined?
+      unresolved = @pslr_lexical_inadequacies.select(&.unresolved?)
+      return if unresolved.empty?
+      unresolved.each do |inadequacy|
+        logger.error("unresolved PSLR lexical conflict: #{inadequacy.description}")
+      end
+      raise ConflictError.new("Unresolved PSLR lexical conflicts")
     end
 
     private def validate_conflicts_within_threshold!(logger : Logger) : Nil

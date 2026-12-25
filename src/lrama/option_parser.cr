@@ -15,6 +15,7 @@ module Lrama
       "solved"          => :solved,
       "counterexamples" => :counterexamples,
       "ielr"            => :ielr,
+      "pslr"            => :pslr,
       "rules"           => :rules,
       "terms"           => :terms,
       "verbose"         => :verbose,
@@ -225,7 +226,10 @@ module Lrama
           h.clear
         when "all"
           h[:grammar] = true
-          REPORT_OPTION_MAP.each_value { |report_symbol| h[report_symbol] = true }
+          REPORT_OPTION_MAP.each do |name, report_symbol|
+            next if name == "pslr"
+            h[report_symbol] = true
+          end
         else
           aliased = ALIASED_REPORTS[entry]? || entry
           report_symbol = REPORT_OPTION_MAP[aliased]?
