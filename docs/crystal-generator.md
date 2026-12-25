@@ -230,22 +230,26 @@ Completed in `cdcf757`:
   Specs cover reporting, gating, option parsing and validation; existing CLI
   and analysis-report snapshots remain unchanged.
 
-Next:
+Next (grounded in local papers; see [papers/README.md](papers/README.md)):
 1. **Full pseudo-scanner path compatibility**: first add a Red spec where a
    state's accepted conflict token and its rival are accepted in downstream
    states along shift/goto paths rather than both in the same state, expecting
    PSLR lexical inadequacy detection/splitting or a scanner-conflict report.
-   Then propagate scanner conflict relevance through state paths (upstream
-   PslrCompatibility semantics) and refine lexical annotations beyond same-state
-   acceptance. Source evidence: upstream PSLR NEWS / PR #774 scanner-rival
-   relevance and `--report=pslr` rows retained in
+   Then propagate scanner conflict relevance through state paths and refine
+   lexical annotations from same-state acceptance toward Definition 3.4.1 /
+   simplified Definition 3.4.3 match-set compatibility (using Theorem 3.4.2
+   merge-stable lexical precedence and `acc(sp)` match selection). Source
+   evidence: [papers/pslr1-denny-2010.pdf](papers/pslr1-denny-2010.pdf)
+   §3.4.3 Definitions 3.4.1/3.4.3 and Theorem 3.4.2, plus upstream PSLR NEWS /
+   PR #774 scanner-rival relevance and `--report=pslr` rows retained in
    [crystal-grammar.md](crystal-grammar.md#16-lrama-pslr-direction).
    Integration touches `State`/`States` annotations and compatibility; exit
    checks: downstream conflict witness/split specs pass, same-state behavior
    and default reports/tables stay unchanged, and all gates stay green.
 2. **PSLR runtime semantics and fixtures**: implement `lex_no_tie` and
    tie/conflict effects at runtime, named layout-token auto-detection for
-   `.crg`, LAC, richer `--report=pslr` scanner metrics, and compare PSLR
+   `.crg`, fallback-row/one-character-token behavior (paper §3.5.1), LAC
+   (§3.5.2), richer `--report=pslr` scanner metrics, and compare PSLR
    parser/report output against upstream PSLR fixtures and benchmarks.
 3. **Acceptance**: lexer ambiguity witnesses, state-splitting tests, default/Logos
    stateless compatibility, stateful default lexer tests, and performance/code-size

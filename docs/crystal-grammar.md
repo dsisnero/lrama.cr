@@ -169,27 +169,45 @@ What not to copy:
 
 ### 1.6 Lrama PSLR direction
 
-References:
+References (local copies and section map: [papers/README.md](papers/README.md)):
+- PSLR dissertation:
+  [PSLR(1): Pseudo-Scannerless Minimal LR(1)](papers/pslr1-denny-2010.pdf)
+  (Joel E. Denny, Clemson University, May 2010; local PDF, 122 pages,
+  SHA-256 `da0049cc…32a9`). Original landing page:
+  <https://open.clemson.edu/all_dissertations/519>.
+- IELR(1) foundation paper:
+  [The IELR(1) algorithm](papers/ielr1-scp-2010.pdf)
+  (Denny & Malloy, *Science of Computer Programming* 75(11):943–979, 2010;
+  local PDF, 37 pages, SHA-256 `fcfe7199…5183`).
 - Upstream Lrama experimental PSLR notes:
   [`ydah/lrama` `pslr_parser` NEWS](https://github.com/ydah/lrama/blob/pslr_parser/NEWS.md)
-- PSLR dissertation:
-  [PSLR(1): Pseudo-Scannerless Minimal LR(1)](https://tigerprints.clemson.edu/all_dissertations/519)
 
 Important corrections to the simplified sketch often circulated:
 
 - PSLR is **pseudo-scannerless**, not classic scannerless parsing. It still uses
   a scanner/FSA, but only considers tokens acceptable in the current parser
-  state.
+  state: Definition 3.1.1 requires the pseudo-scanner to select from
+  `M(ξ, acc(sp))` for the current parser state `sp`.
 - PSLR is an extension of IELR(1): state splitting must eliminate not only
   parser shift/reduce and reduce/reduce inadequacies but also lexical
-  ambiguities introduced by merged lookahead states.
+  ambiguities introduced by merged lookahead states (Definition 3.4.1;
+  simplified Definition 3.4.3 and Theorem 3.4.2 establish merge-stable lexical
+  precedence compatibility).
 - Conflict resolution is richer than a valid-token bitmask:
-  - identity vs length conflicts,
-  - `%lex-prec`-style lexical precedence,
-  - `%lex-tie`/`%lex-no-tie` relations and tie closure,
-  - layout tokens (`YYLAYOUT*`),
-  - error/fallback scanner rows,
-  - lookahead correction (LAC) and state-aware error handling.
+  - identity vs length conflicts; Definitions 3.2.3/3.2.4 define
+    `<~ = <- ∧ -~`, `<< = <- ∧ -<`, `<s = <- ∧ -s`, with `-~` longest and `-s`
+    shortest match symmetric in operand order;
+  - `%lex-prec`-style lexical precedence; unresolved complete pseudo-scanner
+    conflicts must be reported rather than silently resolved by declaration order
+    (§3.2.2/§3.2.4);
+  - `%lex-tie`/`%lex-no-tie` relations and tie closure; tied tokens expand
+    `acc(sp)` and may introduce new conflicts requiring `%lex-prec` (§3.3);
+  - layout tokens (`YYLAYOUT*`), added to every `acc(sp)` and discarded with
+    scanner restart (§3.6);
+  - error/fallback scanner rows over all token patterns `T0`, then a
+    one-character fallback token when no match exists (§3.5.1);
+  - lookahead correction (LAC) and state-aware error handling for delayed errors
+    from state merging, default reductions, and error actions (§3.5.2).
 - Upstream experimental syntax includes directives such as
   `%define lr.type pslr`, `%token-pattern`, `%token-action`, `%lex-prec`,
   `%lex-tie`, `%lex-no-tie`, `%symbol-set`, `%define api.pslr.lexer generated`,
@@ -205,6 +223,11 @@ Design consequences:
   state construction from scratch.
 - Align `.crg` lexical declarations with upstream PSLR directive semantics when
   the vendor implementation is ported.
+- Ground compatibility and fallback decisions in the dissertation definitions
+  (local copies in [papers/README.md](papers/README.md)): current same-state
+  lexical annotations approximate Definition 3.4.1's `∀ξ` match-set
+  compatibility and still need full path propagation; fallback/character-token
+  behavior and LAC (§3.5) remain pending.
 
 ### 1.7 Logos as lexer inspiration
 
