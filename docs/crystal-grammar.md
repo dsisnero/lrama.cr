@@ -18,13 +18,13 @@ lowered and validated, `Lrama::LexicalConflictAnalyzer` reports pairwise
 identity/length conflicts with witnesses and precedence/tie resolution, default
 generated lexers support profile-aware `next_token(profile)` scanning with
 `Lrama::Runtime::TokenProfile`, generated parsers expose per-state
-shift-action profiles via `state_token_profile(state)`, parser lookahead uses
-those profiles through `next_token_for` with plain `next_token` fallback, and
-`lr :pslr` splits lexical-inadequacy states with witness/split-state records.
-Remaining work and the ordered next steps are tracked in
-[docs/crystal-generator.md](crystal-generator.md) (reduce-lookahead profile
-expansion, PSLR reports/runtime completeness, richer error-token repair
-declarations, scanner hardening, helper hiding, and benchmarks).
+profiles via `state_token_profile(state)`, parser lookahead uses those profiles
+through `next_token_for` with plain `next_token` fallback, and `lr :pslr` splits
+lexical-inadequacy states with witness/split-state records and accepted-token
+profiles. Remaining work and the ordered next steps are tracked in
+[docs/crystal-generator.md](crystal-generator.md) (PSLR inadequacy reports and
+diagnostics, PSLR runtime completeness, richer error-token repair declarations,
+scanner hardening, helper hiding, and benchmarks).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly
@@ -520,17 +520,20 @@ end
   for this path. Logos generated lexers keep `next_token` on their INITIAL-only
   fallback and raise `"Logos generated lexer does not support token profiles"`
   for profile requests.
-- Generated parsers emit `STATE_TOKEN_PROFILES` (sorted terminal numbers with
-  shift actions per state from `TableBuilder#state_token_profiles`) and expose
+- Generated parsers emit `STATE_TOKEN_PROFILES` (sorted terminal numbers per
+  state from `TableBuilder#state_token_profiles`) and expose
   `state_token_profile(state : Int32) : Lrama::Runtime::TokenProfile`, raising
-  `"Unknown parser state: #{state}"` for out-of-range states. Parser lookahead
-  calls `lexer.next_token_for(state_profile_for(current_state))` when the
-  current state has a non-empty shift profile; `Runtime::Lexer#next_token_for`
+  `"Unknown parser state: #{state}"` for out-of-range states. LALR/IELR
+  profiles contain selected shift tokens; PSLR (`lr :pslr`) profiles union
+  selected shifts, reduce lookaheads (`State#acceptable_reduce_lookahead`,
+  including item-lookahead fallback for default reductions and empty-rule
+  follow sets), remove nonassoc error tokens, inject `YYLAYOUT*` terminal
+  numbers, and expand transitive `lex_tie` groups from `LexerSpec`. Parser
+  lookahead calls `lexer.next_token_for(state_profile_for(current_state))`
+  when the current state has a non-empty profile; `Runtime::Lexer#next_token_for`
   defaults to `next_token`, and generated default lexers fall back to plain
   `next_token` (with index/location rollback) when a profile scan matches no
   token. Custom lexers and Logos therefore keep their plain lexing behavior.
-  Profiles are still shift-only: reduce-lookahead, error, tie, and layout
-  expansion arrive with PSLR integration.
 
 ### 4.3 Precedence block
 
@@ -998,11 +1001,11 @@ substitution. `.crg` should avoid that path:
   precedence/tie/no-tie statuses are implemented.)
 - `lex_prec`, `lex_tie`, `lex_no_tie`, layout/layout-token handling.
 - State-aware scanner API and generated profile tables (implemented as manual
-  `next_token(profile)`, accept-rule tables, generated shift-action
-  `state_token_profile(state)` lookups, profile-aware parser lookahead, and
-  `lr :pslr` lexical-inadequacy splitting with `PslrLexicalInadequacy`
-  witness/split records; reduce-lookahead profile expansion and PSLR reports are
-  next).
+  `next_token(profile)`, accept-rule tables, generated `state_token_profile`
+  lookups, profile-aware parser lookahead, `lr :pslr` lexical-inadequacy
+  splitting with `PslrLexicalInadequacy` witness/split records, and PSLR
+  accepted-token profiles with reduce/tie/layout/error handling; PSLR reports
+  and runtime completeness are next).
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
 
 **Acceptance**
