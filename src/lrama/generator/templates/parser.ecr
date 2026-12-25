@@ -25,6 +25,7 @@ class <%= @class_name %> < <%= runtime_parser_type %>
   YYEMPTY = -2
   YYERROR = <%= @tables.error_symbol %>
   YYEOF = <%= @tables.eof_symbol %>
+  YYUNDEF = <%= @grammar.undef_symbol.try(&.number) || 2 %>
   YYNTOKENS = <%= @tables.yyntokens %>
 
   YYPACT = <%= format_array(@tables.yypact) %>
@@ -380,7 +381,28 @@ class <%= @class_name %>Lexer
         @line = saved_line
         @column = saved_column
 <% end %>
+<% if @grammar.pslr_defined? %>
+        while @index < @length
+          last_accept, last_index, fallback_start = scan_match(nil)
+          if last_accept < 0
+            @index = fallback_start + 1
+<% if @grammar.locations %>
+            location = token_location(fallback_start, 1)
+<% else %>
+            location = nil
+<% end %>
+            return <%= semantic_token_type %>.new(<%= @class_name %>::YYUNDEF, location: location)
+          end
+          @index = last_index
+          if YYLEX_KIND[last_accept] == 0
+            next
+          end
+          return build_token(last_accept, fallback_start, last_index - fallback_start)
+        end
+        return eof_token
+<% else %>
         return next_token
+<% end %>
       end
       @index = last_index
       if YYLEX_KIND[last_accept] == 0

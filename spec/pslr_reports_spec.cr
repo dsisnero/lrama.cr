@@ -41,7 +41,7 @@ private def pslr_split_text : String
     CRG
 end
 
-private def pslr_inherent_text : String
+private def pslr_inherent_text(declaration : String = "") : String
   <<-CRG
     grammar PslrReportInherent
       start document
@@ -49,6 +49,7 @@ private def pslr_inherent_text : String
       tokens do
         token ANGLE : String = ">"
         token RSHIFT : String = ">>"
+        #{declaration}
       end
       rule document : String
         | a: ANGLE => a
@@ -92,6 +93,26 @@ describe Lrama::Reporter::Pslr do
     Lrama::Reporter::Pslr.new(pslr: true).report(gated, lalr_states)
     gated.to_s.should eq("")
   end
+
+  it "includes scanner profiles and tie/no-tie resolutions in diagnostics" do
+    tied_states = pslr_report_states(pslr_inherent_text("lex_tie ANGLE, RSHIFT"))
+    tied = tied_states.pslr_lexical_inadequacies.first
+    tied.conflict.resolution.should eq(:tied)
+    tied.profile_tokens.should eq(["ANGLE", "RSHIFT"])
+    tied_output = IO::Memory.new
+    Lrama::Reporter::Pslr.new(pslr: true).report(tied_output, tied_states)
+    tied_output.to_s.should contain("resolution tied")
+    tied_output.to_s.should contain("profile [ANGLE, RSHIFT]")
+
+    no_tie_states = pslr_report_states(pslr_inherent_text("lex_no_tie ANGLE, RSHIFT"))
+    no_tie = no_tie_states.pslr_lexical_inadequacies.first
+    no_tie.conflict.resolution.should eq(:no_tie)
+    no_tie.profile_tokens.should eq(["ANGLE", "RSHIFT"])
+    no_tie_output = IO::Memory.new
+    Lrama::Reporter::Pslr.new(pslr: true).report(no_tie_output, no_tie_states)
+    no_tie_output.to_s.should contain("resolution no_tie")
+    no_tie_output.to_s.should contain("profile [ANGLE, RSHIFT]")
+  end
 end
 
 describe Lrama::OptionParser do
@@ -129,5 +150,6 @@ describe "PSLR lexical inadequacy validation" do
     message.should contain("State 0: length conflict ANGLE / RSHIFT")
     message.should contain("witness \">>\"")
     message.should contain("split states [0]")
+    message.should contain("profile [ANGLE, RSHIFT]")
   end
 end

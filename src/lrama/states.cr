@@ -626,11 +626,15 @@ module Lrama
       return if conflicts.empty?
 
       symbols = {} of String => Grammar::Symbol
+      names_by_number = {} of Int32 => String
       @grammar.terms.each do |term|
         symbols[term.name] = term
         symbols[term.display_name] = term
         if alias_name = term.alias_name
           symbols[alias_name] = term
+        end
+        if number = term.number
+          names_by_number[number] = term.name
         end
       end
 
@@ -663,13 +667,18 @@ module Lrama
       @states.each do |state|
         actions = lexical_acceptance_actions(state)
         next if actions.empty?
+        profile_tokens = actions.keys.compact_map { |number| names_by_number[number]? }
+        profile_tokens.uniq!
+        profile_tokens.sort!
         annotated = Set(Int32).new
         resolved.each do |conflict, left, right, left_number, right_number|
           left_actions = actions[left_number]?
           right_actions = actions[right_number]?
           next unless left_actions || right_actions
           if left_actions && right_actions
-            @pslr_lexical_inadequacies << PslrLexicalInadequacy.new(state.id, conflict)
+            inadequacy = PslrLexicalInadequacy.new(state.id, conflict)
+            inadequacy.profile_tokens = profile_tokens.dup
+            @pslr_lexical_inadequacies << inadequacy
           end
           [{left, left_number, left_actions}, {right, right_number, right_actions}].each do |sym, number, token_actions|
             next unless token_actions

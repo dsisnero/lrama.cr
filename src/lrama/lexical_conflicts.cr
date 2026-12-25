@@ -51,9 +51,11 @@ module Lrama
     getter state_id : Int32
     getter conflict : LexicalConflict
     property split_state_ids : Array(Int32)
+    property profile_tokens : Array(String)
 
     def initialize(@state_id : Int32, @conflict : LexicalConflict)
       @split_state_ids = [] of Int32
+      @profile_tokens = [] of String
     end
 
     def left
@@ -105,9 +107,15 @@ module Lrama
       "[#{split_state_ids.join(", ")}]"
     end
 
+    def profile_description : String
+      return "(none)" if profile_tokens.empty?
+      "[#{profile_tokens.join(", ")}]"
+    end
+
     def description : String
       "State #{state_id}: #{kind} conflict #{left} / #{right}, witness #{witness.inspect}, " \
-      "resolution #{resolution_description}, split states #{split_states_description}"
+      "resolution #{resolution_description}, split states #{split_states_description}, " \
+      "profile #{profile_description}"
     end
 
     def to_s(io : IO) : Nil

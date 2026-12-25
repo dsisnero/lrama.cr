@@ -482,4 +482,24 @@ for backend in default logos; do
   "$scratch/pslr_driver_$backend" > "$scratch/pslr_$backend.out"
   diff -u "$scratch/pslr.expected" "$scratch/pslr_$backend.out"
 done
+
+cat > "$scratch/pslr_fallback_driver.cr" <<'CR'
+require "./pslr_parser"
+parser = PslrParser.new
+profile = parser.state_token_profile(0)
+fallback_lexer = PslrParserLexer.new("?a")
+first = fallback_lexer.next_token_for(profile)
+second = fallback_lexer.next_token_for(profile)
+puts "fallback=#{first.sym == PslrParser::YYUNDEF}:#{second.sym == PslrParser::YYSYMBOL_A}:#{second.value.inspect}"
+longest_lexer = PslrParserLexer.new(">>")
+longest = longest_lexer.next_token_for(profile)
+puts "longest=#{longest.sym == PslrParser::YYSYMBOL_RSHIFT}:#{longest.value.inspect}"
+CR
+cat > "$scratch/pslr_fallback.expected" <<'EXPECTED'
+fallback=true:true:"a"
+longest=true:">>"
+EXPECTED
+crystal build "$scratch/pslr_fallback_driver.cr" -o "$scratch/pslr_fallback_driver_default"
+"$scratch/pslr_fallback_driver_default" > "$scratch/pslr_fallback.out"
+diff -u "$scratch/pslr_fallback.expected" "$scratch/pslr_fallback.out"
 echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr)."
