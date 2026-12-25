@@ -10,6 +10,7 @@ module Lrama
 
     getter states : Array(State)
     getter pslr_lexical_inadequacies : Array(PslrLexicalInadequacy)
+    getter lexical_tie_candidates : Array(Tuple(String, String))
 
     @nterm_transitions : Array(State::Action::Goto)?
 
@@ -17,6 +18,7 @@ module Lrama
       @bitmap_to_terms_cache = {} of Array(Int32) => Array(Grammar::Symbol)
       @states = [] of State
       @pslr_lexical_inadequacies = [] of PslrLexicalInadequacy
+      @lexical_tie_candidates = [] of Tuple(String, String)
       @direct_read_sets = {} of State::Action::Goto => Bitmap::Bitmap
       @reads_relation = {} of State::Action::Goto => Array(State::Action::Goto)
       @read_sets = {} of State::Action::Goto => Bitmap::Bitmap
@@ -60,6 +62,7 @@ module Lrama
       lr_type = pslr ? :pslr : :ielr
       report_duration(:compute_conflicts) { compute_conflicts(lr_type) }
       report_duration(:compute_default_reduction) { compute_default_reduction }
+      compute_lexical_tie_candidates if pslr
     end
 
     def states_count
@@ -704,6 +707,93 @@ module Lrama
         end
       end
       result
+    end
+
+    # ameba:disable Metrics/CyclomaticComplexity
+    private def compute_lexical_tie_candidates
+      @lexical_tie_candidates = [] of Tuple(String, String)
+      spec = @grammar.lexer_spec
+      return unless spec
+      conflicts = LexicalConflictAnalyzer.new(spec).analyze
+      return if conflicts.empty?
+
+      symbols = {} of String => Grammar::Symbol
+      @grammar.terms.each do |term|
+        symbols[term.name] = term
+        symbols[term.display_name] = term
+        if alias_name = term.alias_name
+          symbols[alias_name] = term
+        end
+      end
+      candidate_pairs = [] of Tuple(String, String)
+      conflicts.each do |conflict|
+        left = symbols[conflict.left]?
+        right = symbols[conflict.right]?
+        next unless left && right
+        left_number = left.number
+        right_number = right.number
+        next unless left_number && right_number
+        names = conflict.left <= conflict.right ? {conflict.left, conflict.right} : {conflict.right, conflict.left}
+        next if candidate_pairs.includes?(names)
+        one_sided = @states.any? do |state|
+          accepted = state_acceptable_token_numbers(state)
+          accepted.includes?(left_number) ^ accepted.includes?(right_number)
+        end
+        candidate_pairs << names if one_sided
+      end
+      candidate_pairs.select! do |pair|
+        next false if spec.lexical_ties.any? { |tie| lexical_declaration_applies?(tie.left, tie.right, pair[0], pair[1], spec) }
+        next false if spec.lexical_no_ties.any? { |tie| lexical_declaration_applies?(tie.left, tie.right, pair[0], pair[1], spec) }
+        true
+      end
+      candidate_pairs.sort!
+      @lexical_tie_candidates = candidate_pairs
+    end
+
+    private def state_acceptable_token_numbers(state : State) : Set(Int32)
+      result = Set(Int32).new
+      state.selected_term_transitions.each do |shift|
+        if number = shift.next_sym.number
+          result.add(number)
+        end
+      end
+      state.reduces.each do |reduce|
+        state.acceptable_reduce_lookahead(reduce).each do |token|
+          if number = token.number
+            result.add(number)
+          end
+        end
+      end
+      state.resolved_conflicts.each do |conflict|
+        next unless conflict.which == :error
+        if number = conflict.symbol.number
+          result.delete(number)
+        end
+      end
+      result
+    end
+
+    private def lexical_declaration_applies?(
+      left_operand : String,
+      right_operand : String,
+      pair_left : String,
+      pair_right : String,
+      spec : LexerSpec,
+    ) : Bool
+      left_names = lexical_operand_names(left_operand, spec)
+      right_names = lexical_operand_names(right_operand, spec)
+      (left_names.includes?(pair_left) && right_names.includes?(pair_right)) ||
+        (left_names.includes?(pair_right) && right_names.includes?(pair_left))
+    end
+
+    private def lexical_operand_names(name : String, spec : LexerSpec) : Array(String)
+      if name == "yyall"
+        @grammar.terms.map(&.name)
+      elsif members = spec.symbol_sets[name]?
+        members
+      else
+        [name]
+      end
     end
 
     private def finalize_pslr_lexical_inadequacies

@@ -534,6 +534,39 @@ module Lrama
         pattern.inspect
       end
 
+      private def lexer_precedence_tables
+        count = lexer_rules.size
+        identity = Array.new(count * count, 0)
+        length = Array.new(count * count, 0)
+        spec = @grammar.lexer_spec
+        return {identity, length} unless spec
+        indices = {} of String => Int32
+        lexer_rules.each_with_index do |rule, index|
+          next unless rule.token?
+          if name = rule.name
+            indices[name] ||= index
+          end
+        end
+        spec.lexical_precedences.each do |entry|
+          left = indices[entry.left]?
+          right = indices[entry.right]?
+          next unless left && right
+          if entry.identity?
+            identity[right * count + left] = 1
+            identity[left * count + right] = -1
+          end
+          case entry.length_mode
+          when :shortest
+            length[left * count + right] = 1
+            length[right * count + left] = 1
+          when :right
+            length[right * count + left] = 2
+            length[left * count + right] = -2
+          end
+        end
+        {identity, length}
+      end
+
       private def logos_rule_def_lines
         lines = [] of String
         lexer_rules.each_with_index do |rule, index|

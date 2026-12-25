@@ -217,6 +217,11 @@ class <%= @class_name %>Lexer
   YYLEX_ROW_MAP = <%= format_array_of_arrays(lexer_row_maps) %>
   YYLEX_ACCEPTS = <%= format_array_of_arrays(lexer.tables.map(&.accept)) %>
   YYLEX_ACCEPT_RULES = <%= format_tables(lexer.tables.map(&.accept_rules)) %>
+<% if @grammar.pslr_defined? %>
+  YYLEX_PRECEDENCE_SIZE = <%= lexer_rules.size %>
+  YYLEX_IDENTITY_WIN = <%= format_array(lexer_precedence_tables[0]) %>
+  YYLEX_LENGTH_MODE = <%= format_array(lexer_precedence_tables[1]) %>
+<% end %>
 {% end %}
   YYLEX_STATE_COUNT = <%= lexer.states.size %>
   YYLEX_KIND = [<%= lexer_rules.map { |rule| rule.skip? ? 0 : 1 }.join(", ") %>]
@@ -304,6 +309,58 @@ class <%= @class_name %>Lexer
     next_token_with_fallback(profile)
   end
 
+<% if @grammar.pslr_defined? %>
+  private def scan_match(profile : Lrama::Runtime::TokenProfile?) : Tuple(Int32, Int32, Int32)
+    start = @index
+    dfa_state = 0
+    best_rule = -1
+    best_index = start
+    table = YYLEX_TABLES[@state]
+    row_map = YYLEX_ROW_MAP[@state]
+    use_row_map = !row_map.empty?
+    accept_rules = YYLEX_ACCEPT_RULES[@state]
+
+    while @index < @length
+      byte = @bytes[@index]
+      byte_value = byte.to_i
+      row_index = use_row_map ? row_map[dfa_state] : dfa_state
+      next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]
+      break if next_state < 0
+      dfa_state = next_state
+      @index += 1
+      candidate = select_rule_at_state(accept_rules[dfa_state], profile)
+      if candidate >= 0 && (best_rule < 0 || length_prefers_new?(candidate, best_rule))
+        best_rule = candidate
+        best_index = @index
+      end
+    end
+    {best_rule, best_index, start}
+  end
+
+  private def select_rule_at_state(candidates : Array(Int32), profile : Lrama::Runtime::TokenProfile?) : Int32
+    best = -1
+    candidates.each do |candidate|
+      next unless profile.nil? || YYLEX_KIND[candidate] == 0 || profile.includes?(YYLEX_TOKEN[candidate])
+      if best < 0
+        best = candidate
+      else
+        value = YYLEX_IDENTITY_WIN[candidate * YYLEX_PRECEDENCE_SIZE + best]
+        best = candidate if value == 1 || (value == 0 && candidate < best)
+      end
+    end
+    best
+  end
+
+  private def length_prefers_new?(candidate : Int32, best : Int32) : Bool
+    value = YYLEX_LENGTH_MODE[candidate * YYLEX_PRECEDENCE_SIZE + best]
+    case value
+    when 2 then true
+    when -2 then false
+    when 1 then false
+    else true
+    end
+  end
+<% else %>
   private def scan_match(profile : Lrama::Runtime::TokenProfile?) : Tuple(Int32, Int32, Int32)
     start = @index
     dfa_state = 0
@@ -335,6 +392,7 @@ class <%= @class_name %>Lexer
     end
     {last_accept, last_index, start}
   end
+<% end %>
 
   private def scan_token(profile : Lrama::Runtime::TokenProfile?) : <%= semantic_token_type %>
     while @index < @length

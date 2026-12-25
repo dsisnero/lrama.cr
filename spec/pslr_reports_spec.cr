@@ -131,6 +131,51 @@ describe Lrama::OptionParser do
   end
 end
 
+private def pslr_tie_candidate_text(declaration : String = "") : String
+  <<-CRG
+    grammar PslrTieCandidates
+      start start
+      lr :pslr
+      tokens do
+        token P : String = "P"
+        token Q : String = "Q"
+        token MARK : String = /#/
+        token IF : String = /if/
+        token ID : String = /[a-z]+/
+        lex_prec ID <~ IF
+        #{declaration}
+      end
+      rule start : String
+        | P, MARK, IF => "if"
+        | Q, MARK, ID => "id"
+      end
+    end
+    CRG
+end
+
+describe "PSLR lexical tie candidate diagnostics" do
+  it "reports one-sided scanner-conflicting tokens and suppressses them" do
+    states = pslr_report_states(pslr_tie_candidate_text)
+    states.lexical_tie_candidates.should eq([{"ID", "IF"}])
+    output = IO::Memory.new
+    Lrama::Reporter::Pslr.new(pslr: true).report(output, states)
+    output.to_s.should contain("Lexical Tie Candidates")
+    output.to_s.should contain("ID, IF")
+
+    no_tie_states = pslr_report_states(pslr_tie_candidate_text("lex_no_tie ID, IF"))
+    no_tie_states.lexical_tie_candidates.should be_empty
+    no_tie_output = IO::Memory.new
+    Lrama::Reporter::Pslr.new(pslr: true).report(no_tie_output, no_tie_states)
+    no_tie_output.to_s.should_not contain("Lexical Tie Candidates")
+
+    yyall_states = pslr_report_states(pslr_tie_candidate_text("lex_no_tie yyall, yyall"))
+    yyall_states.lexical_tie_candidates.should be_empty
+
+    tied_states = pslr_report_states(pslr_tie_candidate_text("lex_tie ID, IF"))
+    tied_states.lexical_tie_candidates.should be_empty
+  end
+end
+
 describe "PSLR lexical inadequacy validation" do
   it "accepts split lexical inadequacies without logging errors" do
     states = pslr_report_states(pslr_split_text)

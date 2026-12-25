@@ -502,4 +502,57 @@ EXPECTED
 crystal build "$scratch/pslr_fallback_driver.cr" -o "$scratch/pslr_fallback_driver_default"
 "$scratch/pslr_fallback_driver_default" > "$scratch/pslr_fallback.out"
 diff -u "$scratch/pslr_fallback.expected" "$scratch/pslr_fallback.out"
+
+cat > "$scratch/precedence.crg" <<'CRG'
+grammar PrecedenceCrg
+  start start
+  lr :pslr
+  require "../../src/lrama/runtime"
+  tokens do
+    skip /[ \t]+/
+    token ANGLE : String = ">"
+    token RSHIFT : String = ">>"
+    token OPEN : String = "<"
+    token LSHIFT : String = "<<"
+    token WORD : String = "if"
+    token IDENT : String = /[a-z]+/
+    lex_prec ANGLE -s RSHIFT
+    lex_prec LSHIFT -< OPEN
+    lex_prec WORD <~ IDENT
+  end
+  rule start : String
+    | a: ANGLE => a
+    | r: RSHIFT => r
+    | o: OPEN => o
+    | l: LSHIFT => l
+    | w: WORD => w
+    | id: IDENT => id
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/precedence.crg" -o "$scratch/precedence_parser.cr"
+cat > "$scratch/precedence_driver.cr" <<'CR'
+require "./precedence_parser"
+parser = PrecedenceParser.new
+profile = parser.state_token_profile(0)
+
+shortest = PrecedenceParserLexer.new(">>").next_token_for(profile)
+puts "shortest=#{shortest.sym == PrecedenceParser::YYSYMBOL_ANGLE}:#{shortest.value.inspect}"
+right_wins = PrecedenceParserLexer.new("<<").next_token_for(profile)
+puts "right_wins=#{right_wins.sym == PrecedenceParser::YYSYMBOL_OPEN}:#{right_wins.value.inspect}"
+identity = PrecedenceParserLexer.new("if").next_token_for(profile)
+puts "identity=#{identity.sym == PrecedenceParser::YYSYMBOL_IDENT}:#{identity.value.inspect}"
+fallback = PrecedenceParserLexer.new(">>").next_token_for(Lrama::Runtime::TokenProfile.new([] of Int32))
+puts "fallback=#{fallback.sym == PrecedenceParser::YYSYMBOL_ANGLE}:#{fallback.value.inspect}"
+CR
+cat > "$scratch/precedence.expected" <<'EXPECTED'
+shortest=true:">"
+right_wins=true:"<"
+identity=true:"if"
+fallback=true:">"
+EXPECTED
+crystal build "$scratch/precedence_parser.cr" -o "$scratch/precedence_parser_default"
+crystal build "$scratch/precedence_driver.cr" -o "$scratch/precedence_driver_default"
+"$scratch/precedence_driver_default" > "$scratch/precedence.out"
+diff -u "$scratch/precedence.expected" "$scratch/precedence.out"
 echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr)."
