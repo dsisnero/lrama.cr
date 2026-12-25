@@ -4,10 +4,12 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** `4e0a76c` (local; branch has not been pushed)
+- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `4e0a76c`; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix`
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md)
-- **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer}.cr`
+- **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
+- **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
+- **Reset state:** clean working tree on the latest local commit; start at Ordered Next up #1 below (PSLR LAC). Run Crystal gates sequentially, not concurrently, to avoid shared `.crystal-cache` races; `temp/` and `.crystal-cache/` are ignored.
 
 Start a resumed session with:
 
@@ -17,6 +19,8 @@ git status
 crystal spec spec/crg_grammar_spec.cr
 make spec-crg
 make lint && make test
+make spec-logos
+bash spec/integration/crystal_generator_features.sh
 ```
 
 Latest verified gates (2026-12-25):
@@ -286,49 +290,73 @@ Completed in `4e0a76c`:
   tie/no-tie candidate diagnostics.
 
 Next (grounded in local papers; see [papers/README.md](papers/README.md)):
-1. **PSLR LAC and scanner-accept completeness**: first add a Red spec for
-   lookahead correction (§3.5.2) on a state-merging/default-reduction grammar
-   showing corrected syntax-error timing/expected-token lists, and another for
-   full scanner-FSA profile rows (e.g. one-sided/tied token resolution details
-   and multiple-witness scanner conflicts) beyond pairwise rule matrices.
-   Then implement LAC state tables/runtime and derive per-state scanner-accept
-   rows (`ScannerAccepts`-style) from the scanner FSA with
-   `--report=pslr` profile metrics. Source evidence:
-   [papers/pslr1-denny-2010.pdf](papers/pslr1-denny-2010.pdf) §3.2.6–3.2.8,
-   §3.5.2 and upstream `State::ScannerAccepts`/LAC semantics. Integration
-   touches `TableBuilder`/generated runtime/parser/reporters; exit checks: LAC
-   and scanner-row specs pass, non-PSLR parser/report output stays unchanged,
-   and all gates stay green.
-2. **PSLR fixtures, layout and benchmarks**: implement named layout-token
-   auto-detection for `.crg`, compare PSLR parser/report output against
-   upstream PSLR fixtures (template argument lists, shift chains, mixed
-   contexts, fallback precedence, layout comments, token actions), and add
-   performance/code-size benchmarks.
-3. **Acceptance**: lexer ambiguity witnesses, state-splitting tests, default/Logos
-   stateless compatibility, stateful default lexer tests, and performance/code-size
-   benchmarks vs LALR/IELR `.y`.
 
-### 2. Remaining `.crg` Phase 1/2 polish
+### 1. PSLR LAC (start here)
+
+- **First Red spec:** add `spec/pslr_lac_spec.cr` (or extend runtime parser
+  specs) for a state-merging + default-reduction grammar where the current
+  parser reports a delayed syntax error or wrong expected-token list. Assert
+  lookahead correction (paper §3.5.2; upstream `%define parse.lac full`)
+  detects the error at the same input position and reports the canonical
+  expected tokens. Include a case with an explicit error action/default
+  reduction and one with a merged-state lookahead difference.
+- **Then implement:** LAC tables in `TableBuilder`/`States` plus runtime
+  lookahead correction in `src/lrama/runtime/parser.cr` and the generated
+  parser path, enabled for `lr :pslr` by default (paper §3.5.2; keep LALR/IELR
+  tables and behavior unchanged unless explicitly opted in if adding a define).
+- **Files:** `src/lrama/table_builder.cr`, `src/lrama/states.cr`,
+  `src/lrama/runtime/parser.cr`, `src/lrama/generator/templates/parser.ecr`,
+  specs/integration.
+- **Exit:** focused LAC Red/Green specs pass; existing parser/diagnostic,
+  LALR/IELR and Logos behavior stays unchanged; `make lint`, `make test`,
+  `make spec-crg`, `make spec-logos`, and the relevant integration scripts
+  pass. Record the LAC define/syntax decision and any intentional boundary in
+  this plan.
+
+### 2. PSLR scanner-accept rows and report metrics (after LAC)
+
+- **First Red spec:** derive a `ScannerAccepts`-style table from the scanner
+  FSA and assert per-parser-state rows for one-sided/tied tokens, multiple
+  conflict witnesses, and fallback-row decisions beyond the current pairwise
+  rule matrices; assert `--report=pslr` renders scanner/profile metrics.
+- **Then implement:** structured scanner-conflict rows using
+  `LexicalConflictAnalyzer`/`LexerBuilder`/`TableBuilder`, lexical tie closure
+  and layout rows, `--report=pslr` profile/split metrics, and wire generated
+  runtime/precedence lookup to those rows where the pairwise matrix is
+  insufficient.
+- **Source evidence:** [papers/pslr1-denny-2010.pdf](papers/pslr1-denny-2010.pdf)
+  §3.2.6–3.2.8, §3.5.1 and upstream `State::ScannerAccepts` semantics.
+- **Exit:** scanner-row/report specs pass, normal profiles/parse outputs and
+  LALR/IELR/Logos behavior stay unchanged, all gates green.
+
+### 3. PSLR fixtures, layout and benchmarks
+
+- Implement named layout-token auto-detection for `.crg` (including
+  `YYLAYOUT*` semantics and layout profile injection), compare PSLR
+  parser/report output against upstream PSLR fixtures (template argument lists,
+  shift chains, mixed contexts, fallback precedence, layout comments, token
+  actions), and add performance/code-size benchmarks.
+
+### 4. Remaining `.crg` polish, performance and acceptance
 
 - Custom error-token/value repair declarations (or safe fallback behavior for
-  nonprimitive typed repair tokens).
-- Harden Crystal action scanning for heredocs and complex expressions; preserve
-  `.crg` line mapping in generated source comments; avoid redundant action casts.
-- `@[public]`/module composition and fallible actions (`=>?`) if needed.
-- Synthetic helper hiding in reports/diagrams; optionally hide generated helper
-  names while keeping link targets valid.
-- Explicit `--crystal-grammar` flag only if CLI lifecycle fixtures are updated.
-- Port a committed `.crg` example (e.g., MiniLang or iCalendar) and add a short
-  migration guide from `.y` to `.crg`; `stash@{0}` contains the older `.y` iCalendar
-  example if useful as a reference.
-
-### 3. Performance and validation
-
+  nonprimitive typed repair tokens); harden action scanners (heredocs/complex
+  expressions), preserve `.crg` line mapping in generated source comments and
+  avoid redundant action casts; `@[public]` module composition/fallible actions
+  (`=>?`) if needed; hide synthetic helpers in reports/diagrams; optionally add
+  `--crystal-grammar` with updated CLI lifecycle fixtures; commit a `.crg`
+  example (MiniLang/iCalendar) and short `.y`→`.crg` migration guide (the old
+  `.y` iCalendar example is in `stash@{0}` if useful).
 - Benchmark `.crg` vs `.y` code generation and generated parser runtime under
   LALR/IELR, default/Logos lexers, and stateful lexer mode.
+- Acceptance: lexer ambiguity witnesses, state-splitting tests, default/Logos
+  stateless compatibility, stateful default lexer tests, and performance/code-size
+  benchmarks vs LALR/IELR `.y`.
 - Keep gates green: `make lint`, `make test`, `make spec-crg`, `make spec-logos`
-  (when touching grammar lexer/generator), and `spec/integration/parameterized_contracts.sh`
-  (when touching inline/parameterized rules).
+  (when touching grammar lexer/generator), and
+  `spec/integration/parameterized_contracts.sh` (when touching
+  inline/parameterized rules); run Crystal builds sequentially to avoid shared
+  `.crystal-cache` contention.
 
 ## Principles
 
