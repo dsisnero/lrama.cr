@@ -14,12 +14,13 @@ interpolation, regex fragments, lexer states, error productions, annotations,
 CLI `.crg` detection) with unit specs and `make spec-crg` execution coverage.
 Structured `LexerSpec::TokenPattern` metadata and PSLR lexical declarations
 (`symbol_set`, `lex_prec`, `lex_tie`, `lex_no_tie`, and `layout`) are parsed,
-lowered and validated, and `Lrama::LexicalConflictAnalyzer` reports pairwise
-identity/length conflicts with witnesses and precedence/tie resolution.
-Remaining work and the ordered next steps are tracked in
-[docs/crystal-generator.md](crystal-generator.md) (scanner profiles, PSLR
-parser integration, richer error-token repair declarations, scanner hardening,
-helper hiding, and benchmarks).
+lowered and validated, `Lrama::LexicalConflictAnalyzer` reports pairwise
+identity/length conflicts with witnesses and precedence/tie resolution, and
+default generated lexers support profile-aware `next_token(profile)` scanning
+with `Lrama::Runtime::TokenProfile`. Remaining work and the ordered next steps
+are tracked in [docs/crystal-generator.md](crystal-generator.md) (parser-state
+profiles, PSLR parser integration, richer error-token repair declarations,
+scanner hardening, helper hiding, and benchmarks).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly
@@ -505,6 +506,13 @@ end
   `#lexical_precedences`, `#lexical_ties`, `#lexical_no_ties` and
   `#symbol_sets`. `LexerSpec::Rule` is a compatibility view over a
   `TokenPattern` for the existing generator and lexer builder.
+- Default generated lexers expose `next_token(profile : Lrama::Runtime::TokenProfile)`.
+  `TokenProfile` holds normalized accepted token symbols; profile scanning
+  considers only accepted token rules plus skip/layout rules, selects longest
+  match with rule-order ties, and returns tokens/errors like `next_token`. `LexerBuilder::Tables#accept_rules` retains every accepting rule
+  per DFA state for this path. Logos generated lexers keep `next_token` on their
+  INITIAL-only fallback and raise `"Logos generated lexer does not support token
+  profiles"` for profile requests.
 
 ### 4.3 Precedence block
 
@@ -971,7 +979,9 @@ substitution. `.crg` should avoid that path:
   lowering/validation, and pairwise identity/length conflict witnesses with
   precedence/tie/no-tie statuses are implemented.)
 - `lex_prec`, `lex_tie`, `lex_no_tie`, layout/layout-token handling.
-- State-aware scanner API and generated profile tables (next).
+- State-aware scanner API and generated profile tables (implemented as manual
+  `next_token(profile)` plus accept-rule tables; parser-state profile wiring is
+  next).
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
 
 **Acceptance**
