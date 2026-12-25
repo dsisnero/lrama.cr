@@ -94,7 +94,11 @@ module Lrama
     private def compute_status(grammar : Grammar)
       states = States.new(grammar, @tracer)
       states.compute
-      states.compute_ielr if grammar.ielr_defined?
+      if grammar.pslr_defined?
+        states.compute_pslr
+      elsif grammar.ielr_defined?
+        states.compute_ielr
+      end
       tables = TableBuilder.new(states, grammar).to_tables
       {states, tables}
     end

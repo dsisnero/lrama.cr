@@ -9,12 +9,14 @@ module Lrama
     end
 
     getter states : Array(State)
+    getter pslr_lexical_inadequacies : Array(PslrLexicalInadequacy)
 
     @nterm_transitions : Array(State::Action::Goto)?
 
     def initialize(@grammar : Grammar, @tracer : Tracer = Tracer.new)
       @bitmap_to_terms_cache = {} of Array(Int32) => Array(Grammar::Symbol)
       @states = [] of State
+      @pslr_lexical_inadequacies = [] of PslrLexicalInadequacy
       @direct_read_sets = {} of State::Action::Goto => Bitmap::Bitmap
       @reads_relation = {} of State::Action::Goto => Array(State::Action::Goto)
       @read_sets = {} of State::Action::Goto => Bitmap::Bitmap
@@ -32,19 +34,31 @@ module Lrama
     end
 
     def compute_ielr
+      compute_split_states(pslr: false)
+    end
+
+    def compute_pslr
+      compute_split_states(pslr: true)
+    end
+
+    private def compute_split_states(pslr : Bool)
       report_duration(:clear_conflicts) { clear_conflicts }
       report_duration(:compute_predecessors) { compute_predecessors }
       report_duration(:compute_follow_kernel_items) { compute_follow_kernel_items }
       always_follows = report_duration(:compute_always_follows) { compute_always_follows }
       report_duration(:compute_goto_follows) { compute_goto_follows(always_follows) }
+      annotate_pslr_lexical_inadequacies if pslr
       report_duration(:compute_inadequacy_annotations) { compute_inadequacy_annotations }
       states_count_before_split = @states.size
       report_duration(:split_states) { split_states }
+      finalize_pslr_lexical_inadequacies if pslr
       if @states.size != states_count_before_split
+        @nterm_transitions = nil
         report_duration(:clear_look_ahead_sets) { clear_look_ahead_sets }
         report_duration(:compute_look_ahead_sets) { compute_look_ahead_sets }
       end
-      report_duration(:compute_conflicts) { compute_conflicts(:ielr) }
+      lr_type = pslr ? :pslr : :ielr
+      report_duration(:compute_conflicts) { compute_conflicts(lr_type) }
       report_duration(:compute_default_reduction) { compute_default_reduction }
     end
 
@@ -116,6 +130,10 @@ module Lrama
 
     def ielr_defined?
       @grammar.ielr_defined?
+    end
+
+    def pslr_defined?
+      @grammar.pslr_defined?
     end
 
     def reads_relation
@@ -446,7 +464,7 @@ module Lrama
       when :lalr
         shift_prec.mark_used_by_lalr(resolved_conflict)
         reduce_prec.mark_used_by_lalr(resolved_conflict)
-      when :ielr
+      when :ielr, :pslr
         shift_prec.mark_used_by_ielr(resolved_conflict)
         reduce_prec.mark_used_by_ielr(resolved_conflict)
       end
@@ -586,6 +604,96 @@ module Lrama
         end
       end
       @nterm_transitions = nil
+    end
+
+    # ameba:disable Metrics/CyclomaticComplexity
+    private def annotate_pslr_lexical_inadequacies
+      @pslr_lexical_inadequacies = [] of PslrLexicalInadequacy
+      spec = @grammar.lexer_spec
+      return unless spec
+      conflicts = LexicalConflictAnalyzer.new(spec).analyze
+      return if conflicts.empty?
+
+      symbols = {} of String => Grammar::Symbol
+      @grammar.terms.each do |term|
+        symbols[term.name] = term
+        symbols[term.display_name] = term
+        if alias_name = term.alias_name
+          symbols[alias_name] = term
+        end
+      end
+
+      resolved = [] of Tuple(LexicalConflict, Grammar::Symbol, Grammar::Symbol)
+      conflicts.each do |conflict|
+        left = symbols[conflict.left]?
+        right = symbols[conflict.right]?
+        next unless left && right
+        resolved << {conflict, left, right}
+      end
+      return if resolved.empty?
+
+      @states.each do |state|
+        actions = lexical_acceptance_actions(state)
+        next if actions.empty?
+        annotated = Set(Int32).new
+        resolved.each do |conflict, left, right|
+          left_number = left.number
+          right_number = right.number
+          next unless left_number && right_number
+          left_actions = actions[left_number]?
+          right_actions = actions[right_number]?
+          next unless left_actions && right_actions
+          @pslr_lexical_inadequacies << PslrLexicalInadequacy.new(state.id, conflict)
+          [{left, left_number, left_actions}, {right, right_number, right_actions}].each do |sym, number, token_actions|
+            next if token_actions.all?(State::Action::Shift)
+            next unless annotated.add?(number)
+            state.annotate_lexical_acceptance(sym, token_actions)
+          end
+        end
+      end
+    end
+
+    private def lexical_acceptance_actions(state : State) : Hash(Int32, Array(State::Action::Shift | State::Action::Reduce))
+      result = {} of Int32 => Array(State::Action::Shift | State::Action::Reduce)
+      state.term_transitions.each do |shift|
+        if number = shift.next_sym.number
+          (result[number] ||= [] of State::Action::Shift | State::Action::Reduce) << shift
+        end
+      end
+      state.reduces.each do |reduce|
+        pslr_reduce_lookahead(state, reduce).each do |token|
+          if number = token.number
+            (result[number] ||= [] of State::Action::Shift | State::Action::Reduce) << reduce
+          end
+        end
+      end
+      result
+    end
+
+    private def pslr_reduce_lookahead(state : State, reduce : State::Action::Reduce) : Array(Grammar::Symbol)
+      if lookahead = reduce.look_ahead
+        return lookahead
+      end
+      item = reduce.item
+      if item.position == 0
+        lhs = item.rule.lhs
+        return [] of Grammar::Symbol unless lhs
+        return state.goto_follow_set(lhs)
+      end
+      state.item_lookahead_set[item]? || ([] of Grammar::Symbol)
+    end
+
+    private def finalize_pslr_lexical_inadequacies
+      return if @pslr_lexical_inadequacies.empty?
+      by_id = {} of Int32 => State
+      @states.each { |state| by_id[state.id] = state }
+      @pslr_lexical_inadequacies.each do |inadequacy|
+        state = by_id[inadequacy.state_id]?
+        next unless state
+        ids = state.ielr_isocores.map(&.id)
+        ids.sort!
+        inadequacy.split_state_ids = ids
+      end
     end
 
     private def compute_inadequacy_annotations

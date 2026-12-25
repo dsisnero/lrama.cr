@@ -100,10 +100,8 @@ module Lrama
         end
         if lr_type = @ast.lr_type
           case lr_type
-          when "lalr", "ielr"
+          when "lalr", "ielr", "pslr"
             @grammar.define["lr.type"] = lr_type
-          when "pslr"
-            error("lr :pslr is not implemented yet", @default_location)
           else
             error("unknown lr type: #{lr_type}", @default_location)
           end

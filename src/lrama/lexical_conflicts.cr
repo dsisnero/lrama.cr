@@ -30,6 +30,46 @@ module Lrama
     end
   end
 
+  class PslrLexicalInadequacy
+    getter state_id : Int32
+    getter conflict : LexicalConflict
+    property split_state_ids : Array(Int32)
+
+    def initialize(@state_id : Int32, @conflict : LexicalConflict)
+      @split_state_ids = [] of Int32
+    end
+
+    def left
+      conflict.left
+    end
+
+    def right
+      conflict.right
+    end
+
+    def kind
+      conflict.kind
+    end
+
+    def witness
+      conflict.witness
+    end
+
+    def resolution
+      conflict.resolution
+    end
+
+    def resolved_by_split? : Bool
+      split_state_ids.size > 1
+    end
+
+    def to_s(io : IO) : Nil
+      io << "state " << state_id << " " << kind << " conflict " << left << "/" << right
+      io << " witness=" << witness.inspect << " resolution=" << resolution
+      io << " split_states=" << split_state_ids.join(",")
+    end
+  end
+
   class LexicalConflictAnalyzer
     alias ProductKey = NamedTuple(left: Int32, right: Int32, has_left: Bool, has_right: Bool)
     alias PatternEntry = NamedTuple(name: String, states: Array(String), dfa: LexerBuilder::Tables)

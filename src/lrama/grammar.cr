@@ -545,6 +545,10 @@ module Lrama
       @define.has_key?("lr.type") && @define["lr.type"] == "ielr"
     end
 
+    def pslr_defined?
+      @define.has_key?("lr.type") && @define["lr.type"] == "pslr"
+    end
+
     def fill_sym_to_rules
       @rules.each do |rule|
         lhs = rule.lhs

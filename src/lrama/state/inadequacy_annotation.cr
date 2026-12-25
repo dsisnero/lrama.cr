@@ -9,12 +9,14 @@ module Lrama
       getter token : Grammar::Symbol
       getter actions : Array(Action)
       getter contribution_matrix : ContributionMatrix
+      getter? lexical : Bool
 
       def initialize(
         @state : State,
         @token : Grammar::Symbol,
         @actions : Array(Action),
         @contribution_matrix : ContributionMatrix,
+        @lexical : Bool = false,
       )
       end
 

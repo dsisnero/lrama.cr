@@ -9,7 +9,7 @@ module Lrama
       end
 
       def report(io : IO, states : Lrama::States) : Nil
-        return unless @enabled && states.ielr_defined?
+        return unless @enabled && (states.ielr_defined? || states.pslr_defined?)
         cores = lalr_isocores_with_splits(states)
         return if cores.empty?
         @incoming_transitions = build_incoming_transitions(states)

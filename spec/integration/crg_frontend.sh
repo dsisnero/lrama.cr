@@ -426,4 +426,55 @@ crystal build -Duse_logos_generated_lexer "$scratch/lookahead_parser.cr" -o "$sc
 crystal build -Duse_logos_generated_lexer "$scratch/lookahead_logos_driver.cr" -o "$scratch/lookahead_driver_logos"
 "$scratch/lookahead_driver_logos" > "$scratch/lookahead_logos.out"
 diff -u "$scratch/lookahead_logos.expected" "$scratch/lookahead_logos.out"
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead)."
+
+cat > "$scratch/pslr.crg" <<'CRG'
+grammar PslrCrg
+  start document
+  lr :pslr
+  require "../../src/lrama/runtime"
+  tokens do
+    skip /[ \t]+/
+    token OPEN : String = "<"
+    token NUMBER : String = "#"
+    token A : String = /a/
+    token ANGLE : String = ">"
+    token RSHIFT : String = ">>"
+  end
+  rule document : String
+    | value: p1 => value
+    | value: p2 => value
+  end
+  rule p1 : String
+    | OPEN, value: x, ANGLE => value
+  end
+  rule p2 : String
+    | NUMBER, value: x, RSHIFT => value
+  end
+  rule x : String
+    | A => "x"
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/pslr.crg" -o "$scratch/pslr_parser.cr"
+cat > "$scratch/pslr_driver.cr" <<'CR'
+require "./pslr_parser"
+parser = PslrParser.new
+status = parser.parse(PslrParserLexer.new("<a>"))
+puts "p1=#{status}:#{parser.result.inspect}"
+parser = PslrParser.new
+status = parser.parse(PslrParserLexer.new("#a>>"))
+puts "p2=#{status}:#{parser.result.inspect}"
+CR
+cat > "$scratch/pslr.expected" <<'EXPECTED'
+p1=0:"x"
+p2=0:"x"
+EXPECTED
+for backend in default logos; do
+  flags=()
+  if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/pslr_parser.cr" -o "$scratch/pslr_$backend"
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/pslr_driver.cr" -o "$scratch/pslr_driver_$backend"
+  "$scratch/pslr_driver_$backend" > "$scratch/pslr_$backend.out"
+  diff -u "$scratch/pslr.expected" "$scratch/pslr_$backend.out"
+done
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr)."

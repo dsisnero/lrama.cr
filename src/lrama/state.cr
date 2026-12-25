@@ -8,7 +8,7 @@ require "./state/item"
 module Lrama
   class State
     alias Transition = Action::Shift | Action::Goto
-    alias AnnotationKey = Tuple(Int32, Grammar::Symbol, Array(InadequacyAnnotation::Action), InadequacyAnnotation::ContributionMatrix)
+    alias AnnotationKey = Tuple(Int32, Grammar::Symbol, Array(InadequacyAnnotation::Action), InadequacyAnnotation::ContributionMatrix, Bool)
     alias AnnotationIndexes = Hash(Int32, Set(AnnotationKey))
     alias DominantContributions = Hash(InadequacyAnnotation, Array(InadequacyAnnotation::Action)?)
     alias ItemPair = Tuple(State, Item)
@@ -319,6 +319,12 @@ module Lrama
         current = stored.fetch(entry) do
           stored[entry] = entry.dominant_contribution(item_lookahead_set, kernels)
         end
+        if entry.lexical?
+          incoming = incoming_contributions.fetch(entry) do
+            incoming_contributions[entry] = entry.dominant_contribution(filtered_lookahead, kernels)
+          end
+          next current == incoming
+        end
         next true if current.nil?
         incoming = incoming_contributions.fetch(entry) do
           incoming_contributions[entry] = entry.dominant_contribution(filtered_lookahead, kernels)
@@ -392,6 +398,34 @@ module Lrama
       end
     end
 
+    def annotate_lexical_acceptance(token : Grammar::Symbol, actions : Array(Action::Shift | Action::Reduce))
+      return if actions.empty?
+      matrix = InadequacyAnnotation::ContributionMatrix.new
+      actions.each do |action|
+        if action.is_a?(Action::Shift)
+          matrix[action] = nil
+        else
+          rule = action.item.rule
+          contributions = Bitmap::Bitmap.new
+          if rule.empty_rule?
+            lhs = lhs_contributions(rule.lhs || raise("Rule lhs missing"), token)
+            if lhs.empty?
+              matrix[action] = nil
+              next
+            end
+            kernels.each_with_index { |kernel, index| contributions << index if lhs[kernel]? }
+          else
+            kernels.each_with_index do |kernel, index|
+              contributions << index if kernel.rule == rule && kernel.end_of_rule?
+            end
+          end
+          matrix[action] = contributions
+        end
+      end
+      lexical_annotation = InadequacyAnnotation.new(self, token, actions, matrix, true)
+      append_annotation_list([lexical_annotation])
+    end
+
     def annotate_predecessor(predecessor : State, annotations : Array(InadequacyAnnotation) = annotation_list, indexes : AnnotationIndexes = AnnotationIndexes.new) : Bool
       always_contributions = {} of Grammar::Symbol => Hash(Item, Bool)
       propagating = [] of InadequacyAnnotation
@@ -416,7 +450,7 @@ module Lrama
           end
         end
         next unless propagates
-        propagating << InadequacyAnnotation.new(entry.state, entry.token, entry.actions, matrix)
+        propagating << InadequacyAnnotation.new(entry.state, entry.token, entry.actions, matrix, entry.lexical?)
       end
       predecessor.append_annotation_list(propagating, indexes)
     end
@@ -445,7 +479,7 @@ module Lrama
     end
 
     private def annotation_key(entry : InadequacyAnnotation) : AnnotationKey
-      {entry.state.id, entry.token, entry.actions, entry.contribution_matrix}
+      {entry.state.id, entry.token, entry.actions, entry.contribution_matrix, entry.lexical?}
     end
 
     def first_kernels

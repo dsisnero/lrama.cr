@@ -40,7 +40,7 @@ module Lrama
         report_duration(:report_precedences) { @precedences.report(io, states) }
         report_duration(:report_grammar) { @grammar.report(io, states) }
         report_duration(:report_ielr) { @ielr.report(io, states) }
-        report_duration(:report_states) { @states.report(io, states, ielr: states.ielr_defined?) }
+        report_duration(:report_states) { @states.report(io, states, ielr: states.ielr_defined? || states.pslr_defined?) }
       end
     end
   end
