@@ -661,26 +661,13 @@ module Lrama
         end
       end
       state.reduces.each do |reduce|
-        pslr_reduce_lookahead(state, reduce).each do |token|
+        state.acceptable_reduce_lookahead(reduce).each do |token|
           if number = token.number
             (result[number] ||= [] of State::Action::Shift | State::Action::Reduce) << reduce
           end
         end
       end
       result
-    end
-
-    private def pslr_reduce_lookahead(state : State, reduce : State::Action::Reduce) : Array(Grammar::Symbol)
-      if lookahead = reduce.look_ahead
-        return lookahead
-      end
-      item = reduce.item
-      if item.position == 0
-        lhs = item.rule.lhs
-        return [] of Grammar::Symbol unless lhs
-        return state.goto_follow_set(lhs)
-      end
-      state.item_lookahead_set[item]? || ([] of Grammar::Symbol)
     end
 
     private def finalize_pslr_lexical_inadequacies

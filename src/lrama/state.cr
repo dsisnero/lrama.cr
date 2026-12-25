@@ -183,6 +183,25 @@ module Lrama
       term_transitions.reject(&.not_selected)
     end
 
+    def acceptable_reduce_lookahead(reduce : Action::Reduce) : Array(Grammar::Symbol)
+      not_selected = reduce.not_selected_symbols
+      if lookahead = reduce.look_ahead
+        tokens = lookahead - not_selected
+        return tokens unless tokens.empty?
+      end
+      item = reduce.item
+      if item.position == 0
+        lhs = item.rule.lhs
+        return [] of Grammar::Symbol unless lhs
+        return goto_follow_set(lhs) - not_selected
+      end
+      lookahead_set = @item_lookahead_set || item_lookahead_set
+      if tokens = lookahead_set[item]?
+        return tokens - not_selected
+      end
+      [] of Grammar::Symbol
+    end
+
     def transitions
       @transitions_cache ||= @_transitions.map do |next_sym, to_items|
         to_state = @items_to_state[to_items]

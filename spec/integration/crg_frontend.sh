@@ -464,10 +464,15 @@ puts "p1=#{status}:#{parser.result.inspect}"
 parser = PslrParser.new
 status = parser.parse(PslrParserLexer.new("#a>>"))
 puts "p2=#{status}:#{parser.result.inspect}"
+profiles = (0...parser.yypact.size).map { |state| parser.state_token_profile(state).symbols }
+angle = PslrParser::YYSYMBOL_ANGLE
+shift = PslrParser::YYSYMBOL_RSHIFT
+puts "profiles=#{profiles.count { |profile| profile == [angle] }}:#{profiles.count { |profile| profile == [shift] }}"
 CR
 cat > "$scratch/pslr.expected" <<'EXPECTED'
 p1=0:"x"
 p2=0:"x"
+profiles=2:2
 EXPECTED
 for backend in default logos; do
   flags=()

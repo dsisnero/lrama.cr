@@ -89,6 +89,28 @@ module Lrama
 
     private def compute_state_token_profiles : Array(Array(Int32))
       profiles = Array.new(@states.states.size) { [] of Int32 }
+      if @grammar.pslr_defined?
+        compute_pslr_token_profiles(profiles)
+      else
+        @states.states.each do |state|
+          next if state.id < 0 || state.id >= profiles.size
+          symbols = [] of Int32
+          state.selected_term_transitions.each do |shift|
+            if number = shift.next_sym.number
+              symbols << number
+            end
+          end
+          symbols.uniq!
+          symbols.sort!
+          profiles[state.id] = symbols
+        end
+      end
+      profiles
+    end
+
+    private def compute_pslr_token_profiles(profiles : Array(Array(Int32)))
+      layout_numbers = pslr_layout_token_numbers
+      tie_groups = pslr_tie_groups
       @states.states.each do |state|
         next if state.id < 0 || state.id >= profiles.size
         symbols = [] of Int32
@@ -97,11 +119,86 @@ module Lrama
             symbols << number
           end
         end
+        state.reduces.each do |reduce|
+          state.acceptable_reduce_lookahead(reduce).each do |token|
+            if number = token.number
+              symbols << number
+            end
+          end
+        end
+        state.resolved_conflicts.each do |conflict|
+          next unless conflict.which == :error
+          if number = conflict.symbol.number
+            symbols.reject! { |value| value == number }
+          end
+        end
+        symbols.concat(layout_numbers)
+        symbols = expand_pslr_ties(symbols, tie_groups)
         symbols.uniq!
         symbols.sort!
         profiles[state.id] = symbols
       end
-      profiles
+    end
+
+    private def pslr_layout_token_numbers : Array(Int32)
+      @grammar.terms.compact_map do |term|
+        name = term.name
+        display_name = term.display_name
+        next unless name.starts_with?("YYLAYOUT") || display_name.starts_with?("YYLAYOUT")
+        term.number
+      end
+    end
+
+    private def pslr_tie_groups : Array(Array(Int32))
+      spec = @grammar.lexer_spec
+      return [] of Array(Int32) unless spec
+      return [] of Array(Int32) if spec.lexical_ties.empty?
+      numbers_by_name = {} of String => Int32
+      @grammar.terms.each do |term|
+        next unless number = term.number
+        numbers_by_name[term.name] = number
+        numbers_by_name[term.display_name] = number
+        if alias_name = term.alias_name
+          numbers_by_name[alias_name] = number
+        end
+      end
+      operand_numbers = ->(name : String) do
+        names =
+          if name == "yyall"
+            @grammar.terms.map(&.name)
+          elsif members = spec.symbol_sets[name]?
+            members
+          else
+            [name]
+          end
+        names.compact_map { |token_name| numbers_by_name[token_name]? }
+      end
+      groups = [] of Array(Int32)
+      spec.lexical_ties.each do |tie|
+        members = (operand_numbers.call(tie.left) + operand_numbers.call(tie.right)).uniq
+        next if members.size < 2
+        merged = members.dup
+        groups.reject! do |group|
+          if group.any? { |number| merged.includes?(number) }
+            merged.concat(group)
+            true
+          else
+            false
+          end
+        end
+        merged.uniq!
+        groups << merged
+      end
+      groups
+    end
+
+    private def expand_pslr_ties(symbols : Array(Int32), groups : Array(Array(Int32))) : Array(Int32)
+      return symbols if groups.empty?
+      expanded = symbols.dup
+      groups.each do |group|
+        expanded.concat(group) if group.any? { |number| symbols.includes?(number) }
+      end
+      expanded
     end
 
     private struct ActionVector

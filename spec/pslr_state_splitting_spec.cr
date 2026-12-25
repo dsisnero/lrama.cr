@@ -82,6 +82,97 @@ describe "PSLR lexical inadequacy splitting" do
     lookaheads.sort.should eq([["ANGLE"], ["RSHIFT"]])
   end
 
+  it "exposes reduce-lookahead tokens in PSLR split state profiles" do
+    grammar = lower_pslr_crg(pslr_merge_grammar)
+    states = Lrama::States.new(grammar)
+    states.compute
+    states.compute_pslr
+    table = Lrama::TableBuilder.new(states, grammar)
+
+    names_by_number = {} of Int32 => String
+    grammar.symbols.each do |symbol|
+      if number = symbol.number
+        names_by_number[number] = symbol.name
+      end
+    end
+    core = states.states.find { |state| state.id == states.pslr_lexical_inadequacies.first.state_id } || raise "Missing split core"
+    profiles = core.ielr_isocores.map do |state|
+      names = table.state_token_profiles[state.id].compact_map { |number| names_by_number[number]? }
+      names.sort!
+      names
+    end
+    profiles.sort.should eq([["ANGLE"], ["RSHIFT"]])
+    table.to_tables.state_token_profiles.should eq(table.state_token_profiles)
+  end
+
+  it "expands tied tokens in PSLR state profiles" do
+    text = <<-CRG
+      grammar PslrTies
+        start document
+        lr :pslr
+        tokens do
+          token A : String = /a/
+          token B : String = /b/
+          lex_tie A, B
+        end
+        rule document : String
+          | a: A, b: B => a + b
+        end
+      end
+      CRG
+    grammar = lower_pslr_crg(text)
+    states = Lrama::States.new(grammar)
+    states.compute
+    states.compute_pslr
+    table = Lrama::TableBuilder.new(states, grammar)
+    names_by_number = {} of Int32 => String
+    grammar.symbols.each do |symbol|
+      if number = symbol.number
+        names_by_number[number] = symbol.name
+      end
+    end
+    profiles = table.state_token_profiles.map do |numbers|
+      names = numbers.compact_map { |number| names_by_number[number]? }
+      names.sort!
+      names
+    end
+    profiles.should contain(["A", "B"])
+  end
+
+  it "removes nonassoc error tokens from PSLR state profiles" do
+    text = <<-CRG
+      grammar PslrNonassoc
+        start start
+        lr :pslr
+        precedence do
+          nonassoc PLUS
+        end
+        tokens do
+          token NUM : Int32 = /[0-9]+/
+          token PLUS : String = "+"
+        end
+        rule start : String
+          | e: expr => e
+        end
+        rule expr : String
+          | n: NUM => n.to_s
+          | l: expr, PLUS, r: expr => l + r
+        end
+      end
+      CRG
+    grammar = lower_pslr_crg(text)
+    states = Lrama::States.new(grammar)
+    states.compute
+    states.compute_pslr
+    table = Lrama::TableBuilder.new(states, grammar)
+    plus = grammar.find_symbol_by_s_value!("PLUS").number || raise "Missing PLUS number"
+    error_states = states.states.select { |state| state.resolved_conflicts.any? { |conflict| conflict.which == :error } }
+    error_states.should_not be_empty
+    error_states.each do |state|
+      table.state_token_profiles[state.id].includes?(plus).should be_false
+    end
+  end
+
   it "reports inherent lexical conflicts that state splitting cannot separate" do
     text = <<-CRG
       grammar PslrInherent
