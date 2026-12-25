@@ -4,7 +4,7 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** `c1270c1` (local; branch has not been pushed)
+- **Current branch tip:** `4e0a76c` (local; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix`
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer}.cr`
@@ -20,9 +20,9 @@ make lint && make test
 ```
 
 Latest verified gates (2026-12-25):
-- full specs: **1,674 examples, 0 failures**
+- full specs: **1,675 examples, 0 failures**
 - lint: **238 files, 0 failures**
-- `make spec-crg`: passes across default and Logos backends (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row)
+- `make spec-crg`: passes across default and Logos backends (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence)
 - `make spec-logos`: default/Logos lexer specs and `logos_generated_lexer.sh` pass
 - `spec/integration/crystal_generator_features.sh`: passes default/Logos lexer error tokens and native types
 - `spec/integration/cli_lifecycle.sh`: 55 options/lifecycle, 15 boundaries, 17 CLI outcomes, 10 CLI boundaries match
@@ -57,6 +57,7 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 | `cdcf757` | `Reporter::Pslr` / explicit `--report=pslr` with lexicon inadequacy descriptions, unresolved inherent-conflict validation errors, and unchanged default reports/help/`--report=all` snapshots |
 | `d20bb92` | PSLR all-state late lookahead propagation and conflict-pair match-set compatibility (Definition 3.4.1 empty-side merging, per-origin propagated acceptance annotations) |
 | `c1270c1` | PslrLexicalInadequacy accepted profile-token diagnostics; generated `YYUNDEF`; PSLR `next_token_for` full-universe longest-match fallback and one-byte character-token fallback |
+| `4e0a76c` | PSLR runtime rule-pair identity/length precedence tables (`lex_prec` shortest/right-token/identity winners), lexically resolved fallback scanning, and one-sided lexical tie candidates with tie/no_tie suppression and `--report=pslr` output |
 
 ## Current `.crg` capabilities
 
@@ -78,9 +79,12 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
   origin using Definition 3.4.1 empty-side compatibility with propagated
   acceptance annotations. `PslrLexicalInadequacy` diagnostics include the
   state's accepted profile tokens and tie/no-tie/resolution details. PSLR
-  profile-aware `next_token_for` falls back to a full-universe longest-match
-  scan when no acceptable token matches, then to a one-byte `YYUNDEF` character
-  token; LALR/IELR profile fallback and Logos behavior stay unchanged.
+  profile-aware `next_token_for` falls back to a full-universe scan when no
+  acceptable token matches, then to a one-byte `YYUNDEF` character token;
+  generated PSLR lexers apply rule-pair `lex_prec` identity/length precedence
+  matrices during profile/fallback scanning, and `--report=pslr` renders
+  one-sided lexical tie candidates suppressed by `lex_tie`/`lex_no_tie`.
+  LALR/IELR scan paths and Logos behavior stay unchanged.
 - `tokens do`: regex/literal patterns, `skip`/`layout`, typed tokens, converter
   `do |text| ... end` blocks, keywords (case-sensitive/case-insensitive),
   `fragment NAME = /.../` with later `{NAME}` references, `state NAME`,
@@ -119,22 +123,22 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 
 ## Known gaps / limitations
 
-1. **PSLR scanner/runtime semantics not complete**: `lr :pslr` splits lexical
+1. **PSLR parser completeness not complete**: `lr :pslr` splits lexical
    inadequacies with all-state late lookahead propagation, Definition 3.4.1
    empty-side conflict-pair match compatibility, witness/profile reports via
-   `--report=pslr`, validation errors for unresolved inherent conflicts, and
-   PSLR profile-aware full-universe longest-match plus one-byte `YYUNDEF`
-   fallback (§3.5.1). Remaining gaps: runtime profile/fallback selection still
-   uses longest match and rule order rather than `lex_prec`/`lex_tie` conflict
-   resolution tables (`lex_prec` is used by analyzer/splitting reports;
-   `lex_no_tie` is reflected in diagnostics but not selection); compatibility
-   compares conflict-pair witnesses via per-origin annotations rather than
-   exhaustive scanner-FSA prefix groups; `--report=pslr` lacks scanner-FSA
-   profile metrics; LAC (§3.5.2) and upstream PSLR fixture comparisons are
-   absent. `.crg layout` patterns are stored as kind `:layout` yet remain
-   unnamed skip rules (grammar terminals named `YYLAYOUT*` are injected into
-   PSLR profiles). Logos generated lexers reject direct profile requests and
-   use plain `next_token` fallback for parser lookahead.
+   `--report=pslr`, validation errors for unresolved inherent conflicts,
+   profile-aware fallback with one-byte `YYUNDEF` (§3.5.1), runtime
+   `lex_prec` precedence selection, and tie-candidate diagnostics. Remaining
+   gaps: runtime selection is pairwise rule-matrix resolution rather than the
+   full scanner-FSA/profile resolver (complex transitive/intransitive
+   precedence and per-state scanner-accept rows are not tabulated);
+   compatibility compares conflict-pair witnesses via per-origin annotations
+   rather than exhaustive scanner-FSA prefix groups; `--report=pslr` lacks
+   scanner-FSA/split metrics; LAC (§3.5.2) and upstream PSLR fixture
+   comparisons are absent. `.crg layout` patterns are stored as kind `:layout`
+   yet remain unnamed skip rules (grammar terminals named `YYLAYOUT*` are
+   injected into PSLR profiles). Logos generated lexers reject direct profile
+   requests and use plain `next_token` fallback for parser lookahead.
 2. **Type inference limits**: generic type params need explicit `item : T`
    annotations; no unification for composite annotations; parameterized inline
    rules are rejected; type-parameterized closures/higher-order args unsupported.
@@ -270,28 +274,36 @@ Completed in `c1270c1`:
   cover tied/no-tie profile diagnostics and generated fallback consumption;
   LALR/IELR/Logos fallback behavior stays unchanged.
 
+Completed in `4e0a76c`:
+- **PSLR runtime lexical precedence and tie candidates**: generated PSLR lexers
+  emit rule-pair identity/length precedence matrices from `lex_prec` and apply
+  shortest, right-token, and identity precedence winners during profile and
+  fallback scanning; LALR/IELR scan paths remain unchanged. `States` computes
+  one-sided lexical tie candidates from `LexicalConflictAnalyzer`, suppresses
+  them for `lex_tie`/`lex_no_tie` operands (including sets/`yyall`), and
+  `Reporter::Pslr` renders `Lexical Tie Candidates`. Specs/integration cover
+  shortest/right-wins/identity runtime selection, fallback precedence, and
+  tie/no-tie candidate diagnostics.
+
 Next (grounded in local papers; see [papers/README.md](papers/README.md)):
-1. **PSLR scanner-conflict resolution tables and runtime precedence**: first
-   add Red specs where runtime profile/fallback scanning must select the
-   winner declared by `lex_prec` (e.g. `-s` shortest or `-<` right-token length
-   precedence) instead of longest-match/rule order, and where `lex_tie`/
-   `lex_no_tie` affect scanner conflict resolution and candidate diagnostics.
-   Then derive a structured scanner conflict/resolution table from
-   `LexicalConflictAnalyzer`/`LexerBuilder` for generated lexers (normal state
-   rows and fallback row), wire profile/fallback scanning to it, and expose
-   scanner-FSA conflict profile details in `--report=pslr`/validation. Source
-   evidence: [papers/pslr1-denny-2010.pdf](papers/pslr1-denny-2010.pdf)
-   §3.2.3–3.2.8/§3.5.1 and upstream `State::ScannerAccepts` semantics.
-   Integration touches `LexicalConflict[Analyzer]`/`TableBuilder`/generated
-   lexer runtime/`Reporter::Pslr`; exit checks: runtime precedence/tie specs
-   pass, existing profiles/parse outputs and LALR/IELR/Logos behavior stay
-   unchanged, and all gates stay green.
-2. **PSLR parser completeness and fixtures**: implement LAC (§3.5.2), named
-   layout-token auto-detection for `.crg`, exhaustive scanner-FSA prefix-group
-   compatibility, richer `--report=pslr` split/profile metrics, compare PSLR
-   parser/report output against upstream PSLR fixtures (template argument lists,
-   shift chains, mixed contexts, fallback precedence, layout comments, token
-   actions), and add performance/code-size benchmarks.
+1. **PSLR LAC and scanner-accept completeness**: first add a Red spec for
+   lookahead correction (§3.5.2) on a state-merging/default-reduction grammar
+   showing corrected syntax-error timing/expected-token lists, and another for
+   full scanner-FSA profile rows (e.g. one-sided/tied token resolution details
+   and multiple-witness scanner conflicts) beyond pairwise rule matrices.
+   Then implement LAC state tables/runtime and derive per-state scanner-accept
+   rows (`ScannerAccepts`-style) from the scanner FSA with
+   `--report=pslr` profile metrics. Source evidence:
+   [papers/pslr1-denny-2010.pdf](papers/pslr1-denny-2010.pdf) §3.2.6–3.2.8,
+   §3.5.2 and upstream `State::ScannerAccepts`/LAC semantics. Integration
+   touches `TableBuilder`/generated runtime/parser/reporters; exit checks: LAC
+   and scanner-row specs pass, non-PSLR parser/report output stays unchanged,
+   and all gates stay green.
+2. **PSLR fixtures, layout and benchmarks**: implement named layout-token
+   auto-detection for `.crg`, compare PSLR parser/report output against
+   upstream PSLR fixtures (template argument lists, shift chains, mixed
+   contexts, fallback precedence, layout comments, token actions), and add
+   performance/code-size benchmarks.
 3. **Acceptance**: lexer ambiguity witnesses, state-splitting tests, default/Logos
    stateless compatibility, stateful default lexer tests, and performance/code-size
    benchmarks vs LALR/IELR `.y`.
