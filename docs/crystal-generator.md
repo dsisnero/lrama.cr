@@ -4,7 +4,7 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** `5da7277` (local; branch has not been pushed)
+- **Current branch tip:** `fc9970b` (local; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix`
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer}.cr`
@@ -20,9 +20,9 @@ make lint && make test
 ```
 
 Latest verified gates (2026-12-25):
-- full specs: **1,658 examples, 0 failures**
-- lint: **234 files, 0 failures**
-- `make spec-crg`: passes across default and Logos backends (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles)
+- full specs: **1,659 examples, 0 failures**
+- lint: **235 files, 0 failures**
+- `make spec-crg`: passes across default and Logos backends (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead)
 - `make spec-logos`: default/Logos lexer specs and `logos_generated_lexer.sh` pass
 - `spec/integration/parameterized_contracts.sh`: passes across both frontends/backends
 
@@ -48,6 +48,7 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 | `c4643e8` | `LexicalConflictAnalyzer` over `TokenPattern` IR: per-pattern DFAs, paired product witness search for identity/length conflicts, shared-state filtering, skip/layout exclusion, and `lex_prec`/`lex_tie`/`lex_no_tie` resolution |
 | `56c1650` | `Runtime::TokenProfile`, all accepting rules per DFA state, generated `next_token(profile)` scanning on default lexer (skip/layout always allowed), Logos explicit unsupported-profile fallback |
 | `5da7277` | Per-state shift-action token profiles in `TableBuilder`/`Tables`, emitted `STATE_TOKEN_PROFILES`, and generated `state_token_profile(state)` lookup |
+| `fc9970b` | Profile-aware parser lookahead via `Runtime::Lexer#next_token_for`, `ParserCore#state_profile_for`, generated lexer fallback scanning, and custom-lexer/Logos compatibility |
 
 ## Current `.crg` capabilities
 
@@ -68,7 +69,10 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
   source-order among accepted token rules); Logos raises an explicit
   unsupported-profile error while keeping its INITIAL-only fallback. Generated
   parsers expose `state_token_profile(state : Int32)` from sorted shift-action
-  tables (`STATE_TOKEN_PROFILES`) with bounds-checked unknown-state errors.
+  tables (`STATE_TOKEN_PROFILES`) with bounds-checked unknown-state errors, and
+  parser lookahead uses `next_token_for(state_profile_for(current_state))` with
+  plain `next_token` fallback for empty profiles, profile misses, custom lexers,
+  and Logos.
 - `precedence do`: `left`/`right`/`nonassoc`/`precedence`, plus named levels such
   as `precedence :unary`.
 - `params do` (`common`/`parse`/`lex`), `hooks do` (all five hooks), `initial do`.
@@ -88,16 +92,17 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 
 ## Known gaps / limitations
 
-1. **PSLR parser integration not implemented**: `lr :pslr` still errors.
+1. **PSLR state splitting not implemented**: `lr :pslr` still errors.
    Structured `LexerSpec::TokenPattern` IR, lexical declarations, pairwise
-   conflict analysis, profile-aware `next_token(profile)` scanning, and
-   generated shift-action `state_token_profile(state)` lookups exist, but the
-   parse loop does not yet consume profiles automatically; there is no
-   transitive tie closure, PSLR state splitting, LAC, or `--report=pslr`.
-   `layout` patterns are stored as kind `:layout` yet generated lexers still
-   treat them like `skip`; token names starting `YYLAYOUT` are not auto-layout
-   yet, and `lex_tie`/`lex_no_tie`/conflict metadata does not affect runtime
-   matching yet. Logos generated lexers reject profile requests explicitly.
+   conflict analysis, profile-aware scanning/lookahead, and generated
+   shift-action `state_token_profile(state)` lookups exist, but profiles contain
+   only shift tokens (no reduce-lookahead/error/tie/layout expansion), and there
+   is no lexical-inadequacy state splitting, transitive tie closure, LAC, or
+   `--report=pslr`. `layout` patterns are stored as kind `:layout` yet generated
+   lexers still treat them like `skip`; token names starting `YYLAYOUT` are not
+   auto-layout yet, and `lex_tie`/`lex_no_tie`/conflict metadata does not affect
+   runtime matching yet. Logos generated lexers reject direct profile requests
+   and use plain `next_token` fallback for parser lookahead.
 2. **Type inference limits**: generic type params need explicit `item : T`
    annotations; no unification for composite annotations; parameterized inline
    rules are rejected; type-parameterized closures/higher-order args unsupported.
@@ -166,23 +171,32 @@ Completed in `5da7277`:
   table shift actions for every state; integration checks `>`/`>>` ambiguity,
   state lookup, unchanged LALR/Logos parse output, and invalid states.
 
+Completed in `fc9970b`:
+- **Profile-aware parser lookahead**: `Runtime::Lexer#next_token_for(profile)`
+  defaults to `next_token`; `ParserCore#state_profile_for` uses generated
+  current-state profiles to fetch lookahead through `next_token_for`, with
+  plain `next_token` fallback for empty profiles, lexer profile misses,
+  custom lexers, and Logos. Default generated lexers implement fallback
+  scanning with index/location rollback. Integration proves `<>>` parses as
+  `>` `>` through state profiles, `>>` still parses as RSHIFT, manual lexers
+  work, and Logos parser output stays unchanged.
+
 Next:
-1. **Profile-aware parser lookahead**: first add a Red spec for an ambiguous
-   `>`/`>>` grammar whose state accepts only `>` at one point and `>>` at
-   another; expect parsing to succeed through state profiles while custom
-   lexers/callers using plain `next_token` remain supported. Then add an optional
-   runtime profile-lexer contract and have generated parser lookahead use
-   `state_token_profile(current_state)` with fallback to `next_token`. Source
-   evidence: upstream PSLR state-row accepted-token scanning in
+1. **PSLR lexical inadequacy analysis and state splitting**: first add a Red
+   spec for a merged state whose contexts accept disjoint tokens with an
+   identity/length lexical conflict (for example `>`/`>>`), expecting PSLR
+   analysis to report the lexical inadequacy with witness and split the state
+   (or report an unresolved conflict) without changing default LALR/IELR
+   outputs. Then extend existing IELR annotations/splitting with lexical
+   conflicts from `LexicalConflictAnalyzer` and add `lr :pslr` selection. Source
+   evidence: upstream PSLR NEWS / PR #774 semantics retained in
    [crystal-grammar.md](crystal-grammar.md#16-lrama-pslr-direction).
-   Integration touches `runtime/parser.cr`, generated parser hooks, and lexer
-   interfaces; no PSLR state splitting yet. Exit: ambiguous grammar parses via
-   state-profile lookahead on default backend, existing runtime/custom lexer
-   tests and Logos fallback remain unchanged, and all gates stay green.
-2. **PSLR lexical inadequacies/state splitting**: extend existing IELR
-   annotations/splitting with lexical conflicts, add `lr :pslr`,
-   `--report=pslr`, transitive tie closure/layout handling, and compare against
-   upstream PSLR fixtures.
+   Integration touches `State`/`States` annotations and splitting; exit checks:
+   lexical-inadequacy witness/splitting specs pass, LALR/IELR default tables and
+   Logos fallback remain unchanged, and all gates stay green.
+2. **PSLR reports and runtime completeness**: expand profiles with
+   reduce-lookahead/error/tie/layout tokens, add transitive tie closure,
+   `--report=pslr`, LAC, and compare PSLR parser output against upstream fixtures.
 3. **Acceptance**: lexer ambiguity witnesses, state-splitting tests, default/Logos
    stateless compatibility, stateful default lexer tests, and performance/code-size
    benchmarks vs LALR/IELR `.y`.
