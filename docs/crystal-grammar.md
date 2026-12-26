@@ -441,6 +441,9 @@ grammar MiniLang
 end
 ```
 
+- Generated `.crg` parsers automatically require `lrama/runtime`; explicit
+  `require` lines remain available for additional dependencies and
+  `native.require` can override or disable the runtime require.
 - `grammar Name`: declares grammar name and namespace metadata. Output parser
   class name still defaults from the `-o` filename for existing generator
   compatibility; a later setting can override it.

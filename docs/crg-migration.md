@@ -29,6 +29,7 @@ supported.
 | `alt %prec NAME` | `| @[precedence(:NAME)] ... => ...` on the alternative |
 | `error` in a rule | `| error => ...` (same recovery runtime) |
 | `prologue` / `epilogue` | `prologue <<< ... >>>` / `epilogue <<< ... >>>` |
+| runtime `require` in prologue | Automatic: generated `.crg` parsers always require the runtime (`native.require` can override/disable) |
 
 ## Before and after
 
@@ -59,7 +60,6 @@ expr: NUM { $$ = $1; }
 grammar Calc
   start start
   lr :lalr
-  require "../src/lrama/runtime"
 
   tokens do
     skip /[ \t\r\n]+/
@@ -108,6 +108,10 @@ temp/minilang_parser < examples/minilang_input.txt
 - Named `YYLAYOUT*` tokens are scanner-only layout tokens: they are injected
   into PSLR profiles, discarded by generated lexers, and must not appear in
   grammar rules.
+- `.crg` grammars do not need to write `require` for `lrama/runtime`: the
+  generated parser always requires it (`native.require` can override the path or
+  disable the automatic require). Explicit `require` lines remain available for
+  additional dependencies.
 
 ## Intentional `.crg` boundaries
 

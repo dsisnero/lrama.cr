@@ -109,8 +109,11 @@ add object/struct/composite types to a per-parser semantic channel. `Parser#resu
 exposes the accepted start-symbol value, is typed from the start symbol's tag when
 available, and resets at the start of each parse.
 
-Generated files can include their runtime require automatically with
-`%define native.require "lrama/runtime"`. Unmatched lexer bytes raise by default
+Generated `.crg` files always include their runtime require automatically (the
+CLI resolves the path relative to the output file; direct generation uses
+`lrama/runtime`). `.y` grammars and explicit overrides can set
+`%define native.require "lrama/runtime"` (or an empty value to disable it).
+Unmatched lexer bytes raise by default
 for compatibility; `%define lexer.error_token true` instead emits an error token
 with locations so parser diagnostics and `-e` recovery can handle lexical errors. The generated
 `ParserNameSemanticTypes` module exposes Value, Token and Lexer aliases; this

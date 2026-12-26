@@ -4,7 +4,7 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `5d3b5ed`; branch has not been pushed)
+- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `cd4ad7e`; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix` (the iCalendar `.y` example was converted to [examples/ical.crg](../examples/ical.crg))
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md); [migration guide](crg-migration.md)
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
@@ -25,7 +25,7 @@ bash spec/integration/crystal_generator_features.sh
 ```
 
 Latest verified gates (2026-12-25):
-- full specs: **1,710 examples, 0 failures**
+- full specs: **1,711 examples, 0 failures**
 - lint: **246 files, 0 failures**
 - `make spec-crg`: passes across default and Logos backends plus `pslr_fixtures.sh` upstream fixture scenarios (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction, named layout tokens and template/shift/mixed/layout/action/fallback fixtures, heredoc actions and safe repair flags)
 - `make spec-logos`: default/Logos lexer specs and `logos_generated_lexer.sh` pass
@@ -72,6 +72,7 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 | `a3ae8db` | PSLR fixtures, named `YYLAYOUT*` layout tokens (profile injection, discard, rule rejection, conflict analysis), self shortest/cyclic precedence fallback semantics, unresolved scanner-conflict validation, upstream fixture suite and generated size/runtime benchmarks |
 | `c265a39` | `.crg` polish: deduplicated action casts, rule-line source comments, heredoc-aware action/converter/reference scanners, synthetic-helper hiding in reports/diagrams, safe repair fallback for nonprimitive typed tokens, MiniLang example, migration guide and `.crg` vs `.y` benchmarks |
 | `5d3b5ed` | iCalendar `.crg` conversion: `error_token NAME => expr` declarations, per-alternative `@[precedence(:name)]`, input fixtures, generated parser and converted iCalendar example spec |
+| `cd4ad7e` | `.crg` automatic runtime require: generated parsers require runtime by default using a CLI-relative path (or `lrama/runtime` directly), with `native.require` override; removed manual runtime requires from `.crg` examples/fixtures |
 
 ## Current `.crg` capabilities
 
@@ -401,6 +402,13 @@ Completed in `c265a39`:
   `.y` generation/runtime benchmarks across LALR/IELR, default/Logos and
   stateful `.crg` lexer mode. Specs/integration cover casts, line comments,
   heredoc actions, synthetic hiding, repair flags and the example.
+
+Completed in `cd4ad7e`:
+- **Automatic `.crg` runtime require**: `.crg` grammars always emit the runtime
+  require by default (CLI resolves the path relative to the output file;
+  direct generation uses `lrama/runtime`), with `native.require` override or
+  disable support. Removed manual runtime requires from `.crg` examples,
+  PSLR fixtures and integration grammars; added regression coverage.
 
 Completed in `5d3b5ed`:
 - **iCalendar `.crg` conversion**: ported the stashed RFC 5545 `.y` iCalendar
