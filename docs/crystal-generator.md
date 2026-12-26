@@ -4,7 +4,7 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `cd4ad7e`; branch has not been pushed)
+- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `77f84d2`; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix` (the iCalendar `.y` example was converted to [examples/ical.crg](../examples/ical.crg))
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md); [migration guide](crg-migration.md)
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
@@ -25,8 +25,8 @@ bash spec/integration/crystal_generator_features.sh
 ```
 
 Latest verified gates (2026-12-25):
-- full specs: **1,711 examples, 0 failures**
-- lint: **246 files, 0 failures**
+- full specs: **1,714 examples, 0 failures**
+- lint: **247 files, 0 failures**
 - `make spec-crg`: passes across default and Logos backends plus `pslr_fixtures.sh` upstream fixture scenarios (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction, named layout tokens and template/shift/mixed/layout/action/fallback fixtures, heredoc actions and safe repair flags)
 - `make spec-logos`: default/Logos lexer specs and `logos_generated_lexer.sh` pass
 - `spec/integration/crystal_generator_features.sh`: passes default/Logos lexer error tokens and native types
@@ -73,6 +73,8 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 | `c265a39` | `.crg` polish: deduplicated action casts, rule-line source comments, heredoc-aware action/converter/reference scanners, synthetic-helper hiding in reports/diagrams, safe repair fallback for nonprimitive typed tokens, MiniLang example, migration guide and `.crg` vs `.y` benchmarks |
 | `5d3b5ed` | iCalendar `.crg` conversion: `error_token NAME => expr` declarations, per-alternative `@[precedence(:name)]`, input fixtures, generated parser and converted iCalendar example spec |
 | `cd4ad7e` | `.crg` automatic runtime require: generated parsers require runtime by default using a CLI-relative path (or `lrama/runtime` directly), with `native.require` override; removed manual runtime requires from `.crg` examples/fixtures |
+| `e204811` | Layout-text accumulation: generated lexers expose `layout_text`/`layout_length` for the next token converter/action across normal, profile and fallback scans |
+| `77f84d2` | Codespan runtime diagnostics: token byte ranges, generated lexer `diagnostic_source`, primary labels for syntax/recovery errors, `render_diagnostics`/`emit_diagnostics`, MiniLang snippet rendering and regenerated example parsers |
 
 ## Current `.crg` capabilities
 
@@ -162,6 +164,10 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
   values are reported unsafe via generated `repair_supported?` and skipped
   during repair insertion instead of inserting `nil`; diagnostics/status
   available on parser.
+- Lexer `layout` rules accumulate matched text in `layout_text`/`layout_length`
+  for the next token action. Syntax/recovery diagnostics carry primary Codespan
+  labels in source byte ranges and render rich snippets via
+  `parser.render_diagnostics(file_name)` or `parser.emit_diagnostics(io, file_name)`.
 - Generated actions emit rule source-line comments, avoid redundant binding
   casts, and scan heredocs in fenced actions, converter `do` blocks, reference
   extraction and location rewriting. Synthetic `crg_*` helpers are hidden from
@@ -402,6 +408,23 @@ Completed in `c265a39`:
   `.y` generation/runtime benchmarks across LALR/IELR, default/Logos and
   stateful `.crg` lexer mode. Specs/integration cover casts, line comments,
   heredoc actions, synthetic hiding, repair flags and the example.
+
+Completed in `77f84d2`:
+- **Codespan runtime diagnostics**: `Runtime::Token`/`TypedToken` carry optional
+  `byte_start`/`byte_end`; generated lexers expose `diagnostic_source` and fill
+  ranges for normal, error, fallback undef and EOF tokens even without
+  `%locations`. `ParserCore` captures the source, attaches primary Codespan
+  labels to syntax/recovery diagnostics (falling back to runtime
+  location-to-byte mapping for custom lexers), and adds
+  `render_diagnostics`/`emit_diagnostics`. MiniLang renders snippets through
+  Codespan; runtime, iCalendar and generated-parser integration cover spans and
+  rich rendering.
+
+Completed in `e204811`:
+- **Layout-text accumulation**: generated lexers emit `YYLEX_LAYOUT`, clear
+  `layout_text` per token, and append layout-rule text across normal, profile
+  and PSLR fallback paths so converters/actions can use `layout_text` and
+  `layout_length`.
 
 Completed in `cd4ad7e`:
 - **Automatic `.crg` runtime require**: `.crg` grammars always emit the runtime

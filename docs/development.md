@@ -133,6 +133,16 @@ Enable `%locations` or `--locations` for generated token/EOF locations and `@n` 
 columns and exclusive endpoints. An empty reduction uses the previous endpoint;
 initial actions may override the initial location, and `@$` changes propagate.
 
+Parser diagnostics are Codespan diagnostics with primary labels attached to the
+offending token. Generated lexers expose `diagnostic_source` and attach byte
+ranges to tokens, so source spans work even without `%locations`; custom lexers
+can implement `diagnostic_source` or `source` and provide token byte ranges or
+locations. Use `parser.render_diagnostics(file_name)` or
+`parser.emit_diagnostics(io, file_name)` to render rich snippets such as
+`<stdin>:line:column` headers and caret labels. Layout tokens accumulate their
+matched source in `lexer.layout_text` (and `layout_length`) for the next token
+converter/action.
+
 The five `%after-shift`, `%before-reduce`, `%after-reduce`,
 `%after-shift-error-token` and `%after-pop-stack` hooks call the declared native
 function with all parse parameters; reduction/pop callbacks receive length first.

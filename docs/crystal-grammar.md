@@ -501,11 +501,13 @@ end
   auto-registered. They have `String` matched-text values when bound and are
   ignored for grouping results unless explicitly bound.
 - `skip` and `layout` patterns are consumed and not returned to the parser;
-  `layout` is preserved as kind `:layout` in the structured `TokenPattern` IR.
-  Named token declarations whose names start with `YYLAYOUT` are automatically
-  detected as layout tokens (kind `:layout` with name preserved): they are
-  injected into every PSLR profile, discarded by generated lexers, included in
-  PSLR conflict analysis/precedence, and rejected in grammar rules.
+  `layout` is preserved as kind `:layout` in the structured `TokenPattern` IR
+  and accumulates its matched text into `layout_text`/`layout_length` for the
+  next token converter or action. Named token declarations whose names start
+  with `YYLAYOUT` are automatically detected as layout tokens (kind `:layout`
+  with name preserved): they are injected into every PSLR profile, discarded by
+  generated lexers, included in PSLR conflict analysis/precedence, and rejected
+  in grammar rules.
 - `symbol_set NAME = TOKEN, ...` declares a reusable set of terminal names for
   lexical declarations (members must be declared tokens/keywords). `yyall` is a
   built-in operand meaning every token pattern in declaration order.

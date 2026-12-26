@@ -112,6 +112,12 @@ temp/minilang_parser < examples/minilang_input.txt
   generated parser always requires it (`native.require` can override the path or
   disable the automatic require). Explicit `require` lines remain available for
   additional dependencies.
+- Generated parsers attach Codespan labels to syntax/recovery diagnostics and
+  render rich source snippets with `parser.render_diagnostics(file_name)` or
+  `parser.emit_diagnostics(io, file_name)`; no manual location assembly is
+  required.
+- `layout` rules accumulate their text for the next token converter/action via
+  `layout_text` and `layout_length`.
 
 ## Intentional `.crg` boundaries
 
