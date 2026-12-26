@@ -22,10 +22,12 @@ profiles via `state_token_profile(state)`, parser lookahead uses those profiles
 through `next_token_for` with plain `next_token` fallback, `lr :pslr` splits
 lexical-inadequacy states with witness/split-state records and accepted-token
 profiles, and `--report=pslr` plus validation expose unresolved inherent
-conflicts. Remaining work and the ordered next steps are tracked in
-[docs/crystal-generator.md](crystal-generator.md) (full pseudo-scanner path
-compatibility, PSLR runtime semantics/fixtures, richer error-token repair
-declarations, scanner hardening, helper hiding, and benchmarks).
+conflicts. Named `YYLAYOUT*` tokens, scanner-accept rows/metrics, LAC and
+upstream-derived PSLR fixture/benchmark suites are implemented. Remaining work
+and the ordered next steps are tracked in
+[docs/crystal-generator.md](crystal-generator.md) (exhaustive pseudo-scanner
+compatibility, richer error-token repair declarations, scanner hardening,
+helper hiding, and broader `.crg` polish/acceptance).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly
@@ -231,9 +233,10 @@ Design consequences:
   scanner-FSA prefix groups remain pending; PSLR profile
   fallback to full-universe lexically-resolved scanning and one-byte `YYUNDEF`
   (§3.5.1), runtime `lex_prec`/tie candidate diagnostics, scanner-accept
-  row/fallback tables and report metrics (§3.2.6–3.2.8), and parser-side LAC
-  (§3.5.2, enabled for `lr :pslr` and opt-in via `%define parse.lac full`) are
-  implemented.
+  row/fallback tables and report metrics (§3.2.6–3.2.8), named `YYLAYOUT*`
+  layout tokens/profile injection/discard (§3.6), parser-side LAC (§3.5.2,
+  enabled for `lr :pslr` and opt-in via `%define parse.lac full`), and
+  upstream-derived PSLR fixture/benchmark suites are implemented.
 
 ### 1.7 Logos as lexer inspiration
 
@@ -445,8 +448,9 @@ end
 - `lr :lalr | :ielr | :pslr`: analysis algorithm. `:pslr` adds
   lexical-inadequacy acceptance annotations over IELR splitting for
   lookahead-dependent conflicts, expanded scanner profiles, reports,
-  scanner-accept rows/metrics (§3.2.6–3.2.8), and default-on parser LAC
-  (§3.5.2); upstream PSLR fixtures/layout auto-detection remain later work.
+  scanner-accept rows/metrics (§3.2.6–3.2.8), named `YYLAYOUT*` layout tokens
+  (§3.6), and default-on parser LAC (§3.5.2); fixture/benchmark coverage lives
+  under `spec/fixtures/pslr` and `scripts/benchmarks/pslr_generated.sh`.
 - `expect N`: equivalent to `%expect N`.
 
 ### 4.2 Tokens block
@@ -493,8 +497,11 @@ end
   auto-registered. They have `String` matched-text values when bound and are
   ignored for grouping results unless explicitly bound.
 - `skip` and `layout` patterns are consumed and not returned to the parser;
-  `layout` is preserved as kind `:layout` in the structured `TokenPattern` IR
-  while generated lexers currently treat it like `skip`.
+  `layout` is preserved as kind `:layout` in the structured `TokenPattern` IR.
+  Named token declarations whose names start with `YYLAYOUT` are automatically
+  detected as layout tokens (kind `:layout` with name preserved): they are
+  injected into every PSLR profile, discarded by generated lexers, included in
+  PSLR conflict analysis/precedence, and rejected in grammar rules.
 - `symbol_set NAME = TOKEN, ...` declares a reusable set of terminal names for
   lexical declarations (members must be declared tokens/keywords). `yyall` is a
   built-in operand meaning every token pattern in declaration order.
@@ -574,9 +581,13 @@ end
   order for unresolved complete conflicts). Generated PSLR lexers emit
   `SCANNER_ACCEPTS`/`FALLBACK_SCANNER_ACCEPTS`, parser state ids travel in
   `Runtime::TokenProfile`, and row selections take precedence where pairwise
-  precedence matrices are insufficient. Parser-side LAC (§3.5.2) is enabled for
-  `lr :pslr` by default and opt-in via `%define parse.lac full` for LALR/IELR.
-  Custom lexers and Logos therefore keep their plain lexing behavior.
+  precedence matrices are insufficient. Named `YYLAYOUT*` tokens are
+  auto-detected as layout tokens, profile-injected after tie closure, discarded
+  in generated lexers, represented as layout rows, and validated against
+  rule usage; unresolved scanner conflicts are reported by `States#validate!`.
+  Parser-side LAC (§3.5.2) is enabled for `lr :pslr` by default and opt-in via
+  `%define parse.lac full` for LALR/IELR. Custom lexers and Logos therefore
+  keep their plain lexing behavior.
 - `--report=pslr` is an explicit opt-in report (excluded from `--report=all` to
   preserve existing snapshot output) that prints `PSLR Lexical Inadequacies`
   entries with state, conflict kind/tokens, witness, resolution and split state
@@ -1061,9 +1072,10 @@ substitution. `.crg` should avoid that path:
   lookahead propagation, Definition 3.4.1 conflict-pair path compatibility, and
   PSLR profile-aware full-universe fallback with one-byte `YYUNDEF`, runtime
   `lex_prec` precedence selection, `--report=pslr` lexical tie candidates,
-  scanner-accept rows/fallback tables and report metrics, and default-on PSLR
-  LAC with canonical expected tokens; upstream PSLR fixtures/layout
-  auto-detection and benchmarks are next).
+  scanner-accept rows/fallback tables and report metrics, named `YYLAYOUT*`
+  layout tokens/profile injection, default-on PSLR LAC with canonical expected
+  tokens, upstream-derived fixtures, and generated size/runtime benchmarks are
+  implemented).
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
 
 **Acceptance**

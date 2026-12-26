@@ -4,12 +4,13 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `0f803c4`; branch has not been pushed)
+- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `a3ae8db`; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix`
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md)
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/scanner_accepts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
-- **Reset state:** clean working tree on the latest local commit; start at Ordered Next up #1 below (PSLR fixtures, layout and benchmarks). Run Crystal gates sequentially, not concurrently, to avoid shared `.crystal-cache` races; `temp/` and `.crystal-cache/` are ignored.
+- **Fixtures/benchmarks:** `spec/fixtures/pslr/*.crg`, `spec/integration/pslr_fixtures.sh`, `scripts/benchmarks/pslr_generated.{cr,sh}`, [observed results](../benchmarks/pslr_generated.md)
+- **Reset state:** clean working tree on the latest local commit; start at Ordered Next up #1 below (remaining `.crg` polish, performance and acceptance). Run Crystal gates sequentially, not concurrently, to avoid shared `.crystal-cache` races; `temp/` and `.crystal-cache/` are ignored.
 
 Start a resumed session with:
 
@@ -24,14 +25,15 @@ bash spec/integration/crystal_generator_features.sh
 ```
 
 Latest verified gates (2026-12-25):
-- full specs: **1,686 examples, 0 failures**
-- lint: **241 files, 0 failures**
-- `make spec-crg`: passes across default and Logos backends (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction)
+- full specs: **1,698 examples, 0 failures**
+- lint: **243 files, 0 failures**
+- `make spec-crg`: passes across default and Logos backends plus `pslr_fixtures.sh` upstream fixture scenarios (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction, named layout tokens and template/shift/mixed/layout/action/fallback fixtures)
 - `make spec-logos`: default/Logos lexer specs and `logos_generated_lexer.sh` pass
 - `spec/integration/crystal_generator_features.sh`: passes default/Logos lexer error tokens and native types
 - `spec/integration/cli_lifecycle.sh`: 55 options/lifecycle, 15 boundaries, 17 CLI outcomes, 10 CLI boundaries match
 - `spec/integration/analysis_reports.sh`: 294 report/trace observations and 50 CLI workflows match
 - `spec/integration/parameterized_contracts.sh`: passes across both frontends/backends
+- `scripts/benchmarks/pslr_generated.sh`: records generation/size metrics on mixed-context/arithmetic grammars and three release arithmetic parse rounds; results in `benchmarks/pslr_generated.md`
 
 ## Branch goal
 
@@ -64,6 +66,7 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 | `4e0a76c` | PSLR runtime rule-pair identity/length precedence tables (`lex_prec` shortest/right-token/identity winners), lexically resolved fallback scanning, and one-sided lexical tie candidates with tie/no_tie suppression and `--report=pslr` output |
 | `05f2a0b` | PSLR LAC: purely syntactic exploratory lookahead correction and canonical expected tokens, enabled by default for `lr :pslr` (opt-in `%define parse.lac full` for LALR/IELR), with runtime/table specs and generated default/Logos integration |
 | `0f803c4` | PSLR scanner-accept rows and metrics: `ScannerAccepts` per-parser-state/fallback rows over the lexer FSA with complete conflict-profile resolution, tie/layout/skip rows, conflict records, `--report=pslr` metrics, generated row tables and state-id token profiles |
+| `a3ae8db` | PSLR fixtures, named `YYLAYOUT*` layout tokens (profile injection, discard, rule rejection, conflict analysis), self shortest/cyclic precedence fallback semantics, unresolved scanner-conflict validation, upstream fixture suite and generated size/runtime benchmarks |
 
 ## Current `.crg` capabilities
 
@@ -99,6 +102,14 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
   `Runtime::TokenProfile` to prefer row selections where pairwise matrices are
   insufficient, and `--report=pslr` appends `PSLR Scanner Metrics` (profiles,
   FSA/accepting columns, cell counts, complete conflicts and split cores/states).
+  Token declarations whose names start with `YYLAYOUT` are auto-detected as
+  named layout tokens: they are injected into every PSLR profile, appear as
+  layout entries in scanner accepts rows, are discarded by generated lexers,
+  participate in conflict analysis/precedence, and are rejected in grammar
+  rules. Lexical tie expansion happens before layout injection, self
+  shortest/longest length precedence and cyclic identity declarations are
+  retained for fallback declaration-order selection, and unresolved scanner
+  conflicts (including layout comments) fail `States#validate!`.
   `lr :pslr` enables parser-side LAC by default: each newly fetched lookahead
   gets a purely syntactic exploratory parse over a copied state stack (shift or
   accept succeeds, explicit error actions fail, and reductions/gotos perform no
@@ -116,8 +127,9 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
   `lex_tie`, `lex_no_tie` with `yyall` and set expansion/validation. Lowering
   produces structured `TokenPattern` metadata plus lexical precedence/tie IR on
   `LexerSpec`. `Lrama::LexicalConflictAnalyzer` finds pairwise identity/length
-  conflicts with witnesses over shared lexer states (excluding skip/layout
-  patterns) and records precedence/tie/no-tie resolution. Default generated
+  conflicts with witnesses over shared lexer states (excluding unnamed
+  skip/layout patterns while including named `YYLAYOUT*` tokens) and records
+  precedence/tie/no-tie resolution. Default generated
   lexers expose profile-aware `next_token(profile)` using
   `Lrama::Runtime::TokenProfile` (skip/layout always active, longest-match and
   source-order among accepted token rules); Logos raises an explicit
@@ -153,18 +165,20 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
    profile-aware fallback with one-byte `YYUNDEF` (§3.5.1), runtime
    `lex_prec` precedence selection, tie-candidate diagnostics, and
    scanner-accept row/fallback tables with `--report=pslr` scanner/profile/split
-   metrics. Remaining gaps: compatibility compares conflict-pair witnesses via
-   per-origin annotations rather than exhaustive scanner-FSA prefix groups;
-   `States#validate!` and state splitting still evaluate pairwise inadequacy
-   annotations while scanner-accept rows may resolve complete conflicts;
-   upstream PSLR fixture comparisons are absent.
+   metrics, named `YYLAYOUT*` layout-token profile injection/discard/conflict
+   handling, and upstream fixture comparisons under `spec/fixtures/pslr` with
+   generated size/runtime benchmarks. Remaining gaps: compatibility compares
+   conflict-pair witnesses via per-origin annotations rather than exhaustive
+   scanner-FSA prefix groups; `States#validate!` and state splitting still
+   evaluate pairwise inadequacy annotations while scanner-accept rows may
+   resolve complete conflicts.
    LAC (§3.5.2) is implemented for `lr :pslr` by default (and opt-in via
    `%define parse.lac full` for LALR/IELR); exploratory correction is skipped
    while error-recovery status is active so synthetic repair tokens retain
    existing recovery behavior, and `.crg` has no explicit LAC define syntax.
-   `.crg layout` patterns are stored as kind `:layout`
-   yet remain unnamed skip rules (grammar terminals named `YYLAYOUT*` are
-   injected into PSLR profiles). Logos generated lexers reject direct profile
+   Unnamed `.crg layout`/skip patterns remain skip rules rather than named
+   grammar tokens; named `YYLAYOUT*` token declarations are auto-detected and
+   rejected in grammar rules. Logos generated lexers reject direct profile
    requests and use plain `next_token` fallback for parser lookahead.
 2. **Type inference limits**: generic type params need explicit `item : T`
    annotations; no unification for composite annotations; parameterized inline
@@ -343,17 +357,26 @@ Completed in `0f803c4`:
   conflicts and declaration-order fallback; integration covers generated
   fallback-row selection.
 
+Completed in `a3ae8db`:
+- **PSLR fixtures, named layout tokens and benchmarks**: `.crg` token
+  declarations starting with `YYLAYOUT` lower to named `:layout` patterns,
+  appear in generated lexer skip/discard paths and scanner-accept layout rows,
+  are injected into every PSLR profile after tie closure, participate in
+  conflict analysis/precedence, and are rejected in grammar rules. Self
+  shortest/longest length precedence and cyclic identity declarations are
+  retained for fallback declaration-order resolution, and unresolved complete
+  scanner conflicts now fail `States#validate!` with scanner-conflict details.
+  Six upstream-derived `.crg` fixtures cover template argument lists, shift
+  chains, mixed contexts, layout comments, token actions and fallback
+  precedence, with generated-parser integration expectations from upstream
+  `integration_spec`. `scripts/benchmarks/pslr_generated.sh` records generated
+  state/table/profile/row/source-size metrics and release arithmetic parse
+  timings; observed results are in
+  [benchmarks/pslr_generated.md](../benchmarks/pslr_generated.md).
+
 Next (grounded in local papers; see [papers/README.md](papers/README.md)):
 
-### 1. PSLR fixtures, layout and benchmarks (start here)
-
-- Implement named layout-token auto-detection for `.crg` (including
-  `YYLAYOUT*` semantics and layout profile injection), compare PSLR
-  parser/report output against upstream PSLR fixtures (template argument lists,
-  shift chains, mixed contexts, fallback precedence, layout comments, token
-  actions), and add performance/code-size benchmarks.
-
-### 2. Remaining `.crg` polish, performance and acceptance
+### 1. Remaining `.crg` polish, performance and acceptance (start here)
 
 - Custom error-token/value repair declarations (or safe fallback behavior for
   nonprimitive typed repair tokens); harden action scanners (heredocs/complex
