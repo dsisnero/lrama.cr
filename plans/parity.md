@@ -13,7 +13,7 @@
   work; preserve that store/stash. [Review receipts](../docs/receipts/c2-independent-review/README.md)
   and [safe isolation](../docs/receipts/generator-handoff/README.md).
 - **Next up — ordered correctness phases:**
-  1. **C3 active:** `make spec-correctness-c3`; [replay witnesses, retain longer paths](../docs/handoff/generator/C3.md).
+  1. **C3 active:** `make spec-correctness-c3` (3 examples, 2 known failures); [source, replay contracts and exit checks](../docs/handoff/generator/C3.md).
   2. **C4 queued:** `make spec-correctness-c4`; [preserve regex literals in actions](../docs/handoff/generator/C4.md).
   3. **C5 queued:** run `make spec-correctness-c5`; reject nullable PSLR patterns,
      then qualify all 61 native requirements. [Scope and exit checks](../docs/handoff/generator/C5.md).
