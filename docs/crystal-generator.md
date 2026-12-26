@@ -4,13 +4,13 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `a3ae8db`; branch has not been pushed)
+- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `c265a39`; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix`
-- **Design/research:** [crystal-grammar.md](crystal-grammar.md)
+- **Design/research:** [crystal-grammar.md](crystal-grammar.md); [migration guide](crg-migration.md)
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
-- **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/scanner_accepts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
-- **Fixtures/benchmarks:** `spec/fixtures/pslr/*.crg`, `spec/integration/pslr_fixtures.sh`, `scripts/benchmarks/pslr_generated.{cr,sh}`, [observed results](../benchmarks/pslr_generated.md)
-- **Reset state:** clean working tree on the latest local commit; start at Ordered Next up #1 below (remaining `.crg` polish, performance and acceptance). Run Crystal gates sequentially, not concurrently, to avoid shared `.crystal-cache` races; `temp/` and `.crystal-cache/` are ignored.
+- **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer,synthetic}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/scanner_accepts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
+- **Fixtures/benchmarks/examples:** `spec/fixtures/pslr/*.crg`, `spec/integration/pslr_fixtures.sh`, `scripts/benchmarks/{pslr_generated,crg_vs_y}.{cr,sh}`, [PSLR results](../benchmarks/pslr_generated.md), [crg/y results](../benchmarks/crg_vs_y.md), [MiniLang](../examples/minilang.crg)
+- **Reset state:** clean working tree on the latest local commit; the active `.crg` phase is complete and only optional follow-ups remain below. Run Crystal gates sequentially, not concurrently, to avoid shared `.crystal-cache` races; `temp/` and `.crystal-cache/` are ignored.
 
 Start a resumed session with:
 
@@ -25,15 +25,17 @@ bash spec/integration/crystal_generator_features.sh
 ```
 
 Latest verified gates (2026-12-25):
-- full specs: **1,698 examples, 0 failures**
-- lint: **243 files, 0 failures**
-- `make spec-crg`: passes across default and Logos backends plus `pslr_fixtures.sh` upstream fixture scenarios (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction, named layout tokens and template/shift/mixed/layout/action/fallback fixtures)
+- full specs: **1,702 examples, 0 failures**
+- lint: **245 files, 0 failures**
+- `make spec-crg`: passes across default and Logos backends plus `pslr_fixtures.sh` upstream fixture scenarios (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction, named layout tokens and template/shift/mixed/layout/action/fallback fixtures, heredoc actions and safe repair flags)
 - `make spec-logos`: default/Logos lexer specs and `logos_generated_lexer.sh` pass
 - `spec/integration/crystal_generator_features.sh`: passes default/Logos lexer error tokens and native types
 - `spec/integration/cli_lifecycle.sh`: 55 options/lifecycle, 15 boundaries, 17 CLI outcomes, 10 CLI boundaries match
 - `spec/integration/analysis_reports.sh`: 294 report/trace observations and 50 CLI workflows match
 - `spec/integration/parameterized_contracts.sh`: passes across both frontends/backends
 - `scripts/benchmarks/pslr_generated.sh`: records generation/size metrics on mixed-context/arithmetic grammars and three release arithmetic parse rounds; results in `benchmarks/pslr_generated.md`
+- `scripts/benchmarks/crg_vs_y.sh`: records `.crg` vs `.y` LALR/IELR generation metrics and default/Logos/stateful runtime rounds; results in `benchmarks/crg_vs_y.md`
+- MiniLang example regenerates and executes (`examples/minilang.crg` + input prints `18`, `4`, `result=4`)
 
 ## Branch goal
 
@@ -67,6 +69,7 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 | `05f2a0b` | PSLR LAC: purely syntactic exploratory lookahead correction and canonical expected tokens, enabled by default for `lr :pslr` (opt-in `%define parse.lac full` for LALR/IELR), with runtime/table specs and generated default/Logos integration |
 | `0f803c4` | PSLR scanner-accept rows and metrics: `ScannerAccepts` per-parser-state/fallback rows over the lexer FSA with complete conflict-profile resolution, tie/layout/skip rows, conflict records, `--report=pslr` metrics, generated row tables and state-id token profiles |
 | `a3ae8db` | PSLR fixtures, named `YYLAYOUT*` layout tokens (profile injection, discard, rule rejection, conflict analysis), self shortest/cyclic precedence fallback semantics, unresolved scanner-conflict validation, upstream fixture suite and generated size/runtime benchmarks |
+| `c265a39` | `.crg` polish: deduplicated action casts, rule-line source comments, heredoc-aware action/converter/reference scanners, synthetic-helper hiding in reports/diagrams, safe repair fallback for nonprimitive typed tokens, MiniLang example, migration guide and `.crg` vs `.y` benchmarks |
 
 ## Current `.crg` capabilities
 
@@ -152,9 +155,18 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 - Parameterized rules, recursive parameterized instantiations, generic type
   parameters with explicit parameter type annotations, and inline rule expansion.
 - `error` terminal productions lower to existing recovery; primitive typed tokens
-  get safe default repair values; diagnostics/status available on parser.
-- Generated `result` typed from the start rule; `.crg` CLI detection by extension;
-  stateful lexers on the default DFA backend; Logos remains `INITIAL`-only.
+  get safe default repair values; nonprimitive typed tokens without repair
+  values are reported unsafe via generated `repair_supported?` and skipped
+  during repair insertion instead of inserting `nil`; diagnostics/status
+  available on parser.
+- Generated actions emit rule source-line comments, avoid redundant binding
+  casts, and scan heredocs in fenced actions, converter `do` blocks, reference
+  extraction and location rewriting. Synthetic `crg_*` helpers are hidden from
+  grammar/rules/states reports and linked diagrams. Generated `result` typed
+  from the start rule; `.crg` CLI detection by extension; stateful lexers on
+  the default DFA backend; Logos remains `INITIAL`-only. See the
+  [MiniLang example](../examples/minilang.crg) and
+  [migration guide](crg-migration.md).
 
 ## Known gaps / limitations
 
@@ -183,20 +195,22 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 2. **Type inference limits**: generic type params need explicit `item : T`
    annotations; no unification for composite annotations; parameterized inline
    rules are rejected; type-parameterized closures/higher-order args unsupported.
-3. **Error repair declarations**: automatic primitive repair values exist, but
-   no `.crg` syntax for custom `%error-token`/value declarations; nonprimitive
-   repair insertion may produce nil and fail a strict `.as(T)` cast.
-4. **Crystal scanner limits**: action/converter scanners handle basic strings,
-   chars, comments, interpolation and nested `#{}`; heredocs and more exotic
-   Crystal syntax inside actions are not fully lexed yet. `@[inline]` locations
-   use the parent span rather than an inline-rule span.
-5. **Reports/diagrams**: synthetic EBNF/instantiation helpers (`crg_ebnf`,
-   `crg_sep_*`, `crg_inst_*`) are visible; generated source comments have no
-   `.crg` line mapping. Generated action preludes can emit redundant casts
-   (`((...).as(T)).as(T)`) because inferred casts and explicit prelude casts both fire.
-6. **Annotations/CLI**: `@[public]` has no module composition yet; no explicit
-   `--crystal-grammar` flag (extension detection only; adding it changes CLI
-   lifecycle snapshot fixtures). Logos generated lexers reject non-INITIAL states.
+3. **Error repair declarations**: automatic primitive repair values exist and
+   nonprimitive typed tokens without safe values are skipped by repair insertion,
+   but there is still no `.crg` syntax for custom `%error-token`/value
+   declarations.
+4. **Crystal scanner limits**: action/converter scanners handle strings, chars,
+   comments, interpolation/nested `#{}` and heredocs; more exotic Crystal syntax
+   inside actions is not fully lexed yet. `@[inline]` locations use the parent
+   span rather than an inline-rule span.
+5. **Reports/diagrams**: synthetic EBNF/instantiation helpers are hidden from
+   grammar/rules/states reports and diagrams; generated reduce comments carry
+   rule source line numbers but not full file/column mapping. Redundant action
+   casts are deduplicated in generated output.
+6. **Annotations/CLI**: `@[public]` has no module composition yet and `=>?`
+   fallible actions remain reserved syntax; no explicit `--crystal-grammar` flag
+   (extension detection only; adding it changes CLI lifecycle snapshot
+   fixtures). Logos generated lexers reject non-INITIAL states.
 7. **Docs/examples**: design doc has MiniLang/iCalendar sketches but no committed
    `.crg` example suite/migration guide yet.
 
@@ -374,23 +388,27 @@ Completed in `a3ae8db`:
   timings; observed results are in
   [benchmarks/pslr_generated.md](../benchmarks/pslr_generated.md).
 
-Next (grounded in local papers; see [papers/README.md](papers/README.md)):
+Completed in `c265a39`:
+- **Remaining `.crg` polish, performance and acceptance**: action prelude casts
+  are emitted once; generated reduce branches carry source line comments;
+  heredocs are scanned in fenced actions, converter do-blocks, reference
+  extraction and location rewriting; synthetic `crg_*` helpers are hidden from
+  reports/diagrams; nonprimitive typed tokens without repair values are skipped
+  during repair insertion via generated `repair_supported?`. Added the
+  MiniLang `.crg` example, [migration guide](crg-migration.md), and `.crg` vs
+  `.y` generation/runtime benchmarks across LALR/IELR, default/Logos and
+  stateful `.crg` lexer mode. Specs/integration cover casts, line comments,
+  heredoc actions, synthetic hiding, repair flags and the example.
 
-### 1. Remaining `.crg` polish, performance and acceptance (start here)
+Next (optional follow-ups; no active blocking phase):
 
-- Custom error-token/value repair declarations (or safe fallback behavior for
-  nonprimitive typed repair tokens); harden action scanners (heredocs/complex
-  expressions), preserve `.crg` line mapping in generated source comments and
-  avoid redundant action casts; `@[public]` module composition/fallible actions
-  (`=>?`) if needed; hide synthetic helpers in reports/diagrams; optionally add
-  `--crystal-grammar` with updated CLI lifecycle fixtures; commit a `.crg`
-  example (MiniLang/iCalendar) and short `.y`→`.crg` migration guide (the old
-  `.y` iCalendar example is in `stash@{0}` if useful).
-- Benchmark `.crg` vs `.y` code generation and generated parser runtime under
-  LALR/IELR, default/Logos lexers, and stateful lexer mode.
-- Acceptance: lexer ambiguity witnesses, state-splitting tests, default/Logos
-  stateless compatibility, stateful default lexer tests, and performance/code-size
-  benchmarks vs LALR/IELR `.y`.
+### 1. Optional `.crg` extensions
+
+- Add explicit `--crystal-grammar` flag with updated CLI lifecycle snapshots.
+- Introduce `.crg` syntax for custom error-repair values if a concrete grammar
+  needs non-default typed repairs.
+- Implement `@[public]` module composition and fallible `=>?` actions if a
+  consumer needs them.
 - Keep gates green: `make lint`, `make test`, `make spec-crg`, `make spec-logos`
   (when touching grammar lexer/generator), and
   `spec/integration/parameterized_contracts.sh` (when touching

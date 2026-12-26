@@ -22,12 +22,13 @@ profiles via `state_token_profile(state)`, parser lookahead uses those profiles
 through `next_token_for` with plain `next_token` fallback, `lr :pslr` splits
 lexical-inadequacy states with witness/split-state records and accepted-token
 profiles, and `--report=pslr` plus validation expose unresolved inherent
-conflicts. Named `YYLAYOUT*` tokens, scanner-accept rows/metrics, LAC and
-upstream-derived PSLR fixture/benchmark suites are implemented. Remaining work
-and the ordered next steps are tracked in
-[docs/crystal-generator.md](crystal-generator.md) (exhaustive pseudo-scanner
-compatibility, richer error-token repair declarations, scanner hardening,
-helper hiding, and broader `.crg` polish/acceptance).
+conflicts. Named `YYLAYOUT*` tokens, scanner-accept rows/metrics, LAC,
+upstream-derived PSLR fixture/benchmark suites, heredoc-aware action scanners,
+synthetic helper hiding, safe repair fallback, the MiniLang example and
+`.crg` vs `.y` benchmarks are implemented. Remaining work and optional follow-ups
+are tracked in [docs/crystal-generator.md](crystal-generator.md) (exhaustive
+pseudo-scanner compatibility, optional `--crystal-grammar`, custom repair
+syntax, and `@[public]`/fallible actions).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly
@@ -752,8 +753,14 @@ Fence rules:
 - The `.crg` lexer scans action content with Crystal lexical awareness
   (strings, char literals, comments, heredocs, interpolation) while looking for
   the closing fence.
-- Action bodies are emitted verbatim into generated reduction methods, with
-  line information preserved for Crystal compiler diagnostics.
+- Action bodies are emitted into generated reduction methods with rule source
+  line comments preserved for Crystal compiler diagnostics; action/converter
+  scanners handle strings, comments, interpolation and heredocs, and redundant
+  action binding casts are deduplicated.
+- Synthetic EBNF/instantiation helpers (`crg_ebnf`, `crg_sep_*`, `crg_inst_*`)
+  are hidden from grammar/rules/states reports and linked diagrams.
+- Nonprimitive typed tokens without repair values are skipped during error
+  repair insertion via generated `repair_supported?` instead of inserting nil.
 - Actions may reference bound locals, `@span` (production span), `@name`
   (binding span) when `locations` is enabled, and params/options/hooks from the
   grammar declaration.
@@ -1041,10 +1048,10 @@ substitution. `.crg` should avoid that path:
 
 - `params do` (`common`, `parse`, `lex`), `hooks do`, `initial do`.
 - Parameterized rules with inferred types and concrete annotations.
-- `@[public]` and rule/module composition basics.
-- Fallible actions `=>?` (if needed).
+- `@[public]` rule/module composition basics and fallible `=>?` actions
+  (optional reserved extensions).
 - Better location API and position formatting.
-- Synthetic-rule hiding in reports and diagrams.
+- Synthetic-rule hiding in reports and diagrams (implemented).
 - `fragment` regex definitions and lexer states/modes.
 
 **Acceptance**
@@ -1095,7 +1102,8 @@ substitution. `.crg` should avoid that path:
 - Benchmark `.crg` vs `.y` codegen time and generated parser performance.
 - Tune generated typed locals/lexer tables if measurements justify it.
 - Optional labeled-alternative AST generation (`# Label`).
-- Documentation, examples, migration guide from `.y` to `.crg`.
+- Documentation, examples, migration guide from `.y` to `.crg`:
+  [crg-migration.md](crg-migration.md) and [minilang.crg](../examples/minilang.crg).
 - Optional thin programmatic Crystal API / macro wrapper over the same IR.
 
 **Acceptance**
