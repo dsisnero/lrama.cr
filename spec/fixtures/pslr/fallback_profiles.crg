@@ -1,0 +1,42 @@
+grammar PslrFallbackProfiles
+  start start
+  lr :pslr
+  tokens do
+    skip /[ \t]+/
+    token A : Int32 = /aa/ do |text|
+      text.size
+    end
+    token B : Int32 = /a+b/ do |text|
+      text.size
+    end
+    token C : Int32 = /a+b/ do |text|
+      text.size
+    end
+    token SHORT : Int32 = /d/ do |text|
+      text.size
+    end
+    token LONG : Int32 = /d+/ do |text|
+      text.size
+    end
+    token REPEAT : Int32 = /f+/ do |text|
+      text.size
+    end
+    token SELF : Int32 = /e+/ do |text|
+      text.size
+    end
+    lex_prec C << A
+    lex_prec B <- C
+    lex_prec A -~ B
+    lex_prec SHORT -s LONG
+    lex_prec SELF -s SELF
+  end
+  rule start : String
+    | "x", A => "a"
+    | "y", B => "b"
+    | "z", C => "c"
+    | "u", SHORT => "s"
+    | "v", LONG => "l"
+    | "w", REPEAT => "r"
+    | "t", SELF => "self"
+  end
+end

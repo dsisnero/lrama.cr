@@ -27,7 +27,7 @@ module Lrama
       @precedences = Precedences.new
       @grammar = Grammar.new(@options[:grammar]? || false)
       @ielr = Ielr.new(@options[:ielr]? || false)
-      @pslr = Pslr.new(@options[:pslr]? || false)
+      @pslr = Pslr.new(@options[:pslr]? || false, @options[:states]? || false)
       @states = States.new(
         @options[:itemsets]? || false,
         @options[:lookaheads]? || false,

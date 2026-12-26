@@ -129,7 +129,10 @@ module Lrama
     alias ProductKey = NamedTuple(left: Int32, right: Int32, has_left: Bool, has_right: Bool)
     alias PatternEntry = NamedTuple(name: String, states: Array(String), dfa: LexerBuilder::Tables)
 
+    getter used_precedence_indices : Set(Int32)
+
     def initialize(@spec : LexerSpec)
+      @used_precedence_indices = Set(Int32).new
     end
 
     def analyze : Array(LexicalConflict)
@@ -266,8 +269,10 @@ module Lrama
     end
 
     private def resolve(conflict : LexicalConflict) : Nil
-      if precedence = matching_precedence(conflict)
+      if precedence_entry = matching_precedence(conflict)
+        index, precedence = precedence_entry
         if winner = winner_for_precedence(conflict, precedence)
+          @used_precedence_indices.add(index)
           conflict.resolution = :resolved
           conflict.winner = winner
           conflict.operator = precedence.operator
@@ -281,15 +286,17 @@ module Lrama
       end
     end
 
-    private def matching_precedence(conflict : LexicalConflict) : LexerSpec::LexicalPrecedence?
-      @spec.lexical_precedences.find do |entry|
-        next false unless related_pair?(entry.left, entry.right, conflict)
-        case conflict.kind
-        when :identity then entry.identity?
-        when :length   then !entry.length_mode.nil?
-        else                false
-        end
+    private def matching_precedence(conflict : LexicalConflict) : Tuple(Int32, LexerSpec::LexicalPrecedence)?
+      @spec.lexical_precedences.each_with_index do |entry, index|
+        next unless related_pair?(entry.left, entry.right, conflict)
+        matches = case conflict.kind
+                  when :identity then entry.identity?
+                  when :length   then !entry.length_mode.nil?
+                  else                false
+                  end
+        return {index, entry} if matches
       end
+      nil
     end
 
     private def related_pair?(left : String, right : String, conflict : LexicalConflict) : Bool

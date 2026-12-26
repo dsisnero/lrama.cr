@@ -245,6 +245,8 @@ class <%= @class_name %>Lexer
   YYLEX_LENGTH_MODE = <%= format_array(lexer_precedence_tables[1]) %>
   SCANNER_ACCEPTS = <%= format_3d_array(scanner_accept_rows) %>
   FALLBACK_SCANNER_ACCEPTS = <%= format_2d_array(scanner_fallback_rows) %>
+  FALLBACK_PROFILE_ACCEPTS = <%= format_3d_array(scanner_fallback_profile_accepts) %>
+  FALLBACK_PROFILE_NEXT = <%= format_3d_array(scanner_fallback_profile_nexts) %>
 <% end %>
 {% end %}
   YYLEX_STATE_COUNT = <%= lexer.states.size %>
@@ -352,6 +354,7 @@ class <%= @class_name %>Lexer
 
 <% if @grammar.pslr_defined? %>
   private def scan_match(profile : Lrama::Runtime::TokenProfile?) : Tuple(Int32, Int32, Int32)
+    return scan_match_fallback if profile.nil? && !FALLBACK_PROFILE_ACCEPTS.empty?
     start = @index
     dfa_state = 0
     best_rule = -1
@@ -374,6 +377,59 @@ class <%= @class_name %>Lexer
       if candidate >= 0 && (best_rule < 0 || length_prefers_new?(candidate, best_rule))
         best_rule = candidate
         best_index = @index
+      end
+    end
+    {best_rule, best_index, start}
+  end
+
+  private def scan_match_fallback : Tuple(Int32, Int32, Int32)
+    start = @index
+    dfa_state = 0
+    best_rule = -1
+    best_index = start
+    fallback_profile = 0
+    table = YYLEX_TABLES[@state]
+    row_map = YYLEX_ROW_MAP[@state]
+    use_row_map = !row_map.empty?
+    accept_rules = YYLEX_ACCEPT_RULES[@state]
+    flat_fallback = FALLBACK_SCANNER_ACCEPTS[@state]?
+    profile_accepts = FALLBACK_PROFILE_ACCEPTS[@state]?
+    profile_nexts = FALLBACK_PROFILE_NEXT[@state]?
+
+    while @index < @length
+      byte = @bytes[@index]
+      byte_value = byte.to_i
+      row_index = use_row_map ? row_map[dfa_state] : dfa_state
+      next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]
+      break if next_state < 0
+      dfa_state = next_state
+      @index += 1
+      next if accept_rules[dfa_state].empty?
+
+      if profile_accepts && fallback_profile < profile_accepts.size
+        accepts = profile_accepts[fallback_profile]
+        rule = dfa_state < accepts.size ? accepts[dfa_state] : -1
+        if rule >= 0
+          best_rule = rule
+          best_index = @index
+        end
+        if profile_nexts && fallback_profile < profile_nexts.size
+          nexts = profile_nexts[fallback_profile]
+          if dfa_state < nexts.size
+            next_profile = nexts[dfa_state]
+            fallback_profile = next_profile if next_profile >= 0
+          end
+        end
+      end
+
+      if flat_fallback && dfa_state < flat_fallback.size
+        fallback_rule = flat_fallback[dfa_state]
+        if fallback_rule >= 0 && YYLEX_KIND[fallback_rule] == 0
+          if best_rule < 0 || length_prefers_new?(fallback_rule, best_rule)
+            best_rule = fallback_rule
+            best_index = @index
+          end
+        end
       end
     end
     {best_rule, best_index, start}

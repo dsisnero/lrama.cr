@@ -1,0 +1,20 @@
+grammar PslrLayoutComments
+  start start
+  lr :pslr
+  tokens do
+    token ID : String = /[a-z]+/ do |text|
+      layout_text + text
+    end
+    token DIV : String = /\//
+    token YYLAYOUT_SPACE : String = /[ \n]+/
+    token YYLAYOUT_LINE : String = /\/\/[^\n]*/
+    token YYLAYOUT_BLOCK : String = /\/\*(.|\n)*\*\//
+    lex_prec DIV -~ YYLAYOUT_LINE
+    lex_prec DIV -~ YYLAYOUT_BLOCK
+    lex_prec YYLAYOUT_BLOCK -s YYLAYOUT_BLOCK
+  end
+  rule start : String
+    | ID => "id"
+    | start, DIV, ID => "ok"
+  end
+end

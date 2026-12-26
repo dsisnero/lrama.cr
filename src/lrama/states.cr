@@ -12,6 +12,7 @@ module Lrama
     getter pslr_lexical_inadequacies : Array(PslrLexicalInadequacy)
     getter lexical_tie_candidates : Array(Tuple(String, String))
     getter scanner_accepts : ScannerAccepts?
+    getter pslr_used_lex_prec_indices : Set(Int32)
 
     @nterm_transitions : Array(State::Action::Goto)?
 
@@ -21,6 +22,7 @@ module Lrama
       @pslr_lexical_inadequacies = [] of PslrLexicalInadequacy
       @lexical_tie_candidates = [] of Tuple(String, String)
       @scanner_accepts = nil
+      @pslr_used_lex_prec_indices = Set(Int32).new
       @direct_read_sets = {} of State::Action::Goto => Bitmap::Bitmap
       @reads_relation = {} of State::Action::Goto => Array(State::Action::Goto)
       @read_sets = {} of State::Action::Goto => Bitmap::Bitmap
@@ -174,6 +176,14 @@ module Lrama
 
     def pslr_defined?
       @grammar.pslr_defined?
+    end
+
+    def lexer_spec : LexerSpec?
+      @grammar.lexer_spec
+    end
+
+    def lexer_token_pattern_count : Int32
+      @grammar.lexer_spec.try(&.token_patterns.size) || @grammar.terms.size
     end
 
     def reads_relation
@@ -670,9 +680,12 @@ module Lrama
     # ameba:disable Metrics/CyclomaticComplexity
     private def annotate_pslr_lexical_inadequacies
       @pslr_lexical_inadequacies = [] of PslrLexicalInadequacy
+      @pslr_used_lex_prec_indices = Set(Int32).new
       spec = @grammar.lexer_spec
       return unless spec
-      conflicts = LexicalConflictAnalyzer.new(spec).analyze
+      analyzer = LexicalConflictAnalyzer.new(spec)
+      conflicts = analyzer.analyze
+      @pslr_used_lex_prec_indices = analyzer.used_precedence_indices
       return if conflicts.empty?
 
       symbols = {} of String => Grammar::Symbol

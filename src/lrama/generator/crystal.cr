@@ -548,6 +548,18 @@ module Lrama
         lexer_states.map { |lexer_state| accepts.rule_fallback(lexer_state) }
       end
 
+      private def scanner_fallback_profile_accepts : Array(Array(Array(Int32)))
+        accepts = @tables.scanner_accepts
+        return [] of Array(Array(Int32)) unless accepts
+        lexer_states.map { |lexer_state| accepts.fallback_profile_accepts(lexer_state) }
+      end
+
+      private def scanner_fallback_profile_nexts : Array(Array(Array(Int32)))
+        accepts = @tables.scanner_accepts
+        return [] of Array(Array(Int32)) unless accepts
+        lexer_states.map { |lexer_state| accepts.fallback_profile_nexts(lexer_state) }
+      end
+
       private def flatten_table(rows : Array(Array(Int32)))
         rows.flat_map { |row| row }
       end

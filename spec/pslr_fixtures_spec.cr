@@ -127,6 +127,30 @@ describe "upstream PSLR fixtures" do
     end
   end
 
+  it "uses path-dependent fallback profiles instead of the flat fallback row" do
+    _grammar, states, _table, accepts = load_pslr_fixture("fallback_profiles")
+    states.validate!(Lrama::Logger.new(IO::Memory.new))
+    accepts.conflicts.should be_empty
+    accepts.path_dependent_fallback?.should be_true
+    accepts.fallback_profile_count("INITIAL").should be > 1
+    ab_state = accepts.dfa_state_for("INITIAL", "ab") || raise "Missing ab scanner state"
+    accepts.fallback_token("INITIAL", ab_state).should eq("B")
+    report = IO::Memory.new
+    Lrama::Reporter::Pslr.new(pslr: true, states: true).report(report, states)
+    report.to_s.should contain("Fallback: starts in profile 0")
+    report.to_s.should contain("profile 0:")
+  end
+
+  it "matches upstream layout comment and trailing EOF layout expectations" do
+    _grammar, states, _table, accepts = load_pslr_fixture("layout_comments")
+    states.validate!(Lrama::Logger.new(IO::Memory.new))
+    accepts.conflicts.should be_empty
+    comments = accepts.dfa_state_for("INITIAL", "// comment") || raise "Missing line comment scanner state"
+    entry = accepts.entry(states.states.first.id, "INITIAL", comments) || raise "Missing comment entry"
+    entry.layout?.should be_true
+    entry.token.should eq("YYLAYOUT_LINE")
+  end
+
   it "keeps token action fixture valid and reportable" do
     _grammar, states, _table, accepts = load_pslr_fixture("token_action")
     states.validate!(Lrama::Logger.new(IO::Memory.new))

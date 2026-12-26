@@ -131,6 +131,7 @@ module Lrama
 
     getter rows : Array(Hash(Column, Entry))
     getter fallback : Hash(Column, Entry)
+    getter fallback_profiles : Hash(String, Array(Hash(Int32, Tuple(Int32, Int32))))
     getter columns : Array(Column)
     getter conflicts : Array(Conflict)
     getter profiles : Array(Array(String))
@@ -142,12 +143,15 @@ module Lrama
     def initialize(
       @rows : Array(Hash(Column, Entry)),
       @fallback : Hash(Column, Entry),
+      @fallback_profiles : Hash(String, Array(Hash(Int32, Tuple(Int32, Int32)))),
       @columns : Array(Column),
       @conflicts : Array(Conflict),
       @profiles : Array(Array(String)),
       @lexer_states : Array(String),
       @scanner_state_counts : Hash(String, Int32),
       @scanner_transitions : Hash(String, Array(Array(Int32))),
+      @rule_tokens : Array(String?),
+      @rule_kinds : Array(Symbol),
     )
     end
 
@@ -174,6 +178,75 @@ module Lrama
 
     def fallback_token(lexer_state : String, scanner_state : Int32) : String?
       fallback_entry(lexer_state, scanner_state).try(&.token)
+    end
+
+    def scanner_state_count(lexer_state : String) : Int32
+      @scanner_state_counts[lexer_state]? || 0
+    end
+
+    def fallback_profile_count(lexer_state : String) : Int32
+      @fallback_profiles[lexer_state]?.try(&.size) || 0
+    end
+
+    def fallback_profile_accepts(lexer_state : String) : Array(Array(Int32))
+      width = scanner_state_count(lexer_state)
+      profiles = @fallback_profiles[lexer_state]? || [] of Hash(Int32, Tuple(Int32, Int32))
+      Array.new(profiles.size) do |profile_id|
+        row = Array(Int32).new(width, -1)
+        if profile = profiles[profile_id]?
+          profile.each do |state_id, transition|
+            row[state_id] = transition[1] if state_id >= 0 && state_id < width
+          end
+        end
+        row
+      end
+    end
+
+    def fallback_profile_nexts(lexer_state : String) : Array(Array(Int32))
+      width = scanner_state_count(lexer_state)
+      profiles = @fallback_profiles[lexer_state]? || [] of Hash(Int32, Tuple(Int32, Int32))
+      Array.new(profiles.size) do |profile_id|
+        row = Array(Int32).new(width, profile_id)
+        if profile = profiles[profile_id]?
+          profile.each do |state_id, transition|
+            row[state_id] = transition[0] if state_id >= 0 && state_id < width
+          end
+        end
+        row
+      end
+    end
+
+    def entry_for_rule(rule_index : Int32) : Entry
+      kind = @rule_kinds[rule_index]? || :skip
+      token = @rule_tokens[rule_index]?
+      Entry.new(rule_index, token, kind)
+    end
+
+    def fallback_profile_transition(lexer_state : String, profile_id : Int32, scanner_state : Int32) : Tuple(Int32, Entry?)?
+      profiles = @fallback_profiles[lexer_state]?
+      return unless profiles
+      profile = profiles[profile_id]?
+      return unless profile
+      transition = profile[scanner_state]?
+      return unless transition
+      next_profile, rule_index = transition
+      entry = rule_index >= 0 ? entry_for_rule(rule_index) : nil
+      {next_profile, entry}
+    end
+
+    def path_dependent_fallback? : Bool
+      @lexer_states.any? do |lexer_state|
+        profiles = @fallback_profiles[lexer_state]?
+        next false unless profiles
+        profiles.any? do |profile|
+          profile.any? do |state_id, transition|
+            rule_index = transition[1]
+            next false if rule_index < 0
+            flat_rule = @fallback[Column.new(lexer_state, state_id)]?.try(&.rule_index)
+            flat_rule != rule_index
+          end
+        end
+      end
     end
 
     def dfa_state_for(lexer_state : String, lexeme : String) : Int32?
@@ -292,6 +365,7 @@ module Lrama
       def build : ScannerAccepts
         rows = Array.new(@states.states.size) { {} of Column => Entry }
         fallback = {} of Column => Entry
+        fallback_profiles = {} of String => Array(Hash(Int32, Tuple(Int32, Int32)))
         columns = [] of Column
         conflicts = [] of Conflict
         profiles = profile_names
@@ -308,6 +382,7 @@ module Lrama
 
             fallback_resolver = make_resolver(lexer_state, table, all_tokens, true, nil)
             fallback.merge!(fallback_resolver.compute_row)
+            fallback_profiles[lexer_state] = fallback_resolver.fallback_profiles
 
             @states.states.each do |state|
               accepted = profiles[state.id]?.try(&.to_set) || Set(String).new
@@ -318,7 +393,7 @@ module Lrama
           end
         end
 
-        ScannerAccepts.new(rows, fallback, columns, conflicts, profiles, @lexer_states, state_counts, transitions)
+        ScannerAccepts.new(rows, fallback, fallback_profiles, columns, conflicts, profiles, @lexer_states, state_counts, transitions, @rule_tokens, @rule_kinds)
       end
 
       private def profile_names : Array(Array(String))
@@ -352,7 +427,16 @@ module Lrama
       private class RowResolver
         alias ProfileKey = NamedTuple(shorter: Array(String), shorter_token: String?, longer: Array(String))
 
+        private struct TokenResolution
+          getter token : String?
+          getter? current_match : Bool
+
+          def initialize(@token : String?, @current_match : Bool)
+          end
+        end
+
         getter conflicts : Array(Conflict)
+        getter fallback_profiles : Array(Hash(Int32, Tuple(Int32, Int32)))
 
         def initialize(
           @lexer_state : String,
@@ -367,11 +451,14 @@ module Lrama
           @row = {} of Column => Entry
           @profile_map = {} of ProfileKey => Set(Int32)
           @conflicts = [] of Conflict
+          @fallback_profiles = [] of Hash(Int32, Tuple(Int32, Int32))
+          @fallback_profile_ids = {} of Tuple(Array(String), String?) => Int32
           @token_order = {} of String => Int32
           @rule_tokens.each_with_index do |token, index|
             next unless token
             @token_order[token] ||= index
           end
+          fallback_profile_id(Set(String).new, nil) if @fallback
         end
 
         def compute_row : Hash(Column, Entry)
@@ -379,6 +466,7 @@ module Lrama
           @row
         end
 
+        # ameba:disable Metrics/CyclomaticComplexity
         private def resolve(scanner_state : Int32, shorter : Set(String), shorter_token : String?) : Nil
           seen_targets = Set(Int32).new
           @table.transitions[scanner_state].each do |next_state|
@@ -391,12 +479,24 @@ module Lrama
             fresh = entry.nil? || entry.empty?
             entry ||= Set(Int32).new
             @profile_map[key] = entry
-            next_token = resolve_token(shorter_token, shorter, longer)
+            resolution = resolve_token(shorter_token, shorter, longer)
+            next_token = resolution.token
             store_entry(next_state, next_token, longer)
             record_conflict(next_state, shorter, shorter_token, longer) if next_token.nil? && !longer.empty? && fresh
             entry.add(next_state)
             next_shorter = shorter.dup
             longer.each { |token| next_shorter.add(token) }
+            if @fallback && !longer.empty?
+              profile_id = fallback_profile_id(shorter, shorter_token)
+              next_profile_id = fallback_profile_id(next_shorter, next_token)
+              rule_index = if resolution.current_match? && next_token
+                             rule_index_for(next_state, next_token) || -1
+                           else
+                             -1
+                           end
+              profile = @fallback_profiles[profile_id]
+              profile[next_state] ||= {next_profile_id, rule_index}
+            end
             resolve(next_state, next_shorter, next_token)
           end
         end
@@ -416,23 +516,36 @@ module Lrama
           names
         end
 
+        private def fallback_profile_id(shorter : Set(String), selected : String?) : Int32
+          key = {shorter.to_a.sort, selected}
+          if existing = @fallback_profile_ids[key]?
+            return existing
+          end
+          id = @fallback_profiles.size
+          @fallback_profiles << {} of Int32 => Tuple(Int32, Int32)
+          @fallback_profile_ids[key] = id
+          id
+        end
+
         private def profile_key(shorter : Set(String), shorter_token : String?, longer : Array(String)) : ProfileKey
           {shorter: shorter.to_a.sort, shorter_token: shorter_token, longer: longer}
         end
 
-        private def resolve_token(shorter_token : String?, shorter : Set(String), longer : Array(String)) : String?
-          return shorter_token if longer.empty?
+        private def resolve_token(shorter_token : String?, shorter : Set(String), longer : Array(String)) : TokenResolution
+          return TokenResolution.new(shorter_token, false) if longer.empty?
           if shorter_token
-            return shorter_token if longer.all? { |token| longer_loses_to_shorter?(token, shorter_token) }
+            if longer.all? { |token| longer_loses_to_shorter?(token, shorter_token) }
+              return TokenResolution.new(shorter_token, false)
+            end
           end
           candidates = longer.select do |candidate|
             beats_longer = longer.all? { |other| identity_candidate_beats?(candidate, other) }
             beats_shorter = shorter.all? { |token| shorter_loses_to_longer?(token, candidate) }
             beats_longer && beats_shorter
           end
-          return candidates.first if candidates.size == 1
-          return fallback_candidate(longer) if @fallback
-          nil
+          return TokenResolution.new(candidates.first, true) if candidates.size == 1
+          return TokenResolution.new(fallback_candidate(longer), true) if @fallback
+          TokenResolution.new(nil, false)
         end
 
         private def fallback_candidate(longer : Array(String)) : String?

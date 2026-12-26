@@ -66,7 +66,10 @@ describe Lrama::Reporter::Pslr do
     output = IO::Memory.new
     Lrama::Reporter::Pslr.new(pslr: true).report(output, states)
     text = output.to_s
-    text.should start_with("PSLR Lexical Inadequacies\n\n")
+    text.should start_with("PSLR Summary\n\n")
+    text.should contain("Base states:")
+    text.should contain("Total states:")
+    text.should contain("PSLR Lexical Inadequacies\n\n")
     text.should contain("State #{inadequacy.state_id}: length conflict ANGLE / RSHIFT, witness \">>\", resolution unresolved, split states [")
     text.should contain(inadequacy.split_state_ids.join(", "))
 
@@ -112,6 +115,99 @@ describe Lrama::Reporter::Pslr do
     Lrama::Reporter::Pslr.new(pslr: true).report(no_tie_output, no_tie_states)
     no_tie_output.to_s.should contain("resolution no_tie")
     no_tie_output.to_s.should contain("profile [ANGLE, RSHIFT]")
+  end
+end
+
+private def pslr_useless_prec_text : String
+  <<-CRG
+    grammar PslrUselessPrec
+      start start
+      lr :pslr
+      tokens do
+        token P : String = /p/
+        token Q : String = /q/
+        token ID : String = /[a-f]+/
+        token IF : String = /fee/
+        token N1 : String = /1/
+        token N2 : String = /12/
+        lex_prec ID <~ IF
+        lex_prec N1 -~ N2
+        lex_prec P -~ Q
+      end
+      rule start : String
+        | P, N1 => "p"
+        | Q, N2 => "q"
+        | ID => "id"
+        | IF => "if"
+      end
+    end
+    CRG
+end
+
+private def pslr_path_dependent_fallback_text : String
+  <<-CRG
+    grammar PslrPathFallback
+      start start
+      lr :pslr
+      tokens do
+        token A : String = /aa/
+        token B : String = /a+b/
+        token C : String = /a+b/
+        lex_prec C << A
+        lex_prec B <- C
+        lex_prec A -~ B
+      end
+      rule start : String
+        | "x", A => "a"
+        | "y", B => "b"
+        | "z", C => "c"
+      end
+    end
+    CRG
+end
+
+describe "PSLR summary, useless lex-prec and state detail reports" do
+  it "reports summary metrics and unused lex-prec rules, gating state details" do
+    states = pslr_report_states(pslr_useless_prec_text)
+    output = IO::Memory.new
+    Lrama::Reporter::Pslr.new(pslr: true).report(output, states)
+    text = output.to_s
+    text.should start_with("PSLR Summary\n\n")
+    text.should contain("Base states:")
+    text.should contain("Total states:")
+    text.should contain("Split states:")
+    text.should contain("Token patterns:")
+    text.should contain("Scanner states:")
+    text.should contain("Inadequacies:")
+    text.should contain("Max states: unbounded")
+    text.should contain("PSLR Useless %lex-prec Rules")
+    text.should contain("P -~ Q")
+    text.should_not contain("ID <~ IF (line")
+    text.should_not contain("N1 -~ N2 (line")
+    text.should_not contain("PSLR Acceptable Tokens")
+    text.should_not contain("PSLR Scanner Accepts")
+
+    detail = IO::Memory.new
+    Lrama::Reporter::Pslr.new(pslr: true, states: true).report(detail, states)
+    detail_text = detail.to_s
+    detail_text.should contain("PSLR Acceptable Tokens (acc with ties and layout)")
+    detail_text.should contain("State 0:")
+    detail_text.should contain("PSLR Scanner Accepts")
+    detail_text.should contain("Fallback:")
+  end
+
+  it "reports path-dependent fallback profiles with per-profile transitions" do
+    states = pslr_report_states(pslr_path_dependent_fallback_text)
+    accepts = states.scanner_accepts || raise "Missing scanner accepts"
+    accepts.path_dependent_fallback?.should be_true
+    output = IO::Memory.new
+    Lrama::Reporter::Pslr.new(pslr: true, states: true).report(output, states)
+    text = output.to_s
+    text.should contain("Fallback: starts in profile 0")
+    text.should contain("profile 0:")
+    text.should contain("=>B")
+    text.should contain("=>C")
+    text.should contain("(profile ")
   end
 end
 

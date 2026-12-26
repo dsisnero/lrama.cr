@@ -12,6 +12,8 @@ declare -a fixtures=(
   "layout_comment pslr_layout_parser"
   "token_action pslr_action_parser"
   "fallback_precedence pslr_fallback_parser"
+  "fallback_profiles pslr_fallback_profiles_parser"
+  "layout_comments pslr_layout_comments_parser"
 )
 for entry in "${fixtures[@]}"; do
   read -r fixture output <<<"$entry"
@@ -25,6 +27,8 @@ require "./pslr_mixed_parser"
 require "./pslr_layout_parser"
 require "./pslr_action_parser"
 require "./pslr_fallback_parser"
+require "./pslr_fallback_profiles_parser"
+require "./pslr_layout_comments_parser"
 
 def parse(parser, lexer) : Tuple(Int32, String?)
   status = parser.parse(lexer)
@@ -79,6 +83,30 @@ empty = Lrama::Runtime::TokenProfile.new([] of Int32)
 end
 eof = PslrFallbackParserLexer.new("").next_token_for(empty)
 puts "eof=#{eof.sym == PslrFallbackParser::YYSYMBOL_YYEOF}"
+
+[
+  {"ab", PslrFallbackProfilesParser::YYSYMBOL_C, 2},
+  {"aab", PslrFallbackProfilesParser::YYSYMBOL_B, 3},
+  {"aaaaab", PslrFallbackProfilesParser::YYSYMBOL_B, 6},
+  {"aaaaa", PslrFallbackProfilesParser::YYSYMBOL_A, 2},
+  {"dddddd", PslrFallbackProfilesParser::YYSYMBOL_SHORT, 1},
+  {"ffffff", PslrFallbackProfilesParser::YYSYMBOL_REPEAT, 6},
+  {"eeeeee", PslrFallbackProfilesParser::YYSYMBOL_SELF, 1},
+].each do |input, symbol, length|
+  token = PslrFallbackProfilesParserLexer.new(input).next_token
+  puts "profile_#{input}=#{token.sym == symbol}:#{token.value == length}"
+end
+
+parser = PslrLayoutCommentsParser.new
+status = parser.parse(PslrLayoutCommentsParserLexer.new("a / b"))
+puts "layout_comments=#{status}:#{parser.result.inspect}"
+parser = PslrLayoutCommentsParser.new
+status = parser.parse(PslrLayoutCommentsParserLexer.new("a//x\n/b"))
+puts "layout_line=#{status}:#{parser.result.inspect}"
+lexer = PslrLayoutCommentsParserLexer.new("a   ")
+first = lexer.next_token
+eof = lexer.next_token
+puts "layout_eof=#{first.value.inspect}:#{eof.sym == PslrLayoutCommentsParser::YYEOF}:#{lexer.layout_text.inspect}:#{lexer.layout_length}"
 CR
 
 cat > "$scratch/pslr_fixtures.expected" <<'EXPECTED'
@@ -100,10 +128,20 @@ pb=true:1
 ib=true:2
 cyc_a=true:1
 eof=true
+profile_ab=true:true
+profile_aab=true:true
+profile_aaaaab=true:true
+profile_aaaaa=true:true
+profile_dddddd=true:true
+profile_ffffff=true:true
+profile_eeeeee=true:true
+layout_comments=0:"ok"
+layout_line=0:"ok"
+layout_eof="a":true:"   ":3
 EXPECTED
 
 crystal build "$scratch/pslr_template_parser.cr" -o "$scratch/pslr_template_parser"
 crystal build "$scratch/pslr_fixtures_driver.cr" -o "$scratch/pslr_fixtures_driver"
 "$scratch/pslr_fixtures_driver" > "$scratch/pslr_fixtures.out"
 diff -u "$scratch/pslr_fixtures.expected" "$scratch/pslr_fixtures.out"
-echo "PSLR fixture parsers match upstream template/shift/mixed/layout/action/fallback expectations."
+echo "PSLR fixture parsers match upstream template/shift/mixed/layout/action/fallback-profile expectations."
