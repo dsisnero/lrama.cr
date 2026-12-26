@@ -1,0 +1,17 @@
+grammar RepairCrg
+  start start
+  lr :@LR_TYPE@
+  prologue <<<
+require "@RUNTIME@"
+  >>>
+  tokens do
+    skip /[ \t]+/
+    token A : String = "a"
+    token B : String = "b"
+    token C : String = "c"
+    error_token B => "repaired"
+  end
+  rule start : String
+    | a: A, b: B, c: C => a + "|" + b + "|" + c
+  end
+end

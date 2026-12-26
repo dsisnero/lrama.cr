@@ -71,6 +71,15 @@ module Lrama
       @grammar.eof_symbol!.number || 0
     end
 
+    # Rule action numbers selected by %on_error_reduce (0 when absent). Packed
+    # yydefact mixes ordinary defaults and these fallbacks, so keep provenance.
+    def on_error_reduce_rules : Array(Int32)
+      @states.states.map do |state|
+        rule = state.on_error_reduce_rule
+        rule ? (rule.id || 0) + 1 : 0
+      end
+    end
+
     def to_tables : Generator::Crystal::Tables
       Generator::Crystal::Tables.new(
         yypact: @yypact,
@@ -89,7 +98,8 @@ module Lrama
         eof_symbol: eof_symbol,
         yyntokens: yyntokens,
         state_token_profiles: @state_token_profiles,
-        scanner_accepts: @scanner_accepts
+        scanner_accepts: @scanner_accepts,
+        on_error_reduce_rules: on_error_reduce_rules
       )
     end
 

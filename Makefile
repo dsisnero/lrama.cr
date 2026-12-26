@@ -65,7 +65,7 @@ spec-precedence:
 	python3 scripts/audit/precedence_contracts.py
 
 .PHONY: spec-crg
-spec-crg: spec-token-profile-correctness
+spec-crg: spec-token-profile-correctness spec-error-reduction
 	bash spec/integration/crg_frontend.sh
 	bash spec/integration/pslr_fixtures.sh
 
@@ -501,8 +501,9 @@ help:
 	@echo "  spec-cli-lifecycle - Compare CLI options, input lifecycle, boundaries and execution"
 	@echo "  spec-cli-report - Compare command/logger/reporter/tracer contracts and boundaries"
 	@echo "  spec-crg           - Generate and execute .crg grammar parsers across lexer backends"
+	@echo "  spec-error-reduction - Run generated LAC/error-reduction interaction contracts"
 	@echo "  spec-correctness-open - Run opt-in C2-C5 contracts (currently expected nonzero)"
-	@echo "  spec-correctness-c2[-full] - Run fast/full LAC and error-reduction contracts"
+	@echo "  spec-correctness-c2[-full] - Alias for fast/full LAC and error-reduction contracts"
 	@echo "  spec-correctness-c3/c4/c5 - Run the named open correctness contract"
 	@echo "  porting-adoption - Exercise receipts, fresh clones and rejection checks"
 	@echo "  inventory-legacy - Validate frozen regex migration inputs"
@@ -522,18 +523,20 @@ help:
 	@echo "  run_vcard_rfc_sample - Generate/build/run the RFC-style vCard parser sample"
 	@echo "  help               - Show this help"
 
-.PHONY: spec-token-profile-correctness
+.PHONY: spec-token-profile-correctness spec-error-reduction
 spec-token-profile-correctness:
 	bash spec/integration/token_profile_correctness.sh
+spec-error-reduction:
+	python3 scripts/audit/error_reduction_correctness.py --full
 
 # Opt-in real failing contracts. They are not normal-gate passes or skipped specs.
 .PHONY: spec-correctness-open spec-correctness-c2 spec-correctness-c2-full spec-correctness-c3 spec-correctness-c4 spec-correctness-c5
 spec-correctness-open:
 	python3 scripts/audit/deferred_correctness.py all
 spec-correctness-c2:
-	python3 scripts/audit/deferred_correctness.py c2
+	python3 scripts/audit/error_reduction_correctness.py
 spec-correctness-c2-full:
-	python3 scripts/audit/deferred_correctness.py c2 --full
+	python3 scripts/audit/error_reduction_correctness.py --full
 spec-correctness-c3:
 	python3 scripts/audit/deferred_correctness.py c3
 spec-correctness-c4:

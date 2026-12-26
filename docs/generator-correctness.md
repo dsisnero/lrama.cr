@@ -13,23 +13,25 @@ and only its active phase packet. Prepared opt-in Red contracts do not fix or cl
 the remaining phases. Default gates intentionally do not execute those open seeds.
 
 The existing 251-file lint gate and 1,731 specs pass at the review baseline.
-Additional probes reproduced four acceptance-blocking defects. C1 is closed below;
-C2–C4 and the C5 conformance gaps remain open. Implementation history alone does
-not close a finding.
+Additional probes reproduced four acceptance-blocking defects. C1 and C2 are
+closed below; C3–C4 and the C5 conformance gaps remain open. Implementation
+history alone does not close a finding.
 
 1. **C1 — complete:** ordinary LALR/IELR tokenization is restored; Red/Green,
    generated execution, sequential gates and scoped parity evidence are recorded.
-2. **C2 — active next:** `make spec-correctness-c2` now runs the prepared Red
-   variants; follow its packet and full matrix before closing the repair.
-3. **C3 — queued:** generate error-state witnesses that replay to their claimed state.
+2. **C2 — complete:** intentional error reductions run before LAC rejection and
+   LAC rechecks the reduced stack; 100 generated configurations, pure-LAC controls,
+   expanded interactions and iCalendar specs pass in normal gates.
+3. **C3 — active next:** generate error-state witnesses that replay to their claimed state.
 4. **C4 — queued:** preserve regex literals when rewriting Crystal action references.
 5. **C5 — queued:** finish the pinned upstream PSLR conformance matrix and record
    intentional divergences. Full scanner-FSA compatibility remains unqualified.
 6. **C6 — queued:** qualify compatibility and performance before considering
    additional APIs. Ease-of-use roadmap items remain deferred.
 
-The opt-in contracts under `spec/deferred/generator_correctness/` and fixtures
-under `spec/fixtures/deferred_correctness/` are maintained, runnable seeds.
+The remaining opt-in contracts under `spec/deferred/generator_correctness/` are
+maintained, runnable seeds. C2 fixtures are promoted under
+`spec/fixtures/error_reduction_correctness/` and run through `make spec-crg`.
 Scratch probes are not needed to resume. Promote repaired seeds to the default
 suite/integration gates before closing their phase.
 
@@ -104,7 +106,7 @@ examples retain their existing native specs. The isolated branch inventory passe
 at its documented source-only boundary. Source Output/Command rows stay partial
 at isolated revisions 1/2; row status counts and vendor pins are unchanged.
 
-## C2 — LAC and error reductions (P1)
+## C2 — LAC and error reductions (P1; complete)
 
 **Finding:** `ParserCore#parse` calls `lac_accepts?` before applying the on-error
 reduction. Rejecting the lookahead here prevents the reduction from establishing
@@ -126,6 +128,27 @@ contract; do not disable LAC globally or discard its expected-token guarantees.
 checks, predicate failures, inserted/removed repair tokens and recovery hooks.
 Run phase gates and generated recovery cases on both lexer backends, document
 any experimental boundary and commit/sync before C3.
+
+### C2 implementation and evidence
+
+`TableBuilder` now exposes per-state intentional `on_error_reduce` rule numbers
+independently of packed `yydefact`; generated parsers forward them through
+`ParserCore#on_error_reduce_rule`. On a lookahead with no explicit table action,
+LAC recognizes that the fallback default is intentional, lets the reduction
+establish recovery context before error reporting, then rechecks LAC on the
+resulting stack. Ordinary defaults, explicit actions, directive-free controls and
+exploratory parsing still keep their canonical LAC semantics and callbacks.
+
+The promoted regression runner (`scripts/audit/error_reduction_correctness.py`)
+covers 80 seed configurations across both grammar formats, both grammar-build
+frontends, both generated backends, LALR/IELR LAC off/on, PSLR full LAC and
+directive on/off. Twenty additional generated configurations cover typed user
+values, common/parse/lex params, all recovery hooks, predicate failures, token
+deletion, typed repair insertion and action/input ordering. The assertions retain
+delivered-token, diagnostic, result and trace snapshots; pure-LAC controls and
+the seven iCalendar specs remain unchanged. Fast and full targets pass, C1's
+token-profile matrix remains required by `spec-crg`, and the full runner is wired
+into normal `spec-crg` execution. [Receipts](receipts/error-reduction-correctness/README.md).
 
 ## C3 — Reachable error-state witnesses (P2)
 

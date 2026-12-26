@@ -1,0 +1,2 @@
+["a b c",0,"a|b|c",[]]
+["a c",0,"a|repaired|c",["syntax error, expected: B"]]

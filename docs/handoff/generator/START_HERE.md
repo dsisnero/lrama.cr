@@ -4,8 +4,7 @@ Start with [the canonical status and queue](../../../plans/parity.md#where-we-ar
 as required by `AGENTS.md` and `docs/resuming.md`. This packet supports that plan.
 
 **Goal:** finish correctness before Crystal convenience features. Work on
-`feat/crystal-idiomatic-generator`; C1 is complete at `ca4cde6`. Production behavior
-is unchanged by this handoff. [Validated preparation evidence](../../receipts/generator-handoff/README.md). C2-C6 remain open. Preserve the stash and vendor pins.
+`feat/crystal-idiomatic-generator`; C1 and C2 are complete ([C2 receipts](../../receipts/error-reduction-correctness/README.md)). C3 is active; C4-C6 remain open. Preserve the stash and vendor pins.
 
 ## First five minutes
 
@@ -15,34 +14,36 @@ git log -3 --oneline
 mkdir -p temp/generator-handoff
 export TMPDIR="$PWD/temp/generator-handoff"
 export CRYSTAL_CACHE_DIR="$PWD/.crystal-cache"
-make spec-correctness-c2
+make spec-correctness-c3
 ```
 
-That target currently **fails for a real C2 contract**. Read only
-[C2's packet](C2.md), its failing diff and the named source functions. Do not load
-all history, PDFs or every packet into a small context. The runner builds its own
-CLI; it needs no old ignored `temp/` files or network access.
+That target currently **fails for a real C3 contract**. Read only
+[C3's packet](C3.md), its failing diff and the named source functions. Do not load
+all history, PDFs or every packet into a small context. The opt-in runner needs no
+old ignored `temp/` files or network access.
 
 | Order | Work packet | First Red command | Meaning of a Green seed |
 | --- | --- | --- | --- |
-| 1 | [C2 LAC/recovery](C2.md) | `make spec-correctness-c2` | Minimal recovery contract only; run the full matrix/exit checklist |
+| 1 | [C2 LAC/recovery](C2.md) | `make spec-correctness-c2` | Complete; promoted to normal `spec-crg` |
 | 2 | [C3 error witnesses](C3.md) | `make spec-correctness-c3` | Replayed seed cases only; complete coverage/minimality checks |
 | 3 | [C4 regex actions](C4.md) | `make spec-correctness-c4` | Literal-preservation seeds only; compile and execute expanded cases |
 | 4 | [C5 core PSLR](C5.md) | `make spec-correctness-c5` | Nullable-pattern intake only; not 61-requirement conformance |
 | 5 | [C6 qualification](C6.md) | Follow its matrix | Evidence for the stated supported domain, not all imaginable grammars |
 
 `make spec-correctness-open` runs C2-C5 sequentially and returns nonzero if any
-fails. No `pending`, `skip`, xfail or allow-failure switch converts a failure into
-a pass. Build/setup errors are not behavioral Red. Inspect the failure reason.
+open phase fails. No `pending`, `skip`, xfail or allow-failure switch converts a
+failure into a pass. Build/setup errors are not behavioral Red. Inspect the failure
+reason.
 
 ## Why normal gates are still green
 
-The opt-in contracts are explicit `.cr` files under `spec/deferred/`; normal
-`crystal spec` discovers `*_spec.cr`. **Passing only the directory to `crystal spec`
-can discover zero tests. Use the exact Make targets.** The runner verifies minimum
-example counts for C3-C5. Normal-gate Green does not clear these acceptance blockers.
-After a phase is fixed, promote its contracts to the maintained default/integration
-suite before closing it. Keep the assertions; do not leave repaired tests opt-in.
+The remaining opt-in contracts are explicit `.cr` files under `spec/deferred/`;
+normal `crystal spec` discovers `*_spec.cr`. **Passing only the directory to
+`crystal spec` can discover zero tests. Use the exact Make targets.** The runner
+verifies minimum example counts for C3-C5. Normal-gate Green does not clear these
+acceptance blockers. After a phase is fixed, promote its contracts to the maintained
+default/integration suite before closing it. Keep the assertions; do not leave
+repaired tests opt-in.
 
 ## Nonnegotiable workflow
 

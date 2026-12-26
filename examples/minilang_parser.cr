@@ -129,6 +129,11 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
     [] of Int32,
     [] of Int32
   ]
+  ON_ERROR_REDUCE_RULES = [
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0
+  ]
   ERROR_RECOVERY = false
   HAS_LOCATIONS = true
   LAC_ENABLED = false
@@ -200,6 +205,11 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
   protected def lookahead_correction? : Bool
     LAC_ENABLED
+  end
+
+  protected def on_error_reduce_rule(state : Int32) : Int32
+    return 0 if state < 0 || state >= ON_ERROR_REDUCE_RULES.size
+    ON_ERROR_REDUCE_RULES[state]
   end
 
   def error_symbol : Int32

@@ -41,6 +41,7 @@ class <%= @class_name %> < <%= runtime_parser_type %>
   YYTABLE_NINF = <%= @tables.yytable_ninf %>
   YYFINAL = <%= @tables.yyfinal %>
   STATE_TOKEN_PROFILES = <%= format_array_of_arrays(@tables.state_token_profiles) %>
+  ON_ERROR_REDUCE_RULES = <%= format_array(@tables.on_error_reduce_rules) %>
   ERROR_RECOVERY = <%= @error_recovery ? "true" : "false" %>
   HAS_LOCATIONS = <%= @grammar.locations ? "true" : "false" %>
   LAC_ENABLED = <%= lac_enabled? ? "true" : "false" %>
@@ -114,6 +115,11 @@ class <%= @class_name %> < <%= runtime_parser_type %>
 
   protected def lookahead_correction? : Bool
     LAC_ENABLED
+  end
+
+  protected def on_error_reduce_rule(state : Int32) : Int32
+    return 0 if state < 0 || state >= ON_ERROR_REDUCE_RULES.size
+    ON_ERROR_REDUCE_RULES[state]
   end
 
   def error_symbol : Int32

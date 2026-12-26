@@ -777,6 +777,18 @@ class IcalParser < Lrama::Runtime::TypedParser(::IcalParserSemanticTypes::Value)
     [13],
     [0, 1, 3, 4, 5, 6, 13]
   ]
+  ON_ERROR_REDUCE_RULES = [
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0
+  ]
   ERROR_RECOVERY = true
   HAS_LOCATIONS = true
   LAC_ENABLED = true
@@ -848,6 +860,11 @@ class IcalParser < Lrama::Runtime::TypedParser(::IcalParserSemanticTypes::Value)
 
   protected def lookahead_correction? : Bool
     LAC_ENABLED
+  end
+
+  protected def on_error_reduce_rule(state : Int32) : Int32
+    return 0 if state < 0 || state >= ON_ERROR_REDUCE_RULES.size
+    ON_ERROR_REDUCE_RULES[state]
   end
 
   def error_symbol : Int32

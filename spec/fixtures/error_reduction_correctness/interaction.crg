@@ -1,0 +1,94 @@
+grammar InteractionCrg
+  start start
+  lr :@LR_TYPE@
+  prologue <<<
+require "@RUNTIME@"
+
+class C2Value
+  getter text : String
+  getter tag : String
+
+  def initialize(@text : String, @tag : String = "")
+  end
+end
+
+def c2_after_shift(trace : Array(String), prefix : String)
+  trace << "#{prefix}:after_shift"
+end
+
+def c2_before_reduce(length : Int32, trace : Array(String), prefix : String)
+  trace << "#{prefix}:before_reduce:#{length}"
+end
+
+def c2_after_reduce(length : Int32, trace : Array(String), prefix : String)
+  trace << "#{prefix}:after_reduce:#{length}"
+end
+
+def c2_after_shift_error_token(trace : Array(String), prefix : String)
+  trace << "#{prefix}:error_shift"
+end
+
+def c2_after_pop_stack(length : Int32, trace : Array(String), prefix : String)
+  trace << "#{prefix}:pop:#{length}"
+end
+  >>>
+
+  params do
+    common trace : Array(String)
+    parse prefix : String
+    lex label : String
+  end
+
+  hooks do
+    after_shift :c2_after_shift
+    before_reduce :c2_before_reduce
+    after_reduce :c2_after_reduce
+    after_shift_error_token :c2_after_shift_error_token
+    after_pop_stack :c2_after_pop_stack
+  end
+
+  tokens do
+    skip /[ \t]+/
+    token A : String = "a"
+    token B : String = "b"
+    token C : String = "c"
+    token D : String = "d"
+    token BAD : String = "x"
+    error_token B => "repaired"
+  end
+
+  on_error_reduce x
+
+  rule start : C2Value
+    | xv: x, b: B => <<<
+        trace << "action:start:seq"
+        C2Value.new(prefix + ":" + xv + b, "seq")
+      >>>
+    | xv: x, error, c: C => <<<
+        trace << "action:start:recovered"
+        C2Value.new(prefix + ":" + c, "recovered")
+      >>>
+    | a: A, b: B => <<<
+        trace << "action:start:ab"
+        C2Value.new(prefix + ":" + a + b, "ab")
+      >>>
+    | g: guard, d: D => <<<
+        trace << "action:start:guard"
+        C2Value.new(prefix + ":" + d, "guard")
+      >>>
+  end
+
+  rule x : String
+    | a: A => <<<
+        trace << "action:x"
+        a
+      >>>
+  end
+
+  rule guard : Bool
+    | b: B => <<<
+        trace << "action:guard"
+        false
+      >>>
+  end
+end

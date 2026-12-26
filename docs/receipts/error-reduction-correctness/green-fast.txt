@@ -1,0 +1,9 @@
+python3 scripts/audit/error_reduction_correctness.py
+PASS y-lalr-none-with-default-default
+PASS y-lalr-none-without-default-default
+PASS y-lalr-full-with-default-default
+PASS crg-lalr-none-with-default-default
+PASS crg-lalr-none-without-default-default
+PASS crg-lalr-full-with-default-default
+C2 seed: 6 generated configurations; 0 contract failures
+C2: pure LAC controls pass.

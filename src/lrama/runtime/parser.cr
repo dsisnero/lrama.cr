@@ -56,6 +56,12 @@ module Lrama
         false
       end
 
+      # Rule action number of an intentional %on_error_reduce fallback for the
+      # state (0 when the state has no error-reduction fallback).
+      protected def on_error_reduce_rule(_state : Int32) : Int32
+        0
+      end
+
       # Get current lookahead token (for semantic predicates)
       # Returns nil if no lookahead available
       protected def lookahead_token : T?
@@ -167,6 +173,7 @@ module Lrama
         repair_tokens = nil.as(Array(T)?)
         repair_index = 0
         repair_backup = nil.as(T?)
+        lac_recheck = false
         parser_action = :push_state
         next_state = nil.as(Int32?)
         rule = nil.as(Int32?)
@@ -267,24 +274,34 @@ module Lrama
               next
             end
 
-            if fetched_lookahead && lookahead_correction? && @error_status == 0
-              unless lac_accepts?(@state_stack, token_sym)
-                parser_action = :syntax_error
-                next
+            idx = offset + token_sym
+            action = nil.as(Int32?)
+            if idx >= 0 && idx <= yylast && yycheck[idx] == token_sym
+              action = yytable[idx]
+            end
+
+            if fetched_lookahead || lac_recheck
+              lac_recheck = false
+              if lookahead_correction? && @error_status == 0
+                fallback_rule = action.nil? ? yydefact[state] : 0
+                intentional = fallback_rule != 0 &&
+                              on_error_reduce_rule(state) == fallback_rule
+                if intentional
+                  # The intentional reduction establishes recovery context before
+                  # error reporting; re-check LAC on the resulting stack.
+                  lac_recheck = true
+                elsif !lac_accepts?(@state_stack, token_sym)
+                  parser_action = :syntax_error
+                  next
+                end
               end
             end
 
-            idx = offset + token_sym
-            if idx < 0 || idx > yylast
-              parser_action = :yydefault
-              next
-            end
-            if yycheck[idx] != token_sym
+            unless action
               parser_action = :yydefault
               next
             end
 
-            action = yytable[idx]
             if action == yytable_ninf
               parser_action = :syntax_error
               next

@@ -22,6 +22,7 @@ module Lrama
         getter yyntokens : Int32
         getter state_token_profiles : Array(Array(Int32))
         getter scanner_accepts : ScannerAccepts?
+        getter on_error_reduce_rules : Array(Int32)
 
         def initialize(
           @yypact : Array(Int32),
@@ -41,6 +42,7 @@ module Lrama
           @yyntokens : Int32,
           @state_token_profiles : Array(Array(Int32)) = [] of Array(Int32),
           @scanner_accepts : ScannerAccepts? = nil,
+          @on_error_reduce_rules : Array(Int32) = [] of Int32,
         )
         end
       end

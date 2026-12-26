@@ -115,8 +115,19 @@ describe "on_error_reduce declarations" do
     state = states.states.find! { |candidate| candidate.reduces.any? { |reduce| reduce.rule.lhs.try(&.name) == "b" && reduce.rule.rhs.try(&.size) == 1 } }
     rule = state.on_error_reduce_rule || raise "Missing on_error_reduce_rule"
     rule.lhs.try(&.name).should eq("b")
-    tables = Lrama::TableBuilder.new(states, grammar).to_tables
+    builder = Lrama::TableBuilder.new(states, grammar)
+    tables = builder.to_tables
     tables.yydefact[state.id].should eq((rule.id || 0) + 1)
+    builder.on_error_reduce_rules[state.id].should eq((rule.id || 0) + 1)
+    tables.on_error_reduce_rules.should eq(builder.on_error_reduce_rules)
+    builder.on_error_reduce_rules.each_with_index do |value, index|
+      candidate = states.states[index]
+      if candidate.on_error_reduce_rule
+        value.should be > 0
+      else
+        value.should eq(0)
+      end
+    end
 
     no_directive = parse_on_error_y(<<-Y)
       %token A B C BAD
@@ -128,8 +139,11 @@ describe "on_error_reduce declarations" do
     no_states = on_error_states(no_directive)
     no_state = no_states.states.find! { |candidate| candidate.reduces.any? { |reduce| reduce.rule.lhs.try(&.name) == "b" && reduce.rule.rhs.try(&.size) == 1 } }
     no_state.on_error_reduce_rule.should be_nil
-    no_tables = Lrama::TableBuilder.new(no_states, no_directive).to_tables
+    no_builder = Lrama::TableBuilder.new(no_states, no_directive)
+    no_tables = no_builder.to_tables
     no_tables.yydefact[no_state.id].should eq(0)
+    no_builder.on_error_reduce_rules[no_state.id].should eq(0)
+    no_tables.on_error_reduce_rules.all?(&.==(0)).should be_true
   end
 
   it "warns when an on_error_reduce symbol never selects a state reduction" do

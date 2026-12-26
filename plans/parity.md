@@ -3,21 +3,21 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1 is complete; C2 is active; C3-C6 are queued.
-  [Active area and packets](parity/generator-correctness.md); defects stay open, pins/counts unchanged.
-- **Latest gates:** handoff `3798593`: lint 257 files and 1,731 default specs pass;
-  isolated inventory passes 1,982 rows (17 known provider warnings). Root inventory
+  convenience work. C1 and C2 are complete; C3 is active; C4-C6 are queued.
+  [Active area and packets](parity/generator-correctness.md); pins/counts unchanged.
+- **Latest gates (2026-12-26):** C2 repair: lint 259 files, default/Logos 1,731
+  specs each, full error-reduction matrix 100 configurations (80 seed + 20
+  interaction/repair), pure LAC and C1 token-profile controls, iCalendar 7 specs,
+  and isolated inventory 1,982 rows (17 known provider warnings). Root inventory
   retains shared-store references to absent preserved/stashed Command-IO work;
-  preserve that store/stash. [Evidence and safe isolation](../docs/receipts/generator-handoff/README.md).
+  preserve that store/stash. [C2 receipts](../docs/receipts/error-reduction-correctness/README.md)
+  and [safe isolation](../docs/receipts/generator-handoff/README.md).
 - **Next up — ordered correctness phases:**
-  1. **C2 active:** run `make spec-correctness-c2`; repair LAC/error reductions.
-     The full 80-configuration seed matrix has 24 contract failures, 56 passing
-     controls. [Source, integration and exit checks](../docs/handoff/generator/C2.md).
-  2. **C3 queued:** `make spec-correctness-c3`; [replay witnesses, retain longer paths](../docs/handoff/generator/C3.md).
-  3. **C4 queued:** `make spec-correctness-c4`; [preserve regex literals in actions](../docs/handoff/generator/C4.md).
-  4. **C5 queued:** run `make spec-correctness-c5`; reject nullable PSLR patterns,
+  1. **C3 active:** `make spec-correctness-c3`; [replay witnesses, retain longer paths](../docs/handoff/generator/C3.md).
+  2. **C4 queued:** `make spec-correctness-c4`; [preserve regex literals in actions](../docs/handoff/generator/C4.md).
+  3. **C5 queued:** run `make spec-correctness-c5`; reject nullable PSLR patterns,
      then qualify all 61 native requirements. [Scope and exit checks](../docs/handoff/generator/C5.md).
-  5. **C6 queued:** qualify supported compatibility/performance only after C2-C5.
+  4. **C6 queued:** qualify supported compatibility/performance only after C2-C5.
      [Matrix and exit checks](../docs/handoff/generator/C6.md). Convenience work stays deferred.
   Promote fixed seeds into normal gates; refresh this queue, commit and sync per phase.
 - **Main-branch port queue — paused here:** Command failure/input ownership review,
@@ -63,9 +63,11 @@
     and independent caches with full source-derived graph/tree/report evidence.
   - Runtime/codegen: native generation compiles and executes real Crystal parsers.
     Integrated execution covers values/locations, midrules, params,
-    hooks and recovery. Declared AST/object/struct values now use a typed semantic
-    channel; existing primitive runtime interfaces remain supported.
-    Source C template/public APIs remain explicit native boundaries.
+    hooks and recovery. LAC preserves canonical expected tokens while honoring
+    intentional `on_error_reduce` provenance before error reporting. Declared
+    AST/object/struct values now use a typed semantic channel; existing primitive
+    runtime interfaces remain supported. Source C template/public APIs remain
+    explicit native boundaries.
   - CLI/reporters: integrated warning/diagnostic phase complete at native boundaries;
     complete report/trace/CLI and IELR/annotation text has scoped Phase 3 evidence.
     CLI define/input lifecycle now has full option/lifecycle, boundary, actual CLI and
@@ -88,8 +90,8 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [CLI argument regression repair](parity/cli-argument-regressions.md), complete.
-- **Next phase:** Command failure/input ownership review; resolver re-audit deferred.
+- **Latest phase:** [C2 LAC and error reductions](../docs/receipts/error-reduction-correctness/README.md), complete.
+- **Next phase:** C3 reachable error-state witnesses; main-branch Command failure/input ownership review paused; resolver re-audit deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

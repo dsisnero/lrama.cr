@@ -1,0 +1,26 @@
+python3 scripts/audit/deferred_correctness.py c2
+PASS y-lalr-none-with-default-default
+PASS y-lalr-none-without-default-default
+FAIL y-lalr-full-with-default-default
+--- required
++++ actual
+@@ -1,4 +1,4 @@
+ ["a b",0,"ab",[],["initial","shift","shift","before:2","reduce:start","after:2","shift"],["A","B","end of file"]]
+-["a x c",0,"c",["syntax error, expected: B"],["initial","shift","before:1","reduce:x","after:1","error:BAD","error-shift","pop:1","error-shift","shift","before:3","reduce:start","after:3","shift"],["A","BAD","C","end of file"]]
++["a x c",1,null,["syntax error, expected: B","Skipping unexpected token: BAD"],["initial","shift","error:BAD","pop:1"],["A","BAD"]]
+ ["x",1,null,["syntax error, expected: A","Skipping unexpected token: BAD"],["initial","error:BAD"],["BAD"]]
+ ["lac",true]
+
+PASS crg-lalr-none-with-default-default
+PASS crg-lalr-none-without-default-default
+FAIL crg-lalr-full-with-default-default
+--- required
++++ actual
+@@ -1,4 +1,4 @@
+ ["a b",0,"ab",[],["initial","shift","shift","before:2","reduce:start","after:2","shift"],["A","B","end of file"]]
+-["a x c",0,"c",["syntax error, expected: B"],["initial","shift","before:1","reduce:x","after:1","error:BAD","error-shift","pop:1","error-shift","shift","before:3","reduce:start","after:3","shift"],["A","BAD","C","end of file"]]
++["a x c",1,null,["syntax error, expected: B","Skipping unexpected token: BAD"],["initial","shift","error:BAD","pop:1"],["A","BAD"]]
+ ["x",1,null,["syntax error, expected: A","Skipping unexpected token: BAD"],["initial","error:BAD"],["BAD"]]
+ ["lac",true]
+
+C2: 6 generated configurations; 2 contract failures; pure LAC controls pass.

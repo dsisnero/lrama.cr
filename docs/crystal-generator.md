@@ -3,9 +3,9 @@
 ## Resume here
 
 **Small-context resume:** start with [START_HERE](handoff/generator/START_HERE.md)
-and only the active phase packet. Executable opt-in Red seeds are prepared for
-C2-C5; do not preload this entire history or interpret normal-gate Green as
-correctness acceptance.
+and only the active phase packet. C1 and C2 are complete; executable opt-in Red
+seeds remain for C3-C5; do not preload this entire history or interpret
+normal-gate Green as correctness acceptance.
 
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
@@ -19,10 +19,11 @@ correctness acceptance.
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer,synthetic}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/scanner_accepts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
 - **Fixtures/benchmarks/examples:** `spec/fixtures/pslr/*.crg`, `spec/integration/pslr_fixtures.sh`, `scripts/benchmarks/{pslr_generated,crg_vs_y}.{cr,sh}`, [PSLR results](../benchmarks/pslr_generated.md), [crg/y results](../benchmarks/crg_vs_y.md), [MiniLang](../examples/minilang.crg), [iCalendar](../examples/ical.crg)
-- **Current focus:** C1 is complete. C2 LAC/error-reduction is next; run
-  `make spec-correctness-c2` using the prepared fixtures and [C2 packet](handoff/generator/C2.md). C2–C5 remain acceptance blockers; convenience work is deferred.
+- **Current focus:** C1 and C2 are complete ([C2 receipts](receipts/error-reduction-correctness/README.md)).
+  C3 replayable error-state witnesses is next; run `make spec-correctness-c3`
+  using the prepared fixtures and [C3 packet](handoff/generator/C3.md). C3–C5 remain acceptance blockers; convenience work is deferred.
   [Findings, Red contracts and exit criteria](generator-correctness.md).
-- **Ordered Next up:** C2 shared LAC/error-reduction repair (Red seeds ready) → C3 replayable error-state witnesses → C4 Crystal regex preservation →
+- **Ordered Next up:** C3 replayable error-state witnesses → C4 Crystal regex preservation →
   pinned PSLR conformance → compatibility/performance qualification. Finish each
   phase's gates, evidence and commit/sync before advancing.
 - **Ease-of-use additions:** deferred until the correctness acceptance criteria pass.
@@ -30,7 +31,7 @@ correctness acceptance.
   active queue. Preserve existing `.y` behavior and explicit experimental boundaries.
 - **Execution:** run Crystal gates sequentially to avoid shared `.crystal-cache`
   races; `temp/` and `.crystal-cache/` are ignored. The shared inventory store still
-  references stashed main work; C1 uses an isolated, bootstrapped branch store.
+  references stashed main work; C1/C2 use an isolated, bootstrapped branch store.
   [Inventory isolation and receipts](receipts/token-profile-correctness/README.md).
 
 Start a resumed session with:
@@ -39,18 +40,19 @@ Start a resumed session with:
 git switch feat/crystal-idiomatic-generator
 git status
 crystal spec spec/crg_grammar_spec.cr
-make spec-crg # includes the C1 token-profile correctness matrix
+make spec-crg # includes C1 token-profile and C2 error-reduction matrices
 make lint && make test
 make spec-logos
 bash spec/integration/crystal_generator_features.sh
 ```
 
-Latest C1 qualification (2026-12-26): lint **252 files**, default and Logos
-**1,731 specs each**, `make spec-crg` (including the sixteen-configuration C1
-matrix), generated lexer/type contracts, parameterized source/native execution
-and CLI lifecycle checks pass. Fresh branch inventory passes 1,982 rows with
-17 known warnings; the shared stashed-work ledger remains untouched.
-[Receipts, scope and reproduction](receipts/token-profile-correctness/README.md).
+Latest C2 qualification (2026-12-26): lint **259 files**, default and Logos
+**1,731 specs each**, `make spec-crg` (C1 token-profile control, 100-configuration
+C2 error-reduction matrix and pure-LAC control), generated lexer/type,
+parameterized and CLI lifecycle checks, and the seven iCalendar specs pass. Fresh
+branch inventory passes 1,982 rows with 17 known warnings; the shared stashed-work
+ledger remains untouched. [C2 receipts](receipts/error-reduction-correctness/README.md)
+and [C1 receipts](receipts/token-profile-correctness/README.md).
 [Vendor/paper verification](pslr-verification.md) distinguishes our full-paper
 PSLR target from the vendor's tested no-LAC subset; two C5 intake gaps remain open.
 
@@ -525,7 +527,7 @@ Completed:
   runtime/iCalendar/generated-action specs cover coded diagnostics, spans,
   notes, display styles and snippet rendering.
 
-#### P1 — Menhir-style recovery (implemented in `0b3dd2f`; C2/C3 qualification open)
+#### P1 — Menhir-style recovery (implemented in `0b3dd2f`; C2 complete, C3 witness qualification open)
 
 Completed:
 - `.y` supports Menhir-compatible space-separated `%on_error_reduce` groups;

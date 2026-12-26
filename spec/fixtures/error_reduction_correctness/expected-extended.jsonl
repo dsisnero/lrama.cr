@@ -1,0 +1,7 @@
+["a b",0,"p:ab|ab",[],["p:after_shift","p:after_shift","p:before_reduce:2","action:start:ab","p:after_reduce:2","p:after_shift"]]
+["a x c",0,"p:c|recovered",["syntax error, expected: B"],["p:after_shift","p:before_reduce:1","action:x","p:after_reduce:1","error:BAD:[\"B\"]","p:error_shift","p:pop:1","p:error_shift","p:after_shift","p:before_reduce:3","action:start:recovered","p:after_reduce:3","p:after_shift"]]
+["b d",0,"p:d|guard",[],["p:after_shift","p:before_reduce:1","action:guard","p:after_reduce:1","p:after_shift","p:before_reduce:2","action:start:guard","p:after_reduce:2","p:after_shift"]]
+["x",1,null,["syntax error, expected one of: A, B","Skipping unexpected token: BAD"],["error:BAD:[\"A\", \"B\"]"]]
+["a c",0,"p:c|recovered",["syntax error, expected: B"],["p:after_shift","p:before_reduce:1","action:x","p:after_reduce:1","error:C:[\"B\"]","p:error_shift","p:after_shift","p:before_reduce:3","action:start:recovered","p:after_reduce:3","p:after_shift"]]
+["a b c",1,null,["syntax error, expected: end of file","Skipping unexpected token: C"],["p:after_shift","p:after_shift","p:before_reduce:2","action:start:ab","p:after_reduce:2","error:C:[\"end of file\"]","p:pop:1"]]
+["predicate",1,null,["semantic predicate failed"],["q:after_shift","q:before_reduce:1","action:guard","q:pop:1"]]
