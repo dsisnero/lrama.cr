@@ -1,0 +1,622 @@
+# RFC 5545 iCalendar parser in the Crystal-native .crg format.
+#
+# Usage:
+#   crystal run src/lrama/main.cr -- -e examples/ical.crg -o examples/ical_parser.cr
+#   crystal build examples/ical_parser.cr -o temp/ical_parser
+#   temp/ical_parser < examples/ical_input.ics
+#   ICAL_STATS=1 temp/ical_parser < examples/ical_input.ics
+
+grammar Ical
+  start document
+  locations
+  lr :ielr
+  expect 0
+  require "../src/lrama/runtime"
+
+  prologue <<<
+struct IcalDiagnostic
+  getter message : String
+  getter location : Lrama::Runtime::Location?
+  getter token : String?
+  getter expected : Array(String)?
+
+  def initialize(
+    @message : String,
+    @location : Lrama::Runtime::Location? = nil,
+    @token : String? = nil,
+    @expected : Array(String)? = nil,
+  )
+  end
+
+  def format : String
+    prefix = if location = @location
+               "#{location.first_line}:#{location.first_column}-#{location.last_line}:#{location.last_column}"
+             else
+               "?"
+             end
+    details = [] of String
+    details << "token=#{@token}" if @token
+    if expected = @expected
+      details << "expected=#{expected.join("|")}" unless expected.empty?
+    end
+    suffix = details.empty? ? "" : " (#{details.join(", ")})"
+    "#{prefix}: #{@message}#{suffix}"
+  end
+end
+
+class IcalParseOptions
+  getter? strict : Bool
+
+  def initialize(@strict : Bool = false)
+  end
+end
+
+class IcalParseContext
+  property document : IcalDocument?
+  property shifts : Int32 = 0
+  property reductions : Int32 = 0
+  property reduce_length : Int32 = 0
+  property popped_states : Int32 = 0
+  property error_token_shifts : Int32 = 0
+  property initial_actions : Int32 = 0
+  property recovered_errors : Int32 = 0
+  getter errors : Array(IcalDiagnostic)
+
+  def initialize
+    @errors = [] of IcalDiagnostic
+  end
+
+  def add_error(message : String, location : Lrama::Runtime::Location? = nil, token : String? = nil, expected : Array(String)? = nil) : Nil
+    @errors << IcalDiagnostic.new(message, location, token, expected)
+  end
+
+  def ok? : Bool
+    @errors.empty?
+  end
+end
+
+class IcalParameter
+  getter name : String
+  getter values : Array(String)
+  getter location : Lrama::Runtime::Location?
+
+  def initialize(@name : String, @values : Array(String), @location : Lrama::Runtime::Location? = nil)
+  end
+
+  def format : String
+    "#{@name}=#{@values.join(",")}"
+  end
+end
+
+class IcalProperty
+  getter name : String
+  getter parameters : Array(IcalParameter)
+  getter value : String
+  getter location : Lrama::Runtime::Location?
+
+  def initialize(
+    @name : String,
+    @parameters : Array(IcalParameter) = [] of IcalParameter,
+    @value : String = "",
+    @location : Lrama::Runtime::Location? = nil,
+  )
+  end
+
+  def parameter(name : String) : IcalParameter?
+    up = name.upcase
+    @parameters.find { |param| param.name == up }
+  end
+
+  def to_s(io : IO) : Nil
+    io << @name
+    @parameters.each { |param| io << ";" << param.format }
+    io << ':' << @value
+  end
+
+  def to_s : String
+    String.build { |io| to_s(io) }
+  end
+end
+
+class IcalBody
+  getter entries : Array(IcalProperty | IcalComponent)
+
+  def initialize
+    @entries = [] of IcalProperty | IcalComponent
+  end
+
+  def add(entry : IcalProperty | IcalComponent) : Nil
+    @entries << entry
+  end
+
+  def properties : Array(IcalProperty)
+    @entries.compact_map { |entry| entry.is_a?(IcalProperty) ? entry : nil }
+  end
+
+  def components : Array(IcalComponent)
+    @entries.compact_map { |entry| entry.is_a?(IcalComponent) ? entry : nil }
+  end
+end
+
+class IcalComponent
+  getter name : String
+  getter name_location : Lrama::Runtime::Location?
+  getter body : IcalBody
+  getter location : Lrama::Runtime::Location?
+
+  def initialize(
+    @name : String,
+    @name_location : Lrama::Runtime::Location? = nil,
+    @body : IcalBody = IcalBody.new,
+    @location : Lrama::Runtime::Location? = nil,
+  )
+  end
+
+  def attach(body : IcalBody, location : Lrama::Runtime::Location?) : IcalComponent
+    IcalComponent.new(@name, @name_location, body, location)
+  end
+
+  def properties : Array(IcalProperty)
+    @body.properties
+  end
+
+  def components : Array(IcalComponent)
+    @body.components
+  end
+
+  def property(name : String) : IcalProperty?
+    up = name.upcase
+    properties.find { |property| property.name == up }
+  end
+
+  def property_value(name : String) : String?
+    property(name).try(&.value)
+  end
+
+  def property_values(name : String) : Array(String)
+    up = name.upcase
+    properties.select { |property| property.name == up }.map(&.value)
+  end
+end
+
+class IcalDocument
+  getter components : Array(IcalComponent)
+
+  def initialize(@components : Array(IcalComponent) = [] of IcalComponent)
+  end
+
+  def calendars : Array(IcalComponent)
+    @components.select { |component| component.name == "VCALENDAR" }
+  end
+
+  def find_components(name : String) : Array(IcalComponent)
+    up = name.upcase
+    found = [] of IcalComponent
+    walk = uninitialized Proc(IcalComponent, Nil)
+    walk = ->(component : IcalComponent) do
+      if component.name == up
+        found << component
+      end
+      component.components.each { |child| walk.call(child) }
+    end
+    @components.each { |component| walk.call(component) }
+    found
+  end
+end
+
+alias ComponentList = Array(IcalComponent)
+alias ParameterList = Array(IcalParameter)
+alias ValueList = Array(String)
+
+def ical_print(_value : IcalComponent | IcalProperty) : Nil
+end
+
+def ical_destroy(_value : IcalComponent | IcalProperty) : Nil
+end
+
+def ical_error(context : IcalParseContext, message : String, location : Lrama::Runtime::Location?) : Nil
+  context.add_error(message, location)
+end
+
+def ical_finalize(context : IcalParseContext, document : IcalDocument, options : IcalParseOptions, _location : Lrama::Runtime::Location?) : IcalDocument
+  context.document = document
+  if options.strict?
+    unless document.components.any? { |component| component.name == "VCALENDAR" }
+      context.add_error("document has no VCALENDAR component")
+    end
+    document.components.each do |component|
+      if component.name != "VCALENDAR"
+        context.add_error("top-level component #{component.name} is not VCALENDAR", component.name_location)
+      end
+    end
+    document.find_components("VCALENDAR").each do |calendar|
+      {"VERSION", "PRODID"}.each do |required|
+        unless calendar.property(required)
+          context.add_error("VCALENDAR is missing required property #{required}", calendar.name_location)
+        end
+      end
+    end
+    document.find_components("VEVENT").each do |event|
+      {"UID", "DTSTAMP"}.each do |required|
+        unless event.property(required)
+          context.add_error("VEVENT is missing required property #{required}", event.name_location)
+        end
+      end
+    end
+    document.find_components("VTODO").each do |todo|
+      {"UID", "DTSTAMP"}.each do |required|
+        unless todo.property(required)
+          context.add_error("VTODO is missing required property #{required}", todo.name_location)
+        end
+      end
+    end
+    document.find_components("VALARM").each do |alarm|
+      {"ACTION", "TRIGGER"}.each do |required|
+        unless alarm.property(required)
+          context.add_error("VALARM is missing required property #{required}", alarm.name_location)
+        end
+      end
+    end
+    document.find_components("VTIMEZONE").each do |zone|
+      unless zone.property("TZID")
+        context.add_error("VTIMEZONE is missing required property TZID", zone.name_location)
+      end
+    end
+  end
+  document
+end
+
+def ical_decode_escape(raw : String) : String
+  case raw
+  when "\\n", "\\N" then "\n"
+  when "\\,"       then ","
+  when "\\;"       then ";"
+  when "\\\\"      then "\\"
+  else                  raw[1..]? || raw
+  end
+end
+
+def ical_unquote(raw : String) : String
+  inner = raw.size >= 2 ? raw[1...-1] : raw
+  inner.gsub(/\\"/, "\"").gsub(/\\\\/, "\\")
+end
+
+def ical_divide(context : IcalParseContext, left : Int32, right : Int32, location : Lrama::Runtime::Location?) : Int32
+  if right == 0
+    ical_error(context, "division by zero in X-LRAMA-EXPR", location)
+    0
+  else
+    left // right
+  end
+end
+
+def ical_modulo(context : IcalParseContext, left : Int32, right : Int32, location : Lrama::Runtime::Location?) : Int32
+  if right == 0
+    ical_error(context, "modulo by zero in X-LRAMA-EXPR", location)
+    0
+  else
+    left % right
+  end
+end
+
+def ical_power(left : Int32, right : Int32) : Int32
+  return 0 if right < 0
+  result = 1
+  right.times { result *= left }
+  result
+end
+
+def ical_after_shift(context : IcalParseContext, _options : IcalParseOptions) : Nil
+  context.shifts += 1
+end
+
+def ical_before_reduce(_length : Int32, context : IcalParseContext, _options : IcalParseOptions) : Nil
+  context.reductions += 1
+end
+
+def ical_after_reduce(length : Int32, context : IcalParseContext, _options : IcalParseOptions) : Nil
+  context.reduce_length += length
+end
+
+def ical_after_shift_error_token(context : IcalParseContext, _options : IcalParseOptions) : Nil
+  context.error_token_shifts += 1
+end
+
+def ical_after_pop_stack(length : Int32, context : IcalParseContext, _options : IcalParseOptions) : Nil
+  context.popped_states += length
+end
+  >>>
+
+  params do
+    common context : IcalParseContext
+    parse options : IcalParseOptions
+    lex source_name : String
+  end
+
+  hooks do
+    after_shift :ical_after_shift
+    before_reduce :ical_before_reduce
+    after_reduce :ical_after_reduce
+    after_shift_error_token :ical_after_shift_error_token
+    after_pop_stack :ical_after_pop_stack
+  end
+
+  initial do
+    context.initial_actions += 1
+    location = Lrama::Runtime::Location.new(1, 1, 1, 1)
+  end
+
+  tokens do
+    keywords case_insensitive: BEGIN, END
+    skip /\r?\n[ \t]/
+    token EXPR_PROPERTY : String = /X-LRAMA-EXPR/
+    token IDENT : String = /[A-Za-z][A-Za-z0-9-]*/
+    token QSTRING : String = /\"[^\"\r\n]*\"/
+    token ESCAPE : String = /\\[^\r\n]/
+    token BACKSLASH : String = /[\\]/
+    token DQUOTE : String = /\"/
+    token INTEGER : Int32 = /[0-9]+/
+    token TEXT : String = /[^;,:=\"\\+\-*\/^%()<>\r\n]+/
+    token NEWLINE : String = /\r?\n/
+    token COLON : String = ":"
+    token SEMICOLON : String = ";"
+    token COMMA : String = ","
+    token EQUALS : String = "="
+    token PLUS : String = "+"
+    token MINUS : String = "-"
+    token STAR : String = "*"
+    token SLASH : String = "/"
+    token PERCENT : String = "%"
+    token CARET : String = "^"
+    token LPAREN : String = "("
+    token RPAREN : String = ")"
+    token LESS : String = "<"
+    token GREATER : String = ">"
+
+    error_token TEXT => "?"
+    error_token IDENT => "X-REPAIRED"
+    error_token QSTRING => "\"\""
+    error_token INTEGER => 1
+  end
+
+  precedence do
+    nonassoc LESS, GREATER
+    left PLUS, MINUS
+    left STAR, SLASH, PERCENT
+    precedence :UMINUS
+    right CARET
+  end
+
+  rule value_sequence(X) : String
+    | x: X => x
+    | head: value_sequence(X), tail: X => head + tail
+  end
+
+  rule assignment(name_symbol, values_symbol) : IcalParameter
+    | n: name_symbol, EQUALS, v: values_symbol => IcalParameter.new(n, v, @span)
+  end
+
+  rule document : IcalDocument
+    | objects: ical_objects => <<<
+        document = IcalDocument.new(objects)
+        ical_finalize(context, document, options, @span)
+      >>>
+  end
+
+  rule ical_objects : ComponentList
+    | o: ical_object => [o]
+    | list: ical_objects, o: ical_object => <<<
+        list << o
+        list
+      >>>
+    | list: ical_objects, NEWLINE => list
+    | list: ical_objects, error, NEWLINE => <<<
+        context.recovered_errors += 1
+        list
+      >>>
+  end
+
+  rule ical_object : IcalComponent
+    | c: component => c
+  end
+
+  rule component : IcalComponent
+    | open: component_open, body: component_body, close_name: component_end => <<<
+        unless open.name == close_name
+          ical_error(context, "component #{open.name} closed by #{close_name}", @span)
+        end
+        open.attach(body, @span)
+      >>>
+  end
+
+  rule component_open : IcalComponent
+    | BEGIN, COLON, name: component_name, NEWLINE => IcalComponent.new(name, @name)
+  end
+
+  rule component_end : String
+    | END, COLON, name: component_name, NEWLINE => name
+  end
+
+  rule component_body : IcalBody
+    | => IcalBody.new
+    | body: component_body, p: property_line => <<<
+        body.add(p)
+        body
+      >>>
+    | body: component_body, c: component => <<<
+        body.add(c)
+        body
+      >>>
+    | body: component_body, NEWLINE => body
+    | body: component_body, error, NEWLINE => <<<
+        context.recovered_errors += 1
+        body
+      >>>
+  end
+
+  rule property_line : IcalProperty
+    | prop: property_name, params: parameters, COLON, value: property_value, NEWLINE => IcalProperty.new(prop, params, value, @span)
+    | line: expr_property_line => line
+  end
+
+  rule expr_property_line : IcalProperty
+    | EXPR_PROPERTY, params: parameters, COLON, value: expr, NEWLINE => IcalProperty.new("X-LRAMA-EXPR", params, value.to_s, @span)
+  end
+
+  rule property_name : String
+    | id: IDENT => id.upcase
+  end
+
+  rule component_name : String
+    | id: IDENT => id.upcase
+  end
+
+  rule parameters : ParameterList
+    | => [] of IcalParameter
+    | SEMICOLON, list: parameter_list => list
+  end
+
+  rule parameter_list : ParameterList
+    | p: parameter => [p]
+    | list: parameter_list, SEMICOLON, p: parameter => <<<
+        list << p
+        list
+      >>>
+  end
+
+  rule parameter : IcalParameter
+    | p: assignment(parameter_name, parameter_values) => p
+  end
+
+  rule parameter_name : String
+    | id: IDENT => id.upcase
+  end
+
+  rule parameter_values : ValueList
+    | v: parameter_value => [v]
+    | list: parameter_values, COMMA, v: parameter_value => <<<
+        list << v
+        list
+      >>>
+  end
+
+  rule parameter_value : String
+    | q: QSTRING => ical_unquote(q)
+    | text: parameter_text => text
+  end
+
+  rule parameter_text : String
+    | atom: param_atom => atom
+    | head: parameter_text, atom: param_atom => head + atom
+  end
+
+  rule property_value : String
+    | => ""
+    | value: value_sequence(value_token) => value
+  end
+
+  rule param_atom : String
+    | i: IDENT => i
+    | t: TEXT => t
+    | n: INTEGER => n.to_s
+    | e: ESCAPE => ical_decode_escape(e)
+    | BACKSLASH => "\\"
+    | BEGIN => "BEGIN"
+    | END => "END"
+    | EXPR_PROPERTY => "X-LRAMA-EXPR"
+    | EQUALS => "="
+    | PLUS => "+"
+    | MINUS => "-"
+    | STAR => "*"
+    | SLASH => "/"
+    | PERCENT => "%"
+    | CARET => "^"
+    | LPAREN => "("
+    | RPAREN => ")"
+    | LESS => "<"
+    | GREATER => ">"
+  end
+
+  rule value_token : String
+    | atom: param_atom => atom
+    | COLON => ":"
+    | SEMICOLON => ";"
+    | COMMA => ","
+    | q: QSTRING => q
+    | DQUOTE => "\""
+  end
+
+  rule expr : Int32
+    | n: INTEGER => n
+    | l: expr, PLUS, r: expr => l + r
+    | l: expr, MINUS, r: expr => l - r
+    | l: expr, STAR, r: expr => l * r
+    | l: expr, SLASH, r: expr => ical_divide(context, l, r, @span)
+    | l: expr, PERCENT, r: expr => ical_modulo(context, l, r, @span)
+    | @[precedence(:UMINUS)] MINUS, e: expr => -e
+    | l: expr, CARET, r: expr => ical_power(l, r)
+    | LPAREN, e: expr, RPAREN => e
+    | l: expr, LESS, r: expr => l < r ? 1 : 0
+    | l: expr, GREATER, r: expr => l > r ? 1 : 0
+  end
+
+  epilogue <<<
+class IcalParser
+  protected def on_error(token : IcalParserSemanticTypes::Token, expected_tokens : Array(String)?) : Nil
+    token_label = token_name(token.sym)
+    context.add_error("syntax error", token.location, token_label, expected_tokens)
+    super(token, expected_tokens)
+  end
+
+  def debug_token_name(symbol : Int32) : String
+    token_name(symbol)
+  end
+end
+
+if PROGRAM_NAME.ends_with?("ical_parser")
+  input = STDIN.gets_to_end
+  context = IcalParseContext.new
+  options = IcalParseOptions.new(strict: ENV["ICAL_STRICT"]? == "1")
+  parser = IcalParser.new(context, options)
+  lexer = IcalParserLexer.new(input, context, "<stdin>")
+
+  if ENV["ICAL_TOKENS"]? == "1"
+    loop do
+      token = lexer.next_token
+      break if token.sym == IcalParser::YYEOF
+      value = token.value
+      location = token.location
+      pos = location ? "#{location.first_line}:#{location.first_column}" : "?"
+      puts "#{parser.debug_token_name(token.sym)} #{value.inspect} @#{pos}"
+    end
+    exit 0
+  end
+
+  status = parser.parse(lexer)
+  if document = context.document
+    puts "ICALendars: #{document.calendars.size} components=#{document.find_components("VEVENT").size} events"
+    dump = uninitialized Proc(IcalComponent, Int32, Nil)
+    dump = ->(component : IcalComponent, depth : Int32) do
+      pad = "  " * depth
+      puts "#{pad}#{component.name}"
+      component.properties.each do |property|
+        puts "#{pad}  #{property.to_s}"
+      end
+      component.components.each { |child| dump.call(child, depth + 1) }
+    end
+    document.components.each { |component| dump.call(component, 0) }
+  end
+
+  if ENV["ICAL_STATS"]? == "1"
+    puts "stats source=#{lexer.source_name} shifts=#{context.shifts} reductions=#{context.reductions} reduce_length=#{context.reduce_length} pops=#{context.popped_states} error_shifts=#{context.error_token_shifts} initial_actions=#{context.initial_actions} recovered=#{context.recovered_errors} diagnostics=#{context.errors.size} codespan=#{parser.diagnostics.size}"
+  end
+
+  unless context.errors.empty?
+    context.errors.each { |error| STDERR.puts error.format }
+  end
+  if status != 0 || !context.errors.empty?
+    exit 1
+  end
+end
+  >>>
+end

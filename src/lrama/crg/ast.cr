@@ -80,7 +80,16 @@ module Lrama
       end
     end
 
-    alias TokenEntry = TokenDecl | SkipDecl | KeywordDecl | FragmentDecl | StateDecl
+    class ErrorTokenDecl
+      getter name : String
+      getter action : Action
+      getter location : Location
+
+      def initialize(@name : String, @action : Action, @location : Location)
+      end
+    end
+
+    alias TokenEntry = TokenDecl | SkipDecl | KeywordDecl | FragmentDecl | StateDecl | ErrorTokenDecl
 
     class SymbolSetDecl
       getter name : String
@@ -247,8 +256,9 @@ module Lrama
       getter elements : Array(Element)
       getter action : Action?
       getter location : Location
+      getter precedence_override : String?
 
-      def initialize(@elements : Array(Element), @action : Action?, @location : Location)
+      def initialize(@elements : Array(Element), @action : Action?, @location : Location, @precedence_override : String? = nil)
       end
     end
 

@@ -320,7 +320,7 @@ module Lrama
               literal: pattern.literal? ? pattern.text : nil,
               priority: patterns.size,
             )
-          when KeywordDecl, StateDecl
+          when KeywordDecl, StateDecl, ErrorTokenDecl
           end
         end
 
@@ -580,6 +580,7 @@ module Lrama
         end
       end
 
+      # ameba:disable Metrics/CyclomaticComplexity
       private def build_params_hooks_initial
         @ast.params.each do |param|
           code = Lrama::Lexer::Token::UserCode.new(param.declaration, param.location)
@@ -619,6 +620,24 @@ module Lrama
             )
           end
         end
+        @ast.tokens.each do |entry|
+          next unless entry.is_a?(ErrorTokenDecl)
+          unless @declared_tokens.includes?(entry.name) || @keyword_flags.has_key?(entry.name)
+            error("unknown token in error_token: #{entry.name}", entry.location)
+          end
+          code_text =
+            if entry.action.fenced?
+              " $$ = begin\n#{entry.action.code}\nend; "
+            else
+              " $$ = #{entry.action.code}; "
+            end
+          ident = Lrama::Lexer::Token::Ident.new(entry.name, entry.location)
+          @param_hook_nodes << Grammar::Node::ErrorTokenDecl.new(
+            ident_or_tags: [ident.as(Lrama::Lexer::Token::Base)],
+            code: Lrama::Lexer::Token::UserCode.new(code_text, entry.action.location),
+            location: entry.location,
+          )
+        end
       end
 
       private def default_repair_value(type : String) : String?
@@ -653,7 +672,7 @@ module Lrama
             rule.alternatives.each do |alt|
               seq = lower_sequence(alt.elements, true, rule.location)
               native = build_native_action(alt, seq, alt.location)
-              append_rule_node(rule.name, seq.rhs, native, alt.location, rule)
+              append_rule_node(rule.name, seq.rhs, native, alt.location, rule, alt.precedence_override)
             end
           end
         end
@@ -666,7 +685,7 @@ module Lrama
           native = build_native_action(alt, seq, alt.location)
           elements = [] of Grammar::Node::Base
           seq.rhs.each { |node| elements << node }
-          if override = rule.precedence_override
+          if override = alt.precedence_override || rule.precedence_override
             token_name = @precedence_names[override]?
             error("unknown precedence level :#{override}", alt.location) unless token_name
             elements << Grammar::Node::RuleRhs::Prec.new(
@@ -694,9 +713,10 @@ module Lrama
         native : Grammar::NativeAction,
         location : Lrama::Lexer::Location,
         rule : RuleDecl,
+        alt_precedence : String? = nil,
       )
         final_rhs = rhs.dup
-        if override = rule.precedence_override
+        if override = alt_precedence || rule.precedence_override
           token_name = @precedence_names[override]?
           error("unknown precedence level :#{override}", location) unless token_name
           final_rhs << Grammar::Node::RuleRhs::Prec.new(

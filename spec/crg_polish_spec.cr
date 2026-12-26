@@ -115,6 +115,47 @@ describe "Crystal generator polish" do
     diagram.render.to_s.should_not contain("crg_")
   end
 
+  it "supports alternative precedence annotations and custom error_token declarations" do
+    text = <<-CRG
+      grammar PolishAltPrec
+        start start
+        lr :ielr
+        tokens do
+          token NUM : Int32 = /[0-9]+/
+          token MINUS : String = "-"
+          token CARET : String = "^"
+          token TEXT : String = /[a-z]+/
+          error_token TEXT => "repaired"
+          error_token NUM => 1
+        end
+        precedence do
+          precedence :UMINUS
+          right CARET
+        end
+        rule expr : Int32
+          | n: NUM => n
+          | @[precedence(:UMINUS)] MINUS, e: expr => -e
+          | l: expr, CARET, r: expr => l ** r
+        end
+        rule start : Int32
+          | e: expr => e
+        end
+      end
+      CRG
+    grammar, _states, source = render_polish_parser(text)
+    expr_rules = grammar.rules.select(&.display_name.starts_with?("expr ->"))
+    unary = expr_rules.find!(&.display_name.includes?("MINUS")) || raise "Missing unary expr"
+    binary = expr_rules.find!(&.display_name.includes?("CARET")) || raise "Missing caret expr"
+    unary.precedence_sym.try(&.name).to_s.should contain("Uminus")
+    binary.precedence_sym.try(&.name).should eq("CARET")
+    text_rule = grammar.find_symbol_by_s_value!("TEXT")
+    text_rule.error_token.should_not be_nil
+    num_rule = grammar.find_symbol_by_s_value!("NUM")
+    num_rule.error_token.should_not be_nil
+    source.should contain("value = \"repaired\";")
+    source.should contain("value = 1;")
+  end
+
   it "marks nonprimitive typed tokens without repair values as unsupported for repair insertion" do
     text = <<-CRG
       grammar PolishRepair

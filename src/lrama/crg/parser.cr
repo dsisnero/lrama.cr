@@ -183,6 +183,13 @@ module Lrama
             expect_punct("=")
             pattern = parse_pattern
             grammar.tokens << FragmentDecl.new(name.text, pattern, name.location)
+          elsif @current.word?("error_token")
+            consume
+            name = expect_ident
+            error("expected => after error_token name") unless @current.punct?("=>")
+            action = @lexer.read_action_after_arrow
+            advance_raw
+            grammar.tokens << ErrorTokenDecl.new(name.text, action, loc)
           elsif @current.word?("symbol_set")
             consume
             name = expect_ident
@@ -422,13 +429,14 @@ module Lrama
             consume
           end
           alt_loc = @current.location
+          alt_precedence = parse_alternative_precedence
           elements = parse_elements_until_alternative_end
           action : Action? = nil
           if @current.punct?("=>")
             action = @lexer.read_action_after_arrow
             advance_raw
           end
-          alternatives << Alternative.new(elements, action, alt_loc)
+          alternatives << Alternative.new(elements, action, alt_loc, alt_precedence)
           if @current.punct?("|")
             next
           elsif @current.word?("end")
@@ -441,6 +449,24 @@ module Lrama
           end
         end
         RuleDecl.new(name.text, type_parameters, parameters, parameter_types, return_type, alternatives, inline, public_rule, precedence_override, loc)
+      end
+
+      private def parse_alternative_precedence : String?
+        precedence : String? = nil
+        while @current.punct?("@")
+          consume
+          expect_punct("[")
+          name = expect_ident.text
+          unless name == "precedence"
+            error("unknown alternative annotation: #{name}")
+          end
+          expect_punct("(")
+          expect_punct(":") if @current.punct?(":")
+          precedence = expect_ident.text
+          expect_punct(")")
+          expect_punct("]")
+        end
+        precedence
       end
 
       private def parse_elements_until_alternative_end : Array(Element)
