@@ -1,9 +1,11 @@
 
 
 
-
-
 require "../src/lrama/runtime"
+
+
+
+
 struct IcalDiagnostic
   getter message : String
   getter location : Lrama::Runtime::Location?
@@ -1222,13 +1224,13 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
       nil
 
     when 1
-      # $accept -> document YYEOF (line 390)
+      # $accept -> document YYEOF (line 389)
       result = value_stack[stack_base + 0]?
       result
 
 
     when 2
-      # document -> ical_objects (line 400)
+      # document -> ical_objects (line 399)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1241,7 +1243,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 3
-      # ical_objects -> ical_object (line 407)
+      # ical_objects -> ical_object (line 406)
       result = value_stack[stack_base + 0]?
       result = begin
         o = value_stack[stack_base + 0].as(IcalComponent)
@@ -1251,7 +1253,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 4
-      # ical_objects -> ical_objects ical_object (line 408)
+      # ical_objects -> ical_objects ical_object (line 407)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 0].as(ComponentList)
@@ -1263,7 +1265,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 5
-      # ical_objects -> ical_objects NEWLINE (line 412)
+      # ical_objects -> ical_objects NEWLINE (line 411)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 0].as(ComponentList)
@@ -1273,7 +1275,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 6
-      # ical_objects -> ical_objects YYerror NEWLINE (line 413)
+      # ical_objects -> ical_objects YYerror NEWLINE (line 412)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 0].as(ComponentList)
@@ -1284,7 +1286,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 7
-      # ical_object -> component (line 420)
+      # ical_object -> component (line 419)
       result = value_stack[stack_base + 0]?
       result = begin
         c = value_stack[stack_base + 0].as(IcalComponent)
@@ -1294,7 +1296,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 8
-      # component -> component_open component_body component_end (line 424)
+      # component -> component_open component_body component_end (line 423)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1311,7 +1313,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 9
-      # component_open -> BEGIN COLON component_name NEWLINE (line 433)
+      # component_open -> BEGIN COLON component_name NEWLINE (line 432)
       result = value_stack[stack_base + 0]?
       result = begin
         name = value_stack[stack_base + 2].as(String)
@@ -1321,7 +1323,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 10
-      # component_end -> END COLON component_name NEWLINE (line 437)
+      # component_end -> END COLON component_name NEWLINE (line 436)
       result = value_stack[stack_base + 0]?
       result = begin
         name = value_stack[stack_base + 2].as(String)
@@ -1331,7 +1333,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 11
-      # component_body -> ε (line 441)
+      # component_body -> ε (line 440)
       result = nil
       result = begin
         IcalBody.new
@@ -1340,7 +1342,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 12
-      # component_body -> component_body property_line (line 442)
+      # component_body -> component_body property_line (line 441)
       result = value_stack[stack_base + 0]?
       result = begin
         body = value_stack[stack_base + 0].as(IcalBody)
@@ -1352,7 +1354,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 13
-      # component_body -> component_body component (line 446)
+      # component_body -> component_body component (line 445)
       result = value_stack[stack_base + 0]?
       result = begin
         body = value_stack[stack_base + 0].as(IcalBody)
@@ -1364,7 +1366,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 14
-      # component_body -> component_body NEWLINE (line 450)
+      # component_body -> component_body NEWLINE (line 449)
       result = value_stack[stack_base + 0]?
       result = begin
         body = value_stack[stack_base + 0].as(IcalBody)
@@ -1374,7 +1376,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 15
-      # component_body -> component_body YYerror NEWLINE (line 451)
+      # component_body -> component_body YYerror NEWLINE (line 450)
       result = value_stack[stack_base + 0]?
       result = begin
         body = value_stack[stack_base + 0].as(IcalBody)
@@ -1385,7 +1387,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 16
-      # property_line -> property_name parameters COLON property_value NEWLINE (line 458)
+      # property_line -> property_name parameters COLON property_value NEWLINE (line 457)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1399,7 +1401,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 17
-      # property_line -> expr_property_line (line 459)
+      # property_line -> expr_property_line (line 458)
       result = value_stack[stack_base + 0]?
       result = begin
         line = value_stack[stack_base + 0].as(IcalProperty)
@@ -1409,7 +1411,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 18
-      # expr_property_line -> EXPR_PROPERTY parameters COLON expr NEWLINE (line 463)
+      # expr_property_line -> EXPR_PROPERTY parameters COLON expr NEWLINE (line 462)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1422,7 +1424,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 19
-      # property_name -> IDENT (line 467)
+      # property_name -> IDENT (line 466)
       result = value_stack[stack_base + 0]?
       result = begin
         id = value_stack[stack_base + 0].as(String)
@@ -1432,7 +1434,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 20
-      # component_name -> IDENT (line 471)
+      # component_name -> IDENT (line 470)
       result = value_stack[stack_base + 0]?
       result = begin
         id = value_stack[stack_base + 0].as(String)
@@ -1442,7 +1444,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 21
-      # parameters -> ε (line 475)
+      # parameters -> ε (line 474)
       result = nil
       result = begin
         [] of IcalParameter
@@ -1451,7 +1453,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 22
-      # parameters -> SEMICOLON parameter_list (line 476)
+      # parameters -> SEMICOLON parameter_list (line 475)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 1].as(ParameterList)
@@ -1461,7 +1463,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 23
-      # parameter_list -> parameter (line 480)
+      # parameter_list -> parameter (line 479)
       result = value_stack[stack_base + 0]?
       result = begin
         p = value_stack[stack_base + 0].as(IcalParameter)
@@ -1471,7 +1473,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 24
-      # parameter_list -> parameter_list SEMICOLON parameter (line 481)
+      # parameter_list -> parameter_list SEMICOLON parameter (line 480)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 0].as(ParameterList)
@@ -1483,7 +1485,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 25
-      # crg_inst_assignment -> parameter_name EQUALS parameter_values (line 488)
+      # crg_inst_assignment -> parameter_name EQUALS parameter_values (line 487)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1496,7 +1498,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 26
-      # parameter -> crg_inst_assignment (line 488)
+      # parameter -> crg_inst_assignment (line 487)
       result = value_stack[stack_base + 0]?
       result = begin
         p = value_stack[stack_base + 0].as(IcalParameter)
@@ -1506,7 +1508,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 27
-      # parameter_name -> IDENT (line 492)
+      # parameter_name -> IDENT (line 491)
       result = value_stack[stack_base + 0]?
       result = begin
         id = value_stack[stack_base + 0].as(String)
@@ -1516,7 +1518,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 28
-      # parameter_values -> parameter_value (line 496)
+      # parameter_values -> parameter_value (line 495)
       result = value_stack[stack_base + 0]?
       result = begin
         v = value_stack[stack_base + 0].as(String)
@@ -1526,7 +1528,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 29
-      # parameter_values -> parameter_values COMMA parameter_value (line 497)
+      # parameter_values -> parameter_values COMMA parameter_value (line 496)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 0].as(ValueList)
@@ -1538,7 +1540,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 30
-      # parameter_value -> QSTRING (line 504)
+      # parameter_value -> QSTRING (line 503)
       result = value_stack[stack_base + 0]?
       result = begin
         q = value_stack[stack_base + 0].as(String)
@@ -1548,7 +1550,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 31
-      # parameter_value -> parameter_text (line 505)
+      # parameter_value -> parameter_text (line 504)
       result = value_stack[stack_base + 0]?
       result = begin
         text = value_stack[stack_base + 0].as(String)
@@ -1558,7 +1560,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 32
-      # parameter_text -> param_atom (line 509)
+      # parameter_text -> param_atom (line 508)
       result = value_stack[stack_base + 0]?
       result = begin
         atom = value_stack[stack_base + 0].as(String)
@@ -1568,7 +1570,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 33
-      # parameter_text -> parameter_text param_atom (line 510)
+      # parameter_text -> parameter_text param_atom (line 509)
       result = value_stack[stack_base + 0]?
       result = begin
         head = value_stack[stack_base + 0].as(String)
@@ -1579,7 +1581,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 34
-      # property_value -> ε (line 514)
+      # property_value -> ε (line 513)
       result = nil
       result = begin
         ""
@@ -1588,7 +1590,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 35
-      # crg_inst_value_sequence -> value_token (line 515)
+      # crg_inst_value_sequence -> value_token (line 514)
       result = value_stack[stack_base + 0]?
       result = begin
         x = value_stack[stack_base + 0].as(String)
@@ -1598,7 +1600,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 36
-      # crg_inst_value_sequence -> crg_inst_value_sequence value_token (line 392)
+      # crg_inst_value_sequence -> crg_inst_value_sequence value_token (line 391)
       result = value_stack[stack_base + 0]?
       result = begin
         head = value_stack[stack_base + 0].as(String)
@@ -1609,7 +1611,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 37
-      # property_value -> crg_inst_value_sequence (line 515)
+      # property_value -> crg_inst_value_sequence (line 514)
       result = value_stack[stack_base + 0]?
       result = begin
         value = value_stack[stack_base + 0].as(String)
@@ -1619,7 +1621,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 38
-      # param_atom -> IDENT (line 519)
+      # param_atom -> IDENT (line 518)
       result = value_stack[stack_base + 0]?
       result = begin
         i = value_stack[stack_base + 0].as(String)
@@ -1629,7 +1631,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 39
-      # param_atom -> TEXT (line 520)
+      # param_atom -> TEXT (line 519)
       result = value_stack[stack_base + 0]?
       result = begin
         t = value_stack[stack_base + 0].as(String)
@@ -1639,7 +1641,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 40
-      # param_atom -> INTEGER (line 521)
+      # param_atom -> INTEGER (line 520)
       result = value_stack[stack_base + 0]?
       result = begin
         n = value_stack[stack_base + 0].as(Int32)
@@ -1649,7 +1651,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 41
-      # param_atom -> ESCAPE (line 522)
+      # param_atom -> ESCAPE (line 521)
       result = value_stack[stack_base + 0]?
       result = begin
         e = value_stack[stack_base + 0].as(String)
@@ -1659,7 +1661,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 42
-      # param_atom -> BACKSLASH (line 523)
+      # param_atom -> BACKSLASH (line 522)
       result = value_stack[stack_base + 0]?
       result = begin
         "\\"
@@ -1668,7 +1670,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 43
-      # param_atom -> BEGIN (line 524)
+      # param_atom -> BEGIN (line 523)
       result = value_stack[stack_base + 0]?
       result = begin
         "BEGIN"
@@ -1677,7 +1679,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 44
-      # param_atom -> END (line 525)
+      # param_atom -> END (line 524)
       result = value_stack[stack_base + 0]?
       result = begin
         "END"
@@ -1686,7 +1688,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 45
-      # param_atom -> EXPR_PROPERTY (line 526)
+      # param_atom -> EXPR_PROPERTY (line 525)
       result = value_stack[stack_base + 0]?
       result = begin
         "X-LRAMA-EXPR"
@@ -1695,7 +1697,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 46
-      # param_atom -> EQUALS (line 527)
+      # param_atom -> EQUALS (line 526)
       result = value_stack[stack_base + 0]?
       result = begin
         "="
@@ -1704,7 +1706,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 47
-      # param_atom -> PLUS (line 528)
+      # param_atom -> PLUS (line 527)
       result = value_stack[stack_base + 0]?
       result = begin
         "+"
@@ -1713,7 +1715,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 48
-      # param_atom -> MINUS (line 529)
+      # param_atom -> MINUS (line 528)
       result = value_stack[stack_base + 0]?
       result = begin
         "-"
@@ -1722,7 +1724,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 49
-      # param_atom -> STAR (line 530)
+      # param_atom -> STAR (line 529)
       result = value_stack[stack_base + 0]?
       result = begin
         "*"
@@ -1731,7 +1733,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 50
-      # param_atom -> SLASH (line 531)
+      # param_atom -> SLASH (line 530)
       result = value_stack[stack_base + 0]?
       result = begin
         "/"
@@ -1740,7 +1742,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 51
-      # param_atom -> PERCENT (line 532)
+      # param_atom -> PERCENT (line 531)
       result = value_stack[stack_base + 0]?
       result = begin
         "%"
@@ -1749,7 +1751,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 52
-      # param_atom -> CARET (line 533)
+      # param_atom -> CARET (line 532)
       result = value_stack[stack_base + 0]?
       result = begin
         "^"
@@ -1758,7 +1760,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 53
-      # param_atom -> LPAREN (line 534)
+      # param_atom -> LPAREN (line 533)
       result = value_stack[stack_base + 0]?
       result = begin
         "("
@@ -1767,7 +1769,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 54
-      # param_atom -> RPAREN (line 535)
+      # param_atom -> RPAREN (line 534)
       result = value_stack[stack_base + 0]?
       result = begin
         ")"
@@ -1776,7 +1778,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 55
-      # param_atom -> LESS (line 536)
+      # param_atom -> LESS (line 535)
       result = value_stack[stack_base + 0]?
       result = begin
         "<"
@@ -1785,7 +1787,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 56
-      # param_atom -> GREATER (line 537)
+      # param_atom -> GREATER (line 536)
       result = value_stack[stack_base + 0]?
       result = begin
         ">"
@@ -1794,7 +1796,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 57
-      # value_token -> param_atom (line 541)
+      # value_token -> param_atom (line 540)
       result = value_stack[stack_base + 0]?
       result = begin
         atom = value_stack[stack_base + 0].as(String)
@@ -1804,7 +1806,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 58
-      # value_token -> COLON (line 542)
+      # value_token -> COLON (line 541)
       result = value_stack[stack_base + 0]?
       result = begin
         ":"
@@ -1813,7 +1815,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 59
-      # value_token -> SEMICOLON (line 543)
+      # value_token -> SEMICOLON (line 542)
       result = value_stack[stack_base + 0]?
       result = begin
         ";"
@@ -1822,7 +1824,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 60
-      # value_token -> COMMA (line 544)
+      # value_token -> COMMA (line 543)
       result = value_stack[stack_base + 0]?
       result = begin
         ","
@@ -1831,7 +1833,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 61
-      # value_token -> QSTRING (line 545)
+      # value_token -> QSTRING (line 544)
       result = value_stack[stack_base + 0]?
       result = begin
         q = value_stack[stack_base + 0].as(String)
@@ -1841,7 +1843,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 62
-      # value_token -> DQUOTE (line 546)
+      # value_token -> DQUOTE (line 545)
       result = value_stack[stack_base + 0]?
       result = begin
         "\""
@@ -1850,7 +1852,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 63
-      # expr -> INTEGER (line 550)
+      # expr -> INTEGER (line 549)
       result = value_stack[stack_base + 0]?
       result = begin
         n = value_stack[stack_base + 0].as(Int32)
@@ -1860,7 +1862,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 64
-      # expr -> expr PLUS expr (line 551)
+      # expr -> expr PLUS expr (line 550)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -1871,7 +1873,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 65
-      # expr -> expr MINUS expr (line 552)
+      # expr -> expr MINUS expr (line 551)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -1882,7 +1884,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 66
-      # expr -> expr STAR expr (line 553)
+      # expr -> expr STAR expr (line 552)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -1893,7 +1895,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 67
-      # expr -> expr SLASH expr (line 554)
+      # expr -> expr SLASH expr (line 553)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1906,7 +1908,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 68
-      # expr -> expr PERCENT expr (line 555)
+      # expr -> expr PERCENT expr (line 554)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1919,7 +1921,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 69
-      # expr -> MINUS expr (line 556)
+      # expr -> MINUS expr (line 555)
       result = value_stack[stack_base + 0]?
       result = begin
         e = value_stack[stack_base + 1].as(Int32)
@@ -1929,7 +1931,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 70
-      # expr -> expr CARET expr (line 557)
+      # expr -> expr CARET expr (line 556)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -1940,7 +1942,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 71
-      # expr -> LPAREN expr RPAREN (line 558)
+      # expr -> LPAREN expr RPAREN (line 557)
       result = value_stack[stack_base + 0]?
       result = begin
         e = value_stack[stack_base + 1].as(Int32)
@@ -1950,7 +1952,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 72
-      # expr -> expr LESS expr (line 559)
+      # expr -> expr LESS expr (line 558)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -1961,7 +1963,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 73
-      # expr -> expr GREATER expr (line 560)
+      # expr -> expr GREATER expr (line 559)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)

@@ -1,7 +1,6 @@
 grammar PslrFallbackPrecedence
   start start
   lr :pslr
-  require "../../src/lrama/runtime"
   tokens do
     token X : String = /x/
     token COM : Int32 = /\/\*([^*]|\*+[^*\/])*\*+\// do |text|

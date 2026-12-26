@@ -115,6 +115,24 @@ describe "Crystal generator polish" do
     diagram.render.to_s.should_not contain("crg_")
   end
 
+  it "requires the Crystal runtime automatically for .crg grammars" do
+    text = <<-CRG
+      grammar PolishRuntime
+        start start
+        lr :lalr
+        tokens do
+          token A : String = "a"
+        end
+        rule start : String
+          | A => "a"
+        end
+      end
+      CRG
+    grammar, _states, source = render_polish_parser(text)
+    grammar.define["native.require"].should eq("lrama/runtime")
+    source.lstrip.starts_with?("require \"lrama/runtime\"").should be_true
+  end
+
   it "supports alternative precedence annotations and custom error_token declarations" do
     text = <<-CRG
       grammar PolishAltPrec

@@ -1,7 +1,6 @@
 grammar PslrTemplateArgumentLists
   start start
   lr :pslr
-  require "../../src/lrama/runtime"
   tokens do
     token ID : String = /[a-zA-Z][a-zA-Z0-9_]*/
     token LT : String = "<"

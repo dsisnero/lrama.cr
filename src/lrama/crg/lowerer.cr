@@ -93,6 +93,9 @@ module Lrama
 
       private def setup_grammar
         @grammar.define = @define
+        unless @grammar.define.has_key?("native.require")
+          @grammar.define["native.require"] = "lrama/runtime"
+        end
         @grammar.locations = @force_locations || @ast.locations?
         if expect = @ast.expect
           @grammar.expect = expect

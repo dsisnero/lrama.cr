@@ -65,8 +65,12 @@ module Lrama
     private def build_grammar(text : String) : Grammar
       grammar_file = Lexer::GrammarFile.new(@options.grammar_file, text)
       if File.extname(@options.grammar_file) == ".crg"
+        define = @options.define.dup
+        unless define.has_key?("native.require")
+          define["native.require"] = default_runtime_require
+        end
         ast = Crg::Parser.new(grammar_file).parse
-        grammar = Crg::Lowerer.new(ast, grammar_file, @options.define, @options.locations?).lower
+        grammar = Crg::Lowerer.new(ast, grammar_file, define, @options.locations?).lower
         prepare_grammar(grammar)
         return grammar
       end
@@ -74,6 +78,12 @@ module Lrama
       merge_stdlib(grammar)
       prepare_grammar(grammar)
       grammar
+    end
+
+    private def default_runtime_require : String
+      runtime = Path.new(File.join(LRAMA_LIB, "runtime"))
+      base = Path.new(File.dirname(File.expand_path(@options.outfile)))
+      runtime.relative_to(base).to_s
     end
 
     private def format_error_message(message : String) : String

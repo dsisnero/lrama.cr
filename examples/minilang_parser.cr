@@ -1,9 +1,8 @@
 
 
 
-
-
 require "../src/lrama/runtime"
+
 
 
 
@@ -431,13 +430,13 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
       nil
 
     when 1
-      # $accept -> program YYEOF (line 39)
+      # $accept -> program YYEOF (line 38)
       result = value_stack[stack_base + 0]?
       result
 
 
     when 2
-      # crg_sep_nonempty -> stmt (line 40)
+      # crg_sep_nonempty -> stmt (line 39)
       result = value_stack[stack_base + 0]?
       result = begin
         __item = value_stack[stack_base + 0].as(Int32)
@@ -447,7 +446,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 3
-      # crg_sep_nonempty -> crg_sep_nonempty SEMI stmt (line 40)
+      # crg_sep_nonempty -> crg_sep_nonempty SEMI stmt (line 39)
       result = value_stack[stack_base + 0]?
       result = begin
         __list = value_stack[stack_base + 0].as(Array(Int32))
@@ -458,7 +457,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 4
-      # crg_sep_list -> ε (line 40)
+      # crg_sep_list -> ε (line 39)
       result = nil
       result = begin
         Array(Int32).new
@@ -467,7 +466,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 5
-      # crg_sep_list -> crg_sep_nonempty (line 40)
+      # crg_sep_list -> crg_sep_nonempty (line 39)
       result = value_stack[stack_base + 0]?
       result = begin
         __list = value_stack[stack_base + 0].as(Array(Int32))
@@ -477,7 +476,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 6
-      # program -> crg_sep_list (line 40)
+      # program -> crg_sep_list (line 39)
       result = value_stack[stack_base + 0]?
       result = begin
         stmts = value_stack[stack_base + 0].as(Array(Int32))
@@ -487,7 +486,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 7
-      # stmt -> let IDENT EQUALS expr (line 44)
+      # stmt -> let IDENT EQUALS expr (line 43)
       result = value_stack[stack_base + 0]?
       result = begin
         name = value_stack[stack_base + 1].as(String)
@@ -499,7 +498,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 8
-      # stmt -> print expr (line 48)
+      # stmt -> print expr (line 47)
       result = value_stack[stack_base + 0]?
       result = begin
         e = value_stack[stack_base + 1].as(Int32)
@@ -510,7 +509,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 9
-      # expr -> NUM (line 55)
+      # expr -> NUM (line 54)
       result = value_stack[stack_base + 0]?
       result = begin
         n = value_stack[stack_base + 0].as(Int32)
@@ -520,7 +519,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 10
-      # expr -> IDENT (line 56)
+      # expr -> IDENT (line 55)
       result = value_stack[stack_base + 0]?
       result = begin
         name = value_stack[stack_base + 0].as(String)
@@ -530,7 +529,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 11
-      # expr -> expr PLUS expr (line 57)
+      # expr -> expr PLUS expr (line 56)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -541,7 +540,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 12
-      # expr -> expr MINUS expr (line 58)
+      # expr -> expr MINUS expr (line 57)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -552,7 +551,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 13
-      # expr -> expr STAR expr (line 59)
+      # expr -> expr STAR expr (line 58)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -563,7 +562,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 14
-      # expr -> expr SLASH expr (line 60)
+      # expr -> expr SLASH expr (line 59)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -574,7 +573,7 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
 
 
     when 15
-      # expr -> LPAREN expr RPAREN (line 61)
+      # expr -> LPAREN expr RPAREN (line 60)
       result = value_stack[stack_base + 0]?
       result = begin
         e = value_stack[stack_base + 1].as(Int32)

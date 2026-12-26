@@ -8,7 +8,6 @@
 grammar MiniLang
   start program
   locations
-  require "../src/lrama/runtime"
 
   tokens do
     skip /[ \t\r\n]+/

@@ -1,7 +1,6 @@
 grammar PslrMixedContext
   start start
   lr :pslr
-  require "../../src/lrama/runtime"
   tokens do
     token LT : String = "<"
     token START : String = "@"

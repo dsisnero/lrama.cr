@@ -9,7 +9,6 @@ cat > "$scratch/features.crg" <<'CRG'
 grammar CrgFeatures
   start document
   locations
-  require "../../src/lrama/runtime"
 
   prologue <<<
     class CrgDocument
@@ -121,7 +120,6 @@ cat > "$scratch/advanced.crg" <<'CRG'
 grammar AdvancedCrg
   start start
   locations
-  require "../../src/lrama/runtime"
 
   tokens do
     skip /[ \t\r\n]+/
@@ -172,7 +170,6 @@ done
 cat > "$scratch/state.crg" <<'CRG'
 grammar StateCrg
   start start
-  require "../../src/lrama/runtime"
   tokens do
     skip /[ \t\r\n]+/
     state STRING
@@ -209,7 +206,6 @@ diff -u "$scratch/state.expected" "$scratch/state.out"
 cat > "$scratch/profile.crg" <<'CRG'
 grammar ProfileCrg
   start start
-  require "../../src/lrama/runtime"
   tokens do
     skip /[ \t]+/
     token ANGLE : String = ">"
@@ -278,7 +274,6 @@ diff -u "$scratch/profile_logos.expected" "$scratch/profile_logos.out"
 cat > "$scratch/state_profile.crg" <<'CRG'
 grammar StateProfileCrg
   start start
-  require "../../src/lrama/runtime"
   tokens do
     skip /[ \t]+/
     token ANGLE : String = ">"
@@ -347,7 +342,6 @@ diff -u "$scratch/state_profile_logos.expected" "$scratch/state_profile_logos.ou
 cat > "$scratch/lookahead.crg" <<'CRG'
 grammar LookaheadCrg
   start document
-  require "../../src/lrama/runtime"
   tokens do
     skip /[ \t]+/
     token OPEN : String = "<"
@@ -431,7 +425,6 @@ cat > "$scratch/pslr.crg" <<'CRG'
 grammar PslrCrg
   start document
   lr :pslr
-  require "../../src/lrama/runtime"
   tokens do
     skip /[ \t]+/
     token OPEN : String = "<"
@@ -507,7 +500,6 @@ cat > "$scratch/pslr_scanner.crg" <<'CRG'
 grammar PslrScanner
   start start
   lr :pslr
-  require "../../src/lrama/runtime"
   tokens do
     token C : String = /x/
     token B : String = /x/
@@ -539,7 +531,6 @@ cat > "$scratch/pslr_lac.crg" <<'CRG'
 grammar PslrLac
   start start
   lr :pslr
-  require "../../src/lrama/runtime"
   tokens do
     token A : String = "a"
     token B : String = "b"
@@ -598,7 +589,6 @@ cat > "$scratch/precedence.crg" <<'CRG'
 grammar PrecedenceCrg
   start start
   lr :pslr
-  require "../../src/lrama/runtime"
   tokens do
     skip /[ \t]+/
     token ANGLE : String = ">"
@@ -650,7 +640,6 @@ cat > "$scratch/heredoc.crg" <<'CRG'
 grammar HeredocCrg
   start start
   lr :ielr
-  require "../../src/lrama/runtime"
   tokens do
     token WORD : String = /[a-z]+/ do |text|
       marker = <<-NOTE
@@ -693,7 +682,6 @@ cat > "$scratch/repair.crg" <<'CRG'
 grammar RepairCrg
   start start
   lr :pslr
-  require "../../src/lrama/runtime"
   prologue <<<
     class RepairBox
       getter text : String

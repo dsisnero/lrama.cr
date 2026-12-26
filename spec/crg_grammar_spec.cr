@@ -22,7 +22,7 @@ private def sample_crg : String
       lr :ielr
       expect 0
 
-      require "lrama/runtime"
+      require "json"
 
       tokens do
         skip /[ \t\r\n]+/
@@ -79,7 +79,7 @@ describe Lrama::Crg::Parser do
     ast.locations?.should be_true
     ast.lr_type.should eq("ielr")
     ast.expect.should eq(0)
-    ast.requires.map(&.first).should eq(["lrama/runtime"])
+    ast.requires.map(&.first).should eq(["json"])
 
     tokens = ast.tokens
     tokens.size.should eq(4)
@@ -197,7 +197,7 @@ describe Lrama::Crg::Lowerer do
     grammar.expect.should eq(0)
     grammar.lex_params.map(&.strip).should eq(["context : Array(Int32)"])
     grammar.parse_params.map(&.strip).should eq(["context : Array(Int32)", "prefix : String"])
-    grammar.prologue.to_s.should contain("require \"lrama/runtime\"")
+    grammar.prologue.to_s.should contain("require \"json\"")
 
     lexer = grammar.lexer_spec || raise "Missing lexer spec"
     lexer.rules.any? { |rule| rule.name == "INT" && rule.converter_code == "text.to_i32" }.should be_true
