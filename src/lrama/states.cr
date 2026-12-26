@@ -92,11 +92,28 @@ module Lrama
     private def validate_pslr_lexical_inadequacies!(logger : Logger) : Nil
       return unless pslr_defined?
       unresolved = @pslr_lexical_inadequacies.select(&.unresolved?)
-      return if unresolved.empty?
-      unresolved.each do |inadequacy|
-        logger.error("unresolved PSLR lexical conflict: #{inadequacy.description}")
+      unless unresolved.empty?
+        unresolved.each do |inadequacy|
+          logger.error("unresolved PSLR lexical conflict: #{inadequacy.description}")
+        end
+        raise ConflictError.new("Unresolved PSLR lexical conflicts")
+      end
+      accepts = @scanner_accepts
+      return unless accepts
+      conflicts = accepts.conflicts
+      return if conflicts.empty?
+      conflicts.each do |conflict|
+        logger.error("unresolved PSLR scanner conflict: #{scanner_conflict_description(conflict)}")
       end
       raise ConflictError.new("Unresolved PSLR lexical conflicts")
+    end
+
+    private def scanner_conflict_description(conflict : ScannerAccepts::Conflict) : String
+      shorter = conflict.shorter.empty? ? "(none)" : "[#{conflict.shorter.join(", ")}]"
+      longer = conflict.longer.empty? ? "(none)" : "[#{conflict.longer.join(", ")}]"
+      selected = conflict.shorter_token || "(none)"
+      "State #{conflict.state_id}: shorter #{shorter}, selected #{selected}, " \
+      "longer #{longer} at scanner state #{conflict.scanner_state}"
     end
 
     private def validate_conflicts_within_threshold!(logger : Logger) : Nil

@@ -3,7 +3,6 @@ require "./ast"
 
 module Lrama
   module Crg
-    record LexicalEdge, from : String, to : String, operator : String, location : Lrama::Lexer::Location
     record LengthPrecedenceRelation, mode : Symbol, left : String, right : String, operator : String, location : Lrama::Lexer::Location
 
     class Lowerer
@@ -288,9 +287,10 @@ module Lrama
             source = pattern.literal? ? pattern.raw : (resolved_text || pattern.text)
             ast = pattern.literal? ? literal_pattern(pattern.text) : parse_regex_pattern(resolved_text || pattern.text, pattern.location)
             kind = lexer_value_kind(type, entry.converter, entry.location)
+            pattern_kind = entry.name.starts_with?("YYLAYOUT") ? :layout : :token
             patterns << LexerSpec::TokenPattern.new(
               entry.name,
-              :token,
+              pattern_kind,
               source,
               ast,
               kind,
@@ -381,24 +381,23 @@ module Lrama
         ordered_terminals.each { |name| known_terminals.add(name) }
 
         precedences = [] of LexerSpec::LexicalPrecedence
-        identity_edges = [] of LexicalEdge
-        length_right_edges = [] of LexicalEdge
         length_relations = {} of Tuple(String, String) => LengthPrecedenceRelation
 
         @ast.lex_precs.each do |decl|
           operator = lexical_precedence_operator(decl.operator, decl.location)
-          if decl.left == decl.right
+          if decl.left == decl.right && !self_length_precedence?(operator)
             error("lexical precedence cannot relate token #{decl.left} to itself", decl.location)
           end
           lefts = resolve_lex_operand(decl.left, "lex_prec", decl.location, known_terminals, ordered_terminals, symbol_sets)
           rights = resolve_lex_operand(decl.right, "lex_prec", decl.location, known_terminals, ordered_terminals, symbol_sets)
           lefts.each do |left|
             rights.each do |right|
-              next if left == right
+              if left == right
+                next unless self_length_precedence?(operator)
+              end
               precedences << LexerSpec::LexicalPrecedence.new(
                 left, right, decl.operator, operator[:identity], operator[:length_mode], decl.location.first_line
               )
-              identity_edges << LexicalEdge.new(left, right, decl.operator, decl.location) if operator[:identity]
               mode = operator[:length_mode]
               next unless mode
               key = left < right ? {left, right} : {right, left}
@@ -415,13 +414,9 @@ module Lrama
               else
                 length_relations[key] = relation
               end
-              length_right_edges << LexicalEdge.new(left, right, decl.operator, decl.location) if mode == :right
             end
           end
         end
-
-        validate_lexical_cycles(identity_edges, "identity")
-        validate_lexical_cycles(length_right_edges, "length")
 
         ties = [] of LexerSpec::LexicalTie
         @ast.lex_ties.each do |decl|
@@ -456,6 +451,10 @@ module Lrama
         end
       end
 
+      private def self_length_precedence?(operator : NamedTuple(identity: Bool, length_mode: Symbol?)) : Bool
+        !operator[:identity] && operator[:length_mode].in?({:longest, :shortest})
+      end
+
       private def resolve_lex_operand(
         name : String,
         label : String,
@@ -471,43 +470,6 @@ module Lrama
         return [name] if known_terminals.includes?(name)
         error("unknown token in #{label}: #{name}", location)
         [] of String
-      end
-
-      private def validate_lexical_cycles(edges : Array(LexicalEdge), label : String)
-        return if edges.empty?
-        adjacency = {} of String => Array(String)
-        indegree = {} of String => Int32
-        edges.each do |edge|
-          adjacency[edge.from] ||= [] of String
-          adjacency[edge.from] << edge.to
-          indegree[edge.to] ||= 0
-          indegree[edge.to] += 1
-          indegree[edge.from] ||= 0
-        end
-        queue = [] of String
-        indegree.each do |node, degree|
-          queue << node if degree == 0
-        end
-        visited = Set(String).new
-        until queue.empty?
-          node = queue.shift
-          visited.add(node)
-          if targets = adjacency[node]?
-            targets.each do |target|
-              indegree[target] -= 1
-              queue << target if indegree[target] == 0
-            end
-          end
-        end
-        cycle_nodes = indegree.keys.reject { |candidate| visited.includes?(candidate) }
-        return if cycle_nodes.empty?
-        cycle_set = cycle_nodes.to_set
-        cycle_edges = edges.select { |candidate| cycle_set.includes?(candidate.from) && cycle_set.includes?(candidate.to) }
-        edge = cycle_edges.max_by(&.location.first_line) || edges.first
-        error(
-          "cyclic lexical precedence (#{label}) involving #{cycle_nodes.sort.join(", ")} through #{edge.operator}",
-          edge.location,
-        )
       end
 
       private def add_token_node(name : String, type : String, alias_name : String?, location : Lrama::Lexer::Location)
@@ -833,6 +795,9 @@ module Lrama
           lowered = lower_element(element.element, allow_bindings)
           ElementResult.new(lowered.node, lowered.type, true)
         when SymbolRef
+          if element.name.starts_with?("YYLAYOUT")
+            error("layout token #{element.name} must not appear in a grammar rule", element.location)
+          end
           token = Lrama::Lexer::Token::Ident.new(element.name, element.location)
           node = Grammar::Node::RuleRhs::Symbol.new(token: token, location: element.location)
           ElementResult.new(node, type_for(element.name, element.location), true)

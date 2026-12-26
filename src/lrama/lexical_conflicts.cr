@@ -135,7 +135,7 @@ module Lrama
     def analyze : Array(LexicalConflict)
       entries = [] of PatternEntry
       @spec.token_patterns.each do |pattern|
-        next unless pattern.token?
+        next unless pattern.token? || pattern.layout?
         name = pattern.name
         next unless name
         entries << {

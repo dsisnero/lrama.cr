@@ -564,7 +564,6 @@ module Lrama
         return {identity, length} unless spec
         indices = {} of String => Int32
         lexer_rules.each_with_index do |rule, index|
-          next unless rule.token?
           if name = rule.name
             indices[name] ||= index
           end

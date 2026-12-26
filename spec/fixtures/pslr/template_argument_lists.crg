@@ -1,0 +1,31 @@
+grammar PslrTemplateArgumentLists
+  start start
+  lr :pslr
+  require "../../src/lrama/runtime"
+  tokens do
+    token ID : String = /[a-zA-Z][a-zA-Z0-9_]*/
+    token LT : String = "<"
+    token RANGLE : String = ">"
+    token RSHIFT : String = ">>"
+    token SEMI : String = ";"
+    token YYLAYOUT : String = /[ \t\r\n]+/
+    lex_no_tie RANGLE, RSHIFT
+  end
+  rule start : String
+    | d: decl, SEMI => "decl"
+    | e: expr, SEMI => "expr"
+  end
+  rule decl : String
+    | t: type, i: id => "decl"
+  end
+  rule type : String
+    | i: id, LT, t: type, RANGLE => "type"
+    | ID => "ID"
+  end
+  rule expr : String
+    | l: id, RSHIFT, r: id => "expr"
+  end
+  rule id : String
+    | ID => "ID"
+  end
+end

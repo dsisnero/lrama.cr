@@ -1,0 +1,63 @@
+grammar PslrFallbackPrecedence
+  start start
+  lr :pslr
+  require "../../src/lrama/runtime"
+  tokens do
+    token X : String = /x/
+    token COM : Int32 = /\/\*([^*]|\*+[^*\/])*\*+\// do |text|
+      text.size
+    end
+    token A : Int32 = /a/ do |text|
+      text.size
+    end
+    token B : Int32 = /ab/ do |text|
+      text.size
+    end
+    token SHORT : Int32 = /c/ do |text|
+      text.size
+    end
+    token IA : Int32 = /cd/ do |text|
+      text.size
+    end
+    token IB : Int32 = /cd/ do |text|
+      text.size
+    end
+    token CYC_A : Int32 = /~/ do |text|
+      text.size
+    end
+    token CYC_B : Int32 = /~/ do |text|
+      text.size
+    end
+    token CYC_C : Int32 = /~/ do |text|
+      text.size
+    end
+    token ZA : Int32 = /z/ do |text|
+      text.size
+    end
+    token ZB : Int32 = /z/ do |text|
+      text.size
+    end
+    token PA : Int32 = /@/ do |text|
+      text.size
+    end
+    token PB : Int32 = /@/ do |text|
+      text.size
+    end
+    token NON : Int32 = /non-/ do |text|
+      text.size
+    end
+    token WORD : Int32 = /[a-z-]+/ do |text|
+      text.size
+    end
+    lex_prec COM -s COM
+    lex_prec WORD -< NON
+    lex_prec PA <- PB
+    lex_prec IA <- IB
+    lex_prec CYC_A <- CYC_B
+    lex_prec CYC_B <- CYC_C
+    lex_prec CYC_C <- CYC_A
+  end
+  rule start : String
+    | X => "ok"
+  end
+end

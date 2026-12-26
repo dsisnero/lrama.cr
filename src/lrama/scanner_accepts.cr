@@ -32,8 +32,8 @@ module Lrama
             symbols.reject! { |value| value == number }
           end
         end
-        symbols.concat(layout_numbers)
         symbols = expand_ties(symbols, groups)
+        symbols.concat(layout_numbers)
         symbols.uniq!
         symbols.sort!
         profiles[state.id] = symbols
@@ -284,7 +284,7 @@ module Lrama
                    :token
                  end
           @rule_kinds << kind
-          @rule_tokens << (kind == :token ? rule.name : nil)
+          @rule_tokens << rule.name
         end
         @precedences = @spec.try(&.lexical_precedences) || [] of LexerSpec::LexicalPrecedence
       end
@@ -426,7 +426,7 @@ module Lrama
             return shorter_token if longer.all? { |token| longer_loses_to_shorter?(token, shorter_token) }
           end
           candidates = longer.select do |candidate|
-            beats_longer = longer.all? { |other| other == candidate || identity_beats?(candidate, other) }
+            beats_longer = longer.all? { |other| identity_candidate_beats?(candidate, other) }
             beats_shorter = shorter.all? { |token| shorter_loses_to_longer?(token, candidate) }
             beats_longer && beats_shorter
           end
@@ -436,7 +436,22 @@ module Lrama
         end
 
         private def fallback_candidate(longer : Array(String)) : String?
-          longer.min_by { |token| @token_order[token]? || Int32::MAX }
+          longer.min_by { |token| token_order_key(token) }
+        end
+
+        private def identity_candidate_beats?(candidate : String, other : String) : Bool
+          return true if candidate == other
+          return false if identity_beats?(other, candidate)
+          return true if identity_beats?(candidate, other)
+          @fallback && token_order_precedes?(candidate, other)
+        end
+
+        private def token_order_precedes?(candidate : String, other : String) : Bool
+          (token_order_key(candidate) <=> token_order_key(other)) == -1
+        end
+
+        private def token_order_key(token : String) : Tuple(Int32, String)
+          {@token_order[token]? || @token_order.size, token}
         end
 
         private def identity_beats?(winner : String, loser : String) : Bool
@@ -465,8 +480,13 @@ module Lrama
         end
 
         private def shorter_loses_to_longer?(shorter : String, longer : String) : Bool
-          return true if shorter == longer
-          matching_length_entries(shorter, longer).any? do |entry|
+          entries = matching_length_entries(shorter, longer)
+          if shorter == longer
+            return false if entries.any? { |entry| entry.length_mode == :shortest }
+            return true
+          end
+          return @fallback if entries.empty?
+          entries.any? do |entry|
             case entry.length_mode
             when :longest  then true
             when :shortest then false
@@ -481,7 +501,8 @@ module Lrama
           if token = next_token
             if longer.includes?(token)
               if rule_index = rule_index_for(scanner_state, token)
-                token_entry = Entry.new(rule_index, token, :token)
+                kind = @rule_kinds[rule_index]? || :token
+                token_entry = Entry.new(rule_index, token, kind)
               end
             end
           end

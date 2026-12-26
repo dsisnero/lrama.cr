@@ -1,0 +1,16 @@
+grammar PslrLayoutComment
+  start start
+  lr :pslr
+  require "../../src/lrama/runtime"
+  tokens do
+    token ID : String = /[a-zA-Z][a-zA-Z0-9_]*/
+    token DIV : String = "/"
+    token SEMI : String = ";"
+    token YYLAYOUT_COMMENT : String = /\/\*([^*]|\*+[^*\/])*\*+\//
+    token YYLAYOUT_WS : String = /[ \t\r\n]+/
+    lex_prec DIV -~ YYLAYOUT_COMMENT
+  end
+  rule start : String
+    | ID, DIV, ID, SEMI => "ok"
+  end
+end

@@ -1,0 +1,46 @@
+grammar PslrMixedContext
+  start start
+  lr :pslr
+  require "../../src/lrama/runtime"
+  tokens do
+    token LT : String = "<"
+    token START : String = "@"
+    token P : String = "p"
+    token Q : String = "q"
+    token MARK : String = "#"
+    token IF : String = /if/
+    token ID : String = /[a-z]+/
+    token RSHIFT : String = ">>"
+    token RANGLE : String = ">"
+    token YYLAYOUT_WS : String = /[ \t\r\n]+/
+    lex_prec ID <~ IF
+    lex_no_tie RANGLE, RSHIFT
+  end
+  rule start : String
+    | k: kw_context => "kw"
+    | i: id_context => "id"
+    | t: template_expr => "template"
+    | s: shift_expr => "shift"
+  end
+  rule kw_context : String
+    | P, n: shared, IF => "kw"
+  end
+  rule id_context : String
+    | Q, n: shared, ID => "id"
+  end
+  rule template_expr : String
+    | LT, n: shared, RANGLE => "template"
+  end
+  rule shift_expr : String
+    | START, n: shared, RSHIFT, ID => "shift"
+  end
+  rule shared : String
+    | n: n1 => "shared"
+  end
+  rule n1 : String
+    | n: n2 => "n1"
+  end
+  rule n2 : String
+    | MARK => "n2"
+  end
+end

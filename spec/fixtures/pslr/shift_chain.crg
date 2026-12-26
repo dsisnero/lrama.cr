@@ -1,0 +1,34 @@
+grammar PslrShiftChain
+  start start
+  lr :pslr
+  require "../../src/lrama/runtime"
+  tokens do
+    token LT : String = "<"
+    token START : String = "@"
+    token MARK : String = "#"
+    token RSHIFT : String = ">>"
+    token RANGLE : String = ">"
+    token ID : String = /[a-z]+/
+    token YYLAYOUT_WS : String = /[ \t\r\n]+/
+    lex_no_tie RANGLE, RSHIFT
+  end
+  rule start : String
+    | t: template_expr => "template"
+    | s: shift_expr => "shift"
+  end
+  rule template_expr : String
+    | LT, n: shared, RANGLE => "template"
+  end
+  rule shift_expr : String
+    | START, n: shared, RSHIFT, ID => "shift"
+  end
+  rule shared : String
+    | n: n1 => "shared"
+  end
+  rule n1 : String
+    | n: n2 => "n1"
+  end
+  rule n2 : String
+    | MARK => "n2"
+  end
+end

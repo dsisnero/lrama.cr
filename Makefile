@@ -1,4 +1,4 @@
-.PHONY: lint test spec-logos spec-alys spec-precedence spec-crg inventory inventory-preflight update help build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
+.PHONY: lint test spec-logos spec-alys spec-precedence spec-crg spec-pslr-fixtures inventory inventory-preflight update help build install spec spec-all spec-provider spec-provider-record spec-interactive clean format docs build-examples update_lrama update_racc update_submodules samples-crystal-gen samples-crystal-build samples-crystal-run samples-crystal samples-ruby-gen samples-ruby-build samples-ruby-run samples-ruby samples-all run_benchmark run_benchmark_sql_logos run_vcard_sample run_vcard_rfc_sample
 
 # Crystal cache for faster builds
 export CRYSTAL_CACHE_DIR ?= $(PWD)/.crystal-cache
@@ -67,6 +67,11 @@ spec-precedence:
 .PHONY: spec-crg
 spec-crg:
 	bash spec/integration/crg_frontend.sh
+	bash spec/integration/pslr_fixtures.sh
+
+.PHONY: spec-pslr-fixtures
+spec-pslr-fixtures:
+	bash spec/integration/pslr_fixtures.sh
 
 .PHONY: spec-identity
 spec-identity:

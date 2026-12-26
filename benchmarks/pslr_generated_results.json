@@ -1,0 +1,167 @@
+{
+  "platform": "Darwin arm64",
+  "compiler": "Crystal 1.22.3 (2026-11-13)",
+  "generation": [
+    {
+      "scenario": "mixed_context",
+      "lr_type": "lalr",
+      "metrics": {
+        "states": 23,
+        "table_entries": 16,
+        "profile_tokens": 14,
+        "scanner_accept_cells": 0,
+        "scanner_fallback_cells": 0,
+        "source_bytes": 29464,
+        "generation_ms": 1.032125
+      }
+    },
+    {
+      "scenario": "arithmetic",
+      "lr_type": "lalr",
+      "metrics": {
+        "states": 7,
+        "table_entries": 4,
+        "profile_tokens": 4,
+        "scanner_accept_cells": 0,
+        "scanner_fallback_cells": 0,
+        "source_bytes": 15160,
+        "generation_ms": 0.12
+      }
+    },
+    {
+      "scenario": "mixed_context",
+      "lr_type": "ielr",
+      "metrics": {
+        "states": 23,
+        "table_entries": 16,
+        "profile_tokens": 14,
+        "scanner_accept_cells": 0,
+        "scanner_fallback_cells": 0,
+        "source_bytes": 29464,
+        "generation_ms": 0.500125
+      }
+    },
+    {
+      "scenario": "arithmetic",
+      "lr_type": "ielr",
+      "metrics": {
+        "states": 7,
+        "table_entries": 4,
+        "profile_tokens": 4,
+        "scanner_accept_cells": 0,
+        "scanner_fallback_cells": 0,
+        "source_bytes": 15160,
+        "generation_ms": 0.11
+      }
+    },
+    {
+      "scenario": "mixed_context",
+      "lr_type": "pslr",
+      "metrics": {
+        "states": 26,
+        "table_entries": 23,
+        "profile_tokens": 60,
+        "scanner_accept_cells": 71,
+        "scanner_fallback_cells": 11,
+        "source_bytes": 34161,
+        "generation_ms": 1.403417
+      }
+    },
+    {
+      "scenario": "arithmetic",
+      "lr_type": "pslr",
+      "metrics": {
+        "states": 7,
+        "table_entries": 4,
+        "profile_tokens": 9,
+        "scanner_accept_cells": 12,
+        "scanner_fallback_cells": 3,
+        "source_bytes": 17680,
+        "generation_ms": 0.14375
+      }
+    }
+  ],
+  "runtime": [
+    {
+      "variant": "lalr",
+      "run": 0,
+      "iterations": 2000,
+      "terms": 16,
+      "milliseconds": 19.432541,
+      "allocated_bytes": 38014656,
+      "checksum": 272000
+    },
+    {
+      "variant": "lalr",
+      "run": 1,
+      "iterations": 2000,
+      "terms": 16,
+      "milliseconds": 14.481042,
+      "allocated_bytes": 38017376,
+      "checksum": 272000
+    },
+    {
+      "variant": "lalr",
+      "run": 2,
+      "iterations": 2000,
+      "terms": 16,
+      "milliseconds": 13.195541,
+      "allocated_bytes": 38015056,
+      "checksum": 272000
+    },
+    {
+      "variant": "ielr",
+      "run": 0,
+      "iterations": 2000,
+      "terms": 16,
+      "milliseconds": 13.341333,
+      "allocated_bytes": 38011120,
+      "checksum": 272000
+    },
+    {
+      "variant": "ielr",
+      "run": 1,
+      "iterations": 2000,
+      "terms": 16,
+      "milliseconds": 12.835125,
+      "allocated_bytes": 38020336,
+      "checksum": 272000
+    },
+    {
+      "variant": "ielr",
+      "run": 2,
+      "iterations": 2000,
+      "terms": 16,
+      "milliseconds": 12.613917,
+      "allocated_bytes": 38016096,
+      "checksum": 272000
+    },
+    {
+      "variant": "pslr",
+      "run": 0,
+      "iterations": 2000,
+      "terms": 16,
+      "milliseconds": 13.62525,
+      "allocated_bytes": 38110992,
+      "checksum": 272000
+    },
+    {
+      "variant": "pslr",
+      "run": 1,
+      "iterations": 2000,
+      "terms": 16,
+      "milliseconds": 14.389084,
+      "allocated_bytes": 38108224,
+      "checksum": 272000
+    },
+    {
+      "variant": "pslr",
+      "run": 2,
+      "iterations": 2000,
+      "terms": 16,
+      "milliseconds": 19.307958,
+      "allocated_bytes": 38119504,
+      "checksum": 272000
+    }
+  ]
+}

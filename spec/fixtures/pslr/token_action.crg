@@ -1,0 +1,18 @@
+grammar PslrTokenAction
+  start start
+  lr :pslr
+  require "../../src/lrama/runtime"
+  tokens do
+    token ID : String = /[a-zA-Z][a-zA-Z0-9_]*/ do |text|
+      text.upcase
+    end
+    token NUM : Int32 = /[0-9]+/ do |text|
+      text.to_i32
+    end
+    token YYLAYOUT_WS : String = /[ \t\r\n]+/
+    lex_prec ID -~ NUM
+  end
+  rule start : String
+    | i: ID, n: NUM, ";" => "#{i}:#{n}"
+  end
+end

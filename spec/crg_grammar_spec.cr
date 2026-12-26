@@ -623,7 +623,7 @@ describe Lrama::Crg::Lowerer do
     ex.message.to_s.should contain("test.crg:7")
   end
 
-  it "rejects cyclic identity and right-wins lexical precedence" do
+  it "retains cyclic identity and right-wins lexical precedence for fallback resolution" do
     identity = <<-CRG
       grammar IdentityCycle
         start start
@@ -638,9 +638,9 @@ describe Lrama::Crg::Lowerer do
         end
       end
       CRG
-    ex = expect_raises(ParseError, "cyclic lexical precedence (identity)") { lower_crg(identity) }
-    ex.message.to_s.should contain("test.crg:7")
-    ex.message.to_s.should contain("A")
+    identity_lexer = lower_crg(identity).lexer_spec || raise "Missing lexer spec"
+    identity_lexer.lexical_precedences.any? { |entry| entry.left == "A" && entry.right == "B" && entry.identity? }.should be_true
+    identity_lexer.lexical_precedences.any? { |entry| entry.left == "B" && entry.right == "A" && entry.identity? }.should be_true
 
     length = <<-CRG
       grammar LengthCycle
@@ -658,8 +658,8 @@ describe Lrama::Crg::Lowerer do
         end
       end
       CRG
-    ex = expect_raises(ParseError, "cyclic lexical precedence (length)") { lower_crg(length) }
-    ex.message.to_s.should contain("test.crg:9")
+    length_lexer = lower_crg(length).lexer_spec || raise "Missing lexer spec"
+    length_lexer.lexical_precedences.size.should eq(3)
   end
 
   it "lowers error productions and precedence annotations" do
