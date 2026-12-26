@@ -3,7 +3,7 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1-C4 are complete; C5 is next; C6 is queued.
+  convenience work. C1-C4 are complete; C5 is active; C6 is queued.
   [Active area and packets](parity/generator-correctness.md); pins/counts unchanged.
 - **Latest gates — C4:** lint 265 files; default/Logos 1,809 specs each;
   49 literal specs, eight generated literal configurations / 37 checks each;
@@ -13,8 +13,8 @@
   inventory still references absent preserved Command-IO work. Preserve store/stash.
   [C4 receipts](../docs/receipts/native-code-literals/README.md) and [safe isolation](../docs/handoff/generator/GATES.md).
 - **Next up — ordered correctness phases:**
-  1. **C5 next:** run `make spec-correctness-c5`; reproduce the nullable-pattern Red,
-     reject nullable scanner patterns, then qualify all 61 native requirements. [Scope and exit checks](../docs/handoff/generator/C5.md).
+  1. **C5 active:** finish the native external adapter and fixed-family run; repair
+     committed byte-regex/missing-pattern Reds, then qualify all 61 requirements. [Scope](../docs/handoff/generator/C5.md), [progress](../docs/receipts/pslr-conformance/README.md).
   2. **C6 queued:** qualify supported compatibility/performance only after C2-C5.
      [Matrix and exit checks](../docs/handoff/generator/C6.md). Convenience work stays deferred.
   Promote fixed seeds into normal gates; refresh this queue, commit and sync per phase.
