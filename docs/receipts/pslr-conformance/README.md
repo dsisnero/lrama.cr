@@ -32,5 +32,11 @@ Run these opt-in regressions directly with:
 crystal spec spec/deferred/generator_correctness/c5_byte_regex.cr
 ```
 
-The full fixed-family adapter run and remaining C5 acceptance are pending.
-No native requirement row is certified by these partial observations.
+The first complete fixed run executes 68 grammars with LAC: **37 pass, 22 fail,
+2 unknown** requirements; [report](fixed-red.md). The missing observations are
+canonical mode and unused precedence reports. [Reduced failures](reduced-red.log)
+are preserved in `spec/fixtures/pslr_conformance/` before their repairs.
+The partial-path checker prints `pass` for unknown observations; those lines for
+canonical mode and unused precedence are **not** Green evidence. The full report
+correctly retains them as unknown. The byte-domain Red is seven failures.
+Remaining C5 acceptance is pending; this checkpoint does not certify conformance.

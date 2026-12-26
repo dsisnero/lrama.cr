@@ -1,0 +1,75 @@
+require "./parser"
+
+def c5_reduce(rule : Int32, values : Array(Int32)) : Nil
+  puts "R #{rule}#{values.empty? ? "" : " " + values.join(' ')}"
+end
+
+def c5_hex(bytes : Bytes) : String
+  bytes.empty? ? "-" : bytes.hexstring
+end
+
+class TraceLexer < ParserLexer
+  NUMBERS = {Parser::YYEOF => 0, Parser::YYUNDEF => -1, @NUMBERS@}
+  RULES = {@RULES@} of Int32 => Int32
+  @ordinal = 0
+  @rule = -1
+  @pending = [] of Tuple(Int32, Int32, Int32)
+
+  private def scan_match(profile : Lrama::Runtime::TokenProfile?) : Tuple(Int32, Int32, Int32)
+    match = super
+    @rule = match[0]
+    match
+  end
+
+  private def clear_layout : Nil
+    super
+    @pending.clear
+  end
+
+  private def append_layout(start : Int32, length : Int32) : Nil
+    super
+    @pending << {RULES[@rule], start, length}
+  end
+
+  private def trace(token : Lrama::Runtime::Token) : Lrama::Runtime::Token
+    @pending.each { |number, start, length| puts "L #{number} #{c5_hex(@bytes[start, length])}" }
+    @pending.clear
+    start = token.byte_start.not_nil!
+    finish = token.byte_end.not_nil!
+    puts "T #{NUMBERS[token.sym]} #{c5_hex(@bytes[start, finish - start])} #{c5_hex(layout_text.to_slice)}"
+    traced = Lrama::Runtime::Token.new(token.sym, @ordinal, token.location, token.byte_start, token.byte_end)
+    @ordinal += 1
+    traced
+  end
+
+  def next_token : Lrama::Runtime::Token
+    trace(super)
+  end
+
+  def next_token_for(profile : Lrama::Runtime::TokenProfile) : Lrama::Runtime::Token
+    trace(super)
+  end
+end
+
+class TraceParser < Parser
+  NAMES = {"end of file" => 0, "YYEOF" => 0, @NAMES@}
+
+  protected def on_error(token : Lrama::Runtime::Token, expected_tokens : Array(String)?)
+    expected = (expected_tokens || [] of String).compact_map { |name| NAMES[name]? }.sort!
+    puts "E #{token.byte_start.not_nil!}#{expected.empty? ? "" : " " + expected.join(' ')}"
+  end
+end
+
+loop do
+  length = begin
+    STDIN.read_bytes(UInt32, IO::ByteFormat::LittleEndian)
+  rescue IO::EOFError
+    break
+  end
+  bytes = Bytes.new(length.to_i)
+  STDIN.read_fully(bytes)
+  status = TraceParser.new.parse(TraceLexer.new(String.new(bytes)))
+  puts "A" if status == 0
+  puts "."
+  STDOUT.flush
+end
