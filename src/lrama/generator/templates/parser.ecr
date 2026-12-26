@@ -681,9 +681,7 @@ class <%= @class_name %>Lexer
     if rule_index == <%= converter[:index] %>
       <%= converter[:param] %> = String.new(@bytes[start, length])
       value = begin
-<% converter[:code].each_line do |line| %>
-        <%= line.rstrip %>
-<% end %>
+<%= Lrama::NativeCode.indent(converter[:code], "        ", locals: [converter[:param]]) %>
       end
       return <%= semantic_token_type %>.new(token_id, value, location, byte_start: start, byte_end: start + length)
     end

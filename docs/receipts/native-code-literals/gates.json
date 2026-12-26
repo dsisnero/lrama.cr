@@ -1,0 +1,130 @@
+[
+  {
+    "name": "lint",
+    "command": [
+      "make",
+      "lint"
+    ],
+    "exit": 0,
+    "seconds": 2.55,
+    "log": "temp/c4-logs/final-lint.log",
+    "sha256": "056e6238d06c6de49ab8fed2e0f5392c2848eb5c5af0277771059e1d8b6da94d"
+  },
+  {
+    "name": "test",
+    "command": [
+      "make",
+      "test"
+    ],
+    "exit": 0,
+    "seconds": 14.32,
+    "log": "temp/c4-logs/final-test.log",
+    "sha256": "1b130d2db21b3903a77ddcc0dd39f2a0985b33388b2a0578bdc851dd2dae91ec"
+  },
+  {
+    "name": "preflight",
+    "command": [
+      "make",
+      "inventory-preflight"
+    ],
+    "exit": 0,
+    "seconds": 0.23,
+    "log": "temp/c4-logs/final-preflight.log",
+    "sha256": "0c962bf5de2b2b5a9115e838d9eb515015c0991a3bed533bf1dff9e404437a09"
+  },
+  {
+    "name": "inventory-root",
+    "command": [
+      "make",
+      "inventory"
+    ],
+    "exit": 2,
+    "seconds": 3.02,
+    "log": "temp/c4-logs/final-inventory-root.log",
+    "sha256": "910d78abccc4ff06fca87dc7a62ecbd788dcd1dec1700fffb59950adae71c44a"
+  },
+  {
+    "name": "crg",
+    "command": [
+      "make",
+      "spec-crg"
+    ],
+    "exit": 0,
+    "seconds": 920.51,
+    "log": "temp/c4-logs/final-crg.log",
+    "sha256": "f6c366787bf8b56f66dd580abdeffc61679ea445802386f322a0b9812fc1b3f6"
+  },
+  {
+    "name": "logos",
+    "command": [
+      "make",
+      "spec-logos"
+    ],
+    "exit": 0,
+    "seconds": 50.93,
+    "log": "temp/c4-logs/final-logos.log",
+    "sha256": "29a36ef0dc54a3b2f8f27778906cd6fb42d9e0bf7f5263302e4d32e8a735e058"
+  },
+  {
+    "name": "features",
+    "command": [
+      "bash",
+      "spec/integration/crystal_generator_features.sh"
+    ],
+    "exit": 0,
+    "seconds": 27.0,
+    "log": "temp/c4-logs/final-features.log",
+    "sha256": "570f9b48eddbceafa400cb8781e0112bf41c88c07de693458d55b65c062ca717"
+  },
+  {
+    "name": "parameters",
+    "command": [
+      "bash",
+      "spec/integration/parameterized_contracts.sh"
+    ],
+    "exit": 0,
+    "seconds": 45.79,
+    "log": "temp/c4-logs/final-parameters.log",
+    "sha256": "b6b588b0f78e9960ff2aa0f7c6d23018f06c0a4d1c5860d39c7dbb9918f6b69e"
+  },
+  {
+    "name": "cli-lifecycle",
+    "command": [
+      "make",
+      "spec-cli-lifecycle"
+    ],
+    "exit": 0,
+    "seconds": 121.85,
+    "log": "temp/c4-logs/final-cli-lifecycle.log",
+    "sha256": "aa888ea3ee2881246b06ed02845d4fd6bcd9996c5b369ad258070c22c3bdc597"
+  },
+  {
+    "name": "lac-ical",
+    "command": [
+      "crystal",
+      "spec",
+      "spec/pslr_lac_spec.cr",
+      "spec/ical_example_spec.cr"
+    ],
+    "exit": 0,
+    "seconds": 13.06,
+    "log": "temp/c4-logs/final-lac-ical.log",
+    "sha256": "a02c11665c9cd8275e8671f344e5471054ba266b57094b5a9b41404e237b1792"
+  },
+  {
+    "name": "inventory-isolated",
+    "command": [
+      "make",
+      "-C",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/c4-inventory-zuxqm79v",
+      "inventory-preflight",
+      "inventory"
+    ],
+    "exit": 0,
+    "seconds": 8.52,
+    "log": "temp/c4-logs/isolated-inventory.log",
+    "sha256": "5a78210d5275314f50bd3d69af1451ed87d4ed922d13315ffb34bb224f9fa650",
+    "implementation_commit_before_receipt_amendment": "638057ff64e9d117e468684c00f1811e09fdf03d",
+    "input_manifest_sha256": "c4c778568bb4c2fc94f27637bab6ca01054a9d084518b3191be5a6c625b0ddfa"
+  }
+]

@@ -1,6 +1,7 @@
 require "../lexer/location"
 require "../lexer/grammar_file"
 require "../parse_error"
+require "../native_code"
 
 module Lrama
   module Crg
@@ -80,10 +81,10 @@ module Lrama
         end
       end
 
-      def read_action_after_arrow : Action
+      def read_action_after_arrow(locals : Array(String) = [] of String) : Action
         skip_reserved_whitespace
         if text_at?("<<<")
-          fenced = read_fenced_after_opening
+          fenced = read_fenced_after_opening(locals)
           Action.new(fenced.code, fenced.location, true)
         else
           if eof? || current_char == '|'
@@ -92,12 +93,17 @@ module Lrama
           start_index = @index
           start_line = @line
           start_column = @column
-          while !eof? && current_char != '\n'
-            consume_char
+          scanner = Lrama::NativeCode::Scanner.new(@source, @index, locals: locals)
+          while token = native_token(scanner)
+            if token.kind == :newline
+              consume_to(token.finish) if token.finish > token.start + 1
+              break
+            end
+            consume_to(token.finish)
           end
           code = @chars[start_index...@index].join.rstrip
           error("empty action expression") if code.empty?
-          Action.new(dedent_code(code), location(start_line, start_column), false)
+          Action.new(dedent_code(code, locals), location(start_line, start_column), false)
         end
       end
 
@@ -128,39 +134,24 @@ module Lrama
         body_line = @line
         body_column = @column
         depth = 1
-        loop do
-          error("unterminated do block") if eof?
-          char = current_char
-          if char == '#'
-            consume_comment
-          elsif char == '"'
-            consume_quoted('"')
-          elsif char == '\''
-            consume_quoted('\'')
-          elsif char == '<' && heredoc_delimiter_at(@index)
-            consume_heredoc
-          elsif ascii_letter?(char) || char == '_'
-            word_start = @index
-            word = consume_word
-            next_index = @index
-            while next_index < @chars.size && (@chars[next_index] == ' ' || @chars[next_index] == '\t' || @chars[next_index] == '\r' || @chars[next_index] == '\n')
-              next_index += 1
+        scanner = Lrama::NativeCode::Scanner.new(@source, @index, locals: [param])
+        while token = native_token(scanner)
+          consume_to(token.finish)
+          next unless token.kind == :word
+          word = token.text
+          modifier = {"if", "unless", "while", "until"}.includes?(word) && !token.operand
+          if BLOCK_OPENERS.includes?(word) && !modifier
+            depth += 1
+          elsif word == "end"
+            depth -= 1
+            if depth == 0
+              code = @chars[body_start...token.start].join
+              loc = Lrama::Lexer::Location.new(@file, body_line, body_column, @line, @column)
+              return DoBlock.new(param, normalize_code(code, [param]), loc)
             end
-            method_call = next_index < @chars.size && @chars[next_index] == '('
-            if BLOCK_OPENERS.includes?(word) && !method_call
-              depth += 1
-            elsif word == "end"
-              depth -= 1
-              if depth == 0
-                code = @chars[body_start...word_start].join
-                loc = Lrama::Lexer::Location.new(@file, body_line, body_column, @line, @column)
-                return DoBlock.new(param, normalize_code(code), loc)
-              end
-            end
-          else
-            consume_char
           end
         end
+        error("unterminated do block")
       end
 
       private def scan_string(start_line : Int32, start_column : Int32) : Token
@@ -250,7 +241,7 @@ module Lrama
         Token.new(:PUNCT, raw, raw, location(start_line, start_column))
       end
 
-      private def read_fenced_after_opening : FencedCode
+      private def read_fenced_after_opening(locals : Array(String) = [] of String) : FencedCode
         # current position is at <<<
         3.times { consume_char }
         skip_inline_whitespace
@@ -261,79 +252,40 @@ module Lrama
         body_line = @line
         body_column = @column
         at_line_start = true
+        scanner = Lrama::NativeCode::Scanner.new(@source, @index, locals: locals)
         while !eof?
-          if at_line_start
-            skip_inline_whitespace
-            if text_at?(">>>")
-              3.times { consume_char }
-              code = @chars[body_start...(@index - 3)].join
-              # Remove indentation before closing >>> that was consumed above.
-              code = strip_closing_indent(code)
-              loc = Lrama::Lexer::Location.new(@file, body_line, body_column, @line, @column)
-              return FencedCode.new(normalize_code(code), loc)
-            end
+          if at_line_start && text_at?(">>>")
+            3.times { consume_char }
+            code = strip_closing_indent(@chars[body_start...(@index - 3)].join)
+            loc = Lrama::Lexer::Location.new(@file, body_line, body_column, @line, @column)
+            return FencedCode.new(normalize_code(code, locals), loc)
           end
-          if current_char == '<' && heredoc_delimiter_at(@index)
-            consume_heredoc
-            at_line_start = true
-            next
+          token = native_token(scanner) || break
+          consume_to(token.finish)
+          unless token.kind == :space && at_line_start
+            at_line_start = token.text.ends_with?('\n')
           end
-          char = consume_char
-          at_line_start = char == '\n'
         end
         error("unterminated <<< fenced block")
       end
 
-      # ameba:disable Metrics/CyclomaticComplexity
-      private def heredoc_delimiter_at(at : Int32) : Tuple(String, Bool, Int32)?
-        return unless @chars[at]? == '<' && @chars[at + 1]? == '<'
-        index = at + 2
-        indented = false
-        modifier = @chars[index]?
-        if modifier == '-' || modifier == '~'
-          indented = true
-          index += 1
-        end
-        quote = @chars[index]?
-        if quote != '\'' && quote != '"'
-          quote = nil
-        else
-          index += 1
-        end
-        start = index
-        while index < @chars.size
-          char = @chars[index].as(Char)
-          break unless ascii_letter?(char) || char.ascii_number? || char == '_'
-          index += 1
-        end
-        return if index == start
-        delimiter = @chars[start...index].join
-        if quoted = quote
-          return unless @chars[index]? == quoted
-          index += 1
-        elsif !indented && !(delimiter[0] >= 'A' && delimiter[0] <= 'Z')
-          return
-        end
-        {delimiter, indented, index}
+      private def native_token(scanner : Lrama::NativeCode::Scanner) : Lrama::NativeCode::Token?
+        scanner.next_token
+      rescue ex : Lrama::NativeCode::Error
+        prefix = @chars[0...ex.offset]
+        line = prefix.count('\n') + 1
+        column = if last_newline = prefix.rindex('\n')
+                   prefix.size - last_newline - 1
+                 else
+                   prefix.size
+                 end
+        site = Lrama::Lexer::Location.new(@file, line, column, line, column + 1)
+        raise ParseError.new(site.generate_error_message(ex.message || "invalid native code"))
       end
 
-      private def consume_heredoc : Bool
-        info = heredoc_delimiter_at(@index)
-        return false unless info
-        delimiter, indented, _ = info
-        while !eof? && current_char != '\n'
+      private def consume_to(finish : Int32) : Nil
+        while @index < finish
           consume_char
-        end
-        consume_char if !eof?
-        loop do
-          error("unterminated heredoc #{delimiter}") if eof?
-          line_start = @index
-          while !eof? && current_char != '\n'
-            consume_char
-          end
-          line = @chars[line_start...@index].join
-          consume_char if !eof? && current_char == '\n'
-          return true if (indented ? line.strip : line) == delimiter
         end
       end
 
@@ -385,29 +337,6 @@ module Lrama
         end
       end
 
-      private def consume_quoted(quote : Char)
-        consume_char
-        until eof?
-          char = consume_char
-          if char == '\\'
-            consume_char unless eof?
-          elsif char == quote
-            return
-          elsif char == '\n'
-            error("unterminated quoted literal")
-          end
-        end
-        error("unterminated quoted literal")
-      end
-
-      private def consume_word : String
-        start_index = @index
-        while !eof? && (ascii_letter?(current_char) || current_char.ascii_number? || current_char == '_')
-          consume_char
-        end
-        @chars[start_index...@index].join
-      end
-
       private def decode_escape(char : Char) : Char
         case char
         when 'n' then '\n'
@@ -420,7 +349,7 @@ module Lrama
         end
       end
 
-      private def normalize_code(code : String) : String
+      private def normalize_code(code : String, locals : Array(String) = [] of String) : String
         lines = code.split('\n')
         while lines.first?.try(&.strip) == ""
           lines.shift
@@ -429,19 +358,11 @@ module Lrama
           lines.pop
         end
         return "" if lines.empty?
-        dedent_code(lines.join("\n"))
+        dedent_code(lines.join("\n"), locals)
       end
 
-      private def dedent_code(code : String) : String
-        lines = code.split('\n')
-        indents = lines.compact_map do |line|
-          next if line.strip.empty?
-          line.size - line.lstrip.size
-        end
-        return code if indents.empty?
-        min_indent = indents.min
-        return code if min_indent <= 0
-        lines.map { |line| line.size >= min_indent ? line[min_indent..] : line.lstrip }.join("\n")
+      private def dedent_code(code : String, locals : Array(String) = [] of String) : String
+        Lrama::NativeCode.dedent(code, locals: locals)
       end
 
       private def text_at?(text : String) : Bool

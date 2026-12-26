@@ -1,0 +1,13 @@
+Command failed (1): /Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/native-code-literals/default-plain/run-default
+Unhandled exception: converter literal bytes changed (Exception)
+  from temp/native-code-literals/default-plain/parser.cr:658:15 in 'build_token'
+  from temp/native-code-literals/default-plain/parser.cr:518:1 in 'scan_token'
+  from temp/native-code-literals/default-plain/parser.cr:485:1 in 'next_token'
+  from src/lrama/runtime/parser.cr:93:9 in 'next_lexer_token'
+  from src/lrama/runtime/parser.cr:78:21 in 'peek_token'
+  from src/lrama/runtime/parser.cr:265:29 in 'parse'
+  from temp/native-code-literals/default-plain/driver.cr:5:10 in '__crystal_main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:174:5 in 'main_user_code'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:160:7 in 'main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+Full log: temp/native-code-literals/logs/run-default-plain-default.log

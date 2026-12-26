@@ -13,8 +13,8 @@ and only its active phase packet. Prepared opt-in Red contracts do not fix or cl
 the remaining phases. Default gates intentionally do not execute those open seeds.
 
 The existing 251-file lint gate and 1,731 specs pass at the review baseline.
-Additional probes reproduced four acceptance-blocking defects. C1-C3 are
-closed below; C4 and the C5 conformance gaps remain open. Implementation
+Additional probes reproduced four acceptance-blocking defects. C1-C4 are
+closed below; the C5 conformance gaps remain open. Implementation
 history alone does not close a finding.
 
 1. **C1 — complete:** ordinary LALR/IELR tokenization is restored; Red/Green,
@@ -23,8 +23,8 @@ history alone does not close a finding.
    LAC rechecks the reduced stack; 100 generated configurations, pure-LAC controls,
    expanded interactions and iCalendar specs pass in normal gates.
 3. **C3 — complete:** replayed configuration search, explicit unknown limits, 25 maintained specs and 40 generated configurations pass.
-4. **C4 — next:** preserve regex literals when rewriting Crystal action references.
-5. **C5 — queued:** finish the pinned upstream PSLR conformance matrix and record
+4. **C4 — complete:** shared native lexical protection, 49 maintained specs and eight generated configurations preserve literals and real references.
+5. **C5 — next:** finish the pinned upstream PSLR conformance matrix and record
    intentional divergences. Full scanner-FSA compatibility remains unqualified.
 6. **C6 — queued:** qualify compatibility and performance before considering
    additional APIs. Ease-of-use roadmap items remain deferred.
@@ -211,6 +211,14 @@ Do not mistake every slash for a regex delimiter or suppress real reference chec
 rewriting; audit adjacent value-reference/converter scanners for the same issue.
 Preserve exact literal contents, values and spans. Run generated action/typed
 value/inline/parameterized fixtures and phase gates; commit/sync before C5.
+
+**Complete:** native code capture, location/value references and indentation now
+share a lexical contract. Literal payload, UTF-8/CRLF and live interpolation are
+qualified by 49 maintained specs and eight compiled configurations with 37
+Boolean contracts each. Inline/parameterized copies retain native mode/context;
+source-compatible scanning stays the default. Unsupported/ambiguous forms have
+explicit native boundaries. [Model](native-code-literals.md),
+[Red/Green and gates](receipts/native-code-literals/README.md). C5 is next.
 
 ## C5/C6 — Conformance and qualification
 

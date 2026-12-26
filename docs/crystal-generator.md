@@ -3,8 +3,8 @@
 ## Resume here
 
 **Small-context resume:** start with [START_HERE](handoff/generator/START_HERE.md)
-and only the active phase packet. C1-C3 are complete; executable opt-in Red
-seeds remain for C4-C5; do not preload this entire history or interpret
+and only the active phase packet. C1-C4 are complete; executable opt-in Red
+seeds remain for C5; do not preload this entire history or interpret
 normal-gate Green as correctness acceptance.
 
 
@@ -19,12 +19,12 @@ normal-gate Green as correctness acceptance.
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer,synthetic}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/scanner_accepts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
 - **Fixtures/benchmarks/examples:** `spec/fixtures/pslr/*.crg`, `spec/integration/pslr_fixtures.sh`, `scripts/benchmarks/{pslr_generated,crg_vs_y}.{cr,sh}`, [PSLR results](../benchmarks/pslr_generated.md), [crg/y results](../benchmarks/crg_vs_y.md), [MiniLang](../examples/minilang.crg), [iCalendar](../examples/ical.crg)
-- **Current focus:** C1-C3 are complete ([C3 receipts](receipts/error-witness-correctness/README.md)).
-  C4 regex-literal preservation is next; run `make spec-correctness-c4` and
-  follow its packet. C4-C6 remain acceptance blockers; convenience work is deferred.
+- **Current focus:** C1-C4 are complete ([C4 receipts](receipts/native-code-literals/README.md)).
+  C5 nullable-pattern intake and pinned PSLR qualification is next; run
+  `make spec-correctness-c5` and follow its packet. C5/C6 remain acceptance blockers;
+  convenience work is deferred. [Native literal contract](native-code-literals.md).
   [Findings, Red contracts and exit criteria](generator-correctness.md).
-- **Ordered Next up:** C4 Crystal regex preservation →
-  pinned PSLR conformance → compatibility/performance qualification. Finish each
+- **Ordered Next up:** C5 nullable-pattern rejection and pinned PSLR conformance → compatibility/performance qualification. Finish each
   phase's gates, evidence and commit/sync before advancing.
 - **Ease-of-use additions:** deferred until the correctness acceptance criteria pass.
   Visitors, ASDL, module composition and other optional roadmap items are not the

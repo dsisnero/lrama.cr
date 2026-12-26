@@ -1,0 +1,90 @@
+grammar NativeLiteralExecution
+  start start
+  @LOCATIONS@
+  tokens do
+    skip /[ ]+/
+    token A : String = /@x/ do |text|
+      # Literal end/@x/$1 must not change block depth or create references.
+      symbol = :end
+      names = {end: text}
+      terminal = (1..2).
+      end
+      raise "converter keyword roles changed" unless symbol.to_s == "end" && names[:end] == text && terminal == 2
+      pattern = /end @x $1/
+      raise "converter regex changed" unless pattern.source == %q(end @x $1)
+      literal = %q(
+end @x $1
+)
+      raise "converter literal bytes changed" unless literal == "\nend @x $1\n"
+      if /@x/.matches?(text)
+        text
+      else
+        raise "converter boolean changed"
+      end
+    end
+  end
+
+  @[inline]
+  rule inline_match : Bool
+    | x: A => /@x$1/.source == %q(@x$1) && /@x/.matches?(x)
+  end
+
+  rule wrapped(item) : Bool
+    | x: item => /@x$1/.source == %q(@x$1) && /@x/.matches?(x)
+  end
+
+  rule start : Array(Bool)
+    | x: A, i: inline_match, p: wrapped(A) => <<<
+      opaque = <<-'TEXT'
+      @x $1 #{x}
+      TEXT
+      interpolated = <<-TEXT
+      @x $1 #{x}
+      TEXT
+      multiline = %q(
+payload @x $1
+>>>
+)
+      # @x $1 end / >>>
+      [
+        /@x/.matches?(x),                                      # 1
+        /[@$1x]+/i.matches?(x),                                # 2
+        /\/@x\//.matches?("/@x/"),                           # 3
+        %r(@x).matches?(x),                                    # 4
+        %r[@x].matches?(x),                                    # 5
+        %r{@x}.matches?(x),                                    # 6
+        %r<@x>.matches?(x),                                    # 7
+        %r|@x|.matches?(x),                                    # 8
+        %q(@x $1) == "@x $1",                                 # 9
+        %Q(@x $1 #{x}) == "@x $1 @x",                          # 10
+        %w(@x $1).join(",") == "@x,$1",                        # 11
+        %W(@x $1 #{x}).join(",") == "@x,$1,@x",                # 12
+        %i(@x).first.to_s == "@x",                             # 13
+        %(@x $1) == "@x $1",                                  # 14
+        %[@x $1] == "@x $1",                                  # 15
+        %{@x $1} == "@x $1",                                  # 16
+        %<@x $1> == "@x $1",                                  # 17
+        %|@x $1| == "@x $1",                                  # 18
+        '@' == x[0],                                          # 19
+        "@x $1 \"@x\"" == %q(@x $1 "@x"),                   # 20
+        /#{x}@x$1/.source == "@x@x$1",                         # 21
+        %r{#{x}@x$1}.source == "@x@x$1",                       # 22
+        12 / 3 == 4.0,                                        # 23
+        12 // 5 == 2,                                         # 24
+        12./(3) == 4.0,                                       # 25
+        12.%(5) == 2,                                         # 26
+        /@x/.matches?($1.as(String)),                          # 27
+        @LOCATION_CHECK@,                                     # 28
+        i,                                                    # 29
+        p,                                                    # 30
+        opaque == %q(@x $1 #{x}),                              # 31
+        interpolated == "@x $1 @x",                           # 32
+        %Q(\#{@x}) == %q(#{@x}),                              # 33
+        multiline == "\npayload @x $1\n>>>\n",                    # 34
+        typeof(%x(@x $1)) == String,                           # 35: type-check only; no command execution
+        typeof(`@x $1`) == String,                             # 36: type-check only; no command execution
+        /@z/.matches?(x),                                      # 37: negative control
+      ]
+    >>>
+  end
+end

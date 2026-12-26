@@ -1,0 +1,10 @@
+python3 scripts/audit/native_code_literals.py
+PASS default-plain-default
+PASS default-plain-logos
+PASS default-locations-default
+PASS default-locations-logos
+PASS logos-plain-default
+PASS logos-plain-logos
+PASS logos-locations-default
+PASS logos-locations-logos
+C4: 8 generated configurations; 37 Boolean contracts each, including a negative control

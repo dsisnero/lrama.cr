@@ -589,7 +589,7 @@ module Lrama
       # ameba:disable Metrics/CyclomaticComplexity
       private def build_params_hooks_initial
         @ast.params.each do |param|
-          code = Lrama::Lexer::Token::UserCode.new(param.declaration, param.location)
+          code = Lrama::Lexer::Token::UserCode.new(param.declaration, param.location, native: true)
           node = case param.kind
                  when :common then Grammar::Node::ParamDecl.new(params: [code], location: param.location)
                  when :parse  then Grammar::Node::ParseParamDecl.new(params: [code], location: param.location)
@@ -610,7 +610,7 @@ module Lrama
           @param_hook_nodes << node
         end
         if initial = @ast.initial_action
-          code = Lrama::Lexer::Token::UserCode.new(initial.code, initial.location)
+          code = Lrama::Lexer::Token::UserCode.new(initial.code, initial.location, native: true)
           @param_hook_nodes << Grammar::Node::InitialActionDecl.new(code: code, location: initial.location)
         end
         token_types = @token_types.values
@@ -618,7 +618,7 @@ module Lrama
         token_types.each do |type|
           if default_code = default_repair_value(type)
             tag = Lrama::Lexer::Token::Tag.new("<#{type}>", @default_location)
-            code = Lrama::Lexer::Token::UserCode.new(" $$ = #{default_code}; ", @default_location)
+            code = Lrama::Lexer::Token::UserCode.new(" $$ = #{default_code}; ", @default_location, native: true)
             @param_hook_nodes << Grammar::Node::ErrorTokenDecl.new(
               ident_or_tags: [tag.as(Lrama::Lexer::Token::Base)],
               code: code,
@@ -640,7 +640,7 @@ module Lrama
           ident = Lrama::Lexer::Token::Ident.new(entry.name, entry.location)
           @param_hook_nodes << Grammar::Node::ErrorTokenDecl.new(
             ident_or_tags: [ident.as(Lrama::Lexer::Token::Base)],
-            code: Lrama::Lexer::Token::UserCode.new(code_text, entry.action.location),
+            code: Lrama::Lexer::Token::UserCode.new(code_text, entry.action.location, native: true),
             location: entry.location,
           )
         end
@@ -753,7 +753,7 @@ module Lrama
       private def action_node(native : Grammar::NativeAction, location : Lrama::Lexer::Location, expression : Bool) : Grammar::Node::RuleRhs::Action
         code = native_to_code(native, expression)
         Grammar::Node::RuleRhs::Action.new(
-          code: Lrama::Lexer::Token::UserCode.new(code, location),
+          code: Lrama::Lexer::Token::UserCode.new(code, location, native: true, native_locals: native.bindings.map(&.name)),
           location: location,
         )
       end
@@ -768,7 +768,7 @@ module Lrama
         end
         lines << native.code unless native.code.empty?
         body = lines.join("\n")
-        body = body.lines.map { |line| line.strip.empty? ? "" : "  #{line}" }.join("\n")
+        body = Lrama::NativeCode.indent(body, "  ", rstrip: false, locals: native.bindings.map(&.name))
         if expression
           "begin\n#{body}\nend"
         else
@@ -1214,6 +1214,7 @@ module Lrama
         @type_nodes << Grammar::Node::TypeDecl.new(symbols: [symbol], location: location)
       end
 
+      # ameba:disable Metrics/CyclomaticComplexity
       private def rewrite_locations(
         code : String,
         location_slots : Hash(String, Int32),
@@ -1222,165 +1223,33 @@ module Lrama
       ) : Tuple(String, Bool, Array(Grammar::NativeLocationBinding))
         output = String::Builder.new
         state = LocationRewriteState.new
-        rewrite_location_chars(code.chars, 0, location_slots, locations_enabled, location, output, state, false)
-        {output.to_s, state.uses_span?, [] of Grammar::NativeLocationBinding}
-      end
-
-      # ameba:disable Metrics/CyclomaticComplexity
-      private def rewrite_location_chars(
-        chars : Array(Char),
-        index : Int32,
-        location_slots : Hash(String, Int32),
-        locations_enabled : Bool,
-        location : Lrama::Lexer::Location,
-        output : String::Builder,
-        state : LocationRewriteState,
-        stop_at_brace : Bool,
-      ) : Int32
-        depth = stop_at_brace ? 1 : 0
+        chars = code.chars
+        active = Lrama::NativeCode::Scanner.new(code, locals: location_slots.keys).scan
+        index = 0
         while index < chars.size
-          char = chars[index]
-          if char == '<'
-            if heredoc_end = copy_heredoc_chars(chars, index, output)
-              index = heredoc_end
-              next
-            end
-            output << char
-            index += 1
-          elsif char == '#'
-            while index < chars.size
-              current = chars[index]
-              output << current
-              index += 1
-              break if current == '\n'
-            end
-          elsif char == '\''
-            output << char
-            index += 1
-            while index < chars.size
-              current = chars[index]
-              output << current
-              index += 1
-              if current == '\\' && index < chars.size
-                output << chars[index]
-                index += 1
-              elsif current == '\''
-                break
-              end
-            end
-          elsif char == '"'
-            output << char
-            index += 1
-            while index < chars.size
-              current = chars[index]
-              if current == '\\'
-                output << current
-                index += 1
-                if index < chars.size
-                  output << chars[index]
-                  index += 1
-                end
-              elsif current == '#' && index + 1 < chars.size && chars[index + 1] == '{'
-                output << current
-                output << chars[index + 1]
-                index += 2
-                index = rewrite_location_chars(chars, index, location_slots, locations_enabled, location, output, state, true)
-              elsif current == '"'
-                output << current
-                index += 1
-                break
-              else
-                output << current
-                index += 1
-              end
-            end
-          elsif char == '@'
-            start = index + 1
-            stop = start
-            while stop < chars.size && (chars[stop].ascii_letter? || chars[stop].ascii_number? || chars[stop] == '_')
+          if active[index] && chars[index] == '@'
+            stop = index + 1
+            while stop < chars.size && active[stop] && (chars[stop].ascii_letter? || chars[stop].ascii_number? || chars[stop] == '_')
               stop += 1
             end
-            name = chars[start...stop].join
+            name = chars[(index + 1)...stop].join
             if name == "span"
               error("@span requires `locations`", location) unless locations_enabled
               state.uses_span = true
               output << "@$"
               index = stop
+              next
             elsif slot = location_slots[name]?
               error("@#{name} requires `locations`", location) unless locations_enabled
               output << "@#{slot}"
               index = stop
-            elsif !name.empty?
-              output << '@'
-              index = start
-            else
-              output << '@'
-              index += 1
+              next
             end
-          elsif stop_at_brace && char == '{'
-            depth += 1
-            output << char
-            index += 1
-          elsif stop_at_brace && char == '}'
-            depth -= 1
-            output << char
-            index += 1
-            return index if depth == 0
-          else
-            output << char
-            index += 1
           end
+          output << chars[index]
+          index += 1
         end
-        index
-      end
-
-      # ameba:disable Metrics/CyclomaticComplexity
-      private def copy_heredoc_chars(chars : Array(Char), index : Int32, output : String::Builder) : Int32?
-        return unless chars[index]? == '<' && chars[index + 1]? == '<'
-        cursor = index + 2
-        indented = false
-        if chars[cursor]? == '-' || chars[cursor]? == '~'
-          indented = true
-          cursor += 1
-        end
-        quote = chars[cursor]?
-        if quote != '\'' && quote != '"'
-          quote = nil
-        else
-          cursor += 1
-        end
-        start = cursor
-        while cursor < chars.size
-          char = chars[cursor]
-          break unless (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z') ||
-                       char.ascii_number? || char == '_'
-          cursor += 1
-        end
-        return if cursor == start
-        delimiter = chars[start...cursor].join
-        if quoted = quote
-          return unless chars[cursor]? == quoted
-          cursor += 1
-        elsif !indented && !(delimiter[0] >= 'A' && delimiter[0] <= 'Z')
-          return
-        end
-        while cursor < chars.size && chars[cursor] != '\n'
-          cursor += 1
-        end
-        cursor += 1 if cursor < chars.size
-        loop do
-          return if cursor >= chars.size
-          line_start = cursor
-          while cursor < chars.size && chars[cursor] != '\n'
-            cursor += 1
-          end
-          line = chars[line_start...cursor].join
-          cursor += 1 if cursor < chars.size && chars[cursor] == '\n'
-          if (indented ? line.strip : line) == delimiter
-            chars[index...cursor].each { |value| output << value }
-            return cursor
-          end
-        end
+        {output.to_s, state.uses_span?, [] of Grammar::NativeLocationBinding}
       end
 
       private def type_for(name : String, location : Lrama::Lexer::Location) : String

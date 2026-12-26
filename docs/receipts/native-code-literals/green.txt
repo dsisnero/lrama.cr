@@ -1,0 +1,5 @@
+crystal spec spec/native_code_literals_spec.cr
+.................................................
+
+Finished in 39.19 milliseconds
+49 examples, 0 failures, 0 errors, 0 pending

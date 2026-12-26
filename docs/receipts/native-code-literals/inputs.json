@@ -1,0 +1,15 @@
+{
+  "src/lrama/native_code.cr": "46dff95f1869f5ec3da3ed27674f167a2bfa5058f8df566d7cd2484b87818a3f",
+  "src/lrama/crg/lexer.cr": "7a30bdd0404ff1a36c21b7c19ffa8bd5364f906e1663201c48248683ad4551bc",
+  "src/lrama/crg/parser.cr": "e7990042a2a09096ed8bb29a4ce5ebcb4f9bf60e438d075b2f03fcc06041f828",
+  "src/lrama/crg/lowerer.cr": "4e1eb0a637185884d30627b93911ed7c03b2a69f9d244eb750fff8cac28d5c7c",
+  "src/lrama/lexer/token/user_code.cr": "d7c909165ee0da148ebc143dfee0b386daef9effe45942c2f023b2ee47972843",
+  "src/lrama/grammar/inline/resolver.cr": "2c0abfaf28b747ac8086aa31b55add8b69f3559e1e032a66200e3fc486b91046",
+  "src/lrama/grammar/parameterized/rhs.cr": "b0dc80f33912ef93a2e22a5e7ff0bfd24ad9083df5ab029091b11f291ca97910",
+  "src/lrama/generator/crystal.cr": "9df09862c0c7a12e6a0a1dc436e42c1dbf85b8f514e6d8fb3f009529d71b10d9",
+  "src/lrama/generator/templates/parser.ecr": "0f1fbab2fd1f0a2a2e5c9471f07372a61045d1d9c7d0fb2fa4887ed1c91c1241",
+  "spec/native_code_literals_spec.cr": "8bba57c765392f61f541203eafa6a0b175e03bb494225b934ef0582198daf17b",
+  "spec/fixtures/native_code_literals/grammar.crg": "a576208f8a77a6a5557e022abc082e8a6a03f67f3926cb2ca99f7b952669ba77",
+  "spec/fixtures/native_code_literals/driver.cr": "f97246d5adcef4ff16d9ed45a22aa0b79f32dfcd98769962961d3539605e3eaa",
+  "scripts/audit/native_code_literals.py": "9cbff56ace8be8a019480566c8e2bff85906b09adec980836dc93dd1ec5ccf17"
+}

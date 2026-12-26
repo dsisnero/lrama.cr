@@ -1,4 +1,4 @@
-"""Run maintained C2/C3 and opt-in C4/C5 contracts; failures remain failures."""
+"""Run maintained C2-C4 and opt-in C5 contracts; failures remain failures."""
 import argparse
 import os
 import re
@@ -39,7 +39,7 @@ def main():
         else:
             filename = {"c3": "c3_error_witnesses.cr", "c4": "c4_regex_literals.cr", "c5": "c5_nullable_patterns.cr"}[phase]
             log = SCRATCH / f"{phase}.log"
-            spec = ROOT / "spec/error_witnesses_spec.cr" if phase == "c3" else SPECS / filename
+            spec = {"c3": ROOT / "spec/error_witnesses_spec.cr", "c4": ROOT / "spec/native_code_literals_spec.cr"}.get(phase, SPECS / filename)
             status = run(["crystal", "spec", str(spec)], log)
             counts = re.findall(r"(\d+) examples", log.read_text(errors="replace"))
             minimum = {"c3": 3, "c4": 3, "c5": 6}[phase]
@@ -48,7 +48,7 @@ def main():
                 status = 2
         outcomes[phase] = status
         print(f"{phase.upper()}: {'PASS seed' if status == 0 else 'FAIL — inspect contract/tool log'} (exit {status})", flush=True)
-    print("C3 is maintained in normal gates; C4/C5 remain open. Seed success alone is not phase acceptance.")
+    print("C2-C4 are maintained in normal gates; C5 remains open. Seed success alone is not phase acceptance.")
     return 2 if 2 in outcomes.values() else (1 if any(outcomes.values()) else 0)
 
 

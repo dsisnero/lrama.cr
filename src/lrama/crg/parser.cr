@@ -438,7 +438,7 @@ module Lrama
           elements = parse_elements_until_alternative_end
           action : Action? = nil
           if @current.punct?("=>")
-            action = @lexer.read_action_after_arrow
+            action = @lexer.read_action_after_arrow(elements.select(BoundElement).map(&.name))
             advance_raw
           end
           alternatives << Alternative.new(elements, action, alt_loc, alt_precedence)

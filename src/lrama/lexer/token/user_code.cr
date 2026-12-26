@@ -1,35 +1,19 @@
+require "../../native_code"
+
 module Lrama
   class Lexer
     module Token
       class UserCode < Base
         property tag : Tag?
 
-        REFERENCE_PATTERN = /
-            # $ references
-            \$(#{Lexer::TAG_PATTERN})?(?:
-              (\$)                            # $$, $<long>$
-            | (\d+)                           # $1, $2, $<long>1
-            | ([a-zA-Z_][a-zA-Z0-9_]*)        # $foo, $expr, $<long>program
-            | \[([a-zA-Z_.][-a-zA-Z0-9_.]*)\] # $[expr.right], $[expr-right]
-            )
-          |
-            # @ references
-            @(?:
-              (\$)                            # @$
-            | (\d+)                           # @1
-            | ([a-zA-Z_][a-zA-Z0-9_]*)        # @foo, @expr
-            | \[([a-zA-Z_.][-a-zA-Z0-9_.]*)\] # @[expr.right], @[expr-right]
-            )
-          |
-            # $: references
-            \$:
-            (?:
-              (\$)                            # $:$
-            | (\d+)                           # $:1
-            | ([a-zA-Z_][a-zA-Z0-9_]*)        # $:foo, $:expr
-            | \[([a-zA-Z_.][-a-zA-Z0-9_.]*)\] # $:[expr.right], $:[expr-right]
-            )
-        /x
+        REFERENCE_PATTERN = Lrama::NativeCode::REFERENCE_PATTERN
+
+        getter? native : Bool
+        getter native_locals : Array(String)
+
+        def initialize(s_value : String, location : Location? = nil, alias_name : String? = nil, *, @native : Bool = false, @native_locals : Array(String) = [] of String)
+          super(s_value, location, alias_name)
+        end
 
         @references : Array(Grammar::Reference)?
 
@@ -44,7 +28,18 @@ module Lrama
         private def build_references
           scanner = StringScanner.new(s_value)
           references = [] of Grammar::Reference
-          scan_reference_code(scanner, references)
+          if native?
+            active = Lrama::NativeCode::Scanner.new(s_value, locals: native_locals).scan
+            until scanner.eos?
+              if active[scanner.offset] && (reference = scan_reference(scanner))
+                references << reference
+              else
+                scanner.skip(1)
+              end
+            end
+          else
+            scan_reference_code(scanner, references)
+          end
           references
         end
 

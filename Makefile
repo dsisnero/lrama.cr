@@ -65,7 +65,7 @@ spec-precedence:
 	python3 scripts/audit/precedence_contracts.py
 
 .PHONY: spec-crg
-spec-crg: spec-token-profile-correctness spec-error-reduction spec-error-witnesses-runtime
+spec-crg: spec-token-profile-correctness spec-error-reduction spec-error-witnesses-runtime spec-native-code-literals-runtime
 	bash spec/integration/crg_frontend.sh
 	bash spec/integration/pslr_fixtures.sh
 
@@ -503,7 +503,8 @@ help:
 	@echo "  spec-crg           - Generate and execute .crg grammar parsers across lexer backends"
 	@echo "  spec-error-reduction - Run generated LAC/error-reduction interaction contracts"
 	@echo "  spec-error-witnesses[-runtime] - Replay native/generated error witnesses"
-	@echo "  spec-correctness-open - Run C2/C3 and opt-in C4/C5 contracts (expected nonzero)"
+	@echo "  spec-native-code-literals[-runtime] - Protect and execute native literal contracts"
+	@echo "  spec-correctness-open - Run C2-C4 and opt-in C5 contracts (expected nonzero)"
 	@echo "  spec-correctness-c2[-full] - Alias for fast/full LAC and error-reduction contracts"
 	@echo "  spec-correctness-c3/c4/c5 - Run the named correctness contract"
 	@echo "  porting-adoption - Exercise receipts, fresh clones and rejection checks"
@@ -530,7 +531,7 @@ spec-token-profile-correctness:
 spec-error-reduction:
 	python3 scripts/audit/error_reduction_correctness.py --full
 
-# Maintained C2/C3 and remaining opt-in C4/C5 correctness contracts.
+# Maintained C2-C4 and remaining opt-in C5 correctness contracts.
 .PHONY: spec-correctness-open spec-correctness-c2 spec-correctness-c2-full spec-correctness-c3 spec-correctness-c4 spec-correctness-c5
 spec-correctness-open:
 	python3 scripts/audit/deferred_correctness.py all
@@ -545,7 +546,12 @@ spec-error-witnesses:
 	crystal spec spec/error_witnesses_spec.cr
 spec-error-witnesses-runtime:
 	python3 scripts/audit/error_witnesses.py
-spec-correctness-c4:
-	python3 scripts/audit/deferred_correctness.py c4
+spec-correctness-c4: spec-native-code-literals
+
+.PHONY: spec-native-code-literals spec-native-code-literals-runtime
+spec-native-code-literals:
+	crystal spec spec/native_code_literals_spec.cr
+spec-native-code-literals-runtime:
+	python3 scripts/audit/native_code_literals.py
 spec-correctness-c5:
 	python3 scripts/audit/deferred_correctness.py c5

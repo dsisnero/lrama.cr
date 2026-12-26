@@ -84,7 +84,7 @@ module Lrama
                           end
             code = code[0...ref.first_column] + replacement + code[ref.last_column..]
           end
-          resolved = Lexer::Token::UserCode.new(code, location: action.code.location)
+          resolved = Lexer::Token::UserCode.new(code, location: action.code.location, native: action.code.native?, native_locals: action.code.native_locals + rhs_action.code.native_locals)
           Node::RuleRhs::Action.new(code: resolved, alias_name: action.alias_name, tag: action.tag, location: action.location)
         end
 

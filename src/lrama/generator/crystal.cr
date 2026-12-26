@@ -159,8 +159,13 @@ module Lrama
         output.puts "      result = #{default_result(rule)}"
         if code = rule.token_code
           output.puts "      location = reduce_location(rule, locations)" if needs_lhs_location?(code)
-          translate_action(rule, code).each_line do |line|
-            output.puts(line.empty? ? "" : "      #{line.rstrip}")
+          translated = translate_action(rule, code)
+          if code.native?
+            output.puts Lrama::NativeCode.indent(translated, "      ", locals: code.native_locals)
+          else
+            translated.each_line do |line|
+              output.puts(line.empty? ? "" : "      #{line.rstrip}")
+            end
           end
           output.puts "      self.reduction_location = location" if needs_lhs_location?(code)
         end
@@ -182,9 +187,7 @@ module Lrama
           output.puts "      __loc_#{binding.name} = location_stack[stack_base + #{binding.slot - 1}]"
         end
         output.puts "      result = begin"
-        native.code.each_line do |line|
-          output.puts(line.rstrip.empty? ? "" : "        #{line.rstrip}")
-        end
+        output.puts Lrama::NativeCode.indent(native.code, "        ", locals: native.bindings.map(&.name))
         output.puts "      end"
         output.puts "      result"
         output.to_s

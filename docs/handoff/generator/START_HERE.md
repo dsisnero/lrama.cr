@@ -4,7 +4,7 @@ Start with [the canonical status and queue](../../../plans/parity.md#where-we-ar
 as required by `AGENTS.md` and `docs/resuming.md`. This packet supports that plan.
 
 **Goal:** finish correctness before Crystal convenience features. Work on
-`feat/crystal-idiomatic-generator`; C1-C3 are complete ([C3 receipts](../../receipts/error-witness-correctness/README.md)). C4 is next; C4-C6 remain open. Preserve the stash and vendor pins.
+`feat/crystal-idiomatic-generator`; C1-C4 are complete ([C4 receipts](../../receipts/native-code-literals/README.md)). C5 is next; C5/C6 remain open. Preserve the stash and vendor pins.
 
 ## First five minutes
 
@@ -14,11 +14,11 @@ git log -3 --oneline
 mkdir -p temp/generator-handoff
 export TMPDIR="$PWD/temp/generator-handoff"
 export CRYSTAL_CACHE_DIR="$PWD/.crystal-cache"
-make spec-correctness-c4
+make spec-correctness-c5
 ```
 
 After the baseline gates required by `AGENTS.md`, this target exposes the
-remaining C4 regex-preservation contract. Read only [C4's packet](C4.md), its failing
+remaining C5 nullable-pattern contract. Read only [C5's packet](C5.md), its failing
 diff and the named source functions. Do not load all history, PDFs or every packet into a small context. The opt-in runner needs no
 old ignored `temp/` files or network access.
 
@@ -26,7 +26,7 @@ old ignored `temp/` files or network access.
 | --- | --- | --- | --- |
 | 1 | [C2 LAC/recovery](C2.md) | `make spec-correctness-c2` | Complete; promoted to normal `spec-crg` |
 | 2 | [C3 error witnesses](C3.md) | `make spec-correctness-c3` | Complete; 25 maintained specs and full generated replay in normal gates |
-| 3 | [C4 regex actions](C4.md) | `make spec-correctness-c4` | Literal-preservation seeds only; compile and execute expanded cases |
+| 3 | [C4 regex actions](C4.md) | `make spec-correctness-c4` | Complete; 49 maintained specs and compiled execution in normal gates |
 | 4 | [C5 core PSLR](C5.md) | `make spec-correctness-c5` | Nullable-pattern intake only; not 61-requirement conformance |
 | 5 | [C6 qualification](C6.md) | Follow its matrix | Evidence for the stated supported domain, not all imaginable grammars |
 
@@ -37,7 +37,7 @@ reason.
 
 ## Why normal gates are still green
 
-C2/C3 are maintained normal gates. The remaining C4/C5 opt-in contracts are
+C2-C4 are maintained normal gates. The remaining C5 opt-in contracts are
 explicit `.cr` files under `spec/deferred/`;
 normal `crystal spec` discovers `*_spec.cr`. **Passing only the directory to
 `crystal spec` can discover zero tests. Use the exact Make targets.** The runner

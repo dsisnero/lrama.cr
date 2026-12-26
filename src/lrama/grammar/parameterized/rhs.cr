@@ -14,7 +14,7 @@ module Lrama
 
         def resolve_action(bindings : Grammar::Binding)
           return unless action = @action
-          resolved = Lexer::Token::UserCode.new(action.code.s_value, location: action.code.location)
+          resolved = Lexer::Token::UserCode.new(action.code.s_value, location: action.code.location, native: action.code.native?, native_locals: action.code.native_locals)
           var_to_arg = {} of String => String
           symbols.each do |sym|
             resolved_sym = bindings.resolve_symbol(sym)
