@@ -1,0 +1,7 @@
+layout-before-fallback: error: "a a": expected A(a) r1 _ A(a) error@2, got A(a) r1 TEXT( a) error@1
+layout-before-fallback: error: "a  a": expected A(a) r1 _ A(a) error@3, got A(a) r1 TEXT(  a) error@1
+layout-before-fallback: error: "a   a": expected A(a) r1 _ A(a) error@4, got A(a) r1 TEXT(   a) error@1
+layout-before-fallback: canonical: error: "a a": expected A(a) r1 _ A(a) error@2, got A(a) r1 TEXT( a) error@1
+layout-before-fallback: canonical: error: "a  a": expected A(a) r1 _ A(a) error@3, got A(a) r1 TEXT(  a) error@1
+layout-before-fallback: fail
+tied-lookahead-split: pass

@@ -1,0 +1,1209 @@
+{
+  "oracle": "5155ce7aecf3b7e16d91e79e7e4f81cb8382439c",
+  "entries": [
+    {
+      "spec": {
+        "name": "canonical-mode",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "A",
+            "pattern": "a",
+            "layout": false
+          },
+          {
+            "name": "B",
+            "pattern": "b",
+            "layout": false
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "n",
+              "A"
+            ],
+            "prec": "A"
+          },
+          {
+            "number": 2,
+            "lhs": "s",
+            "rhs": [
+              "B",
+              "n",
+              "B"
+            ],
+            "prec": "B"
+          },
+          {
+            "number": 3,
+            "lhs": "n",
+            "rhs": [
+              "A"
+            ],
+            "prec": "A"
+          }
+        ],
+        "precedence": [],
+        "symbol_sets": {},
+        "lex_prec": [],
+        "lex_tie": [],
+        "lex_no_tie": [],
+        "text": "//! requirements: LR-08\n%token-pattern A /a/\n%token-pattern B /b/\n%%\ns: n A | B n B;\nn: A;\n"
+      },
+      "status": "ok",
+      "canonical_states": 10,
+      "inputs": [
+        {
+          "hex": "6161",
+          "events": [
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              3,
+              [
+                0
+              ]
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                1
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "626162",
+          "events": [
+            [
+              "T",
+              "B",
+              "62",
+              ""
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              3,
+              [
+                1
+              ]
+            ],
+            [
+              "T",
+              "B",
+              "62",
+              ""
+            ],
+            [
+              "R",
+              2,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "forbidden-transitive-tie",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "A",
+            "pattern": "a",
+            "layout": false
+          },
+          {
+            "name": "B",
+            "pattern": "b",
+            "layout": false
+          },
+          {
+            "name": "C",
+            "pattern": "c",
+            "layout": false
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "A"
+            ],
+            "prec": "A"
+          },
+          {
+            "number": 2,
+            "lhs": "s",
+            "rhs": [
+              "B"
+            ],
+            "prec": "B"
+          },
+          {
+            "number": 3,
+            "lhs": "s",
+            "rhs": [
+              "C"
+            ],
+            "prec": "C"
+          }
+        ],
+        "precedence": [],
+        "symbol_sets": {},
+        "lex_prec": [],
+        "lex_tie": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "lex_no_tie": [
+          [
+            "A",
+            "C"
+          ]
+        ],
+        "text": "//! requirements: TIE-06\n%token-pattern A /a/\n%token-pattern B /b/\n%token-pattern C /c/\n%lex-tie A B\n%lex-tie B C\n%lex-no-tie A C\n%%\ns: A | B | C;\n"
+      },
+      "status": "rejected",
+      "canonical_states": 6,
+      "inputs": []
+    },
+    {
+      "spec": {
+        "name": "layout-before-fallback",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "A",
+            "pattern": "a",
+            "layout": false
+          },
+          {
+            "name": "TEXT",
+            "pattern": " +a",
+            "layout": false
+          },
+          {
+            "name": "YYLAYOUT",
+            "pattern": " +",
+            "layout": true
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "A"
+            ],
+            "prec": "A"
+          }
+        ],
+        "precedence": [],
+        "symbol_sets": {},
+        "lex_prec": [
+          [
+            "YYLAYOUT",
+            "<<",
+            "TEXT"
+          ]
+        ],
+        "lex_tie": [],
+        "lex_no_tie": [],
+        "text": "//! requirements: LAY-01 ERR-02\n//! golden: \"a a\" => A A | error@2\n%token-pattern A /a/\n%token-pattern TEXT / +a/\n%token-pattern YYLAYOUT / +/\n%lex-prec YYLAYOUT << TEXT\n%%\ns: A;\n"
+      },
+      "status": "ok",
+      "canonical_states": 4,
+      "inputs": [
+        {
+          "hex": "612061",
+          "events": [
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                0
+              ]
+            ],
+            [
+              "L",
+              "YYLAYOUT",
+              "20"
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              "20"
+            ],
+            [
+              "E",
+              2,
+              [
+                "$end"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "nonconflicting-token-set",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "X",
+            "pattern": "x",
+            "layout": false
+          },
+          {
+            "name": "A",
+            "pattern": "a",
+            "layout": false
+          },
+          {
+            "name": "M",
+            "pattern": "m",
+            "layout": false
+          },
+          {
+            "name": "W",
+            "pattern": "m",
+            "layout": false
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "X",
+              "M"
+            ],
+            "prec": "M"
+          },
+          {
+            "number": 2,
+            "lhs": "s",
+            "rhs": [
+              "A"
+            ],
+            "prec": "A"
+          },
+          {
+            "number": 3,
+            "lhs": "s",
+            "rhs": [
+              "W"
+            ],
+            "prec": "W"
+          }
+        ],
+        "precedence": [],
+        "symbol_sets": {
+          "group": [
+            "M"
+          ]
+        },
+        "lex_prec": [
+          [
+            "M",
+            "<-",
+            "W"
+          ]
+        ],
+        "lex_tie": [
+          [
+            "A",
+            "group"
+          ],
+          [
+            "A",
+            "W"
+          ]
+        ],
+        "lex_no_tie": [],
+        "text": "//! requirements: TIE-01 TIE-03\n%token-pattern X /x/\n%token-pattern A /a/\n%token-pattern M /m/\n%token-pattern W /m/\n%symbol-set group M\n%lex-tie A group\n%lex-tie A W\n%lex-prec M <- W\n%%\ns: X M | A | W;\n"
+      },
+      "status": "ok",
+      "canonical_states": 7,
+      "inputs": [
+        {
+          "hex": "786d",
+          "events": [
+            [
+              "T",
+              "X",
+              "78",
+              ""
+            ],
+            [
+              "T",
+              "M",
+              "6d",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "read-before-resolved-reduction",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "A",
+            "pattern": "a",
+            "layout": false
+          },
+          {
+            "name": "B",
+            "pattern": "b",
+            "layout": false
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "A",
+              "n",
+              "A"
+            ],
+            "prec": "A"
+          },
+          {
+            "number": 2,
+            "lhs": "s",
+            "rhs": [
+              "B",
+              "n",
+              "B"
+            ],
+            "prec": "B"
+          },
+          {
+            "number": 3,
+            "lhs": "n",
+            "rhs": [
+              "A"
+            ],
+            "prec": "A"
+          },
+          {
+            "number": 4,
+            "lhs": "n",
+            "rhs": [
+              "A",
+              "A"
+            ],
+            "prec": "A"
+          }
+        ],
+        "precedence": [
+          [
+            "left",
+            [
+              "A"
+            ]
+          ]
+        ],
+        "symbol_sets": {},
+        "lex_prec": [],
+        "lex_tie": [],
+        "lex_no_tie": [],
+        "text": "//! requirements: LR-01 ERR-05\n%token-pattern A /a/\n%token-pattern B /b/\n%left A\n%%\ns: A n A | B n B;\nn: A | A A;\n"
+      },
+      "status": "ok",
+      "canonical_states": 13,
+      "inputs": [
+        {
+          "hex": "616161",
+          "events": [
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              3,
+              [
+                1
+              ]
+            ],
+            [
+              "R",
+              1,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "616162",
+          "events": [
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "T",
+              "B",
+              "62",
+              ""
+            ],
+            [
+              "E",
+              2,
+              [
+                "A"
+              ]
+            ]
+          ]
+        },
+        {
+          "hex": "61616161",
+          "events": [
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              3,
+              [
+                1
+              ]
+            ],
+            [
+              "R",
+              1,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "E",
+              3,
+              [
+                "$end"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "specific-no-tie",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "X",
+            "pattern": "x",
+            "layout": false
+          },
+          {
+            "name": "A",
+            "pattern": "a",
+            "layout": false
+          },
+          {
+            "name": "B",
+            "pattern": "a",
+            "layout": false
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "X",
+              "A"
+            ],
+            "prec": "A"
+          },
+          {
+            "number": 2,
+            "lhs": "s",
+            "rhs": [
+              "B"
+            ],
+            "prec": "B"
+          }
+        ],
+        "precedence": [],
+        "symbol_sets": {
+          "left": [
+            "A"
+          ],
+          "right": [
+            "B"
+          ]
+        },
+        "lex_prec": [
+          [
+            "A",
+            "<-",
+            "B"
+          ]
+        ],
+        "lex_tie": [
+          [
+            "left",
+            "right"
+          ]
+        ],
+        "lex_no_tie": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "text": "//! requirements: TIE-02 TIE-05\n%token-pattern X /x/\n%token-pattern A /a/\n%token-pattern B /a/\n%symbol-set left A\n%symbol-set right B\n%lex-no-tie A B\n%lex-tie left right\n%lex-prec A <- B\n%%\ns: X A | B;\n"
+      },
+      "status": "ok",
+      "canonical_states": 6,
+      "inputs": [
+        {
+          "hex": "7861",
+          "events": [
+            [
+              "T",
+              "X",
+              "78",
+              ""
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "tied-lookahead-split",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "P",
+            "pattern": "p",
+            "layout": false
+          },
+          {
+            "name": "Q",
+            "pattern": "q",
+            "layout": false
+          },
+          {
+            "name": "X",
+            "pattern": "x",
+            "layout": false
+          },
+          {
+            "name": "Y",
+            "pattern": "y",
+            "layout": false
+          },
+          {
+            "name": "A",
+            "pattern": "a",
+            "layout": false
+          },
+          {
+            "name": "B",
+            "pattern": "b",
+            "layout": false
+          },
+          {
+            "name": "C",
+            "pattern": "b",
+            "layout": false
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "P",
+              "n",
+              "A"
+            ],
+            "prec": "A"
+          },
+          {
+            "number": 2,
+            "lhs": "s",
+            "rhs": [
+              "Q",
+              "n",
+              "B"
+            ],
+            "prec": "B"
+          },
+          {
+            "number": 3,
+            "lhs": "n",
+            "rhs": [
+              "X"
+            ],
+            "prec": "X"
+          },
+          {
+            "number": 4,
+            "lhs": "n",
+            "rhs": [
+              "X",
+              "Y"
+            ],
+            "prec": "Y"
+          }
+        ],
+        "precedence": [],
+        "symbol_sets": {},
+        "lex_prec": [
+          [
+            "B",
+            "<-",
+            "C"
+          ]
+        ],
+        "lex_tie": [
+          [
+            "A",
+            "C"
+          ]
+        ],
+        "lex_no_tie": [],
+        "text": "//! requirements: LR-07\n//! golden: \"qxb\" => Q X B | ok\n%token-pattern P /p/\n%token-pattern Q /q/\n%token-pattern X /x/\n%token-pattern Y /y/\n%token-pattern A /a/\n%token-pattern B /b/\n%token-pattern C /b/\n%lex-tie A C\n%lex-prec B <- C\n%%\ns: P n A | Q n B;\nn: X | X Y;\n"
+      },
+      "status": "ok",
+      "canonical_states": 13,
+      "inputs": [
+        {
+          "hex": "717862",
+          "events": [
+            [
+              "T",
+              "Q",
+              "71",
+              ""
+            ],
+            [
+              "T",
+              "X",
+              "78",
+              ""
+            ],
+            [
+              "T",
+              "B",
+              "62",
+              ""
+            ],
+            [
+              "R",
+              3,
+              [
+                1
+              ]
+            ],
+            [
+              "R",
+              2,
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "707862",
+          "events": [
+            [
+              "T",
+              "P",
+              "70",
+              ""
+            ],
+            [
+              "T",
+              "X",
+              "78",
+              ""
+            ],
+            [
+              "T",
+              "C",
+              "62",
+              ""
+            ],
+            [
+              "E",
+              2,
+              [
+                "A",
+                "Y"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "unreachable-scanner-conflict",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "X",
+            "pattern": "x",
+            "layout": false
+          },
+          {
+            "name": "T",
+            "pattern": "t",
+            "layout": false
+          },
+          {
+            "name": "A",
+            "pattern": "a",
+            "layout": false
+          },
+          {
+            "name": "B",
+            "pattern": "a",
+            "layout": false
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "n",
+              "T"
+            ],
+            "prec": "T"
+          },
+          {
+            "number": 2,
+            "lhs": "s",
+            "rhs": [
+              "X",
+              "T",
+              "suffix"
+            ],
+            "prec": "T"
+          },
+          {
+            "number": 3,
+            "lhs": "n",
+            "rhs": [
+              "X"
+            ],
+            "prec": "T"
+          },
+          {
+            "number": 4,
+            "lhs": "suffix",
+            "rhs": [
+              "A"
+            ],
+            "prec": "A"
+          },
+          {
+            "number": 5,
+            "lhs": "suffix",
+            "rhs": [
+              "B"
+            ],
+            "prec": "B"
+          }
+        ],
+        "precedence": [
+          [
+            "left",
+            [
+              "T"
+            ]
+          ]
+        ],
+        "symbol_sets": {},
+        "lex_prec": [],
+        "lex_tie": [],
+        "lex_no_tie": [],
+        "text": "//! requirements: RES-04\n%token-pattern X /x/\n%token-pattern T /t/\n%token-pattern A /a/\n%token-pattern B /a/\n%left T\n%%\ns: n T | X T suffix;\nn: X %prec T;\nsuffix: A | B;\n"
+      },
+      "status": "ok",
+      "canonical_states": 10,
+      "inputs": [
+        {
+          "hex": "7874",
+          "events": [
+            [
+              "T",
+              "X",
+              "78",
+              ""
+            ],
+            [
+              "T",
+              "T",
+              "74",
+              ""
+            ],
+            [
+              "R",
+              3,
+              [
+                0
+              ]
+            ],
+            [
+              "R",
+              1,
+              [
+                1
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "787461",
+          "events": [
+            [
+              "T",
+              "X",
+              "78",
+              ""
+            ],
+            [
+              "T",
+              "T",
+              "74",
+              ""
+            ],
+            [
+              "R",
+              3,
+              [
+                0
+              ]
+            ],
+            [
+              "R",
+              1,
+              [
+                1
+              ]
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "E",
+              2,
+              [
+                "$end"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "unused-length-precedence",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "X",
+            "pattern": "x",
+            "layout": false
+          },
+          {
+            "name": "A",
+            "pattern": "a",
+            "layout": false
+          },
+          {
+            "name": "B",
+            "pattern": "aa",
+            "layout": false
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "X",
+              "A"
+            ],
+            "prec": "A"
+          },
+          {
+            "number": 2,
+            "lhs": "s",
+            "rhs": [
+              "B"
+            ],
+            "prec": "B"
+          }
+        ],
+        "precedence": [],
+        "symbol_sets": {},
+        "lex_prec": [
+          [
+            "A",
+            "-~",
+            "B"
+          ]
+        ],
+        "lex_tie": [],
+        "lex_no_tie": [],
+        "text": "//! requirements: RES-06\n%token-pattern X /x/\n%token-pattern A /a/\n%token-pattern B /aa/\n%lex-prec A -~ B\n%%\ns: X A | B;\n"
+      },
+      "status": "ok",
+      "canonical_states": 6,
+      "inputs": [
+        {
+          "hex": "6161",
+          "events": [
+            [
+              "T",
+              "B",
+              "6161",
+              ""
+            ],
+            [
+              "R",
+              2,
+              [
+                0
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "7861",
+          "events": [
+            [
+              "T",
+              "X",
+              "78",
+              ""
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

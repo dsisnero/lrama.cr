@@ -1,0 +1,3 @@
+tied-lookahead-split: scan: state 4 (after Q X) with input "b": expected B, got C
+tied-lookahead-split: run: "qxb": expected Q(q) X(x) B(b) r3 r2 $end() ok, got Q(q) X(x) C(b) error@2
+tied-lookahead-split: fail

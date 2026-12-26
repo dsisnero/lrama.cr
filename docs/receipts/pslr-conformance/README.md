@@ -40,3 +40,13 @@ The partial-path checker prints `pass` for unknown observations; those lines for
 canonical mode and unused precedence are **not** Green evidence. The full report
 correctly retains them as unknown. The byte-domain Red is seven failures.
 Remaining C5 acceptance is pending; this checkpoint does not certify conformance.
+
+The next run (68 fixed + 20 random + 10 random-pattern grammars, seed 0)
+reaches 60 passing requirements, one failure (LR-07), no unknowns, and no random
+differences. It also exposes layout-fallback error differences outside the named
+requirement summary. Both must be repaired. Reduced [layout](layout-red.txt) and
+[tied-context](tied-red.txt) Reds precede their repairs. The tied fixture needs
+`n: X | X Y`: removing the shift makes it a pure reduction which reads no token,
+and correctly removes the failure. Frozen full runtime events in
+`spec/fixtures/pslr_conformance/runtime.json` come from the exact pinned reference
+machine, not native output. They cover both success and error behavior.
