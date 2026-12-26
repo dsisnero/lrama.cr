@@ -150,7 +150,7 @@ module Lrama
 
         output = IO::Memory.new
         output.puts "    when #{rule_id}"
-        output.puts "      # #{rule.display_name}"
+        output.puts "      #{rule_comment(rule)}"
         if position = rule.position_in_original_rule_rhs
           output.puts "      stack_base = values.size - #{position}"
         end
@@ -169,7 +169,7 @@ module Lrama
       private def native_reduce_case(rule : Grammar::Rule, rule_id : Int32, native : Grammar::NativeAction)
         output = IO::Memory.new
         output.puts "    when #{rule_id}"
-        output.puts "      # #{rule.display_name}"
+        output.puts "      #{rule_comment(rule)}"
         if native.uses_span? || !native.location_bindings.empty?
           output.puts "      __span = reduce_location(rule, locations)"
         end
@@ -186,6 +186,14 @@ module Lrama
         output.puts "      end"
         output.puts "      result"
         output.to_s
+      end
+
+      private def rule_comment(rule : Grammar::Rule) : String
+        if line = rule.lineno
+          "# #{rule.display_name} (line #{line})"
+        else
+          "# #{rule.display_name}"
+        end
       end
 
       private def needs_lhs_location?(code : Lexer::Token::UserCode)
@@ -215,10 +223,42 @@ module Lrama
       private def replace_reference(code : String, rule : Grammar::Rule, ref : Grammar::Reference)
         start = ref.first_column
         finish = ref.last_column
+        if wrapper = explicit_cast_wrapper(code, start, finish)
+          open_index, cast_suffix, end_index = wrapper
+          replacement = reference_to_crystal(rule, ref, skip_inferred_cast: true)
+          head = open_index > 0 ? (code[0, open_index]? || "") : ""
+          tail = code[end_index..]? || ""
+          return "#{head}#{replacement}#{cast_suffix}#{tail}"
+        end
         replacement = reference_to_crystal(rule, ref)
         head = start > 0 ? (code[0, start]? || "") : ""
         tail = code[finish..]? || ""
         "#{head}#{replacement}#{tail}"
+      end
+
+      # Detects the lowering prelude form `($n).as(Type)` and returns the
+      # wrapper span so the generated action can emit `value.as(Type)` directly.
+      private def explicit_cast_wrapper(code : String, start : Int32, finish : Int32) : Tuple(Int32, String, Int32)?
+        return if start <= 0
+        return unless code[start - 1, 1] == "("
+        tail = code[finish..]? || ""
+        return unless tail.starts_with?(").as(") || tail.starts_with?(").as?(")
+        depth = 0
+        index = 1
+        while index < tail.size
+          char = tail[index]
+          if char == '('
+            depth += 1
+          elsif char == ')'
+            depth -= 1
+            if depth == 0
+              cast_suffix = tail[1..index]
+              return {start - 1, cast_suffix, finish + index + 1}
+            end
+          end
+          index += 1
+        end
+        nil
       end
 
       private def replace_error_token_reference(code : String, ref : Grammar::Reference)
@@ -231,7 +271,11 @@ module Lrama
       end
 
       # ameba:disable Metrics/CyclomaticComplexity
-      private def reference_to_crystal(rule : Grammar::Rule, ref : Grammar::Reference)
+      private def reference_to_crystal(
+        rule : Grammar::Rule,
+        ref : Grammar::Reference,
+        skip_inferred_cast : Bool = false,
+      )
         case
         when ref.type == :dollar && ref.name == "$"
           "result"
@@ -244,7 +288,7 @@ module Lrama
           value = "value_stack[stack_base + #{index - 1}]"
           if tag = ref.ex_tag
             "#{value}.as(#{tag.as(Lexer::Token::Tag).member})"
-          elsif cast = inferred_cast(rule, index)
+          elsif !skip_inferred_cast && (cast = inferred_cast(rule, index))
             "#{value}#{cast}"
           else
             value
@@ -361,6 +405,18 @@ module Lrama
 
       private def lexer_states
         @grammar.lexer_spec.try(&.states) || ["INITIAL"]
+      end
+
+      private def unsafe_repair_symbols : Array(Int32)
+        @grammar.terms.compact_map do |sym|
+          number = sym.number
+          next unless number
+          next if sym.eof_symbol? || sym.error_symbol? || sym.undef_symbol?
+          next if sym.error_token
+          member = crystal_value_tag(sym.tag)
+          next unless member
+          number unless primitive_value_type?(member)
+        end.sort!
       end
 
       private def error_token_cases

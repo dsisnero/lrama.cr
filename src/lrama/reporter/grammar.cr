@@ -12,12 +12,13 @@ module Lrama
         last_lhs = nil
 
         states.rules.each do |rule|
+          next if Crg::Synthetic.rule?(rule)
           lhs = rule.lhs || raise "Rule lhs missing"
           rhs =
             if rule.empty_rule?
               "ε"
             else
-              rule.rhs!.map(&.display_name).join(" ")
+              rule.rhs!.map { |symbol| Crg::Synthetic.display_name(symbol) }.join(" ")
             end
 
           if lhs == last_lhs

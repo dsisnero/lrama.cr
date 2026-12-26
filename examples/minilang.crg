@@ -1,0 +1,75 @@
+# MiniLang: a small Crystal-native .crg example.
+#
+# Usage:
+#   crystal run src/lrama/main.cr -- examples/minilang.crg -o examples/minilang_parser.cr
+#   crystal build examples/minilang_parser.cr -o temp/minilang_parser
+#   temp/minilang_parser < examples/minilang_input.txt
+
+grammar MiniLang
+  start program
+  locations
+  require "../src/lrama/runtime"
+
+  tokens do
+    skip /[ \t\r\n]+/
+    token NUM : Int32 = /[0-9]+/ do |text|
+      text.to_i32
+    end
+    token IDENT : String = /[a-zA-Z_][a-zA-Z0-9_]*/
+    keywords let, print
+    token PLUS : String = "+"
+    token MINUS : String = "-"
+    token STAR : String = "*"
+    token SLASH : String = "/"
+    token LPAREN : String = "("
+    token RPAREN : String = ")"
+    token EQUALS : String = "="
+    token SEMI : String = ";"
+  end
+
+  precedence do
+    left PLUS, MINUS
+    left STAR, SLASH
+  end
+
+  params do
+    parse bindings : Hash(String, Int32)
+  end
+
+  rule program : Int32
+    | stmts: separated_list(SEMI, stmt) => stmts.last? || 0
+  end
+
+  rule stmt : Int32
+    | let, name: IDENT, EQUALS, e: expr => <<<
+        bindings[name] = e
+        e
+      >>>
+    | print, e: expr => <<<
+        puts e
+        e
+      >>>
+  end
+
+  rule expr : Int32
+    | n: NUM => n
+    | name: IDENT => bindings[name]? || 0
+    | l: expr, PLUS, r: expr => l + r
+    | l: expr, MINUS, r: expr => l - r
+    | l: expr, STAR, r: expr => l * r
+    | l: expr, SLASH, r: expr => l // r
+    | LPAREN, e: expr, RPAREN => e
+  end
+
+  epilogue <<<
+    bindings = {} of String => Int32
+    parser = MinilangParser.new(bindings)
+    status = parser.parse(MinilangParserLexer.new(STDIN.gets_to_end))
+    if status == 0
+      puts "result=#{parser.result.inspect}"
+    else
+      STDERR.puts parser.diagnostics.map(&.message).join("\n")
+      exit 1
+    end
+  >>>
+end

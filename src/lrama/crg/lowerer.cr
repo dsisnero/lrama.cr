@@ -1202,7 +1202,14 @@ module Lrama
         depth = stop_at_brace ? 1 : 0
         while index < chars.size
           char = chars[index]
-          if char == '#'
+          if char == '<'
+            if heredoc_end = copy_heredoc_chars(chars, index, output)
+              index = heredoc_end
+              next
+            end
+            output << char
+            index += 1
+          elsif char == '#'
             while index < chars.size
               current = chars[index]
               output << current
@@ -1287,6 +1294,55 @@ module Lrama
           end
         end
         index
+      end
+
+      # ameba:disable Metrics/CyclomaticComplexity
+      private def copy_heredoc_chars(chars : Array(Char), index : Int32, output : String::Builder) : Int32?
+        return unless chars[index]? == '<' && chars[index + 1]? == '<'
+        cursor = index + 2
+        indented = false
+        if chars[cursor]? == '-' || chars[cursor]? == '~'
+          indented = true
+          cursor += 1
+        end
+        quote = chars[cursor]?
+        if quote != '\'' && quote != '"'
+          quote = nil
+        else
+          cursor += 1
+        end
+        start = cursor
+        while cursor < chars.size
+          char = chars[cursor]
+          break unless (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z') ||
+                       char.ascii_number? || char == '_'
+          cursor += 1
+        end
+        return if cursor == start
+        delimiter = chars[start...cursor].join
+        if quoted = quote
+          return unless chars[cursor]? == quoted
+          cursor += 1
+        elsif !indented && !(delimiter[0] >= 'A' && delimiter[0] <= 'Z')
+          return
+        end
+        while cursor < chars.size && chars[cursor] != '\n'
+          cursor += 1
+        end
+        cursor += 1 if cursor < chars.size
+        loop do
+          return if cursor >= chars.size
+          line_start = cursor
+          while cursor < chars.size && chars[cursor] != '\n'
+            cursor += 1
+          end
+          line = chars[line_start...cursor].join
+          cursor += 1 if cursor < chars.size && chars[cursor] == '\n'
+          if (indented ? line.strip : line) == delimiter
+            chars[index...cursor].each { |value| output << value }
+            return cursor
+          end
+        end
       end
 
       private def type_for(name : String, location : Lrama::Lexer::Location) : String

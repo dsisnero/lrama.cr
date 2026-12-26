@@ -41,6 +41,10 @@ module Lrama
       abstract def error_recovery? : Bool
       abstract def has_locations? : Bool
 
+      protected def repair_supported?(_sym : Int32) : Bool
+        true
+      end
+
       protected def state_profile_for(_state : Int32) : TokenProfile?
         nil
       end
@@ -614,6 +618,7 @@ module Lrama
 
           yyntokens.times do |token|
             next if token == error_symbol || terms.size >= max_repair
+            next unless repair_supported?(token)
             next unless table_action(state, token)
 
             new_stack = state_stack.dup

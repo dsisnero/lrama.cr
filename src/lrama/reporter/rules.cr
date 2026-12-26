@@ -15,7 +15,7 @@ module Lrama
           used_symbols.each { |sym| counts[sym] += 1 }
 
           counts
-            .reject { |sym, _| sym.midrule? }
+            .reject { |sym, _| sym.midrule? || Crg::Synthetic.symbol?(sym) }
             .to_a
             .sort_by { |sym, count| {-count, sym.name} }
             .each_with_index do |(sym, count), index|
@@ -25,7 +25,7 @@ module Lrama
         end
 
         unused_symbols = states.rules.compact_map(&.lhs).select do |sym|
-          !used_symbols.includes?(sym) && (sym.token_id || 0) != 0
+          !used_symbols.includes?(sym) && (sym.token_id || 0) != 0 && !Crg::Synthetic.symbol?(sym)
         end
 
         unless unused_symbols.empty?

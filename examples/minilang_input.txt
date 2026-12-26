@@ -1,0 +1,5 @@
+let width = 3;
+let height = 4 + 2;
+print width * height;
+let average = (width + height) / 2;
+print average

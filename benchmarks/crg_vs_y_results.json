@@ -1,0 +1,367 @@
+{
+  "platform": "Darwin arm64",
+  "compiler": "Crystal 1.22.3 (2026-11-13)",
+  "generation": [
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateless",
+      "metrics": {
+        "states": 7,
+        "table_entries": 4,
+        "profile_tokens": 4,
+        "source_bytes": 15126,
+        "generation_ms": 0.992291
+      }
+    },
+    {
+      "frontend": "y",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateless",
+      "metrics": {
+        "states": 7,
+        "table_entries": 4,
+        "profile_tokens": 4,
+        "source_bytes": 14006,
+        "generation_ms": 0.407042
+      }
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "ielr",
+      "backend": "default",
+      "mode": "stateless",
+      "metrics": {
+        "states": 7,
+        "table_entries": 4,
+        "profile_tokens": 4,
+        "source_bytes": 15126,
+        "generation_ms": 0.443708
+      }
+    },
+    {
+      "frontend": "y",
+      "lr_type": "ielr",
+      "backend": "default",
+      "mode": "stateless",
+      "metrics": {
+        "states": 7,
+        "table_entries": 4,
+        "profile_tokens": 4,
+        "source_bytes": 14006,
+        "generation_ms": 0.278584
+      }
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateful",
+      "metrics": {
+        "states": 11,
+        "table_entries": 8,
+        "profile_tokens": 6,
+        "source_bytes": 21150,
+        "generation_ms": 0.467709
+      }
+    }
+  ],
+  "runtime": [
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 0,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 26.442542,
+      "allocated_bytes": 57017344
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 1,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 24.353417,
+      "allocated_bytes": 57021680
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 2,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 25.165916,
+      "allocated_bytes": 57024400
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "ielr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 0,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 23.4605,
+      "allocated_bytes": 57024592
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "ielr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 1,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 23.338917,
+      "allocated_bytes": 57021520
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "ielr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 2,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 22.363542,
+      "allocated_bytes": 57027344
+    },
+    {
+      "frontend": "y",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 0,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 21.667792,
+      "allocated_bytes": 55536352
+    },
+    {
+      "frontend": "y",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 1,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 22.080417,
+      "allocated_bytes": 55536352
+    },
+    {
+      "frontend": "y",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 2,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 21.713584,
+      "allocated_bytes": 55537968
+    },
+    {
+      "frontend": "y",
+      "lr_type": "ielr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 0,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 21.45375,
+      "allocated_bytes": 55536448
+    },
+    {
+      "frontend": "y",
+      "lr_type": "ielr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 1,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 22.876875,
+      "allocated_bytes": 55534320
+    },
+    {
+      "frontend": "y",
+      "lr_type": "ielr",
+      "backend": "default",
+      "mode": "stateless",
+      "run": 2,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 22.051375,
+      "allocated_bytes": 55536400
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 0,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 59.549959,
+      "allocated_bytes": 103874944
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 1,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 59.614083,
+      "allocated_bytes": 103873104
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 2,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 60.632084,
+      "allocated_bytes": 103871904
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "ielr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 0,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 61.601625,
+      "allocated_bytes": 103879760
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "ielr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 1,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 65.894542,
+      "allocated_bytes": 103872128
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "ielr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 2,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 68.949,
+      "allocated_bytes": 103872912
+    },
+    {
+      "frontend": "y",
+      "lr_type": "lalr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 0,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 80.925042,
+      "allocated_bytes": 102384672
+    },
+    {
+      "frontend": "y",
+      "lr_type": "lalr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 1,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 76.048667,
+      "allocated_bytes": 102386656
+    },
+    {
+      "frontend": "y",
+      "lr_type": "lalr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 2,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 86.8615,
+      "allocated_bytes": 102378160
+    },
+    {
+      "frontend": "y",
+      "lr_type": "ielr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 0,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 77.885667,
+      "allocated_bytes": 102374832
+    },
+    {
+      "frontend": "y",
+      "lr_type": "ielr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 1,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 67.863417,
+      "allocated_bytes": 102386896
+    },
+    {
+      "frontend": "y",
+      "lr_type": "ielr",
+      "backend": "logos",
+      "mode": "stateless",
+      "run": 2,
+      "iterations": 3000,
+      "terms": 16,
+      "milliseconds": 67.906666,
+      "allocated_bytes": 102384096
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateful",
+      "run": 0,
+      "iterations": 3000,
+      "milliseconds": 11.342084,
+      "allocated_bytes": 17288400
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateful",
+      "run": 1,
+      "iterations": 3000,
+      "milliseconds": 13.828667,
+      "allocated_bytes": 17274320
+    },
+    {
+      "frontend": "crg",
+      "lr_type": "lalr",
+      "backend": "default",
+      "mode": "stateful",
+      "run": 2,
+      "iterations": 3000,
+      "milliseconds": 11.60325,
+      "allocated_bytes": 17281760
+    }
+  ]
+}

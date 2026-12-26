@@ -55,6 +55,8 @@ module Lrama
               references << reference
             elsif skip_reference_comment(scanner)
               # Comments cannot contribute references or interpolation braces.
+            elsif skip_reference_heredoc(scanner)
+              # Heredoc body text is literal and cannot contribute references.
             elsif scanner.skip('"')
               scan_quoted_references(scanner, '"', references)
             elsif scanner.skip('\'')
@@ -83,6 +85,22 @@ module Lrama
             return true
           end
           false
+        end
+
+        private def skip_reference_heredoc(scanner : StringScanner) : Bool
+          return false unless scanner.check(/<<[-~]/) || scanner.check(/<<['"]/) || scanner.check(/<<[A-Z]/)
+          return false unless scanner.scan(/<<([-~])?(['"]?)([A-Za-z_][A-Za-z0-9_]*)/)
+          indented = !scanner[1]?.to_s.empty?
+          quote = scanner[2]?.to_s
+          delimiter = scanner[3]?.to_s
+          scanner.skip(quote) unless quote.empty?
+          scanner.skip_until(/\n/) || scanner.terminate
+          loop do
+            return true if scanner.eos?
+            line = scanner.scan(/[^\n]*\n?/) || ""
+            content = line.chomp
+            return true if (indented ? content.strip : content) == delimiter
+          end
         end
 
         private def scan_quoted_references(scanner : StringScanner, quote : ::Char, references : Array(Grammar::Reference))

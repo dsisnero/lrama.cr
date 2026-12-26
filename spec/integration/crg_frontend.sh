@@ -646,4 +646,90 @@ crystal build "$scratch/precedence_parser.cr" -o "$scratch/precedence_parser_def
 crystal build "$scratch/precedence_driver.cr" -o "$scratch/precedence_driver_default"
 "$scratch/precedence_driver_default" > "$scratch/precedence.out"
 diff -u "$scratch/precedence.expected" "$scratch/precedence.out"
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC)."
+cat > "$scratch/heredoc.crg" <<'CRG'
+grammar HeredocCrg
+  start start
+  lr :ielr
+  require "../../src/lrama/runtime"
+  tokens do
+    token WORD : String = /[a-z]+/ do |text|
+      marker = <<-NOTE
+      end
+      NOTE
+      marker.strip == "end" ? text.upcase : text
+    end
+  end
+  rule start : String
+    | w: WORD => <<<
+        text = <<-TEXT
+        >>>
+        @w $1
+        TEXT
+        "#{w}:#{text.strip}"
+      >>>
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/heredoc.crg" -o "$scratch/heredoc_parser.cr"
+cat > "$scratch/heredoc_driver.cr" <<'CR'
+require "./heredoc_parser"
+parser = HeredocParser.new
+status = parser.parse(HeredocParserLexer.new("hello"))
+puts "heredoc=#{status}:#{parser.result.inspect}"
+CR
+cat > "$scratch/heredoc.expected" <<'EXPECTED'
+heredoc=0:"HELLO:>>>\n@w $1"
+EXPECTED
+for backend in default logos; do
+  flags=()
+  if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/heredoc_parser.cr" -o "$scratch/heredoc_$backend"
+  crystal build "$scratch/heredoc_driver.cr" -o "$scratch/heredoc_driver_$backend"
+  "$scratch/heredoc_driver_$backend" > "$scratch/heredoc_$backend.out"
+  diff -u "$scratch/heredoc.expected" "$scratch/heredoc_$backend.out"
+done
+
+cat > "$scratch/repair.crg" <<'CRG'
+grammar RepairCrg
+  start start
+  lr :pslr
+  require "../../src/lrama/runtime"
+  prologue <<<
+    class RepairBox
+      getter text : String
+      def initialize(@text : String)
+      end
+    end
+  >>>
+  tokens do
+    token OBJ : RepairBox = /o/ do |text|
+      RepairBox.new(text)
+    end
+    token NUM : Int32 = /[0-9]+/
+  end
+  rule start : RepairBox
+    | o: OBJ => o
+    | n: NUM => RepairBox.new(n.to_s)
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/repair.crg" -o "$scratch/repair_parser.cr"
+cat > "$scratch/repair_driver.cr" <<'CR'
+require "./repair_parser"
+class RepairProbe < RepairParser
+  def supported?(sym : Int32)
+    repair_supported?(sym)
+  end
+end
+probe = RepairProbe.new
+puts "repair=#{probe.supported?(RepairParser::YYSYMBOL_OBJ)}:#{probe.supported?(RepairParser::YYSYMBOL_NUM)}"
+CR
+cat > "$scratch/repair.expected" <<'EXPECTED'
+repair=false:true
+EXPECTED
+crystal build "$scratch/repair_parser.cr" -o "$scratch/repair_parser_default"
+crystal build "$scratch/repair_driver.cr" -o "$scratch/repair_driver_default"
+"$scratch/repair_driver_default" > "$scratch/repair.out"
+diff -u "$scratch/repair.expected" "$scratch/repair.out"
+
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, safe repair flags)."

@@ -124,9 +124,22 @@ class <%= @class_name %> < <%= runtime_parser_type %>
     ERROR_RECOVERY
   end
 
-   def has_locations? : Bool
-     HAS_LOCATIONS
+  def has_locations? : Bool
+    HAS_LOCATIONS
+  end
+<% unsafe_repairs = unsafe_repair_symbols %>
+<% unless unsafe_repairs.empty? %>
+
+  protected def repair_supported?(sym : Int32) : Bool
+    case sym
+    <% unsafe_repairs.each do |number| %>
+    when <%= number %> then false
+    <% end %>
+    else
+      true
     end
+  end
+<% end %>
 <% if result_type = start_result_type %>
 
   def result : <%= result_type.ends_with?('?') ? result_type : "#{result_type}?" %>

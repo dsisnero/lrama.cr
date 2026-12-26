@@ -137,6 +137,8 @@ module Lrama
             consume_quoted('"')
           elsif char == '\''
             consume_quoted('\'')
+          elsif char == '<' && heredoc_delimiter_at(@index)
+            consume_heredoc
           elsif ascii_letter?(char) || char == '_'
             word_start = @index
             word = consume_word
@@ -271,10 +273,68 @@ module Lrama
               return FencedCode.new(normalize_code(code), loc)
             end
           end
+          if current_char == '<' && heredoc_delimiter_at(@index)
+            consume_heredoc
+            at_line_start = true
+            next
+          end
           char = consume_char
           at_line_start = char == '\n'
         end
         error("unterminated <<< fenced block")
+      end
+
+      # ameba:disable Metrics/CyclomaticComplexity
+      private def heredoc_delimiter_at(at : Int32) : Tuple(String, Bool, Int32)?
+        return unless @chars[at]? == '<' && @chars[at + 1]? == '<'
+        index = at + 2
+        indented = false
+        modifier = @chars[index]?
+        if modifier == '-' || modifier == '~'
+          indented = true
+          index += 1
+        end
+        quote = @chars[index]?
+        if quote != '\'' && quote != '"'
+          quote = nil
+        else
+          index += 1
+        end
+        start = index
+        while index < @chars.size
+          char = @chars[index].as(Char)
+          break unless ascii_letter?(char) || char.ascii_number? || char == '_'
+          index += 1
+        end
+        return if index == start
+        delimiter = @chars[start...index].join
+        if quoted = quote
+          return unless @chars[index]? == quoted
+          index += 1
+        elsif !indented && !(delimiter[0] >= 'A' && delimiter[0] <= 'Z')
+          return
+        end
+        {delimiter, indented, index}
+      end
+
+      private def consume_heredoc : Bool
+        info = heredoc_delimiter_at(@index)
+        return false unless info
+        delimiter, indented, _ = info
+        while !eof? && current_char != '\n'
+          consume_char
+        end
+        consume_char if !eof?
+        loop do
+          error("unterminated heredoc #{delimiter}") if eof?
+          line_start = @index
+          while !eof? && current_char != '\n'
+            consume_char
+          end
+          line = @chars[line_start...@index].join
+          consume_char if !eof? && current_char == '\n'
+          return true if (indented ? line.strip : line) == delimiter
+        end
       end
 
       private def strip_closing_indent(code : String) : String

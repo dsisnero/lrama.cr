@@ -52,8 +52,9 @@ module Lrama
         list = @itemsets ? state.items : state.kernels
 
         list.sort_by { |item| {item.rule_id, item.position} }.each do |item|
+          next if Crg::Synthetic.rule?(item.rule)
           lhs = item.rule.lhs || raise "Rule lhs missing"
-          rhs = item.rule.rhs!.map(&.display_name).insert(item.position, "•").join(" ")
+          rhs = item.rule.rhs!.map { |symbol| Crg::Synthetic.display_name(symbol) }.insert(item.position, "•").join(" ")
           rhs = "ε •" if item.empty_rule?
           label =
             if lhs == last_lhs
@@ -67,7 +68,7 @@ module Lrama
             reduce = state.find_reduce_by_item!(item)
             look_ahead = reduce.selected_look_ahead
             unless look_ahead.empty?
-              la = "  [#{look_ahead.map(&.display_name).join(", ")}]"
+              la = "  [#{look_ahead.map { |symbol| display_name(symbol) }.join(", ")}]"
             end
           end
 
@@ -82,19 +83,19 @@ module Lrama
         return if state.conflicts.empty?
 
         state.conflicts.each do |conflict|
-          syms = conflict.symbols.map(&.display_name)
+          syms = conflict.symbols.map { |symbol| display_name(symbol) }
           io << "    Conflict on #{syms.join(", ")}. "
 
           case conflict
           when State::ShiftReduceConflict
             shift_lhs = conflict.reduce.item.rule.lhs || raise "Rule lhs missing"
-            io << "shift/reduce(#{shift_lhs.display_name})\n"
+            io << "shift/reduce(#{display_name(shift_lhs)})\n"
             sources = conflict.reduce.look_ahead_sources
             if sources
               conflict.symbols.each do |token|
                 sources[token]?.try do |gotos|
                   gotos.each do |goto|
-                    io << "      #{token.display_name} comes from state #{goto.from_state.id} goto by #{goto.next_sym.display_name}\n"
+                    io << "      #{display_name(token)} comes from state #{goto.from_state.id} goto by #{display_name(goto.next_sym)}\n"
                   end
                 end
               end
@@ -102,21 +103,21 @@ module Lrama
           when State::ReduceReduceConflict
             reduce1_lhs = conflict.reduce1.item.rule.lhs || raise "Rule lhs missing"
             reduce2_lhs = conflict.reduce2.item.rule.lhs || raise "Rule lhs missing"
-            io << "reduce(#{reduce1_lhs.display_name})/reduce(#{reduce2_lhs.display_name})\n"
+            io << "reduce(#{display_name(reduce1_lhs)})/reduce(#{display_name(reduce2_lhs)})\n"
             sources1 = conflict.reduce1.look_ahead_sources
             sources2 = conflict.reduce2.look_ahead_sources
             conflict.symbols.each do |token|
               if sources1
                 sources1[token]?.try do |gotos|
                   gotos.each do |goto|
-                    io << "      #{token.display_name} comes from state #{goto.from_state.id} goto by #{goto.next_sym.display_name}\n"
+                    io << "      #{display_name(token)} comes from state #{goto.from_state.id} goto by #{display_name(goto.next_sym)}\n"
                   end
                 end
               end
               if sources2
                 sources2[token]?.try do |gotos|
                   gotos.each do |goto|
-                    io << "      #{token.display_name} comes from state #{goto.from_state.id} goto by #{goto.next_sym.display_name}\n"
+                    io << "      #{display_name(token)} comes from state #{goto.from_state.id} goto by #{display_name(goto.next_sym)}\n"
                   end
                 end
               end
@@ -135,16 +136,16 @@ module Lrama
         shifts = state.term_transitions.reject(&.not_selected)
         return if shifts.empty?
 
-        max_len = shifts.max_of(&.next_sym.display_name.size)
+        max_len = shifts.max_of { |shift| Crg::Synthetic.display_name(shift.next_sym).size }
         shifts.each do |shift|
-          io << "    #{shift.next_sym.display_name.ljust(max_len)}  shift, and go to state #{shift.to_state.id}\n"
+          io << "    #{Crg::Synthetic.display_name(shift.next_sym).ljust(max_len)}  shift, and go to state #{shift.to_state.id}\n"
         end
 
         io << "\n"
       end
 
       private def report_nonassoc_errors(io, state)
-        errors = state.resolved_conflicts.select { |resolved| resolved.which == :error }.map(&.symbol.display_name)
+        errors = state.resolved_conflicts.select { |resolved| resolved.which == :error }.map { |resolved| display_name(resolved.symbol) }
         return if errors.empty?
 
         max_len = errors.max_of(&.size)
@@ -155,6 +156,7 @@ module Lrama
         io << "\n"
       end
 
+      # ameba:disable Metrics/CyclomaticComplexity
       private def report_reduces(io, state)
         reduce_pairs = [] of Tuple(Lrama::Grammar::Symbol, State::Action::Reduce)
         state.non_default_reduces.each do |reduce|
@@ -165,25 +167,26 @@ module Lrama
 
         return if reduce_pairs.empty? && !state.default_reduction_rule
 
-        pair_max = reduce_pairs.max_of? { |term, _| term.display_name.size } || 0
+        pair_max = reduce_pairs.max_of? { |term, _| display_name(term).size } || 0
         default_len = state.default_reduction_rule ? "$default".size : 0
         max_len = {pair_max, default_len}.max
 
         reduce_pairs.sort_by { |term, _| term.number || 0 }.each do |term, reduce|
           rule = reduce.item.rule
+          next if Crg::Synthetic.rule?(rule)
           lhs = rule.lhs || raise "Rule lhs missing"
           rule_id = rule.id || 0
-          io << "    #{term.display_name.ljust(max_len)}  reduce using rule #{rule_id} (#{lhs.display_name})\n"
+          io << "    #{display_name(term).ljust(max_len)}  reduce using rule #{rule_id} (#{display_name(lhs)})\n"
         end
 
         if rule = state.default_reduction_rule
           label = "$default".ljust(max_len)
           if rule.initial_rule?
             io << "    #{label}  accept\n"
-          else
+          elsif !Crg::Synthetic.rule?(rule)
             lhs = rule.lhs || raise "Rule lhs missing"
             rule_id = rule.id || 0
-            io << "    #{label}  reduce using rule #{rule_id} (#{lhs.display_name})\n"
+            io << "    #{label}  reduce using rule #{rule_id} (#{display_name(lhs)})\n"
           end
         end
 
@@ -193,7 +196,9 @@ module Lrama
       private def report_nterm_transitions(io, state)
         return if state.nterm_transitions.empty?
 
-        goto_transitions = state.nterm_transitions.sort_by { |goto| goto.next_sym.number || 0 }
+        goto_transitions = state.nterm_transitions.reject { |goto| Crg::Synthetic.symbol?(goto.next_sym) }
+        goto_transitions.sort_by! { |goto| goto.next_sym.number || 0 }
+        return if goto_transitions.empty?
         max_len = goto_transitions.max_of(&.next_sym.name.size)
         goto_transitions.each do |goto|
           io << "    #{goto.next_sym.name.ljust(max_len)}  go to state #{goto.to_state.id}\n"
@@ -297,11 +302,12 @@ module Lrama
       private def report_lookback_relation(io, state, states)
         io << "  [Lookback Relation]\n"
         states.rules.each do |rule|
+          next if Crg::Synthetic.rule?(rule)
           rule_id = rule.id || 0
           gotos = states.lookback_relation.dig?(state.id, rule_id)
           next unless gotos
           gotos.each do |goto|
-            io << "    (Rule: #{rule.display_name}) -> (State #{goto.from_state.id}, #{goto.next_sym.name})\n"
+            io << "    (Rule: #{Crg::Synthetic.rule_name(rule)}) -> (State #{goto.from_state.id}, #{Crg::Synthetic.display_name(goto.next_sym)})\n"
           end
         end
         io << "\n"
@@ -320,10 +326,15 @@ module Lrama
         io << "\n"
       end
 
+      private def display_name(symbol : Lrama::Grammar::Symbol) : String
+        Crg::Synthetic.display_name(symbol)
+      end
+
       private def report_look_ahead_sets(io, state, states)
         io << "  [Look-Ahead Sets]\n"
         look_ahead_rules = [] of Tuple(Lrama::Grammar::Rule, Array(Lrama::Grammar::Symbol))
         states.rules.each do |rule|
+          next if Crg::Synthetic.rule?(rule)
           rule_id = rule.id || 0
           syms = states.la.dig?(state.id, rule_id)
           next unless syms

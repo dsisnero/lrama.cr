@@ -72,14 +72,18 @@ module Lrama
 
     def linked_sections : Array(Section)
       actions = @grammar.rules.select(&.original_rule).compact_map(&.lhs)
-      groups = @grammar.rules.reject(&.original_rule).group_by do |rule|
+      groups = @grammar.rules.reject do |rule|
+        rule.original_rule || Crg::Synthetic.rule?(rule)
+      end.group_by do |rule|
         (rule.lhs || raise "Diagram rule has no resolved LHS").name
       end
       ids = section_ids(groups.keys)
       alternatives = groups.transform_values do |rules|
         rules.map do |rule|
           diagram_rule = rule.dup
-          diagram_rule.rhs = rule.rhs!.reject { |symbol| actions.includes?(symbol) }
+          diagram_rule.rhs = rule.rhs!.reject do |symbol|
+            actions.includes?(symbol) || Crg::Synthetic.symbol?(symbol)
+          end
           diagram_rule.to_diagrams
         end
       end

@@ -1,0 +1,141 @@
+require "./spec_helper"
+
+private def lower_polish_crg(text : String, locations : Bool = false) : Lrama::Grammar
+  file = Lrama::Lexer::GrammarFile.new("polish.crg", text)
+  ast = Lrama::Crg::Parser.new(file).parse
+  grammar = Lrama::Crg::Lowerer.new(ast, file, {} of String? => String?, locations).lower
+  grammar.prepare
+  grammar.validate!
+  grammar
+end
+
+private def render_polish_parser(text : String, class_name : String = "PolishParser", locations : Bool = false)
+  grammar = lower_polish_crg(text, locations)
+  states = Lrama::States.new(grammar)
+  states.compute
+  states.compute_pslr if grammar.pslr_defined?
+  table = Lrama::TableBuilder.new(states, grammar)
+  source = String.build do |io|
+    Lrama::Generator::Crystal.new(grammar, table.to_tables, class_name).render(io)
+  end
+  {grammar, states, source}
+end
+
+describe "Crystal generator polish" do
+  it "avoids redundant binding casts and preserves .crg rule line comments" do
+    text = <<-CRG
+      grammar PolishCasts
+        start start
+        lr :pslr
+        tokens do
+          token N : Int32 = /[0-9]+/
+        end
+        rule start : Int32
+          | n: N => n + 1
+        end
+      end
+      CRG
+    grammar, _states, source = render_polish_parser(text)
+    rule = grammar.rules.find!(&.display_name.starts_with?("start ->"))
+    line = rule.lineno || raise "Missing rule line"
+    source.should contain("# #{rule.display_name} (line #{line})")
+    source.should contain("n = value_stack[stack_base + 0].as(Int32)")
+    source.should_not contain(".as(Int32)).as(Int32)")
+  end
+
+  it "scans heredocs in fenced actions, converter do-blocks and action references" do
+    text = <<-CRG
+      grammar PolishHeredoc
+        start start
+        lr :pslr
+        tokens do
+          token WORD : String = /[a-z]+/ do |text|
+            marker = <<-NOTE
+            end
+            NOTE
+            marker.strip.empty? ? text : text.upcase
+          end
+        end
+        rule start : String
+          | w: WORD => <<<
+              text = <<-TEXT
+              >>>
+              @w $1
+              TEXT
+              text.strip
+            >>>
+        end
+      end
+      CRG
+    grammar, _states, source = render_polish_parser(text)
+    converter = grammar.lexer_spec.try(&.rules.first.try(&.converter_code)).to_s
+    converter.should contain("<<-NOTE")
+    converter.should contain("text.upcase")
+    source.should contain("@w $1")
+    source.should contain("text.strip")
+    source.should_not contain("location_stack[stack_base")
+  end
+
+  it "hides synthetic CRG helpers from reports and diagrams" do
+    text = <<-CRG
+      grammar PolishSynthetic
+        start start
+        lr :pslr
+        tokens do
+          token WORD : String = /[a-z]+/
+        end
+        rule pair(item) : String
+          | a: item, ",", b: item => a + b
+        end
+        rule start : String
+          | items: separated_list(",", WORD), p: pair(WORD) => items.join("|") + p
+        end
+      end
+      CRG
+    grammar = lower_polish_crg(text)
+    states = Lrama::States.new(grammar)
+    states.compute
+    states.compute_pslr
+
+    grammar_output = IO::Memory.new
+    Lrama::Reporter::Grammar.new(grammar: true).report(grammar_output, states)
+    grammar_output.to_s.should_not contain("crg_")
+
+    rules_output = IO::Memory.new
+    Lrama::Reporter::Rules.new(rules: true).report(rules_output, states)
+    rules_output.to_s.should_not contain("crg_")
+
+    states_output = IO::Memory.new
+    Lrama::Reporter::States.new(itemsets: true).report(states_output, states)
+    states_output.to_s.should_not contain("crg_")
+
+    diagram = Lrama::Diagram.new(io: IO::Memory.new, grammar: grammar)
+    sections = diagram.linked_sections
+    sections.map { |section| section[:name] }.any?(&.starts_with?("crg_")).should be_false
+    diagram.render.to_s.should_not contain("crg_")
+  end
+
+  it "marks nonprimitive typed tokens without repair values as unsupported for repair insertion" do
+    text = <<-CRG
+      grammar PolishRepair
+        start start
+        lr :pslr
+        tokens do
+          token OBJ : Box = /o/ do |text|
+            Box.new(text)
+          end
+          token NUM : Int32 = /[0-9]+/
+        end
+        rule start : Box
+          | o: OBJ => o
+          | n: NUM => Box.new(n.to_s)
+        end
+      end
+      CRG
+    grammar, _states, source = render_polish_parser(text)
+    obj = grammar.find_symbol_by_s_value!("OBJ").number || raise "Missing OBJ"
+    source.should contain("protected def repair_supported?(sym : Int32) : Bool")
+    source.should contain("when #{obj} then false")
+    source.should_not contain("when #{obj} then\n        value =")
+  end
+end
