@@ -230,7 +230,8 @@ Design consequences:
   merge-stability, propagated through all-state lookahead paths; exhaustive
   scanner-FSA prefix groups remain pending; PSLR profile
   fallback to full-universe lexically-resolved scanning and one-byte `YYUNDEF`
-  (§3.5.1), runtime `lex_prec`/tie candidate diagnostics, and parser-side LAC
+  (§3.5.1), runtime `lex_prec`/tie candidate diagnostics, scanner-accept
+  row/fallback tables and report metrics (§3.2.6–3.2.8), and parser-side LAC
   (§3.5.2, enabled for `lr :pslr` and opt-in via `%define parse.lac full`) are
   implemented.
 
@@ -443,9 +444,9 @@ end
 - `locations`: enables location tracking and `@span`/`@name` refs.
 - `lr :lalr | :ielr | :pslr`: analysis algorithm. `:pslr` adds
   lexical-inadequacy acceptance annotations over IELR splitting for
-  lookahead-dependent conflicts, expanded scanner profiles, reports, and
-  default-on parser LAC (§3.5.2); scanner-FSA rows/metrics and upstream
-  fixtures remain later work.
+  lookahead-dependent conflicts, expanded scanner profiles, reports,
+  scanner-accept rows/metrics (§3.2.6–3.2.8), and default-on parser LAC
+  (§3.5.2); upstream PSLR fixtures/layout auto-detection remain later work.
 - `expect N`: equivalent to `%expect N`.
 
 ### 4.2 Tokens block
@@ -566,8 +567,14 @@ end
   token. PSLR (`lr :pslr`) profile/fallback scanning applies generated
   rule-pair `lex_prec` identity/length precedence matrices (shortest,
   right-token, identity winners) before consuming one byte and returning
-  `YYUNDEF` when no token matches (paper §3.5.1); full scanner-FSA/profile
-  resolver metrics remain pending. Parser-side LAC (§3.5.2) is enabled for
+  `YYUNDEF` when no token matches (paper §3.5.1). `Lrama::ScannerAccepts`
+  computes per-parser-state rows over each lexer-state FSA using complete
+  conflict-profile resolution, tie-expanded profiles, layout/skip rows,
+  unresolved conflict records, and deterministic fallback rows (declaration
+  order for unresolved complete conflicts). Generated PSLR lexers emit
+  `SCANNER_ACCEPTS`/`FALLBACK_SCANNER_ACCEPTS`, parser state ids travel in
+  `Runtime::TokenProfile`, and row selections take precedence where pairwise
+  precedence matrices are insufficient. Parser-side LAC (§3.5.2) is enabled for
   `lr :pslr` by default and opt-in via `%define parse.lac full` for LALR/IELR.
   Custom lexers and Logos therefore keep their plain lexing behavior.
 - `--report=pslr` is an explicit opt-in report (excluded from `--report=all` to
@@ -576,7 +583,9 @@ end
   ids from `States#pslr_lexical_inadequacies`. `States#validate!` logs
   `unresolved PSLR lexical conflict: ...` for inherent conflicts that state
   splitting cannot separate and raises `States::ConflictError`; split-resolved
-  conflicts validate cleanly.
+  conflicts validate cleanly. The report also appends `PSLR Scanner Metrics`
+  with profile, FSA/accepting-column, cell-kind, complete-conflict and
+  split-core/state counts from `States#scanner_accepts`.
 
 ### 4.3 Precedence block
 
@@ -1051,9 +1060,10 @@ substitution. `.crg` should avoid that path:
   `--report=pslr`/validation diagnostics with profile tokens, all-state late
   lookahead propagation, Definition 3.4.1 conflict-pair path compatibility, and
   PSLR profile-aware full-universe fallback with one-byte `YYUNDEF`, runtime
-  `lex_prec` precedence selection, `--report=pslr` lexical tie candidates, and
-  default-on PSLR LAC with canonical expected tokens; scanner-accept metrics
-  and fixtures are next).
+  `lex_prec` precedence selection, `--report=pslr` lexical tie candidates,
+  scanner-accept rows/fallback tables and report metrics, and default-on PSLR
+  LAC with canonical expected tokens; upstream PSLR fixtures/layout
+  auto-detection and benchmarks are next).
 - Port/align with upstream PSLR annotations and splitting after vendor pin.
 
 **Acceptance**
