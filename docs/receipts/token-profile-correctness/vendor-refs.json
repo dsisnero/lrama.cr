@@ -1,0 +1,8 @@
+{
+  "ydah/lrama:feature/pslr_parser": "0ccaa227355d1e9a27e8c740172cae1e910dc47e",
+  "ydah/lrama:pslr_parser": "5155ce7aecf3b7e16d91e79e7e4f81cb8382439c",
+  "ydah/lrama:rubykaigi-pslr_parser": "6df3dc919b04d801050d25a85f147cb3a2676097",
+  "ruby/lrama:perf/pslr-compact-compatibility": "bbca3e5c52ade84be19df232c1b5ae2a67dd48ec",
+  "ruby/lrama:pslr-generation-speed": "53f6f51d4b512dca1a8cea42d6d0f7c062180bc7",
+  "ruby/lrama:pslr-without-lac": "140618892686af4dcf6902d4f6637f5e71806884"
+}

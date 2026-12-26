@@ -1,0 +1,52 @@
+{
+  "gates": [
+    {
+      "command": "make inventory-preflight lint test inventory (initial shared store)",
+      "exit_status": 2,
+      "log": "temp/c1-token-profiles/baseline.log",
+      "sha256": "307c695fb6f647e5efaa58db039a88b48146b5b7884f50e51416b59a01509972"
+    },
+    {
+      "command": "bash spec/integration/token_profile_correctness.sh --red",
+      "exit_status": 1,
+      "log": "temp/c1-token-profiles/red.log",
+      "sha256": "01922490eb030c82a6be5ea0abed165392fb3887cb306a7bcc79b48149fbc997"
+    },
+    {
+      "command": "make spec-token-profile-correctness",
+      "exit_status": 0,
+      "log": "temp/c1-token-profiles/green.log",
+      "sha256": "452fb1bf9322b2a2fcc0373ae10b52ca6db070deee6de1a726dc15273118ca1b"
+    },
+    {
+      "command": "make lint test spec-crg spec-logos",
+      "exit_status": 0,
+      "log": "temp/c1-token-profiles/gates.log",
+      "sha256": "a012b431dd8552076679e93eda853a0cfbfa1287af716cf016f39d415a94eb3a"
+    },
+    {
+      "command": "generated lexer/type, parameterized and CLI lifecycle checks (sequential)",
+      "exit_status": 0,
+      "log": "temp/c1-token-profiles/related-gates.log",
+      "sha256": "1ce0481103afbb64d72a60358ad6bc0d01debcd5f81a5dff5daa6100ffb3cc03"
+    },
+    {
+      "command": "make inventory-preflight inventory (isolated updated branch store)",
+      "exit_status": 0,
+      "log": "temp/c1-token-profiles/inventory-final.log",
+      "sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ],
+  "baseline_inventory_failure": "Shared store references preserved/stashed main files; isolated branch bootstrap/audit/export equality passes without weakening checks.",
+  "counts": {
+    "native_specs": 1731,
+    "logos_specs": 1731,
+    "lint_files": 252,
+    "native_programs": 16,
+    "native_observations": 256,
+    "source_C_programs": 2,
+    "source_C_controls": 16,
+    "inventory_rows": 1982
+  },
+  "known_warnings": 17
+}

@@ -2,6 +2,11 @@
 
 ## Where we are
 
+- **Native generator branch:** on `feat/crystal-idiomatic-generator`, follow
+  [the correctness-first branch plan](../docs/generator-correctness.md). C1
+  token-profile repair is complete; C2 LAC/error reductions
+  is next. The vendor baseline and all ported counts remain unchanged.
+
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 
 - **Current focus:** optional-argument/argv regression repair complete; independent

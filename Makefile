@@ -65,7 +65,7 @@ spec-precedence:
 	python3 scripts/audit/precedence_contracts.py
 
 .PHONY: spec-crg
-spec-crg:
+spec-crg: spec-token-profile-correctness
 	bash spec/integration/crg_frontend.sh
 	bash spec/integration/pslr_fixtures.sh
 
@@ -518,3 +518,7 @@ help:
 	@echo "  run_vcard_sample   - Generate/build/run the vCard parser sample"
 	@echo "  run_vcard_rfc_sample - Generate/build/run the RFC-style vCard parser sample"
 	@echo "  help               - Show this help"
+
+.PHONY: spec-token-profile-correctness
+spec-token-profile-correctness:
+	bash spec/integration/token_profile_correctness.sh

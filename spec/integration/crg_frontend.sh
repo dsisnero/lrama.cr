@@ -342,6 +342,7 @@ diff -u "$scratch/state_profile_logos.expected" "$scratch/state_profile_logos.ou
 cat > "$scratch/lookahead.crg" <<'CRG'
 grammar LookaheadCrg
   start document
+  lr :pslr
   tokens do
     skip /[ \t]+/
     token OPEN : String = "<"

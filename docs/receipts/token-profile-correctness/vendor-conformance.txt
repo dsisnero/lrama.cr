@@ -1,0 +1,6 @@
+requirements: pass 58, fail 0, unknown 0, excluded 3
+  ERR-05 excluded: out of scope for this generator
+  ERR-06 excluded: out of scope for this generator
+  ERR-07 excluded: out of scope for this generator
+random grammars: 50, differences: 0 (91s)
+conforms

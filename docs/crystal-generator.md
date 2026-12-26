@@ -7,21 +7,26 @@
 - **Review baseline:** `2955fdc` (latest implementation commit `5667cec`); subsequent correctness work is recorded below and in the linked phase plan.
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix` (the iCalendar `.y` example was converted to [examples/ical.crg](../examples/ical.crg))
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md); [migration guide](crg-migration.md)
+- **Correctness authority:** the paper definitions plus independent executable
+  conformance; vendor/Bison implementations are pinned comparison targets, not
+  automatic oracles. [Verified branches, LAC differences and native gaps](pslr-verification.md).
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer,synthetic}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/scanner_accepts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
 - **Fixtures/benchmarks/examples:** `spec/fixtures/pslr/*.crg`, `spec/integration/pslr_fixtures.sh`, `scripts/benchmarks/{pslr_generated,crg_vs_y}.{cr,sh}`, [PSLR results](../benchmarks/pslr_generated.md), [crg/y results](../benchmarks/crg_vs_y.md), [MiniLang](../examples/minilang.crg), [iCalendar](../examples/ical.crg)
-- **Current focus:** correctness qualification reopened after independent review.
-  Four reproduced defects block acceptance; passing the existing suite is insufficient.
+- **Current focus:** C1 token-profile correctness is complete; C2 LAC/error-reduction
+  interaction is next. C2–C5 remain acceptance blockers; convenience work is deferred.
   [Findings, Red contracts and exit criteria](generator-correctness.md).
-- **Ordered Next up:** C1 LALR/IELR token-profile compatibility → C2 LAC/error-reduction
-  interaction → C3 replayable error-state witnesses → C4 Crystal regex preservation →
+- **Ordered Next up:** C2 LAC/error-reduction interaction (first add the failing
+  LAC-enabled recovery variants) → C3 replayable error-state witnesses → C4 Crystal regex preservation →
   pinned PSLR conformance → compatibility/performance qualification. Finish each
   phase's gates, evidence and commit/sync before advancing.
 - **Ease-of-use additions:** deferred until the correctness acceptance criteria pass.
   Visitors, ASDL, module composition and other optional roadmap items are not the
   active queue. Preserve existing `.y` behavior and explicit experimental boundaries.
 - **Execution:** run Crystal gates sequentially to avoid shared `.crystal-cache`
-  races; `temp/` and `.crystal-cache/` are ignored.
+  races; `temp/` and `.crystal-cache/` are ignored. The shared inventory store still
+  references stashed main work; C1 uses an isolated, bootstrapped branch store.
+  [Inventory isolation and receipts](receipts/token-profile-correctness/README.md).
 
 Start a resumed session with:
 
@@ -29,11 +34,20 @@ Start a resumed session with:
 git switch feat/crystal-idiomatic-generator
 git status
 crystal spec spec/crg_grammar_spec.cr
-make spec-crg
+make spec-crg # includes the C1 token-profile correctness matrix
 make lint && make test
 make spec-logos
 bash spec/integration/crystal_generator_features.sh
 ```
+
+Latest C1 qualification (2026-12-26): lint **252 files**, default and Logos
+**1,731 specs each**, `make spec-crg` (including the sixteen-configuration C1
+matrix), generated lexer/type contracts, parameterized source/native execution
+and CLI lifecycle checks pass. Fresh branch inventory passes 1,982 rows with
+17 known warnings; the shared stashed-work ledger remains untouched.
+[Receipts, scope and reproduction](receipts/token-profile-correctness/README.md).
+[Vendor/paper verification](pslr-verification.md) distinguishes our full-paper
+PSLR target from the vendor's tested no-LAC subset; two C5 intake gaps remain open.
 
 Recorded gates at the review baseline (2026-12-25; not correctness acceptance):
 Independent review reran lint (251 files) and all 1,731 specs successfully, then
@@ -162,9 +176,11 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
   unsupported-profile error while keeping its INITIAL-only fallback. Generated
   parsers expose `state_token_profile(state : Int32)` from sorted shift-action
   tables (`STATE_TOKEN_PROFILES`) with bounds-checked unknown-state errors, and
-  parser lookahead uses `next_token_for(state_profile_for(current_state))` with
-  plain `next_token` fallback for empty profiles, profile misses, custom lexers,
-  and Logos.
+  only PSLR parser lookahead automatically uses
+  `next_token_for(state_profile_for(current_state))`, with plain `next_token`
+  fallback for empty profiles, profile misses, custom lexers and Logos.
+  LALR/IELR use ordinary scanning; their shift-only profiles remain public
+  metadata for explicit scans and are not automatic lexer filters.
 - `precedence do`: `left`/`right`/`nonassoc`/`precedence`, plus named levels such
   as `precedence :unary`.
 - `params do` (`common`/`parse`/`lex`), `hooks do` (all five hooks), `initial do`.

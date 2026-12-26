@@ -9,12 +9,14 @@ Do not alter the reference submodules or preserved stash during these repairs.
 ## Where we are and ordered next work
 
 The existing 251-file lint gate and 1,731 specs pass at the review baseline.
-Additional probes reproduce four correctness defects. All four are acceptance
-blockers; implementation-history entries do not close these findings.
+Additional probes reproduced four acceptance-blocking defects. C1 is closed below;
+C2–C4 and the C5 conformance gaps remain open. Implementation history alone does
+not close a finding.
 
-1. **C1 — active next:** preserve LALR/IELR lexical behavior. First add the
-   `A GT | x SHR; x: A` generation/execution regression below and confirm Red.
-2. **C2 — queued:** retain `on_error_reduce` recovery with LAC enabled.
+1. **C1 — complete:** ordinary LALR/IELR tokenization is restored; Red/Green,
+   generated execution, sequential gates and scoped parity evidence are recorded.
+2. **C2 — active next:** first add the LAC-enabled variants of the existing
+   `on_error_reduce` recovery fixture and confirm the status/result Red below.
 3. **C3 — queued:** generate error-state witnesses that replay to their claimed state.
 4. **C4 — queued:** preserve regex literals when rewriting Crystal action references.
 5. **C5 — queued:** finish the pinned upstream PSLR conformance matrix and record
@@ -26,10 +28,11 @@ Review scratch probes are under `temp/branch-review/`; this document records the
 contracts independently because scratch data is ignored. Promote reproductions
 to maintained tests/fixtures before changing production behavior.
 
-## C1 — LALR/IELR token profiles (P1)
+## C1 — LALR/IELR token profiles (P1; complete)
 
-**Finding:** `TableBuilder#compute_state_token_profiles` uses only shift tokens
-outside PSLR, while every generated parser enables `state_profile_for`. A valid
+**Finding at review baseline:** `TableBuilder#compute_state_token_profiles` used
+only shift tokens outside PSLR, while every generated parser enabled
+`state_profile_for`. A valid
 lookahead needed for a reduction can be excluded, and a shorter token wins.
 
 Minimal grammar (token patterns `A="a"`, `GT=">"`, `SHR=">>"`):
@@ -39,7 +42,7 @@ start: A GT | x SHR;
 x: A;
 ```
 
-**Observed:** `a>` succeeds everywhere. For `a>>`, the default generated LALR
+**Observed before repair:** `a>` succeeds everywhere. For `a>>`, the default generated LALR
 lexer returns status 1/nil, ordinary longest-match tokenization returns status
 0/`"shift"`, and the Logos generated lexer also returns status 0/`"shift"`.
 
@@ -57,6 +60,44 @@ check ambiguous-length/identity tokens, reductions, default reductions, layouts,
 existing parser-profile/PSLR cases and custom lexers. The accepted inputs/results
 must agree at the documented mode boundary. Run the phase gates below, record
 Red/Green evidence and compatibility decisions, then commit/sync before C2.
+
+### C1 implementation and evidence
+
+Automatic `state_profile_for` selection is now PSLR-only. Ordinary LALR/IELR
+parsers call `next_token`, preserving maximal munch, declaration-order identity
+priority and reduction lookahead behavior. Public shift-profile metadata and
+explicit caller-directed profile scans remain available unchanged; comments and
+API documentation distinguish metadata from a valid automatic lexical filter.
+
+The regression fixture includes reduction lookaheads (`a>>`), incorrectly
+accepted contextual inputs (`<>>`, `if;`), extra input, ordinary identifiers,
+default reductions and whitespace. Four Red mode/format configurations become
+sixteen passing frontend/generated-backend configurations, with 256 complete
+native observations. Two pinned-source C programs independently pass sixteen
+status/result controls with an explicit maximal-munch scanner. Assertions are
+unchanged between Red and Green. [Receipts](receipts/token-profile-correctness/README.md).
+
+The existing contextual-lookahead integration fixture explicitly selects PSLR;
+its assertions are retained. iCalendar's overlapping TEXT/IDENT patterns also
+required contextual lexing, so its grammar now explicitly selects PSLR and
+declares ten lexical precedence pairs. Its seven typed AST/location/hook/recovery/
+repair specs pass unchanged. Both committed example parsers are regenerated;
+iCalendar retains the documented default-generated-lexer contextual boundary,
+not a new claim of PSLR/Logos equivalence. No convenience API is added.
+
+The two source Output/Command rows remain partial, with C1 evidence and references
+updated through real Porting in a separate bootstrapped branch store. No ported
+status is assigned and all 1,982 row counts stay unchanged. The pre-existing shared
+store references stashed main files and is left intact; inventory gates use the
+isolated branch snapshot rather than suppressing its reference errors.
+
+C1 qualification (2026-12-26): `make lint test spec-crg spec-logos` passes
+(252 inspected files / 1,731 default and 1,731 Logos specs). Generated lexer/type,
+parameterized and CLI lifecycle execution gates also pass; both regenerated
+examples retain their existing native specs. The isolated branch inventory passes
+1,982 rows with the known 17 provider warnings; typed reconciliation is partial
+at its documented source-only boundary. Source Output/Command rows stay partial
+at isolated revisions 1/2; row status counts and vendor pins are unchanged.
 
 ## C2 — LAC and error reductions (P1)
 
@@ -141,6 +182,18 @@ Preserve exact literal contents, values and spans. Run generated action/typed
 value/inline/parameterized fixtures and phase gates; commit/sync before C5.
 
 ## C5/C6 — Conformance and qualification
+
+[The pinned vendor/paper verification](pslr-verification.md) separates full-paper
+semantics from the current vendor's intentionally no-LAC subset. Keep full LAC
+requirements for our paper-conformance target; do not silently copy the vendor's
+ERR-05/06/07 exclusions. Earlier vendor variants have different LAC policies.
+
+Two intake gaps are reproduced: native PSLR accepts nullable `/a*/` token patterns,
+and native `.y` does not implement upstream `%token-pattern` syntax. The first C5
+Red should expose LEX-02 through the independent oracle's external native adapter;
+track unsupported syntax separately. Require explicit pass/fail/unknown/excluded
+results for all 61 requirements before claiming conformance.
+
 
 Before claiming PSLR complete, pin the exact upstream experimental revision and
 map its fixture families to maintained source/native executable observations.

@@ -449,20 +449,21 @@ class IcalParser < Lrama::Runtime::TypedParser(::IcalParserSemanticTypes::Value)
   YYNTOKENS = 29
 
   YYPACT = [
-    10, 15, 34, 118, -44, -44, -44, 29, -44, 23, -44, -44,
-    27, -44, 25, -44, 26, 35, 36, -44, -44, -44, -44, -44,
-    -44, 36, -44, -44, 29, 44, 46, 68, 72, -44, 73, -44,
-    -44, 74, 96, 0, -44, 44, 50, -44, 96, 96, 90, -44,
-    -44, -44, -44, -44, -44, -44, -44, -44, -44, -44, -44, -44,
-    -44, -44, -44, -44, -44, -44, -44, -44, -44, -44, -44, 76,
-    0, -44, -44, -44, -44, 88, -44, 75, -44, 67, 107, -44,
-    96, 96, 96, 96, 96, 96, 96, 96, -44, -44, 50, -44,
-    -44, 43, 43, 67, 67, 67, 67, 117, 117, -44
+    11, 16, 35, 120, -43, -43, -43, 30, -43, 24, -43, -43,
+    28, -43, 26, -43, 27, 36, 37, -43, -43, -43, -43, -43,
+    -43, 37, -43, -43, 30, 45, 47, 70, 74, -43, 75, -43,
+    -43, 76, 98, 1, -43, 45, 51, -43, 98, 98, 92, -43,
+    -43, -43, -43, -43, -43, -43, -43, -43, -43, -43, -43, -43,
+    -43, -43, -43, -43, -43, -43, -43, -43, -43, -43, -43, 78,
+    1, -43, -43, -43, -43, 90, -43, 77, -43, 69, 109, -43,
+    98, 98, 98, 98, 98, 98, 98, 98, -43, -43, 51, -43,
+    -43, 44, 44, 69, 69, 69, 69, 119, 119, -43, 93, 30,
+    95, -43
   ]
   YYPGOTO = [
-    -44, -44, -44, 102, 94, -44, -44, -44, -44, -44, -44, 86,
-    97, -44, -44, 82, -44, -44, 30, -44, -44, -44, -42, 69,
-    -43
+    -43, -43, -43, 113, 112, -43, -43, -43, -43, -43, -43, -28,
+    100, -43, -43, 85, -43, -43, 49, -43, -43, -43, -41, 72,
+    -42
   ]
   YYDEFACT = [
     0, 0, 0, 0, 3, 7, 11, 0, 1, 0, 5, 4,
@@ -473,7 +474,8 @@ class IcalParser < Lrama::Runtime::TypedParser(::IcalParserSemanticTypes::Value)
     46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 0,
     37, 57, 35, 24, 30, 25, 28, 31, 32, 69, 0, 18,
     0, 0, 0, 0, 0, 0, 0, 0, 16, 36, 0, 33,
-    71, 64, 65, 66, 67, 68, 70, 72, 73, 29
+    71, 64, 65, 66, 67, 68, 70, 72, 73, 29, 0, 0,
+    0, 10
   ]
   YYDEFGOTO = [
     0, 2, 3, 4, 5, 6, 22, 12, 23, 24, 25, 14,
@@ -481,34 +483,34 @@ class IcalParser < Lrama::Runtime::TypedParser(::IcalParserSemanticTypes::Value)
     46
   ]
   YYTABLE = [
-    80, 81, 82, 47, 48, 49, 50, 51, 52, 53, 54, 55,
-    56, 1, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66,
-    67, 68, 69, 70, 16, 7, 1, 17, 18, 19, 8, 13,
-    15, 95, 26, 27, 20, 97, 98, 99, 100, 101, 102, 103,
-    104, 28, 33, 29, 80, 47, 48, 49, 50, 76, 52, 53,
-    38, 55, 56, 86, 87, 88, 89, 60, 61, 62, 63, 64,
-    65, 66, 67, 68, 69, 70, 47, 48, 49, 50, 39, 52,
-    53, 40, 55, 56, 41, 92, 89, 42, 60, 61, 62, 63,
-    64, 65, 66, 67, 68, 69, 70, 83, 94, 11, 21, 43,
-    84, 85, 86, 87, 88, 89, 32, 44, 90, 91, -2, 9,
-    45, 1, 31, 75, 105, 84, 85, 86, 87, 88, 89, 10,
-    96, 90, 91, 84, 85, 86, 87, 88, 89, 93, 0, -3,
-    -3
+    32, 80, 81, 82, 47, 48, 49, 50, 51, 52, 53, 54,
+    55, 56, 1, 57, 58, 59, 60, 61, 62, 63, 64, 65,
+    66, 67, 68, 69, 70, 16, 7, 1, 106, 18, 19, 8,
+    13, 15, 95, 26, 27, 20, 97, 98, 99, 100, 101, 102,
+    103, 104, 28, 33, 29, 80, 47, 48, 49, 50, 76, 52,
+    53, 38, 55, 56, 86, 87, 88, 89, 60, 61, 62, 63,
+    64, 65, 66, 67, 68, 69, 70, 108, 47, 48, 49, 50,
+    39, 52, 53, 40, 55, 56, 41, 92, 89, 42, 60, 61,
+    62, 63, 64, 65, 66, 67, 68, 69, 70, 83, 94, 107,
+    109, 43, 84, 85, 86, 87, 88, 89, 11, 44, 90, 91,
+    -2, 9, 45, 1, 21, 31, 75, 84, 85, 86, 87, 88,
+    89, 10, 96, 90, 91, 84, 85, 86, 87, 88, 89, 105,
+    93, -3, -3
   ]
   YYCHECK = [
-    42, 44, 45, 3, 4, 5, 6, 7, 8, 9, 10, 11,
-    12, 3, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
-    24, 25, 26, 27, 1, 14, 3, 4, 5, 6, 0, 6,
-    13, 79, 13, 13, 13, 84, 85, 86, 87, 88, 89, 90,
-    91, 14, 6, 15, 94, 3, 4, 5, 6, 7, 8, 9,
-    14, 11, 12, 20, 21, 22, 23, 17, 18, 19, 20, 21,
-    22, 23, 24, 25, 26, 27, 3, 4, 5, 6, 14, 8,
-    9, 13, 11, 12, 15, 13, 23, 17, 17, 18, 19, 20,
-    21, 22, 23, 24, 25, 26, 27, 13, 16, 3, 12, 11,
-    18, 19, 20, 21, 22, 23, 28, 19, 26, 27, 0, 1,
-    24, 3, 25, 41, 94, 18, 19, 20, 21, 22, 23, 13,
-    25, 26, 27, 18, 19, 20, 21, 22, 23, 72, -1, 26,
-    27
+    28, 42, 44, 45, 3, 4, 5, 6, 7, 8, 9, 10,
+    11, 12, 3, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+    23, 24, 25, 26, 27, 1, 14, 3, 4, 5, 6, 0,
+    6, 13, 79, 13, 13, 13, 84, 85, 86, 87, 88, 89,
+    90, 91, 14, 6, 15, 94, 3, 4, 5, 6, 7, 8,
+    9, 14, 11, 12, 20, 21, 22, 23, 17, 18, 19, 20,
+    21, 22, 23, 24, 25, 26, 27, 107, 3, 4, 5, 6,
+    14, 8, 9, 13, 11, 12, 15, 13, 23, 17, 17, 18,
+    19, 20, 21, 22, 23, 24, 25, 26, 27, 13, 16, 14,
+    13, 11, 18, 19, 20, 21, 22, 23, 3, 19, 26, 27,
+    0, 1, 24, 3, 12, 25, 41, 18, 19, 20, 21, 22,
+    23, 13, 25, 26, 27, 18, 19, 20, 21, 22, 23, 94,
+    72, 26, 27
   ]
   YYR1 = [
     0, 29, 30, 31, 31, 31, 31, 32, 33, 34, 35, 36,
@@ -528,107 +530,216 @@ class IcalParser < Lrama::Runtime::TypedParser(::IcalParserSemanticTypes::Value)
     1, 1, 1, 1, 3, 3, 3, 3, 3, 2, 3, 3,
     3, 3
   ]
-  YYLAST = 144
-  YYPACT_NINF = -44
+  YYLAST = 146
+  YYPACT_NINF = -43
   YYTABLE_NINF = -3
   YYFINAL = 8
   STATE_TOKEN_PROFILES = [
     [3],
     [14],
     [0],
-    [1, 3, 13],
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [6],
-    [] of Int32,
-    [13],
-    [] of Int32,
-    [] of Int32,
+    [0, 1, 3, 13],
+    [0, 1, 3, 13],
+    [0, 1, 3, 13],
     [1, 3, 4, 5, 6, 13],
+    [6],
     [] of Int32,
     [13],
-    [] of Int32,
+    [0, 1, 3, 13],
+    [0, 1, 3, 13],
+    [1, 3, 4, 5, 6, 13],
+    [13],
+    [13],
+    [0, 1, 3, 13],
     [13],
     [14],
-    [15],
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [15],
-    [] of Int32,
-    [] of Int32,
+    [14, 15],
+    [14, 15],
+    [1, 3, 4, 5, 6, 13],
+    [1, 3, 4, 5, 6, 13],
+    [0, 1, 3, 4, 5, 6, 13],
+    [1, 3, 4, 5, 6, 13],
+    [1, 3, 4, 5, 6, 13],
+    [14, 15],
+    [1, 3, 4, 5, 6, 13],
+    [1, 3, 4, 5, 6, 13],
     [6],
     [6],
     [14],
     [14],
     [13],
-    [] of Int32,
-    [15],
-    [] of Int32,
-    [] of Int32,
+    [17],
+    [14, 15],
+    [14, 15],
+    [14, 15],
     [17],
     [11, 19, 24],
     [
-    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15,
-    16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
   ],
-    [] of Int32,
+    [3],
     [6],
     [
     3, 4, 5, 6, 7, 8, 9, 11, 12, 17, 18, 19,
     20, 21, 22, 23, 24, 25, 26, 27
   ],
-    [] of Int32,
+    [13, 18, 19, 20, 21, 22, 23, 25, 26, 27],
     [11, 19, 24],
     [11, 19, 24],
     [13, 18, 19, 20, 21, 22, 23, 26, 27],
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
     [13],
     [
-    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15,
-    16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
   ],
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [] of Int32,
-    [16],
-    [] of Int32,
     [
-    3, 4, 5, 6, 8, 9, 11, 12, 17, 18, 19, 20,
-    21, 22, 23, 24, 25, 26, 27
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
   ],
-    [] of Int32,
-    [23],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
+    [14, 15],
+    [14, 15, 16],
+    [14, 15, 16],
+    [14, 15, 16],
+    [
+    3, 4, 5, 6, 8, 9, 11, 12, 14, 15, 16, 17,
+    18, 19, 20, 21, 22, 23, 24, 25, 26, 27
+  ],
+    [
+    3, 4, 5, 6, 8, 9, 11, 12, 14, 15, 16, 17,
+    18, 19, 20, 21, 22, 23, 24, 25, 26, 27
+  ],
+    [13, 18, 19, 20, 21, 22, 23, 25, 26, 27],
     [18, 19, 20, 21, 22, 23, 25, 26, 27],
-    [] of Int32,
+    [1, 3, 4, 5, 6, 13],
     [11, 19, 24],
     [11, 19, 24],
     [11, 19, 24],
@@ -637,27 +748,38 @@ class IcalParser < Lrama::Runtime::TypedParser(::IcalParserSemanticTypes::Value)
     [11, 19, 24],
     [11, 19, 24],
     [11, 19, 24],
-    [] of Int32,
-    [] of Int32,
+    [1, 3, 4, 5, 6, 13],
+    [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+    27
+  ],
     [
     3, 4, 5, 6, 7, 8, 9, 11, 12, 17, 18, 19,
     20, 21, 22, 23, 24, 25, 26, 27
   ],
-    [] of Int32,
-    [] of Int32,
-    [20, 21, 22, 23],
-    [20, 21, 22, 23],
-    [23],
-    [23],
-    [23],
-    [23],
-    [18, 19, 20, 21, 22, 23],
-    [18, 19, 20, 21, 22, 23],
-    [] of Int32
+    [
+    3, 4, 5, 6, 8, 9, 11, 12, 14, 15, 16, 17,
+    18, 19, 20, 21, 22, 23, 24, 25, 26, 27
+  ],
+    [13, 18, 19, 20, 21, 22, 23, 25, 26, 27],
+    [13, 18, 19, 20, 21, 22, 23, 25, 26, 27],
+    [13, 18, 19, 20, 21, 22, 23, 25, 26, 27],
+    [13, 18, 19, 20, 21, 22, 23, 25, 26, 27],
+    [13, 18, 19, 20, 21, 22, 23, 25, 26, 27],
+    [13, 18, 19, 20, 21, 22, 23, 25, 26, 27],
+    [13, 18, 19, 20, 21, 22, 23, 25, 26, 27],
+    [13, 18, 19, 20, 21, 22, 23, 25],
+    [13, 18, 19, 20, 21, 22, 23, 25],
+    [14, 15, 16],
+    [14],
+    [6],
+    [13],
+    [0, 1, 3, 4, 5, 6, 13]
   ]
   ERROR_RECOVERY = true
   HAS_LOCATIONS = true
-  LAC_ENABLED = false
+  LAC_ENABLED = true
 
   def yypact : Array(Int32)
     YYPACT
@@ -719,7 +841,9 @@ class IcalParser < Lrama::Runtime::TypedParser(::IcalParserSemanticTypes::Value)
   end
 
   protected def state_profile_for(state : Int32) : Lrama::Runtime::TokenProfile?
+
     state_token_profile(state)
+
   end
 
   protected def lookahead_correction? : Bool
@@ -1224,13 +1348,13 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
       nil
 
     when 1
-      # $accept -> document YYEOF (line 389)
+      # $accept -> document YYEOF (line 402)
       result = value_stack[stack_base + 0]?
       result
 
 
     when 2
-      # document -> ical_objects (line 399)
+      # document -> ical_objects (line 412)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1243,7 +1367,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 3
-      # ical_objects -> ical_object (line 406)
+      # ical_objects -> ical_object (line 419)
       result = value_stack[stack_base + 0]?
       result = begin
         o = value_stack[stack_base + 0].as(IcalComponent)
@@ -1253,7 +1377,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 4
-      # ical_objects -> ical_objects ical_object (line 407)
+      # ical_objects -> ical_objects ical_object (line 420)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 0].as(ComponentList)
@@ -1265,7 +1389,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 5
-      # ical_objects -> ical_objects NEWLINE (line 411)
+      # ical_objects -> ical_objects NEWLINE (line 424)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 0].as(ComponentList)
@@ -1275,7 +1399,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 6
-      # ical_objects -> ical_objects YYerror NEWLINE (line 412)
+      # ical_objects -> ical_objects YYerror NEWLINE (line 425)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 0].as(ComponentList)
@@ -1286,7 +1410,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 7
-      # ical_object -> component (line 419)
+      # ical_object -> component (line 432)
       result = value_stack[stack_base + 0]?
       result = begin
         c = value_stack[stack_base + 0].as(IcalComponent)
@@ -1296,7 +1420,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 8
-      # component -> component_open component_body component_end (line 423)
+      # component -> component_open component_body component_end (line 436)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1313,7 +1437,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 9
-      # component_open -> BEGIN COLON component_name NEWLINE (line 432)
+      # component_open -> BEGIN COLON component_name NEWLINE (line 445)
       result = value_stack[stack_base + 0]?
       result = begin
         name = value_stack[stack_base + 2].as(String)
@@ -1323,7 +1447,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 10
-      # component_end -> END COLON component_name NEWLINE (line 436)
+      # component_end -> END COLON component_name NEWLINE (line 449)
       result = value_stack[stack_base + 0]?
       result = begin
         name = value_stack[stack_base + 2].as(String)
@@ -1333,7 +1457,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 11
-      # component_body -> ε (line 440)
+      # component_body -> ε (line 453)
       result = nil
       result = begin
         IcalBody.new
@@ -1342,7 +1466,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 12
-      # component_body -> component_body property_line (line 441)
+      # component_body -> component_body property_line (line 454)
       result = value_stack[stack_base + 0]?
       result = begin
         body = value_stack[stack_base + 0].as(IcalBody)
@@ -1354,7 +1478,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 13
-      # component_body -> component_body component (line 445)
+      # component_body -> component_body component (line 458)
       result = value_stack[stack_base + 0]?
       result = begin
         body = value_stack[stack_base + 0].as(IcalBody)
@@ -1366,7 +1490,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 14
-      # component_body -> component_body NEWLINE (line 449)
+      # component_body -> component_body NEWLINE (line 462)
       result = value_stack[stack_base + 0]?
       result = begin
         body = value_stack[stack_base + 0].as(IcalBody)
@@ -1376,7 +1500,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 15
-      # component_body -> component_body YYerror NEWLINE (line 450)
+      # component_body -> component_body YYerror NEWLINE (line 463)
       result = value_stack[stack_base + 0]?
       result = begin
         body = value_stack[stack_base + 0].as(IcalBody)
@@ -1387,7 +1511,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 16
-      # property_line -> property_name parameters COLON property_value NEWLINE (line 457)
+      # property_line -> property_name parameters COLON property_value NEWLINE (line 470)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1401,7 +1525,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 17
-      # property_line -> expr_property_line (line 458)
+      # property_line -> expr_property_line (line 471)
       result = value_stack[stack_base + 0]?
       result = begin
         line = value_stack[stack_base + 0].as(IcalProperty)
@@ -1411,7 +1535,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 18
-      # expr_property_line -> EXPR_PROPERTY parameters COLON expr NEWLINE (line 462)
+      # expr_property_line -> EXPR_PROPERTY parameters COLON expr NEWLINE (line 475)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1424,7 +1548,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 19
-      # property_name -> IDENT (line 466)
+      # property_name -> IDENT (line 479)
       result = value_stack[stack_base + 0]?
       result = begin
         id = value_stack[stack_base + 0].as(String)
@@ -1434,7 +1558,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 20
-      # component_name -> IDENT (line 470)
+      # component_name -> IDENT (line 483)
       result = value_stack[stack_base + 0]?
       result = begin
         id = value_stack[stack_base + 0].as(String)
@@ -1444,7 +1568,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 21
-      # parameters -> ε (line 474)
+      # parameters -> ε (line 487)
       result = nil
       result = begin
         [] of IcalParameter
@@ -1453,7 +1577,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 22
-      # parameters -> SEMICOLON parameter_list (line 475)
+      # parameters -> SEMICOLON parameter_list (line 488)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 1].as(ParameterList)
@@ -1463,7 +1587,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 23
-      # parameter_list -> parameter (line 479)
+      # parameter_list -> parameter (line 492)
       result = value_stack[stack_base + 0]?
       result = begin
         p = value_stack[stack_base + 0].as(IcalParameter)
@@ -1473,7 +1597,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 24
-      # parameter_list -> parameter_list SEMICOLON parameter (line 480)
+      # parameter_list -> parameter_list SEMICOLON parameter (line 493)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 0].as(ParameterList)
@@ -1485,7 +1609,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 25
-      # crg_inst_assignment -> parameter_name EQUALS parameter_values (line 487)
+      # crg_inst_assignment -> parameter_name EQUALS parameter_values (line 500)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1498,7 +1622,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 26
-      # parameter -> crg_inst_assignment (line 487)
+      # parameter -> crg_inst_assignment (line 500)
       result = value_stack[stack_base + 0]?
       result = begin
         p = value_stack[stack_base + 0].as(IcalParameter)
@@ -1508,7 +1632,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 27
-      # parameter_name -> IDENT (line 491)
+      # parameter_name -> IDENT (line 504)
       result = value_stack[stack_base + 0]?
       result = begin
         id = value_stack[stack_base + 0].as(String)
@@ -1518,7 +1642,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 28
-      # parameter_values -> parameter_value (line 495)
+      # parameter_values -> parameter_value (line 508)
       result = value_stack[stack_base + 0]?
       result = begin
         v = value_stack[stack_base + 0].as(String)
@@ -1528,7 +1652,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 29
-      # parameter_values -> parameter_values COMMA parameter_value (line 496)
+      # parameter_values -> parameter_values COMMA parameter_value (line 509)
       result = value_stack[stack_base + 0]?
       result = begin
         list = value_stack[stack_base + 0].as(ValueList)
@@ -1540,7 +1664,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 30
-      # parameter_value -> QSTRING (line 503)
+      # parameter_value -> QSTRING (line 516)
       result = value_stack[stack_base + 0]?
       result = begin
         q = value_stack[stack_base + 0].as(String)
@@ -1550,7 +1674,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 31
-      # parameter_value -> parameter_text (line 504)
+      # parameter_value -> parameter_text (line 517)
       result = value_stack[stack_base + 0]?
       result = begin
         text = value_stack[stack_base + 0].as(String)
@@ -1560,7 +1684,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 32
-      # parameter_text -> param_atom (line 508)
+      # parameter_text -> param_atom (line 521)
       result = value_stack[stack_base + 0]?
       result = begin
         atom = value_stack[stack_base + 0].as(String)
@@ -1570,7 +1694,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 33
-      # parameter_text -> parameter_text param_atom (line 509)
+      # parameter_text -> parameter_text param_atom (line 522)
       result = value_stack[stack_base + 0]?
       result = begin
         head = value_stack[stack_base + 0].as(String)
@@ -1581,7 +1705,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 34
-      # property_value -> ε (line 513)
+      # property_value -> ε (line 526)
       result = nil
       result = begin
         ""
@@ -1590,7 +1714,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 35
-      # crg_inst_value_sequence -> value_token (line 514)
+      # crg_inst_value_sequence -> value_token (line 527)
       result = value_stack[stack_base + 0]?
       result = begin
         x = value_stack[stack_base + 0].as(String)
@@ -1600,7 +1724,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 36
-      # crg_inst_value_sequence -> crg_inst_value_sequence value_token (line 391)
+      # crg_inst_value_sequence -> crg_inst_value_sequence value_token (line 404)
       result = value_stack[stack_base + 0]?
       result = begin
         head = value_stack[stack_base + 0].as(String)
@@ -1611,7 +1735,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 37
-      # property_value -> crg_inst_value_sequence (line 514)
+      # property_value -> crg_inst_value_sequence (line 527)
       result = value_stack[stack_base + 0]?
       result = begin
         value = value_stack[stack_base + 0].as(String)
@@ -1621,7 +1745,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 38
-      # param_atom -> IDENT (line 518)
+      # param_atom -> IDENT (line 531)
       result = value_stack[stack_base + 0]?
       result = begin
         i = value_stack[stack_base + 0].as(String)
@@ -1631,7 +1755,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 39
-      # param_atom -> TEXT (line 519)
+      # param_atom -> TEXT (line 532)
       result = value_stack[stack_base + 0]?
       result = begin
         t = value_stack[stack_base + 0].as(String)
@@ -1641,7 +1765,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 40
-      # param_atom -> INTEGER (line 520)
+      # param_atom -> INTEGER (line 533)
       result = value_stack[stack_base + 0]?
       result = begin
         n = value_stack[stack_base + 0].as(Int32)
@@ -1651,7 +1775,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 41
-      # param_atom -> ESCAPE (line 521)
+      # param_atom -> ESCAPE (line 534)
       result = value_stack[stack_base + 0]?
       result = begin
         e = value_stack[stack_base + 0].as(String)
@@ -1661,7 +1785,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 42
-      # param_atom -> BACKSLASH (line 522)
+      # param_atom -> BACKSLASH (line 535)
       result = value_stack[stack_base + 0]?
       result = begin
         "\\"
@@ -1670,7 +1794,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 43
-      # param_atom -> BEGIN (line 523)
+      # param_atom -> BEGIN (line 536)
       result = value_stack[stack_base + 0]?
       result = begin
         "BEGIN"
@@ -1679,7 +1803,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 44
-      # param_atom -> END (line 524)
+      # param_atom -> END (line 537)
       result = value_stack[stack_base + 0]?
       result = begin
         "END"
@@ -1688,7 +1812,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 45
-      # param_atom -> EXPR_PROPERTY (line 525)
+      # param_atom -> EXPR_PROPERTY (line 538)
       result = value_stack[stack_base + 0]?
       result = begin
         "X-LRAMA-EXPR"
@@ -1697,7 +1821,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 46
-      # param_atom -> EQUALS (line 526)
+      # param_atom -> EQUALS (line 539)
       result = value_stack[stack_base + 0]?
       result = begin
         "="
@@ -1706,7 +1830,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 47
-      # param_atom -> PLUS (line 527)
+      # param_atom -> PLUS (line 540)
       result = value_stack[stack_base + 0]?
       result = begin
         "+"
@@ -1715,7 +1839,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 48
-      # param_atom -> MINUS (line 528)
+      # param_atom -> MINUS (line 541)
       result = value_stack[stack_base + 0]?
       result = begin
         "-"
@@ -1724,7 +1848,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 49
-      # param_atom -> STAR (line 529)
+      # param_atom -> STAR (line 542)
       result = value_stack[stack_base + 0]?
       result = begin
         "*"
@@ -1733,7 +1857,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 50
-      # param_atom -> SLASH (line 530)
+      # param_atom -> SLASH (line 543)
       result = value_stack[stack_base + 0]?
       result = begin
         "/"
@@ -1742,7 +1866,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 51
-      # param_atom -> PERCENT (line 531)
+      # param_atom -> PERCENT (line 544)
       result = value_stack[stack_base + 0]?
       result = begin
         "%"
@@ -1751,7 +1875,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 52
-      # param_atom -> CARET (line 532)
+      # param_atom -> CARET (line 545)
       result = value_stack[stack_base + 0]?
       result = begin
         "^"
@@ -1760,7 +1884,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 53
-      # param_atom -> LPAREN (line 533)
+      # param_atom -> LPAREN (line 546)
       result = value_stack[stack_base + 0]?
       result = begin
         "("
@@ -1769,7 +1893,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 54
-      # param_atom -> RPAREN (line 534)
+      # param_atom -> RPAREN (line 547)
       result = value_stack[stack_base + 0]?
       result = begin
         ")"
@@ -1778,7 +1902,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 55
-      # param_atom -> LESS (line 535)
+      # param_atom -> LESS (line 548)
       result = value_stack[stack_base + 0]?
       result = begin
         "<"
@@ -1787,7 +1911,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 56
-      # param_atom -> GREATER (line 536)
+      # param_atom -> GREATER (line 549)
       result = value_stack[stack_base + 0]?
       result = begin
         ">"
@@ -1796,7 +1920,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 57
-      # value_token -> param_atom (line 540)
+      # value_token -> param_atom (line 553)
       result = value_stack[stack_base + 0]?
       result = begin
         atom = value_stack[stack_base + 0].as(String)
@@ -1806,7 +1930,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 58
-      # value_token -> COLON (line 541)
+      # value_token -> COLON (line 554)
       result = value_stack[stack_base + 0]?
       result = begin
         ":"
@@ -1815,7 +1939,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 59
-      # value_token -> SEMICOLON (line 542)
+      # value_token -> SEMICOLON (line 555)
       result = value_stack[stack_base + 0]?
       result = begin
         ";"
@@ -1824,7 +1948,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 60
-      # value_token -> COMMA (line 543)
+      # value_token -> COMMA (line 556)
       result = value_stack[stack_base + 0]?
       result = begin
         ","
@@ -1833,7 +1957,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 61
-      # value_token -> QSTRING (line 544)
+      # value_token -> QSTRING (line 557)
       result = value_stack[stack_base + 0]?
       result = begin
         q = value_stack[stack_base + 0].as(String)
@@ -1843,7 +1967,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 62
-      # value_token -> DQUOTE (line 545)
+      # value_token -> DQUOTE (line 558)
       result = value_stack[stack_base + 0]?
       result = begin
         "\""
@@ -1852,7 +1976,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 63
-      # expr -> INTEGER (line 549)
+      # expr -> INTEGER (line 562)
       result = value_stack[stack_base + 0]?
       result = begin
         n = value_stack[stack_base + 0].as(Int32)
@@ -1862,7 +1986,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 64
-      # expr -> expr PLUS expr (line 550)
+      # expr -> expr PLUS expr (line 563)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -1873,7 +1997,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 65
-      # expr -> expr MINUS expr (line 551)
+      # expr -> expr MINUS expr (line 564)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -1884,7 +2008,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 66
-      # expr -> expr STAR expr (line 552)
+      # expr -> expr STAR expr (line 565)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -1895,7 +2019,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 67
-      # expr -> expr SLASH expr (line 553)
+      # expr -> expr SLASH expr (line 566)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1908,7 +2032,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 68
-      # expr -> expr PERCENT expr (line 554)
+      # expr -> expr PERCENT expr (line 567)
       result = value_stack[stack_base + 0]?
       location = reduce_location(rule, locations)
       result = begin
@@ -1921,7 +2045,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 69
-      # expr -> MINUS expr (line 555)
+      # expr -> MINUS expr (line 568)
       result = value_stack[stack_base + 0]?
       result = begin
         e = value_stack[stack_base + 1].as(Int32)
@@ -1931,7 +2055,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 70
-      # expr -> expr CARET expr (line 556)
+      # expr -> expr CARET expr (line 569)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -1942,7 +2066,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 71
-      # expr -> LPAREN expr RPAREN (line 557)
+      # expr -> LPAREN expr RPAREN (line 570)
       result = value_stack[stack_base + 0]?
       result = begin
         e = value_stack[stack_base + 1].as(Int32)
@@ -1952,7 +2076,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 72
-      # expr -> expr LESS expr (line 558)
+      # expr -> expr LESS expr (line 571)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -1963,7 +2087,7 @@ location = Lrama::Runtime::Location.new(1, 1, 1, 1)
 
 
     when 73
-      # expr -> expr GREATER expr (line 559)
+      # expr -> expr GREATER expr (line 572)
       result = value_stack[stack_base + 0]?
       result = begin
         l = value_stack[stack_base + 0].as(Int32)
@@ -3124,6 +3248,1420 @@ class IcalParserLexer
   ]
   ]
 
+  YYLEX_PRECEDENCE_SIZE = 26
+  YYLEX_IDENTITY_WIN = [
+    0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+    1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
+    0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, -1,
+    0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, -1,
+    -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0
+  ]
+  YYLEX_LENGTH_MODE = [
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0
+  ]
+  SCANNER_ACCEPTS = [
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 4,
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 4,
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 4,
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, 15, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, 15, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 4,
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+  ]
+  ],
+    [
+    [
+    -1, 10, -1, -1, -1, 20, 22, 23, 18, 16, -1, 17,
+    19, 9, -1, -1, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, -1, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 14, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 14, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 14, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, 10, -1, -1, -1, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, -1, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, -1, -1, -1, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, -1, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, -1, 17,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, -1, -1, -1, 20, 22, 23, 18, 16, -1, 17,
+    19, 9, -1, -1, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, 10, -1, -1, -1, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, -1, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, 24, -1, 25, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, 20, -1, 23, 18, 16, -1, 17,
+    19, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    21, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 14, -1,
+    -1, -1, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, 12, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 4,
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ],
+    [
+    [
+    -1, -1, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, 4, 4, 4, 4, -1,
+    -1, 2, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ]
+  ]
+  FALLBACK_SCANNER_ACCEPTS = [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, 2, -1, 5, 4, 4, 4, 4, 4, 6, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ]
+  ]
+  FALLBACK_PROFILE_ACCEPTS = [
+    [
+    [
+    -1, 10, 11, -1, 8, 20, 22, 23, 18, 16, 14, 17,
+    19, 9, 12, 13, 24, 15, 25, 4, 4, 4, 4, 7,
+    21, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, 5, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 4, 4, 4, 4, 4, -1, 4, 1,
+    4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4, 3
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 4, 4, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 4, 4, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 4, 4, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 4, 4, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 4, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, 4, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, 6, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ],
+    [
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
+  ]
+  ]
+  ]
+  FALLBACK_PROFILE_NEXT = [
+    [
+    [
+    0, 1, 2, 0, 3, 5, 6, 7, 8, 9, 10, 11,
+    12, 13, 15, 16, 17, 18, 19, 20, 20, 20, 20, 30,
+    32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+  ],
+    [
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+  ],
+    [
+    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+  ],
+    [
+    3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+    3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+    3, 3, 3, 4, 3, 3, 3, 3, 3, 3, 3, 3,
+    3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
+  ],
+    [
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+  ],
+    [
+    5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+    5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+    5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+    5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+  ],
+    [
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6
+  ],
+    [
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7
+  ],
+    [
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8
+  ],
+    [
+    9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9,
+    9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9,
+    9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9,
+    9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9
+  ],
+    [
+    10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+    10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+    10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+    10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
+  ],
+    [
+    11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+    11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+    11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+    11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11
+  ],
+    [
+    12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
+    12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
+    12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
+    12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12
+  ],
+    [
+    13, 14, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13,
+    13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13,
+    13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13,
+    13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13
+  ],
+    [
+    14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,
+    14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,
+    14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,
+    14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14
+  ],
+    [
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15
+  ],
+    [
+    16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16
+  ],
+    [
+    17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17,
+    17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17,
+    17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17,
+    17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17
+  ],
+    [
+    18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18,
+    18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18,
+    18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18,
+    18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18
+  ],
+    [
+    19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19,
+    19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19,
+    19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19,
+    19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19
+  ],
+    [
+    20, 21, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20,
+    20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20,
+    20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 25,
+    20, 20, 20, 22, 20, 20, 20, 20, 20, 20, 20, 28
+  ],
+    [
+    21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21,
+    21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21,
+    21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21,
+    21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21
+  ],
+    [
+    22, 23, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22,
+    22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22,
+    22, 22, 22, 22, 24, 24, 22, 22, 22, 22, 22, 22,
+    22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22
+  ],
+    [
+    23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23,
+    23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23,
+    23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23,
+    23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23
+  ],
+    [
+    24, 23, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,
+    24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,
+    24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24,
+    24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24
+  ],
+    [
+    25, 26, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25,
+    25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25,
+    25, 25, 25, 25, 27, 27, 25, 25, 25, 25, 25, 25,
+    25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25
+  ],
+    [
+    26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26,
+    26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26,
+    26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26,
+    26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26
+  ],
+    [
+    27, 26, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27,
+    27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27,
+    27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27,
+    27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27
+  ],
+    [
+    28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28,
+    28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28,
+    28, 28, 28, 28, 29, 28, 28, 28, 28, 28, 28, 28,
+    28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28
+  ],
+    [
+    29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+    29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+    29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+    29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29
+  ],
+    [
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30,
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 31, 30, 30,
+    30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30
+  ],
+    [
+    31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31,
+    31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31,
+    31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31,
+    31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31
+  ],
+    [
+    32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32,
+    32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32,
+    32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32,
+    32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32
+  ]
+  ]
+  ]
+
 {% end %}
   YYLEX_STATE_COUNT = 1
   YYLEX_KIND = [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
@@ -3217,15 +4755,16 @@ class IcalParserLexer
 
 
   private def scan_match(profile : Lrama::Runtime::TokenProfile?) : Tuple(Int32, Int32, Int32)
+    return scan_match_fallback if profile.nil? && !FALLBACK_PROFILE_ACCEPTS.empty?
     start = @index
     dfa_state = 0
-    last_accept = -1
-    last_index = start
+    best_rule = -1
+    best_index = start
     table = YYLEX_TABLES[@state]
     row_map = YYLEX_ROW_MAP[@state]
     use_row_map = !row_map.empty?
-    accept = YYLEX_ACCEPTS[@state]
     accept_rules = YYLEX_ACCEPT_RULES[@state]
+    accept_row = scanner_accept_row(profile)
 
     while @index < @length
       byte = @bytes[@index]
@@ -3235,17 +4774,117 @@ class IcalParserLexer
       break if next_state < 0
       dfa_state = next_state
       @index += 1
-      rule = if profile
-        accepted_rule(accept_rules[dfa_state], profile)
-      else
-        accept[dfa_state]
-      end
-      if rule >= 0
-        last_accept = rule
-        last_index = @index
+      candidate = scanner_candidate(accept_rules[dfa_state], profile, accept_row, dfa_state)
+      if candidate >= 0 && (best_rule < 0 || length_prefers_new?(candidate, best_rule))
+        best_rule = candidate
+        best_index = @index
       end
     end
-    {last_accept, last_index, start}
+    {best_rule, best_index, start}
+  end
+
+  private def scan_match_fallback : Tuple(Int32, Int32, Int32)
+    start = @index
+    dfa_state = 0
+    best_rule = -1
+    best_index = start
+    fallback_profile = 0
+    table = YYLEX_TABLES[@state]
+    row_map = YYLEX_ROW_MAP[@state]
+    use_row_map = !row_map.empty?
+    accept_rules = YYLEX_ACCEPT_RULES[@state]
+    flat_fallback = FALLBACK_SCANNER_ACCEPTS[@state]?
+    profile_accepts = FALLBACK_PROFILE_ACCEPTS[@state]?
+    profile_nexts = FALLBACK_PROFILE_NEXT[@state]?
+
+    while @index < @length
+      byte = @bytes[@index]
+      byte_value = byte.to_i
+      row_index = use_row_map ? row_map[dfa_state] : dfa_state
+      next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]
+      break if next_state < 0
+      dfa_state = next_state
+      @index += 1
+      next if accept_rules[dfa_state].empty?
+
+      if profile_accepts && fallback_profile < profile_accepts.size
+        accepts = profile_accepts[fallback_profile]
+        rule = dfa_state < accepts.size ? accepts[dfa_state] : -1
+        if rule >= 0
+          best_rule = rule
+          best_index = @index
+        end
+        if profile_nexts && fallback_profile < profile_nexts.size
+          nexts = profile_nexts[fallback_profile]
+          if dfa_state < nexts.size
+            next_profile = nexts[dfa_state]
+            fallback_profile = next_profile if next_profile >= 0
+          end
+        end
+      end
+
+      if flat_fallback && dfa_state < flat_fallback.size
+        fallback_rule = flat_fallback[dfa_state]
+        if fallback_rule >= 0 && YYLEX_KIND[fallback_rule] == 0
+          if best_rule < 0 || length_prefers_new?(fallback_rule, best_rule)
+            best_rule = fallback_rule
+            best_index = @index
+          end
+        end
+      end
+    end
+    {best_rule, best_index, start}
+  end
+
+  private def scanner_accept_row(profile : Lrama::Runtime::TokenProfile?) : Array(Int32)?
+    if profile
+      if state_id = profile.state_id
+        if state_id >= 0 && state_id < SCANNER_ACCEPTS.size
+          rows = SCANNER_ACCEPTS[state_id]
+          return rows[@state] if @state >= 0 && @state < rows.size
+        end
+      end
+      return nil
+    end
+    return FALLBACK_SCANNER_ACCEPTS[@state] if @state >= 0 && @state < FALLBACK_SCANNER_ACCEPTS.size
+    nil
+  end
+
+  private def scanner_candidate(
+    candidates : Array(Int32),
+    profile : Lrama::Runtime::TokenProfile?,
+    row : Array(Int32)?,
+    dfa_state : Int32,
+  ) : Int32
+    if row && dfa_state < row.size
+      rule = row[dfa_state]
+      return rule if rule >= 0
+    end
+    select_rule_at_state(candidates, profile)
+  end
+
+  private def select_rule_at_state(candidates : Array(Int32), profile : Lrama::Runtime::TokenProfile?) : Int32
+    best = -1
+    candidates.each do |candidate|
+      next unless profile.nil? || YYLEX_KIND[candidate] == 0 || profile.includes?(YYLEX_TOKEN[candidate])
+      if best < 0
+        best = candidate
+      else
+        value = YYLEX_IDENTITY_WIN[candidate * YYLEX_PRECEDENCE_SIZE + best]
+        best = candidate if value == 1 || (value == 0 && candidate < best)
+      end
+    end
+    best
+  end
+
+  private def length_prefers_new?(candidate : Int32, best : Int32) : Bool
+    value = YYLEX_LENGTH_MODE[candidate * YYLEX_PRECEDENCE_SIZE + best]
+    case value
+    when 2 then true
+    when -2 then false
+    when 1 then false
+    else true
+    end
   end
 
 
@@ -3291,7 +4930,23 @@ class IcalParserLexer
 
         clear_layout
 
-        return next_token
+        while @index < @length
+          last_accept, last_index, fallback_start = scan_match(nil)
+          if last_accept < 0
+            @index = fallback_start + 1
+
+            location = token_location(fallback_start, 1)
+
+            return ::IcalParserSemanticTypes::Token.new(IcalParser::YYUNDEF, location: location, byte_start: fallback_start, byte_end: fallback_start + 1)
+          end
+          @index = last_index
+          if YYLEX_KIND[last_accept] == 0
+            append_layout(fallback_start, last_index - fallback_start) if YYLEX_LAYOUT[last_accept] == 1
+            next
+          end
+          return build_token(last_accept, fallback_start, last_index - fallback_start)
+        end
+        return eof_token
 
       end
       @index = last_index

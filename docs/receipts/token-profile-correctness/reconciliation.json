@@ -1,0 +1,25 @@
+{
+  "command": "reconcile --typed --source-language ruby --include-tests --target-include src --rules plans/parity_rules.yml",
+  "report_status": "partial",
+  "mappings": [
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#render_output",
+      "source_name": "Lrama::Command#render_output",
+      "source_kind": "method",
+      "canonical": "command_render_output",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/output.rb::method::Lrama::Output#render",
+      "source_name": "Lrama::Output#render",
+      "source_kind": "method",
+      "canonical": "output_render",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    }
+  ],
+  "boundary": "Ruby source-only structural mappings remain partial; C1 behavior evidence is the maintained source C/native generated execution matrix."
+}

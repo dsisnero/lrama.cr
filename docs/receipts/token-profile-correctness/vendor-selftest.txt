@@ -1,0 +1,7 @@
+pass ledgers fit together: 88 clauses, 61 requirements, 14 checks, 68 grammars, 86 mutants (0.0s)
+pass grammars reach all cases of the definitions: 55 of 55 (3.1s)
+pass reference agrees with handwritten results: 134 inputs (0.2s)
+pass two ways to compute the reference agree: 218 grammars, 26154 inputs (6.4s)
+pass sample generator passes: 218 grammars (26.1s)
+pass checks notice the mutants: 90 of 90 pairs of a requirement and a mutant (28.6s)
+pass checks without LAC allow late errors only after merging or %nonassoc: noticed in 26 of 100 grammars (13.5s)

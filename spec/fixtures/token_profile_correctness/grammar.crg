@@ -1,0 +1,28 @@
+grammar TokenProfileCorrectness
+  start start
+  lr :@LR_TYPE@
+  tokens do
+    skip /[ \t\r\n]+/
+    token A : String = "a"
+    token GT : String = ">"
+    token SHR : String = ">>"
+    token OPEN : String = "<"
+    token SEMI : String = ";"
+    token KW : String = "if"
+    token ID : String = /[a-z]+/
+    token NUM : String = /[0-9]+/
+  end
+  rule start : String
+    | A, GT => "gt"
+    | x, SHR => "shift"
+    | OPEN, GT, GT => "pair"
+    | ID, SEMI => "id"
+    | number => "default"
+  end
+  rule x : String
+    | A => "a"
+  end
+  rule number : String
+    | NUM => "number"
+  end
+end

@@ -193,7 +193,9 @@ class MinilangParser < Lrama::Runtime::TypedParser(::MinilangParserSemanticTypes
   end
 
   protected def state_profile_for(state : Int32) : Lrama::Runtime::TokenProfile?
-    state_token_profile(state)
+
+    nil
+
   end
 
   protected def lookahead_correction? : Bool

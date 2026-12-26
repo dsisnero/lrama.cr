@@ -97,6 +97,8 @@ module Lrama
       if @grammar.pslr_defined?
         return PslrTokenProfiles.new(@grammar, @states).profiles
       end
+      # Legacy profiles expose shift metadata, not every valid lookahead.
+      # Generated LALR/IELR parsers must not use them as lexical filters.
       profiles = Array.new(@states.states.size) { [] of Int32 }
       @states.states.each do |state|
         next if state.id < 0 || state.id >= profiles.size

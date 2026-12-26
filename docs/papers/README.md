@@ -84,3 +84,11 @@ evidence for the `%token-pattern`/`YYLAYOUT` syntax and scanner tables, not a
 substitute for the definitions above. The branch NEWS snapshot was used for
 directive and report naming (`%lex-prec`, `%lex-tie`, `%lex-no-tie`,
 `--report=pslr`, LAC); the dissertation remains the semantic authority.
+
+## Verified implementation policies
+
+[The pinned branch/paper review](../pslr-verification.md) records the 2026-12-26
+comparison. Current PR 774 deliberately omits LAC and excludes three corresponding
+conformance requirements; earlier vendor branches enabled it. The dissertation
+remains our semantic target, so vendor subset success does not certify full-paper
+or native-generator conformance. Keep those targets separate when resuming C2/C5.

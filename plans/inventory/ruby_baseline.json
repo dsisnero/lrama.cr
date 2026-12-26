@@ -2736,7 +2736,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/command.rb::method::render_output; original notes: Phase 1 diagnostic workflows seed CLI definitions/locations before node evaluation, preserve directive precedence, validate before rendering/warnings and buffer output before replacement. 34 exact source/native CLI observations and native failed-render/option checks; C/Crystal output, debug/trace/report surfaces and constructor/API domains remain scoped. See plans/parity/grammar-diagnostics.md. CLI/report API phase: 70 complete paired source/native/Logos observations now cover Logger output/IO returns, Reporter option routing/ordering/return values, Tracer keyword/Hash routing and all five public tracer subclasses, duration-disabled behavior and Command workflow order across file/STDIN inputs; five explicit boundaries preserve the CLI-only tracer alias, optional profile-gem modules, Command conflict class and header/C-Crystal/TTY/profile surfaces. Native Command now mirrors the source workflow and CLI delegates to it; C template output, header support, profile gems and TTY error styling remain explicit boundaries. See plans/parity/cli-report-api-contracts.md. Final acceptance review: retained partial evidence; native implementation and phase boundaries reviewed in residual-api-boundaries.md and full-acceptance-closeout.md."
+        "notes": "Legacy declaration decision: lib/lrama/command.rb::method::render_output; original notes: Phase 1 diagnostic workflows seed CLI definitions/locations before node evaluation, preserve directive precedence, validate before rendering/warnings and buffer output before replacement. 34 exact source/native CLI observations and native failed-render/option checks; C/Crystal output, debug/trace/report surfaces and constructor/API domains remain scoped. See plans/parity/grammar-diagnostics.md. CLI/report API phase: 70 complete paired source/native/Logos observations now cover Logger output/IO returns, Reporter option routing/ordering/return values, Tracer keyword/Hash routing and all five public tracer subclasses, duration-disabled behavior and Command workflow order across file/STDIN inputs; five explicit boundaries preserve the CLI-only tracer alias, optional profile-gem modules, Command conflict class and header/C-Crystal/TTY/profile surfaces. Native Command now mirrors the source workflow and CLI delegates to it; C template output, header support, profile gems and TTY error styling remain explicit boundaries. See plans/parity/cli-report-api-contracts.md. Final acceptance review: retained partial evidence; native implementation and phase boundaries reviewed in residual-api-boundaries.md and full-acceptance-closeout.md. C1 native-generator correctness: LALR/IELR use ordinary maximal-munch/identity-priority scanning; automatic profiles are PSLR-only. Four Red .y/.crg mode executions become sixteen passing frontend/backend configurations (256 native status/result/profile-call/token records), with sixteen pinned-source C status/result controls. Explicit profile metadata/scans remain available; contextual consumers opt into PSLR with lexical precedence. See docs/receipts/token-profile-correctness/README.md. Native C/Crystal output and experimental PSLR domains remain partial; no new ported claim."
       },
       "references": [
         {
@@ -2842,6 +2842,26 @@
         {
           "role": "documentation",
           "locator": "plans/receipts/full-acceptance/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/generator/templates/parser.ecr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/token_profile_correctness.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/token_profile_correctness/source.y",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/receipts/token-profile-correctness/README.md",
           "scheme": "path"
         }
       ]
@@ -37801,7 +37821,7 @@
       },
       "decision": {
         "recorded_status": "partial",
-        "notes": "Legacy declaration decision: lib/lrama/output.rb::method::render; original notes: Phase 2 native executable projection: first-RHS defaults, midrule frames, typed values, locations/initial action and five ordered hooks execute with parse parameters. 192 parses across eight configurations and complete normal/midrule/recovery traces agree with six source-generated C programs. Ruby Output API, C formatting, unsupported code/destructor/printer/CST surfaces remain outside scope. See plans/parity/generated-runtime-execution.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Final acceptance review: retained partial evidence; native implementation and phase boundaries reviewed in residual-api-boundaries.md and full-acceptance-closeout.md."
+        "notes": "Legacy declaration decision: lib/lrama/output.rb::method::render; original notes: Phase 2 native executable projection: first-RHS defaults, midrule frames, typed values, locations/initial action and five ordered hooks execute with parse parameters. 192 parses across eight configurations and complete normal/midrule/recovery traces agree with six source-generated C programs. Ruby Output API, C formatting, unsupported code/destructor/printer/CST surfaces remain outside scope. See plans/parity/generated-runtime-execution.md. Auxiliary-code phase: one canonical Auxiliary object backs root writer/native reader views and both output snippets. Five Red/Green regressions plus 21 scoped paired text/line/default/setter/clear/output observations per frontend cover UTF-8 and Int32 metadata. Actual source/native programs execute post-consumer edits in a separate integration gate. Whole Auxiliary/Grammar/Output APIs remain partial for native integer/String/type and C/Crystal output/template boundaries; see plans/parity/auxiliary-code-projections.md. Source root writers address stored @aux directly, including when a subclass overrides its public reader. Final acceptance review: retained partial evidence; native implementation and phase boundaries reviewed in residual-api-boundaries.md and full-acceptance-closeout.md. C1 native-generator correctness: LALR/IELR use ordinary maximal-munch/identity-priority scanning; automatic profiles are PSLR-only. Four Red .y/.crg mode executions become sixteen passing frontend/backend configurations (256 native status/result/profile-call/token records), with sixteen pinned-source C status/result controls. Explicit profile metadata/scans remain available; contextual consumers opt into PSLR with lexical precedence. See docs/receipts/token-profile-correctness/README.md. Native C/Crystal output and experimental PSLR domains remain partial; no new ported claim."
       },
       "references": [
         {
@@ -37902,6 +37922,21 @@
         {
           "role": "documentation",
           "locator": "plans/receipts/full-acceptance/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/token_profile_correctness.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/token_profile_correctness/source.y",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/receipts/token-profile-correctness/README.md",
           "scheme": "path"
         }
       ]

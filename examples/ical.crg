@@ -9,7 +9,7 @@
 grammar Ical
   start document
   locations
-  lr :ielr
+  lr :pslr
   expect 0
 
   prologue <<<
@@ -371,6 +371,19 @@ end
     token RPAREN : String = ")"
     token LESS : String = "<"
     token GREATER : String = ">"
+
+    # TEXT and IDENT overlap intentionally: contextual scanning is explicit in
+    # PSLR, with declaration-priority identity and longest-match length rules.
+    lex_prec IDENT <~ BEGIN
+    lex_prec IDENT <~ END
+    lex_prec IDENT <~ EXPR_PROPERTY
+    lex_prec TEXT <~ BEGIN
+    lex_prec TEXT <~ END
+    lex_prec TEXT <~ EXPR_PROPERTY
+    lex_prec TEXT <~ IDENT
+    lex_prec DQUOTE -~ QSTRING
+    lex_prec BACKSLASH -~ ESCAPE
+    lex_prec TEXT <~ INTEGER
 
     error_token TEXT => "?"
     error_token IDENT => "X-REPAIRED"

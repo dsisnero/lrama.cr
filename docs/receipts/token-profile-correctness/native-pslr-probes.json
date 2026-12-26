@@ -1,0 +1,14 @@
+[
+  {
+    "name": "nullable",
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "name": "vendor_syntax",
+    "status": 1,
+    "stdout": "",
+    "stderr": "temp/pslr-review/probes/vendor_syntax.y:2:0: Unexpected token\n   2 | %token-pattern A /a/\n     | ^\n"
+  }
+]

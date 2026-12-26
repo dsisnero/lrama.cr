@@ -1,0 +1,2 @@
+bash spec/integration/token_profile_correctness.sh
+LALR/IELR preserve maximal-munch and identity priority for .y/.crg, plain/custom lexer controls and both generated backends.

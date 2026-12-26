@@ -8,6 +8,12 @@ supported.
 
 ## Quick mapping
 
+PSLR directive entries below describe conceptual equivalents. The native `.y`
+frontend does not yet accept upstream `%token-pattern`/`%lex-prec` syntax; use the
+supported native `%lexer` extension or `.crg` declarations, and keep syntax
+compatibility separate from runtime conformance. [Verified boundaries](pslr-verification.md).
+
+
 | `.y` syntax | `.crg` syntax |
 | --- | --- |
 | `%token NAME` / `%type` | `tokens do token NAME : Type = /pattern/ ... end` and rule return types |

@@ -585,9 +585,12 @@ end
   selected shifts, reduce lookaheads (`State#acceptable_reduce_lookahead`,
   including item-lookahead fallback for default reductions and empty-rule
   follow sets), remove nonassoc error tokens, inject `YYLAYOUT*` terminal
-  numbers, and expand transitive `lex_tie` groups from `LexerSpec`. Parser
-  lookahead calls `lexer.next_token_for(state_profile_for(current_state))`
-  when the current state has a non-empty profile; `Runtime::Lexer#next_token_for`
+  numbers, and expand transitive `lex_tie` groups from `LexerSpec`. LALR/IELR
+  parsers use ordinary `next_token` scanning; their shift-only profiles are
+  metadata and remain available for explicit caller-directed scans. Only PSLR
+  parser lookahead automatically calls
+  `lexer.next_token_for(state_profile_for(current_state))` for a non-empty
+  profile; `Runtime::Lexer#next_token_for`
   defaults to `next_token`, and generated default lexers fall back to plain
   `next_token` (with index/location rollback) when a profile scan matches no
   token. PSLR (`lr :pslr`) profile/fallback scanning applies generated
