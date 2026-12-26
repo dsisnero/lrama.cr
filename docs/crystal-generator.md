@@ -4,7 +4,7 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `2d60d31`; branch has not been pushed)
+- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `0b3dd2f`; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix` (the iCalendar `.y` example was converted to [examples/ical.crg](../examples/ical.crg))
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md); [migration guide](crg-migration.md)
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
@@ -25,8 +25,8 @@ bash spec/integration/crystal_generator_features.sh
 ```
 
 Latest verified gates (2026-12-25):
-- full specs: **1,719 examples, 0 failures**
-- lint: **247 files, 0 failures**
+- full specs: **1,727 examples, 0 failures**
+- lint: **251 files, 0 failures**
 - `make spec-crg`: passes across default and Logos backends plus `pslr_fixtures.sh` upstream fixture scenarios (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction, named layout tokens and template/shift/mixed/layout/action/fallback fixtures, heredoc actions and safe repair flags)
 - `make spec-logos`: default/Logos lexer specs and `logos_generated_lexer.sh` pass
 - `spec/integration/crystal_generator_features.sh`: passes default/Logos lexer error tokens and native types
@@ -76,6 +76,7 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 | `e204811` | Layout-text accumulation: generated lexers expose `layout_text`/`layout_length` for the next token converter/action across normal, profile and fallback scans |
 | `77f84d2` | Codespan runtime diagnostics: token byte ranges, generated lexer `diagnostic_source`, primary labels for syntax/recovery errors, `render_diagnostics`/`emit_diagnostics`, MiniLang snippet rendering and regenerated example parsers |
 | `2d60d31` | Action diagnostics and predicate spans: `report_error`/`add_diagnostic` with code/label/notes/spans, predicate lookahead labels, expected-token notes, Codespan config pass-through, reserved parse-param names and generated-action integration coverage |
+| `0b3dd2f` | Menhir-style recovery: `.y` `%on_error_reduce` and `.crg` `on_error_reduce` directives with group priority, state/table fallback selection, ineffective-directive warnings, `--report=errors`/`list-errors` reachable-error inputs, and generated recovery traces |
 
 ## Current `.crg` capabilities
 
@@ -479,24 +480,23 @@ Completed:
   runtime/iCalendar/generated-action specs cover coded diagnostics, spans,
   notes, display styles and snippet rendering.
 
-#### P1 — Menhir-style recovery: `%on_error_reduce` and `--list-errors`
+#### P1 — Menhir-style recovery: `%on_error_reduce` and error reports (completed in `0b3dd2f`)
 
-Needed:
-- Choose and document exact `.y`/`.crg` syntax: Menhir-compatible
-  `%on_error_reduce` in `.y` plus a `.crg` declaration/annotation; reject unknown
-  symbols and warn on ineffective directives.
-- Carry per-state on-error-reduce candidates through `Grammar`, `States` and
-  generated parser tables.
-- Runtime: when recovering through the error token, prefer declared reductions
-  before heuristic synchronization/insertion; preserve current behavior when no
-  directive exists.
-- Add `--list-errors` (or explicit `--report=errors` if lifecycle snapshots favor
-  it) enumerating reachable error states and shortest triggering token paths;
-  update CLI help/lifecycle snapshots only for intentional new surface.
-- Port representative Menhir error-case fixtures and add golden recovery traces.
-- First task/exit check: a grammar where declared on-error reduction changes the
-  recovered token sequence/status, while a no-directive grammar matches today's
-  trace.
+Completed:
+- `.y` supports Menhir-compatible space-separated `%on_error_reduce` groups;
+  `.crg` supports repeatable comma-separated `on_error_reduce` directives.
+  Later declaration groups have higher priority and group members share priority.
+- Unknown symbols and terminals are rejected with source locations; `-W` warns
+  when a declared symbol never selects an error reduction.
+- After conflict resolution, unique highest-priority ready reduce items become
+  per-state `on_error_reduce_rule`; table generation uses the rule as the error
+  fallback (Menhir §4.1.8) while keeping explicit shifts/reductions, and leaves
+  behavior unchanged without directives.
+- `--report=errors` (alias `--report=list-errors`) emits `Reachable Error States`
+  with expected/unexpected tokens and shortest triggering token inputs; it is
+  opt-in and excluded from `--report=all` to preserve lifecycle snapshots.
+- Runtime/iCalendar/full specs and generated-parser integration cover
+  with-directive recovery/status differences and no-directive baselines.
 
 #### P2 — Upstream PSLR parity completion (upstream Lrama)
 

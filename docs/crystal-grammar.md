@@ -460,6 +460,10 @@ end
   (§3.6), and default-on parser LAC (§3.5.2); fixture/benchmark coverage lives
   under `spec/fixtures/pslr` and `scripts/benchmarks/pslr_generated.sh`.
 - `expect N`: equivalent to `%expect N`.
+- `on_error_reduce NAME, ...`: repeatable Menhir-style extra-reduction
+  declarations. Each directive is a priority group (later groups higher); in
+  states with a unique highest-priority ready reduce item, invalid lookahead
+  falls back to that reduction instead of erroring immediately (§4.1.8).
 
 ### 4.2 Tokens block
 
@@ -1138,8 +1142,10 @@ Planned work, highest value first:
 - **P0 diagnostics completion** (completed in `2d60d31`): coded/labeled
   action diagnostics, predicate lookahead spans, expected-token notes and
   Codespan configuration.
-- **P1 Menhir recovery**: `%on_error_reduce` declarations and `--list-errors`
-  error-state/path enumeration with golden recovery traces.
+- **P1 Menhir recovery** (completed in `0b3dd2f`): `%on_error_reduce` /
+  `on_error_reduce` declarations with priorities, table error fallback,
+  ineffective-directive warnings and `--report=errors`/`list-errors`
+  error-state paths with golden recovery traces.
 - **P2 upstream PSLR parity**: path-dependent fallback profiles, full reports,
   useless `lex_prec` diagnostics, EOF layout text and full conformance fixtures.
 - **P3 Bison hooks**: Crystal runtime `%printer`/`%destructor` dispatch for typed

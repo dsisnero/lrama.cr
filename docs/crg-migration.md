@@ -26,6 +26,7 @@ supported.
 | `%lex-tie A, B` / `%lex-no-tie A, B` | `lex_tie A, B` / `lex_no_tie A, B` |
 | `%token-pattern YYLAYOUT_WS /.../` | `token YYLAYOUT_WS : String = /.../` (auto-detected as layout) |
 | `%error-token { $$ = expr; } NAME` | `error_token NAME => expr` inside `tokens do` |
+| `%on_error_reduce expr stmt` | `on_error_reduce expr, stmt` (repeatable priority groups) |
 | `alt %prec NAME` | `| @[precedence(:NAME)] ... => ...` on the alternative |
 | `error` in a rule | `| error => ...` (same recovery runtime) |
 | `prologue` / `epilogue` | `prologue <<< ... >>>` / `epilogue <<< ... >>>` |
@@ -118,6 +119,8 @@ temp/minilang_parser < examples/minilang_input.txt
   required.
 - `layout` rules accumulate their text for the next token converter/action via
   `layout_text` and `layout_length`.
+- `on_error_reduce` marks nonterminals eligible for Menhir-style extra
+  reductions on invalid lookahead; later directives have higher priority.
 
 ## Intentional `.crg` boundaries
 

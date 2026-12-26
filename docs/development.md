@@ -151,6 +151,16 @@ lexers provide it automatically). Layout tokens accumulate their
 matched source in `lexer.layout_text` (and `layout_length`) for the next token
 converter/action.
 
+Use `%on_error_reduce NAME ...` in `.y` grammars or repeatable
+`on_error_reduce NAME, ...` declarations in `.crg` grammars to select
+Menhir-style extra reductions on invalid lookahead. Each declaration is a
+priority group (later groups win); after conflict resolution a unique
+highest-priority ready reduction becomes that state's error fallback. Unknown
+or terminal targets fail validation, and `-W` warns about directives that never
+select a reduction. `--report=errors` (alias `--report=list-errors`) writes
+`Reachable Error States` with expected/unexpected tokens and shortest
+triggering inputs; it is opt-in and not part of `--report=all`.
+
 The five `%after-shift`, `%before-reduce`, `%after-reduce`,
 `%after-shift-error-token` and `%after-pop-stack` hooks call the declared native
 function with all parse parameters; reduction/pop callbacks receive length first.
