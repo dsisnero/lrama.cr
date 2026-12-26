@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Small-context resume:** start with [START_HERE](handoff/generator/START_HERE.md)
+and only the active phase packet. Executable opt-in Red seeds are prepared for
+C2-C5; do not preload this entire history or interpret normal-gate Green as
+correctness acceptance.
+
+
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
 - **Review baseline:** `2955fdc` (latest implementation commit `5667cec`); subsequent correctness work is recorded below and in the linked phase plan.
@@ -13,11 +19,10 @@
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer,synthetic}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/scanner_accepts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
 - **Fixtures/benchmarks/examples:** `spec/fixtures/pslr/*.crg`, `spec/integration/pslr_fixtures.sh`, `scripts/benchmarks/{pslr_generated,crg_vs_y}.{cr,sh}`, [PSLR results](../benchmarks/pslr_generated.md), [crg/y results](../benchmarks/crg_vs_y.md), [MiniLang](../examples/minilang.crg), [iCalendar](../examples/ical.crg)
-- **Current focus:** C1 token-profile correctness is complete; C2 LAC/error-reduction
-  interaction is next. C2–C5 remain acceptance blockers; convenience work is deferred.
+- **Current focus:** C1 is complete. C2 LAC/error-reduction is next; run
+  `make spec-correctness-c2` using the prepared fixtures and [C2 packet](handoff/generator/C2.md). C2–C5 remain acceptance blockers; convenience work is deferred.
   [Findings, Red contracts and exit criteria](generator-correctness.md).
-- **Ordered Next up:** C2 LAC/error-reduction interaction (first add the failing
-  LAC-enabled recovery variants) → C3 replayable error-state witnesses → C4 Crystal regex preservation →
+- **Ordered Next up:** C2 shared LAC/error-reduction repair (Red seeds ready) → C3 replayable error-state witnesses → C4 Crystal regex preservation →
   pinned PSLR conformance → compatibility/performance qualification. Finish each
   phase's gates, evidence and commit/sync before advancing.
 - **Ease-of-use additions:** deferred until the correctness acceptance criteria pass.

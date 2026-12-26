@@ -1,0 +1,48 @@
+.EF
+
+Failures:
+
+  1) C4 deferred: regex literals are opaque to location rewriting preserves literal content when locations are enabled
+     Failure/Error: regex_action(true).should contain("/@x/")
+
+       Expected:   "        /location_stack[stack_base + 0]/.matches?(x)"
+       to include: "/@x/"
+
+     # spec/deferred/generator_correctness/c4_regex_literals.cr:35
+
+  2) C4 deferred: regex literals are opaque to location rewriting does not require locations for @x inside a regex
+
+       deferred.crg:7:14: @x requires `locations`
+          7 |     | x: A => /@x/.matches?(x)
+            |               ^~~~~~~~~~~~~~~~
+        (ParseError)
+         from src/lrama/crg/lowerer.cr:1411:9 in 'error'
+         from src/lrama/crg/lowerer.cr:1310:15 in 'rewrite_location_chars'
+         from src/lrama/crg/lowerer.cr:1225:9 in 'rewrite_locations'
+         from src/lrama/crg/lowerer.cr:1061:53 in 'build_native_action'
+         from src/lrama/crg/lowerer.cr:692:24 in 'build_rules'
+         from src/lrama/crg/lowerer.cr:84:9 in 'lower'
+         from spec/deferred/generator_correctness/support.cr:17:15 in 'lower_crg'
+         from ./c4_regex_literals.cr:17:13 in 'regex_action'
+         from spec/deferred/generator_correctness/c4_regex_literals.cr:31:5 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+Finished in 3.59 milliseconds
+3 examples, 1 failures, 1 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/deferred/generator_correctness/c4_regex_literals.cr:34 # C4 deferred: regex literals are opaque to location rewriting preserves literal content when locations are enabled
+crystal spec spec/deferred/generator_correctness/c4_regex_literals.cr:30 # C4 deferred: regex literals are opaque to location rewriting does not require locations for @x inside a regex

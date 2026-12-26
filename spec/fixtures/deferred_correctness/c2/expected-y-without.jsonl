@@ -1,0 +1,4 @@
+["a b",0,"ab",[],["initial","shift","shift","before:2","reduce:start","after:2","shift"],["A","B","end of file"]]
+["a x c",1,null,["syntax error, expected: B","Skipping unexpected token: BAD"],["initial","shift","error:BAD","pop:1"],["A","BAD"]]
+["x",1,null,["syntax error, expected: A","Skipping unexpected token: BAD"],["initial","error:BAD"],["BAD"]]
+["lac",false]

@@ -501,6 +501,9 @@ help:
 	@echo "  spec-cli-lifecycle - Compare CLI options, input lifecycle, boundaries and execution"
 	@echo "  spec-cli-report - Compare command/logger/reporter/tracer contracts and boundaries"
 	@echo "  spec-crg           - Generate and execute .crg grammar parsers across lexer backends"
+	@echo "  spec-correctness-open - Run opt-in C2-C5 contracts (currently expected nonzero)"
+	@echo "  spec-correctness-c2[-full] - Run fast/full LAC and error-reduction contracts"
+	@echo "  spec-correctness-c3/c4/c5 - Run the named open correctness contract"
 	@echo "  porting-adoption - Exercise receipts, fresh clones and rejection checks"
 	@echo "  inventory-legacy - Validate frozen regex migration inputs"
 	@echo "  porting-readiness - Replay full-scope discovery and strict migration provenance"
@@ -522,3 +525,18 @@ help:
 .PHONY: spec-token-profile-correctness
 spec-token-profile-correctness:
 	bash spec/integration/token_profile_correctness.sh
+
+# Opt-in real failing contracts. They are not normal-gate passes or skipped specs.
+.PHONY: spec-correctness-open spec-correctness-c2 spec-correctness-c2-full spec-correctness-c3 spec-correctness-c4 spec-correctness-c5
+spec-correctness-open:
+	python3 scripts/audit/deferred_correctness.py all
+spec-correctness-c2:
+	python3 scripts/audit/deferred_correctness.py c2
+spec-correctness-c2-full:
+	python3 scripts/audit/deferred_correctness.py c2 --full
+spec-correctness-c3:
+	python3 scripts/audit/deferred_correctness.py c3
+spec-correctness-c4:
+	python3 scripts/audit/deferred_correctness.py c4
+spec-correctness-c5:
+	python3 scripts/audit/deferred_correctness.py c5

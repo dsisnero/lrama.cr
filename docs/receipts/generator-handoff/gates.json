@@ -1,0 +1,67 @@
+{
+  "reviewed_baseline": "ca4cde6",
+  "production_changed": false,
+  "parity_status_changed": false,
+  "notes": [
+    "C3-C5 exit codes are direct Python runner statuses; Make reports 2 for recipe failure.",
+    "Deferred seeds are intentional Red and are excluded from default discovery."
+  ],
+  "checks": [
+    {
+      "command": "make spec-correctness-c2-full",
+      "exit": 2,
+      "observation": "80 generated configurations; 24 contract failures, 56 controls pass; 4 pure LAC controls pass",
+      "log": "c2-full.txt",
+      "sha256": "9ec2c803e69dad3e9e70ce99fa7439728d704daffe69acb12becf497b8f54d96"
+    },
+    {
+      "command": "python3 scripts/audit/deferred_correctness.py c3",
+      "exit": 1,
+      "observation": "3 examples; 2 failures; helper control passes",
+      "log": "c3.txt",
+      "sha256": "4e8f61c5796f272e20c29a84d9011f9d1d292f83377fd7255ba1a9815cba10ba"
+    },
+    {
+      "command": "python3 scripts/audit/deferred_correctness.py c4",
+      "exit": 1,
+      "observation": "3 examples; 1 failure, 1 expected production ParseError; helper control passes",
+      "log": "c4.txt",
+      "sha256": "a89b33890cb9af65f6f4a3ca9a02e5e438cb1bc06a414d76e0621ab75686b6cf"
+    },
+    {
+      "command": "python3 scripts/audit/deferred_correctness.py c5",
+      "exit": 1,
+      "observation": "6 examples; 4 failures, 2 controls pass",
+      "log": "c5.txt",
+      "sha256": "f3ffb808737da5bcabf3db76789806ffa94825e2bb1f25569021db1d744ce1f2"
+    },
+    {
+      "command": "make lint",
+      "exit": 0,
+      "observation": "257 files, 0 failures",
+      "log": "lint.txt",
+      "sha256": "24fa92c372017ae669f005d404040c7c0bfdf847d9dc555aeabedda00cfff913"
+    },
+    {
+      "command": "make test",
+      "exit": 0,
+      "observation": "1731 examples, 0 failures/errors/pending",
+      "log": "test.txt",
+      "sha256": "0cd415d5d2bf0c07aeafaf8acac367b35671f9bb2601bbef6e23e960db0f9e03"
+    },
+    {
+      "command": "make inventory-preflight inventory",
+      "exit": 2,
+      "observation": "preflight passes; known shared-store stale references fail audit",
+      "log": "inventory-root.txt",
+      "sha256": "910d78abccc4ff06fca87dc7a62ecbd788dcd1dec1700fffb59950adae71c44a"
+    },
+    {
+      "command": "make -C temp/generator-handoff-inventory inventory-preflight inventory",
+      "exit": 0,
+      "observation": "1982 rows; pinned source, references/export match; 17 known provider warnings; isolated tracked snapshot with working changes",
+      "log": "inventory-isolated.txt",
+      "sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+.FF
+
+Failures:
+
+  1) C3 deferred: executable error-state witnesses never advertises an accepted input or a different error state
+     Failure/Error: replay.error_state.should eq(entry.state_id)
+
+       Expected: 4
+            got: 1
+
+     # spec/deferred/generator_correctness/c3_error_witnesses.cr:23
+
+  2) C3 deferred: executable error-state witnesses retains a longer valid witness when the shortest derivation is shadowed
+     Failure/Error: entry.inputs.any? do |input|
+
+       Expected: true
+            got: false
+
+     # spec/deferred/generator_correctness/c3_error_witnesses.cr:63
+
+Finished in 5.31 milliseconds
+3 examples, 2 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/deferred/generator_correctness/c3_error_witnesses.cr:49 # C3 deferred: executable error-state witnesses never advertises an accepted input or a different error state
+crystal spec spec/deferred/generator_correctness/c3_error_witnesses.cr:53 # C3 deferred: executable error-state witnesses retains a longer valid witness when the shortest derivation is shadowed

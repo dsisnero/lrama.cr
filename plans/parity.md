@@ -5,7 +5,8 @@
 - **Native generator branch:** on `feat/crystal-idiomatic-generator`, follow
   [the correctness-first branch plan](../docs/generator-correctness.md). C1
   token-profile repair is complete; C2 LAC/error reductions
-  is next. The vendor baseline and all ported counts remain unchanged.
+  is next; [the low-context handoff](../docs/handoff/generator/START_HERE.md)
+  supplies runnable Red seeds. Vendor baseline and ported counts stay unchanged.
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 

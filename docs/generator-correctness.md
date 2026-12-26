@@ -8,6 +8,10 @@ Do not alter the reference submodules or preserved stash during these repairs.
 
 ## Where we are and ordered next work
 
+For a smaller model/context, read [the executable handoff](handoff/generator/START_HERE.md)
+and only its active phase packet. Prepared opt-in Red contracts do not fix or close
+the remaining phases. Default gates intentionally do not execute those open seeds.
+
 The existing 251-file lint gate and 1,731 specs pass at the review baseline.
 Additional probes reproduced four acceptance-blocking defects. C1 is closed below;
 C2–C4 and the C5 conformance gaps remain open. Implementation history alone does
@@ -15,8 +19,8 @@ not close a finding.
 
 1. **C1 — complete:** ordinary LALR/IELR tokenization is restored; Red/Green,
    generated execution, sequential gates and scoped parity evidence are recorded.
-2. **C2 — active next:** first add the LAC-enabled variants of the existing
-   `on_error_reduce` recovery fixture and confirm the status/result Red below.
+2. **C2 — active next:** `make spec-correctness-c2` now runs the prepared Red
+   variants; follow its packet and full matrix before closing the repair.
 3. **C3 — queued:** generate error-state witnesses that replay to their claimed state.
 4. **C4 — queued:** preserve regex literals when rewriting Crystal action references.
 5. **C5 — queued:** finish the pinned upstream PSLR conformance matrix and record
@@ -24,9 +28,10 @@ not close a finding.
 6. **C6 — queued:** qualify compatibility and performance before considering
    additional APIs. Ease-of-use roadmap items remain deferred.
 
-Review scratch probes are under `temp/branch-review/`; this document records the
-contracts independently because scratch data is ignored. Promote reproductions
-to maintained tests/fixtures before changing production behavior.
+The opt-in contracts under `spec/deferred/generator_correctness/` and fixtures
+under `spec/fixtures/deferred_correctness/` are maintained, runnable seeds.
+Scratch probes are not needed to resume. Promote repaired seeds to the default
+suite/integration gates before closing their phase.
 
 ## C1 — LALR/IELR token profiles (P1; complete)
 
@@ -111,8 +116,8 @@ the recovery state; skipping LAC only after recovery begins does not solve it.
 Input `a x c` returns status 0/result `"c"`/one diagnostic. Adding
 `--define=parse.lac=full` returns status 1/nil/two diagnostics.
 
-**Red:** preserve the existing successful recovery assertion and add LAC-enabled
-variants. Cover `.y` and `.crg`, explicit LALR/IELR LAC and default PSLR LAC.
+**Red:** run `make spec-correctness-c2`; LAC-enabled variants, traces and passing
+non-LAC/directive-free controls are prepared. Preserve their assertions. Cover `.y` and `.crg`, explicit LALR/IELR LAC and default PSLR LAC.
 Assert recovery status/result, diagnostics, reduction and hook order, and input
 consumption. Define the expected interaction from the intended error-reduction
 contract; do not disable LAC globally or discard its expected-token guarantees.

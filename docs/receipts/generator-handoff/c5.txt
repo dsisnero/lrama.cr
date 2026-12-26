@@ -1,0 +1,41 @@
+.FF.FF
+
+Failures:
+
+  1) C5 deferred: PSLR patterns must be nonempty (LEX-02 seed) rejects /a*/ in .y with a grammar diagnostic
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/deferred/generator_correctness/c5_nullable_patterns.cr:43
+
+  2) C5 deferred: PSLR patterns must be nonempty (LEX-02 seed) rejects /a?/ in .y with a grammar diagnostic
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/deferred/generator_correctness/c5_nullable_patterns.cr:43
+
+  3) C5 deferred: PSLR patterns must be nonempty (LEX-02 seed) rejects /a*/ in .crg with a grammar diagnostic
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/deferred/generator_correctness/c5_nullable_patterns.cr:43
+
+  4) C5 deferred: PSLR patterns must be nonempty (LEX-02 seed) rejects /a?/ in .crg with a grammar diagnostic
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/deferred/generator_correctness/c5_nullable_patterns.cr:43
+
+Finished in 9.5 milliseconds
+6 examples, 4 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/deferred/generator_correctness/c5_nullable_patterns.cr:42 # C5 deferred: PSLR patterns must be nonempty (LEX-02 seed) rejects /a*/ in .y with a grammar diagnostic
+crystal spec spec/deferred/generator_correctness/c5_nullable_patterns.cr:42 # C5 deferred: PSLR patterns must be nonempty (LEX-02 seed) rejects /a?/ in .y with a grammar diagnostic
+crystal spec spec/deferred/generator_correctness/c5_nullable_patterns.cr:42 # C5 deferred: PSLR patterns must be nonempty (LEX-02 seed) rejects /a*/ in .crg with a grammar diagnostic
+crystal spec spec/deferred/generator_correctness/c5_nullable_patterns.cr:42 # C5 deferred: PSLR patterns must be nonempty (LEX-02 seed) rejects /a?/ in .crg with a grammar diagnostic

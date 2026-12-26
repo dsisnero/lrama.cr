@@ -1,0 +1,20 @@
+grammar DeferredRecovery
+  start start
+  lr :@LR_TYPE@
+  tokens do
+    skip /[ \t]+/
+    token A : String = "a"
+    token B : String = "b"
+    token C : String = "c"
+    token BAD : String = "x"
+  end
+  on_error_reduce x
+  rule start : String
+    | x, B => "b"
+    | x, error, C => "c"
+    | A, B => "ab"
+  end
+  rule x : String
+    | A => "x"
+  end
+end
