@@ -137,9 +137,17 @@ Parser diagnostics are Codespan diagnostics with primary labels attached to the
 offending token. Generated lexers expose `diagnostic_source` and attach byte
 ranges to tokens, so source spans work even without `%locations`; custom lexers
 can implement `diagnostic_source` or `source` and provide token byte ranges or
-locations. Use `parser.render_diagnostics(file_name)` or
-`parser.emit_diagnostics(io, file_name)` to render rich snippets such as
-`<stdin>:line:column` headers and caret labels. Layout tokens accumulate their
+locations. Use `parser.render_diagnostics(file_name, config)` or
+`parser.emit_diagnostics(io, file_name, config)` to render rich snippets such as
+`<stdin>:line:column` headers and caret labels; the optional Codespan
+`Term::Config` controls display style and snippet formatting. Syntax errors
+record expected tokens as diagnostic notes while preserving the existing
+`.message` strings, and predicate failures label the available lookahead token.
+Action/converter code can emit custom diagnostics with
+`report_error(message, code:, label:, note:, notes:, token:, location:, byte_range:)`
+or `add_diagnostic(severity, message, ...)`; byte ranges are exclusive and
+clamped to the diagnostic source, so labels require a lexer source (generated
+lexers provide it automatically). Layout tokens accumulate their
 matched source in `lexer.layout_text` (and `layout_length`) for the next token
 converter/action.
 

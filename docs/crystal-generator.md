@@ -4,7 +4,7 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `77f84d2`; branch has not been pushed)
+- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `2d60d31`; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix` (the iCalendar `.y` example was converted to [examples/ical.crg](../examples/ical.crg))
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md); [migration guide](crg-migration.md)
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
@@ -25,7 +25,7 @@ bash spec/integration/crystal_generator_features.sh
 ```
 
 Latest verified gates (2026-12-25):
-- full specs: **1,714 examples, 0 failures**
+- full specs: **1,719 examples, 0 failures**
 - lint: **247 files, 0 failures**
 - `make spec-crg`: passes across default and Logos backends plus `pslr_fixtures.sh` upstream fixture scenarios (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction, named layout tokens and template/shift/mixed/layout/action/fallback fixtures, heredoc actions and safe repair flags)
 - `make spec-logos`: default/Logos lexer specs and `logos_generated_lexer.sh` pass
@@ -75,6 +75,7 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 | `cd4ad7e` | `.crg` automatic runtime require: generated parsers require runtime by default using a CLI-relative path (or `lrama/runtime` directly), with `native.require` override; removed manual runtime requires from `.crg` examples/fixtures |
 | `e204811` | Layout-text accumulation: generated lexers expose `layout_text`/`layout_length` for the next token converter/action across normal, profile and fallback scans |
 | `77f84d2` | Codespan runtime diagnostics: token byte ranges, generated lexer `diagnostic_source`, primary labels for syntax/recovery errors, `render_diagnostics`/`emit_diagnostics`, MiniLang snippet rendering and regenerated example parsers |
+| `2d60d31` | Action diagnostics and predicate spans: `report_error`/`add_diagnostic` with code/label/notes/spans, predicate lookahead labels, expected-token notes, Codespan config pass-through, reserved parse-param names and generated-action integration coverage |
 
 ## Current `.crg` capabilities
 
@@ -464,23 +465,19 @@ remaining work is ordered by expected value. Each item needs a focused Red spec
 or fixture, implementation, relevant gates, and a plan/ledger refresh before
 commit.
 
-#### P0 — Diagnostics completion (Bison/pest/winnow; partially complete)
+#### P0 — Diagnostics completion (completed in `2d60d31`)
 
-Completed basis: primary Codespan labels from token byte ranges/location
-fallback plus `render_diagnostics`/`emit_diagnostics`.
-
-Needed:
-- Add a parser/action diagnostic API (for example `report_error` /
-  `add_diagnostic`) that can attach a code, label message, notes and an optional
-  token/location/byte span to semantic-action or predicate errors.
-- Label predicate failures with the current lookahead when available; keep
-  fail-fast and recovery callback behavior unchanged.
-- Add expected-token notes/labels without changing existing diagnostic `.message`
-  strings that tests and examples depend on.
-- Pass Codespan display/style configuration through the convenience methods and
-  document the custom-lexer source/byte-range contract.
-- First task/exit check: a spec asserting action-emitted coded diagnostics render
-  snippets, plus existing diagnostics/integration tests staying unchanged.
+Completed:
+- Parser/action diagnostic API: `report_error` and `add_diagnostic` accept
+  Codespan severity, code, label, note/notes and token/location/exclusive byte
+  range targeting; new API names are reserved for parse params.
+- Predicate failures attach primary labels from available lookahead while
+  preserving fail-fast and recovery callback behavior.
+- Syntax errors preserve existing `.message` strings and add expected-token
+  notes; `render_diagnostics`/`emit_diagnostics` pass Codespan display config.
+- Development docs describe the custom-lexer source/byte-range contract;
+  runtime/iCalendar/generated-action specs cover coded diagnostics, spans,
+  notes, display styles and snippet rendering.
 
 #### P1 — Menhir-style recovery: `%on_error_reduce` and `--list-errors`
 

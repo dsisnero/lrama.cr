@@ -1135,8 +1135,9 @@ Detailed tasks, first checks and exit criteria live in the ordered roadmap in
 [docs/crystal-generator.md](crystal-generator.md).
 Planned work, highest value first:
 
-- **P0 diagnostics completion**: actionable coded/labeled diagnostics from
-  semantic actions and predicates, expected-token notes, Codespan configuration.
+- **P0 diagnostics completion** (completed in `2d60d31`): coded/labeled
+  action diagnostics, predicate lookahead spans, expected-token notes and
+  Codespan configuration.
 - **P1 Menhir recovery**: `%on_error_reduce` declarations and `--list-errors`
   error-state/path enumeration with golden recovery traces.
 - **P2 upstream PSLR parity**: path-dependent fallback profiles, full reports,
