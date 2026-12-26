@@ -442,7 +442,7 @@ module Lrama
         cases
       end
 
-      PARSER_PARAM_RESERVED_NAMES = %w[debug state_stack value_stack location_stack error_status in_error_state diagnostics lookahead_buffer lookahead_pos current_lexer cst_data cst_markers cst_stack initial_location reduction_location runtime_initial_action runtime_after_shift runtime_before_reduce runtime_after_reduce runtime_after_shift_error_token runtime_after_pop_stack]
+      PARSER_PARAM_RESERVED_NAMES = %w[debug state_stack value_stack location_stack error_status in_error_state diagnostics diagnostic_source report_error add_diagnostic render_diagnostics emit_diagnostics lookahead_buffer lookahead_pos current_lexer cst_data cst_markers cst_stack initial_location reduction_location runtime_initial_action runtime_after_shift runtime_before_reduce runtime_after_reduce runtime_after_shift_error_token runtime_after_pop_stack]
       LEXER_PARAM_RESERVED_NAMES  = %w[input index bytes length state logos_lexer location_index line column]
       PARAM_KEYWORDS              = %w[_ abstract alias alignof annotation as asm begin break case class def do else elsif end ensure enum extend false for fun if in include instance_alignof instance_sizeof lib macro module next nil of offsetof out pointerof private protected require rescue return select self sizeof struct super then true type typeof uninitialized union unless until verbatim when while with yield]
 

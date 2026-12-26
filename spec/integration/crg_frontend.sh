@@ -751,6 +751,51 @@ for backend in default logos; do
   diff -u "$scratch/diagnostics.expected" "$scratch/diagnostics_$backend.out"
 done
 
+cat > "$scratch/action_diagnostics.crg" <<'CRG'
+grammar ActionDiagnosticsCrg
+  start start
+  locations
+  tokens do
+    token A : String = "a"
+  end
+  rule start : String
+    | A => <<<
+        report_error("invalid A", code: "E100", label: "literal a rejected", note: "use something else", location: @span)
+        "a"
+      >>>
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/action_diagnostics.crg" -o "$scratch/action_diagnostics_parser.cr"
+cat > "$scratch/action_diagnostics_driver.cr" <<'CR'
+require "./action_diagnostics_parser"
+parser = ActionDiagnosticsParser.new
+status = parser.parse(ActionDiagnosticsParserLexer.new("a"))
+diag = parser.diagnostics.first
+label = diag.labels.first?
+range = label.try(&.range)
+puts "status=#{status} diagnostics=#{parser.diagnostics.size} code=#{diag.code} message=#{diag.message} notes=#{diag.notes.join("|")} label=#{label.try(&.message)} range=#{range.try(&.begin)}:#{range.try(&.end)}"
+puts "---"
+puts parser.render_diagnostics("action.crg").strip
+puts "---"
+CR
+cat > "$scratch/action_diagnostics.expected" <<'EXPECTED'
+status=0 diagnostics=1 code=E100 message=invalid A notes=use something else label=literal a rejected range=0:1
+---
+error[E100]: invalid A
+  ┌─ action.crg:1:1
+  │
+1 │ a
+  │ ^ literal a rejected
+  │
+  = use something else
+---
+EXPECTED
+crystal build "$scratch/action_diagnostics_parser.cr" -o "$scratch/action_diagnostics_parser_default"
+crystal build "$scratch/action_diagnostics_driver.cr" -o "$scratch/action_diagnostics_driver_default"
+"$scratch/action_diagnostics_driver_default" > "$scratch/action_diagnostics.out"
+diff -u "$scratch/action_diagnostics.expected" "$scratch/action_diagnostics.out"
+
 cat > "$scratch/repair.crg" <<'CRG'
 grammar RepairCrg
   start start
@@ -793,4 +838,4 @@ crystal build "$scratch/repair_driver.cr" -o "$scratch/repair_driver_default"
 "$scratch/repair_driver_default" > "$scratch/repair.out"
 diff -u "$scratch/repair.expected" "$scratch/repair.out"
 
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, layout-text accumulation, codespan diagnostic spans, safe repair flags)."
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, layout-text accumulation, codespan diagnostic spans, action diagnostics, safe repair flags)."

@@ -108,10 +108,14 @@ module Lrama
       end
 
       # Handle predicate failure - treat as syntax error
-      protected def on_predicate_failure(rule : Int32, message : String? = nil)
+      protected def on_predicate_failure(rule : Int32, message : String? = nil, token : T? = nil)
         @in_error_state = true
         error_msg = message || "semantic predicate failed"
-        @diagnostics << Codespan::Reporting::Diagnostic.error.with_message(error_msg)
+        report_error(
+          error_msg,
+          token: token,
+          label: message || "predicate failed"
+        )
       end
 
       protected def value_stack
@@ -339,7 +343,7 @@ module Lrama
               # Predicate rules should return boolean
               # If false, treat as syntax error
               if value == false || (value.responds_to?(:predicate_failed?) && value.predicate_failed?)
-                on_predicate_failure(rule)
+                on_predicate_failure(rule, nil, lookahead)
                 parser_action = :syntax_error
                 next
               end
@@ -383,40 +387,131 @@ module Lrama
         Diagnostics.emit(io, @diagnostics, @diagnostic_source, file_name, config)
       end
 
-      private def lexer_diagnostic_source(lexer : L) : String?
-        if lexer.responds_to?(:diagnostic_source)
-          lexer.diagnostic_source
-        elsif lexer.responds_to?(:source)
-          lexer.source
+      # Add a custom Codespan diagnostic from parser/action code. Returns the
+      # stored diagnostic; byte ranges are exclusive and clamped to the source.
+      def add_diagnostic(
+        severity : Codespan::Reporting::Severity,
+        message : String,
+        *,
+        code : String? = nil,
+        label : String? = nil,
+        note : String? = nil,
+        notes : Array(String)? = nil,
+        token : T? = nil,
+        location : Location? = nil,
+        byte_range : Range(Int32, Int32)? = nil,
+      ) : Codespan::Reporting::Diagnostic
+        diagnostic = build_diagnostic(
+          severity,
+          message,
+          code: code,
+          label: label,
+          note: note,
+          notes: notes,
+          token: token,
+          location: location,
+          byte_range: byte_range
+        )
+        @diagnostics << diagnostic
+        diagnostic
+      end
+
+      def report_error(
+        message : String,
+        *,
+        code : String? = nil,
+        label : String? = nil,
+        note : String? = nil,
+        notes : Array(String)? = nil,
+        token : T? = nil,
+        location : Location? = nil,
+        byte_range : Range(Int32, Int32)? = nil,
+      ) : Codespan::Reporting::Diagnostic
+        add_diagnostic(
+          Codespan::Reporting::Severity::Error,
+          message,
+          code: code,
+          label: label,
+          note: note,
+          notes: notes,
+          token: token,
+          location: location,
+          byte_range: byte_range
+        )
+      end
+
+      private def build_diagnostic(
+        severity : Codespan::Reporting::Severity,
+        message : String,
+        *,
+        code : String? = nil,
+        label : String? = nil,
+        note : String? = nil,
+        notes : Array(String)? = nil,
+        token : T? = nil,
+        location : Location? = nil,
+        byte_range : Range(Int32, Int32)? = nil,
+      ) : Codespan::Reporting::Diagnostic
+        diagnostic = Codespan::Reporting::Diagnostic.new(severity)
+        diagnostic = diagnostic.with_code(code) if code
+        diagnostic = diagnostic.with_message(message)
+        if range = diagnostic_label_range(token, location, byte_range)
+          label_message = label || (token ? "unexpected #{token_name(token.sym)}" : message)
+          diagnostic = diagnostic.with_label(
+            Codespan::Reporting::Label.primary(Diagnostics::FILE_ID, range).with_message(label_message)
+          )
+        end
+        diagnostic = diagnostic.with_note(note) if note
+        if extra_notes = notes
+          extra_notes.each do |item|
+            diagnostic = diagnostic.with_note(item)
+          end
+        end
+        diagnostic
+      end
+
+      private def diagnostic_label_range(
+        token : T?,
+        location : Location?,
+        byte_range : Range(Int32, Int32)?,
+      ) : Range(Int32, Int32)?
+        source = @diagnostic_source
+        return unless source
+
+        if byte_range
+          return clamp_diagnostic_range(byte_range, source)
+        end
+        if location
+          if range = location.byte_range(source)
+            return clamp_diagnostic_range(range, source)
+          end
+        end
+        if token
+          diagnostic_range(token, source)
         end
       end
 
-      private def diagnostic_with_token_label(
-        diagnostic : Codespan::Reporting::Diagnostic,
-        token : T?,
-        label_message : String? = nil,
-      ) : Codespan::Reporting::Diagnostic
-        return diagnostic unless token
-        source = @diagnostic_source
-        return diagnostic unless source
-        range = diagnostic_range(token, source)
-        return diagnostic unless range
-        message = label_message || "unexpected #{token_name(token.sym)}"
-        diagnostic.with_label(
-          Codespan::Reporting::Label.primary(Diagnostics::FILE_ID, range).with_message(message)
-        )
+      private def clamp_diagnostic_range(range : Range(Int32, Int32), source : String) : Range(Int32, Int32)
+        start = range.begin.clamp(0, source.bytesize)
+        ending = range.excludes_end? ? range.end : range.end + 1
+        ending = ending.clamp(start, source.bytesize)
+        start...ending
       end
 
       private def diagnostic_range(token : T, source : String) : Range(Int32, Int32)?
         range = if token.responds_to?(:byte_range)
                   token.byte_range
                 end
-        if range
-          start = range.begin.clamp(0, source.bytesize)
-          ending = range.end.clamp(start, source.bytesize)
-          return start...ending
+        range ||= token.location.try(&.byte_range(source))
+        range.try { |value| clamp_diagnostic_range(value, source) }
+      end
+
+      private def lexer_diagnostic_source(lexer : L) : String?
+        if lexer.responds_to?(:diagnostic_source)
+          lexer.diagnostic_source
+        elsif lexer.responds_to?(:source)
+          lexer.source
         end
-        token.location.try(&.byte_range(source))
       end
 
       protected def reduce_location(_rule : Int32, rhs_locations : Array(Location?))
@@ -532,9 +627,10 @@ module Lrama
           current_state = @state_stack.last?
           if current_state
             if state = sync_recovery(current_state, lookahead)
-              @diagnostics << diagnostic_with_token_label(
-                Codespan::Reporting::Diagnostic.error.with_message("Synchronizing on token: #{token_name(lookahead.sym)}"),
-                lookahead
+              add_diagnostic(
+                Codespan::Reporting::Severity::Error,
+                "Synchronizing on token: #{token_name(lookahead.sym)}",
+                token: lookahead
               )
               return state
             end
@@ -545,9 +641,10 @@ module Lrama
         if lookahead && lookahead.sym != eof_symbol
           # Try to recover after skipping the problematic token
           # This simulates "advance input token" strategy
-          @diagnostics << diagnostic_with_token_label(
-            Codespan::Reporting::Diagnostic.error.with_message("Skipping unexpected token: #{token_name(lookahead.sym)}"),
-            lookahead
+          add_diagnostic(
+            Codespan::Reporting::Severity::Error,
+            "Skipping unexpected token: #{token_name(lookahead.sym)}",
+            token: lookahead
           )
 
           # Return current state (parser will consume lookahead as error)
@@ -558,9 +655,10 @@ module Lrama
         if current_state = @state_stack.last?
           follow_tokens = compute_follow_tokens(current_state)
           if !follow_tokens.empty?
-            @diagnostics << diagnostic_with_token_label(
-              Codespan::Reporting::Diagnostic.error.with_message("Expected one of: #{follow_tokens.join(", ")}"),
-              token
+            add_diagnostic(
+              Codespan::Reporting::Severity::Error,
+              "Expected one of: #{follow_tokens.join(", ")}",
+              token: token
             )
           end
         end
@@ -773,11 +871,21 @@ module Lrama
           end
         end
 
-        diagnostic = diagnostic_with_token_label(
-          Codespan::Reporting::Diagnostic.error.with_message(message),
-          token
+        add_diagnostic(
+          Codespan::Reporting::Severity::Error,
+          message,
+          token: token,
+          note: expected_tokens_note(expected_tokens)
         )
-        @diagnostics << diagnostic
+      end
+
+      private def expected_tokens_note(expected_tokens : Array(String)?) : String?
+        return if expected_tokens.nil? || expected_tokens.empty?
+        if expected_tokens.size == 1
+          "expected: #{expected_tokens.first}"
+        else
+          "expected one of: #{expected_tokens.join(", ")}"
+        end
       end
 
       private def debug_print(message : String)

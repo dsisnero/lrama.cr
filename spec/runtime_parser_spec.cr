@@ -313,12 +313,38 @@ private class RuntimeLocationParser < RecoveryParser
   end
 end
 
+private class PredicateDiagnosticParser < RuntimeParser
+  def fail_predicate(message : String?, token : Lrama::Runtime::Token?)
+    on_predicate_failure(1, message, token)
+  end
+end
+
+private class ExpectedDiagnosticParser < RuntimeParser
+  def emit_syntax_error(token : Lrama::Runtime::Token, expected : Array(String)?)
+    on_error(token, expected)
+  end
+end
+
 describe "runtime parse lifecycle and locations" do
   it "reports fail-fast errors once through the supplied callback" do
     parser = RuntimeCallbackParser.new
     parser.parse(RuntimeLexer.new([Lrama::Runtime::Token.new(RuntimeParser::SYM_UNDEF)])).should eq(1)
     parser.callbacks.should eq(1)
     parser.diagnostics.size.should eq(1)
+  end
+
+  it "records expected-token notes while preserving syntax error messages" do
+    parser = ExpectedDiagnosticParser.new
+    parser.emit_syntax_error(Lrama::Runtime::Token.new(RuntimeParser::SYM_NUM), ["A", "B"])
+    diagnostic = parser.diagnostics.first
+    diagnostic.message.should eq("syntax error, expected one of: A, B")
+    diagnostic.notes.should eq(["expected one of: A, B"])
+
+    parser.diagnostics.clear
+    parser.emit_syntax_error(Lrama::Runtime::Token.new(RuntimeParser::SYM_NUM), ["A"])
+    diagnostic = parser.diagnostics.first
+    diagnostic.message.should eq("syntax error, expected: A")
+    diagnostic.notes.should eq(["expected: A"])
   end
 
   it "clears earlier diagnostics when the same parser starts another parse" do
@@ -374,6 +400,100 @@ describe "runtime parse lifecycle and locations" do
     label = parser.diagnostics.first.labels.first
     label.range.should eq(5...6)
     parser.render_diagnostics("input.txt").should contain("input.txt:2:3")
+  end
+
+  it "adds coded action diagnostics with labels, notes and byte spans" do
+    parser = RuntimeParser.new
+    valid = [
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_NUM, 1),
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_PLUS, "+"),
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_NUM, 2),
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_LF, "\n"),
+    ]
+    parser.parse(RuntimeLexer.new(valid, "ok\nBAD")).should eq(0)
+
+    diagnostic = parser.report_error(
+      "custom failure",
+      code: "E100",
+      label: "bad span",
+      note: "first note",
+      notes: ["second note"],
+      byte_range: 3...6
+    )
+    diagnostic.severity.should eq(Codespan::Reporting::Severity::Error)
+    diagnostic.code.should eq("E100")
+    diagnostic.message.should eq("custom failure")
+    diagnostic.notes.should eq(["first note", "second note"])
+    diagnostic.labels.size.should eq(1)
+    diagnostic.labels.first.range.should eq(3...6)
+    diagnostic.labels.first.message.should eq("bad span")
+    parser.diagnostics.last.should eq(diagnostic)
+
+    rendered = parser.render_diagnostics("action.txt")
+    rendered.should contain("error[E100]: custom failure")
+    rendered.should contain("^ bad span")
+    rendered.should contain("= first note")
+    rendered.should contain("= second note")
+  end
+
+  it "resolves action diagnostic labels from tokens and locations" do
+    parser = RuntimeParser.new
+    valid = [
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_NUM, 1),
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_PLUS, "+"),
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_NUM, 2),
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_LF, "\n"),
+    ]
+    parser.parse(RuntimeLexer.new(valid, "1+2\n")).should eq(0)
+
+    token = Lrama::Runtime::Token.new(RuntimeParser::SYM_UNDEF, byte_start: 1, byte_end: 2)
+    from_token = parser.report_error("token issue", token: token)
+    from_token.labels.first.range.should eq(1...2)
+    from_token.labels.first.message.should eq("unexpected token#2")
+
+    location = Lrama::Runtime::Location.new(1, 3, 1, 4)
+    from_location = parser.report_error("location issue", location: location)
+    from_location.labels.first.range.should eq(2...3)
+    from_location.labels.first.message.should eq("location issue")
+  end
+
+  it "renders diagnostics with the supplied Codespan display style" do
+    source = "ok\n?"
+    token = Lrama::Runtime::Token.new(
+      RuntimeParser::SYM_UNDEF,
+      location: Lrama::Runtime::Location.new(2, 1, 2, 2),
+      byte_start: 3,
+      byte_end: 4
+    )
+    parser = RuntimeParser.new
+    parser.parse(RuntimeLexer.new([token], source)).should eq(1)
+
+    config = Codespan::Reporting::Term::Config.new(
+      display_style: Codespan::Reporting::Term::DisplayStyle::Short
+    )
+    output = parser.render_diagnostics("input.txt", config)
+    output.should eq("input.txt:2:1: error: syntax error\n")
+  end
+
+  it "labels predicate failures with the supplied lookahead token" do
+    parser = PredicateDiagnosticParser.new
+    valid = [
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_NUM, 1),
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_PLUS, "+"),
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_NUM, 2),
+      Lrama::Runtime::Token.new(RuntimeParser::SYM_LF, "\n"),
+    ]
+    parser.parse(RuntimeLexer.new(valid, "1+2\n")).should eq(0)
+    parser.diagnostics.clear
+
+    token = Lrama::Runtime::Token.new(RuntimeParser::SYM_NUM, 1, byte_start: 0, byte_end: 1)
+    parser.fail_predicate("guard rejected value", token)
+
+    diagnostic = parser.diagnostics.first
+    diagnostic.message.should eq("guard rejected value")
+    diagnostic.labels.size.should eq(1)
+    diagnostic.labels.first.range.should eq(0...1)
+    diagnostic.labels.first.message.should eq("guard rejected value")
   end
 
   it "anchors an empty reduction at the previous symbol's endpoint" do
