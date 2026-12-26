@@ -2,8 +2,9 @@ module Lrama
   module Runtime
     struct TokenProfile
       getter symbols : Array(Int32)
+      getter state_id : Int32?
 
-      def initialize(symbols : Enumerable(Int32))
+      def initialize(symbols : Enumerable(Int32), @state_id : Int32? = nil)
         list = symbols.to_a
         list.uniq!
         list.sort!

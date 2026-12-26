@@ -21,6 +21,7 @@ module Lrama
         getter eof_symbol : Int32
         getter yyntokens : Int32
         getter state_token_profiles : Array(Array(Int32))
+        getter scanner_accepts : ScannerAccepts?
 
         def initialize(
           @yypact : Array(Int32),
@@ -39,6 +40,7 @@ module Lrama
           @eof_symbol : Int32,
           @yyntokens : Int32,
           @state_token_profiles : Array(Array(Int32)) = [] of Array(Int32),
+          @scanner_accepts : ScannerAccepts? = nil,
         )
         end
       end
@@ -468,6 +470,26 @@ module Lrama
         return "[] of Array(Int32)" if values.empty?
         rows = values.map { |row| format_array(row) }
         "[\n    #{rows.join(",\n    ")}\n  ]"
+      end
+
+      private def format_3d_array(values : Array(Array(Array(Int32))))
+        return "[] of Array(Array(Int32))" if values.empty?
+        rows = values.map { |value| format_2d_array(value) }
+        "[\n    #{rows.join(",\n    ")}\n  ]"
+      end
+
+      private def scanner_accept_rows : Array(Array(Array(Int32)))
+        accepts = @tables.scanner_accepts
+        return [] of Array(Array(Int32)) unless accepts
+        Array.new(@tables.yypact.size) do |state_id|
+          lexer_states.map { |lexer_state| accepts.rule_row(state_id, lexer_state) }
+        end
+      end
+
+      private def scanner_fallback_rows : Array(Array(Int32))
+        accepts = @tables.scanner_accepts
+        return [] of Array(Int32) unless accepts
+        lexer_states.map { |lexer_state| accepts.rule_fallback(lexer_state) }
       end
 
       private def flatten_table(rows : Array(Array(Int32)))

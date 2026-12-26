@@ -101,7 +101,7 @@ class <%= @class_name %> < <%= runtime_parser_type %>
     if state < 0 || state >= STATE_TOKEN_PROFILES.size
       raise "Unknown parser state: #{state}"
     end
-    Lrama::Runtime::TokenProfile.new(STATE_TOKEN_PROFILES[state])
+    Lrama::Runtime::TokenProfile.new(STATE_TOKEN_PROFILES[state], state)
   end
 
   protected def state_profile_for(state : Int32) : Lrama::Runtime::TokenProfile?
@@ -226,6 +226,8 @@ class <%= @class_name %>Lexer
   YYLEX_PRECEDENCE_SIZE = <%= lexer_rules.size %>
   YYLEX_IDENTITY_WIN = <%= format_array(lexer_precedence_tables[0]) %>
   YYLEX_LENGTH_MODE = <%= format_array(lexer_precedence_tables[1]) %>
+  SCANNER_ACCEPTS = <%= format_3d_array(scanner_accept_rows) %>
+  FALLBACK_SCANNER_ACCEPTS = <%= format_2d_array(scanner_fallback_rows) %>
 <% end %>
 {% end %}
   YYLEX_STATE_COUNT = <%= lexer.states.size %>
@@ -324,6 +326,7 @@ class <%= @class_name %>Lexer
     row_map = YYLEX_ROW_MAP[@state]
     use_row_map = !row_map.empty?
     accept_rules = YYLEX_ACCEPT_RULES[@state]
+    accept_row = scanner_accept_row(profile)
 
     while @index < @length
       byte = @bytes[@index]
@@ -333,13 +336,40 @@ class <%= @class_name %>Lexer
       break if next_state < 0
       dfa_state = next_state
       @index += 1
-      candidate = select_rule_at_state(accept_rules[dfa_state], profile)
+      candidate = scanner_candidate(accept_rules[dfa_state], profile, accept_row, dfa_state)
       if candidate >= 0 && (best_rule < 0 || length_prefers_new?(candidate, best_rule))
         best_rule = candidate
         best_index = @index
       end
     end
     {best_rule, best_index, start}
+  end
+
+  private def scanner_accept_row(profile : Lrama::Runtime::TokenProfile?) : Array(Int32)?
+    if profile
+      if state_id = profile.state_id
+        if state_id >= 0 && state_id < SCANNER_ACCEPTS.size
+          rows = SCANNER_ACCEPTS[state_id]
+          return rows[@state] if @state >= 0 && @state < rows.size
+        end
+      end
+      return nil
+    end
+    return FALLBACK_SCANNER_ACCEPTS[@state] if @state >= 0 && @state < FALLBACK_SCANNER_ACCEPTS.size
+    nil
+  end
+
+  private def scanner_candidate(
+    candidates : Array(Int32),
+    profile : Lrama::Runtime::TokenProfile?,
+    row : Array(Int32)?,
+    dfa_state : Int32,
+  ) : Int32
+    if row && dfa_state < row.size
+      rule = row[dfa_state]
+      return rule if rule >= 0
+    end
+    select_rule_at_state(candidates, profile)
   end
 
   private def select_rule_at_state(candidates : Array(Int32), profile : Lrama::Runtime::TokenProfile?) : Int32

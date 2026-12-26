@@ -11,6 +11,7 @@ module Lrama
     getter states : Array(State)
     getter pslr_lexical_inadequacies : Array(PslrLexicalInadequacy)
     getter lexical_tie_candidates : Array(Tuple(String, String))
+    getter scanner_accepts : ScannerAccepts?
 
     @nterm_transitions : Array(State::Action::Goto)?
 
@@ -19,6 +20,7 @@ module Lrama
       @states = [] of State
       @pslr_lexical_inadequacies = [] of PslrLexicalInadequacy
       @lexical_tie_candidates = [] of Tuple(String, String)
+      @scanner_accepts = nil
       @direct_read_sets = {} of State::Action::Goto => Bitmap::Bitmap
       @reads_relation = {} of State::Action::Goto => Array(State::Action::Goto)
       @read_sets = {} of State::Action::Goto => Bitmap::Bitmap
@@ -62,7 +64,12 @@ module Lrama
       lr_type = pslr ? :pslr : :ielr
       report_duration(:compute_conflicts) { compute_conflicts(lr_type) }
       report_duration(:compute_default_reduction) { compute_default_reduction }
-      compute_lexical_tie_candidates if pslr
+      if pslr
+        compute_lexical_tie_candidates
+        @scanner_accepts = ScannerAccepts.build(@grammar, self)
+      else
+        @scanner_accepts = nil
+      end
     end
 
     def states_count

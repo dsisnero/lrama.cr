@@ -503,6 +503,38 @@ crystal build "$scratch/pslr_fallback_driver.cr" -o "$scratch/pslr_fallback_driv
 "$scratch/pslr_fallback_driver_default" > "$scratch/pslr_fallback.out"
 diff -u "$scratch/pslr_fallback.expected" "$scratch/pslr_fallback.out"
 
+cat > "$scratch/pslr_scanner.crg" <<'CRG'
+grammar PslrScanner
+  start start
+  lr :pslr
+  require "../../src/lrama/runtime"
+  tokens do
+    token C : String = /x/
+    token B : String = /x/
+    token A : String = /x/
+    lex_prec C <- B
+    lex_prec B <- A
+  end
+  rule start : String
+    | c: C => c
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/pslr_scanner.crg" -o "$scratch/pslr_scanner_parser.cr"
+cat > "$scratch/pslr_scanner_driver.cr" <<'CR'
+require "./pslr_scanner_parser"
+lexer = PslrScannerParserLexer.new("x")
+token = lexer.next_token_for(Lrama::Runtime::TokenProfile.new([] of Int32))
+puts "fallback=#{token.sym == PslrScannerParser::YYSYMBOL_C}:#{token.value.inspect}"
+CR
+cat > "$scratch/pslr_scanner.expected" <<'EXPECTED'
+fallback=true:"x"
+EXPECTED
+crystal build "$scratch/pslr_scanner_parser.cr" -o "$scratch/pslr_scanner_parser_default"
+crystal build "$scratch/pslr_scanner_driver.cr" -o "$scratch/pslr_scanner_driver_default"
+"$scratch/pslr_scanner_driver_default" > "$scratch/pslr_scanner.out"
+diff -u "$scratch/pslr_scanner.expected" "$scratch/pslr_scanner.out"
+
 cat > "$scratch/pslr_lac.crg" <<'CRG'
 grammar PslrLac
   start start
