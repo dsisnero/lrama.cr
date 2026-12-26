@@ -4,13 +4,24 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `5667cec`; branch has not been pushed)
+- **Review baseline:** `2955fdc` (latest implementation commit `5667cec`); subsequent correctness work is recorded below and in the linked phase plan.
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix` (the iCalendar `.y` example was converted to [examples/ical.crg](../examples/ical.crg))
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md); [migration guide](crg-migration.md)
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer,synthetic}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/scanner_accepts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
 - **Fixtures/benchmarks/examples:** `spec/fixtures/pslr/*.crg`, `spec/integration/pslr_fixtures.sh`, `scripts/benchmarks/{pslr_generated,crg_vs_y}.{cr,sh}`, [PSLR results](../benchmarks/pslr_generated.md), [crg/y results](../benchmarks/crg_vs_y.md), [MiniLang](../examples/minilang.crg), [iCalendar](../examples/ical.crg)
-- **Reset state:** clean working tree on the latest local commit; the active `.crg` phase is complete and only optional follow-ups remain below. Run Crystal gates sequentially, not concurrently, to avoid shared `.crystal-cache` races; `temp/` and `.crystal-cache/` are ignored.
+- **Current focus:** correctness qualification reopened after independent review.
+  Four reproduced defects block acceptance; passing the existing suite is insufficient.
+  [Findings, Red contracts and exit criteria](generator-correctness.md).
+- **Ordered Next up:** C1 LALR/IELR token-profile compatibility → C2 LAC/error-reduction
+  interaction → C3 replayable error-state witnesses → C4 Crystal regex preservation →
+  pinned PSLR conformance → compatibility/performance qualification. Finish each
+  phase's gates, evidence and commit/sync before advancing.
+- **Ease-of-use additions:** deferred until the correctness acceptance criteria pass.
+  Visitors, ASDL, module composition and other optional roadmap items are not the
+  active queue. Preserve existing `.y` behavior and explicit experimental boundaries.
+- **Execution:** run Crystal gates sequentially to avoid shared `.crystal-cache`
+  races; `temp/` and `.crystal-cache/` are ignored.
 
 Start a resumed session with:
 
@@ -24,7 +35,10 @@ make spec-logos
 bash spec/integration/crystal_generator_features.sh
 ```
 
-Latest verified gates (2026-12-25):
+Recorded gates at the review baseline (2026-12-25; not correctness acceptance):
+Independent review reran lint (251 files) and all 1,731 specs successfully, then
+reproduced all four defects with additional generation/runtime probes. Other
+integration/benchmark results below are historical until rerun for a repair.
 - full specs: **1,731 examples, 0 failures**
 - lint: **251 files, 0 failures**
 - `make spec-crg`: passes across default and Logos backends plus `pslr_fixtures.sh` upstream fixture scenarios (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction, named layout tokens, path-dependent fallback profiles and template/shift/mixed/layout/action/fallback-profile fixtures, heredoc actions and safe repair flags)
@@ -40,8 +54,9 @@ Latest verified gates (2026-12-25):
 
 ## Branch goal
 
-Make the Crystal parser generator easy to use, idiomatic, correct, and fast while
-keeping `main` available as the vendor/parity baseline. The `%`/`$1`-heavy `.y`
+Make the Crystal parser generator correct and compatible first. Ease of use,
+idiomatic APIs and optimization follow only after correctness is established.
+Keep `main` available as the vendor/parity baseline. The `%`/`$1`-heavy `.y`
 frontend stays supported; the Crystal-native `.crg` frontend lowers into the
 existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 
@@ -226,9 +241,13 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
    converted [iCalendar](../examples/ical.crg) `.crg` examples plus
    [migration guide](crg-migration.md).
 
-## Ordered Next up
+## Implementation history and remaining PSLR scope
 
-### 1. PSLR lexical foundation (in progress; highest priority per vendor direction)
+The active order and acceptance blockers are in [the correctness plan](generator-correctness.md).
+The completed slices below are history, not evidence that the feature combinations
+are correct. Remaining PSLR work follows C1–C4.
+
+### PSLR lexical foundation (partial; requires conformance qualification)
 
 Align with upstream Lrama's experimental PSLR branch (do not implement the
 simplified bitmask sketch blindly; PSLR is pseudo-scannerless with identity/length
@@ -447,7 +466,10 @@ Completed in `5d3b5ed`:
   non-identifier token so profile-aware lexing exercises error-production
   recovery while retaining the original recovery assertions.
 
-Next (optional follow-ups; no active blocking phase):
+## Deferred additions and prior roadmap
+
+Correctness phases C1–C4 and PSLR conformance block this queue. Do not start new
+conveniences while those acceptance checks are open.
 
 ### 1. Optional `.crg` extensions (small)
 
@@ -459,11 +481,12 @@ Next (optional follow-ups; no active blocking phase):
   inline/parameterized rules); run Crystal builds sequentially to avoid shared
   `.crystal-cache` contention.
 
-### 2. Borrowed generator ideas — ordered roadmap
+### 2. Borrowed generator ideas — deferred roadmap
 
 Feature-sized follow-ups inspired by other parser generators. Diagnostic source
 spans (`77f84d2`) and token-action layout text (`e204811`) are complete; the
-remaining work is ordered by expected value. Each item needs a focused Red spec
+remaining conveniences are deferred behind the correctness plan. The previous P0/P1
+implementation labels do not close the reopened C2/C3 interaction defects. Each item needs a focused Red spec
 or fixture, implementation, relevant gates, and a plan/ledger refresh before
 commit.
 
@@ -481,7 +504,7 @@ Completed:
   runtime/iCalendar/generated-action specs cover coded diagnostics, spans,
   notes, display styles and snippet rendering.
 
-#### P1 — Menhir-style recovery: `%on_error_reduce` and error reports (completed in `0b3dd2f`)
+#### P1 — Menhir-style recovery (implemented in `0b3dd2f`; C2/C3 qualification open)
 
 Completed:
 - `.y` supports Menhir-compatible space-separated `%on_error_reduce` groups;
@@ -667,8 +690,13 @@ Needed:
 
 ## Principles
 
-1. Generated code should read like hand-written Crystal.
-2. Common grammars should need few or no type casts in actions.
-3. Malformed input should produce diagnostics and recovery, not uncaught exceptions.
-4. Generator conveniences must not change parser table semantics or regress runtime speed.
-5. `main` stays available as the reference/parity baseline.
+1. Correct recognition, tokenization, semantic actions and recovery take priority
+   over conveniences, generated-code appearance and performance.
+2. Preserve supported `.y` behavior; isolate opt-in experimental lexical semantics
+   and document backend differences with evidence.
+3. Reproduce bugs before repairs; test feature combinations and execute generated
+   parsers. Never weaken assertions or hide errors behind normalized snapshots.
+4. Reports must describe real parser behavior; replay error witnesses against the
+   resolved tables and preserve complete observable results.
+5. Finish each phase with sequential gates, evidence, an actionable next task and
+   commit/sync. Keep `main` as the vendor/parity baseline.
