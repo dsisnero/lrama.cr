@@ -678,6 +678,35 @@ for backend in default logos; do
   diff -u "$scratch/heredoc.expected" "$scratch/heredoc_$backend.out"
 done
 
+cat > "$scratch/layout_text.crg" <<'CRG'
+grammar LayoutTextCrg
+  start start
+  tokens do
+    layout /[ \t]+/
+    token A : String = /[a-z]+/ do |text|
+      "#{layout_length}:#{layout_text}#{text}"
+    end
+  end
+  rule start : String
+    | a: A, b: A => "#{a}|#{b}"
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/layout_text.crg" -o "$scratch/layout_text_parser.cr"
+cat > "$scratch/layout_text_driver.cr" <<'CR'
+require "./layout_text_parser"
+parser = LayoutTextParser.new
+status = parser.parse(LayoutTextParserLexer.new("a   b"))
+puts "layout_text=#{status}:#{parser.result.inspect}"
+CR
+cat > "$scratch/layout_text.expected" <<'EXPECTED'
+layout_text=0:"0:a|3:   b"
+EXPECTED
+crystal build "$scratch/layout_text_parser.cr" -o "$scratch/layout_text_parser_default"
+crystal build "$scratch/layout_text_driver.cr" -o "$scratch/layout_text_driver_default"
+"$scratch/layout_text_driver_default" > "$scratch/layout_text.out"
+diff -u "$scratch/layout_text.expected" "$scratch/layout_text.out"
+
 cat > "$scratch/repair.crg" <<'CRG'
 grammar RepairCrg
   start start
@@ -720,4 +749,4 @@ crystal build "$scratch/repair_driver.cr" -o "$scratch/repair_driver_default"
 "$scratch/repair_driver_default" > "$scratch/repair.out"
 diff -u "$scratch/repair.expected" "$scratch/repair.out"
 
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, safe repair flags)."
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, layout-text accumulation, safe repair flags)."

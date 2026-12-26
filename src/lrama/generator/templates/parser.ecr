@@ -245,6 +245,7 @@ class <%= @class_name %>Lexer
 {% end %}
   YYLEX_STATE_COUNT = <%= lexer.states.size %>
   YYLEX_KIND = [<%= lexer_rules.map { |rule| rule.skip? ? 0 : 1 }.join(", ") %>]
+  YYLEX_LAYOUT = [<%= lexer_rules.map { |rule| rule.layout? ? 1 : 0 }.join(", ") %>]
   YYLEX_TOKEN = [<%= lexer_rules.map { |rule| rule.token? ? "#{@class_name}::YYSYMBOL_#{rule.name}" : "-1" }.join(", ") %>]
   YYLEX_VALUE_KIND = [<%= lexer_rules.map { |rule| value_kind_index(rule.value_kind) }.join(", ") %>]
   YYLEX_KEYWORD = [<%= lexer_rules.map { |rule| rule.keyword? ? 1 : 0 }.join(", ") %>]
@@ -257,11 +258,26 @@ class <%= @class_name %>Lexer
   STATE_<%= state_const_name(name) %> = <%= index %>
   <% end %>
 
+  getter layout_text : String
+
+  def layout_length : Int32
+    @layout_text.bytesize
+  end
+
+  private def clear_layout : Nil
+    @layout_text = ""
+  end
+
+  private def append_layout(start : Int32, length : Int32) : Nil
+    @layout_text += String.new(@bytes[start, length])
+  end
+
   def initialize(@input : String<% lex_params.each do |lex_param| %>, @<%= lex_param[:name] %> : <%= lex_param[:type] %><% end %>)
     @index = 0
     @bytes = @input.to_slice
     @length = @bytes.size
     @state = STATE_INITIAL
+    @layout_text = ""
 <% if @grammar.locations %>
     @location_index = 0
     @line = 1
@@ -282,6 +298,7 @@ class <%= @class_name %>Lexer
   end
 
   def next_token : <%= semantic_token_type %>
+    clear_layout
 {% if flag?(:use_logos_generated_lexer) %}
     lexer = @logos_lexer ||= <%= @class_name %>LogosToken.lexer(@input)
     loop do
@@ -443,6 +460,7 @@ class <%= @class_name %>Lexer
 <% end %>
 
   private def scan_token(profile : Lrama::Runtime::TokenProfile?) : <%= semantic_token_type %>
+    clear_layout
     while @index < @length
       last_accept, last_index, start = scan_match(profile)
 
@@ -463,6 +481,7 @@ class <%= @class_name %>Lexer
 
       @index = last_index
       if YYLEX_KIND[last_accept] == 0
+        append_layout(start, last_index - start) if YYLEX_LAYOUT[last_accept] == 1
         next
       end
       return build_token(last_accept, start, last_index - start)
@@ -478,6 +497,7 @@ class <%= @class_name %>Lexer
     saved_line = @line
     saved_column = @column
 <% end %>
+    clear_layout
     while @index < @length
       last_accept, last_index, start = scan_match(profile)
       if last_accept < 0
@@ -487,6 +507,7 @@ class <%= @class_name %>Lexer
         @line = saved_line
         @column = saved_column
 <% end %>
+        clear_layout
 <% if @grammar.pslr_defined? %>
         while @index < @length
           last_accept, last_index, fallback_start = scan_match(nil)
@@ -501,6 +522,7 @@ class <%= @class_name %>Lexer
           end
           @index = last_index
           if YYLEX_KIND[last_accept] == 0
+            append_layout(fallback_start, last_index - fallback_start) if YYLEX_LAYOUT[last_accept] == 1
             next
           end
           return build_token(last_accept, fallback_start, last_index - fallback_start)
@@ -512,6 +534,7 @@ class <%= @class_name %>Lexer
       end
       @index = last_index
       if YYLEX_KIND[last_accept] == 0
+        append_layout(start, last_index - start) if YYLEX_LAYOUT[last_accept] == 1
         next
       end
       return build_token(last_accept, start, last_index - start)

@@ -115,6 +115,28 @@ describe "Crystal generator polish" do
     diagram.render.to_s.should_not contain("crg_")
   end
 
+  it "emits layout accumulation support for generated lexers" do
+    text = <<-'CRG'
+      grammar PolishLayoutText
+        start start
+        lr :lalr
+        tokens do
+          layout /[ \t]+/
+          token A : String = "a" do |text|
+            layout_text + text
+          end
+        end
+        rule start : String
+          | a: A => a
+        end
+      end
+      CRG
+    _grammar, _states, source = render_polish_parser(text)
+    source.should contain("YYLEX_LAYOUT = [1, 0]")
+    source.should contain("getter layout_text : String")
+    source.should contain("def layout_length : Int32")
+  end
+
   it "requires the Crystal runtime automatically for .crg grammars" do
     text = <<-CRG
       grammar PolishRuntime
