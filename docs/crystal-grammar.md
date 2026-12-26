@@ -31,8 +31,8 @@ diagnostic spans. Remaining work and optional follow-ups are tracked in
 [docs/crystal-generator.md](crystal-generator.md), including the ordered
 borrowed-generator roadmap (diagnostics/recovery, upstream PSLR parity,
 printer/destructor hooks, fallible actions, labeled alternatives, conflict/fuzz
-tooling, Logos states/profiles and compact tables; optional `--crystal-grammar`,
-custom repair syntax, and `@[public]`).
+tooling, Logos states/profiles, compact tables and optional ASDL red-green ASTs;
+optional `--crystal-grammar`, custom repair syntax, and `@[public]`).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly
@@ -1155,6 +1155,11 @@ Planned work, highest value first:
   without removing the default DFA backend.
 - **P9 compact tables**: optional Menhir-style table encoding/separate module,
   adopted only with measured size/compile/runtime wins.
+- **P10 optional ASDL red-green AST**: port the `dsisnero/asdl`-style ASDL
+  parser/checker, generate typed red views over interned lossless green syntax
+  trees, default AST constructors/visitors and shared `.crg`/`.y` semantic
+  schemas; opt-in/experimental, with MiniLang/Python.asdl round-trip and
+  cross-syntax fixtures as acceptance.
 
 **Acceptance**
 

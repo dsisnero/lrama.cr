@@ -607,6 +607,59 @@ Needed:
 - First task/exit check: benchmark entry under `benchmarks/` comparing current
   and compact/separate output before changing defaults.
 
+#### P10 — Optional ASDL red-green AST and cross-syntax schema (experimental)
+
+Status: optional/experimental. Do only when a consumer needs lossless typed ASTs,
+visitors, or an IDE-style syntax tree; it is not required for the current `.crg`
+or parser-generation phases.
+
+Research basis: [dsisnero/asdl](https://github.com/dsisnero/asdl) is a Ruby
+ASDL tool with a lexer/parser/AST model for `module`, sum/product types,
+constructors, fields, `*`/`?` quantifiers, `attributes`, and builtin types
+(`identifier`, `string`, `bytes`, `int`, `object`, `singleton`), plus a check
+visitor and CPython-style C codegen scaffolding. Its Ruby generator side is
+still skeletal, so port/reuse the ASDL grammar and validation semantics into
+Crystal rather than depending on the Ruby gem.
+
+Needed:
+- Port an ASDL lexer/parser/AST/checker into `src/lrama/asdl/` (crystal-native,
+  no Ruby runtime dependency), compatible with the `asdl_files/Python.asdl`
+  shape and its builtins/comments/attributes. Add parse/validation specs.
+- Add an optional `.asdl` schema surface (external file or inline `.crg` block)
+  and map grammar alternatives to ASDL constructors/fields (for example an
+  annotation on alternatives) while keeping unmapped helper rules transparent.
+  ASDL describes abstract syntax only; concrete tokens/punctuation/trivia still
+  come from `.crg`/`.y` productions.
+- Implement the two-layer red-green runtime:
+  - Green: immutable interned nodes/tokens with kind, child IDs, byte widths and
+    structural sharing; preserve source exactly including leading trivia/layout,
+    comments and missing/error tokens.
+  - Red: parent-aware positioned views with typed accessors, spans/line-column
+    lookup, sequence/optional fields, visitors/folds, `text`/`full_text`,
+    structural equality/hash and error access.
+- Integrate opt-in green construction into generated parsers (shift token +
+  reduce node/transparent helper; recovery error/missing nodes), expose a typed
+  red AST result alongside existing semantic values/actions, and keep all
+  current APIs and generated code unchanged when the option is off.
+- Explore the cross-syntax benefits explicitly:
+  - Use one ASDL schema to type both `.crg` and `.y` frontends, generate default
+    AST constructors/actions and visitors, and validate grammar field bindings at
+    generation time.
+  - Generate better default semantic values/typed reductions from ASDL fields
+    (reducing manual action casts) and potentially use ASDL type information for
+    diagnostics, conflict explanations and visitor/recovery APIs.
+  - Evaluate combining syntaxes: ASDL schema/semantic declarations alongside
+    `.crg`/`.y`, with shared IR and cross-frontend conformance fixtures; do not
+    replace the grammar syntax or restructure the existing pipeline.
+- Incremental foundation: green interning gives structural sharing and reusable
+  unchanged subtrees; first support full reparse with green reuse/edit helpers,
+  and treat true incremental LR reparsing as a separate later evaluation.
+- First task/exit check: parse and validate the reference `Python.asdl` subset;
+  generate a MiniLang ASDL schema with typed red nodes, round-trip
+  `tree.text == input`, span/visitor/error-tree checks and an identical semantic
+  result through both `.crg` and `.y` fixture mappings. Benchmark generated code
+  size/memory against current action-built ASTs and keep AST mode opt-in.
+
 ## Principles
 
 1. Generated code should read like hand-written Crystal.
