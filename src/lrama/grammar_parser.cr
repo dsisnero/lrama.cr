@@ -19,6 +19,7 @@ module Lrama
       "%no-stdlib",
       "%nterm",
       "%nonassoc",
+      "%on_error_reduce",
       "%param",
       "%parse-param",
       "%precedence",
@@ -175,7 +176,7 @@ module Lrama
     private def rule_section_declaration?(value : String | Symbol)
       case value
       when "%union", "%destructor", "%printer", "%error-token",
-           "%after-shift", "%before-reduce", "%after-reduce",
+           "%on_error_reduce", "%after-shift", "%before-reduce", "%after-reduce",
            "%after-shift-error-token", "%after-pop-stack", "%token",
            "%type", "%nterm", "%left", "%right", "%nonassoc",
            "%precedence", "%start"
@@ -276,6 +277,8 @@ module Lrama
         parse_after_hook(:after_shift_error_token)
       when "%after-pop-stack"
         parse_after_hook(:after_pop_stack)
+      when "%on_error_reduce"
+        parse_on_error_reduce
       else
         return false
       end
@@ -392,6 +395,25 @@ module Lrama
     private def parse_start
       token = expect_token(:IDENTIFIER)
       @grammar.nodes << Grammar::Node::StartDecl.new(id: token[1].as(Lexer::Token::Ident), location: merge_rhs_locations(@declaration_location, token[1].location!))
+    end
+
+    private def parse_on_error_reduce
+      ids = [] of Lexer::Token::Ident
+      loop do
+        token = next_token
+        break unless token
+        if token[0] == :IDENTIFIER
+          ids << token[1].as(Lexer::Token::Ident)
+          next
+        end
+        unread_token(token)
+        break
+      end
+      syntax_error(@pending_token) if ids.empty?
+      @grammar.nodes << Grammar::Node::OnErrorReduceDecl.new(
+        ids: ids,
+        location: merge_rhs_locations(@declaration_location, ids.last.location!)
+      )
     end
 
     private def parse_after_hook(kind : Symbol)

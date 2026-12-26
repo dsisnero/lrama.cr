@@ -226,6 +226,14 @@ module Lrama
         end
       end
 
+      class OnErrorReduceDecl < Base
+        getter ids : Array(Lexer::Token::Ident)
+
+        def initialize(*, @ids : Array(Lexer::Token::Ident), location : Lexer::Location)
+          super(location: location)
+        end
+      end
+
       class StartDecl < Base
         getter id : Lexer::Token::Ident
 

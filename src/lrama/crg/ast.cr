@@ -176,6 +176,14 @@ module Lrama
       end
     end
 
+    class OnErrorReduceDecl
+      getter names : Array(String)
+      getter location : Location
+
+      def initialize(@names : Array(String), @location : Location)
+      end
+    end
+
     class CodeBlock
       getter code : String
       getter location : Location
@@ -307,6 +315,7 @@ module Lrama
       property precedences : Array(PrecedenceGroup)
       property params : Array(ParamDecl)
       property hooks : Array(HookDecl)
+      property on_error_reduces : Array(OnErrorReduceDecl)
       property rules : Array(RuleDecl)
 
       def initialize(@name : String = "Grammar")
@@ -327,6 +336,7 @@ module Lrama
         @precedences = [] of PrecedenceGroup
         @params = [] of ParamDecl
         @hooks = [] of HookDecl
+        @on_error_reduces = [] of OnErrorReduceDecl
         @rules = [] of RuleDecl
       end
     end

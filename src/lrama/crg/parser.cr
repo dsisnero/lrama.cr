@@ -79,6 +79,11 @@ module Lrama
             consume
             expect_word("do")
             parse_hooks_block(grammar)
+          elsif @current.word?("on_error_reduce")
+            loc = @current.location
+            consume
+            names = parse_ident_list.map(&.text)
+            grammar.on_error_reduces << OnErrorReduceDecl.new(names, loc)
           elsif @current.word?("initial")
             consume
             if @current.word?("do")

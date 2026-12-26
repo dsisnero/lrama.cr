@@ -11,6 +11,7 @@ require "./grammar/precedence"
 require "./grammar/printer"
 require "./grammar/destructor"
 require "./grammar/error_token"
+require "./grammar/on_error_reduce"
 require "./grammar/inline"
 require "./grammar/parameterized"
 require "./grammar/rule"
@@ -43,6 +44,7 @@ module Lrama
     property printers : Array(Printer)
     getter destructors : Array(Destructor)
     property error_tokens : Array(ErrorToken)
+    getter on_error_reduces : Array(OnErrorReduce)
     getter symbols_resolver : Grammar::Symbols::Resolver
     getter parameterized_resolver : Grammar::Parameterized::Resolver
     property rule_builders : Array(Grammar::RuleBuilder)
@@ -77,6 +79,8 @@ module Lrama
       @printers = [] of Printer
       @destructors = [] of Destructor
       @error_tokens = [] of ErrorToken
+      @on_error_reduces = [] of OnErrorReduce
+      @on_error_reduce_priority = -1
       @symbols_resolver = Grammar::Symbols::Resolver.new
       @parameterized_resolver = Grammar::Parameterized::Resolver.new
       @rule_builders = [] of Grammar::RuleBuilder
@@ -165,6 +169,15 @@ module Lrama
 
     def add_error_token(ident_or_tags : Array(Lexer::Token::Base), token_code : Lexer::Token::UserCode, lineno : Int32) : Array(ErrorToken)
       @error_tokens << ErrorToken.new(ident_or_tags, token_code, lineno)
+    end
+
+    def add_on_error_reduce(ids : Array(Lexer::Token::Ident), location : Lexer::Location) : Array(OnErrorReduce)
+      @on_error_reduce_priority += 1
+      priority = @on_error_reduce_priority
+      ids.each do |id|
+        @on_error_reduces << OnErrorReduce.new(id, priority, id.location || location)
+      end
+      @on_error_reduces
     end
 
     # Source-compatible bare readers retain native predicate/setter APIs.
@@ -493,6 +506,7 @@ module Lrama
       symbols_resolver.fill_printer(@printers)
       symbols_resolver.fill_destructor(@destructors)
       symbols_resolver.fill_error_token(@error_tokens)
+      symbols_resolver.fill_on_error_reduce(@on_error_reduces)
       sort_symbols_by_number!
     end
 

@@ -242,6 +242,20 @@ module Lrama
           end
         end
 
+        def fill_on_error_reduce(declarations : Array(Grammar::OnErrorReduce))
+          declarations.each do |declaration|
+            symbol = find_symbol_by_id(declaration.id)
+            unless symbol
+              raise ParseError.new(declaration.location.generate_error_message("on_error_reduce symbol #{declaration.id.s_value} is not defined"))
+            end
+            if symbol.term?
+              raise ParseError.new(declaration.location.generate_error_message("on_error_reduce symbol #{declaration.id.s_value} is a terminal"))
+            end
+            symbol.on_error_reduce_priority = declaration.priority
+            symbol.on_error_reduce_location = declaration.location
+          end
+        end
+
         def token_to_symbol(token : Lexer::Token::Base)
           find_symbol_by_id!(token)
         end

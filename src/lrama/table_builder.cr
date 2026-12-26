@@ -172,7 +172,15 @@ module Lrama
           actions[number] = ErrorActionNumber
         end
 
-        if default_rule = state.default_reduction_rule
+        default_rule = state.default_reduction_rule
+        on_error_rule = state.on_error_reduce_rule
+        if on_error_rule
+          actions.map! { |action| action == ErrorActionNumber ? 0 : action }
+          if default_rule && default_rule == on_error_rule
+            default_action = rule_id_to_action_number(default_rule.id || 0)
+            actions.map! { |action| action == default_action ? 0 : action }
+          end
+        elsif default_rule
           default_action = rule_id_to_action_number(default_rule.id || 0)
           actions.map! { |action| action == default_action ? 0 : action }
         else
@@ -193,7 +201,8 @@ module Lrama
           )
         end
 
-        @yydefact[state.id] = default_rule ? (default_rule.id || 0) + 1 : 0
+        fallback_rule = on_error_rule || default_rule
+        @yydefact[state.id] = fallback_rule ? (fallback_rule.id || 0) + 1 : 0
       end
     end
 

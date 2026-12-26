@@ -34,6 +34,7 @@ module Lrama
       report_duration(:compute_lr0_states) { compute_lr0_states }
       report_duration(:compute_look_ahead_sets) { compute_look_ahead_sets }
       report_duration(:compute_conflicts) { compute_conflicts(:lalr) }
+      report_duration(:compute_on_error_reduce) { compute_on_error_reduce }
       report_duration(:compute_default_reduction) { compute_default_reduction }
     end
 
@@ -63,6 +64,7 @@ module Lrama
       end
       lr_type = pslr ? :pslr : :ielr
       report_duration(:compute_conflicts) { compute_conflicts(lr_type) }
+      report_duration(:compute_on_error_reduce) { compute_on_error_reduce }
       report_duration(:compute_default_reduction) { compute_default_reduction }
       if pslr
         compute_lexical_tie_candidates
@@ -523,6 +525,27 @@ module Lrama
             state.conflicts << State::ReduceReduceConflict.new(intersection, reduce1, reduce2)
           end
         end
+      end
+    end
+
+    private def compute_on_error_reduce
+      @states.each do |state|
+        candidates = [] of Tuple(Grammar::Rule, Int32)
+        state.reduces.each do |reduce|
+          rule = reduce.rule
+          lhs = rule.lhs
+          next unless lhs
+          priority = lhs.on_error_reduce_priority
+          next unless priority
+          candidates << {rule, priority}
+        end
+        if candidates.empty?
+          state.on_error_reduce_rule = nil
+          next
+        end
+        max_priority = candidates.max_by { |candidate| candidate[1] }[1]
+        winners = candidates.select { |candidate| candidate[1] == max_priority }
+        state.on_error_reduce_rule = winners.size == 1 ? winners.first[0] : nil
       end
     end
 

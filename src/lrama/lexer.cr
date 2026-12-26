@@ -47,6 +47,7 @@ module Lrama
       "%precedence",
       "%prec",
       "%error-token",
+      "%on_error_reduce",
       "%before-reduce",
       "%after-reduce",
       "%after-shift-error-token",
@@ -165,7 +166,7 @@ module Lrama
       Logos.define LogosToken do
         error_type Nil
 
-        regex "%\\{|%\\}|%%|%[a-zA-Z][a-zA-Z\\-]*", :PercentToken
+        regex "%\\{|%\\}|%%|%[a-zA-Z_][a-zA-Z0-9_\\-]*", :PercentToken
 
         token "{", :LBrace
         token "}", :RBrace

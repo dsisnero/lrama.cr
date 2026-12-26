@@ -7,13 +7,14 @@ module Lrama
     class OptionError < Exception
     end
 
-    ALIASED_REPORTS   = {"cex" => "counterexamples"}
+    ALIASED_REPORTS   = {"cex" => "counterexamples", "list-errors" => "errors"}
     REPORT_OPTION_MAP = {
       "states"          => :states,
       "itemsets"        => :itemsets,
       "lookaheads"      => :lookaheads,
       "solved"          => :solved,
       "counterexamples" => :counterexamples,
+      "errors"          => :errors,
       "ielr"            => :ielr,
       "pslr"            => :pslr,
       "rules"           => :rules,
@@ -227,7 +228,7 @@ module Lrama
         when "all"
           h[:grammar] = true
           REPORT_OPTION_MAP.each do |name, report_symbol|
-            next if name == "pslr"
+            next if name == "pslr" || name == "errors"
             h[report_symbol] = true
           end
         else

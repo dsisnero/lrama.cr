@@ -66,6 +66,7 @@ module Lrama
         @inline_nodes = [] of Grammar::Node::Base
         @rule_nodes = [] of Grammar::Node::Base
         @param_hook_nodes = [] of Grammar::Node::Base
+        @on_error_reduce_nodes = [] of Grammar::Node::Base
         @precedence_names = {} of String => String
         @rule_templates = {} of String => RuleDecl
         @instantiated_rules = {} of String => Tuple(String, String)
@@ -79,12 +80,14 @@ module Lrama
         build_token_and_lexer
         build_precedence
         build_params_hooks_initial
+        build_on_error_reduce
         build_rules
 
         @grammar.nodes.concat(@token_nodes)
         @grammar.nodes.concat(@precedence_nodes)
         @grammar.nodes.concat(@type_nodes)
         @grammar.nodes.concat(@param_hook_nodes)
+        @grammar.nodes.concat(@on_error_reduce_nodes)
         @grammar.nodes.concat(@inline_nodes)
         @grammar.nodes.concat(@rule_nodes)
         @grammar.evaluate_nodes
@@ -657,6 +660,18 @@ module Lrama
           "' '"
         when "Symbol"
           ":empty"
+        end
+      end
+
+      private def build_on_error_reduce
+        @ast.on_error_reduces.each do |declaration|
+          ids = declaration.names.map do |name|
+            Lrama::Lexer::Token::Ident.new(name, declaration.location)
+          end
+          @on_error_reduce_nodes << Grammar::Node::OnErrorReduceDecl.new(
+            ids: ids,
+            location: declaration.location
+          )
         end
       end
 

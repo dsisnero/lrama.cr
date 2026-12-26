@@ -796,6 +796,54 @@ crystal build "$scratch/action_diagnostics_driver.cr" -o "$scratch/action_diagno
 "$scratch/action_diagnostics_driver_default" > "$scratch/action_diagnostics.out"
 diff -u "$scratch/action_diagnostics.expected" "$scratch/action_diagnostics.out"
 
+cat > "$scratch/on_error_reduce.crg" <<'CRG'
+grammar OnErrorReduceCrg
+  start start
+  tokens do
+    skip /[ \t]+/
+    token A : String = "a"
+    token B : String = "b"
+    token C : String = "c"
+    token BAD : String = "x"
+  end
+  on_error_reduce x
+  rule start : String
+    | x, B => "b"
+    | x, error, C => "c"
+    | A, B => "ab"
+  end
+  rule x : String
+    | A => "x"
+  end
+end
+CRG
+sed '/on_error_reduce x/d' "$scratch/on_error_reduce.crg" > "$scratch/on_error_reduce_none.crg"
+cat > "$scratch/on_error_reduce_driver.cr" <<'CR'
+require "./on_error_reduce_parser"
+parser = OnErrorReduceParser.new
+status = parser.parse(OnErrorReduceParserLexer.new("a x c"))
+puts "status=#{status} result=#{parser.result.inspect} diagnostics=#{parser.diagnostics.size}"
+CR
+cat > "$scratch/on_error_reduce.expected" <<'EXPECTED'
+status=0 result="c" diagnostics=1
+EXPECTED
+cat > "$scratch/on_error_reduce_none.expected" <<'EXPECTED'
+status=1 result=nil diagnostics=2
+EXPECTED
+for variant in with without; do
+  input="$scratch/on_error_reduce.crg"
+  expected="$scratch/on_error_reduce.expected"
+  if [[ "$variant" == without ]]; then
+    input="$scratch/on_error_reduce_none.crg"
+    expected="$scratch/on_error_reduce_none.expected"
+  fi
+  crystal run src/lrama/main.cr -- -e "$input" -o "$scratch/on_error_reduce_parser.cr"
+  crystal build "$scratch/on_error_reduce_parser.cr" -o "$scratch/on_error_reduce_parser_$variant"
+  crystal build "$scratch/on_error_reduce_driver.cr" -o "$scratch/on_error_reduce_driver_$variant"
+  "$scratch/on_error_reduce_driver_$variant" > "$scratch/on_error_reduce_$variant.out"
+  diff -u "$expected" "$scratch/on_error_reduce_$variant.out"
+done
+
 cat > "$scratch/repair.crg" <<'CRG'
 grammar RepairCrg
   start start
@@ -838,4 +886,4 @@ crystal build "$scratch/repair_driver.cr" -o "$scratch/repair_driver_default"
 "$scratch/repair_driver_default" > "$scratch/repair.out"
 diff -u "$scratch/repair.expected" "$scratch/repair.out"
 
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, layout-text accumulation, codespan diagnostic spans, action diagnostics, safe repair flags)."
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, layout-text accumulation, codespan diagnostic spans, action diagnostics, on-error reductions, safe repair flags)."

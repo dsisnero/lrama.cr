@@ -46,6 +46,8 @@ module Lrama
       property printer : Printer?
       property destructor : Destructor?
       property error_token : ErrorToken?
+      property on_error_reduce_priority : Int32?
+      property on_error_reduce_location : Lexer::Location?
       property first_set : Set(Grammar::Symbol)
       property first_set_bitmap : Bitmap::Bitmap?
       getter? term : Bool

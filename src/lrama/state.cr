@@ -38,6 +38,7 @@ module Lrama
     getter conflicts : Array(ShiftReduceConflict | ReduceReduceConflict)
     getter resolved_conflicts : Array(ResolvedConflict)
     getter default_reduction_rule : Grammar::Rule?
+    getter on_error_reduce_rule : Grammar::Rule?
     getter annotation_list : Array(InadequacyAnnotation)
     property lexical_conflict_bindings : Array(LexicalConflictBinding) = [] of LexicalConflictBinding
     property ielr_isocores : Array(State) = [] of State
@@ -83,6 +84,7 @@ module Lrama
       @conflicts = [] of ShiftReduceConflict | ReduceReduceConflict
       @resolved_conflicts = [] of ResolvedConflict
       @default_reduction_rule = nil
+      @on_error_reduce_rule = nil
       @internal_dependencies = {} of Action::Goto => Array(Action::Goto)
       @successor_dependencies = {} of Action::Goto => Array(Action::Goto)
       @annotation_list = [] of InadequacyAnnotation
@@ -123,6 +125,10 @@ module Lrama
       reduces.each do |reduce|
         reduce.default_reduction = true if reduce.rule == rule
       end
+    end
+
+    def on_error_reduce_rule=(rule : Grammar::Rule?)
+      @on_error_reduce_rule = rule
     end
 
     def compute_transitions_and_reduces
@@ -300,6 +306,7 @@ module Lrama
       @conflicts = [] of ShiftReduceConflict | ReduceReduceConflict
       @resolved_conflicts = [] of ResolvedConflict
       @default_reduction_rule = nil
+      @on_error_reduce_rule = nil
       term_transitions.each(&.clear_conflicts)
       reduces.each(&.clear_conflicts)
     end

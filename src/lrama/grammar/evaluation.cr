@@ -131,7 +131,8 @@ module Lrama
           end
           add_type(symbol.id, symbol.tag)
         end
-      when Node::StartDecl then set_start_nterm(node.id)
+      when Node::StartDecl         then set_start_nterm(node.id)
+      when Node::OnErrorReduceDecl then add_on_error_reduce(node.ids, node.location)
       when Node::PrecedenceDecl
         evaluate_precedence_node(node)
       else return false
