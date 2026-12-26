@@ -4,7 +4,7 @@
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
 - **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
-- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `0b3dd2f`; branch has not been pushed)
+- **Current branch tip:** latest local commit on `feat/crystal-idiomatic-generator` (latest code commit `5667cec`; branch has not been pushed)
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix` (the iCalendar `.y` example was converted to [examples/ical.crg](../examples/ical.crg))
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md); [migration guide](crg-migration.md)
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
@@ -25,9 +25,9 @@ bash spec/integration/crystal_generator_features.sh
 ```
 
 Latest verified gates (2026-12-25):
-- full specs: **1,727 examples, 0 failures**
+- full specs: **1,731 examples, 0 failures**
 - lint: **251 files, 0 failures**
-- `make spec-crg`: passes across default and Logos backends plus `pslr_fixtures.sh` upstream fixture scenarios (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction, named layout tokens and template/shift/mixed/layout/action/fallback fixtures, heredoc actions and safe repair flags)
+- `make spec-crg`: passes across default and Logos backends plus `pslr_fixtures.sh` upstream fixture scenarios (stateful grammar/profile scanning on default backend, Logos profile fallback, parser-state profiles, profile-aware lookahead, `lr :pslr` profiles/path compatibility/fallback row/runtime precedence/scanner-accept rows/LAC generated parse and expected-token correction, named layout tokens, path-dependent fallback profiles and template/shift/mixed/layout/action/fallback-profile fixtures, heredoc actions and safe repair flags)
 - `make spec-logos`: default/Logos lexer specs and `logos_generated_lexer.sh` pass
 - `spec/integration/crystal_generator_features.sh`: passes default/Logos lexer error tokens and native types
 - `spec/integration/cli_lifecycle.sh`: 55 options/lifecycle, 15 boundaries, 17 CLI outcomes, 10 CLI boundaries match
@@ -77,6 +77,7 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 | `77f84d2` | Codespan runtime diagnostics: token byte ranges, generated lexer `diagnostic_source`, primary labels for syntax/recovery errors, `render_diagnostics`/`emit_diagnostics`, MiniLang snippet rendering and regenerated example parsers |
 | `2d60d31` | Action diagnostics and predicate spans: `report_error`/`add_diagnostic` with code/label/notes/spans, predicate lookahead labels, expected-token notes, Codespan config pass-through, reserved parse-param names and generated-action integration coverage |
 | `0b3dd2f` | Menhir-style recovery: `.y` `%on_error_reduce` and `.crg` `on_error_reduce` directives with group priority, state/table fallback selection, ineffective-directive warnings, `--report=errors`/`list-errors` reachable-error inputs, and generated recovery traces |
+| `5667cec` | PSLR parity slice: path-dependent fallback profile tables and generated fallback scanning, summary/useless-`lex_prec`/per-state `--report=pslr` details, fallback-profile and layout-comments fixtures plus layout EOF/trailing-text checks |
 
 ## Current `.crg` capabilities
 
@@ -498,23 +499,30 @@ Completed:
 - Runtime/iCalendar/full specs and generated-parser integration cover
   with-directive recovery/status differences and no-directive baselines.
 
-#### P2 — Upstream PSLR parity completion (upstream Lrama)
+#### P2 — Upstream PSLR parity completion (upstream Lrama; partial in `5667cec`)
 
-Needed:
-- Replace the flat fallback row with upstream path-dependent fallback profiles
-  and use them during profile misses; retain explicit Logos unsupported fallback.
-- Extend `--report=pslr` beyond metrics with upstream summary structure, useless
-  `%lex-prec` diagnostics and per-state scanner-accepts/acceptable-token detail.
-- Complete layout-text handling for token actions at EOF/trailing layout and
-  verify against upstream `LAY-*`/`ACT-*` conformance cases.
-- Port the full upstream PSLR conformance fixture set (comments, string layout,
-  unresolved layout cases and generated families); document any intentional
-  divergence in this plan.
+Completed in `5667cec`:
+- Per-lexer-state path-dependent fallback profiles are built during fallback
+  resolution and emitted as `FALLBACK_PROFILE_ACCEPTS`/`FALLBACK_PROFILE_NEXT`;
+  generated fallback scanning uses profile transitions (with layout/skip flat-row
+  support) while Logos retains its explicit unsupported-profile fallback.
+- `--report=pslr` now emits upstream-style `PSLR Summary` (base/total/split
+  states, growth, pattern/scanner/inadequacy counts), `PSLR Useless %lex-prec
+  Rules` driven by conflict-resolution usage tracking, and when combined with
+  `--report=states` emits `PSLR Acceptable Tokens` and `PSLR Scanner Accepts`
+  details including profile-0/fallback profile transitions.
+- Added `fallback_profiles` and `layout_comments` fixtures, generated-parser
+  path-dependent fallback checks, and layout trailing-EOF `layout_text` checks.
+
+Remaining (next up for this phase):
+- Port the remaining upstream PSLR conformance fixture families (layout string
+  composition, unresolved layout cases, precedence/tie/resolutions and generated
+  family matrices) and record any intentional divergence.
+- Verify full upstream `LAY-*`/`ACT-*` token-action behavior, including a
+  `.crg`/`.y` equivalent for EOF token actions where trailing layout is observed.
 - Revisit pairwise inadequacy annotations where scanner-accept rows already
-  resolve complete conflicts.
-- First task/exit check: upstream golden report plus generated-parser fixture
-  comparison proving fallback-profile and layout-EOF behavior without LALR/IELR
-  drift.
+  resolve complete conflicts, and consider configurable PSLR max-state limits in
+  the summary instead of `unbounded`.
 
 #### P3 — Bison `%printer` / `%destructor` runtime hooks
 

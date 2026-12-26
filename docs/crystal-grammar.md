@@ -596,11 +596,12 @@ end
   `YYUNDEF` when no token matches (paper §3.5.1). `Lrama::ScannerAccepts`
   computes per-parser-state rows over each lexer-state FSA using complete
   conflict-profile resolution, tie-expanded profiles, layout/skip rows,
-  unresolved conflict records, and deterministic fallback rows (declaration
-  order for unresolved complete conflicts). Generated PSLR lexers emit
-  `SCANNER_ACCEPTS`/`FALLBACK_SCANNER_ACCEPTS`, parser state ids travel in
-  `Runtime::TokenProfile`, and row selections take precedence where pairwise
-  precedence matrices are insufficient. Named `YYLAYOUT*` tokens are
+  unresolved conflict records, deterministic fallback rows (declaration order
+  for unresolved complete conflicts), and path-dependent fallback profiles.
+  Generated PSLR lexers emit `SCANNER_ACCEPTS`, `FALLBACK_SCANNER_ACCEPTS`,
+  `FALLBACK_PROFILE_ACCEPTS` and `FALLBACK_PROFILE_NEXT`, parser state ids
+  travel in `Runtime::TokenProfile`, and fallback scanning follows profile
+  transitions so history-dependent winners match upstream behavior. Named `YYLAYOUT*` tokens are
   auto-detected as layout tokens, profile-injected after tie closure, discarded
   in generated lexers, represented as layout rows, and validated against
   rule usage; unresolved scanner conflicts are reported by `States#validate!`.
@@ -608,9 +609,11 @@ end
   `%define parse.lac full` for LALR/IELR. Custom lexers and Logos therefore
   keep their plain lexing behavior.
 - `--report=pslr` is an explicit opt-in report (excluded from `--report=all` to
-  preserve existing snapshot output) that prints `PSLR Lexical Inadequacies`
-  entries with state, conflict kind/tokens, witness, resolution and split state
-  ids from `States#pslr_lexical_inadequacies`. `States#validate!` logs
+  preserve existing snapshot output) that prints `PSLR Summary`,
+  `PSLR Lexical Inadequacies` entries with state, conflict kind/tokens, witness,
+  resolution and split state ids from `States#pslr_lexical_inadequacies`,
+  `PSLR Useless %lex-prec Rules`, and (with `--report=states`) acceptable-token
+  and scanner-accept/fallback-profile details. `States#validate!` logs
   `unresolved PSLR lexical conflict: ...` for inherent conflicts that state
   splitting cannot separate and raises `States::ConflictError`; split-resolved
   conflicts validate cleanly. The report also appends `PSLR Scanner Metrics`
@@ -1146,8 +1149,10 @@ Planned work, highest value first:
   `on_error_reduce` declarations with priorities, table error fallback,
   ineffective-directive warnings and `--report=errors`/`list-errors`
   error-state paths with golden recovery traces.
-- **P2 upstream PSLR parity**: path-dependent fallback profiles, full reports,
-  useless `lex_prec` diagnostics, EOF layout text and full conformance fixtures.
+- **P2 upstream PSLR parity** (partial in `5667cec`): path-dependent fallback
+  profiles, summary/useless-`lex_prec`/state detail reports, layout trailing/EOF
+  checks and fallback/layout-comment fixtures are done; remaining upstream
+  conformance families and scanner-row compatibility alignment stay queued.
 - **P3 Bison hooks**: Crystal runtime `%printer`/`%destructor` dispatch for typed
   values.
 - **P4 LALRPOP ergonomics**: fallible `=>?` actions, richer conflict explanations
