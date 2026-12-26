@@ -1,0 +1,152 @@
+{
+  "reviewed_commit": "ae86f95c5859d9dd6eb15a63bd028b8865c015c4",
+  "compared_to": "d94e880",
+  "upstream_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "production_changed": false,
+  "parity_status_changed": false,
+  "environment": {
+    "CRYSTAL_CACHE_DIR": "$PWD/.crystal-cache",
+    "TMPDIR": "$PWD/temp/error-witness-correctness",
+    "PYTHONDONTWRITEBYTECODE": "1 (final sequential checks)"
+  },
+  "checks": [
+    {
+      "command": [
+        "make",
+        "lint"
+      ],
+      "exit": 0,
+      "observation": "259 files, no failures",
+      "log": "lint.txt",
+      "sha256": "90a69675b976e477141a4f892e09af5fb036c8fb56c7ebe71a25d712ed7d4b88"
+    },
+    {
+      "command": [
+        "make",
+        "spec-crg"
+      ],
+      "exit": 0,
+      "observation": "C1 controls; 80 C2 seed + 20 interaction/repair configurations; CRG frontend and PSLR fixtures pass",
+      "log": "spec-crg.txt",
+      "sha256": "5e9f11f455966a092cfa00ff359b851a0e6ccf179d0323c24efaf209e8c95797"
+    },
+    {
+      "command": [
+        "crystal",
+        "spec",
+        "spec/pslr_lac_spec.cr"
+      ],
+      "exit": 0,
+      "observation": "8 examples pass",
+      "log": "lac.txt",
+      "sha256": "fd51369de0d3508aeec8e4c728950aa045d96a0bd44b65cdaa09865b530b8953"
+    },
+    {
+      "command": [
+        "make",
+        "test"
+      ],
+      "exit": 0,
+      "observation": "1735 examples pass",
+      "log": "test.txt",
+      "sha256": "3545d5aefbd01c50a8325e82e6cbe3945f717ea8d68e6d2818395c1f728ba67b"
+    },
+    {
+      "command": [
+        "make",
+        "spec-logos"
+      ],
+      "exit": 0,
+      "observation": "1735 examples and generated lexer controls pass",
+      "log": "logos.txt",
+      "sha256": "a1662a03041acaaa32d5d793142d5e8f86424a31c6dac778d7a8460dd1369196"
+    },
+    {
+      "command": [
+        "bash",
+        "spec/integration/crystal_generator_features.sh"
+      ],
+      "exit": 0,
+      "observation": "Generated lexer errors and native user types execute across both backends",
+      "log": "features.txt",
+      "sha256": "570f9b48eddbceafa400cb8781e0112bf41c88c07de693458d55b65c062ca717"
+    },
+    {
+      "command": [
+        "bash",
+        "spec/integration/parameterized_contracts.sh"
+      ],
+      "exit": 0,
+      "observation": "24 paired observations; eight native/two source C generated executions pass",
+      "log": "parameters.txt",
+      "sha256": "b6b588b0f78e9960ff2aa0f7c6d23018f06c0a4d1c5860d39c7dbb9918f6b69e"
+    },
+    {
+      "command": [
+        "make",
+        "spec-cli-lifecycle"
+      ],
+      "exit": 0,
+      "observation": "Options, boundaries, actual CLI, stdin and sixteen generated native executions pass",
+      "log": "cli.txt",
+      "sha256": "aa888ea3ee2881246b06ed02845d4fd6bcd9996c5b369ad258070c22c3bdc597"
+    },
+    {
+      "command": [
+        "crystal",
+        "spec",
+        "spec/ical_example_spec.cr"
+      ],
+      "exit": 0,
+      "observation": "7 examples pass",
+      "log": "ical.txt",
+      "sha256": "2b29f92b45d031e35249a7bf395172835543d2c57f01c1cbc79abbabe1223cf7"
+    },
+    {
+      "command": [
+        "make",
+        "test"
+      ],
+      "exit": 0,
+      "observation": "Reviewed ae86f95 before added characterizations: 1731 examples pass",
+      "log": "baseline-test.txt",
+      "sha256": "d5d750cb580038a786c1986f12b5e9b25c5fea716f4f018cb2c6f65417649f1c"
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "temp/c2-review-inventory",
+        "inventory-preflight",
+        "inventory"
+      ],
+      "exit": 0,
+      "observation": "Fresh ae86f95 clone plus final review files: 1982 rows; source pin/digest, references/export match; 17 known provider warnings; isolated SQLite store",
+      "log": "inventory-isolated.txt",
+      "sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ],
+  "known_open_checks": [
+    {
+      "command": [
+        "make",
+        "inventory"
+      ],
+      "exit": 2,
+      "observation": "Known shared-store reference errors; original store preserved",
+      "log": "inventory-root.txt",
+      "sha256": "910d78abccc4ff06fca87dc7a62ecbd788dcd1dec1700fffb59950adae71c44a"
+    },
+    {
+      "command": [
+        "make",
+        "spec-correctness-c3"
+      ],
+      "exit": 2,
+      "observation": "Known deferred C3: 3 examples, 2 contract failures, helper control passes; Python runner exit 1",
+      "log": "c3-open-red.txt",
+      "sha256": "231d1b9fd678bbac1f9d9f67e72b2513369cf4a3e497797d7a672e93a11250c7"
+    }
+  ],
+  "log_normalization": "ANSI colors removed; trailing whitespace and extra final blank lines removed. Hashes refer to committed logs."
+}

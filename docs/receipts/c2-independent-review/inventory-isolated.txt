@@ -1,0 +1,5 @@
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+ruby scripts/porting.rb inventory
+declaration discovery is complete; 17 test-provider report(s) failed
+SQLite inventory passed (1982 rows; source pin/digest, references and export match).

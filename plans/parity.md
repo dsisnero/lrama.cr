@@ -5,12 +5,12 @@
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
   convenience work. C1 and C2 are complete; C3 is active; C4-C6 are queued.
   [Active area and packets](parity/generator-correctness.md); pins/counts unchanged.
-- **Latest gates (2026-12-26):** C2 repair: lint 259 files, default/Logos 1,731
+- **Latest gates — independent C2 review:** lint 259 files, default/Logos 1,735
   specs each, full error-reduction matrix 100 configurations (80 seed + 20
-  interaction/repair), pure LAC and C1 token-profile controls, iCalendar 7 specs,
-  and isolated inventory 1,982 rows (17 known provider warnings). Root inventory
-  retains shared-store references to absent preserved/stashed Command-IO work;
-  preserve that store/stash. [C2 receipts](../docs/receipts/error-reduction-correctness/README.md)
+  interaction/repair), eight focused LAC checks, C1 controls and iCalendar pass.
+  Fresh-clone inventory passes 1,982 rows (17 known provider warnings). Root
+  inventory retains shared-store references to absent preserved/stashed Command-IO
+  work; preserve that store/stash. [Review receipts](../docs/receipts/c2-independent-review/README.md)
   and [safe isolation](../docs/receipts/generator-handoff/README.md).
 - **Next up — ordered correctness phases:**
   1. **C3 active:** `make spec-correctness-c3`; [replay witnesses, retain longer paths](../docs/handoff/generator/C3.md).

@@ -281,3 +281,101 @@ describe "PSLR lookahead correction (LAC)" do
     opt_in_source.should contain("LAC_ENABLED = true")
   end
 end
+
+# Independent C2 review probes: execute real packed tables and record permanent
+# reductions. Exploratory LAC must never add events to this trace.
+private class ErrorReductionLacProbe < LacProbeParser
+  getter events = [] of String
+
+  protected def on_error_reduce_rule(state : Int32) : Int32
+    @table.on_error_reduce_rules[state]
+  end
+
+  def reduce(rule : Int32, values : Array(Lrama::Runtime::Value), locations : Array(Lrama::Runtime::Location?)) : Lrama::Runtime::Value
+    events << "reduce:#{token_name(yyr1[rule])}"
+    super
+  end
+
+  protected def on_error(token : Lrama::Runtime::Token, expected_tokens : Array(String)?)
+    events << "error:#{token_name(token.sym)}"
+    super
+  end
+end
+
+private def review_error_reductions(source : String, tokens : Array(String), lac : Bool = true)
+  grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(Lrama::Lexer::GrammarFile.new("review.y", source))).parse
+  grammar.prepare
+  grammar.validate!
+  states = Lrama::States.new(grammar)
+  states.compute
+  table = Lrama::TableBuilder.new(states, grammar)
+  names = grammar.symbols.to_h { |symbol| {symbol.number || -1, symbol.name} }
+  parser = ErrorReductionLacProbe.new(table, names, lac)
+  numbers = tokens.map { |name| grammar.find_symbol_by_s_value!(name).number || raise "Missing #{name}" }
+  {parser.parse(LacLexer.new(numbers, table.eof_symbol)), parser}
+end
+
+describe "LAC/error-reduction independent review" do
+  it "executes chained intentional fallbacks before reporting the error" do
+    source = <<-Y
+      %token A B C BAD
+      %on_error_reduce x y
+      %%
+      start: y B | y error C | A B;
+      y: x | x A;
+      x: A;
+      Y
+    [false, true].each do |lac|
+      status, parser = review_error_reductions(source, ["A", "BAD"], lac)
+      status.should eq(1)
+      parser.events.should eq(["reduce:x", "reduce:y", "error:BAD"])
+      parser.diagnostics.map(&.message).should eq(["syntax error, expected: B"])
+    end
+  end
+
+  it "keeps the LAC recheck through an unconditional intermediate reduction" do
+    source = <<-Y
+      %token A B C BAD
+      %on_error_reduce x
+      %%
+      start: y B | y error C | A B;
+      y: x;
+      x: A;
+      Y
+    status, parser = review_error_reductions(source, ["A", "BAD"])
+    status.should eq(1)
+    parser.events.should eq(["reduce:x", "reduce:y", "error:BAD"])
+    parser.diagnostics.map(&.message).should eq(["syntax error, expected: B"])
+  end
+
+  it "rechecks before an ordinary fallback instead of disabling LAC after an intentional one" do
+    source = <<-Y
+      %token A B C BAD
+      %on_error_reduce x
+      %%
+      start: y B | y error C | A B;
+      y: x | x A;
+      x: A;
+      Y
+    status, parser = review_error_reductions(source, ["A", "BAD"])
+    status.should eq(1)
+    parser.events.should eq(["reduce:x", "error:BAD"])
+    parser.diagnostics.map(&.message).should eq(["syntax error, expected one of: A, B"])
+  end
+
+  it "keeps an explicit alternative reduction ahead of the intentional fallback" do
+    source = <<-Y
+      %token A B C BAD
+      %on_error_reduce x
+      %%
+      start: x B | z C | A B;
+      x: A;
+      z: A;
+      Y
+    status, parser = review_error_reductions(source, ["A", "C"])
+    status.should eq(0)
+    parser.events.should eq(["reduce:z", "reduce:start"])
+    parser.reduce_count.should eq(2)
+    parser.diagnostics.should be_empty
+  end
+end

@@ -1,0 +1,32 @@
+[
+  {
+    "current": "spec/fixtures/error_reduction_correctness/driver.cr",
+    "prior": "d94e880:spec/fixtures/deferred_correctness/c2/driver.cr",
+    "unchanged": true,
+    "sha256": "74d9d6a0419670dea2306a98b1f704eae3870e66283726c455c421a4545ef59d"
+  },
+  {
+    "current": "spec/fixtures/error_reduction_correctness/expected-y-with.jsonl",
+    "prior": "d94e880:spec/fixtures/deferred_correctness/c2/expected-y-with.jsonl",
+    "unchanged": true,
+    "sha256": "a25992c81a386eed8fcebc5ef6aea238b5faea9c7806c9ca6622fd47d847da70"
+  },
+  {
+    "current": "spec/fixtures/error_reduction_correctness/expected-y-without.jsonl",
+    "prior": "d94e880:spec/fixtures/deferred_correctness/c2/expected-y-without.jsonl",
+    "unchanged": true,
+    "sha256": "e3da9a8b21ef1c38e0fb06288f81f772c9f39a21020e1662e79766fe82cccbee"
+  },
+  {
+    "current": "spec/fixtures/error_reduction_correctness/expected-crg-with.jsonl",
+    "prior": "d94e880:spec/fixtures/deferred_correctness/c2/expected-crg-with.jsonl",
+    "unchanged": true,
+    "sha256": "a25992c81a386eed8fcebc5ef6aea238b5faea9c7806c9ca6622fd47d847da70"
+  },
+  {
+    "current": "spec/fixtures/error_reduction_correctness/expected-crg-without.jsonl",
+    "prior": "d94e880:spec/fixtures/deferred_correctness/c2/expected-crg-without.jsonl",
+    "unchanged": true,
+    "sha256": "e3da9a8b21ef1c38e0fb06288f81f772c9f39a21020e1662e79766fe82cccbee"
+  }
+]

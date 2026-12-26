@@ -1,0 +1,1 @@
+Generated lexer error tokens and native Crystal types execute across default and Logos lexer backends.

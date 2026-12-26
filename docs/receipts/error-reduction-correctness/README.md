@@ -75,3 +75,10 @@ the C2 phase to the promoted runner.
   `plans/project` store still references absent preserved/stashed main Command-IO
   files and is preserved unchanged; follow [gate instructions](../../handoff/generator/GATES.md)
   for the isolated clone check.
+
+## Independent review
+
+[Review of `ae86f95`](../c2-independent-review/README.md) reruns the gates, verifies
+the unchanged seed snapshots and adds four maintained LAC boundary
+characterizations. No blocking C2 runtime regression was found; C3 remains next
+in the canonical parity plan.
