@@ -211,7 +211,7 @@ describe Lrama::Generator::Crystal do
     generator.render(output)
 
     rendered = output.to_s
-    rendered.includes?("return Lrama::Runtime::Token.new(MyParser::YYERROR, location: location)").should be_true
+    rendered.includes?("return Lrama::Runtime::Token.new(MyParser::YYERROR, location: location, byte_start: start, byte_end: start + 1)").should be_true
     rendered.includes?("Unexpected character").should be_false
   end
 

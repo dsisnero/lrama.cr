@@ -3,7 +3,7 @@ require "./spec_helper"
 private class RuntimeLexer
   include Lrama::Runtime::Lexer
 
-  def initialize(@tokens : Array(Lrama::Runtime::Token))
+  def initialize(@tokens : Array(Lrama::Runtime::Token), @source : String? = nil)
     @index = 0
   end
 
@@ -14,6 +14,10 @@ private class RuntimeLexer
     else
       Lrama::Runtime::Token.new(RuntimeParser::SYM_EOF)
     end
+  end
+
+  def diagnostic_source : String?
+    @source
   end
 end
 
@@ -328,6 +332,48 @@ describe "runtime parse lifecycle and locations" do
   it "excludes explicit error cells from expected token diagnostics" do
     parser = RuntimeCallbackParser.new
     parser.expected(0).should eq(["token#7"])
+  end
+
+  it "attaches codespan labels from token byte ranges and renders source snippets" do
+    source = "ok\n?"
+    token = Lrama::Runtime::Token.new(
+      RuntimeParser::SYM_UNDEF,
+      location: Lrama::Runtime::Location.new(2, 1, 2, 2),
+      byte_start: 3,
+      byte_end: 4
+    )
+    parser = RuntimeParser.new
+    parser.parse(RuntimeLexer.new([token], source)).should eq(1)
+
+    diagnostic = parser.diagnostics.first
+    diagnostic.labels.size.should eq(1)
+    label = diagnostic.labels.first
+    label.range.should eq(3...4)
+    label.message.should eq("unexpected token#2")
+
+    rendered = parser.render_diagnostics("input.txt")
+    rendered.should contain("error: syntax error")
+    rendered.should contain("┌─ input.txt:2:1")
+    rendered.should contain("2 │ ?")
+    rendered.should contain("^ unexpected token#2")
+
+    io = IO::Memory.new
+    parser.emit_diagnostics(io, "input.txt")
+    io.to_s.should eq(rendered)
+  end
+
+  it "derives byte ranges from runtime locations for custom lexers" do
+    source = "é\n  ?"
+    token = Lrama::Runtime::Token.new(
+      RuntimeParser::SYM_UNDEF,
+      location: Lrama::Runtime::Location.new(2, 3, 2, 4)
+    )
+    parser = RuntimeParser.new
+    parser.parse(RuntimeLexer.new([token], source)).should eq(1)
+
+    label = parser.diagnostics.first.labels.first
+    label.range.should eq(5...6)
+    parser.render_diagnostics("input.txt").should contain("input.txt:2:3")
   end
 
   it "anchors an empty reduction at the previous symbol's endpoint" do

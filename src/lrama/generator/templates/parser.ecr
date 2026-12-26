@@ -225,6 +225,10 @@ class <%= @class_name %>Lexer
 <% lex_params.each do |lex_param| %>
   getter <%= lex_param[:name] %> : <%= lex_param[:type] %>
 <% end %>
+
+  def diagnostic_source : String
+    @input
+  end
 {% if flag?(:use_logos_generated_lexer) %}
   @logos_lexer : Logos::Lexer(<%= @class_name %>LogosToken, String, Logos::NoExtras, Nil)? = nil
 {% end %}
@@ -315,7 +319,7 @@ class <%= @class_name %>Lexer
 <% else %>
         location = nil
 <% end %>
-        return <%= semantic_token_type %>.new(<%= @class_name %>::YYERROR, location: location)
+        return <%= semantic_token_type %>.new(<%= @class_name %>::YYERROR, location: location, byte_start: span.begin, byte_end: span.end)
 <% else %>
         bad = lexer.slice.to_slice.first?
         raise "Unexpected character: #{bad || 0_u8}"
@@ -472,7 +476,7 @@ class <%= @class_name %>Lexer
 <% else %>
         location = nil
 <% end %>
-        return <%= semantic_token_type %>.new(<%= @class_name %>::YYERROR, location: location)
+        return <%= semantic_token_type %>.new(<%= @class_name %>::YYERROR, location: location, byte_start: start, byte_end: start + 1)
 <% else %>
         byte = @bytes[start]
         raise "Unexpected character: #{byte}"
@@ -518,7 +522,7 @@ class <%= @class_name %>Lexer
 <% else %>
             location = nil
 <% end %>
-            return <%= semantic_token_type %>.new(<%= @class_name %>::YYUNDEF, location: location)
+            return <%= semantic_token_type %>.new(<%= @class_name %>::YYUNDEF, location: location, byte_start: fallback_start, byte_end: fallback_start + 1)
           end
           @index = last_index
           if YYLEX_KIND[last_accept] == 0
@@ -564,9 +568,9 @@ class <%= @class_name %>Lexer
 
   private def eof_token
 <% if @grammar.locations %>
-    <%= semantic_token_type %>.new(<%= @class_name %>::YYEOF, location: token_location(@length, 0))
+    <%= semantic_token_type %>.new(<%= @class_name %>::YYEOF, location: token_location(@length, 0), byte_start: @length, byte_end: @length)
 <% else %>
-    <%= semantic_token_type %>.new(<%= @class_name %>::YYEOF)
+    <%= semantic_token_type %>.new(<%= @class_name %>::YYEOF, byte_start: @length, byte_end: @length)
 <% end %>
   end
 
@@ -603,7 +607,7 @@ class <%= @class_name %>Lexer
     if YYLEX_KEYWORD[rule_index] == 1
       if keyword_id = keyword_token(start, length)
         token_id = keyword_id
-        return <%= semantic_token_type %>.new(token_id, location: location)
+        return <%= semantic_token_type %>.new(token_id, location: location, byte_start: start, byte_end: start + length)
       end
     end
     <% end %>
@@ -615,12 +619,12 @@ class <%= @class_name %>Lexer
         <%= line.rstrip %>
 <% end %>
       end
-      return <%= semantic_token_type %>.new(token_id, value, location)
+      return <%= semantic_token_type %>.new(token_id, value, location, byte_start: start, byte_end: start + length)
     end
 <% end %>
     value_kind = YYLEX_VALUE_KIND[rule_index]
     if value_kind == 0
-      return <%= semantic_token_type %>.new(token_id, location: location)
+      return <%= semantic_token_type %>.new(token_id, location: location, byte_start: start, byte_end: start + length)
     end
     value =
       case value_kind
@@ -637,7 +641,7 @@ class <%= @class_name %>Lexer
       else
         nil
       end
-    <%= semantic_token_type %>.new(token_id, value, location)
+    <%= semantic_token_type %>.new(token_id, value, location, byte_start: start, byte_end: start + length)
   end
 
   <% unless lexer_keywords.empty? %>

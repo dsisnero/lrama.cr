@@ -614,6 +614,10 @@ end
 class MinilangParserLexer
   include ::MinilangParserSemanticTypes::Lexer
 
+
+  def diagnostic_source : String
+    @input
+  end
 {% if flag?(:use_logos_generated_lexer) %}
   @logos_lexer : Logos::Lexer(MinilangParserLogosToken, String, Logos::NoExtras, Nil)? = nil
 {% end %}
@@ -1110,6 +1114,7 @@ class MinilangParserLexer
 {% end %}
   YYLEX_STATE_COUNT = 1
   YYLEX_KIND = [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  YYLEX_LAYOUT = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   YYLEX_TOKEN = [MinilangParser::YYSYMBOL_let, MinilangParser::YYSYMBOL_print, -1, MinilangParser::YYSYMBOL_NUM, MinilangParser::YYSYMBOL_IDENT, MinilangParser::YYSYMBOL_PLUS, MinilangParser::YYSYMBOL_MINUS, MinilangParser::YYSYMBOL_STAR, MinilangParser::YYSYMBOL_SLASH, MinilangParser::YYSYMBOL_LPAREN, MinilangParser::YYSYMBOL_RPAREN, MinilangParser::YYSYMBOL_EQUALS, MinilangParser::YYSYMBOL_SEMI]
   YYLEX_VALUE_KIND = [3, 3, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3]
   YYLEX_KEYWORD = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -1118,11 +1123,26 @@ class MinilangParserLexer
   STATE_INITIAL = 0
 
 
+  getter layout_text : String
+
+  def layout_length : Int32
+    @layout_text.bytesize
+  end
+
+  private def clear_layout : Nil
+    @layout_text = ""
+  end
+
+  private def append_layout(start : Int32, length : Int32) : Nil
+    @layout_text += String.new(@bytes[start, length])
+  end
+
   def initialize(@input : String)
     @index = 0
     @bytes = @input.to_slice
     @length = @bytes.size
     @state = STATE_INITIAL
+    @layout_text = ""
 
     @location_index = 0
     @line = 1
@@ -1143,6 +1163,7 @@ class MinilangParserLexer
   end
 
   def next_token : ::MinilangParserSemanticTypes::Token
+    clear_layout
 {% if flag?(:use_logos_generated_lexer) %}
     lexer = @logos_lexer ||= MinilangParserLogosToken.lexer(@input)
     loop do
@@ -1216,6 +1237,7 @@ class MinilangParserLexer
 
 
   private def scan_token(profile : Lrama::Runtime::TokenProfile?) : ::MinilangParserSemanticTypes::Token
+    clear_layout
     while @index < @length
       last_accept, last_index, start = scan_match(profile)
 
@@ -1228,6 +1250,7 @@ class MinilangParserLexer
 
       @index = last_index
       if YYLEX_KIND[last_accept] == 0
+        append_layout(start, last_index - start) if YYLEX_LAYOUT[last_accept] == 1
         next
       end
       return build_token(last_accept, start, last_index - start)
@@ -1243,6 +1266,7 @@ class MinilangParserLexer
     saved_line = @line
     saved_column = @column
 
+    clear_layout
     while @index < @length
       last_accept, last_index, start = scan_match(profile)
       if last_accept < 0
@@ -1252,12 +1276,14 @@ class MinilangParserLexer
         @line = saved_line
         @column = saved_column
 
+        clear_layout
 
         return next_token
 
       end
       @index = last_index
       if YYLEX_KIND[last_accept] == 0
+        append_layout(start, last_index - start) if YYLEX_LAYOUT[last_accept] == 1
         next
       end
       return build_token(last_accept, start, last_index - start)
@@ -1312,7 +1338,7 @@ class MinilangParserLexer
 
   private def eof_token
 
-    ::MinilangParserSemanticTypes::Token.new(MinilangParser::YYEOF, location: token_location(@length, 0))
+    ::MinilangParserSemanticTypes::Token.new(MinilangParser::YYEOF, location: token_location(@length, 0), byte_start: @length, byte_end: @length)
 
   end
 
@@ -1352,12 +1378,12 @@ class MinilangParserLexer
         text.to_i32
 
       end
-      return ::MinilangParserSemanticTypes::Token.new(token_id, value, location)
+      return ::MinilangParserSemanticTypes::Token.new(token_id, value, location, byte_start: start, byte_end: start + length)
     end
 
     value_kind = YYLEX_VALUE_KIND[rule_index]
     if value_kind == 0
-      return ::MinilangParserSemanticTypes::Token.new(token_id, location: location)
+      return ::MinilangParserSemanticTypes::Token.new(token_id, location: location, byte_start: start, byte_end: start + length)
     end
     value =
       case value_kind
@@ -1374,7 +1400,7 @@ class MinilangParserLexer
       else
         nil
       end
-    ::MinilangParserSemanticTypes::Token.new(token_id, value, location)
+    ::MinilangParserSemanticTypes::Token.new(token_id, value, location, byte_start: start, byte_end: start + length)
   end
 
 
@@ -1413,6 +1439,6 @@ status = parser.parse(MinilangParserLexer.new(STDIN.gets_to_end))
 if status == 0
   puts "result=#{parser.result.inspect}"
 else
-  STDERR.puts parser.diagnostics.map(&.message).join("\n")
+  STDERR.print parser.render_diagnostics("<stdin>")
   exit 1
 end

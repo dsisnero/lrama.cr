@@ -90,6 +90,12 @@ describe "iCalendar example parser" do
     messages.should contain("syntax error")
     messages.any?(&.includes?("closed by VTODO")).should be_true
 
+    diagnostic = parser.diagnostics.first
+    diagnostic.labels.size.should eq(1)
+    range = diagnostic.labels.first.range
+    input.byte_slice(range.begin, range.end - range.begin).should eq("123 NOT A VALID CONTENT LINE")
+    parser.render_diagnostics("examples/ical_invalid.ics").should contain("unexpected TEXT")
+
     event = ical_document(context).find_components("VEVENT").first
     event.property_value("SUMMARY").should eq("Recovered event")
   end

@@ -1,3 +1,4 @@
+require "./runtime/diagnostics"
 require "./runtime/location"
 require "./runtime/token"
 require "./runtime/token_profile"

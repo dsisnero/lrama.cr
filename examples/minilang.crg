@@ -67,7 +67,7 @@ grammar MiniLang
     if status == 0
       puts "result=#{parser.result.inspect}"
     else
-      STDERR.puts parser.diagnostics.map(&.message).join("\n")
+      STDERR.print parser.render_diagnostics("<stdin>")
       exit 1
     end
   >>>

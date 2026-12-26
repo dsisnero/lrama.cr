@@ -2022,6 +2022,10 @@ class IcalParserLexer
 
   getter source_name : String
 
+
+  def diagnostic_source : String
+    @input
+  end
 {% if flag?(:use_logos_generated_lexer) %}
   @logos_lexer : Logos::Lexer(IcalParserLogosToken, String, Logos::NoExtras, Nil)? = nil
 {% end %}
@@ -3123,6 +3127,7 @@ class IcalParserLexer
 {% end %}
   YYLEX_STATE_COUNT = 1
   YYLEX_KIND = [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  YYLEX_LAYOUT = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   YYLEX_TOKEN = [IcalParser::YYSYMBOL_BEGIN, IcalParser::YYSYMBOL_END, -1, IcalParser::YYSYMBOL_EXPR_PROPERTY, IcalParser::YYSYMBOL_IDENT, IcalParser::YYSYMBOL_QSTRING, IcalParser::YYSYMBOL_ESCAPE, IcalParser::YYSYMBOL_BACKSLASH, IcalParser::YYSYMBOL_DQUOTE, IcalParser::YYSYMBOL_INTEGER, IcalParser::YYSYMBOL_TEXT, IcalParser::YYSYMBOL_NEWLINE, IcalParser::YYSYMBOL_COLON, IcalParser::YYSYMBOL_SEMICOLON, IcalParser::YYSYMBOL_COMMA, IcalParser::YYSYMBOL_EQUALS, IcalParser::YYSYMBOL_PLUS, IcalParser::YYSYMBOL_MINUS, IcalParser::YYSYMBOL_STAR, IcalParser::YYSYMBOL_SLASH, IcalParser::YYSYMBOL_PERCENT, IcalParser::YYSYMBOL_CARET, IcalParser::YYSYMBOL_LPAREN, IcalParser::YYSYMBOL_RPAREN, IcalParser::YYSYMBOL_LESS, IcalParser::YYSYMBOL_GREATER]
   YYLEX_VALUE_KIND = [3, 3, 0, 3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
   YYLEX_KEYWORD = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -3131,11 +3136,26 @@ class IcalParserLexer
   STATE_INITIAL = 0
 
 
+  getter layout_text : String
+
+  def layout_length : Int32
+    @layout_text.bytesize
+  end
+
+  private def clear_layout : Nil
+    @layout_text = ""
+  end
+
+  private def append_layout(start : Int32, length : Int32) : Nil
+    @layout_text += String.new(@bytes[start, length])
+  end
+
   def initialize(@input : String, @context : IcalParseContext, @source_name : String)
     @index = 0
     @bytes = @input.to_slice
     @length = @bytes.size
     @state = STATE_INITIAL
+    @layout_text = ""
 
     @location_index = 0
     @line = 1
@@ -3156,6 +3176,7 @@ class IcalParserLexer
   end
 
   def next_token : ::IcalParserSemanticTypes::Token
+    clear_layout
 {% if flag?(:use_logos_generated_lexer) %}
     lexer = @logos_lexer ||= IcalParserLogosToken.lexer(@input)
     loop do
@@ -3229,6 +3250,7 @@ class IcalParserLexer
 
 
   private def scan_token(profile : Lrama::Runtime::TokenProfile?) : ::IcalParserSemanticTypes::Token
+    clear_layout
     while @index < @length
       last_accept, last_index, start = scan_match(profile)
 
@@ -3241,6 +3263,7 @@ class IcalParserLexer
 
       @index = last_index
       if YYLEX_KIND[last_accept] == 0
+        append_layout(start, last_index - start) if YYLEX_LAYOUT[last_accept] == 1
         next
       end
       return build_token(last_accept, start, last_index - start)
@@ -3256,6 +3279,7 @@ class IcalParserLexer
     saved_line = @line
     saved_column = @column
 
+    clear_layout
     while @index < @length
       last_accept, last_index, start = scan_match(profile)
       if last_accept < 0
@@ -3265,12 +3289,14 @@ class IcalParserLexer
         @line = saved_line
         @column = saved_column
 
+        clear_layout
 
         return next_token
 
       end
       @index = last_index
       if YYLEX_KIND[last_accept] == 0
+        append_layout(start, last_index - start) if YYLEX_LAYOUT[last_accept] == 1
         next
       end
       return build_token(last_accept, start, last_index - start)
@@ -3351,7 +3377,7 @@ class IcalParserLexer
 
   private def eof_token
 
-    ::IcalParserSemanticTypes::Token.new(IcalParser::YYEOF, location: token_location(@length, 0))
+    ::IcalParserSemanticTypes::Token.new(IcalParser::YYEOF, location: token_location(@length, 0), byte_start: @length, byte_end: @length)
 
   end
 
@@ -3386,7 +3412,7 @@ class IcalParserLexer
 
     value_kind = YYLEX_VALUE_KIND[rule_index]
     if value_kind == 0
-      return ::IcalParserSemanticTypes::Token.new(token_id, location: location)
+      return ::IcalParserSemanticTypes::Token.new(token_id, location: location, byte_start: start, byte_end: start + length)
     end
     value =
       case value_kind
@@ -3403,7 +3429,7 @@ class IcalParserLexer
       else
         nil
       end
-    ::IcalParserSemanticTypes::Token.new(token_id, value, location)
+    ::IcalParserSemanticTypes::Token.new(token_id, value, location, byte_start: start, byte_end: start + length)
   end
 
 

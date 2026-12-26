@@ -9,6 +9,7 @@ module Lrama
       getter? debug : Bool
       getter diagnostics : Array(Codespan::Reporting::Diagnostic)
       getter result : V?
+      getter diagnostic_source : String?
 
       def initialize(@debug : Bool = false)
         @state_stack = [] of Int32
@@ -17,6 +18,7 @@ module Lrama
         @error_status = 0
         @in_error_state = false # Active error state to prevent cascading errors
         @diagnostics = [] of Codespan::Reporting::Diagnostic
+        @diagnostic_source = nil
         @lookahead_buffer = [] of T
         @lookahead_pos = 0
         @result = nil.as(V?)
@@ -154,6 +156,7 @@ module Lrama
         reset_stacks
         reset_lookahead
         @current_lexer = lexer
+        @diagnostic_source = lexer_diagnostic_source(lexer) || cst_data.try(&.source)
         runtime_initial_action
         state = 0
         lookahead = nil.as(T?)
@@ -365,6 +368,57 @@ module Lrama
 
       # ameba:enable Metrics/CyclomaticComplexity
 
+      def render_diagnostics(
+        file_name : String = Diagnostics::DEFAULT_FILE_NAME,
+        config : Codespan::Reporting::Term::Config = Codespan::Reporting::Term::Config.default,
+      ) : String
+        Diagnostics.render(@diagnostics, @diagnostic_source, file_name, config)
+      end
+
+      def emit_diagnostics(
+        io : IO = STDOUT,
+        file_name : String = Diagnostics::DEFAULT_FILE_NAME,
+        config : Codespan::Reporting::Term::Config = Codespan::Reporting::Term::Config.default,
+      ) : Nil
+        Diagnostics.emit(io, @diagnostics, @diagnostic_source, file_name, config)
+      end
+
+      private def lexer_diagnostic_source(lexer : L) : String?
+        if lexer.responds_to?(:diagnostic_source)
+          lexer.diagnostic_source
+        elsif lexer.responds_to?(:source)
+          lexer.source
+        end
+      end
+
+      private def diagnostic_with_token_label(
+        diagnostic : Codespan::Reporting::Diagnostic,
+        token : T?,
+        label_message : String? = nil,
+      ) : Codespan::Reporting::Diagnostic
+        return diagnostic unless token
+        source = @diagnostic_source
+        return diagnostic unless source
+        range = diagnostic_range(token, source)
+        return diagnostic unless range
+        message = label_message || "unexpected #{token_name(token.sym)}"
+        diagnostic.with_label(
+          Codespan::Reporting::Label.primary(Diagnostics::FILE_ID, range).with_message(message)
+        )
+      end
+
+      private def diagnostic_range(token : T, source : String) : Range(Int32, Int32)?
+        range = if token.responds_to?(:byte_range)
+                  token.byte_range
+                end
+        if range
+          start = range.begin.clamp(0, source.bytesize)
+          ending = range.end.clamp(start, source.bytesize)
+          return start...ending
+        end
+        token.location.try(&.byte_range(source))
+      end
+
       protected def reduce_location(_rule : Int32, rhs_locations : Array(Location?))
         if rhs_locations.empty?
           previous = @location_stack.last? || initial_location
@@ -478,8 +532,10 @@ module Lrama
           current_state = @state_stack.last?
           if current_state
             if state = sync_recovery(current_state, lookahead)
-              @diagnostics << Codespan::Reporting::Diagnostic.error
-                .with_message("Synchronizing on token: #{token_name(lookahead.sym)}")
+              @diagnostics << diagnostic_with_token_label(
+                Codespan::Reporting::Diagnostic.error.with_message("Synchronizing on token: #{token_name(lookahead.sym)}"),
+                lookahead
+              )
               return state
             end
           end
@@ -489,8 +545,10 @@ module Lrama
         if lookahead && lookahead.sym != eof_symbol
           # Try to recover after skipping the problematic token
           # This simulates "advance input token" strategy
-          @diagnostics << Codespan::Reporting::Diagnostic.error
-            .with_message("Skipping unexpected token: #{token_name(lookahead.sym)}")
+          @diagnostics << diagnostic_with_token_label(
+            Codespan::Reporting::Diagnostic.error.with_message("Skipping unexpected token: #{token_name(lookahead.sym)}"),
+            lookahead
+          )
 
           # Return current state (parser will consume lookahead as error)
           return @state_stack.last?
@@ -500,8 +558,10 @@ module Lrama
         if current_state = @state_stack.last?
           follow_tokens = compute_follow_tokens(current_state)
           if !follow_tokens.empty?
-            @diagnostics << Codespan::Reporting::Diagnostic.error
-              .with_message("Expected one of: #{follow_tokens.join(", ")}")
+            @diagnostics << diagnostic_with_token_label(
+              Codespan::Reporting::Diagnostic.error.with_message("Expected one of: #{follow_tokens.join(", ")}"),
+              token
+            )
           end
         end
 
@@ -713,17 +773,10 @@ module Lrama
           end
         end
 
-        diagnostic = Codespan::Reporting::Diagnostic.error.with_message(message)
-
-        # TODO: Add location support when we have byte offsets
-        # For now, report error without location
-        # if location = token.location
-        #   # Add label with token location
-        #   range = location.start...location.end
-        #   label = Codespan::Reporting::Label.primary(0, range)
-        #   diagnostic = diagnostic.with_label(label)
-        # end
-
+        diagnostic = diagnostic_with_token_label(
+          Codespan::Reporting::Diagnostic.error.with_message(message),
+          token
+        )
         @diagnostics << diagnostic
       end
 

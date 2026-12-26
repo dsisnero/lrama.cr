@@ -6,6 +6,10 @@ module Lrama
       def next_token_for(profile : TokenProfile) : Token
         next_token
       end
+
+      def diagnostic_source : String?
+        nil
+      end
     end
 
     # Lexer interface for parsers with declared semantic value types.
@@ -14,6 +18,10 @@ module Lrama
 
       def next_token_for(profile : TokenProfile) : TypedToken(V)
         next_token
+      end
+
+      def diagnostic_source : String?
+        nil
       end
     end
   end

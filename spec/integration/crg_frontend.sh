@@ -707,6 +707,50 @@ crystal build "$scratch/layout_text_driver.cr" -o "$scratch/layout_text_driver_d
 "$scratch/layout_text_driver_default" > "$scratch/layout_text.out"
 diff -u "$scratch/layout_text.expected" "$scratch/layout_text.out"
 
+cat > "$scratch/diagnostics.crg" <<'CRG'
+grammar DiagnosticsCrg
+  start start
+  tokens do
+    skip /[ \t]+/
+    token A : String = "a"
+    token B : String = "b"
+  end
+  rule start : String
+    | A => "a"
+  end
+end
+CRG
+crystal run src/lrama/main.cr -- "$scratch/diagnostics.crg" -o "$scratch/diagnostics_parser.cr"
+cat > "$scratch/diagnostics_driver.cr" <<'CR'
+require "./diagnostics_parser"
+parser = DiagnosticsParser.new
+status = parser.parse(DiagnosticsParserLexer.new("a b"))
+diag = parser.diagnostics.first
+label = diag.labels.first
+puts "status=#{status} diag=#{parser.diagnostics.size} label=#{label.range.begin}:#{label.range.end}:#{label.message}"
+puts "---"
+puts parser.render_diagnostics("sample.crg").strip
+puts "---"
+CR
+cat > "$scratch/diagnostics.expected" <<'EXPECTED'
+status=1 diag=1 label=2:3:unexpected B
+---
+error: syntax error
+  ┌─ sample.crg:1:3
+  │
+1 │ a b
+  │   ^ unexpected B
+---
+EXPECTED
+for backend in default logos; do
+  flags=()
+  if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/diagnostics_parser.cr" -o "$scratch/diagnostics_parser_$backend"
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/diagnostics_driver.cr" -o "$scratch/diagnostics_driver_$backend"
+  "$scratch/diagnostics_driver_$backend" > "$scratch/diagnostics_$backend.out"
+  diff -u "$scratch/diagnostics.expected" "$scratch/diagnostics_$backend.out"
+done
+
 cat > "$scratch/repair.crg" <<'CRG'
 grammar RepairCrg
   start start
@@ -749,4 +793,4 @@ crystal build "$scratch/repair_driver.cr" -o "$scratch/repair_driver_default"
 "$scratch/repair_driver_default" > "$scratch/repair.out"
 diff -u "$scratch/repair.expected" "$scratch/repair.out"
 
-echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, layout-text accumulation, safe repair flags)."
+echo "Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, layout-text accumulation, codespan diagnostic spans, safe repair flags)."
