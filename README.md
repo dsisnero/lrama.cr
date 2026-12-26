@@ -154,3 +154,5 @@ String/value adapter remains available. [Migration details](docs/migration.md#in
 ## Examples
 
 - `examples/sql.y` - SQL SELECT grammar using the lexer DSL and Crystal runtime.
+- `examples/minilang.crg` - Crystal-native `.crg` expression/statement example with typed AST values, params, combinators and locations.
+- `examples/ical.crg` - RFC 5545 iCalendar parser in `.crg` format showcasing typed AST values, locations, constructor params, hooks, parameterized rules, alternative precedence, IELR analysis, custom error repairs and `-e` recovery. Run `examples/ical_parser` on `examples/ical_input.ics` (and `examples/ical_invalid.ics` for recovery).

@@ -25,6 +25,8 @@ supported.
 | `%lex-prec A <~ B` | `lex_prec A <~ B` inside `tokens do` |
 | `%lex-tie A, B` / `%lex-no-tie A, B` | `lex_tie A, B` / `lex_no_tie A, B` |
 | `%token-pattern YYLAYOUT_WS /.../` | `token YYLAYOUT_WS : String = /.../` (auto-detected as layout) |
+| `%error-token { $$ = expr; } NAME` | `error_token NAME => expr` inside `tokens do` |
+| `alt %prec NAME` | `| @[precedence(:NAME)] ... => ...` on the alternative |
 | `error` in a rule | `| error => ...` (same recovery runtime) |
 | `prologue` / `epilogue` | `prologue <<< ... >>>` / `epilogue <<< ... >>>` |
 
@@ -96,7 +98,10 @@ temp/minilang_parser < examples/minilang_input.txt
 - EBNF helpers: `item?`, `item*`, `item+`, `(...)`, `separated_list`,
   `separated_nonempty_list`, `option`, `preceded`, `terminated`, `delimited`.
 - Parameterized and generic rules: `rule pair(item)`, `rule wrap<T>(item : T)`.
-- `@[inline]` expands a rule; `@[precedence(:unary)]` overrides rule precedence.
+- `@[inline]` expands a rule; `@[precedence(:unary)]` overrides rule precedence,
+  and `| @[precedence(:name)] ...` overrides one alternative's precedence.
+- `error_token NAME => expression` declares a typed repair value for a token
+  (for example `error_token INTEGER => 1` or `error_token TEXT => "?"`).
 - Action expressions can be one-liners (`=> expr`) or fenced blocks
   (`=> <<< ... >>>`). Fenced blocks and converter `do` blocks accept Crystal
   strings, comments and heredocs; `#` starts a `.crg` line comment.
@@ -110,13 +115,14 @@ temp/minilang_parser < examples/minilang_input.txt
 - The generated parser class name comes from the output filename
   (`minilang_parser.cr` -> `MinilangParser`), as with `.y`.
 - `@[public]` and fallible `=>?` actions are reserved syntax without a runtime
-  effect yet; custom `.crg` error-repair value syntax is not exposed, though
-  nonprimitive typed tokens without repair values are skipped during repair
-  insertion instead of inserting `nil`.
+  effect yet; nonprimitive typed tokens without `error_token` repair values are
+  skipped during repair insertion instead of inserting `nil`.
 - Logos generated lexers support `INITIAL` only; `.crg` stateful lexers use the
   default generated DFA backend.
 - PSLR compatibility still uses per-origin conflict-pair annotations rather
   than exhaustive scanner-FSA prefix groups. See
   [crystal-generator.md](crystal-generator.md) for current gaps and next steps.
-- See [minilang.crg](../examples/minilang.crg) for a complete example with
-  locations, keywords, precedence, params, combinators and fenced actions.
+- See [minilang.crg](../examples/minilang.crg) for a compact example and
+  [ical.crg](../examples/ical.crg) for an advanced RFC 5545 parser with typed
+  AST/prologue helpers, parameters, hooks, alternative precedence, error
+  recovery and custom repair values.

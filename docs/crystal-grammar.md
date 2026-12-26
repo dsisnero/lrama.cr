@@ -506,6 +506,11 @@ end
 - `symbol_set NAME = TOKEN, ...` declares a reusable set of terminal names for
   lexical declarations (members must be declared tokens/keywords). `yyall` is a
   built-in operand meaning every token pattern in declaration order.
+- `error_token NAME => expression` declares a custom typed repair value for a
+  token when `-e` error recovery inserts it; `@[precedence(:name)]` before an
+  alternative overrides that alternative's precedence (while the rule-level
+  annotation applies to all alternatives). See
+  [examples/ical.crg](../examples/ical.crg) for both.
 - `lex_prec LEFT OP RIGHT` declares PSLR lexical precedence using upstream
   operator spellings:
 
