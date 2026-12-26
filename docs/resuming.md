@@ -5,6 +5,9 @@
 Start with [the parity plan](../plans/parity.md) → **Where we are** for focus,
 ordered next features, area status, and known gate failures. Follow the first
 **Next up** link to its feature-phase scope and shared acceptance criteria.
+On `feat/crystal-idiomatic-generator`, use the branch queue in that same plan;
+the main-branch port queue is explicitly paused. Follow the active area to its
+small-context packet; the handoff is supporting detail, not a second current queue.
 Component fixes are internal tasks: continue across them until the whole active
 phase delivers its capability and passes its integrated checks. The phase plan
 is current; the [original roadmap](../plan.md) supplies historical detail. Keep the live plan within 200 lines /

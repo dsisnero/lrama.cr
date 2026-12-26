@@ -2,25 +2,28 @@
 
 ## Where we are
 
-- **Native generator branch:** on `feat/crystal-idiomatic-generator`, follow
-  [the correctness-first branch plan](../docs/generator-correctness.md). C1
-  token-profile repair is complete; C2 LAC/error reductions
-  is next; [the low-context handoff](../docs/handoff/generator/START_HERE.md)
-  supplies runnable Red seeds. Vendor baseline and ported counts stay unchanged.
-
-- **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
-
-- **Current focus:** optional-argument/argv regression repair complete; independent
-  review handoff ready. [Repair evidence and handoff](parity/cli-argument-regressions.md).
-- **Next up — feature-sized phases:**
-  1. Review Command failure/input ownership: first run paired source/native probes
-     for read failures, successful file reads, closed input and grammar errors;
-     add a Red test for any observed supported-input mismatch, then check output
-     preservation through both frontends and actual CLI execution.
-     [Source evidence, integration scope and exit checks](parity/cli-argument-regressions.md#next-review-phase).
-  2. Qualify remaining residual API claims by coherent capability, starting from
-     concrete source/native observations; keep partial rows partial until verified.
+- **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
+  convenience work. C1 is complete; C2 is active; C3-C6 are queued.
+  [Active area and packets](parity/generator-correctness.md); defects stay open, pins/counts unchanged.
+- **Latest gates:** handoff `3798593`: lint 257 files and 1,731 default specs pass;
+  isolated inventory passes 1,982 rows (17 known provider warnings). Root inventory
+  retains shared-store references to absent preserved/stashed Command-IO work;
+  preserve that store/stash. [Evidence and safe isolation](../docs/receipts/generator-handoff/README.md).
+- **Next up — ordered correctness phases:**
+  1. **C2 active:** run `make spec-correctness-c2`; repair LAC/error reductions.
+     The full 80-configuration seed matrix has 24 contract failures, 56 passing
+     controls. [Source, integration and exit checks](../docs/handoff/generator/C2.md).
+  2. **C3 queued:** `make spec-correctness-c3`; [replay witnesses, retain longer paths](../docs/handoff/generator/C3.md).
+  3. **C4 queued:** `make spec-correctness-c4`; [preserve regex literals in actions](../docs/handoff/generator/C4.md).
+  4. **C5 queued:** run `make spec-correctness-c5`; reject nullable PSLR patterns,
+     then qualify all 61 native requirements. [Scope and exit checks](../docs/handoff/generator/C5.md).
+  5. **C6 queued:** qualify supported compatibility/performance only after C2-C5.
+     [Matrix and exit checks](../docs/handoff/generator/C6.md). Convenience work stays deferred.
+  Promote fixed seeds into normal gates; refresh this queue, commit and sync per phase.
+- **Main-branch port queue — paused here:** Command failure/input ownership review,
+  then residual API qualification. [Preserved scope](parity/cli-argument-regressions.md#next-review-phase).
   Resolver lookup/validation re-audit remains deferred at the user's request.
+- **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
   revision 2079. Independent review found two CLI regressions in that closeout; missing 0

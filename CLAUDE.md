@@ -1,10 +1,9 @@
 # lrama
 
-> **Branch note:** on `feat/crystal-idiomatic-generator`, read
-> [the low-context handoff](docs/handoff/generator/START_HERE.md) first, then only
-> the active phase packet. [Branch history](docs/crystal-generator.md) retains
-> prior details; the handoff contains current commands, contracts and exit checks. `main`
-> remains the vendor-tracking parity branch.
+> **Branch note:** `plans/parity.md` is the canonical current status and ordered
+> **Next up** for this branch too. Its active area links the
+> [low-context handoff](docs/handoff/generator/START_HERE.md) and phase packets.
+> Read only the active packet; `main` remains the vendor-tracking parity branch.
 >
 > **How to resume:** read [plans/parity.md](plans/parity.md), starting with its
 > **Where we are** block and ordered **Next up** list. Run `make lint`,

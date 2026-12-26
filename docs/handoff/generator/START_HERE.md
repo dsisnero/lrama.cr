@@ -1,4 +1,7 @@
-# Generator handoff — read this first
+# Generator handoff — supporting phase packets
+
+Start with [the canonical status and queue](../../../plans/parity.md#where-we-are),
+as required by `AGENTS.md` and `docs/resuming.md`. This packet supports that plan.
 
 **Goal:** finish correctness before Crystal convenience features. Work on
 `feat/crystal-idiomatic-generator`; C1 is complete at `ca4cde6`. Production behavior
@@ -47,7 +50,8 @@ suite before closing it. Keep the assertions; do not leave repaired tests opt-in
 2. Implement the shared behavior. Never snapshot broken output as the new golden.
 3. Run focused Green, expanded phase coverage and sequential normal gates:
    `make lint`, `make test`, `make spec-crg`, `make spec-logos`, plus phase checks.
-4. Update phase evidence, accurate parity boundaries and this ordered next task.
+4. Update phase evidence, accurate parity boundaries and the ordered **Next up**
+   in `plans/parity.md`.
    Do not close the phase at its first Green seed.
 5. Review and commit tests/implementation/evidence/plan together; pull/rebase,
    push and verify clean synchronization before starting the next phase.
