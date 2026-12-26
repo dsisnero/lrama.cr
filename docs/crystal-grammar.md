@@ -25,10 +25,14 @@ profiles, and `--report=pslr` plus validation expose unresolved inherent
 conflicts. Named `YYLAYOUT*` tokens, scanner-accept rows/metrics, LAC,
 upstream-derived PSLR fixture/benchmark suites, heredoc-aware action scanners,
 synthetic helper hiding, safe repair fallback, the MiniLang example and
-`.crg` vs `.y` benchmarks are implemented. Remaining work and optional follow-ups
-are tracked in [docs/crystal-generator.md](crystal-generator.md) (exhaustive
-pseudo-scanner compatibility, optional `--crystal-grammar`, custom repair
-syntax, and `@[public]`/fallible actions).
+`.crg` vs `.y` benchmarks are implemented, along with automatic runtime
+requires, layout-text accumulation for token actions and Codespan runtime
+diagnostic spans. Remaining work and optional follow-ups are tracked in
+[docs/crystal-generator.md](crystal-generator.md), including the ordered
+borrowed-generator roadmap (diagnostics/recovery, upstream PSLR parity,
+printer/destructor hooks, fallible actions, labeled alternatives, conflict/fuzz
+tooling, Logos states/profiles and compact tables; optional `--crystal-grammar`,
+custom repair syntax, and `@[public]`).
 
 The goal is a grammar language that feels like Crystal/Ruby source, generates
 idiomatic Crystal, gives full compiler checking inside actions, and maps cleanly
@@ -1071,7 +1075,7 @@ substitution. `.crg` should avoid that path:
   contracts.
 - Reports/diagrams remain readable with synthetic EBNF helpers hidden.
 
-### Phase 3 — PSLR/state-profile scanner foundation (in progress)
+### Phase 3 — PSLR/state-profile scanner foundation (implemented; upstream parity follow-ups in roadmap)
 
 **Scope**
 
@@ -1105,13 +1109,14 @@ substitution. `.crg` should avoid that path:
   time, and parse throughput against LALR/IELR and against `.y`.
 - Logos remains optional; default scanner uses our DFA/profile backend.
 
-### Phase 4 — Performance, polish, optional AST sugar
+### Phase 4 — Performance, polish, runtime diagnostics and optional AST sugar
 
 **Scope**
 
 - Benchmark `.crg` vs `.y` codegen time and generated parser performance.
 - Tune generated typed locals/lexer tables if measurements justify it.
-- Optional labeled-alternative AST generation (`# Label`).
+- Codespan runtime diagnostic spans and rich rendering (implemented in
+  `77f84d2`) plus layout-text accumulation for token actions (`e204811`).
 - Documentation, examples, migration guide from `.y` to `.crg`:
   [crg-migration.md](crg-migration.md) and [minilang.crg](../examples/minilang.crg).
 - Optional thin programmatic Crystal API / macro wrapper over the same IR.
@@ -1123,6 +1128,39 @@ substitution. `.crg` should avoid that path:
 - Complete user documentation and examples.
 - Full gates: lint, full specs, integration matrices, sample builds, and
   PSLR/report checks when applicable.
+
+### Phase 5 — Borrowed generator ideas (future roadmap)
+
+Detailed tasks, first checks and exit criteria live in the ordered roadmap in
+[docs/crystal-generator.md](crystal-generator.md).
+Planned work, highest value first:
+
+- **P0 diagnostics completion**: actionable coded/labeled diagnostics from
+  semantic actions and predicates, expected-token notes, Codespan configuration.
+- **P1 Menhir recovery**: `%on_error_reduce` declarations and `--list-errors`
+  error-state/path enumeration with golden recovery traces.
+- **P2 upstream PSLR parity**: path-dependent fallback profiles, full reports,
+  useless `lex_prec` diagnostics, EOF layout text and full conformance fixtures.
+- **P3 Bison hooks**: Crystal runtime `%printer`/`%destructor` dispatch for typed
+  values.
+- **P4 LALRPOP ergonomics**: fallible `=>?` actions, richer conflict explanations
+  and concise generated-code organization.
+- **P5 ANTLR alternatives**: label-compatible alternative annotations plus
+  opt-in visitor/listener generation.
+- **P6 tree-sitter tooling**: explicit conflict declarations and a golden
+  error-recovery corpus.
+- **P7 grammar fuzzing**: deterministic sentence/error generation and minimized
+  regression fixtures.
+- **P8 Logos states/profiles**: multi-state generation and profile handling
+  without removing the default DFA backend.
+- **P9 compact tables**: optional Menhir-style table encoding/separate module,
+  adopted only with measured size/compile/runtime wins.
+
+**Acceptance**
+
+- Each roadmap item has focused Red/Green specs or fixtures, documented syntax
+  decisions and gate evidence; default `.y`/`.crg` parser behavior remains
+  unchanged for opt-in features.
 
 ---
 

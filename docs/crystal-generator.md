@@ -446,16 +446,166 @@ Completed in `5d3b5ed`:
 
 Next (optional follow-ups; no active blocking phase):
 
-### 1. Optional `.crg` extensions
+### 1. Optional `.crg` extensions (small)
 
 - Add explicit `--crystal-grammar` flag with updated CLI lifecycle snapshots.
-- Implement `@[public]` module composition and fallible `=>?` actions if a
-  consumer needs them.
+- Implement `@[public]` module composition if a consumer needs it.
 - Keep gates green: `make lint`, `make test`, `make spec-crg`, `make spec-logos`
   (when touching grammar lexer/generator), and
   `spec/integration/parameterized_contracts.sh` (when touching
   inline/parameterized rules); run Crystal builds sequentially to avoid shared
   `.crystal-cache` contention.
+
+### 2. Borrowed generator ideas — ordered roadmap
+
+Feature-sized follow-ups inspired by other parser generators. Diagnostic source
+spans (`77f84d2`) and token-action layout text (`e204811`) are complete; the
+remaining work is ordered by expected value. Each item needs a focused Red spec
+or fixture, implementation, relevant gates, and a plan/ledger refresh before
+commit.
+
+#### P0 — Diagnostics completion (Bison/pest/winnow; partially complete)
+
+Completed basis: primary Codespan labels from token byte ranges/location
+fallback plus `render_diagnostics`/`emit_diagnostics`.
+
+Needed:
+- Add a parser/action diagnostic API (for example `report_error` /
+  `add_diagnostic`) that can attach a code, label message, notes and an optional
+  token/location/byte span to semantic-action or predicate errors.
+- Label predicate failures with the current lookahead when available; keep
+  fail-fast and recovery callback behavior unchanged.
+- Add expected-token notes/labels without changing existing diagnostic `.message`
+  strings that tests and examples depend on.
+- Pass Codespan display/style configuration through the convenience methods and
+  document the custom-lexer source/byte-range contract.
+- First task/exit check: a spec asserting action-emitted coded diagnostics render
+  snippets, plus existing diagnostics/integration tests staying unchanged.
+
+#### P1 — Menhir-style recovery: `%on_error_reduce` and `--list-errors`
+
+Needed:
+- Choose and document exact `.y`/`.crg` syntax: Menhir-compatible
+  `%on_error_reduce` in `.y` plus a `.crg` declaration/annotation; reject unknown
+  symbols and warn on ineffective directives.
+- Carry per-state on-error-reduce candidates through `Grammar`, `States` and
+  generated parser tables.
+- Runtime: when recovering through the error token, prefer declared reductions
+  before heuristic synchronization/insertion; preserve current behavior when no
+  directive exists.
+- Add `--list-errors` (or explicit `--report=errors` if lifecycle snapshots favor
+  it) enumerating reachable error states and shortest triggering token paths;
+  update CLI help/lifecycle snapshots only for intentional new surface.
+- Port representative Menhir error-case fixtures and add golden recovery traces.
+- First task/exit check: a grammar where declared on-error reduction changes the
+  recovered token sequence/status, while a no-directive grammar matches today's
+  trace.
+
+#### P2 — Upstream PSLR parity completion (upstream Lrama)
+
+Needed:
+- Replace the flat fallback row with upstream path-dependent fallback profiles
+  and use them during profile misses; retain explicit Logos unsupported fallback.
+- Extend `--report=pslr` beyond metrics with upstream summary structure, useless
+  `%lex-prec` diagnostics and per-state scanner-accepts/acceptable-token detail.
+- Complete layout-text handling for token actions at EOF/trailing layout and
+  verify against upstream `LAY-*`/`ACT-*` conformance cases.
+- Port the full upstream PSLR conformance fixture set (comments, string layout,
+  unresolved layout cases and generated families); document any intentional
+  divergence in this plan.
+- Revisit pairwise inadequacy annotations where scanner-accept rows already
+  resolve complete conflicts.
+- First task/exit check: upstream golden report plus generated-parser fixture
+  comparison proving fallback-profile and layout-EOF behavior without LALR/IELR
+  drift.
+
+#### P3 — Bison `%printer` / `%destructor` runtime hooks
+
+Existing `.y` syntax and `Grammar::Printer`/`Destructor` records already model
+these declarations, but Crystal generation does not emit runtime behavior yet.
+
+Needed:
+- Decide `.crg` spelling (likely token/rule annotations or declarations mapped
+  onto the same symbol printer/destructor slots) and validate symbol/tag targets.
+- Emit per-symbol printer/destructor dispatch for primitive and declared typed
+  semantic channels; invoke destructors on discarded/popped/overwritten values
+  and during error-recovery stack cleanup, while printers feed debug traces and
+  optional diagnostic labels.
+- Avoid destructive cleanup for immutable primitive values and keep behavior
+  opt-in so existing parsers are unchanged.
+- First task/exit check: a typed object fixture proving printer output and
+  destructor call counts match Bison-style discard/error scenarios.
+
+#### P4 — LALRPOP fallible actions, conflict explanations and code layout
+
+Needed:
+- Implement the reserved `=>?` action syntax with a documented error contract
+  (for example action returns `Result(T, E)`; `Err` reports a labeled diagnostic
+  at the action/rule span and triggers normal error recovery/failure status).
+- Extend conflict explanations with ordered production/precedence-resolution
+  reasons and witness paths, reusing existing counterexample machinery.
+- Define a concise generated-code organization pass (grouped sections/modules or
+  factored action/table emitters) and lock it with readable-output snapshots.
+- First task/exit check: fallible action success/failure/recovery specs in
+  generated parsers, plus a conflict report snapshot with an explicit explanation.
+
+#### P5 — ANTLR-style labeled alternatives and opt-in visitors
+
+Needed:
+- Pick a label spelling compatible with `.crg` `#` comments (for example
+  `@[label(:Name)]` on an alternative); document in `crystal-grammar.md`.
+- Lower labeled alternatives to typed variants/helper rules with generated
+  per-label result types while preserving action binding/cast behavior.
+- Generate opt-in visitor/listener interfaces and traversal helpers; do not make
+  generated AST visitors the default (existing non-goal).
+- First task/exit check: a labeled expression grammar produces typed alternative
+  values and a working visitor in both generated parser backends.
+
+#### P6 — tree-sitter-style conflict declarations and recovery corpus
+
+Needed:
+- Add explicit intentional-conflict declarations/validation (`.y` directive and
+  `.crg` equivalent) so declared conflicts are separated from accidental ones;
+  keep unresolved-conflict validation and reports accurate.
+- Add an error-recovery golden corpus organized by malformed-input family
+  (expected status, recovered token path, diagnostics/spans and recovery hooks).
+- First task/exit check: one conflict declaration fixture and one recovery corpus
+  run wired into the existing integration targets.
+
+#### P7 — Grammar-derived fuzzing and sentence generation
+
+Needed:
+- Add deterministic grammar utilities for shortest/random valid sentences and
+  single-token error injection (seeded, reproducible) under `scripts/` or a
+  small library module.
+- Use generated inputs to compare parser status/result and error-recovery traces;
+  turn failures into minimized fixtures.
+- First task/exit check: a deterministic seeded run over MiniLang/iCalendar/PSLR
+  fixtures plus a CI-friendly script target.
+
+#### P8 — Logos lexer states and profile support
+
+Needed:
+- Generate one Logos lexer per lexer state or an explicit callback/delegation
+  layer so `in: STATE` and state transitions work under
+  `-Duse_logos_generated_lexer`.
+- Implement profile filtering where Logos can support it, or keep explicit
+  unsupported-profile errors with documented boundaries; keep default DFA backend
+  recommended and unchanged.
+- Remove the `Logos remains INITIAL-only` limitation from plan/docs once tests
+  pass across states/profiles.
+- First task/exit check: stateful lexer fixture and profile fallback behavior
+  passing on both default and Logos backends.
+
+#### P9 — Menhir-style compact tables / separate table module
+
+Needed:
+- Prototype table encoding/compression or a separate generated table module/flag
+  for Menhir `--table`-style consumers.
+- Measure generated source size, compile time, binary size and parse throughput;
+  adopt only if measurements show a win and keep current default output stable.
+- First task/exit check: benchmark entry under `benchmarks/` comparing current
+  and compact/separate output before changing defaults.
 
 ## Principles
 
