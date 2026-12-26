@@ -3,21 +3,21 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1 and C2 are complete; C3 is active; C4-C6 are queued.
+  convenience work. C1-C3 are complete; C4 is next; C5-C6 are queued.
   [Active area and packets](parity/generator-correctness.md); pins/counts unchanged.
-- **Latest gates — independent C2 review:** lint 259 files, default/Logos 1,735
-  specs each, full error-reduction matrix 100 configurations (80 seed + 20
-  interaction/repair), eight focused LAC checks, C1 controls and iCalendar pass.
-  Fresh-clone inventory passes 1,982 rows (17 known provider warnings). Root
-  inventory retains shared-store references to absent preserved/stashed Command-IO
-  work; preserve that store/stash. [Review receipts](../docs/receipts/c2-independent-review/README.md)
-  and [safe isolation](../docs/receipts/generator-handoff/README.md).
+- **Latest gates — C3:** lint 262 files; default/Logos 1,760 specs each;
+  C1 controls, C2's 100 configurations, C3's 40 configurations / 1,060 replayed
+  witnesses, CRG/PSLR, native types, params/CLI lifecycle and 15 LAC/iCalendar
+  checks pass. Reports declare their static model and explicit unknown limits.
+  Fresh-clone inventory passes 1,982 rows (17 known provider warnings); root
+  inventory still references absent preserved Command-IO work. Preserve store/stash.
+  [C3 receipts](../docs/receipts/error-witness-correctness/README.md) and [safe isolation](../docs/handoff/generator/GATES.md).
 - **Next up — ordered correctness phases:**
-  1. **C3 active:** `make spec-correctness-c3` (3 examples, 2 known failures); [source, replay contracts and exit checks](../docs/handoff/generator/C3.md).
-  2. **C4 queued:** `make spec-correctness-c4`; [preserve regex literals in actions](../docs/handoff/generator/C4.md).
-  3. **C5 queued:** run `make spec-correctness-c5`; reject nullable PSLR patterns,
+  1. **C4 next:** run `make spec-correctness-c4`; preserve regex `@x` while
+     rewriting action locations in `Crg::Lowerer#rewrite_location_chars`. [Red/source/exit checks](../docs/handoff/generator/C4.md).
+  2. **C5 queued:** run `make spec-correctness-c5`; reject nullable PSLR patterns,
      then qualify all 61 native requirements. [Scope and exit checks](../docs/handoff/generator/C5.md).
-  4. **C6 queued:** qualify supported compatibility/performance only after C2-C5.
+  3. **C6 queued:** qualify supported compatibility/performance only after C2-C5.
      [Matrix and exit checks](../docs/handoff/generator/C6.md). Convenience work stays deferred.
   Promote fixed seeds into normal gates; refresh this queue, commit and sync per phase.
 - **Main-branch port queue — paused here:** Command failure/input ownership review,
@@ -90,8 +90,8 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [C2 LAC and error reductions](../docs/receipts/error-reduction-correctness/README.md), complete.
-- **Next phase:** C3 reachable error-state witnesses; main-branch Command failure/input ownership review paused; resolver re-audit deferred.
+- **Latest phase:** [C3 real error-state witnesses](../docs/receipts/error-witness-correctness/README.md), complete.
+- **Next phase:** C4 regex-safe action rewriting; main-branch Command failure/input ownership review paused; resolver re-audit deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

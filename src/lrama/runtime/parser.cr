@@ -159,6 +159,11 @@ module Lrama
       protected def runtime_after_pop_stack(length : Int32) : Nil
       end
 
+      # Analysis subclasses can bound side-effect-free LAC simulations. Normal
+      # parsers leave this hook empty, like the reduction lifecycle hooks.
+      protected def runtime_before_lac_step : Nil
+      end
+
       private EMPTY_LOCATIONS = [] of Location?
 
       # ameba:disable Metrics/CyclomaticComplexity
@@ -596,6 +601,7 @@ module Lrama
         scratch.concat(stack)
 
         loop do
+          runtime_before_lac_step
           rule = lac_action_rule(scratch.last, token)
           return true if rule < 0
           return false if rule == 0

@@ -158,8 +158,12 @@ priority group (later groups win); after conflict resolution a unique
 highest-priority ready reduction becomes that state's error fallback. Unknown
 or terminal targets fail validation, and `-W` warns about directives that never
 select a reduction. `--report=errors` (alias `--report=list-errors`) writes
-`Reachable Error States` with expected/unexpected tokens and shortest
-triggering inputs; it is opt-in and not part of `--report=all`.
+`Reachable Error States` with runtime-validated triggering token inputs. The
+report declares its LAC/static model and search completeness; shortestness is
+certified only when the configuration search exhausts without dropping work.
+Budget-limited results explicitly retain unknown states and unproved minimality.
+See [the witness contract](error-witnesses.md). It is opt-in and not part of
+`--report=all`.
 
 The five `%after-shift`, `%before-reduce`, `%after-reduce`,
 `%after-shift-error-token` and `%after-pop-stack` hooks call the declared native

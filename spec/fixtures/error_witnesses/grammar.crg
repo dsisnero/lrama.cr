@@ -1,0 +1,23 @@
+grammar ErrorWitnesses
+  start start
+  lr :@LR_TYPE@
+  tokens do
+    token A : String = "a"
+    token B : String = "b"
+    token X : String = "x"
+    token Y : String = "y"
+    token BAD : String = "bad"
+  end
+  @ON_ERROR@
+  rule start : String
+    | a, X => "a"
+    | b, X, Y => "b"
+  end
+  rule a : String
+    | A => "a"
+  end
+  rule b : String
+    | A => "a"
+    | B, B => "b"
+  end
+end

@@ -8,6 +8,7 @@ module Lrama
     class ConflictError < Exception
     end
 
+    getter grammar : Grammar
     getter states : Array(State)
     getter pslr_lexical_inadequacies : Array(PslrLexicalInadequacy)
     getter lexical_tie_candidates : Array(Tuple(String, String))

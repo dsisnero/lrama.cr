@@ -1,34 +1,61 @@
+require "./errors/probe"
+
 module Lrama
   class Reporter
     class Errors
       struct Entry
         getter state_id : Int32
+        # Runtime diagnostic expectations, unioned over this entry's witnesses.
         getter expected : Array(String)
         getter unexpected : Array(String)
         getter inputs : Array(Array(String))
+        getter? shortest : Bool
 
         def initialize(
           @state_id : Int32,
           @expected : Array(String),
           @unexpected : Array(String),
           @inputs : Array(Array(String)),
+          @shortest : Bool = false,
         )
         end
       end
 
-      def initialize(errors : Bool = false, **_options)
+      # Completeness concerns *first exposed errors*, not LR graph reachability.
+      # When incomplete, absent states are unknown and minimality is unproved.
+      record Analysis,
+        entries : Array(Entry),
+        complete : Bool,
+        reasons : Array(String),
+        unreported_states : Array(Int32),
+        configurations : Int32,
+        lac : Bool
+
+      def initialize(errors : Bool = false, *, @max_configurations : Int32 = 4096, @max_tokens : Int32 = 32, @max_steps : Int32 = 10000, **_options)
+        raise ArgumentError.new("invalid error witness search limits") if @max_configurations < 1 || @max_tokens < 0 || @max_steps < 1
         @enabled = errors
       end
 
       def report(io : IO, states : Lrama::States) : Nil
         return unless @enabled
-        entries = build_entries(states)
+        analysis = analyze(states)
         io << "Reachable Error States\n\n"
-        if entries.empty?
-          io << "    (none)\n\n"
-          return
+        io << "    model: resolved syntactic tables; first error; recovery/actions/scanner effects disabled\n"
+        io << "    LAC: " << (analysis.lac ? "enabled" : "disabled") << "; on_error_reduce: runtime fallbacks\n"
+        io << "    cost: lexer reads (EOF costs one); ties: terminal-number order\n"
+        io << "    limits: " << @max_configurations << " configurations, " << @max_tokens << " reads, " << @max_steps << " reduction/LAC steps per replay\n"
+        if analysis.complete
+          io << "    search: complete; inputs shortest per (state, unexpected token)\n"
+          io << "    no first error in states: " << analysis.unreported_states.join(", ") << '\n'
+        else
+          io << "    search: incomplete (" << analysis.reasons.join(", ") << "); minimality unknown\n"
+          io << "    unknown first-error states: " << analysis.unreported_states.join(", ") << '\n'
         end
-        entries.each do |entry|
+        io << "    expected: runtime diagnostic union over emitted witnesses\n\n"
+        if analysis.entries.empty?
+          io << (analysis.complete ? "    (none)\n\n" : "    (no witnesses found; unknown)\n\n")
+        end
+        analysis.entries.each do |entry|
           io << "State " << entry.state_id << '\n'
           io << "    expected: " << (entry.expected.empty? ? "(none)" : entry.expected.join(", ")) << '\n'
           io << "    unexpected: " << entry.unexpected.join(", ") << '\n'
@@ -39,55 +66,84 @@ module Lrama
         end
       end
 
+      # Use analyze when completeness/unknown results matter to the caller.
       def entries(states : Lrama::States) : Array(Entry)
-        build_entries(states)
+        analyze(states).entries
       end
 
-      private def build_entries(states : Lrama::States) : Array(Entry)
-        terms = states.terms.reject do |sym|
-          sym.error_symbol? || sym.undef_symbol? || sym.accept_symbol?
+      # Breadth-first search of full stacks at lexer request boundaries. Equal
+      # stacks have identical futures in this static model, so the earliest
+      # prefix dominates. No nonterminal-edge approximation is used.
+      # ameba:disable Metrics/CyclomaticComplexity
+      def analyze(states : Lrama::States) : Analysis
+        terms = states.terms.reject { |sym| sym.error_symbol? || sym.undef_symbol? || sym.accept_symbol? }.sort_by! { |sym| sym.number || 0 }
+        names = {} of Int32 => String
+        states.terms.each { |term| names[term.number || 0] = token_name(term) }
+        grammar = states.grammar
+        value = grammar.define["parse.lac"]?
+        lac = grammar.pslr_defined? || {"full", "1", "true", "yes", "on"}.includes?(value.to_s.strip.downcase)
+        table = Lrama::TableBuilder.new(states, grammar)
+        probe = Probe.new(table, names, lac, @max_steps)
+        queue = [[] of Int32]
+        seen = Set(Array(Int32)).new
+        witnesses = {} of Tuple(Int32, Int32) => Tuple(Array(Int32), Array(String))
+        reasons = Set(String).new
+        index = 0
+        # Replay empty input too: default-only errors need no lexer read.
+        initial = probe.execute([] of Int32)
+        if initial.kind == :need_token
+          seen.add(initial.stack)
+        else
+          record_attempt(initial, [] of Int32, witnesses, reasons)
+          queue.clear
         end
-        terminals = shortest_terminals(states)
-        paths = shortest_paths(states, terminals)
-        result = [] of Entry
-
-        states.states.each do |state|
-          path = paths[state.id]?
-          next unless path
-          explicit = Set(Lrama::Grammar::Symbol).new
-          state.selected_term_transitions.each { |shift| explicit.add(shift.next_sym) }
-          state.reduces.each do |reduce|
-            reduce.selected_look_ahead.each { |sym| explicit.add(sym) }
+        while index < queue.size
+          prefix = queue[index]
+          index += 1
+          if prefix.size >= @max_tokens
+            reasons.add("token limit")
+            next
           end
-          error_cells = Set(Lrama::Grammar::Symbol).new
-          state.resolved_conflicts.each do |conflict|
-            error_cells.add(conflict.symbol) if conflict.which == :error
-          end
-          has_fallback = !state.default_reduction_rule.nil? || !state.on_error_reduce_rule.nil?
-          expected = [] of String
-          unexpected = [] of String
-          inputs = [] of Array(String)
-
           terms.each do |term|
-            name = token_name(term)
-            if error_cells.includes?(term)
-              unexpected << name
-              inputs << (path + [name])
-            elsif !explicit.includes?(term)
-              unless has_fallback
-                unexpected << name
-                inputs << (path + [name])
+            input = prefix + [term.number || 0]
+            attempt = probe.execute(input)
+            unless attempt.kind == :need_token
+              record_attempt(attempt, input, witnesses, reasons)
+              next
+            end
+            if term.eof_symbol?
+              reasons.add("read after EOF")
+            elsif !seen.includes?(attempt.stack)
+              if seen.size >= @max_configurations
+                reasons.add("configuration limit")
+              else
+                seen.add(attempt.stack)
+                queue << input
               end
-            else
-              expected << name
             end
           end
-
-          next if unexpected.empty?
-          result << Entry.new(state.id, expected, unexpected, inputs)
         end
+        complete = reasons.empty?
+        result = witnesses.group_by { |key, _| key[0] }.map do |state_id, pairs|
+          expected = pairs.flat_map { |_, data| data[1] }.uniq!
+          unexpected = pairs.map { |key, _| names[key[1]]? || "(no lookahead)" }
+          inputs = pairs.map { |_, data| data[0].map { |number| names[number] } }
+          Entry.new(state_id, expected, unexpected, inputs, complete)
+        end.sort_by!(&.state_id)
+        reported = result.map(&.state_id)
+        absent = states.states.map(&.id).reject { |id| reported.includes?(id) }
+        Analysis.new(result, complete, reasons.to_a.sort!, absent, seen.size, lac)
+      end
 
-        result
+      private def record_attempt(attempt : Attempt, input : Array(Int32), witnesses, reasons) : Nil
+        case attempt.kind
+        when :error
+          state = attempt.stack.last
+          key = {state, attempt.unexpected}
+          witnesses[key] ||= {input.first(attempt.reads), attempt.expected}
+        when :step_limit
+          reasons.add("reduction/LAC step limit")
+        end
       end
 
       private def token_name(symbol : Lrama::Grammar::Symbol) : String
@@ -97,106 +153,6 @@ module Lrama
         else
           name
         end
-      end
-
-      # ameba:disable Metrics/CyclomaticComplexity
-      private def shortest_terminals(states : Lrama::States) : Hash(Lrama::Grammar::Symbol, Array(String))
-        rules_by_lhs = Hash(Lrama::Grammar::Symbol, Array(Lrama::Grammar::Rule)).new
-        states.rules.each do |rule|
-          lhs = rule.lhs
-          next unless lhs
-          next if lhs.accept_symbol?
-          rules_by_lhs[lhs] ||= [] of Lrama::Grammar::Rule
-          rules_by_lhs[lhs] << rule
-        end
-
-        best = {} of Lrama::Grammar::Symbol => Array(String)
-        loop do
-          changed = false
-          rules_by_lhs.each do |lhs, rules|
-            rules.each do |rule|
-              candidate = [] of String
-              feasible = true
-              (rule.rhs || [] of Lrama::Grammar::Symbol).each do |sym|
-                if sym.term?
-                  if sym.error_symbol? || sym.undef_symbol? || sym.accept_symbol?
-                    feasible = false
-                    break
-                  end
-                  candidate << token_name(sym)
-                else
-                  if sequence = best[sym]?
-                    candidate.concat(sequence)
-                  else
-                    feasible = false
-                    break
-                  end
-                end
-              end
-              next unless feasible
-              current = best[lhs]?
-              next if current && current.size <= candidate.size
-              best[lhs] = candidate
-              changed = true
-            end
-          end
-          break unless changed
-        end
-        best
-      end
-
-      private def shortest_paths(states : Lrama::States, terminals : Hash(Lrama::Grammar::Symbol, Array(String))) : Array(Array(String)?)
-        count = states.states.size
-        distance = Array(Int32).new(count, Int32::MAX)
-        paths = Array(Array(String)?).new(count, nil)
-        visited = Array(Bool).new(count, false)
-        distance[0] = 0
-        paths[0] = [] of String
-
-        loop do
-          u = -1
-          best_distance = Int32::MAX
-          count.times do |index|
-            next if visited[index]
-            if distance[index] < best_distance
-              best_distance = distance[index]
-              u = index
-            end
-          end
-          break if u < 0
-          visited[u] = true
-          state = states.states[u]
-          current_path = paths[u] || [] of String
-
-          state.selected_term_transitions.each do |transition|
-            sym = transition.next_sym
-            next if sym.error_symbol? || sym.undef_symbol? || sym.accept_symbol?
-            relax_path(u, [token_name(sym)], transition.to_state.id, distance, paths, current_path)
-          end
-          state.nterm_transitions.each do |transition|
-            sym = transition.next_sym
-            sequence = terminals[sym]?
-            next unless sequence
-            relax_path(u, sequence, transition.to_state.id, distance, paths, current_path)
-          end
-        end
-
-        paths
-      end
-
-      private def relax_path(
-        from_id : Int32,
-        sequence : Array(String),
-        to_id : Int32,
-        distance : Array(Int32),
-        paths : Array(Array(String)?),
-        current_path : Array(String),
-      ) : Nil
-        return if to_id < 0 || to_id >= distance.size
-        candidate_distance = distance[from_id] + sequence.size
-        return unless candidate_distance < distance[to_id]
-        distance[to_id] = candidate_distance
-        paths[to_id] = current_path + sequence
       end
     end
   end

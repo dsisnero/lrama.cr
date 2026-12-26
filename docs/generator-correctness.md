@@ -13,8 +13,8 @@ and only its active phase packet. Prepared opt-in Red contracts do not fix or cl
 the remaining phases. Default gates intentionally do not execute those open seeds.
 
 The existing 251-file lint gate and 1,731 specs pass at the review baseline.
-Additional probes reproduced four acceptance-blocking defects. C1 and C2 are
-closed below; C3–C4 and the C5 conformance gaps remain open. Implementation
+Additional probes reproduced four acceptance-blocking defects. C1-C3 are
+closed below; C4 and the C5 conformance gaps remain open. Implementation
 history alone does not close a finding.
 
 1. **C1 — complete:** ordinary LALR/IELR tokenization is restored; Red/Green,
@@ -22,8 +22,8 @@ history alone does not close a finding.
 2. **C2 — complete:** intentional error reductions run before LAC rejection and
    LAC rechecks the reduced stack; 100 generated configurations, pure-LAC controls,
    expanded interactions and iCalendar specs pass in normal gates.
-3. **C3 — active next:** generate error-state witnesses that replay to their claimed state.
-4. **C4 — queued:** preserve regex literals when rewriting Crystal action references.
+3. **C3 — complete:** replayed configuration search, explicit unknown limits, 25 maintained specs and 40 generated configurations pass.
+4. **C4 — next:** preserve regex literals when rewriting Crystal action references.
 5. **C5 — queued:** finish the pinned upstream PSLR conformance matrix and record
    intentional divergences. Full scanner-FSA compatibility remains unqualified.
 6. **C6 — queued:** qualify compatibility and performance before considering
@@ -177,11 +177,14 @@ conflict-free grammars, nullable/cyclic derivations, nonassoc errors and
 `on_error_reduce`. Verify shortestness where advertised with an independent
 bounded enumeration on small fixtures; a witness alone does not prove minimality.
 
-**Integration/exit:** compute paths with real parser configurations/lookaheads or
-validate candidates with a complete reachability strategy. Do not merely filter
-false witnesses and silently omit reachable states or rename them as correct.
-Define/report proven completeness and shortestness limits. Compare reports with
-actual runtime behavior, then phase gates, evidence and commit/sync before C4.
+**Complete:** breadth-first exploration executes the real runtime on full stacks
+at lexer request boundaries; every emitted witness is validated. Finite closure
+proves completeness and least read cost in the declared syntactic model;
+budget-limited results explicitly retain unknown states and unproved minimality.
+[Model and proof scope](error-witnesses.md). All 25 promoted specs, independent
+bounded enumeration, 40 generated configurations / 1,060 witnesses, normal phase
+gates and isolated SQLite inventory pass. [Receipts](receipts/error-witness-correctness/README.md).
+C4 is next; no convenience work or whole-port completion claim is included.
 
 ## C4 — Regex-safe action rewriting (P2)
 

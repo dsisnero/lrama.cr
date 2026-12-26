@@ -1,0 +1,5 @@
+crystal spec spec/error_witnesses_spec.cr
+.........................
+
+Finished in 44.07 milliseconds
+25 examples, 0 failures, 0 errors, 0 pending

@@ -1,0 +1,12 @@
+{
+  "src/lrama/reporter/errors.cr": "2c3b4e7203152270f5e05ee6491b0c275c94189ae08c633f78c174d8652d05bd",
+  "src/lrama/reporter/errors/probe.cr": "7f0c8f003e8d700b70d8683622880283fdc20e837573bdee2772a6125f463a5a",
+  "src/lrama/runtime/parser.cr": "7910afddc81e878146ac0945687eed849913b6e0203d5ca5bb8c163208aa8086",
+  "src/lrama/states.cr": "0ed6360cb0bc19c0a295dd70405c6294afdfc0f6eec82260d0f9639c09bb4dab",
+  "spec/error_witnesses_spec.cr": "a9c0fb9dcc77f24cb19d8d6afb60cb4eb65e9c0535ffa009b3c78154361f2fe6",
+  "spec/deferred/generator_correctness/support.cr": "471bab16e875291b2670a5fc7dff61adc7db141d0e5afb19b47ccbce64120d0b",
+  "spec/fixtures/error_witnesses/grammar.y": "0027858a7f0a1fe37e593e5e6a3be2a3f22de17b358de13f09f9c1da13faee02",
+  "spec/fixtures/error_witnesses/grammar.crg": "9bf9fa298d3284bfc45623328ffefdee7c43bdd4a63b1d467cc08d9bfa1adc90",
+  "spec/fixtures/error_witnesses/driver.cr": "86aaa97e584fd7ebafc69b8db14bb5676f9f918cd836057f25e2e5f867ad76bc",
+  "scripts/audit/error_witnesses.py": "e132e14efa8bbb4f85f01f1ea29eee6dbbb5e5257c02f0861e8e004dd96187f6"
+}

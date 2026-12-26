@@ -1,0 +1,88 @@
+$ make lint
+exit=0
+crystal tool format --check src spec
+./bin/ameba src spec
+Inspecting 262 files
+
+......................................................................................................................................................................................................................................................................
+
+Finished in 1.1 seconds
+262 inspected, 0 failures
+
+$ make test
+exit=0
+crystal spec
+................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+
+Finished in 1.07 seconds
+1760 examples, 0 failures, 0 errors, 0 pending
+
+$ make inventory-preflight
+exit=0
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+
+$ make inventory
+exit=2
+lib/lrama/command.rb::method::Lrama::Command#read_input: reference does not exist or is not a file: scripts/audit/command_io_contracts.cr
+lib/lrama/command.rb::method::Lrama::Command#read_input: reference does not exist or is not a file: spec/integration/command_io_contracts.sh
+lib/lrama/command.rb::method::Lrama::Command#read_input: reference does not exist or is not a file: plans/parity/command-io-contracts.md
+lib/lrama/command.rb::method::Lrama::Command#render_output: reference does not exist or is not a file: scripts/audit/command_io_contracts.cr
+lib/lrama/command.rb::method::Lrama::Command#render_output: reference does not exist or is not a file: spec/integration/command_io_contracts.sh
+lib/lrama/command.rb::method::Lrama::Command#render_output: reference does not exist or is not a file: plans/parity/command-io-contracts.md
+lib/lrama/command.rb::method::Lrama::Command#run: reference does not exist or is not a file: scripts/audit/command_io_contracts.cr
+lib/lrama/command.rb::method::Lrama::Command#run: reference does not exist or is not a file: spec/integration/command_io_contracts.sh
+lib/lrama/command.rb::method::Lrama::Command#run: reference does not exist or is not a file: plans/parity/command-io-contracts.md
+
+$ make spec-crg
+exit=0
+PASS logos-crg-lalr-full-fallback
+PASS logos-crg-ielr-none-plain
+PASS logos-crg-ielr-none-fallback
+PASS logos-crg-ielr-full-plain
+PASS logos-crg-ielr-full-fallback
+PASS logos-crg-pslr-full-plain
+PASS logos-crg-pslr-full-fallback
+C3: 40 generated configurations; 1060 witnesses replayed; 80 acceptance controls
+bash spec/integration/crg_frontend.sh
+Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, layout-text accumulation, codespan diagnostic spans, action diagnostics, on-error reductions, safe repair flags).
+bash spec/integration/pslr_fixtures.sh
+PSLR fixture parsers match upstream template/shift/mixed/layout/action/fallback-profile expectations.
+
+$ make spec-logos
+exit=0
+crystal spec -Duse_logos_lexer
+................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+
+Finished in 1.26 seconds
+1760 examples, 0 failures, 0 errors, 0 pending
+bash spec/integration/logos_generated_lexer.sh
+Generated lexer contracts pass for default and Logos backends.
+
+$ bash spec/integration/crystal_generator_features.sh
+exit=0
+Generated lexer error tokens and native Crystal types execute across default and Logos lexer backends.
+
+$ bash spec/integration/parameterized_contracts.sh
+exit=0
+24 complete scoped parameterized observations match both frontends; eight native and two source C parses execute ordinary/Unicode inline rules.
+
+$ make spec-cli-lifecycle
+exit=0
+bash spec/integration/cli_lifecycle.sh
+55 option/lifecycle observations and 15 boundaries match both frontends; 17 CLI outcomes and 10 CLI boundaries match; four define modes execute in source C and sixteen native frontend/backend parsers with LALR/IELR distinction; stdin stays open.
+
+$ crystal spec spec/pslr_lac_spec.cr spec/ical_example_spec.cr
+exit=0
+...............
+
+Finished in 23.38 milliseconds
+15 examples, 0 failures, 0 errors, 0 pending
+
+$ fresh local clone: make inventory-preflight inventory
+exit=0
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+ruby scripts/porting.rb inventory
+declaration discovery is complete; 17 test-provider report(s) failed
+SQLite inventory passed (1982 rows; source pin/digest, references and export match).

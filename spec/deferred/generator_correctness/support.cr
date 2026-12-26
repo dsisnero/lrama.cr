@@ -1,8 +1,8 @@
 # ameba:disable Lint/SpecFilename
-# Intentionally opt-in; promote repaired contracts to *_spec.cr before phase closure.
+# Shared runtime oracle for promoted C3 and the remaining opt-in contracts.
 require "../../spec_helper"
 
-# These real contracts are opt-in: crystal spec only discovers *_spec.cr by default.
+# C3 is in the normal suite; C4/C5 remain opt-in until repaired.
 # A failing target remains a blocker; a passing seed is not full phase acceptance.
 module DeferredGeneratorCorrectness
   def self.lower_y(source : String) : Lrama::Grammar
@@ -34,11 +34,15 @@ module DeferredGeneratorCorrectness
     end
   end
 
-  record Replay, status : Int32, error_state : Int32?, reads : Int32
+  record Replay, status : Int32, error_state : Int32?, reads : Int32, unexpected : Int32?, expected : Array(String)
 
   # Use the real runtime, not the reporter's reachability algorithm as its oracle.
   class ReplayParser < Lrama::Runtime::Parser
     getter error_state : Int32? = nil
+    @unexpected : Int32? = nil
+    @expected = [] of String
+    @names : Hash(Int32, String)
+    @on_error_rules : Array(Int32)
     {% for name in %w[yypact yypgoto yydefact yydefgoto yytable yycheck yyr1 yyr2] %}
       def {{ name.id }} : Array(Int32)
         @table.{{ name.id }}
@@ -51,15 +55,18 @@ module DeferredGeneratorCorrectness
       end
     {% end %}
 
-    def initialize(@table : Lrama::TableBuilder)
+    def initialize(@table : Lrama::TableBuilder, @lac : Bool = false, @names = {} of Int32 => String)
       super()
+      @on_error_rules = @table.on_error_reduce_rules
     end
 
     def execute(symbols : Array(Int32)) : Replay
       @error_state = nil
+      @unexpected = nil
+      @expected.clear
       lexer = SymbolsLexer.new(symbols, eof_symbol)
       status = parse(lexer)
-      Replay.new(status, @error_state, lexer.reads)
+      Replay.new(status, @error_state, lexer.reads, @unexpected, @expected.dup)
     end
 
     def error_recovery? : Bool
@@ -74,8 +81,22 @@ module DeferredGeneratorCorrectness
       nil
     end
 
+    protected def lookahead_correction? : Bool
+      @lac
+    end
+
+    protected def on_error_reduce_rule(state : Int32) : Int32
+      @on_error_rules[state]
+    end
+
+    protected def token_name(symbol : Int32) : String
+      @names[symbol]? || super
+    end
+
     protected def on_error(token : Lrama::Runtime::Token, expected_tokens : Array(String)?)
       @error_state = @state_stack.last?
+      @unexpected = token.sym
+      @expected = expected_tokens || [] of String
       super
     end
   end

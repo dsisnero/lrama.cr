@@ -1,4 +1,4 @@
-"""Run real opt-in correctness contracts. Failures stay failures; no xfail/skip mode."""
+"""Run maintained C2/C3 and opt-in C4/C5 contracts; failures remain failures."""
 import argparse
 import os
 import re
@@ -39,7 +39,8 @@ def main():
         else:
             filename = {"c3": "c3_error_witnesses.cr", "c4": "c4_regex_literals.cr", "c5": "c5_nullable_patterns.cr"}[phase]
             log = SCRATCH / f"{phase}.log"
-            status = run(["crystal", "spec", str(SPECS / filename)], log)
+            spec = ROOT / "spec/error_witnesses_spec.cr" if phase == "c3" else SPECS / filename
+            status = run(["crystal", "spec", str(spec)], log)
             counts = re.findall(r"(\d+) examples", log.read_text(errors="replace"))
             minimum = {"c3": 3, "c4": 3, "c5": 6}[phase]
             if not counts or int(counts[-1]) < minimum:
@@ -47,7 +48,7 @@ def main():
                 status = 2
         outcomes[phase] = status
         print(f"{phase.upper()}: {'PASS seed' if status == 0 else 'FAIL — inspect contract/tool log'} (exit {status})", flush=True)
-    print("No production fixes are included here. Seed success is not full correctness acceptance.")
+    print("C3 is maintained in normal gates; C4/C5 remain open. Seed success alone is not phase acceptance.")
     return 2 if 2 in outcomes.values() else (1 if any(outcomes.values()) else 0)
 
 
