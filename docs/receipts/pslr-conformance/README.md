@@ -50,3 +50,14 @@ requirement summary. Both must be repaired. Reduced [layout](layout-red.txt) and
 and correctly removes the failure. Frozen full runtime events in
 `spec/fixtures/pslr_conformance/runtime.json` come from the exact pinned reference
 machine, not native output. They cover both success and error behavior.
+
+The expanded default qualification is stopped after finding seed 29's scanner
+mismatch. It is **not** a completed 200/50 run. The pinned shrinker tries 93
+candidate grammars and reduces the failure to two tokens and two productions:
+`A=/ba/`, `D=/[a-c]+/`, `D <~ A`, `s: n0 A`, `n0: D | n0 n0 n0`.
+After the synthetic parser-token path `D D D D`, the scanner row selects `A`
+for `ba` where canonical PSLR requires `D`. This is a table/profile path, **not**
+an advertised concrete byte-input error witness. [External Red](paths-red.txt)
+and [actual runtime token-path Red](paths-unit-red.txt) reproduce it before the
+repair; [shrinker receipt](shrink-29.txt). The same-origin union approximation
+must be replaced by paired LR(1) contexts followed along every successor path.

@@ -1,0 +1,2 @@
+same-origin-paths: scan: state 7 (after D D D D) with input "ba": expected D, got A
+same-origin-paths: fail

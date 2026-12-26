@@ -13,8 +13,8 @@
   inventory still references absent preserved Command-IO work. Preserve store/stash.
   [C4 receipts](../docs/receipts/native-code-literals/README.md) and [safe isolation](../docs/handoff/generator/GATES.md).
 - **Next up — ordered correctness phases:**
-  1. **C5 active:** finish the native external adapter and fixed-family run; repair
-     committed byte-regex/missing-pattern Reds, then qualify all 61 requirements. [Scope](../docs/handoff/generator/C5.md), [progress](../docs/receipts/pslr-conformance/README.md).
+  1. **C5 active:** reduce seed 29's scanner mismatch and finish all-path LR(1)
+     context comparison; then rerun all 61 requirements and shared gates. [Scope](../docs/handoff/generator/C5.md), [progress](../docs/receipts/pslr-conformance/README.md).
   2. **C6 queued:** qualify supported compatibility/performance only after C2-C5.
      [Matrix and exit checks](../docs/handoff/generator/C6.md). Convenience work stays deferred.
   Promote fixed seeds into normal gates; refresh this queue, commit and sync per phase.

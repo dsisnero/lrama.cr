@@ -1,0 +1,18 @@
+F
+
+Failures:
+
+  1) PSLR successor paths to the same origin keeps the scanner context after four synthetic D tokens separate
+     Failure/Error: accepts.token(state_id, "INITIAL", scanner_state).should eq("D")
+
+       Expected: "D"
+            got: "A"
+
+     # spec/deferred/generator_correctness/c5_same_origin_paths.cr:42
+
+Finished in 6.65 milliseconds
+1 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/deferred/generator_correctness/c5_same_origin_paths.cr:14 # PSLR successor paths to the same origin keeps the scanner context after four synthetic D tokens separate
