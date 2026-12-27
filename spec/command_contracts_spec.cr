@@ -50,7 +50,89 @@ private def command_directory
   directory
 end
 
+private class FailingCommandInput < IO::Memory
+  getter events = [] of Symbol
+
+  def initialize(@failure : Symbol)
+    super("%token A\n%%\nstart: A;\n".to_slice)
+  end
+
+  def gets_to_end : String
+    events << :read
+    raise "read failed" if @failure == :read
+    super
+  end
+
+  def close : Nil
+    events << :close
+    raise "close failed" if @failure == :close
+    super
+  end
+end
+
 describe Lrama::Command do
+  {% for failure in [:read, :close] %}
+    it "preserves output and input state when {{ failure.id }} fails" do
+      directory = command_directory
+      output = "#{directory}/parser.cr"
+      File.write(output, "existing output\n")
+      input = FailingCommandInput.new({{ failure }})
+      options = Lrama::Options.new
+      options.y = input
+      options.grammar_file = "virtual.y"
+      options.outfile = output
+      command = RecordingCommand.new(options, IO::Memory.new, IO::Memory.new)
+      expect_raises(Exception, "{{ failure.id }} failed") { command.run }
+      command.events.should eq([:read_input])
+      input.events.should eq({{ failure == :read ? [:read] : [:read, :close] }})
+      input.closed?.should be_false
+      File.read(output).should eq("existing output\n")
+    end
+  {% end %}
+
+  it "closes a file after reading invalid grammar and preserves output" do
+    directory = command_directory
+    path = "#{directory}/invalid.y"
+    output = "#{directory}/parser.cr"
+    File.write(path, "%%\nstart A;\n")
+    File.write(output, "existing output\n")
+    options = Lrama::Options.new
+    input = File.open(path)
+    options.y = input
+    options.grammar_file = path
+    options.outfile = output
+    command = Lrama::Command.new(options, IO::Memory.new, IO::Memory.new)
+    expect_raises(Exception, /parse error/) { command.run }
+    input.closed?.should be_true
+    File.read(output).should eq("existing output\n")
+  end
+
+  it "keeps named STDIN open on grammar and render failure" do
+    directory = command_directory
+    path = "#{directory}/input.y"
+    output = "#{directory}/parser.cr"
+    original_stdin = File.open(File::NULL, "r")
+    original_stdin.reopen(STDIN)
+    begin
+      [true, false].each do |invalid|
+        File.write(path, invalid ? "%%\nstart A;\n" : "%token A\n%%\nstart: A;\n")
+        File.write(output, "existing output\n")
+        File.open(path) do |file|
+          STDIN.reopen(file)
+          args = ["-o", output, "-", "virtual.y"]
+          args.unshift("-S", "not-a-template") unless invalid
+          command = Lrama::Command.new(args, IO::Memory.new, IO::Memory.new)
+          expect_raises(Exception) { command.run }
+          STDIN.closed?.should be_false
+          File.read(output).should eq("existing output\n")
+        end
+      end
+    ensure
+      STDIN.reopen(original_stdin)
+      original_stdin.close
+    end
+  end
+
   it "executes the source workflow order and returns nil on success" do
     directory = command_directory
     input = "#{directory}/grammar.y"
@@ -84,15 +166,19 @@ describe Lrama::Command do
     command.run.should be_nil
     File.read(output).should contain("class Parser")
 
-    original_stdin = STDIN.dup
-    File.open(input) do |file|
-      STDIN.reopen(file)
-      command = Lrama::Command.new(["-o", output, "-", "virtual.y"], IO::Memory.new, IO::Memory.new)
-      command.run.should be_nil
-      STDIN.closed?.should be_false
+    original_stdin = File.open(File::NULL, "r")
+    original_stdin.reopen(STDIN)
+    begin
+      File.open(input) do |file|
+        STDIN.reopen(file)
+        command = Lrama::Command.new(["-o", output, "-", "virtual.y"], IO::Memory.new, IO::Memory.new)
+        command.run.should be_nil
+        STDIN.closed?.should be_false
+      end
+    ensure
+      STDIN.reopen(original_stdin)
+      original_stdin.close
     end
-    STDIN.reopen(original_stdin)
-    original_stdin.close
   end
 
   it "preserves existing output on render failure and validation errors" do
@@ -118,3 +204,14 @@ describe Lrama::Command do
     File.read(output).should eq("existing output\n")
   end
 end
+
+{% for filename, classname in {"42-parser.cr" => "Parser42Parser", "007.cr" => "Parser007"} %}
+  it "generates a legal Crystal parser class for {{ filename.id }}" do
+    directory = command_directory
+    input = "#{directory}/grammar.y"
+    output = "#{directory}/{{ filename.id }}"
+    File.write(input, "%token A\n%%\nstart: A;\n")
+    Lrama::Command.new(["-o", output, input], IO::Memory.new, IO::Memory.new).run.should be_nil
+    File.read(output).should contain("class {{ classname.id }} < Lrama::Runtime::Parser")
+  end
+{% end %}

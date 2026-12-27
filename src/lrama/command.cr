@@ -125,7 +125,8 @@ module Lrama
       base = File.basename(output_path, File.extname(output_path))
       parts = base.split(/[^A-Za-z0-9]+/).reject(&.empty?)
       name = parts.map(&.capitalize).join
-      name.empty? ? "Parser" : name
+      return "Parser" if name.empty?
+      name[0].ascii_number? ? "Parser#{name}" : name
     end
   end
 end

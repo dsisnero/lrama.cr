@@ -66,7 +66,9 @@ subject to their documented verification limits.
 
 ## Next review phase
 
-Queued: Command failure/input ownership and output preservation.
+Review resumed in the isolated main-based branch; [current phase](command-io-contracts.md).
+
+Original review scope: Command failure/input ownership and output preservation.
 
 1. Inspect `lrama/lib/lrama/command.rb` (`read_input`, `build_grammar`,
    `render_output`) and nearest source Command specs against native

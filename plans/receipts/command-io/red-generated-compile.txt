@@ -1,0 +1,5 @@
+In temp/42-parser.cr:10:7
+
+ 10 | class 42Parser < Lrama::Runtime::Parser
+            ^
+Error: expecting token 'CONST', not '42'

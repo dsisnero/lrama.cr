@@ -235,3 +235,12 @@ source/default/Logos observations. Integration separately compares six real CLI
 outcomes per frontend, generated execution and four full exception/range boundary
 records. [Evidence archive](../plans/receipts/integer-tokens/README.md). Six reviewed
 rows remain partial; the broader complete-port goal continues beyond this phase.
+
+`PORTING_WORKFLOW=plans/command-io-workflow.json` verifies eleven shared Command
+input/output observations in source/default/Logos. Nine exact error boundaries
+per implementation and four actual CLI failures are compared separately by
+`make spec-command-io`; generated execution covers two source C and twelve native
+consumers. Three reviewed Command rows remain partial for broader IO, exception,
+C/custom skeleton and public API domains. Do not apply whole-method completion.
+[The review evidence](../plans/receipts/command-io/README.md) records fresh Red/Green,
+verification, SQLite updates and acceptance gates.

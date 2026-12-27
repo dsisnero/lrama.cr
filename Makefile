@@ -120,9 +120,12 @@ spec-trivia:
 spec-directives:
 	bash spec/integration/lexer_directives.sh
 
-.PHONY: spec-counterexample-contracts spec-sparse-rules spec-semantic-values spec-rule-code-projections spec-token-reference-metadata spec-declaration-syntax spec-integer-tokens spec-empty-tokens spec-synthetic-tags spec-type-registry spec-rule-builders spec-normalized-rules spec-feature-flags spec-parameterized-registry spec-parameterized-contracts spec-auxiliary-code spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams spec-cli-lifecycle spec-cli-report porting-readiness porting-adoption porting-worklist inventory-legacy
+.PHONY: spec-counterexample-contracts spec-sparse-rules spec-semantic-values spec-rule-code-projections spec-token-reference-metadata spec-declaration-syntax spec-integer-tokens spec-empty-tokens spec-synthetic-tags spec-type-registry spec-rule-builders spec-normalized-rules spec-feature-flags spec-parameterized-registry spec-parameterized-contracts spec-auxiliary-code spec-declaration-code spec-lexer-tokens spec-grammar-projections spec-source-locations spec-linked-diagrams spec-command-io spec-cli-lifecycle spec-cli-report porting-readiness porting-adoption porting-worklist inventory-legacy
 spec-counterexample-contracts:
 	bash spec/integration/counterexample_contracts.sh
+
+spec-command-io:
+	bash spec/integration/command_io_contracts.sh
 
 spec-cli-lifecycle:
 	bash spec/integration/cli_lifecycle.sh
@@ -489,6 +492,7 @@ help:
 	@echo "  spec-grammar-projections - Compare root hooks, code wrappers and setter contracts"
 	@echo "  spec-source-locations - Compare source files, partial spans and exact caret diagnostics"
 	@echo "  spec-linked-diagrams - Compare linked SVG semantics and execute diagram CLI output"
+	@echo "  spec-command-io - Compare Command IO ownership and execute numeric output names"
 	@echo "  spec-cli-lifecycle - Compare CLI options, input lifecycle, boundaries and execution"
 	@echo "  spec-cli-report - Compare command/logger/reporter/tracer contracts and boundaries"
 	@echo "  porting-adoption - Exercise receipts, fresh clones and rejection checks"

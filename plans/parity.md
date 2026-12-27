@@ -4,17 +4,17 @@
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 
-- **Current focus:** optional-argument/argv regression repair complete; independent
-  review handoff ready. [Repair evidence and handoff](parity/cli-argument-regressions.md).
+- **Current focus:** Command failure/input ownership review; IO probes agree with
+  source and digit-leading generated class names are repaired. Review complete;
+  isolated `fix/command-io-ownership` is ready for handoff (not merged).
+  [Scoped review and concrete handoff](parity/command-io-contracts.md).
 - **Next up — feature-sized phases:**
-  1. Review Command failure/input ownership: first run paired source/native probes
-     for read failures, successful file reads, closed input and grammar errors;
-     add a Red test for any observed supported-input mismatch, then check output
-     preservation through both frontends and actual CLI execution.
-     [Source evidence, integration scope and exit checks](parity/cli-argument-regressions.md#next-review-phase).
-  2. Qualify remaining residual API claims by coherent capability, starting from
-     concrete source/native observations; keep partial rows partial until verified.
-  Resolver lookup/validation re-audit remains deferred at the user's request.
+  1. Review the scoped `fix/command-io-ownership` handoff; the requested repair stops
+     here without starting another phase. [Evidence](receipts/command-io/README.md).
+  2. Queued only: probe `-o int32.cr` against source `int32.c` and compile outputs
+     for a possible core-constant class-name collision. Add Red only if observed;
+     [source, scope and exit checks](parity/command-io-contracts.md#concrete-queued-handoff--do-not-start-automatically).
+  Broader residual qualification and resolver re-audit remain deferred.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
   revision 2079. Independent review found two CLI regressions in that closeout; missing 0
@@ -79,13 +79,19 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [CLI argument regression repair](parity/cli-argument-regressions.md), complete.
-- **Next phase:** Command failure/input ownership review; resolver re-audit deferred.
+- **Latest phase:** [Command IO review](parity/command-io-contracts.md), complete reviewable handoff.
+- **Next phase:** core-constant class-name probe, queued handoff only; resolver re-audit deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
+- **Command review gates (2026-12-27):** lint 223 files; default/Logos 1,626 specs each;
+  IO/lifecycle/report, two source C and twelve native filename consumers, unchanged
+  source Command specs, preflight and isolated inventory pass. Thirty-three direct
+  Porting observations pass; three partial rows gain scoped evidence at fresh-store
+  revision 3, counts unchanged. Reconciliation retains 853 missing signatures.
+  [Evidence](receipts/command-io/README.md). Known 17 provider warnings persist.
 - **Latest repair gates (2026-12-22 UTC):** lint (223 files), default/Logos tests
   (1,620 examples each), generated lexer contracts, CLI lifecycle (55 shared /
   15 boundary records, 17 CLI workflows, 16 generated parsers), CLI report (70 shared /
