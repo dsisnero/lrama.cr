@@ -5,7 +5,6 @@ require "json"
 require "open3"
 require "pathname"
 
-exit 3 if ARGV.include?("--canonical") # No native canonical backend yet.
 root = File.expand_path("../../..", __dir__)
 source, directory = ARGV
 directory = File.expand_path(directory)
@@ -49,7 +48,7 @@ spec.fetch("rules").each do |rule|
 end
 File.write("#{directory}/grammar.y", grammar.join("\n") + "\n")
 native = ENV.fetch("C5_NATIVE", "#{root}/temp/c5-native")
-output, status = Open3.capture2e(native, directory)
+output, status = Open3.capture2e(native, directory, *ARGV.drop(2))
 File.write("#{directory}/native.log", output)
 unless status.success?
   File.write("#{directory}/result.json", JSON.generate(status: "crashed", messages: output))

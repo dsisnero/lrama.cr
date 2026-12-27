@@ -1,8 +1,8 @@
 # ameba:disable Lint/SpecFilename
-# Shared runtime oracle for promoted C3 and the remaining opt-in contracts.
+# Shared runtime oracle and frontend helpers for promoted correctness contracts.
 require "../../spec_helper"
 
-# C3 is in the normal suite; C4/C5 remain opt-in until repaired.
+# C3-C5 contracts are in the normal suite.
 # A failing target remains a blocker; a passing seed is not full phase acceptance.
 module DeferredGeneratorCorrectness
   def self.lower_y(source : String) : Lrama::Grammar

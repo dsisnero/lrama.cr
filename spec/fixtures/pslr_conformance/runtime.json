@@ -1204,6 +1204,311 @@
           ]
         }
       ]
+    },
+    {
+      "spec": {
+        "name": "byte-domain",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "ANY",
+            "pattern": "[^a]+",
+            "layout": false
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "ANY"
+            ],
+            "prec": "ANY"
+          }
+        ],
+        "precedence": [],
+        "symbol_sets": {},
+        "lex_prec": [],
+        "lex_tie": [],
+        "lex_no_tie": [],
+        "text": "//! requirements: LEX-01 LEX-04\n%token-pattern ANY /[^a]+/\n%%\ns: ANY;\n"
+      },
+      "status": "ok",
+      "canonical_states": 4,
+      "inputs": [
+        {
+          "hex": "00",
+          "events": [
+            [
+              "T",
+              "ANY",
+              "00",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                0
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "80",
+          "events": [
+            [
+              "T",
+              "ANY",
+              "80",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                0
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "ff",
+          "events": [
+            [
+              "T",
+              "ANY",
+              "ff",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                0
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "0080ff0a",
+          "events": [
+            [
+              "T",
+              "ANY",
+              "0080ff0a",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                0
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "spec": {
+        "name": "eof-layout",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "A",
+            "pattern": "a+",
+            "layout": false
+          },
+          {
+            "name": "YYLAYOUT_SPACE",
+            "pattern": " +",
+            "layout": true
+          },
+          {
+            "name": "YYLAYOUT_TAB",
+            "pattern": "\\t+",
+            "layout": true
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "A"
+            ],
+            "prec": "A"
+          }
+        ],
+        "precedence": [],
+        "symbol_sets": {},
+        "lex_prec": [],
+        "lex_tie": [],
+        "lex_no_tie": [],
+        "text": "//! requirements: LAY-04 LAY-05 ACT-01 ACT-02\n%token-pattern A /a+/\n%token-pattern YYLAYOUT_SPACE / +/\n%token-pattern YYLAYOUT_TAB /\\t+/\n%%\ns: A;\n"
+      },
+      "status": "ok",
+      "canonical_states": 4,
+      "inputs": [
+        {
+          "hex": "61202009",
+          "events": [
+            [
+              "T",
+              "A",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                0
+              ]
+            ],
+            [
+              "L",
+              "YYLAYOUT_SPACE",
+              "2020"
+            ],
+            [
+              "L",
+              "YYLAYOUT_TAB",
+              "09"
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              "202009"
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "616120092020",
+          "events": [
+            [
+              "T",
+              "A",
+              "6161",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                0
+              ]
+            ],
+            [
+              "L",
+              "YYLAYOUT_SPACE",
+              "20"
+            ],
+            [
+              "L",
+              "YYLAYOUT_TAB",
+              "09"
+            ],
+            [
+              "L",
+              "YYLAYOUT_SPACE",
+              "2020"
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              "20092020"
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "20612009",
+          "events": [
+            [
+              "L",
+              "YYLAYOUT_SPACE",
+              "20"
+            ],
+            [
+              "T",
+              "A",
+              "61",
+              "20"
+            ],
+            [
+              "R",
+              1,
+              [
+                0
+              ]
+            ],
+            [
+              "L",
+              "YYLAYOUT_SPACE",
+              "20"
+            ],
+            [
+              "L",
+              "YYLAYOUT_TAB",
+              "09"
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              "2009"
+            ],
+            [
+              "A"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

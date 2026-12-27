@@ -222,6 +222,22 @@ module Lrama
     end
 
     abstract class RegexAst
+      # Exact empty-word membership for the shared byte-regex AST. Grammar
+      # validation uses this before building parser/scanner tables.
+      def nullable? : Bool
+        case ast = self
+        when Sequence
+          ast.parts.all?(&.nullable?)
+        when Alternation
+          ast.options.any?(&.nullable?)
+        when Repeat
+          ast.min == 0 || ast.node.nullable?
+        when Literal, CharClass, AnyChar
+          false
+        else
+          raise ParseError.new("Unsupported regex AST for nullability")
+        end
+      end
     end
 
     class Sequence < RegexAst
@@ -617,6 +633,10 @@ module Lrama
       private def add_escaped_char_class_byte(set : ByteSet)
         escaped = next_char
         raise ParseError.new("Unterminated escape at line #{@line_number}") unless escaped
+        if members = escaped_class(escaped)
+          256.times { |byte| set.add(byte.to_u8) if members.include?(byte.to_u8) }
+          return {set, nil.as(UInt8?)}
+        end
         byte = escape_char(escaped)
         set.add(byte)
         {set, byte}
@@ -646,6 +666,9 @@ module Lrama
         if char == '\\'
           escaped = next_char
           raise ParseError.new("Unterminated escape at line #{@line_number}") unless escaped
+          if members = escaped_class(escaped)
+            return CharClass.new(members)
+          end
           return Literal.new(escape_char(escaped))
         end
         if char == '|' || char == ')'
@@ -655,7 +678,7 @@ module Lrama
       end
 
       private def next_char
-        token = @scanner.scan(/./)
+        token = @scanner.scan(/./m)
         token ? token[0] : nil
       end
 
@@ -666,6 +689,12 @@ module Lrama
 
       private def escape_char(char : Char)
         case char
+        when 'x'
+          digits = @scanner.scan(/[0-9a-fA-F]{2}/)
+          raise ParseError.new("Expected two hexadecimal digits at line #{@line_number}") unless digits
+          digits.to_u8(16)
+        when '0'
+          0_u8
         when 'n'
           '\n'.ord.to_u8
         when 't'
@@ -679,6 +708,24 @@ module Lrama
         else
           char.ord.to_u8
         end
+      end
+
+      private def escaped_class(char : Char) : ByteSet?
+        lower = char.downcase
+        return unless lower.in?({'w', 'd', 's'})
+        set = ByteSet.new
+        case lower
+        when 'w'
+          set.add_range(65_u8, 90_u8)
+          set.add_range(97_u8, 122_u8)
+          set.add_range(48_u8, 57_u8)
+          set.add(95_u8)
+        when 'd'
+          set.add_range(48_u8, 57_u8)
+        when 's'
+          {9_u8, 10_u8, 11_u8, 12_u8, 13_u8, 32_u8}.each { |byte| set.add(byte) }
+        end
+        char.uppercase? ? set.invert : set
       end
     end
   end

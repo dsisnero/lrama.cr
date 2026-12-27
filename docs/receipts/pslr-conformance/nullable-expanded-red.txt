@@ -1,0 +1,153 @@
+.FF.FFFFFFFF.....FFFFFF.....FF..
+
+Failures:
+
+  1) C5: PSLR patterns must be nonempty (LEX-02 seed) rejects /a*/ in .y with a grammar diagnostic
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:41
+
+  2) C5: PSLR patterns must be nonempty (LEX-02 seed) rejects /a?/ in .y with a grammar diagnostic
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:41
+
+  3) C5: PSLR patterns must be nonempty (LEX-02 seed) rejects /a*/ in .crg with a grammar diagnostic
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:41
+
+  4) C5: PSLR patterns must be nonempty (LEX-02 seed) rejects /a?/ in .crg with a grammar diagnostic
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:41
+
+  5) PSLR shared regex AST nullability rejects // by AST semantics in .y
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+  6) PSLR shared regex AST nullability rejects /(a|)/ by AST semantics in .y
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+  7) PSLR shared regex AST nullability rejects /(a?)(b*)/ by AST semantics in .y
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+  8) PSLR shared regex AST nullability rejects /a{0}/ by AST semantics in .y
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+  9) PSLR shared regex AST nullability rejects /a{0,2}/ by AST semantics in .y
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+ 10) PSLR shared regex AST nullability rejects /(a*)+/ by AST semantics in .y
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+ 11) PSLR shared regex AST nullability rejects // by AST semantics in .crg
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+ 12) PSLR shared regex AST nullability rejects /(a|)/ by AST semantics in .crg
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+ 13) PSLR shared regex AST nullability rejects /(a?)(b*)/ by AST semantics in .crg
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+ 14) PSLR shared regex AST nullability rejects /a{0}/ by AST semantics in .crg
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+ 15) PSLR shared regex AST nullability rejects /a{0,2}/ by AST semantics in .crg
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+ 16) PSLR shared regex AST nullability rejects /(a*)+/ by AST semantics in .crg
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { validate_pslr_pattern(pattern, crg) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:54
+
+ 17) PSLR shared regex AST nullability rejects nullable skip rules with the original source line
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { DeferredGeneratorCorrectness.lower_crg(source) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:68
+
+ 18) PSLR shared regex AST nullability rejects nullable layout rules with the original source line
+     Failure/Error: error = expect_raises(ParseError, /nullable|empty/i) { DeferredGeneratorCorrectness.lower_crg(source) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/pslr_nullable_patterns_spec.cr:68
+
+Finished in 28.32 milliseconds
+32 examples, 18 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/pslr_nullable_patterns_spec.cr:40 # C5: PSLR patterns must be nonempty (LEX-02 seed) rejects /a*/ in .y with a grammar diagnostic
+crystal spec spec/pslr_nullable_patterns_spec.cr:40 # C5: PSLR patterns must be nonempty (LEX-02 seed) rejects /a?/ in .y with a grammar diagnostic
+crystal spec spec/pslr_nullable_patterns_spec.cr:40 # C5: PSLR patterns must be nonempty (LEX-02 seed) rejects /a*/ in .crg with a grammar diagnostic
+crystal spec spec/pslr_nullable_patterns_spec.cr:40 # C5: PSLR patterns must be nonempty (LEX-02 seed) rejects /a?/ in .crg with a grammar diagnostic
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects // by AST semantics in .y
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects /(a|)/ by AST semantics in .y
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects /(a?)(b*)/ by AST semantics in .y
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects /a{0}/ by AST semantics in .y
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects /a{0,2}/ by AST semantics in .y
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects /(a*)+/ by AST semantics in .y
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects // by AST semantics in .crg
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects /(a|)/ by AST semantics in .crg
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects /(a?)(b*)/ by AST semantics in .crg
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects /a{0}/ by AST semantics in .crg
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects /a{0,2}/ by AST semantics in .crg
+crystal spec spec/pslr_nullable_patterns_spec.cr:53 # PSLR shared regex AST nullability rejects /(a*)+/ by AST semantics in .crg
+crystal spec spec/pslr_nullable_patterns_spec.cr:66 # PSLR shared regex AST nullability rejects nullable skip rules with the original source line
+crystal spec spec/pslr_nullable_patterns_spec.cr:66 # PSLR shared regex AST nullability rejects nullable layout rules with the original source line

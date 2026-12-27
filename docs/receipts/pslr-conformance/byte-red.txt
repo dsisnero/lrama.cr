@@ -1,0 +1,71 @@
+FFFFFFF
+
+Failures:
+
+  1) C5 minimized byte-regex contracts keeps newline outside dot, while retaining NUL and high bytes
+     Failure/Error: c5_pattern_accepts(".", Bytes[10]).should be_false
+
+       Expected: false
+            got: true
+
+     # spec/deferred/generator_correctness/c5_byte_regex.cr:16
+
+  2) C5 minimized byte-regex contracts recognizes "\\w" as bytes
+     Failure/Error: c5_pattern_accepts(pattern, bytes).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/deferred/generator_correctness/c5_byte_regex.cr:23
+
+  3) C5 minimized byte-regex contracts recognizes "\\d" as bytes
+     Failure/Error: c5_pattern_accepts(pattern, bytes).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/deferred/generator_correctness/c5_byte_regex.cr:23
+
+  4) C5 minimized byte-regex contracts recognizes "\\s" as bytes
+     Failure/Error: c5_pattern_accepts(pattern, bytes).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/deferred/generator_correctness/c5_byte_regex.cr:23
+
+  5) C5 minimized byte-regex contracts recognizes "\\x00" as bytes
+     Failure/Error: c5_pattern_accepts(pattern, bytes).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/deferred/generator_correctness/c5_byte_regex.cr:23
+
+  6) C5 minimized byte-regex contracts recognizes "[\\x80-\\xff]" as bytes
+     Failure/Error: c5_pattern_accepts(pattern, bytes).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/deferred/generator_correctness/c5_byte_regex.cr:23
+
+  7) C5 minimized byte-regex contracts rejects a PSLR rule token with no scanner pattern
+     Failure/Error: expect_raises(ParseError, /pattern/i) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/deferred/generator_correctness/c5_byte_regex.cr:28
+
+Finished in 1.49 milliseconds
+7 examples, 7 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/deferred/generator_correctness/c5_byte_regex.cr:15 # C5 minimized byte-regex contracts keeps newline outside dot, while retaining NUL and high bytes
+crystal spec spec/deferred/generator_correctness/c5_byte_regex.cr:22 # C5 minimized byte-regex contracts recognizes "\\w" as bytes
+crystal spec spec/deferred/generator_correctness/c5_byte_regex.cr:22 # C5 minimized byte-regex contracts recognizes "\\d" as bytes
+crystal spec spec/deferred/generator_correctness/c5_byte_regex.cr:22 # C5 minimized byte-regex contracts recognizes "\\s" as bytes
+crystal spec spec/deferred/generator_correctness/c5_byte_regex.cr:22 # C5 minimized byte-regex contracts recognizes "\\x00" as bytes
+crystal spec spec/deferred/generator_correctness/c5_byte_regex.cr:22 # C5 minimized byte-regex contracts recognizes "[\\x80-\\xff]" as bytes
+crystal spec spec/deferred/generator_correctness/c5_byte_regex.cr:27 # C5 minimized byte-regex contracts rejects a PSLR rule token with no scanner pattern

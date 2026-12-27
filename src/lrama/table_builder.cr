@@ -186,6 +186,17 @@ module Lrama
 
         default_rule = state.default_reduction_rule
         on_error_rule = state.on_error_reduce_rule
+        # Keep the fallback reduction (including the no-LAC API behavior), but
+        # preserve an explicit action when PSLR must request a token first.
+        # Conflict resolution can otherwise erase every shift and collapse a
+        # non-pure LR(0) state into a default-only packed row.
+        read_action = nil.as(Tuple(Int32, Int32)?)
+        if @grammar.pslr_defined? && default_rule && (state.reduces.size != 1 || !state.term_transitions.empty?)
+          default_action = rule_id_to_action_number(default_rule.id || 0)
+          if number = actions.index(default_action)
+            read_action = {number, default_action}
+          end
+        end
         if on_error_rule
           actions.map! { |action| action == ErrorActionNumber ? 0 : action }
           if default_rule && default_rule == on_error_rule
@@ -197,6 +208,10 @@ module Lrama
           actions.map! { |action| action == default_action ? 0 : action }
         else
           actions.map! { |action| action == ErrorActionNumber ? 0 : action }
+        end
+
+        if actions.all?(&.zero?) && (explicit = read_action)
+          actions[explicit[0]] = explicit[1]
         end
 
         entries = actions.each_with_index

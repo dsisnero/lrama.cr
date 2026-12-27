@@ -533,6 +533,41 @@ module Lrama
       validate_no_precedence_for_nterm!
       validate_rule_lhs_is_nterm!
       validate_duplicated_precedence!
+      validate_pslr_scanner_patterns!
+    end
+
+    private def validate_pslr_scanner_patterns! : Nil
+      return unless pslr_defined?
+      validate_pslr_pattern_coverage!
+      return unless spec = lexer_spec
+      spec.rules.each do |rule|
+        next unless rule.pattern.nullable?
+        message = "Nullable PSLR #{rule.name || rule.kind} pattern can match the empty string"
+        if site = nodes.first?.try(&.location)
+          file = site.grammar_file
+          line = rule.line
+          width = file.lines[line - 1]?.try(&.size) || 1
+          location = Lexer::Location.new(file, line, 0, line, width)
+          raise ParseError.new(location.generate_error_message(message))
+        end
+        raise ParseError.new("#{message} (line #{rule.line})")
+      end
+    end
+
+    private def validate_pslr_pattern_coverage! : Nil
+      patterned = lexer_spec.try(&.rules.compact_map(&.name)) || [] of String
+      rules.each do |rule|
+        rule.rhs!.each do |symbol|
+          next unless symbol.term?
+          next if symbol.eof_symbol? || symbol.error_symbol? || symbol.undef_symbol?
+          next if patterned.includes?(symbol.name) || patterned.includes?(symbol.display_name)
+          message = "PSLR token #{symbol.display_name} has no scanner pattern"
+          if site = nodes.first?.try(&.location)
+            raise ParseError.new(site.generate_error_message(message))
+          end
+          raise ParseError.new(message)
+        end
+      end
     end
 
     def find_rules_by_symbol!(sym : Grammar::Symbol)

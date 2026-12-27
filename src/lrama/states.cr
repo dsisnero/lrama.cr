@@ -1,4 +1,6 @@
 require "./digraph"
+require "./states/canonical"
+require "./pslr_state_compatibility"
 
 module Lrama
   class States
@@ -46,6 +48,10 @@ module Lrama
     end
 
     def compute_pslr
+      if @grammar.define["pslr.canonical"]? == "true"
+        compute_canonical_pslr
+        return
+      end
       compute_split_states(pslr: true)
     end
 
@@ -94,19 +100,34 @@ module Lrama
       validate_pslr_lexical_inadequacies!(logger)
     end
 
+    # Structural reachability after parser precedence has removed shifts. Gotos
+    # are retained conservatively; this does not claim token-language reachability.
+    def reachable_state_ids : Set(Int32)
+      seen = Set{0}
+      pending = [@states.first]
+      index = 0
+      while index < pending.size
+        state = pending[index]
+        index += 1
+        transitions = state.selected_term_transitions.map(&.to_state) + state.nterm_transitions.map(&.to_state)
+        transitions.each { |target| pending << target if seen.add?(target.id) }
+      end
+      seen
+    end
+
     private def validate_pslr_lexical_inadequacies!(logger : Logger) : Nil
       return unless pslr_defined?
-      unresolved = @pslr_lexical_inadequacies.select(&.unresolved?)
-      unless unresolved.empty?
-        unresolved.each do |inadequacy|
-          logger.error("unresolved PSLR lexical conflict: #{inadequacy.description}")
-        end
-        raise ConflictError.new("Unresolved PSLR lexical conflicts")
-      end
+      # Pair witnesses guide splitting; complete scanner-prefix resolution is
+      # authoritative for generation diagnostics.
       accepts = @scanner_accepts
       return unless accepts
       conflicts = accepts.conflicts
       return if conflicts.empty?
+      @pslr_lexical_inadequacies.each do |inadequacy|
+        next unless inadequacy.unresolved?
+        next unless conflicts.any? { |conflict| inadequacy.split_state_ids.includes?(conflict.state_id) }
+        logger.error("unresolved PSLR lexical conflict: #{inadequacy.description}")
+      end
       conflicts.each do |conflict|
         logger.error("unresolved PSLR scanner conflict: #{scanner_conflict_description(conflict)}")
       end
@@ -684,6 +705,8 @@ module Lrama
       @pslr_used_lex_prec_indices = Set(Int32).new
       spec = @grammar.lexer_spec
       return unless spec
+      checker = PslrStateCompatibility.new(@grammar, @states)
+      @states.each(&.lexical_scanner_compatibility=(checker))
       analyzer = LexicalConflictAnalyzer.new(spec)
       conflicts = analyzer.analyze
       @pslr_used_lex_prec_indices = analyzer.used_precedence_indices
@@ -734,8 +757,13 @@ module Lrama
         profile_tokens = actions.keys.compact_map { |number| names_by_number[number]? }
         profile_tokens.uniq!
         profile_tokens.sort!
-        annotated = Set(Int32).new
-        resolved.each do |conflict, left, right, left_number, right_number|
+        # Carry every accepted token, including sources which gain a scanner
+        # rival only through lexical ties. Compare complete profiles per origin.
+        actions.each do |number, token_actions|
+          token = @grammar.symbols[number]
+          state.annotate_lexical_acceptance(token, token_actions)
+        end
+        resolved.each do |conflict, _, _, left_number, right_number|
           left_actions = actions[left_number]?
           right_actions = actions[right_number]?
           next unless left_actions || right_actions
@@ -743,11 +771,6 @@ module Lrama
             inadequacy = PslrLexicalInadequacy.new(state.id, conflict)
             inadequacy.profile_tokens = profile_tokens.dup
             @pslr_lexical_inadequacies << inadequacy
-          end
-          [{left, left_number, left_actions}, {right, right_number, right_actions}].each do |sym, number, token_actions|
-            next unless token_actions
-            next unless annotated.add?(number)
-            state.annotate_lexical_acceptance(sym, token_actions)
           end
         end
       end
@@ -770,7 +793,6 @@ module Lrama
       result
     end
 
-    # ameba:disable Metrics/CyclomaticComplexity
     private def compute_lexical_tie_candidates
       @lexical_tie_candidates = [] of Tuple(String, String)
       spec = @grammar.lexer_spec
@@ -802,10 +824,9 @@ module Lrama
         end
         candidate_pairs << names if one_sided
       end
+      ties = PslrLexicalTies.new(spec)
       candidate_pairs.select! do |pair|
-        next false if spec.lexical_ties.any? { |tie| lexical_declaration_applies?(tie.left, tie.right, pair[0], pair[1], spec) }
-        next false if spec.lexical_no_ties.any? { |tie| lexical_declaration_applies?(tie.left, tie.right, pair[0], pair[1], spec) }
-        true
+        !ties.tied?(pair[0], pair[1]) && !ties.no_tie?(pair[0], pair[1])
       end
       candidate_pairs.sort!
       @lexical_tie_candidates = candidate_pairs

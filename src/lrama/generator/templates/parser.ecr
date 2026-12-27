@@ -571,6 +571,11 @@ class <%= @class_name %>Lexer
     while @index < @length
       last_accept, last_index, start = scan_match(profile)
       if last_accept < 0
+<% if @grammar.pslr_defined? %>
+        # Layout already selected by this parser state is committed. Fallback
+        # starts at the first unmatched byte after it, with its text retained.
+        @index = start
+<% else %>
         @index = saved_index
 <% if @grammar.locations %>
         @location_index = saved_location_index
@@ -578,6 +583,7 @@ class <%= @class_name %>Lexer
         @column = saved_column
 <% end %>
         clear_layout
+<% end %>
 <% if @grammar.pslr_defined? %>
         while @index < @length
           last_accept, last_index, fallback_start = scan_match(nil)

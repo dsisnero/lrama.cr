@@ -106,7 +106,9 @@ module Lrama
       when LexerSpec::AnyChar
         start_state = new_state
         end_state = new_state
-        set = LexerSpec::ByteSet.full
+        excluded = LexerSpec::ByteSet.new
+        excluded.add(10_u8)
+        set = excluded.invert
         @states[start_state].transitions << {set, end_state}
         {start: start_state, accept: end_state}
       when LexerSpec::Alternation

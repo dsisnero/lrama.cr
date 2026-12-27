@@ -61,3 +61,12 @@ an advertised concrete byte-input error witness. [External Red](paths-red.txt)
 and [actual runtime token-path Red](paths-unit-red.txt) reproduce it before the
 repair; [shrinker receipt](shrink-29.txt). The same-origin union approximation
 must be replaced by paired LR(1) contexts followed along every successor path.
+
+The paired LR(1) successor-path repair turns the reduced runtime probe Green.
+It shares closure with real canonical generation and compares complete scanner
+prefixes at every graph state, including pure reductions. All existing normal
+assertions are retained: 1,859 specs pass, 50 focused C5 contracts pass, lint
+277 files passes. Full 200/50 default qualification is restarted on this model;
+the separate Logos seed and shared generated-runtime gates remain pending.
+The [native model and syntax boundaries](../../pslr-conformance.md) describe both
+finite products, LAC timing, legacy/context report distinctions and proof scope.

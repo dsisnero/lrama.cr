@@ -41,6 +41,7 @@ module Lrama
     getter on_error_reduce_rule : Grammar::Rule?
     getter annotation_list : Array(InadequacyAnnotation)
     property lexical_conflict_bindings : Array(LexicalConflictBinding) = [] of LexicalConflictBinding
+    property lexical_scanner_compatibility : PslrStateCompatibility? = nil
     property ielr_isocores : Array(State) = [] of State
     property? lookaheads_recomputed : Bool
     getter follow_kernel_items : Hash(Action::Goto, Hash(Item, Bool))
@@ -360,63 +361,9 @@ module Lrama
       current_lookaheads : Hash(Item, Array(Grammar::Symbol)),
       incoming_lookaheads : Hash(Item, Array(Grammar::Symbol)),
     ) : Bool
-      bindings = lalr_isocore.lexical_conflict_bindings
-      return true if bindings.empty?
-      annotations = lalr_isocore.annotation_list
-      bindings.each do |binding|
-        origin_ids = [] of Int32
-        annotations.each do |entry|
-          next unless entry.lexical?
-          number = entry.token.number
-          next unless number == binding.left_number || number == binding.right_number
-          origin_ids << entry.state.id unless origin_ids.includes?(entry.state.id)
-        end
-        next if origin_ids.empty?
-        binding.conflicts.each do |conflict|
-          origin_ids.each do |origin_id|
-            current_left = lexical_accepted?(annotations, binding.left_number, origin_id, current_lookaheads)
-            current_right = lexical_accepted?(annotations, binding.right_number, origin_id, current_lookaheads)
-            incoming_left = lexical_accepted?(annotations, binding.left_number, origin_id, incoming_lookaheads)
-            incoming_right = lexical_accepted?(annotations, binding.right_number, origin_id, incoming_lookaheads)
-            current_selection = lexical_selected_match(binding, conflict, current_left, current_right)
-            incoming_selection = lexical_selected_match(binding, conflict, incoming_left, incoming_right)
-            next if current_selection.nil? || incoming_selection.nil?
-            return false unless current_selection == incoming_selection
-          end
-        end
-      end
-      true
-    end
-
-    private def lexical_accepted?(
-      annotations : Array(InadequacyAnnotation),
-      token_number : Int32,
-      origin_id : Int32,
-      lookaheads : Hash(Item, Array(Grammar::Symbol)),
-    ) : Bool
-      annotations.any? do |entry|
-        next false unless entry.lexical?
-        next false unless entry.state.id == origin_id
-        next false unless entry.token.number == token_number
-        result = entry.dominant_contribution(lookaheads, lalr_isocore.kernels)
-        !result.nil? && !result.empty?
-      end
-    end
-
-    private def lexical_selected_match(
-      binding : LexicalConflictBinding,
-      conflict : LexicalConflict,
-      left_accepted : Bool,
-      right_accepted : Bool,
-    ) : Int32?
-      return if !left_accepted && !right_accepted
-      return binding.left_number if left_accepted && !right_accepted
-      return binding.right_number if right_accepted && !left_accepted
-      if conflict.resolved? && (winner = conflict.winner)
-        return binding.left_number if winner == binding.left_name
-        return binding.right_number if winner == binding.right_name
-      end
-      -1
+      checker = lalr_isocore.lexical_scanner_compatibility
+      return true unless checker
+      checker.compatible?(lalr_isocore, current_lookaheads, incoming_lookaheads)
     end
 
     def lookahead_set_filters

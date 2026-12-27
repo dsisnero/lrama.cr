@@ -18,3 +18,4 @@ main.dwarf
 
 # Python audit runners import shared helpers.
 /scripts/audit/__pycache__/
+/scripts/audit/pslr_conformance/__pycache__/

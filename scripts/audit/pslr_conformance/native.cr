@@ -17,6 +17,7 @@ begin
   scanner_grammar = Lrama::Crg::Lowerer.new(Lrama::Crg::Parser.new(file).parse, file, {} of String? => String?, false).lower
   file = Lrama::Lexer::GrammarFile.new("#{directory}/grammar.y", File.read("#{directory}/grammar.y"))
   grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(file)).parse
+  grammar.define["pslr.canonical"] = "true" if ARGV.includes?("--canonical")
   grammar.lexer_spec = scanner_grammar.lexer_spec
   grammar.prepare
   grammar.validate!
@@ -42,7 +43,19 @@ begin
       json.field "tie_candidates" do
         json.array do
           states.lexical_tie_candidates.each do |left, right|
-            json.array { json.string(reverse.fetch(left, left)); json.string(reverse.fetch(right, right)) }
+            json.array { [reverse.fetch(left, left), reverse.fetch(right, right)].sort.each { |name| json.string name } }
+          end
+        end
+      end
+      json.field "useless" do
+        json.array do
+          grammar.lexer_spec.not_nil!.lexical_precedences.each_with_index do |entry, index|
+            next if accepts.used_precedence_indices.includes?(index)
+            json.array do
+              json.string reverse.fetch(entry.left, entry.left)
+              json.string entry.operator
+              json.string reverse.fetch(entry.right, entry.right)
+            end
           end
         end
       end

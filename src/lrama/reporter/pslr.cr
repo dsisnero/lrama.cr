@@ -27,6 +27,7 @@ module Lrama
           io << '\n'
         end
         report_useless_lex_prec(io, states)
+        report_context_useless_lex_prec(io, states, accepts) if accepts
         if @show_states && accepts
           report_acceptable_tokens(io, states, accepts)
           report_scanner_accepts(io, states, accepts)
@@ -124,6 +125,19 @@ module Lrama
         useless.each do |entry|
           io << "    " << entry.left << ' ' << entry.operator << ' ' << entry.right
           io << " (line " << entry.line << ")\n"
+        end
+        io << '\n'
+      end
+
+      private def report_context_useless_lex_prec(io : IO, states : Lrama::States, accepts : Lrama::ScannerAccepts) : Nil
+        spec = states.lexer_spec
+        return unless spec
+        unused = spec.lexical_precedences.each_with_index.reject { |_, index| accepts.used_precedence_indices.includes?(index) }.to_a
+        return if unused.empty?
+        io << "PSLR Context-Useless %lex-prec Rules\n\n"
+        io << "    No decision in a structurally reachable token-reading state uses:\n"
+        unused.each do |entry, _|
+          io << "    " << entry.left << ' ' << entry.operator << ' ' << entry.right << " [line " << entry.line << "]\n"
         end
         io << '\n'
       end

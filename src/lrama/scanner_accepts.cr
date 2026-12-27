@@ -1,3 +1,6 @@
+require "./pslr_lexical_ties"
+require "./pslr_scanner_compatibility"
+
 module Lrama
   # Per-parser-state accepting-token profiles used to build scanner accepts rows.
   class PslrTokenProfiles
@@ -63,34 +66,9 @@ module Lrama
           numbers_by_name[alias_name] = number
         end
       end
-      operand_numbers = ->(name : String) do
-        names =
-          if name == "yyall"
-            @grammar.terms.map(&.name)
-          elsif members = spec.symbol_sets[name]?
-            members
-          else
-            [name]
-          end
-        names.compact_map { |token_name| numbers_by_name[token_name]? }
+      PslrLexicalTies.new(spec).groups.map do |names|
+        names.compact_map { |name| numbers_by_name[name]? }
       end
-      groups = [] of Array(Int32)
-      spec.lexical_ties.each do |tie|
-        members = (operand_numbers.call(tie.left) + operand_numbers.call(tie.right)).uniq
-        next if members.size < 2
-        merged = members.dup
-        groups.reject! do |group|
-          if group.any? { |number| merged.includes?(number) }
-            merged.concat(group)
-            true
-          else
-            false
-          end
-        end
-        merged.uniq!
-        groups << merged
-      end
-      groups
     end
 
     private def expand_ties(symbols : Array(Int32), groups : Array(Array(Int32))) : Array(Int32)
@@ -136,6 +114,7 @@ module Lrama
     getter conflicts : Array(Conflict)
     getter profiles : Array(Array(String))
     getter lexer_states : Array(String)
+    getter used_precedence_indices : Set(Int32) = Set(Int32).new
 
     @scanner_state_counts : Hash(String, Int32)
     @scanner_transitions : Hash(String, Array(Array(Int32)))
@@ -372,6 +351,8 @@ module Lrama
         state_counts = {} of String => Int32
         transitions = {} of String => Array(Array(Int32))
         all_tokens = @rule_tokens.compact.to_set
+        reachable = @states.reachable_state_ids
+        used_precedences = Set(Int32).new
 
         if tables_by_state = @lexer_tables
           tables_by_state.tables.each_with_index do |table, index|
@@ -388,12 +369,17 @@ module Lrama
               accepted = profiles[state.id]?.try(&.to_set) || Set(String).new
               resolver = make_resolver(lexer_state, table, accepted, false, state.id)
               rows[state.id].merge!(resolver.compute_row)
-              conflicts.concat(resolver.conflicts)
+              if reachable.includes?(state.id) && (state.reduces.size != 1 || !state.term_transitions.empty?)
+                conflicts.concat(resolver.conflicts)
+                used_precedences.concat(resolver.used_precedence_indices)
+              end
             end
           end
         end
 
-        ScannerAccepts.new(rows, fallback, fallback_profiles, columns, conflicts, profiles, @lexer_states, state_counts, transitions, @rule_tokens, @rule_kinds)
+        result = ScannerAccepts.new(rows, fallback, fallback_profiles, columns, conflicts, profiles, @lexer_states, state_counts, transitions, @rule_tokens, @rule_kinds)
+        result.used_precedence_indices.concat(used_precedences)
+        result
       end
 
       private def profile_names : Array(Array(String))
@@ -437,6 +423,7 @@ module Lrama
 
         getter conflicts : Array(Conflict)
         getter fallback_profiles : Array(Hash(Int32, Tuple(Int32, Int32)))
+        getter used_precedence_indices : Set(Int32) = Set(Int32).new
 
         def initialize(
           @lexer_state : String,
@@ -481,6 +468,7 @@ module Lrama
             @profile_map[key] = entry
             resolution = resolve_token(shorter_token, shorter, longer)
             next_token = resolution.token
+            mark_used_precedences(next_token, resolution.current_match?, shorter, longer) unless @fallback
             store_entry(next_state, next_token, longer)
             record_conflict(next_state, shorter, shorter_token, longer) if next_token.nil? && !longer.empty? && fresh
             entry.add(next_state)
@@ -516,6 +504,27 @@ module Lrama
           names
         end
 
+        private def mark_used_precedences(selected : String?, current : Bool, shorter : Set(String), longer : Array(String)) : Nil
+          return unless selected
+          @precedences.each_with_index do |entry, index|
+            identity = current && entry.identity? && entry.right == selected && entry.left != selected && longer.includes?(entry.left)
+            others = current ? shorter.to_a : longer
+            used = identity || others.any? { |other| length_precedence_used?(entry, selected, other, current) }
+            @used_precedence_indices.add(index) if used
+          end
+        end
+
+        private def length_precedence_used?(entry : LexerSpec::LexicalPrecedence, selected : String, other : String, longer : Bool) : Bool
+          pair = (entry.left == other && entry.right == selected) || (entry.right == other && entry.left == selected)
+          return false unless pair
+          case entry.length_mode
+          when :longest  then longer
+          when :shortest then !longer
+          when :right    then entry.right == selected
+          else                false
+          end
+        end
+
         private def fallback_profile_id(shorter : Set(String), selected : String?) : Int32
           key = {shorter.to_a.sort, selected}
           if existing = @fallback_profile_ids[key]?
@@ -532,6 +541,10 @@ module Lrama
         end
 
         private def resolve_token(shorter_token : String?, shorter : Set(String), longer : Array(String)) : TokenResolution
+          unless @fallback
+            token, updated = PslrMatchResolver.new(@precedences).resolve(shorter.to_a, shorter_token, longer)
+            return TokenResolution.new(token, updated)
+          end
           return TokenResolution.new(shorter_token, false) if longer.empty?
           if shorter_token
             if longer.all? { |token| longer_loses_to_shorter?(token, shorter_token) }

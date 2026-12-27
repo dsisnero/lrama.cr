@@ -65,7 +65,7 @@ spec-precedence:
 	python3 scripts/audit/precedence_contracts.py
 
 .PHONY: spec-crg
-spec-crg: spec-token-profile-correctness spec-error-reduction spec-error-witnesses-runtime spec-native-code-literals-runtime
+spec-crg: spec-token-profile-correctness spec-error-reduction spec-error-witnesses-runtime spec-native-code-literals-runtime spec-pslr-runtime
 	bash spec/integration/crg_frontend.sh
 	bash spec/integration/pslr_fixtures.sh
 
@@ -504,7 +504,7 @@ help:
 	@echo "  spec-error-reduction - Run generated LAC/error-reduction interaction contracts"
 	@echo "  spec-error-witnesses[-runtime] - Replay native/generated error witnesses"
 	@echo "  spec-native-code-literals[-runtime] - Protect and execute native literal contracts"
-	@echo "  spec-correctness-open - Run C2-C4 and opt-in C5 contracts (expected nonzero)"
+	@echo "  spec-correctness-open - Run maintained C2-C5 correctness contracts"
 	@echo "  spec-correctness-c2[-full] - Alias for fast/full LAC and error-reduction contracts"
 	@echo "  spec-correctness-c3/c4/c5 - Run the named correctness contract"
 	@echo "  porting-adoption - Exercise receipts, fresh clones and rejection checks"
@@ -531,7 +531,7 @@ spec-token-profile-correctness:
 spec-error-reduction:
 	python3 scripts/audit/error_reduction_correctness.py --full
 
-# Maintained C2-C4 and remaining opt-in C5 correctness contracts.
+# Maintained C2-C5 correctness contracts.
 .PHONY: spec-correctness-open spec-correctness-c2 spec-correctness-c2-full spec-correctness-c3 spec-correctness-c4 spec-correctness-c5
 spec-correctness-open:
 	python3 scripts/audit/deferred_correctness.py all
@@ -554,4 +554,10 @@ spec-native-code-literals:
 spec-native-code-literals-runtime:
 	python3 scripts/audit/native_code_literals.py
 spec-correctness-c5:
-	python3 scripts/audit/deferred_correctness.py c5
+	crystal spec spec/pslr_nullable_patterns_spec.cr spec/pslr_byte_regex_spec.cr spec/pslr_conformance_spec.cr spec/pslr_successor_paths_spec.cr
+
+.PHONY: spec-pslr-runtime spec-pslr-conformance
+spec-pslr-runtime:
+	python3 scripts/audit/pslr_conformance/regressions.py
+spec-pslr-conformance:
+	python3 scripts/audit/pslr_conformance/run.py
