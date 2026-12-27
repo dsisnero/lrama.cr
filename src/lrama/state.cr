@@ -195,10 +195,16 @@ module Lrama
       not_selected = reduce.not_selected_symbols
       if lookahead = reduce.look_ahead
         tokens = lookahead - not_selected
-        return tokens unless tokens.empty?
+        # A known set exhausted by conflict resolution is not missing data.
+        return tokens unless lookahead.empty?
       end
       item = reduce.item
       if item.position == 0
+        if snapshot = @item_lookahead_set
+          if known = snapshot[item]?
+            return known - not_selected
+          end
+        end
         lhs = item.rule.lhs
         return [] of Grammar::Symbol unless lhs
         return goto_follow_set(lhs) - not_selected

@@ -1,5 +1,5 @@
 {
-  "scope": "C5 implementation checkpoint; final acceptance pending",
+  "scope": "C5 corrected all-path/canonical implementation; full acceptance pending",
   "files": [
     {
       "path": "Makefile",
@@ -50,6 +50,10 @@
       "sha256": "1c4a477b6af688e5ce0ed0896240195be1bbb5cfccd0d37f5a743d5143f60d1a"
     },
     {
+      "path": "spec/fixtures/pslr_conformance/canonical-empty-selection.y",
+      "sha256": "6c2b8b36a97c56fe933837abbbf28546a78dc6cb1daf33cfd849bdb96c08c3b9"
+    },
+    {
       "path": "spec/fixtures/pslr_conformance/canonical-mode.y",
       "sha256": "3ea677555c65fe70bd4ec99951f13b439c0af34ec2690bdd43575ee1d2936bd9"
     },
@@ -75,7 +79,7 @@
     },
     {
       "path": "spec/fixtures/pslr_conformance/runtime.json",
-      "sha256": "212e55680d26e18277115b7730be2871eff7ffe078f80e4dfb3b4514467eafb7"
+      "sha256": "e235de015102a6a1b38fadc80961d0e5d6e5f63f19da71dc525c5ae147cd1c8f"
     },
     {
       "path": "spec/fixtures/pslr_conformance/same-origin-paths.y",
@@ -103,7 +107,7 @@
     },
     {
       "path": "spec/pslr_conformance_spec.cr",
-      "sha256": "1248f54cf436ba18eed94d59f0468bc89599a088269c4c3a6253e3c007443f28"
+      "sha256": "92a57ed8c4cf10a6160bb5609883b74b2172cd57ce96c159cf6264b5a459fb51"
     },
     {
       "path": "spec/pslr_fixtures_spec.cr",
@@ -199,7 +203,7 @@
     },
     {
       "path": "src/lrama/state.cr",
-      "sha256": "69b25c25bde1ddfc1bf39653ec4e59e3f09d7af58ec8f5ef79565cca1d81ddb2"
+      "sha256": "ff0b86c9fb66d052d0575d81d490fd23326c4bff0431ae0d4688f01cb325b5d2"
     },
     {
       "path": "src/lrama/states.cr",

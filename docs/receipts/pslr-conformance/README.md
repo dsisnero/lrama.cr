@@ -88,3 +88,10 @@ shrink, and the oracle is unchanged. [Shrinker receipt](canonical-shrink.txt).
 that exhausted selected lookaheads and an explicit empty canonical epsilon
 snapshot both incorrectly consult goto-follow data. Repair and requalification
 are pending at this checkpoint.
+
+The empty-selection repair distinguishes an exhausted known set from missing
+lookahead data and honors explicit canonical epsilon snapshots. The two added
+Reds turn Green; 52 focused contracts, 1,861 default specs and lint 277 pass.
+The reduced grammar is also in the independent frozen generated-runtime corpus.
+The complete external/default, Logos and shared integration qualification is
+restarted; C5 is still active until those checks and synchronization finish.

@@ -1509,6 +1509,205 @@
           ]
         }
       ]
+    },
+    {
+      "spec": {
+        "name": "canonical-empty-selection",
+        "start": "s",
+        "tokens": [
+          {
+            "name": "A",
+            "pattern": "ba",
+            "layout": false
+          },
+          {
+            "name": "B",
+            "pattern": "a",
+            "layout": false
+          }
+        ],
+        "rules": [
+          {
+            "number": 1,
+            "lhs": "s",
+            "rhs": [
+              "n0",
+              "B"
+            ],
+            "prec": "B"
+          },
+          {
+            "number": 2,
+            "lhs": "n0",
+            "rhs": [],
+            "prec": "A"
+          },
+          {
+            "number": 3,
+            "lhs": "n0",
+            "rhs": [
+              "B"
+            ],
+            "prec": "B"
+          }
+        ],
+        "precedence": [
+          [
+            "left",
+            [
+              "A"
+            ]
+          ],
+          [
+            "left",
+            [
+              "B"
+            ]
+          ]
+        ],
+        "symbol_sets": {},
+        "lex_prec": [],
+        "lex_tie": [],
+        "lex_no_tie": [],
+        "text": "//! requirements: ACC-02 LR-08\n%token-pattern A /ba/\n%token-pattern B /a/\n%left A\n%left B\n%%\ns: n0 B;\nn0: %prec A | B;\n"
+      },
+      "status": "ok",
+      "canonical_states": 6,
+      "inputs": [
+        {
+          "hex": "",
+          "events": [
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "E",
+              0,
+              [
+                "B"
+              ]
+            ]
+          ]
+        },
+        {
+          "hex": "61",
+          "events": [
+            [
+              "T",
+              "B",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              3,
+              [
+                0
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "E",
+              1,
+              [
+                "B"
+              ]
+            ]
+          ]
+        },
+        {
+          "hex": "6161",
+          "events": [
+            [
+              "T",
+              "B",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              3,
+              [
+                0
+              ]
+            ],
+            [
+              "T",
+              "B",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                1
+              ]
+            ],
+            [
+              "T",
+              "$end",
+              "",
+              ""
+            ],
+            [
+              "A"
+            ]
+          ]
+        },
+        {
+          "hex": "616161",
+          "events": [
+            [
+              "T",
+              "B",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              3,
+              [
+                0
+              ]
+            ],
+            [
+              "T",
+              "B",
+              "61",
+              ""
+            ],
+            [
+              "R",
+              1,
+              [
+                1
+              ]
+            ],
+            [
+              "T",
+              "B",
+              "61",
+              ""
+            ],
+            [
+              "E",
+              2,
+              [
+                "$end"
+              ]
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

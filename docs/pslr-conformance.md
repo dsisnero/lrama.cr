@@ -107,7 +107,9 @@ entry point is `States#compute_canonical_pslr`. This is not a Bison comparison.
 PSLR retains the LR(0) token-request timing even when precedence removes every
 shift. Packing keeps an explicit action in such a state while retaining its
 fallback reduction. LAC checks the lookahead before real reductions and runs no
-semantic action. Existing no-LAC and intentional `on_error_reduce` contracts
+semantic action. A reduction whose known lookaheads are exhausted by precedence
+stays empty; an explicitly empty canonical epsilon snapshot also stays empty.
+Neither falls back to LALR goto-follow caches. Existing no-LAC and intentional `on_error_reduce` contracts
 remain covered by their maintained controls.
 
 ## Syntax and reporting boundaries
