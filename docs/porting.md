@@ -244,3 +244,11 @@ consumers. Three reviewed Command rows remain partial for broader IO, exception,
 C/custom skeleton and public API domains. Do not apply whole-method completion.
 [The review evidence](../plans/receipts/command-io/README.md) records fresh Red/Green,
 verification, SQLite updates and acceptance gates.
+
+`PORTING_WORKFLOW=plans/class-names-workflow.json` verifies 132 supported output
+paths in source/default/Logos. Native checks also assert the exact derived class.
+`make spec-command-class-names` separately checks the runtime namespace against
+its explicit reserved policy and executes 528 typed parser invocations, plus a
+source C control. These generated executions are excluded from direct verification
+counts. Run/render Command rows remain partial; no whole-method completion is
+claimed. [Evidence](../plans/receipts/command-class-names/README.md).

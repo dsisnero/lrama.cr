@@ -65,7 +65,9 @@ refreshed through real Porting. Do not apply complete for whole-method claims.
 
 ## Concrete queued handoff — do not start automatically
 
-Next review candidate: generated class names colliding with Crystal core constants.
+Completed in the stacked class-name review; [current evidence and next handoff](command-class-names.md).
+
+Original next candidate: generated class names colliding with Crystal core constants.
 First probe `-o int32.cr` against source `int32.c`, then compile both outputs.
 Only after observing a supported mismatch add its Red test and choose a narrow
 fallback. Source evidence is Command render_output / filename handling; native

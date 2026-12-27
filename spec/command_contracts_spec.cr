@@ -215,3 +215,14 @@ end
     File.read(output).should contain("class {{ classname.id }} < Lrama::Runtime::Parser")
   end
 {% end %}
+
+{% for name, filename in {"Int32" => "int32", "String" => "string", "Bool" => "bool", "Array" => "array", "NamedTuple" => "named_tuple", "NoReturn" => "no_return", "Lrama" => "lrama"} %}
+  it "avoids the core {{ name.id }} constant in an output-derived parser name" do
+    directory = command_directory
+    input = "#{directory}/grammar.y"
+    output = "#{directory}/{{ filename.id }}.cr"
+    File.write(input, "%token A\n%%\nstart: A;\n")
+    Lrama::Command.new(["-o", output, input], IO::Memory.new, IO::Memory.new).run.should be_nil
+    File.read(output).should contain("class Parser{{ name.id }} < Lrama::Runtime::Parser")
+  end
+{% end %}

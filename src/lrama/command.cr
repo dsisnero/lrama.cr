@@ -126,7 +126,34 @@ module Lrama
       parts = base.split(/[^A-Za-z0-9]+/).reject(&.empty?)
       name = parts.map(&.capitalize).join
       return "Parser" if name.empty?
-      name[0].ascii_number? ? "Parser#{name}" : name
+      # Stable across grammar frontends and generated lexer backends.
+      # spec-command-class-names checks the runtime namespace against this policy.
+      case name
+      when "ARGF", "ARGV", "AlwaysInline", "ArgumentError", "Array", "Atomic",
+           "Base64", "Bool", "Box", "Bytes", "CallConvention", "Channel",
+           "Char", "Class", "Codespan", "Comparable", "Crystal", "Deprecated",
+           "Deque", "Dir", "DivisionByZeroError", "ENV", "EOL", "Enum",
+           "Enumerable", "Errno", "Exception", "Experimental", "Extern", "Fiber",
+           "File", "Flags", "Float", "Float32", "Float64", "GC",
+           "Hash", "IO", "IndexError", "Indexable", "Int", "Int128",
+           "Int16", "Int32", "Int64", "Int8", "Intrinsics", "InvalidByteSequenceError",
+           "Iterable", "Iterator", "JSON", "KeyError", "LLVM", "LibByteSearchNative",
+           "LibC", "LibCrystalMain", "LibGC", "LibIntrinsics", "LibM", "LibPCRE2",
+           "LibTeddyNative", "LibUnwind", "Link", "Logos", "Lrama", "Math",
+           "Mutex", "Naked", "NamedTuple", "Nil", "NilAssertionError", "NoInline",
+           "NoReturn", "NotImplementedError", "Number", "Object", "OverflowError", "Packed",
+           "Path", "Pointer", "PrettyPrint", "Primitive", "Proc", "Process",
+           "Raises", "Random", "Range", "Reference", "ReferenceStorage", "Regex",
+           "ReturnsTwice", "RuntimeError", "STDERR", "STDIN", "STDOUT", "Set",
+           "Signal", "Slice", "StaticArray", "Steppable", "String", "StringPool",
+           "Struct", "Symbol", "Sync", "System", "SystemError", "TargetFeature",
+           "Termios", "Thread", "ThreadLocal", "Time", "Tuple", "TypeCastError",
+           "UInt128", "UInt16", "UInt32", "UInt64", "UInt8", "Unicode",
+           "Union", "VaList", "Value", "Void", "WasiError", "WinError"
+        "Parser#{name}"
+      else
+        name[0].ascii_number? ? "Parser#{name}" : name
+      end
     end
   end
 end

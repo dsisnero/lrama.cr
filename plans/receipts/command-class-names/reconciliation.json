@@ -1,0 +1,120 @@
+{
+  "status": "partial",
+  "diagnostics_by_code": {
+    "missing_signature": 853
+  },
+  "warnings": [
+    "declaration discovery is complete; 17 test-provider report(s) failed"
+  ],
+  "raw_sha256": "e6a411110495e7f30268e1d00a1d3aa9ae31ce86be199ea7e65248a2c671d692",
+  "command_mappings": [
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#build_grammar",
+      "source_name": "Lrama::Command#build_grammar",
+      "source_kind": "method",
+      "canonical": "command_build_grammar",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#compute_status",
+      "source_name": "Lrama::Command#compute_status",
+      "source_kind": "method",
+      "canonical": "command_compute_status",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#execute_command_workflow",
+      "source_name": "Lrama::Command#execute_command_workflow",
+      "source_kind": "method",
+      "canonical": "command_execute_command_workflow",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#format_error_message",
+      "source_name": "Lrama::Command#format_error_message",
+      "source_kind": "method",
+      "canonical": "command_format_error_message",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#initialize",
+      "source_name": "Lrama::Command#initialize",
+      "source_kind": "method",
+      "canonical": "command_initialize",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#merge_stdlib",
+      "source_name": "Lrama::Command#merge_stdlib",
+      "source_kind": "method",
+      "canonical": "command_merge_stdlib",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#prepare_grammar",
+      "source_name": "Lrama::Command#prepare_grammar",
+      "source_kind": "method",
+      "canonical": "command_prepare_grammar",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#read_input",
+      "source_name": "Lrama::Command#read_input",
+      "source_kind": "method",
+      "canonical": "command_read_input",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#render_diagram",
+      "source_name": "Lrama::Command#render_diagram",
+      "source_kind": "method",
+      "canonical": "command_render_diagram",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#render_output",
+      "source_name": "Lrama::Command#render_output",
+      "source_kind": "method",
+      "canonical": "command_render_output",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#render_reports",
+      "source_name": "Lrama::Command#render_reports",
+      "source_kind": "method",
+      "canonical": "command_render_reports",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    },
+    {
+      "source_id": "lib/lrama/command.rb::method::Lrama::Command#run",
+      "source_name": "Lrama::Command#run",
+      "source_kind": "method",
+      "canonical": "command_run",
+      "status": "unmapped_source",
+      "basis": "direct",
+      "source_owner": "lrama"
+    }
+  ]
+}
