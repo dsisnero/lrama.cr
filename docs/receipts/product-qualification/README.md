@@ -20,8 +20,10 @@ measurements are recorded after explicit semantic comparisons.
 presentation extensions are retained; no raw diagnostic equivalence or speed
 improvement is claimed. Fixed workloads on one host do not prove universal scope.
 
-**Remaining:** fresh-checkout install/build, examples/samples, isolated real
-SQLite audit and final commit/synchronization. C6 is not closed at this checkpoint.
+**Remaining:** fresh sample/example execution and isolated real SQLite audit,
+plus the final aggregate after the sample-directory workflow repair; then final
+commit/synchronization. Fresh install/build/help/example compilation already pass.
+C6 is not closed at this checkpoint.
 
 ## Findings and Red/Green history
 
@@ -106,3 +108,15 @@ status, value, action order and observed error positions before timings begin.
 The resulting compatibility record keeps both raw records and their explicitly
 mapped semantic projection. This does not claim raw diagnostic equivalence or a
 speed improvement. No runtime diagnostic implementation changes are made.
+
+## Fresh sample-directory workflow Red/Green
+
+Fresh forced `samples-ruby-gen` failed because its leaf C-file rule did not
+create the output directory before the Ruby generator wrote a header. The new
+maintained `spec/integration/sample_generation.sh` reproduces the same failure
+with a unique initially absent output directory. [Red](sample-directory-red.txt).
+An order-only directory prerequisite fixes the leaf rule; all four C/header
+pairs and binaries now build. [Green](sample-directory-green.txt). The regression
+runs in `spec-product-smoke` and hence in `spec-crg`. This is a build-workflow
+contract failure, not a parser behavior failure. Final fresh/aggregate checks
+remain required after this repair.

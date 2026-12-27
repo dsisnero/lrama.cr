@@ -1,0 +1,1 @@
+Four Ruby/C sample headers, sources and binaries build with an initially absent output directory.

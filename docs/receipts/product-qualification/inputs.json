@@ -7,7 +7,7 @@
     },
     {
       "path": "Makefile",
-      "sha256": "72aa900c281295473d9cb2585f8f91fe72ea35696b2c129c0dc6d1ea497e71cf"
+      "sha256": "666f6458b37a6cfbe4cd07324d3f805d0257e725f1e1bde20b65ea11b4f81dd0"
     },
     {
       "path": "scripts/audit/product_qualification.py",
@@ -174,8 +174,16 @@
       "sha256": "cb302b017d78f0bbac199fd4677231b9e0acae6378f9ff44bde40772d0ffceef"
     },
     {
+      "path": "spec/integration/sample_generation.sh",
+      "sha256": "7d45bf6213d00d30e27c34681bff486a7121db9217833a669371d42bf0aec5d3"
+    },
+    {
       "path": "spec/product_configuration_spec.cr",
       "sha256": "b86de2466e6cc5cede0f99f962e2ae6f7154b8204d540fecd300106071f0ddf5"
+    },
+    {
+      "path": "src/lrama.cr",
+      "sha256": "d3cc5cbe7b358f19e8ee641571a2e66cbe3f29d296fbbc654c059c71cf882282"
     },
     {
       "path": "src/lrama/bitmap.cr",
@@ -188,6 +196,10 @@
     {
       "path": "src/lrama/command.cr",
       "sha256": "27571b2f9a39622c546d0d3cbb53c68fb633cf885281fe4a7c533979fc4b1c37"
+    },
+    {
+      "path": "src/lrama/counterexamples.cr",
+      "sha256": "088d332be375c018b89a77d64ae973047f93a40ceb5069787010d60d84182e11"
     },
     {
       "path": "src/lrama/counterexamples/derivation.cr",
@@ -214,10 +226,6 @@
       "sha256": "36939e23a7a17d205b9ea1f9be299266d76217c5032a1a17365e1e129633f3d4"
     },
     {
-      "path": "src/lrama/counterexamples.cr",
-      "sha256": "088d332be375c018b89a77d64ae973047f93a40ceb5069787010d60d84182e11"
-    },
-    {
       "path": "src/lrama/crg/ast.cr",
       "sha256": "a42c94811c09baf0987c7695933ed8f3ee54fa9338f31b7fbc3b11791daca4b7"
     },
@@ -238,16 +246,16 @@
       "sha256": "92fed36cb5404cbfa79165d5aaacd56387bd2c028db56f2d4121e874a9499884"
     },
     {
+      "path": "src/lrama/diagram.cr",
+      "sha256": "3ce7a8174c0a5bd0940855e66098095dfb9a678758427c3a9bd7b96476f33740"
+    },
+    {
       "path": "src/lrama/diagram/projection.cr",
       "sha256": "b9e6b346a6678d7cf171901addcacd77d4024d6c1d1db91c8b982273bfba62cc"
     },
     {
       "path": "src/lrama/diagram/railroad.cr",
       "sha256": "fe4db3e5734a937926fb2f6e4df065370f1f157b92e797d3c7654d7ed1936d57"
-    },
-    {
-      "path": "src/lrama/diagram.cr",
-      "sha256": "3ce7a8174c0a5bd0940855e66098095dfb9a678758427c3a9bd7b96476f33740"
     },
     {
       "path": "src/lrama/digraph.cr",
@@ -262,12 +270,20 @@
       "sha256": "c3daad3fd40fc54a4b4143f6f32e6341925f5ecb37f29aff0d8b8296c8df53cc"
     },
     {
+      "path": "src/lrama/grammar.cr",
+      "sha256": "2bdd2bbc28b19dfaab5685b29a3ede330f586e0fc8f70efeb93f9b43e4fdc812"
+    },
+    {
       "path": "src/lrama/grammar/auxiliary.cr",
       "sha256": "244d3127312d568de003c9aaffbe87bd12fc7e9beb41736289718232d4330378"
     },
     {
       "path": "src/lrama/grammar/binding.cr",
       "sha256": "d2094574da703ffae10d677740db9b3bb40369faed45e9e3a442216e64c4d77d"
+    },
+    {
+      "path": "src/lrama/grammar/code.cr",
+      "sha256": "650a8cac25bb7a5bce04b1ec3cd030b72eb3ae58ab405c5fa544ca9701d0919b"
     },
     {
       "path": "src/lrama/grammar/code/destructor_code.cr",
@@ -290,10 +306,6 @@
       "sha256": "f72b94249ac1d27938681d9ff12ffb77a0de6100e26146a57d53807e095f88cb"
     },
     {
-      "path": "src/lrama/grammar/code.cr",
-      "sha256": "650a8cac25bb7a5bce04b1ec3cd030b72eb3ae58ab405c5fa544ca9701d0919b"
-    },
-    {
       "path": "src/lrama/grammar/counter.cr",
       "sha256": "30e3dfaacad89272cf72a4654791584b19aa1ef5ab1e04d825fb503b79710522"
     },
@@ -310,28 +322,32 @@
       "sha256": "41fd18908b244b9a086a766362106c5cea08ab4539c62969a280a7d6f094be7d"
     },
     {
-      "path": "src/lrama/grammar/inline/resolver.cr",
-      "sha256": "2c0abfaf28b747ac8086aa31b55add8b69f3559e1e032a66200e3fc486b91046"
-    },
-    {
       "path": "src/lrama/grammar/inline.cr",
       "sha256": "4818ebb4a096fa80b90c20eff1e0e24ae609aa35567a60ab869ef1cd08b110c8"
+    },
+    {
+      "path": "src/lrama/grammar/inline/resolver.cr",
+      "sha256": "2c0abfaf28b747ac8086aa31b55add8b69f3559e1e032a66200e3fc486b91046"
     },
     {
       "path": "src/lrama/grammar/native_action.cr",
       "sha256": "899d5e171bb800d51387f1b969a916b02218fc745ce28bc06af91cd2fc8103b2"
     },
     {
-      "path": "src/lrama/grammar/node/declarations.cr",
-      "sha256": "06a45a84b3bd71e88cf48be56be36bc404467ed999a3af63e2978f8448c50a8b"
-    },
-    {
       "path": "src/lrama/grammar/node.cr",
       "sha256": "1a9e43b02047ab7855def0030df9773065e44e1a15e336bc0325d048fa60986c"
     },
     {
+      "path": "src/lrama/grammar/node/declarations.cr",
+      "sha256": "06a45a84b3bd71e88cf48be56be36bc404467ed999a3af63e2978f8448c50a8b"
+    },
+    {
       "path": "src/lrama/grammar/on_error_reduce.cr",
       "sha256": "0c91715b8c3e95dc1d8a9d15110bdaa8d74a71cd98363eeda5dd5652fdc3bc53"
+    },
+    {
+      "path": "src/lrama/grammar/parameterized.cr",
+      "sha256": "7600a989ef0a72cc8d7e2447b2dd521d4fc1c1e1de931b57f008b964a2496000"
     },
     {
       "path": "src/lrama/grammar/parameterized/resolver.cr",
@@ -344,10 +360,6 @@
     {
       "path": "src/lrama/grammar/parameterized/rule.cr",
       "sha256": "9f0e8ab189cd2a6e14798c311e25bf2a78ff6e6107dde2f0b28acad4f45bcb13"
-    },
-    {
-      "path": "src/lrama/grammar/parameterized.cr",
-      "sha256": "7600a989ef0a72cc8d7e2447b2dd521d4fc1c1e1de931b57f008b964a2496000"
     },
     {
       "path": "src/lrama/grammar/precedence.cr",
@@ -378,12 +390,12 @@
       "sha256": "3be2e7c1dbc5bf013c4d131c3840db4ee339ab07a8bef8447d3c9254d1ef468f"
     },
     {
-      "path": "src/lrama/grammar/symbols/resolver.cr",
-      "sha256": "8134bed6206ff9cf3889f5dde9a528ac741ca048314ba74018924af02f2a47aa"
-    },
-    {
       "path": "src/lrama/grammar/symbols.cr",
       "sha256": "56081408b31bb2927059f613b1628bb9b191d55b9becac80ad1a915e181e7d93"
+    },
+    {
+      "path": "src/lrama/grammar/symbols/resolver.cr",
+      "sha256": "8134bed6206ff9cf3889f5dde9a528ac741ca048314ba74018924af02f2a47aa"
     },
     {
       "path": "src/lrama/grammar/type.cr",
@@ -394,12 +406,12 @@
       "sha256": "25e5fe579848df87a44458fb222c9385cfc97c6ffd504fe85506e7a5b3083ebc"
     },
     {
-      "path": "src/lrama/grammar.cr",
-      "sha256": "2bdd2bbc28b19dfaab5685b29a3ede330f586e0fc8f70efeb93f9b43e4fdc812"
-    },
-    {
       "path": "src/lrama/grammar_parser.cr",
       "sha256": "61937af7669e46139ae636c17a2208c23e9b128b267fd40f886663bef4c00f9f"
+    },
+    {
+      "path": "src/lrama/lexer.cr",
+      "sha256": "9689e9b325675a70584e3e0247b1120d13d2e9dc695ef409cae7d725699cacd7"
     },
     {
       "path": "src/lrama/lexer/grammar_file.cr",
@@ -408,6 +420,10 @@
     {
       "path": "src/lrama/lexer/location.cr",
       "sha256": "c800e60877634b0c290e9fa52e3cc6b87a3d410a0f9461bc361e8c88ed4c92e8"
+    },
+    {
+      "path": "src/lrama/lexer/token.cr",
+      "sha256": "64cae8752c829eb1d9b18270b722ac97d6126e3d3d8fac459eb6fb126833d3dd"
     },
     {
       "path": "src/lrama/lexer/token/base.cr",
@@ -444,14 +460,6 @@
     {
       "path": "src/lrama/lexer/token/user_code.cr",
       "sha256": "d7c909165ee0da148ebc143dfee0b386daef9effe45942c2f023b2ee47972843"
-    },
-    {
-      "path": "src/lrama/lexer/token.cr",
-      "sha256": "64cae8752c829eb1d9b18270b722ac97d6126e3d3d8fac459eb6fb126833d3dd"
-    },
-    {
-      "path": "src/lrama/lexer.cr",
-      "sha256": "9689e9b325675a70584e3e0247b1120d13d2e9dc695ef409cae7d725699cacd7"
     },
     {
       "path": "src/lrama/lexer_builder.cr",
@@ -514,16 +522,20 @@
       "sha256": "34e8b200f189648084b96341fd6f26ee048eb35d8731742f2282e2122437f67e"
     },
     {
+      "path": "src/lrama/reporter.cr",
+      "sha256": "e89ebc0a6bdd8409fa90d78238024d03232655c12e91172255b906ef51426383"
+    },
+    {
       "path": "src/lrama/reporter/conflicts.cr",
       "sha256": "800344a4b38bfe25bafd0fce1b59176f1f23f14bc7c604ac9178579cb2833c63"
     },
     {
-      "path": "src/lrama/reporter/errors/probe.cr",
-      "sha256": "7f0c8f003e8d700b70d8683622880283fdc20e837573bdee2772a6125f463a5a"
-    },
-    {
       "path": "src/lrama/reporter/errors.cr",
       "sha256": "2c3b4e7203152270f5e05ee6491b0c275c94189ae08c633f78c174d8652d05bd"
+    },
+    {
+      "path": "src/lrama/reporter/errors/probe.cr",
+      "sha256": "7f0c8f003e8d700b70d8683622880283fdc20e837573bdee2772a6125f463a5a"
     },
     {
       "path": "src/lrama/reporter/grammar.cr",
@@ -554,8 +566,8 @@
       "sha256": "263561929d4424d174e6191aba6ad5b9a18dc014ab83777c7d914a9d3e5acab5"
     },
     {
-      "path": "src/lrama/reporter.cr",
-      "sha256": "e89ebc0a6bdd8409fa90d78238024d03232655c12e91172255b906ef51426383"
+      "path": "src/lrama/runtime.cr",
+      "sha256": "30a8a8a119780098928a4e9a29b9ba29563d3bb4c21357e382e39c9fa2c755c8"
     },
     {
       "path": "src/lrama/runtime/cst.cr",
@@ -586,12 +598,16 @@
       "sha256": "5f641038efad5ec4c5f3aafa71fbc9b6d0fb8f4be853a756e2f66a375144e844"
     },
     {
-      "path": "src/lrama/runtime.cr",
-      "sha256": "30a8a8a119780098928a4e9a29b9ba29563d3bb4c21357e382e39c9fa2c755c8"
-    },
-    {
       "path": "src/lrama/scanner_accepts.cr",
       "sha256": "90e1857ecc48828273d39b8bbd11235a59d0db55e2a329325d6dd17781b36e84"
+    },
+    {
+      "path": "src/lrama/state.cr",
+      "sha256": "ff0b86c9fb66d052d0575d81d490fd23326c4bff0431ae0d4688f01cb325b5d2"
+    },
+    {
+      "path": "src/lrama/state/action.cr",
+      "sha256": "a88d86c025a554f349710b683ba091316609fcff31c0414369e5de054a6e51a5"
     },
     {
       "path": "src/lrama/state/action/goto.cr",
@@ -604,10 +620,6 @@
     {
       "path": "src/lrama/state/action/shift.cr",
       "sha256": "173e09fc1be02fbc5d48618d6083f1ccf6ef2c25370cc99451fdb1f7ff62e98d"
-    },
-    {
-      "path": "src/lrama/state/action.cr",
-      "sha256": "a88d86c025a554f349710b683ba091316609fcff31c0414369e5de054a6e51a5"
     },
     {
       "path": "src/lrama/state/inadequacy_annotation.cr",
@@ -630,16 +642,12 @@
       "sha256": "83656870e1974fad6c7ccfec40eff3d4f682dae5798ea336a6751222f007203c"
     },
     {
-      "path": "src/lrama/state.cr",
-      "sha256": "ff0b86c9fb66d052d0575d81d490fd23326c4bff0431ae0d4688f01cb325b5d2"
+      "path": "src/lrama/states.cr",
+      "sha256": "5a245f6c0b185a6d8a8fce30287211c7e8a2396f2b1ef761b67114ba224edb50"
     },
     {
       "path": "src/lrama/states/canonical.cr",
       "sha256": "b83eb5a37eb47f84a49f8cec09c4978caa7a638b35f87b09c1718985f329d05e"
-    },
-    {
-      "path": "src/lrama/states.cr",
-      "sha256": "5a245f6c0b185a6d8a8fce30287211c7e8a2396f2b1ef761b67114ba224edb50"
     },
     {
       "path": "src/lrama/stdlib.cr",
@@ -648,6 +656,10 @@
     {
       "path": "src/lrama/table_builder.cr",
       "sha256": "877441be6dda119ad9ceffe68378ec2bd784e8e81d43cd27c4b558b5a0f04bdd"
+    },
+    {
+      "path": "src/lrama/tracer.cr",
+      "sha256": "cf42a038cabc61e6fd8d63ae661424addc23e2844a30a8616899157f69c21da5"
     },
     {
       "path": "src/lrama/tracer/actions.cr",
@@ -674,12 +686,12 @@
       "sha256": "efd5ebd41e543bf1ffa370c101bbac38d169d9ba4c21cab2e32251a469001a41"
     },
     {
-      "path": "src/lrama/tracer.cr",
-      "sha256": "cf42a038cabc61e6fd8d63ae661424addc23e2844a30a8616899157f69c21da5"
-    },
-    {
       "path": "src/lrama/version.cr",
       "sha256": "97035cb2c509f8503ccf2fbe2d3b372e4bee91008e5a861c4cadb808cc1495b1"
+    },
+    {
+      "path": "src/lrama/warnings.cr",
+      "sha256": "251054e1f7804531b79cd853c29282c162b2d36c743a5012676d33446cc5f8da"
     },
     {
       "path": "src/lrama/warnings/conflicts.cr",
@@ -716,14 +728,6 @@
     {
       "path": "src/lrama/warnings/useless_precedence.cr",
       "sha256": "03146831a36dacbf3a12bc170d576c4bd0a0d4c971e8246dc5a79be5b7257bfe"
-    },
-    {
-      "path": "src/lrama/warnings.cr",
-      "sha256": "251054e1f7804531b79cd853c29282c162b2d36c743a5012676d33446cc5f8da"
-    },
-    {
-      "path": "src/lrama.cr",
-      "sha256": "d3cc5cbe7b358f19e8ee641571a2e66cbe3f29d296fbbc654c059c71cf882282"
     }
   ]
 }

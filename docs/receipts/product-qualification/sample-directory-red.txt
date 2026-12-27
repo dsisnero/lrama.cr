@@ -1,0 +1,14 @@
+ruby lrama/exe/lrama -d lrama/sample/calc.y -o <ROOT>/temp/sample-generation.xlJyCv/ruby/calc.c
+<ROOT>/lrama/lib/lrama/output.rb:59:in 'IO.write': No such file or directory @ rb_sysopen - <ROOT>/temp/sample-generation.xlJyCv/ruby/calc.h (Errno::ENOENT)
+	from <ROOT>/lrama/lib/lrama/output.rb:59:in 'block in Lrama::Output#render'
+	from <ROOT>/lrama/lib/lrama/tracer/duration.rb:27:in 'Lrama::Tracer::Duration#report_duration'
+	from <ROOT>/lrama/lib/lrama/output.rb:49:in 'Lrama::Output#render'
+	from <ROOT>/lrama/lib/lrama/command.rb:118:in 'Lrama::Command#render_output'
+	from <ROOT>/lrama/lib/lrama/command.rb:39:in 'Lrama::Command#execute_command_workflow'
+	from <ROOT>/lrama/lib/lrama/command.rb:23:in 'block (2 levels) in Lrama::Command#run'
+	from <ROOT>/lrama/lib/lrama/reporter/profile/memory.rb:29:in 'Lrama::Reporter::Profile::Memory.report'
+	from <ROOT>/lrama/lib/lrama/command.rb:22:in 'block in Lrama::Command#run'
+	from <ROOT>/lrama/lib/lrama/reporter/profile/call_stack.rb:30:in 'Lrama::Reporter::Profile::CallStack.report'
+	from <ROOT>/lrama/lib/lrama/command.rb:21:in 'Lrama::Command#run'
+	from lrama/exe/lrama:7:in '<main>'
+make: *** [<ROOT>/temp/sample-generation.xlJyCv/ruby/calc.c] Error 1

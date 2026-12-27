@@ -72,6 +72,7 @@ spec-crg: spec-token-profile-correctness spec-error-reduction spec-error-witness
 .PHONY: spec-product-smoke spec-product-matrix
 spec-product-smoke:
 	PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit/product_qualification.py smoke
+	bash spec/integration/sample_generation.sh
 
 spec-product-matrix:
 	PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit/product_qualification.py interactions
@@ -367,7 +368,7 @@ samples-ruby-run: samples-ruby-build
 
 samples-ruby: samples-ruby-gen samples-ruby-build samples-ruby-run
 
-$(TMP_DIR)/%.c: $(RUBY_SAMPLE_DIR)/%.y
+$(TMP_DIR)/%.c: $(RUBY_SAMPLE_DIR)/%.y | $(TMP_DIR)
 	ruby lrama/exe/lrama -d $< -o $@
 
 $(TMP_DIR)/%_c: $(TMP_DIR)/%.c

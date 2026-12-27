@@ -14,8 +14,8 @@
   Fresh install/build/isolated inventory acceptance remains before C6 closure.
   [C6 receipts](../docs/receipts/product-qualification/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
 - **Next up — ordered correctness phases:**
-  1. **C6 active:** finish fresh-checkout install/build, samples and isolated
-     inventory; then close evidence, commit and synchronize. Unsupported cells
+  1. **C6 active:** verify fresh samples with the directory fix, isolated inventory
+     and the final aggregate; then close evidence, commit and sync. Unsupported cells
      reject explicitly. [Matrix, source controls and exit checks](../docs/handoff/generator/C6.md).
   Convenience additions remain deferred until C6 acceptance, commit and synchronization.
 - **Main-branch port queue — paused here:** Command failure/input ownership review,
