@@ -3,7 +3,7 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1-C6 are complete; the main ownership review handoff is published.
+  convenience work. C1-C6 are complete; the main class-name review handoff is published.
   [Completed area and packets](parity/generator-correctness.md); pins/counts unchanged.
 - **Latest gates — C6 complete:** lint 280 files; default/Logos
   1,895 specs each; all 61 native core requirements pass on actual default/Logos
@@ -14,13 +14,14 @@
   Fresh install/build/samples/examples and isolated inventory pass (1,982 rows; 17 warnings).
   [C6 receipts](../docs/receipts/product-qualification/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
 - **Next up — reviewable main handoff:**
-  1. Review `fix/command-io-ownership` at `1458351`, based on main `c4155c4`;
-     pushed and synchronized, not merged. IO contracts agree; digit-leading output
-     class names are repaired. [Scope, acceptance and queued next probe](https://github.com/dsisnero/lrama.cr/blob/14583517360d5740273bc8c1d8d7c425ff93d95e/plans/parity/command-io-contracts.md).
-  2. Only after that handoff: probe `int32.cr` against source `int32.c`, then compile
-     both for a possible core-constant collision; add Red only if observed.
-  Review gates: lint 223; default/Logos 1,626 each; 33 Porting observations; IO/lifecycle/report,
-  source Command specs and isolated inventory pass (17 warnings).
+  1. Review `fix/command-class-names` at `ad5e9cb`, stacked on Command IO `1458351`;
+     both are pushed/synchronized, not merged. The 126 runtime/lexer names now use
+     stable prefixes. [Scope, acceptance and next probe](https://github.com/dsisnero/lrama.cr/blob/ad5e9cb785e570b467a5e2d95cfd2524b765609e/plans/parity/command-class-names.md).
+  2. Only after that handoff: generate `ast_node.cr` with the maintained AST fixture's
+     prologue-defined AstNode, adjust its consumer reference and compile before choosing
+     a contract. Consumer-prologue-only names remain an explicit boundary.
+  Review gates: lint 223; default/Logos 1,633 each; 528 typed parses; 396 verified
+  observations; IO/lifecycle/report, 17 source specs and isolated inventory pass (17 warnings).
   Generator queue is closed. Stop here; convenience/residual/resolver work stays deferred; store/stash untouched.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
@@ -90,7 +91,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [C6 supported product](../docs/receipts/product-qualification/README.md), complete.
-- **Next phase:** published main Command IO review handoff; core-constant probe queued, convenience/resolver work deferred.
+- **Next phase:** published main class-name review; consumer-prologue probe queued, convenience/resolver work deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

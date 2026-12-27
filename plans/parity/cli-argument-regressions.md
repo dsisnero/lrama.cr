@@ -73,6 +73,11 @@ Lint 223 files, default/Logos 1,626 specs each, 33 verified Porting observations
 IO/lifecycle/report/generated consumers, 17 upstream Command specs and isolated
 inventory pass; three reviewed rows remain partial. C1-C6 remain complete here.
 
+The subsequent runtime-name collision phase is published as stacked
+`fix/command-class-names` at `ad5e9cb`, with 126 reserved names, 528 typed generated
+parses and 396 verified filename observations. [Current review and next probe](https://github.com/dsisnero/lrama.cr/blob/ad5e9cb785e570b467a5e2d95cfd2524b765609e/plans/parity/command-class-names.md).
+Neither branch is merged; the next consumer-prologue collision probe remains queued.
+
 Original review scope: Command failure/input ownership and output preservation.
 
 1. Inspect `lrama/lib/lrama/command.rb` (`read_input`, `build_grammar`,
