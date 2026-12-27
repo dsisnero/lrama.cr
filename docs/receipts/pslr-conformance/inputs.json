@@ -1,5 +1,5 @@
 {
-  "scope": "C5 corrected all-path/canonical implementation; full acceptance pending",
+  "scope": "C5 core qualification complete; native-only boundaries retained",
   "files": [
     {
       "path": "Makefile",
@@ -27,7 +27,7 @@
     },
     {
       "path": "scripts/audit/pslr_conformance/run.py",
-      "sha256": "5cbfd67e265a7096e4fbc9c61006eac2e5981e768a3adde7826321bb34b96ad6"
+      "sha256": "5990ddeb987a5c0a9e3f3900cf7e896307566568678e7afc78338c1fb1c07cc6"
     },
     {
       "path": "spec/deferred/generator_correctness/c5_byte_regex.cr",
@@ -44,6 +44,10 @@
     {
       "path": "spec/deferred/generator_correctness/support.cr",
       "sha256": "cf22b681a15dbf29f2d9dfbb0c2a8e69ea9beb322ea17057934cfb845c37dfe0"
+    },
+    {
+      "path": "spec/fixtures/error_witnesses/grammar.y",
+      "sha256": "120186a6814b69cab209305f4d9070b9785ee3808634f901578b893f350429ec"
     },
     {
       "path": "spec/fixtures/pslr_conformance/byte-domain.y",

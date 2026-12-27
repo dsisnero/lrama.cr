@@ -1,0 +1,5 @@
+ruby scripts/porting.rb preflight
+/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/scripts/porting_workflow.rb:14:in 'PortingWorkflow.executable': Executable unavailable: porting (RuntimeError)
+	from /Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/scripts/porting_workflow.rb:19:in 'PortingWorkflow.binary'
+	from scripts/porting.rb:5:in '<main>'
+make: *** [inventory-preflight] Error 1

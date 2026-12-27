@@ -1,0 +1,1 @@
+Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, layout-text accumulation, codespan diagnostic spans, action diagnostics, on-error reductions, safe repair flags).

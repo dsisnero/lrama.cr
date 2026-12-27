@@ -1,4 +1,40 @@
-# C5 native PSLR qualification — active, incomplete
+# C5 native PSLR qualification — complete
+
+Current result: **all 61 native core requirements pass with LAC**, with no
+failures, unknowns or exclusions. Default qualification executes 68 fixed + 200
+random + 50 random-pattern grammars (seed 0); Logos executes 68 fixed + 20 random
++ 10 random-pattern grammars (seed 1000). Both also pass 13 maintained additional
+grammars. [Default report](default.md), [Logos report](logos.md),
+[61-row checklist](../../handoff/generator/C5-requirements.csv).
+
+Maintained gates pass: lint 277 files; default/Logos 1,861 specs each; 52 focused
+C5 contracts; C1 controls, C2's 100 configurations, C3's 40 configurations /
+1,060 real parser witness replays / 80 acceptance controls, C4's eight
+configurations / 37 checks each, and C5's 48 generated configurations / 100 full
+event traces. CRG/PSLR fixtures, native user types, parameterized contracts,
+CLI lifecycle and 15 focused LAC/iCalendar specs pass.
+[Gate records](gates.json), [input hashes](inputs.json).
+
+The isolated real SQLite store [passes all 1,982 rows](inventory.txt), with the
+same 17 provider warnings. Root inventory retains exactly the nine known missing
+Command-IO references from the preserved shared store; it is not reported as a
+passing root audit. The root store/stash, vendor pins, export and ordinary parity
+counts remain unchanged. No new Ruby ported claims are made.
+
+The C3 `.y` replay fixture now declares the same explicit token patterns
+as its `.crg` counterpart, satisfying PSLR's missing-pattern contract while
+retaining every witness assertion. Its initial [validation failure](c3-fixture-validation.txt)
+is resolved by all 40 generated replays. The final aggregate `make -j1 spec-crg`
+passes. The AppleDouble fixture-glob and missing Porting-environment failures
+are setup failures, resolved by recorded reruns; neither is behavioral Red.
+
+The [native model](../../pslr-conformance.md) defines the LR(1) path/scanner-prefix
+products, parser/LAC timing, precedence/tie semantics, syntax mapping and explicit
+proof boundaries. These results qualify the core catalog and executed seeds,
+not every grammar, source C interface or dissertation extension. C6 compatibility
+and performance qualification is next; convenience work remains deferred.
+
+## Red/Green history
 
 The comparator is ydah/lrama `5155ce7aecf3b7e16d91e79e7e4f81cb8382439c`.
 The ordinary reference submodule and ledger counts are unchanged.
@@ -17,7 +53,8 @@ source was changed.
 The external adapter in `scripts/audit/pslr_conformance/` maps test syntax to
 native declarations, projects real native tables/scanner rows, and compiles and
 executes native generated parsers. It does not implement a reference scanner or
-parser. Missing canonical support currently exits 3; it must not become a pass.
+parser. At the first Red checkpoint, unsupported canonical generation exited 3
+and was correctly recorded as unknown.
 
 First reduced counterexamples, recorded before their repair:
 
@@ -26,7 +63,7 @@ First reduced counterexamples, recorded before their repair:
   high-byte ranges are included as explicit byte-domain controls.
 - `lex-no-pattern` reduces to `%token A` / `s: A` without a scanner declaration.
 
-Run these opt-in regressions directly with:
+The initially opt-in regression path now forwards to normal specs:
 
 ```
 crystal spec spec/deferred/generator_correctness/c5_byte_regex.cr
@@ -95,3 +132,11 @@ Reds turn Green; 52 focused contracts, 1,861 default specs and lint 277 pass.
 The reduced grammar is also in the independent frozen generated-runtime corpus.
 The complete external/default, Logos and shared integration qualification is
 restarted; C5 is still active until those checks and synchronization finish.
+
+The corrected implementation now passes all 61 requirements with no unknowns or
+exclusions on 68 fixed + 200 random + 50 random-pattern grammars, seed 0.
+[Full default report](default.md), [checker result](default.txt). The wrapper's
+subsequent extra-fixture glob initially included macOS AppleDouble `._*.y` files;
+that is a harness/setup error, not behavioral Red. Excluding metadata resumes
+only the real additional fixtures; the completed 318-grammar core run is retained.
+The separate Logos seed and shared integration gates are still pending.

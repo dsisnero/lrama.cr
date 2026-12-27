@@ -1,0 +1,5 @@
+/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/error-witnesses/default-y-pslr-full-plain/grammar.y:1:0: PSLR token X has no scanner pattern
+   1 | %{
+require "../../../src/lrama/runtime"
+%}
+     | ^~

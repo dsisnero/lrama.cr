@@ -1,0 +1,219 @@
+[
+  {
+    "name": "lint-close",
+    "command": [
+      "make",
+      "lint"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 20.75,
+    "log": "temp/c5-logs/final-lint-close.log",
+    "sha256": "5e8829538878b530d139f5a86a124a6ade78d9160cbe6762a03a5d2f0e96c95f",
+    "receipt": "docs/receipts/pslr-conformance/lint-close.txt",
+    "receipt_sha256": "5e8829538878b530d139f5a86a124a6ade78d9160cbe6762a03a5d2f0e96c95f"
+  },
+  {
+    "name": "test-close",
+    "command": [
+      "make",
+      "test"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 12.33,
+    "log": "temp/c5-logs/final-test-close.log",
+    "sha256": "7ac7819461a88ef7cfc56093f1c4a945f2afff988698284b55b5009a0d50941d",
+    "receipt": "docs/receipts/pslr-conformance/test-close.txt",
+    "receipt_sha256": "7ac7819461a88ef7cfc56093f1c4a945f2afff988698284b55b5009a0d50941d"
+  },
+  {
+    "name": "crg-aggregate",
+    "command": [
+      "make",
+      "-j1",
+      "spec-crg"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 1006.75,
+    "log": "temp/c5-logs/final-crg-aggregate.log",
+    "sha256": "810cd3f191ea4f59425035cd50d5c8b576395654f653aee1cb430bc80eef058a",
+    "receipt": "docs/receipts/pslr-conformance/crg-aggregate.txt",
+    "receipt_sha256": "810cd3f191ea4f59425035cd50d5c8b576395654f653aee1cb430bc80eef058a"
+  },
+  {
+    "name": "preflight-close",
+    "command": [
+      "make",
+      "inventory-preflight"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 0.22,
+    "log": "temp/c5-logs/final-preflight-close.log",
+    "sha256": "0c962bf5de2b2b5a9115e838d9eb515015c0991a3bed533bf1dff9e404437a09",
+    "receipt": "docs/receipts/pslr-conformance/preflight-close.txt",
+    "receipt_sha256": "0c962bf5de2b2b5a9115e838d9eb515015c0991a3bed533bf1dff9e404437a09"
+  },
+  {
+    "name": "inventory-root",
+    "command": [
+      "make",
+      "inventory"
+    ],
+    "exit": 2,
+    "known_shared_store_limitation": true,
+    "seconds": 2.94,
+    "log": "temp/c5-logs/final-inventory-root.log",
+    "sha256": "910d78abccc4ff06fca87dc7a62ecbd788dcd1dec1700fffb59950adae71c44a",
+    "receipt": "docs/receipts/pslr-conformance/inventory-root.txt",
+    "receipt_sha256": "910d78abccc4ff06fca87dc7a62ecbd788dcd1dec1700fffb59950adae71c44a"
+  },
+  {
+    "name": "c3-runtime",
+    "command": [
+      "make",
+      "spec-error-witnesses-runtime"
+    ],
+    "exit": 0,
+    "seconds": 102.64,
+    "log": "temp/c5-logs/final-c3-runtime.log",
+    "sha256": "a645f43d1ab806349c91cfe9c39bc404ef40c58ed059602d4bae7ae1cab1506b",
+    "receipt": "docs/receipts/pslr-conformance/c3-runtime.txt",
+    "receipt_sha256": "a645f43d1ab806349c91cfe9c39bc404ef40c58ed059602d4bae7ae1cab1506b"
+  },
+  {
+    "name": "c4-runtime",
+    "command": [
+      "make",
+      "spec-native-code-literals-runtime"
+    ],
+    "exit": 0,
+    "seconds": 53.0,
+    "log": "temp/c5-logs/final-c4-runtime.log",
+    "sha256": "c8704040e19b97bb4121559d4c756018084ccefaaa1ee8a0faeca4fe533396e7",
+    "receipt": "docs/receipts/pslr-conformance/c4-runtime.txt",
+    "receipt_sha256": "c8704040e19b97bb4121559d4c756018084ccefaaa1ee8a0faeca4fe533396e7"
+  },
+  {
+    "name": "c5-runtime",
+    "command": [
+      "make",
+      "spec-pslr-runtime"
+    ],
+    "exit": 0,
+    "seconds": 99.61,
+    "log": "temp/c5-logs/final-c5-runtime.log",
+    "sha256": "8e70ac25b3a6f429f8b700b3ec26675e6e22011a1fb57d45ef4b78b8b92dd723",
+    "receipt": "docs/receipts/pslr-conformance/c5-runtime.txt",
+    "receipt_sha256": "8e70ac25b3a6f429f8b700b3ec26675e6e22011a1fb57d45ef4b78b8b92dd723"
+  },
+  {
+    "name": "crg-frontend",
+    "command": [
+      "bash",
+      "spec/integration/crg_frontend.sh"
+    ],
+    "exit": 0,
+    "seconds": 280.87,
+    "log": "temp/c5-logs/final-crg-frontend.log",
+    "sha256": "d8c55c565946f8811c8e3548b7b019c7da809c59edd09e906665db3c732ef832",
+    "receipt": "docs/receipts/pslr-conformance/crg-frontend.txt",
+    "receipt_sha256": "d8c55c565946f8811c8e3548b7b019c7da809c59edd09e906665db3c732ef832"
+  },
+  {
+    "name": "pslr-fixtures",
+    "command": [
+      "bash",
+      "spec/integration/pslr_fixtures.sh"
+    ],
+    "exit": 0,
+    "seconds": 48.5,
+    "log": "temp/c5-logs/final-pslr-fixtures.log",
+    "sha256": "26a6f6e254d049bf9bfc9918b6b042ad7b561b5bcab77548c445661f0b91975c",
+    "receipt": "docs/receipts/pslr-conformance/pslr-fixtures.txt",
+    "receipt_sha256": "26a6f6e254d049bf9bfc9918b6b042ad7b561b5bcab77548c445661f0b91975c"
+  },
+  {
+    "name": "logos",
+    "command": [
+      "make",
+      "spec-logos"
+    ],
+    "exit": 0,
+    "seconds": 46.54,
+    "log": "temp/c5-logs/final-logos.log",
+    "sha256": "964537af2188af9c2922e809abb12c4584bf1d253ca7e8bb882597c07a95416c",
+    "receipt": "docs/receipts/pslr-conformance/logos.txt",
+    "receipt_sha256": "964537af2188af9c2922e809abb12c4584bf1d253ca7e8bb882597c07a95416c"
+  },
+  {
+    "name": "features",
+    "command": [
+      "bash",
+      "spec/integration/crystal_generator_features.sh"
+    ],
+    "exit": 0,
+    "seconds": 26.13,
+    "log": "temp/c5-logs/final-features.log",
+    "sha256": "570f9b48eddbceafa400cb8781e0112bf41c88c07de693458d55b65c062ca717",
+    "receipt": "docs/receipts/pslr-conformance/features.txt",
+    "receipt_sha256": "570f9b48eddbceafa400cb8781e0112bf41c88c07de693458d55b65c062ca717"
+  },
+  {
+    "name": "parameters",
+    "command": [
+      "bash",
+      "spec/integration/parameterized_contracts.sh"
+    ],
+    "exit": 0,
+    "seconds": 43.47,
+    "log": "temp/c5-logs/final-parameters.log",
+    "sha256": "b6b588b0f78e9960ff2aa0f7c6d23018f06c0a4d1c5860d39c7dbb9918f6b69e",
+    "receipt": "docs/receipts/pslr-conformance/parameters.txt",
+    "receipt_sha256": "b6b588b0f78e9960ff2aa0f7c6d23018f06c0a4d1c5860d39c7dbb9918f6b69e"
+  },
+  {
+    "name": "cli-lifecycle",
+    "command": [
+      "make",
+      "spec-cli-lifecycle"
+    ],
+    "exit": 0,
+    "seconds": 112.6,
+    "log": "temp/c5-logs/final-cli-lifecycle.log",
+    "sha256": "aa888ea3ee2881246b06ed02845d4fd6bcd9996c5b369ad258070c22c3bdc597",
+    "receipt": "docs/receipts/pslr-conformance/cli-lifecycle.txt",
+    "receipt_sha256": "aa888ea3ee2881246b06ed02845d4fd6bcd9996c5b369ad258070c22c3bdc597"
+  },
+  {
+    "name": "lac-ical",
+    "command": [
+      "crystal",
+      "spec",
+      "spec/pslr_lac_spec.cr",
+      "spec/ical_example_spec.cr"
+    ],
+    "exit": 0,
+    "seconds": 10.85,
+    "log": "temp/c5-logs/final-lac-ical.log",
+    "sha256": "951feb95a58038e5f00633698fb40157f4e342e1c1fca52997e08ad3d57ab7e7",
+    "receipt": "docs/receipts/pslr-conformance/lac-ical.txt",
+    "receipt_sha256": "951feb95a58038e5f00633698fb40157f4e342e1c1fca52997e08ad3d57ab7e7"
+  },
+  {
+    "name": "preflight",
+    "command": [
+      "make",
+      "inventory-preflight"
+    ],
+    "exit": 2,
+    "seconds": 0.12,
+    "log": "temp/c5-logs/final-preflight.log",
+    "sha256": "ef4a451d279eaccb5974f34ffa61198aeffda10723a281b11143c8e19af4ca8e",
+    "setup_failure_resolved_by": "preflight-close with documented PORTING_BIN and PORTING_GRAMMAR_DIR",
+    "receipt": "docs/receipts/pslr-conformance/preflight.txt",
+    "receipt_sha256": "ef4a451d279eaccb5974f34ffa61198aeffda10723a281b11143c8e19af4ca8e"
+  }
+]

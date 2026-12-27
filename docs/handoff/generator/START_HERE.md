@@ -4,7 +4,7 @@ Start with [the canonical status and queue](../../../plans/parity.md#where-we-ar
 as required by `AGENTS.md` and `docs/resuming.md`. This packet supports that plan.
 
 **Goal:** finish correctness before Crystal convenience features. Work on
-`feat/crystal-idiomatic-generator`; C1-C4 are complete ([C4 receipts](../../receipts/native-code-literals/README.md)). C5 is next; C5/C6 remain open. Preserve the stash and vendor pins.
+`feat/crystal-idiomatic-generator`; C1-C5 are complete ([C5 receipts](../../receipts/pslr-conformance/README.md)). C6 is next. Preserve the stash and vendor pins.
 
 ## First five minutes
 
@@ -17,34 +17,32 @@ export CRYSTAL_CACHE_DIR="$PWD/.crystal-cache"
 make spec-correctness-c5
 ```
 
-After the baseline gates required by `AGENTS.md`, this target exposes the
-remaining C5 nullable-pattern contract. Read only [C5's packet](C5.md), its failing
-diff and the named source functions. Do not load all history, PDFs or every packet into a small context. The opt-in runner needs no
-old ignored `temp/` files or network access.
+After the baseline gates required by `AGENTS.md`, read only [C6's packet](C6.md)
+and establish its ordinary `.y` compatibility baseline against `main`. The target
+above is a maintained C5 control, not a C6 acceptance test. Do not preload all
+history, PDFs or every packet. Preserve the shared store and use the documented
+isolated inventory workflow.
 
-| Order | Work packet | First Red command | Meaning of a Green seed |
+| Order | Work packet | Maintained command / first action | Meaning of a Green seed |
 | --- | --- | --- | --- |
 | 1 | [C2 LAC/recovery](C2.md) | `make spec-correctness-c2` | Complete; promoted to normal `spec-crg` |
 | 2 | [C3 error witnesses](C3.md) | `make spec-correctness-c3` | Complete; 25 maintained specs and full generated replay in normal gates |
 | 3 | [C4 regex actions](C4.md) | `make spec-correctness-c4` | Complete; 49 maintained specs and compiled execution in normal gates |
-| 4 | [C5 core PSLR](C5.md) | `make spec-correctness-c5` | Nullable-pattern intake only; not 61-requirement conformance |
+| 4 | [C5 core PSLR](C5.md) | `make spec-correctness-c5` | Complete core qualification; 52 normal contracts and all 61 catalog rows |
 | 5 | [C6 qualification](C6.md) | Follow its matrix | Evidence for the stated supported domain, not all imaginable grammars |
 
 `make spec-correctness-open` runs C2-C5 sequentially and returns nonzero if any
-open phase fails. No `pending`, `skip`, xfail or allow-failure switch converts a
+maintained contract fails. No `pending`, `skip`, xfail or allow-failure switch converts a
 failure into a pass. Build/setup errors are not behavioral Red. Inspect the failure
 reason.
 
-## Why normal gates are still green
+## Maintained regression gates
 
-C2-C4 are maintained normal gates. The remaining C5 opt-in contracts are
-explicit `.cr` files under `spec/deferred/`;
-normal `crystal spec` discovers `*_spec.cr`. **Passing only the directory to
-`crystal spec` can discover zero tests. Use the exact Make targets.** The runner
-verifies minimum example counts for C3-C5. Normal-gate Green does not clear these
-acceptance blockers. After a phase is fixed, promote its contracts to the maintained
-default/integration suite before closing it. Keep the assertions; do not leave
-repaired tests opt-in.
+C2-C5 contracts are promoted into normal specs/integration targets. Historical
+`.cr` paths under `spec/deferred/` forward to maintained specs. A directory-only
+`crystal spec` invocation can discover zero tests; use the named Make targets.
+Seed controls do not replace the full external C5 requirement check or C6's
+supported-domain matrix. Preserve assertions and never convert failures to skips.
 
 ## Nonnegotiable workflow
 
@@ -70,9 +68,9 @@ shards or vendor submodules merely to resume. Use [gate/inventory instructions](
 - Paper definitions govern the semantic target; vendor and Bison implementations
   are pinned comparators. Current vendor passes 58 requirements and excludes
   ERR-05/06/07. Our core-paper target must not inherit those LAC exclusions.
-- All 61 native requirement results remain unverified in
-  [the C5 checklist](C5-requirements.csv). The nullable probe is a known failure;
-  a probe is not the complete external-oracle requirement check.
+- All 61 native requirements pass with LAC in [the C5 checklist](C5-requirements.csv),
+  linked to independent default/Logos reports and maintained runtime gates.
+  These results qualify the core catalog and recorded seeds, not every extension.
 - [Source/paper evidence](../../pslr-verification.md) records sections and pins.
   Local PDFs are under `docs/papers/`. A Bison PSLR fork/version is not pinned;
   do not claim it was tested or use an unspecified implementation as the oracle.

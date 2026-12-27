@@ -1,0 +1,28 @@
+{
+  "command": [
+    "ruby",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/c5-oracle/spec/pslr-conformance/bin/pslr-conformance",
+    "check",
+    "--command=ruby /Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/scripts/audit/pslr_conformance/adapter.rb",
+    "--random=0",
+    "--patterns=0",
+    "--keep=/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/pslr-conformance-default-0/regressions-real",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/byte-domain.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/canonical-empty-selection.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/canonical-mode.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/eof-layout.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/forbidden-transitive-tie.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/layout-before-fallback.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/nonconflicting-token-set.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/read-before-resolved-reduction.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/same-origin-paths.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/specific-no-tie.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/tied-lookahead-split.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/unreachable-scanner-conflict.y",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/spec/fixtures/pslr_conformance/unused-length-precedence.y"
+  ],
+  "exit": 0,
+  "seconds": 60.99,
+  "core_report_sha256": "8286efcc46ecbb8fa03fffdb6b9e2febbc3c6e0bf2d8287ca0c898827fe4d2be",
+  "scope": "Core 68+200+50 already passed; resume only 13 additional real fixtures after excluding AppleDouble metadata."
+}

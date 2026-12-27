@@ -50,7 +50,7 @@ def main():
     results = re.findall(r"^\| ([A-Z]+-\d+) \| (\w+) \|", text, re.M)
     assert len(results) == 61 and all(status == "pass" for _, status in results), results
     assert "## Differences" not in text, "Differences outside the requirement summary remain failures"
-    extras = sorted((ROOT / "spec/fixtures/pslr_conformance").glob("*.y"))
+    extras = sorted(path for path in (ROOT / "spec/fixtures/pslr_conformance").glob("*.y") if not path.name.startswith("._"))
     command = ["ruby", str(oracle_cli), "check", f"--command=ruby {HERE / 'adapter.rb'}",
                "--random=0", "--patterns=0", f"--keep={work / 'regressions'}", *map(str, extras)]
     execute(command, work / "regressions.log")

@@ -3,21 +3,21 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1-C4 are complete; C5 is active; C6 is queued.
+  convenience work. C1-C5 are complete; C6 is next.
   [Active area and packets](parity/generator-correctness.md); pins/counts unchanged.
-- **Latest gates — C4:** lint 265 files; default/Logos 1,809 specs each;
-  49 literal specs, eight generated literal configurations / 37 checks each;
-  C1 controls, C2's 100 configurations, C3's 40 / 1,060 witnesses, CRG/PSLR,
-  typed values, params/CLI lifecycle and 15 LAC/iCalendar checks pass.
-  Fresh-clone inventory passes 1,982 rows (17 known provider warnings); root
-  inventory still references absent preserved Command-IO work. Preserve store/stash.
-  [C4 receipts](../docs/receipts/native-code-literals/README.md) and [safe isolation](../docs/handoff/generator/GATES.md).
+- **Latest gates — C5:** lint 277 files; default/Logos 1,861 specs each;
+  all 61 native core requirements pass with LAC (68 fixed per frontend, plus
+  250 default / 30 Logos additional seeded grammars); 52 focused contracts.
+  C1 controls, C2's 100 configurations, C3's 40 / 1,060 witnesses, C4's eight,
+  C5's 48 / 100 traces, CRG/PSLR, typed values, params/CLI and 15 LAC/iCalendar checks pass.
+  Isolated inventory passes 1,982 rows (17 known warnings); preserve the shared
+  root store/stash and its nine absent Command-IO references.
+  [C5 receipts](../docs/receipts/pslr-conformance/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
 - **Next up — ordered correctness phases:**
-  1. **C5 active:** requalify the corrected all-path/canonical models on all
-     61 requirements/random seeds, then finish shared gates and commit/sync. [Scope](../docs/handoff/generator/C5.md), [progress](../docs/receipts/pslr-conformance/README.md).
-  2. **C6 queued:** qualify supported compatibility/performance only after C2-C5.
-     [Matrix and exit checks](../docs/handoff/generator/C6.md). Convenience work stays deferred.
-  Promote fixed seeds into normal gates; refresh this queue, commit and sync per phase.
+  1. **C6 next:** establish ordinary `.y` compatibility against `main`, then run
+     the supported interaction/performance matrix; unsupported combinations must
+     reject explicitly. [Matrix, source controls and exit checks](../docs/handoff/generator/C6.md).
+  Convenience additions remain deferred until C6 acceptance, commit and synchronization.
 - **Main-branch port queue — paused here:** Command failure/input ownership review,
   then residual API qualification. [Preserved scope](parity/cli-argument-regressions.md#next-review-phase).
   Resolver lookup/validation re-audit remains deferred at the user's request.
@@ -88,8 +88,8 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [C4 native lexical islands](../docs/receipts/native-code-literals/README.md), complete.
-- **Next phase:** C5 nullable-pattern rejection and pinned PSLR conformance; main-branch Command failure/input ownership review paused; resolver re-audit deferred.
+- **Latest phase:** [C5 native core PSLR](../docs/receipts/pslr-conformance/README.md), complete.
+- **Next phase:** C6 supported compatibility/performance qualification; main-branch Command failure/input ownership review paused; resolver re-audit deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

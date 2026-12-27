@@ -1,62 +1,62 @@
 requirement,vendor_5155ce7_result,native_result,native_evidence,owner
-LEX-01,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LEX-02,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LEX-03,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LEX-04,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LEX-05,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-01,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-02,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-03,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-04,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-05,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-06,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-07,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-08,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-09,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-10,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-11,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-12,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-PREC-13,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-RES-01,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-RES-02,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-RES-03,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-RES-04,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-RES-05,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-RES-06,pass,unknown,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-RES-07,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-SCAN-01,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-SCAN-02,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-SCAN-03,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-SCAN-04,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-SCAN-05,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ACC-01,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ACC-02,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ACC-03,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-TIE-01,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-TIE-02,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-TIE-03,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-TIE-04,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-TIE-05,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-TIE-06,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LR-01,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LR-02,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LR-03,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LR-04,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LR-05,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LR-06,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LR-07,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LR-08,pass,unknown,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ERR-01,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ERR-02,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ERR-03,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ERR-04,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ERR-05,excluded,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ERR-06,excluded,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ERR-07,excluded,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LAY-01,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LAY-02,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LAY-03,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LAY-04,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-LAY-05,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ACT-01,pass,fail,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
-ACT-02,pass,pass,docs/receipts/pslr-conformance/fixed-red.md (first 68 fixed grammars; C5 incomplete),C5
+LEX-01,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LEX-02,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LEX-03,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LEX-04,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LEX-05,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-01,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-02,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-03,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-04,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-05,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-06,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-07,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-08,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-09,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-10,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-11,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-12,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+PREC-13,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+RES-01,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+RES-02,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+RES-03,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+RES-04,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+RES-05,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+RES-06,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+RES-07,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+SCAN-01,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+SCAN-02,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+SCAN-03,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+SCAN-04,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+SCAN-05,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ACC-01,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ACC-02,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ACC-03,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+TIE-01,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+TIE-02,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+TIE-03,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+TIE-04,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+TIE-05,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+TIE-06,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LR-01,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LR-02,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LR-03,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LR-04,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LR-05,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LR-06,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LR-07,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LR-08,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ERR-01,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ERR-02,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ERR-03,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ERR-04,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ERR-05,excluded,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ERR-06,excluded,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ERR-07,excluded,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LAY-01,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LAY-02,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LAY-03,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LAY-04,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+LAY-05,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ACT-01,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5
+ACT-02,pass,pass,docs/receipts/pslr-conformance/default.md; docs/receipts/pslr-conformance/logos.md; docs/receipts/pslr-conformance/gates.json,C5

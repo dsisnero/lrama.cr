@@ -9,12 +9,12 @@ Do not alter the reference submodules or preserved stash during these repairs.
 ## Where we are and ordered next work
 
 For a smaller model/context, read [the executable handoff](handoff/generator/START_HERE.md)
-and only its active phase packet. Prepared opt-in Red contracts do not fix or close
-the remaining phases. Default gates intentionally do not execute those open seeds.
+and only its active phase packet. C1-C5 regressions are maintained normal gates;
+seed success alone does not close the queued C6 qualification phase.
 
 The existing 251-file lint gate and 1,731 specs pass at the review baseline.
-Additional probes reproduced four acceptance-blocking defects. C1-C4 are
-closed below; the C5 conformance gaps remain open. Implementation
+Additional probes reproduced acceptance-blocking defects. C1-C5 are
+closed at their recorded boundaries; C6 qualification remains next. Implementation
 history alone does not close a finding.
 
 1. **C1 — complete:** ordinary LALR/IELR tokenization is restored; Red/Green,
@@ -24,16 +24,15 @@ history alone does not close a finding.
    expanded interactions and iCalendar specs pass in normal gates.
 3. **C3 — complete:** replayed configuration search, explicit unknown limits, 25 maintained specs and 40 generated configurations pass.
 4. **C4 — complete:** shared native lexical protection, 49 maintained specs and eight generated configurations preserve literals and real references.
-5. **C5 — next:** finish the pinned upstream PSLR conformance matrix and record
-   intentional divergences. Full scanner-FSA compatibility remains unqualified.
+5. **C5 — complete:** all 61 native core requirements pass with LAC, with complete
+   LR(1) successor-path/scanner-prefix comparisons, maintained regressions and shared gates.
+   [Scope and receipts](receipts/pslr-conformance/README.md).
 6. **C6 — queued:** qualify compatibility and performance before considering
    additional APIs. Ease-of-use roadmap items remain deferred.
 
-The remaining opt-in contracts under `spec/deferred/generator_correctness/` are
-maintained, runnable seeds. C2 fixtures are promoted under
-`spec/fixtures/error_reduction_correctness/` and run through `make spec-crg`.
-Scratch probes are not needed to resume. Promote repaired seeds to the default
-suite/integration gates before closing their phase.
+Historical deferred paths forward to maintained normal specs. C2-C5 generated
+controls run through `make spec-crg`. The exact pinned external C5 adapter and
+its executed scope are documented in [native PSLR conformance](pslr-conformance.md).
 
 ## C1 — LALR/IELR token profiles (P1; complete)
 
@@ -227,18 +226,14 @@ semantics from the current vendor's intentionally no-LAC subset. Keep full LAC
 requirements for our paper-conformance target; do not silently copy the vendor's
 ERR-05/06/07 exclusions. Earlier vendor variants have different LAC policies.
 
-Two intake gaps are reproduced: native PSLR accepts nullable `/a*/` token patterns,
-and native `.y` does not implement upstream `%token-pattern` syntax. The first C5
-Red should expose LEX-02 through the independent oracle's external native adapter;
-track unsupported syntax separately. Require explicit pass/fail/unknown/excluded
-results for all 61 requirements before claiming conformance.
-
-
-Before claiming PSLR complete, pin the exact upstream experimental revision and
-map its fixture families to maintained source/native executable observations.
-Finish remaining layout/EOF token-action, precedence/tie, complete-conflict,
-fallback-profile and scanner-prefix compatibility cases. Keep known partial
-algorithmic coverage explicit; papers and a passing subset are not conformance.
+C5's nullable/missing-pattern, byte-regex, tie, timing, layout-fallback and
+successor-path findings are repaired. Both frontend reports execute all 61 core
+requirements with LAC and no unknown/excluded rows. Fixed and deterministic
+random families, explicit canonical generation and real parser event comparisons
+are maintained. [Receipts](receipts/pslr-conformance/README.md) retain the minimized
+Red/Green evidence and exact scope. Upstream `%token-pattern` syntax remains a
+separate native `.y` compatibility boundary; the external adapter maps semantics
+to native declarations. No Bison PSLR comparison or universal-extension claim is made.
 
 Then establish ordinary `.y` compatibility against `main` and a complete feature
 interaction matrix (LR mode × frontend × generated backend × LAC/recovery × typed
@@ -267,5 +262,6 @@ do not trade accepted language, action order or diagnostics for speed.
 - A phase is not closed by Green alone. Convenience/ASDL/visitor/API expansion
   stays deferred until the correctness/conformance acceptance criteria above pass.
 
-This initial update is documentation only: validate links, recorded probe facts
-and the scoped diff; do not manufacture behavioral Red evidence for a plan edit.
+The initial review baseline remains historical provenance. Current status and
+the ordered next task belong in `plans/parity.md`; executable phase receipts
+record the maintained native boundaries and actual gate results.
