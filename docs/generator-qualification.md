@@ -1,6 +1,6 @@
 # Supported generator qualification
 
-C6 is active. The canonical status and next task are in
+C6 is complete at the scope below. The canonical status and next task are in
 [the parity plan](../plans/parity.md#where-we-are); execution evidence is in
 [the qualification receipts](receipts/product-qualification/README.md).
 
@@ -79,4 +79,4 @@ entries and the payload of eight Int32 parser tables are reported; object
 overhead and scanner/profile auxiliary-table payloads are outside that size metric.
 PSLR measurements are current-only because pinned main has no PSLR comparator.
 Small fixed workloads and one host do not establish universal equivalence,
-capacity limits or a speed improvement. Full acceptance is pending in the receipts.
+capacity limits or a speed improvement. Scoped acceptance is recorded in the receipts.

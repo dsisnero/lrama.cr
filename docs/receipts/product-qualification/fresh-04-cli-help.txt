@@ -1,0 +1,63 @@
+Lrama is LALR (1) parser generator written in Crystal.
+
+Usage: lrama [options] FILE
+
+
+STDIN mode:
+lrama [options] - FILE               read grammar from STDIN
+
+Tuning the Parser:
+    -S FILE, --skeleton=FILE         specify the skeleton to use
+    -t, --debug                      display debugging outputs of internal parser
+                                     same as '-Dparse.trace'
+        --locations                  enable location support
+    -D NAME, --define=NAME           define NAME[=VALUE], similar to '%define NAME VALUE'
+
+Output:
+    -H [FILE], --header [FILE]       also produce a header file named FILE
+    -d                               also produce a header file
+    -r REPORTS, --report=REPORTS     also produce details on the automaton
+
+REPORTS is a list of comma-separated words that can include:
+    states                           describe the states
+    itemsets                         complete the core item sets with their closure
+    lookaheads                       explicitly associate lookahead tokens to items
+    solved                           describe shift/reduce conflicts solving
+    counterexamples, cex             generate conflict counterexamples
+    ielr                             show IELR isocores, lookahead differences and split reasons
+    rules                            list unused rules
+    terms                            list unused terminals
+    verbose                          report detailed internal state and analysis results
+    all                              include all the above reports
+    none                             disable all reports
+        --report-file=FILE           also produce details on the automaton output to a file named FILE
+    -o FILE, --output=FILE           leave output to FILE
+        --trace=TRACES               also output trace logs at runtime
+
+TRACES is a list of comma-separated words that can include:
+    automaton                        display states
+    closure                          display states
+    rules                            display grammar rules
+    only-explicit-rules              display only explicit grammar rules
+    actions                          display grammar rules with actions
+    time                             display generation time
+    all                              include all the above traces
+    none                             disable all traces
+        --diagram [FILE]             generate a diagram of the rules
+        --cst [FILE]                 generate Concrete Syntax Tree (CST) output
+        --profile=PROFILES           profiles parser generation parts
+
+PROFILES is a list of comma-separated words that can include:
+    call-stack                       use sampling call-stack profiler (stackprof gem)
+    memory                           use memory profiler (memory_profiler gem)
+    -v, --verbose                    same as '--report=state'
+
+Diagnostics:
+    -W, --warnings                   report the warnings
+
+Error Recovery:
+    -e                               enable error recovery
+
+Other options:
+    -V, --version                    output version information and exit
+    -h, --help                       display this help and exit

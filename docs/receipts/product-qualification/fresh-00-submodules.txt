@@ -1,0 +1,4 @@
+Submodule 'logos' (https://github.com/maciejhirsz/logos.git) registered for path 'logos'
+Submodule 'lrama' (https://github.com/ruby/lrama.git) registered for path 'lrama'
+Submodule 'racc' (https://github.com/ruby/racc.git) registered for path 'racc'
+Submodule 'vendor/lelwel' (https://github.com/0x2a-42/lelwel.git) registered for path 'vendor/lelwel'

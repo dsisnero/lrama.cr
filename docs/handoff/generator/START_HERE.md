@@ -4,7 +4,7 @@ Start with [the canonical status and queue](../../../plans/parity.md#where-we-ar
 as required by `AGENTS.md` and `docs/resuming.md`. This packet supports that plan.
 
 **Goal:** finish correctness before Crystal convenience features. Work on
-`feat/crystal-idiomatic-generator`; C1-C5 are complete ([C5 receipts](../../receipts/pslr-conformance/README.md)). C6 is next. Preserve the stash and vendor pins.
+`feat/crystal-idiomatic-generator`; C1-C6 are complete ([C6 receipts](../../receipts/product-qualification/README.md)). Follow the canonical next queue. Preserve the stash and vendor pins.
 
 ## First five minutes
 
@@ -14,14 +14,13 @@ git log -3 --oneline
 mkdir -p temp/generator-handoff
 export TMPDIR="$PWD/temp/generator-handoff"
 export CRYSTAL_CACHE_DIR="$PWD/.crystal-cache"
-make spec-correctness-c5
+make spec-product-smoke
 ```
 
-After the baseline gates required by `AGENTS.md`, read only [C6's packet](C6.md)
-and establish its ordinary `.y` compatibility baseline against `main`. The target
-above is a maintained C5 control, not a C6 acceptance test. Do not preload all
-history, PDFs or every packet. Preserve the shared store and use the documented
-isolated inventory workflow.
+After the baseline gates required by `AGENTS.md`, follow the canonical next
+queued scope. C6's packet and the smoke target above are completed controls,
+not a new acceptance blocker. Preserve the shared store/stash and use isolated
+inventory. Do not preload all historical packets or start convenience APIs.
 
 | Order | Work packet | Maintained command / first action | Meaning of a Green seed |
 | --- | --- | --- | --- |
@@ -29,7 +28,7 @@ isolated inventory workflow.
 | 2 | [C3 error witnesses](C3.md) | `make spec-correctness-c3` | Complete; 25 maintained specs and full generated replay in normal gates |
 | 3 | [C4 regex actions](C4.md) | `make spec-correctness-c4` | Complete; 49 maintained specs and compiled execution in normal gates |
 | 4 | [C5 core PSLR](C5.md) | `make spec-correctness-c5` | Complete core qualification; 52 normal contracts and all 61 catalog rows |
-| 5 | [C6 qualification](C6.md) | Follow its matrix | Evidence for the stated supported domain, not all imaginable grammars |
+| 5 | [C6 qualification](C6.md) | `make spec-product-smoke` / `make spec-product-matrix` | Complete for its declared supported domain, not all imaginable grammars |
 
 `make spec-correctness-open` runs C2-C5 sequentially and returns nonzero if any
 maintained contract fails. No `pending`, `skip`, xfail or allow-failure switch converts a

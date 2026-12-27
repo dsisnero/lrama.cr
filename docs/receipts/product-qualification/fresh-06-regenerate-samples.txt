@@ -1,0 +1,19 @@
+CRYSTAL_CACHE_DIR=<ROOT>/.crystal-cache crystal run src/lrama/main.cr -- samples/calc.y -o samples/calc_parser.cr
+CRYSTAL_CACHE_DIR=<ROOT>/.crystal-cache crystal run src/lrama/main.cr -- samples/json.y -o samples/json_parser.cr
+CRYSTAL_CACHE_DIR=<ROOT>/.crystal-cache crystal run src/lrama/main.cr -- samples/sql.y -o samples/sql_parser.cr
+CRYSTAL_CACHE_DIR=<ROOT>/.crystal-cache crystal run src/lrama/main.cr -- samples/parse.y -o samples/parse_parser.cr
+Generated Crystal sample parsers
+ruby lrama/exe/lrama -d lrama/sample/calc.y -o temp/calc.c
+<ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/output.rb:59:in 'IO.write': No such file or directory @ rb_sysopen - temp/calc.h (Errno::ENOENT)
+	from <ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/output.rb:59:in 'block in Lrama::Output#render'
+	from <ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/tracer/duration.rb:27:in 'Lrama::Tracer::Duration#report_duration'
+	from <ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/output.rb:49:in 'Lrama::Output#render'
+	from <ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/command.rb:118:in 'Lrama::Command#render_output'
+	from <ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/command.rb:39:in 'Lrama::Command#execute_command_workflow'
+	from <ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/command.rb:23:in 'block (2 levels) in Lrama::Command#run'
+	from <ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/reporter/profile/memory.rb:29:in 'Lrama::Reporter::Profile::Memory.report'
+	from <ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/command.rb:22:in 'block in Lrama::Command#run'
+	from <ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/reporter/profile/call_stack.rb:30:in 'Lrama::Reporter::Profile::CallStack.report'
+	from <ROOT>/temp/c6-clean-f83e855/lrama/lib/lrama/command.rb:21:in 'Lrama::Command#run'
+	from lrama/exe/lrama:7:in '<main>'
+make: *** [temp/calc.c] Error 1

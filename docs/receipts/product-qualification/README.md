@@ -1,31 +1,40 @@
-# C6 supported-product qualification — normal gates Green
+# C6 supported-product qualification — complete
 
-Current execution records contain **144 current supported passes**, eight pinned
-main controls, 12 explicitly labelled unprofiled fallback controls and 24
-explicit rejections; no unknown cells. [Matrix](matrix.json).
-Both actual grammar frontends pass all 61 native core requirements and 13
-additional grammars; corrected Logos also passes 20 random + 10 pattern grammars
-(seed 1000). [Default](oracle-default.md), [Logos](oracle-logos.md).
+C1-C6 are complete at their recorded native boundaries. The matrix contains
+**144 current supported passes**, eight pinned-main controls, 12 explicitly
+labelled unprofiled fallback controls and 24 explicit rejections, with no unknown
+cells. [Matrix](matrix.json), [supported scope](../../generator-qualification.md).
+Both actual grammar frontends pass all 61 core requirements and 13 additional
+grammars; actual Logos also passes 20 random + 10 pattern grammars (seed 1000).
+[Default](oracle-default.md), [Logos](oracle-logos.md).
 
-Lint (280 files), default/Logos (1,895 specs each), full `make -j1 spec-crg`,
-native types, params/CLI lifecycle, LAC/iCalendar, Ruby/C hook controls and profiler
-integration pass. [Gate records](gates.json), [source/input hashes](inputs.json).
-Root inventory retains exactly the nine known missing Command-IO references;
-the shared store/stash and vendor pins are preserved. No Ruby ledger claims change.
+Final lint passes 280 files; default/Logos each pass 1,895 specs. The actual final
+`make -j1 spec-crg` aggregate passes, including C1-C5 controls, C6 primitive/stateful
+checks, fresh sample-directory generation and tracked example snapshots.
+Native types, params/CLI lifecycle, 15 LAC/iCalendar specs, Ruby/C runtime hook
+controls and profiler integration pass. [Gates](gates.json), [inputs](inputs.json).
+
+[Fresh acceptance](fresh.json) passes actual locked-dependency install, CLI build/
+help, forced legacy sample regeneration and execution, regenerated example builds,
+MiniLang/iCalendar valid/invalid inputs and actual JSON parser rejection status.
+The isolated real SQLite audit passes [all 1,982 rows](inventory.txt), with the
+same 17 provider warnings. Root inventory retains exactly nine missing Command-IO
+references; its store/stash and all vendor pins remain preserved. No Ruby ledger
+claims or ordinary parity counts change.
 
 Repeated cold/warm generation/parsing, allocation and table/state/source-size
-measurements are recorded after explicit semantic comparisons.
-[Measurements](performance-report.md), [raw data](performance-results.json),
-[raw/projection compatibility](performance-compatibility.json). Diagnostic
-presentation extensions are retained; no raw diagnostic equivalence or speed
-improvement is claimed. Fixed workloads on one host do not prove universal scope.
+measurements follow explicit semantic comparisons.
+[Report](performance-report.md), [data](performance-results.json),
+[raw/projection comparison](performance-compatibility.json). Existing diagnostic
+presentation extensions remain explicit. These fixed workloads on one host do
+not prove universal equivalence, capacity limits or a speed improvement. General
+PSLR profile-scanner equivalence is not claimed for unprofiled Logos controls.
 
-**Remaining:** fresh sample/example execution and isolated real SQLite audit,
-plus the final aggregate after the sample-directory workflow repair; then final
-commit/synchronization. Fresh install/build/help/example compilation already pass.
-C6 is not closed at this checkpoint.
+The next queued port review is Command failure/input ownership on main, as scoped
+in the canonical plan. Convenience APIs and the resolver re-audit remain deferred.
 
 ## Findings and Red/Green history
+
 
 Baseline at `7cb9169`: preflight, lint (277 files), 1,861 specs pass. Root
 inventory retains exactly the nine known missing Command-IO references; preserve
@@ -36,11 +45,11 @@ its shared store/stash. No ledger mutation or vendor update is made.
 `TMPDIR=$PWD/temp/c6-tmp CRYSTAL_CACHE_DIR=$PWD/.crystal-cache bash spec/integration/crg_frontend.sh`
 with executable backend identity assertions fails at the first Logos driver:
 [actual failure](backend-red.txt). It was compiled without the Logos flag and
-reports `Generated backend mismatch: default`. Four affected driver builds are
-being corrected; parser-only compile success was insufficient execution evidence.
+reports `Generated backend mismatch: default`. Four affected driver builds required
+correction; parser-only compile success was insufficient execution evidence.
 
-Compatibility, interaction matrix, performance, fresh-checkout and shared gates
-remain pending. This is not C6 acceptance.
+At that checkpoint, compatibility, matrix, performance, fresh-checkout and shared
+gates were still pending; it was not C6 acceptance.
 
 ## Oracle frontend Red
 
@@ -49,7 +58,8 @@ The C5 runners passed the unrecognized `-Duse_logos_grammar_lexer` flag.
 with the former flag and requiring Logos fails with [requested Logos / compiled
 default](oracle-frontend-red.txt). Both maintained runners now require the actual
 identity and use `-Duse_logos_lexer`. Prior C5 Logos-labelled reports describe
-default-frontend execution; corrected Logos qualification is pending here.
+default-frontend execution. Corrected Logos qualification, pending at this Red
+checkpoint, is now recorded in the reports above.
 
 Pinned main predates LAC. Its ordinary controls have no LAC implementation;
 current none/full modes compare against its non-LAC traces, with an executable

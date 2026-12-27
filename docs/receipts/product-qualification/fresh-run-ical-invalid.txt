@@ -1,0 +1,11 @@
+ICALendars: 1 components=1 events
+VCALENDAR
+  VERSION:2.0
+  PRODID:-//Lrama//Broken//EN
+  VEVENT
+    UID:broken@example.com
+    DTSTAMP:20260101T000000Z
+    SUMMARY:Recovered event
+stats source=<stdin> shifts=47 reductions=84 reduce_length=130 pops=1 error_shifts=2 initial_actions=1 recovered=1 diagnostics=2 codespan=1
+7:1-7:29: syntax error (token=TEXT, expected=BEGIN|END|EXPR_PROPERTY|IDENT|NEWLINE)
+4:1-10:1: component VEVENT closed by VTODO

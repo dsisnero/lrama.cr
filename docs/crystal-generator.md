@@ -3,8 +3,8 @@
 ## Resume here
 
 **Small-context resume:** start with [START_HERE](handoff/generator/START_HERE.md)
-and only the active phase packet. C1-C5 implementations are complete; C6 is
-active, including correction of mislabelled Logos oracle runs. Follow the
+and only the active phase packet. C1-C6 are complete at their recorded native
+scopes, including correction of mislabelled Logos oracle runs. Follow the
 canonical queue rather than interpreting historical counts as acceptance.
 
 
@@ -19,13 +19,13 @@ canonical queue rather than interpreting historical counts as acceptance.
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer,synthetic}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/scanner_accepts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
 - **Fixtures/benchmarks/examples:** `spec/fixtures/pslr/*.crg`, `spec/integration/pslr_fixtures.sh`, `scripts/benchmarks/{pslr_generated,crg_vs_y}.{cr,sh}`, [PSLR results](../benchmarks/pslr_generated.md), [crg/y results](../benchmarks/crg_vs_y.md), [MiniLang](../examples/minilang.crg), [iCalendar](../examples/ical.crg)
-- **Current focus:** C6 supported compatibility/performance qualification is active.
+- **Current focus:** C6 supported compatibility/performance qualification is complete.
   [Supported matrix](generator-qualification.md) and [live receipts](receipts/product-qualification/README.md)
   distinguish supported passes, explicit rejections and unprofiled fallback controls.
   Convenience work remains deferred. [Native literal contract](native-code-literals.md).
   [Findings, Red contracts and exit criteria](generator-correctness.md).
-- **Ordered Next up:** finish C6 matrix, corrected frontend qualification, matched
-  performance, fresh-checkout and shared gates; then commit/synchronize.
+- **Ordered Next up:** the canonical plan queues main's Command failure/input
+  ownership review; convenience APIs remain deferred.
 - **Ease-of-use additions:** deferred until the correctness acceptance criteria pass.
   Visitors, ASDL, module composition and other optional roadmap items are not the
   active queue. Preserve existing `.y` behavior and explicit experimental boundaries.
@@ -55,7 +55,7 @@ ledger remains untouched. [C2 receipts](receipts/error-reduction-correctness/REA
 and [C1 receipts](receipts/token-profile-correctness/README.md).
 [Vendor/paper verification](pslr-verification.md) distinguishes our full-paper
 PSLR target from the vendor's tested no-LAC subset. C5 intake/model repairs are
-complete; C6 is correcting frontend execution evidence before final acceptance.
+complete; C6 records corrected frontend execution and scoped final acceptance.
 
 Recorded gates at the review baseline (2026-12-25; not correctness acceptance):
 Independent review reran lint (251 files) and all 1,731 specs successfully, then
@@ -230,11 +230,10 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
    scanner-accept row/fallback tables with `--report=pslr` scanner/profile/split
    metrics, named `YYLAYOUT*` layout-token profile injection/discard/conflict
    handling, and upstream fixture comparisons under `spec/fixtures/pslr` with
-   generated size/runtime benchmarks. Remaining gaps: compatibility compares
-   conflict-pair witnesses via per-origin annotations rather than exhaustive
-   scanner-FSA prefix groups; `States#validate!` and state splitting still
-   evaluate pairwise inadequacy annotations while scanner-accept rows may
-   resolve complete conflicts.
+   generated size/runtime benchmarks. At this historical checkpoint, compatibility
+   compared per-origin witnesses rather than complete scanner-prefix products.
+   C5 supersedes that model with paired LR(1) paths and complete scanner-prefix
+   comparisons; see [current conformance scope](pslr-conformance.md).
    LAC (§3.5.2) is implemented for `lr :pslr` by default (and opt-in via
    `%define parse.lac full` for LALR/IELR); exploratory correction is skipped
    while error-recovery status is active so synthetic repair tokens retain
@@ -269,9 +268,10 @@ existing `Grammar`, `States`, `TableBuilder`, and `Generator::Crystal` pipeline.
 
 The active order and acceptance blockers are in [the correctness plan](generator-correctness.md).
 The completed slices below are history, not evidence that the feature combinations
-are correct. Remaining PSLR work follows C1–C4.
+are correct. C5 core conformance and C6 supported-product qualification are now
+complete; extensions outside those recorded boundaries remain unproved.
 
-### PSLR lexical foundation (partial; requires conformance qualification)
+### PSLR lexical foundation (historical partial checkpoint)
 
 Align with upstream Lrama's experimental PSLR branch (do not implement the
 simplified bitmask sketch blindly; PSLR is pseudo-scannerless with identity/length
@@ -564,7 +564,9 @@ Completed in `5667cec`:
 - Added `fallback_profiles` and `layout_comments` fixtures, generated-parser
   path-dependent fallback checks, and layout trailing-EOF `layout_text` checks.
 
-Remaining (next up for this phase):
+Historical P2 follow-up list (not the current queue):
+Core fixture/model acceptance below closed in C5/C6; optional capacity controls
+remain outside that qualification.
 - Port the remaining upstream PSLR conformance fixture families (layout string
   composition, unresolved layout cases, precedence/tie/resolutions and generated
   family matrices) and record any intentional divergence.

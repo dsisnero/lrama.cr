@@ -1,0 +1,11 @@
+CRYSTAL_CACHE_DIR=<ROOT>/.crystal-cache crystal run src/lrama/main.cr -- samples/calc.y -o samples/calc_parser.cr
+CRYSTAL_CACHE_DIR=<ROOT>/.crystal-cache crystal run src/lrama/main.cr -- samples/json.y -o samples/json_parser.cr
+CRYSTAL_CACHE_DIR=<ROOT>/.crystal-cache crystal run src/lrama/main.cr -- samples/sql.y -o samples/sql_parser.cr
+CRYSTAL_CACHE_DIR=<ROOT>/.crystal-cache crystal run src/lrama/main.cr -- samples/parse.y -o samples/parse_parser.cr
+Generated Crystal sample parsers
+mkdir -p temp
+ruby lrama/exe/lrama -d lrama/sample/calc.y -o temp/calc.c
+ruby lrama/exe/lrama -d lrama/sample/json.y -o temp/json.c
+ruby lrama/exe/lrama -d lrama/sample/sql.y -o temp/sql.c
+ruby lrama/exe/lrama -d lrama/sample/parse.y -o temp/parse.c
+Generated Ruby C sample parsers

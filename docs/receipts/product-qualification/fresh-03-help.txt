@@ -1,0 +1,98 @@
+lrama - Crystal parser generator
+
+Available targets:
+  build              - Build the library
+  build-examples     - Build all examples (output in examples/)
+  install            - Install dependencies
+  update             - Update dependencies
+  update_lrama       - Update ruby lrama submodule
+  update_racc        - Update ruby racc submodule
+  update_submodules  - Update ruby lrama and racc submodules
+  spec               - Run tests (excluding interactive)
+  lint               - Check source/spec formatting and Ameba
+  test               - Alias for spec
+  spec-logos         - Test Logos grammar and generated lexers
+  spec-alys          - Trace lrama allocations and verify converter output
+  spec-precedence    - Compare required constructors with the Ruby oracle
+  spec-identity      - Compare Symbol identity and nullable Type with Ruby
+  spec-counter       - Compare arbitrary-size Counter sequences with Ruby
+  spec-actions       - Compare RHS/action and full declaration probes with Ruby
+  spec-lowering      - Compare raw rule identities, locations and diagnostics
+  spec-declarations  - Compare ordered declaration nodes and evaluation with Ruby
+  spec-terminals     - Compare terminal redeclarations and resolver effects with Ruby
+  spec-characters    - Compare character codes and allocation with Ruby (both lexers)
+  spec-normalization - Compare precedence normalization and check collection contracts
+  spec-params        - Compare parameter order and execute generated APIs (both lexers)
+  spec-strings       - Compare escaped aliases, tag paths and typed action references
+  spec-quoting       - Compare action quote/comment scanning and execute native interpolation
+  spec-rule-values   - Compare Rule equality, displays, traces and diagnostics
+  spec-conflicts     - Compare LALR/IELR conflict selection, counts and expectations
+  spec-analysis-reports - Compare reports, IELR, traces and CLI routing; execute parsers
+  spec-runtime-execution - Execute semantic/runtime corpus across all backends
+  spec-diagnostics   - Compare all warnings and CLI workflows; execute generated parsers
+  spec-empty-warnings - Compare implicit-empty source diagnostics and dispatch
+  spec-mixed-warnings - Compare mixed action reference warnings and dispatch
+  spec-token-warnings - Compare token declaration warnings, spans and dispatch
+  spec-table-actions - Compare generated reduction actions and execute parsers
+  spec-read-follow   - Compare LALR propagation phases and ownership boundaries
+  spec-kernel-follows - Compare IELR kernel membership and dependencies
+  spec-items         - Compare Item values, progression, slices and displays
+  spec-aggregation   - Compare LALR lookahead aggregation and LALR/IELR graphs
+  spec-follow-bitmaps - Compare direct follow bitmap flow and IELR graphs
+  spec-materialization - Compare lookahead materialization and reconstruction
+  spec-origins       - Compare cached predecessor origins, dependencies and IELR graphs
+  spec-annotations   - Compare distinct IELR annotation paths, caches and split graphs
+  spec-transitions   - Compare state transition caches and includes/lookback relations
+  spec-directives    - Compare complete directive names, boundaries and diagnostics
+  spec-trivia        - Compare bounded grammar trivia/lookahead and generated parsers
+  spec-bodies        - Compare protected action/prologue/EOF captures and generated programs
+  inventory          - Audit SQLite, source pin and reference paths
+  spec-counterexample-contracts - Compare missing paths, cached derivations and complete reports
+  spec-sparse-rules   - Compare nullable rule metadata, identity, actions and prepared states
+  spec-semantic-values - Execute object/struct/nullable values, hooks and typed repair
+  spec-rule-code-projections - Compare rule C/code/diagram queries, states and execution
+  spec-token-reference-metadata - Compare nullable reference flags, marking and execution
+  spec-declaration-syntax - Compare strict declarations, EOF, states, CLI and execution
+  spec-integer-tokens - Compare integer token storage, directives, states and execution
+  spec-empty-tokens  - Compare locationless Empty tokens, nullable lowering and execution
+  spec-synthetic-tags - Compare locationless tags, lowering, states and execution
+  spec-type-registry - Compare type registry edits, tagged lowering, states and execution
+  spec-rule-builders - Compare builder registry edits, lowering, states and execution
+  spec-normalized-rules - Compare rule/index identity, lifecycle, states and execution
+  spec-feature-flags - Compare bare flags, directives, CLI and location execution
+  spec-parameterized-registry - Compare registry lifecycle, lowering and execution
+  spec-parameterized-contracts - Compare rule constructors, lowering and execution
+  spec-auxiliary-code - Compare aux projections and execute updated output snippets
+  spec-declaration-code - Compare declaration records and execute repair consumers
+  spec-lexer-tokens - Compare token display, metadata, validation and consumers
+  spec-grammar-projections - Compare root hooks, code wrappers and setter contracts
+  spec-source-locations - Compare source files, partial spans and exact caret diagnostics
+  spec-linked-diagrams - Compare linked SVG semantics and execute diagram CLI output
+  spec-cli-lifecycle - Compare CLI options, input lifecycle, boundaries and execution
+  spec-cli-report - Compare command/logger/reporter/tracer contracts and boundaries
+  spec-crg           - Generate and execute .crg grammar parsers across lexer backends
+  spec-product-smoke - Check primitive, stateful and rejected backend/configuration cells
+  spec-product-matrix - Run the full supported interaction and boundary matrix
+  spec-error-reduction - Run generated LAC/error-reduction interaction contracts
+  spec-error-witnesses[-runtime] - Replay native/generated error witnesses
+  spec-native-code-literals[-runtime] - Protect and execute native literal contracts
+  spec-correctness-open - Run maintained C2-C5 correctness contracts
+  spec-correctness-c2[-full] - Alias for fast/full LAC and error-reduction contracts
+  spec-correctness-c3/c4/c5 - Run the named correctness contract
+  porting-adoption - Exercise receipts, fresh clones and rejection checks
+  inventory-legacy - Validate frozen regex migration inputs
+  porting-readiness - Replay full-scope discovery and strict migration provenance
+  inventory-preflight - Verify pinned Porting binary, grammars and backends
+  format             - Format src/ and spec/
+  docs               - Generate documentation
+  clean              - Clean temp/, log/, cache, and built examples
+  benchmark          - Run performance benchmarks
+  run-example        - Run an example (EXAMPLE=name)
+  samples-crystal    - Generate/build/run Crystal sample parsers
+  samples-ruby       - Generate/build/run Ruby C sample parsers
+  samples-all        - Run Crystal and Ruby sample suites
+  run_benchmark      - Build samples and run hyperfine; write benchmarks/perf_latest.md
+  run_benchmark_sql_logos - Compare SQL parser runtime (default vs logos-generated); write benchmarks/perf_sql_logos_latest.md
+  run_vcard_sample   - Generate/build/run the vCard parser sample
+  run_vcard_rfc_sample - Generate/build/run the RFC-style vCard parser sample
+  help               - Show this help

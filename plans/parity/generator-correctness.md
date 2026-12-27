@@ -1,4 +1,4 @@
-# Generator correctness — active area
+# Generator correctness — complete area
 
 The canonical current status and ordered queue are in
 [the main parity plan](../parity.md#where-we-are). Update that block after every
@@ -12,3 +12,6 @@ command, source evidence, integration scope, pitfalls and observable exit checks
 After Red/Green and full phase acceptance: run code gates, record accurate parity
 boundaries and evidence, promote fixed deferred tests into normal gates, update
 `plans/parity.md`, commit, pull/rebase, push and verify clean synchronization.
+
+C1-C6 are complete at their recorded native scopes. [C6 acceptance](../../docs/receipts/product-qualification/README.md)
+closes this branch's correctness queue; convenience work remains deferred.

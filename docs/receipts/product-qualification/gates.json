@@ -21,11 +21,11 @@
     ],
     "exit": 0,
     "known_shared_store_limitation": false,
-    "seconds": 5.28,
-    "log": "temp/c6-logs/gate-lint.log",
-    "sha256": "dd1c80d0d6c9b5ea70ebc9a34d560dcdc7b90ddb6e4adf7d171431eae4b6e999",
+    "seconds": 19.54,
+    "log": "temp/c6-logs/final-lint.log",
+    "sha256": "9504633d75273971565bbe2e2576b3b0a6e8d77c897a6fdf442eff9246da4087",
     "receipt": "docs/receipts/product-qualification/gate-lint.txt",
-    "receipt_sha256": "dd1c80d0d6c9b5ea70ebc9a34d560dcdc7b90ddb6e4adf7d171431eae4b6e999"
+    "receipt_sha256": "9504633d75273971565bbe2e2576b3b0a6e8d77c897a6fdf442eff9246da4087"
   },
   {
     "name": "test",
@@ -35,11 +35,11 @@
     ],
     "exit": 0,
     "known_shared_store_limitation": false,
-    "seconds": 17.15,
-    "log": "temp/c6-logs/gate-test.log",
-    "sha256": "1d315e10b6e90f1b1478e8bd2e57727c0c9cefcb94264234bdd51799c7b59aff",
+    "seconds": 16.41,
+    "log": "temp/c6-logs/final-test.log",
+    "sha256": "36263547c255d2e7386f7653cf81bde7d125b0071785f7af0aebdb16c923a983",
     "receipt": "docs/receipts/product-qualification/gate-test.txt",
-    "receipt_sha256": "1d315e10b6e90f1b1478e8bd2e57727c0c9cefcb94264234bdd51799c7b59aff"
+    "receipt_sha256": "36263547c255d2e7386f7653cf81bde7d125b0071785f7af0aebdb16c923a983"
   },
   {
     "name": "crg",
@@ -50,11 +50,11 @@
     ],
     "exit": 0,
     "known_shared_store_limitation": false,
-    "seconds": 1108.83,
-    "log": "temp/c6-logs/gate-crg.log",
-    "sha256": "c5c71f083ea12aa1f9289c79e852d4abfff26c61e708b058a596d25c687d098f",
+    "seconds": 1018.79,
+    "log": "temp/c6-logs/final-crg.log",
+    "sha256": "a6e8db5f7438ec62128c860d3a482fe32542e74b9d350e60e8e4fa369396b74c",
     "receipt": "docs/receipts/product-qualification/gate-crg.txt",
-    "receipt_sha256": "c5c71f083ea12aa1f9289c79e852d4abfff26c61e708b058a596d25c687d098f"
+    "receipt_sha256": "a6e8db5f7438ec62128c860d3a482fe32542e74b9d350e60e8e4fa369396b74c"
   },
   {
     "name": "logos",
@@ -64,8 +64,8 @@
     ],
     "exit": 0,
     "known_shared_store_limitation": false,
-    "seconds": 48.06,
-    "log": "temp/c6-logs/gate-logos.log",
+    "seconds": 37.41,
+    "log": "temp/c6-logs/final-logos.log",
     "sha256": "e1f5c40a5b738a2da167537e0f59c7a958e4aa1b20c8d2c929c66fd07d0c93f7",
     "receipt": "docs/receipts/product-qualification/gate-logos.txt",
     "receipt_sha256": "e1f5c40a5b738a2da167537e0f59c7a958e4aa1b20c8d2c929c66fd07d0c93f7"

@@ -1,0 +1,7 @@
+error: syntax error, expected: IDENT
+  ┌─ <stdin>:1:5
+  │
+1 │ let = ;
+  │     ^ unexpected EQUALS
+  │
+  = expected: IDENT

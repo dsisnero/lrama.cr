@@ -1,4 +1,4 @@
-# Generator correctness qualification — active
+# Generator correctness qualification — complete
 
 User priority: correctness before Crystal ease-of-use additions. Reviewed branch:
 `feat/crystal-idiomatic-generator` at `2955fdc` (implementation `5667cec`).
@@ -9,12 +9,12 @@ Do not alter the reference submodules or preserved stash during these repairs.
 ## Where we are and ordered next work
 
 For a smaller model/context, read [the executable handoff](handoff/generator/START_HERE.md)
-and only its active phase packet. C1-C5 regressions are maintained normal gates;
-seed success alone does not close the queued C6 qualification phase.
+and only its active phase packet. C1-C6 regressions and qualification controls
+are maintained normal gates, with explicit supported-domain boundaries.
 
 The existing 251-file lint gate and 1,731 specs pass at the review baseline.
-Additional probes reproduced acceptance-blocking defects. C1-C5 are
-closed at their recorded boundaries; C6 qualification remains next. Implementation
+Additional probes reproduced acceptance-blocking defects. C1-C6 are
+closed at their recorded native boundaries. Implementation
 history alone does not close a finding.
 
 1. **C1 — complete:** ordinary LALR/IELR tokenization is restored; Red/Green,
@@ -27,8 +27,9 @@ history alone does not close a finding.
 5. **C5 — complete:** all 61 native core requirements pass with LAC, with complete
    LR(1) successor-path/scanner-prefix comparisons, maintained regressions and shared gates.
    [Scope and receipts](receipts/pslr-conformance/README.md).
-6. **C6 — queued:** qualify compatibility and performance before considering
-   additional APIs. Ease-of-use roadmap items remain deferred.
+6. **C6 — complete:** supported compatibility/performance, fresh-checkout and
+   shared gates pass. [Scope and receipts](receipts/product-qualification/README.md).
+   Convenience APIs remain deferred; follow the canonical next queue.
 
 Historical deferred paths forward to maintained normal specs. C2-C5 generated
 controls run through `make spec-crg`. The exact pinned external C5 adapter and
@@ -217,7 +218,8 @@ qualified by 49 maintained specs and eight compiled configurations with 37
 Boolean contracts each. Inline/parameterized copies retain native mode/context;
 source-compatible scanning stays the default. Unsupported/ambiguous forms have
 explicit native boundaries. [Model](native-code-literals.md),
-[Red/Green and gates](receipts/native-code-literals/README.md). C5 is next.
+[Red/Green and gates](receipts/native-code-literals/README.md). C5 subsequently
+closed at the scope recorded below.
 
 ## C5/C6 — Conformance and qualification
 

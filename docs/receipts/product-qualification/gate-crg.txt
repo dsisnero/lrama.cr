@@ -218,6 +218,10 @@ PASS primitives-crg-default-lalr-none-logos
 PASS state-crg-default-lalr-none-default
 UNSUPPORTED state-crg-default-lalr-none-logos
 smoke: 6 supported cells pass; 4 explicit rejections; 0 unprofiled controls
+bash spec/integration/sample_generation.sh
+Four Ruby/C sample headers, sources and binaries build with an initially absent output directory.
+bash spec/integration/example_snapshots.sh
+Tracked MiniLang/iCalendar parser snapshots match documented generation (runtime path/trailing whitespace normalized).
 bash spec/integration/crg_frontend.sh
 Crystal .crg frontend generated parsers execute across default and Logos lexer backends (stateful lexer default backend, profile scanning default backend, parser-state profiles, profile-aware lookahead, lr :pslr and LAC, heredoc actions, layout-text accumulation, codespan diagnostic spans, action diagnostics, on-error reductions, safe repair flags).
 bash spec/integration/pslr_fixtures.sh

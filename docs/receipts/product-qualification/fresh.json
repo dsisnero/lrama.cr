@@ -1,0 +1,280 @@
+{
+  "checkpoint": "9d4ad1a708d3ae83762e36f5024db859431077d5",
+  "checkout": "temp/c6-clean-f83e855",
+  "commands": [
+    {
+      "name": "submodules",
+      "command": [
+        "git",
+        "submodule",
+        "init"
+      ],
+      "exit": 0,
+      "seconds": 0.1,
+      "log": "temp/c6-logs/fresh-submodules.log",
+      "sha256": "53a62708b2db7d0ded202400537bf77877df23f800ecc90abcc307855af2e6c0",
+      "receipt": "docs/receipts/product-qualification/fresh-00-submodules.txt",
+      "receipt_sha256": "53a62708b2db7d0ded202400537bf77877df23f800ecc90abcc307855af2e6c0"
+    },
+    {
+      "name": "install",
+      "command": [
+        "make",
+        "install"
+      ],
+      "exit": 0,
+      "seconds": 16.73,
+      "log": "temp/c6-logs/fresh-install.log",
+      "sha256": "4740a6b24cd01f7aa7e7770bcc395cb0f2fbe9337912178d048a44508dc3137e",
+      "receipt": "docs/receipts/product-qualification/fresh-01-install.txt",
+      "receipt_sha256": "4740a6b24cd01f7aa7e7770bcc395cb0f2fbe9337912178d048a44508dc3137e"
+    },
+    {
+      "name": "build",
+      "command": [
+        "make",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 10.7,
+      "log": "temp/c6-logs/fresh-build.log",
+      "sha256": "8ea7d907b419beb36a0f6598f8ec264af5fe3911d372b82034b236d89cec33fb",
+      "receipt": "docs/receipts/product-qualification/fresh-02-build.txt",
+      "receipt_sha256": "8ea7d907b419beb36a0f6598f8ec264af5fe3911d372b82034b236d89cec33fb"
+    },
+    {
+      "name": "help",
+      "command": [
+        "make",
+        "help"
+      ],
+      "exit": 0,
+      "seconds": 0.22,
+      "log": "temp/c6-logs/fresh-help.log",
+      "sha256": "d455dc3b2d6ef37cdbfa93b9035fbf6e453fdd3cbd9e5182fe80600cc8f4219e",
+      "receipt": "docs/receipts/product-qualification/fresh-03-help.txt",
+      "receipt_sha256": "d455dc3b2d6ef37cdbfa93b9035fbf6e453fdd3cbd9e5182fe80600cc8f4219e"
+    },
+    {
+      "name": "cli-help",
+      "command": [
+        "bin/lrama",
+        "--help"
+      ],
+      "exit": 0,
+      "seconds": 0.12,
+      "log": "temp/c6-logs/fresh-cli-help.log",
+      "sha256": "3762f6da09407e53ae860a79fe3c43bf9fa897c0568e9fb4bc1e75d808617816",
+      "receipt": "docs/receipts/product-qualification/fresh-04-cli-help.txt",
+      "receipt_sha256": "3762f6da09407e53ae860a79fe3c43bf9fa897c0568e9fb4bc1e75d808617816"
+    },
+    {
+      "name": "examples",
+      "command": [
+        "make",
+        "build-examples"
+      ],
+      "exit": 0,
+      "seconds": 6.03,
+      "log": "temp/c6-logs/fresh-examples.log",
+      "sha256": "35c5fec79d90c8ce932e644c6bbc0202cf0df3cb08b741f9fc2bb1b04620b6af",
+      "receipt": "docs/receipts/product-qualification/fresh-05-examples.txt",
+      "receipt_sha256": "35c5fec79d90c8ce932e644c6bbc0202cf0df3cb08b741f9fc2bb1b04620b6af"
+    },
+    {
+      "name": "regenerate-samples",
+      "command": [
+        "make",
+        "-B",
+        "samples-crystal-gen",
+        "samples-ruby-gen"
+      ],
+      "exit": 2,
+      "seconds": 19.45,
+      "log": "temp/c6-logs/fresh-regenerate-samples.log",
+      "sha256": "a7a8e3b2a54ce57a2e29538bb01810aefc7b51e8d678a9d367bb0c2e826cac0e",
+      "receipt": "docs/receipts/product-qualification/fresh-06-regenerate-samples.txt",
+      "receipt_sha256": "c3683577c5f857531983ba1b62f266313a6d9f5d9a574a5e6844ff28f479453b"
+    },
+    {
+      "name": "regenerate-samples",
+      "command": [
+        "make",
+        "-B",
+        "samples-crystal-gen",
+        "samples-ruby-gen"
+      ],
+      "exit": 0,
+      "seconds": 21.62,
+      "log": "temp/c6-logs/fresh-resumed-regenerate-samples.log",
+      "sha256": "c5e9d222b1e7063c487904a438f51304c9c33e11dc48963541a89092b02e5452",
+      "receipt": "docs/receipts/product-qualification/fresh-07-regenerate-samples.txt",
+      "receipt_sha256": "6d644049822b9f22766e12f13328fad33f1913e3ea891b0a8ed4163e5c9b8daa"
+    },
+    {
+      "name": "samples",
+      "command": [
+        "make",
+        "samples-all"
+      ],
+      "exit": 0,
+      "seconds": 16.8,
+      "log": "temp/c6-logs/fresh-resumed-samples.log",
+      "sha256": "cbf3fc0ca04750b3f5acab341e1c35a8d9ade84152be2b90d86596574e3fa125",
+      "receipt": "docs/receipts/product-qualification/fresh-08-samples.txt",
+      "receipt_sha256": "7d196adff6f5e6083640ddbca1f1f3276edecc1a336b57d1b79b2566ea3af12d"
+    },
+    {
+      "name": "minilang-generate",
+      "command": [
+        "bin/lrama",
+        "examples/minilang.crg",
+        "-o",
+        "examples/minilang_parser.cr"
+      ],
+      "exit": 0,
+      "seconds": 0.05,
+      "log": "temp/c6-logs/fresh-resumed-minilang-generate.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": "docs/receipts/product-qualification/fresh-09-minilang-generate.txt",
+      "receipt_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "name": "ical-generate",
+      "command": [
+        "bin/lrama",
+        "examples/ical.crg",
+        "-o",
+        "examples/ical_parser.cr"
+      ],
+      "exit": 0,
+      "seconds": 0.34,
+      "log": "temp/c6-logs/fresh-resumed-ical-generate.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": "docs/receipts/product-qualification/fresh-10-ical-generate.txt",
+      "receipt_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "name": "examples-regenerated",
+      "command": [
+        "make",
+        "build-examples"
+      ],
+      "exit": 0,
+      "seconds": 5.67,
+      "log": "temp/c6-logs/fresh-resumed-examples-regenerated.log",
+      "sha256": "2d44fee7f14e68270c1cd532b43c961feb98dffdc3bcb4326622aaf565c3b878",
+      "receipt": "docs/receipts/product-qualification/fresh-11-examples-regenerated.txt",
+      "receipt_sha256": "2d44fee7f14e68270c1cd532b43c961feb98dffdc3bcb4326622aaf565c3b878"
+    },
+    {
+      "name": "preflight",
+      "command": [
+        "make",
+        "inventory-preflight"
+      ],
+      "exit": 0,
+      "seconds": 0.16,
+      "log": "temp/c6-logs/fresh-resumed-preflight.log",
+      "sha256": "0c962bf5de2b2b5a9115e838d9eb515015c0991a3bed533bf1dff9e404437a09",
+      "receipt": "docs/receipts/product-qualification/fresh-12-preflight.txt",
+      "receipt_sha256": "0c962bf5de2b2b5a9115e838d9eb515015c0991a3bed533bf1dff9e404437a09"
+    },
+    {
+      "name": "inventory",
+      "command": [
+        "make",
+        "inventory"
+      ],
+      "exit": 0,
+      "seconds": 4.64,
+      "log": "temp/c6-logs/fresh-resumed-inventory.log",
+      "sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637",
+      "receipt": "docs/receipts/product-qualification/fresh-13-inventory.txt",
+      "receipt_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+    }
+  ],
+  "final_checkpoint": "8a8afb48fed98623a3bd02d3a98ac64353d8bee2",
+  "documented_ical_command": [
+    "bin/lrama",
+    "-e",
+    "examples/ical.crg",
+    "-o",
+    "examples/ical_parser.cr"
+  ],
+  "final_isolated_audit": {
+    "log": "temp/c6-logs/fresh-inventory-final.log",
+    "sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637",
+    "receipt": "docs/receipts/product-qualification/inventory.txt",
+    "receipt_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637",
+    "exit": 0
+  },
+  "actual_execution": [
+    {
+      "case": "minilang-valid",
+      "exit": 0,
+      "expected": "accept",
+      "stdout": "18\n4\nresult=4\n",
+      "stderr": "",
+      "log": "temp/c6-logs/fresh-run-minilang-valid.log",
+      "sha256": "2a81f2119719e89ddb5dbeb533288de42b47c18f62dc89419190db6ba735f29b",
+      "receipt": "docs/receipts/product-qualification/fresh-run-minilang-valid.txt",
+      "receipt_sha256": "2a81f2119719e89ddb5dbeb533288de42b47c18f62dc89419190db6ba735f29b"
+    },
+    {
+      "case": "minilang-invalid",
+      "exit": 1,
+      "expected": "reject",
+      "stdout": "",
+      "stderr": "error: syntax error, expected: IDENT\n  \u250c\u2500 <stdin>:1:5\n  \u2502\n1 \u2502 let = ;\n  \u2502     ^ unexpected EQUALS\n  \u2502\n  = expected: IDENT\n\n",
+      "log": "temp/c6-logs/fresh-run-minilang-invalid.log",
+      "sha256": "dcc06a20e1f8979b20edcc2c4125dfe5159721a3f0ceef41f392ad426fd4cc33",
+      "receipt": "docs/receipts/product-qualification/fresh-run-minilang-invalid.txt",
+      "receipt_sha256": "9fb5c4511735556df3499f34a5c8737bdaa2de3e58247fce9c41c8ef7dbd3962"
+    },
+    {
+      "case": "ical-valid",
+      "exit": 0,
+      "expected": "accept",
+      "stdout": "ICALendars: 1 components=2 events\nVCALENDAR\n  VERSION:2.0\n  PRODID:-//Lrama//iCalendar Demo//EN\n  CALSCALE:GREGORIAN\n  METHOD:PUBLISH\n  X-WR-CALNAME:Lrama demo\n  VEVENT\n    UID:demo-1@lrama.example\n    DTSTAMP:20260101T000000Z\n    DTSTART;TZID=America/New_York:20260115T090000\n    DTEND;TZID=America/New_York:20260115T100000\n    SUMMARY:Lrama advanced features demo, planning meeting\n    DESCRIPTION:Line one\nLine two with escaped semicolon; and comma,\n    LOCATION:Room 42, Building A\n    CATEGORIES:parser,calendar\n    GEO:37.386013;-122.082932\n    RRULE:FREQ=WEEKLY;BYDAY=MO,WE;COUNT=10\n    ATTENDEE;CN=Doe, Jane;ROLE=REQ-PARTICIPANT:mailto:jane@example.com\n    VALARM\n      ACTION:DISPLAY\n      TRIGGER:-PT15M\n      DESCRIPTION:Reminder for the meeting\n  VEVENT\n    UID:demo-2@lrama.example\n    DTSTAMP:20260101T000000Z\n    DTSTART:20260201T120000Z\n    SUMMARY:Folded summary that continues on the next line\n    X-LRAMA-EXPR:14\n    X-LRAMA-EXPR:512\n    X-LRAMA-EXPR:-4\nstats source=<stdin> shifts=209 reductions=395 reduce_length=602 pops=0 error_shifts=0 initial_actions=1 recovered=0 diagnostics=0 codespan=0\n",
+      "stderr": "",
+      "log": "temp/c6-logs/fresh-run-ical-valid.log",
+      "sha256": "5bf5335afe2052b68a97c895cf5832a5114401341f00cca13bccbb67872af1fd",
+      "receipt": "docs/receipts/product-qualification/fresh-run-ical-valid.txt",
+      "receipt_sha256": "5bf5335afe2052b68a97c895cf5832a5114401341f00cca13bccbb67872af1fd"
+    },
+    {
+      "case": "ical-invalid",
+      "exit": 1,
+      "expected": "reject",
+      "stdout": "ICALendars: 1 components=1 events\nVCALENDAR\n  VERSION:2.0\n  PRODID:-//Lrama//Broken//EN\n  VEVENT\n    UID:broken@example.com\n    DTSTAMP:20260101T000000Z\n    SUMMARY:Recovered event\nstats source=<stdin> shifts=47 reductions=84 reduce_length=130 pops=1 error_shifts=2 initial_actions=1 recovered=1 diagnostics=2 codespan=1\n",
+      "stderr": "7:1-7:29: syntax error (token=TEXT, expected=BEGIN|END|EXPR_PROPERTY|IDENT|NEWLINE)\n4:1-10:1: component VEVENT closed by VTODO\n",
+      "log": "temp/c6-logs/fresh-run-ical-invalid.log",
+      "sha256": "c3abf39cdb1973531fa1bb45f8c0f776669793c755a7708f1cb0707a7ef84cc3",
+      "receipt": "docs/receipts/product-qualification/fresh-run-ical-invalid.txt",
+      "receipt_sha256": "c3abf39cdb1973531fa1bb45f8c0f776669793c755a7708f1cb0707a7ef84cc3"
+    },
+    {
+      "case": "json-api",
+      "exit": 0,
+      "expected": "accept",
+      "stdout": "[\"{\\\"foo\\\":42}\",0,0]\n[\"[1,]\",1,1]\n",
+      "stderr": "",
+      "log": "temp/c6-logs/fresh-run-json-api.log",
+      "sha256": "56e2c9f58457052ecea4de1ff950c0e530055533313a8d2e3c7558cb1186b6c7",
+      "receipt": "docs/receipts/product-qualification/fresh-run-json-api.txt",
+      "receipt_sha256": "56e2c9f58457052ecea4de1ff950c0e530055533313a8d2e3c7558cb1186b6c7"
+    }
+  ],
+  "final_generated_snapshots": {
+    "minilang": {
+      "normalized_sha256": "f5b0e0b136db808752edce432c07893a68f014bbe072146b47e980830699320e",
+      "matches_root": true
+    },
+    "ical": {
+      "normalized_sha256": "c4c0242ae437c2a0172937553cb693a7bfa52e03b330740550c44ccead742906",
+      "matches_root": true
+    }
+  },
+  "execution_note": "Expectations refer to process results. Invalid iCalendar recovers syntax at the parser API but exits nonzero for recorded context errors; unchanged recovery assertions pass in the 15 LAC/iCalendar specs."
+}

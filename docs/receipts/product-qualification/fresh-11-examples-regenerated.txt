@@ -1,0 +1,4 @@
+crystal build examples/._minilang_parser.cr -o examples/._minilang_parser
+crystal build examples/ical_parser.cr -o examples/ical_parser
+crystal build examples/minilang_parser.cr -o examples/minilang_parser
+Built all examples in examples/

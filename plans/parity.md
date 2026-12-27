@@ -3,24 +3,23 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1-C5 are complete; C6 is active.
-  [Active area and packets](parity/generator-correctness.md); pins/counts unchanged.
-- **Latest gates — C6 normal qualification:** lint 280 files; default/Logos
+  convenience work. C1-C6 are complete; the main ownership review is queued.
+  [Completed area and packets](parity/generator-correctness.md); pins/counts unchanged.
+- **Latest gates — C6 complete:** lint 280 files; default/Logos
   1,895 specs each; all 61 native core requirements pass on actual default/Logos
   frontends (30 additional Logos seeds). Matrix: 144 current passes, eight main
   controls, 12 unprofiled controls, 24 explicit rejections; matched-scope timing.
   C1-C5 generated controls, typed values, params/CLI, Ruby/C runtime and profiler
   checks pass. Root inventory retains its nine known references; preserve store/stash.
-  Fresh install/build/isolated inventory acceptance remains before C6 closure.
+  Fresh install/build/samples/examples and isolated inventory pass (1,982 rows; 17 warnings).
   [C6 receipts](../docs/receipts/product-qualification/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
-- **Next up — ordered correctness phases:**
-  1. **C6 active:** verify fresh samples with the directory fix, isolated inventory
-     and the final aggregate; then close evidence, commit and sync. Unsupported cells
-     reject explicitly. [Matrix, source controls and exit checks](../docs/handoff/generator/C6.md).
-  Convenience additions remain deferred until C6 acceptance, commit and synchronization.
-- **Main-branch port queue — paused here:** Command failure/input ownership review,
-  then residual API qualification. [Preserved scope](parity/cli-argument-regressions.md#next-review-phase).
-  Resolver lookup/validation re-audit remains deferred at the user's request.
+- **Next up — queued port review:**
+  1. **Command failure/input ownership (main; paused on this branch):** run paired
+     raising-IO, file-read, closed-input and parse-failure probes; retain stream
+     state and output bytes. Source closes only after successful reads.
+     [Source, regression and exit scope](parity/cli-argument-regressions.md#next-review-phase).
+  The generator correctness queue is closed. Convenience APIs and the resolver
+  re-audit remain deferred; preserve the shared store/stash before main work.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -88,8 +87,8 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [C5 native core PSLR](../docs/receipts/pslr-conformance/README.md), complete.
-- **Next phase:** C6 supported compatibility/performance qualification; main-branch Command failure/input ownership review paused; resolver re-audit deferred.
+- **Latest phase:** [C6 supported product](../docs/receipts/product-qualification/README.md), complete.
+- **Next phase:** queued main Command failure/input ownership review; convenience APIs and resolver re-audit deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
