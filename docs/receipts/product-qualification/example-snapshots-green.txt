@@ -1,0 +1,1 @@
+Tracked MiniLang/iCalendar parser snapshots match documented generation (runtime path/trailing whitespace normalized).

@@ -1282,6 +1282,7 @@ class MinilangParserLexer
     while @index < @length
       last_accept, last_index, start = scan_match(profile)
       if last_accept < 0
+
         @index = saved_index
 
         @location_index = saved_location_index
@@ -1289,6 +1290,7 @@ class MinilangParserLexer
         @column = saved_column
 
         clear_layout
+
 
         return next_token
 
@@ -1386,9 +1388,7 @@ class MinilangParserLexer
     if rule_index == 3
       text = String.new(@bytes[start, length])
       value = begin
-
         text.to_i32
-
       end
       return ::MinilangParserSemanticTypes::Token.new(token_id, value, location, byte_start: start, byte_end: start + length)
     end

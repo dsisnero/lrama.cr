@@ -73,6 +73,7 @@ spec-crg: spec-token-profile-correctness spec-error-reduction spec-error-witness
 spec-product-smoke:
 	PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit/product_qualification.py smoke
 	bash spec/integration/sample_generation.sh
+	bash spec/integration/example_snapshots.sh
 
 spec-product-matrix:
 	PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit/product_qualification.py interactions

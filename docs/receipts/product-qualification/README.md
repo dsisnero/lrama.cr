@@ -120,3 +120,15 @@ pairs and binaries now build. [Green](sample-directory-green.txt). The regressio
 runs in `spec-product-smoke` and hence in `spec-crg`. This is a build-workflow
 contract failure, not a parser behavior failure. Final fresh/aggregate checks
 remain required after this repair.
+
+## Tracked example generation
+
+The documented-generation snapshot contract detects stale MiniLang formatting
+and iCalendar tables/scanner data in the tracked parsers. [Red](example-snapshots-red.txt).
+The tracked artifacts are refreshed from current source; [snapshot Green](example-snapshots-green.txt)
+and all [15 maintained LAC/iCalendar specs](regenerated-lac-ical.txt) pass with
+unchanged assertions. The snapshot control is part of product smoke/CRG gates.
+It normalizes output-relative runtime require paths and trailing whitespace only.
+An initial fresh command omitted iCalendar's documented `-e`, producing a parser
+with recovery off; that setup mistake and its three failing recovery specs are
+not recorded as runtime Red. The corrected command retains recovery and passes.

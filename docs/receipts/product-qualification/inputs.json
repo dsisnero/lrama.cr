@@ -7,7 +7,15 @@
     },
     {
       "path": "Makefile",
-      "sha256": "666f6458b37a6cfbe4cd07324d3f805d0257e725f1e1bde20b65ea11b4f81dd0"
+      "sha256": "b12178446fb90a4f19a0384519e52eaa6d0e8f260a19205ee6f14002b78b53a1"
+    },
+    {
+      "path": "examples/ical_parser.cr",
+      "sha256": "c4c0242ae437c2a0172937553cb693a7bfa52e03b330740550c44ccead742906"
+    },
+    {
+      "path": "examples/minilang_parser.cr",
+      "sha256": "f5b0e0b136db808752edce432c07893a68f014bbe072146b47e980830699320e"
     },
     {
       "path": "scripts/audit/product_qualification.py",
@@ -172,6 +180,10 @@
     {
       "path": "spec/integration/crg_frontend.sh",
       "sha256": "cb302b017d78f0bbac199fd4677231b9e0acae6378f9ff44bde40772d0ffceef"
+    },
+    {
+      "path": "spec/integration/example_snapshots.sh",
+      "sha256": "a2c4645ab2d1f1cab51811098e4cc1314b7b03c810df5e71d739a1a7ec18922b"
     },
     {
       "path": "spec/integration/sample_generation.sh",
