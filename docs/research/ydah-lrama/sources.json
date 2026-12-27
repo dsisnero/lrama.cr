@@ -1,0 +1,61 @@
+{
+  "site": "https://ydah.hatenablog.com/",
+  "checked_on": "2026-12-27",
+  "format": "English summaries; full translations not created",
+  "discovery": [
+    "https://ydah.hatenablog.com/archive",
+    "site searches for Lrama and Ruby parser development diaries"
+  ],
+  "coverage": "Six discovered posts: four Lrama-focused and two directly related. This is not a claim to cover deleted, private, unindexed, or future posts.",
+  "posts": [
+    {
+      "id": "2023-12-23-parser-diary-1",
+      "date": "2023-12-23",
+      "title": "Ruby Parser Development Diary #1",
+      "url": "https://ydah.hatenablog.com/entry/2024/05/25/212118",
+      "category": "Lrama-focused",
+      "note": "The displayed article date is 2023-12-23. Its canonical Hatena URL contains 2024-05-25; the introduction identifies that date as the repost date.",
+      "file": "2023-12-23-parser-diary-1.summary.en.md"
+    },
+    {
+      "id": "2023-12-24-parser-diary-2",
+      "date": "2023-12-24",
+      "title": "Ruby Parser Development Diary #2",
+      "url": "https://ydah.hatenablog.com/entry/2023/12/24/003000",
+      "category": "Lrama-focused",
+      "file": "2023-12-24-parser-diary-2.summary.en.md"
+    },
+    {
+      "id": "2024-06-02-parser-diary-3",
+      "date": "2024-06-02",
+      "title": "Ruby Parser Development Diary #3: Speaking at RubyKaigi 2024",
+      "url": "https://ydah.hatenablog.com/entry/2024/06/02/024049",
+      "category": "Lrama-focused",
+      "file": "2024-06-02-parser-diary-3.summary.en.md"
+    },
+    {
+      "id": "2024-12-21-racc-grammar",
+      "date": "2024-12-21",
+      "title": "New Grammar Features Added to Racc",
+      "url": "https://ydah.hatenablog.com/entry/2024/12/21/100000",
+      "category": "Related: parser toolchain",
+      "file": "2024-12-21-racc-grammar.summary.en.md"
+    },
+    {
+      "id": "2024-12-26-ruby-committer",
+      "date": "2024-12-26",
+      "title": "Becoming a Ruby Committer",
+      "url": "https://ydah.hatenablog.com/entry/2024/12/26/180633",
+      "category": "Related: contributor announcement",
+      "file": "2024-12-26-ruby-committer.summary.en.md"
+    },
+    {
+      "id": "2026-04-18-rubykaigi-2026",
+      "date": "2026-04-18",
+      "title": "Speaking at RubyKaigi 2026",
+      "url": "https://ydah.hatenablog.com/entry/2026/04/18/154030",
+      "category": "Lrama-focused",
+      "file": "2026-04-18-rubykaigi-2026.summary.en.md"
+    }
+  ]
+}
