@@ -66,7 +66,14 @@ subject to their documented verification limits.
 
 ## Next review phase
 
-Queued: Command failure/input ownership and output preservation.
+Completed in isolated main-based `fix/command-io-ownership` at `1458351`, pushed
+and synchronized without merging main or changing this checkout's shared ledger.
+[Source contracts, Red/Green, acceptance and concrete queued handoff](https://github.com/dsisnero/lrama.cr/blob/14583517360d5740273bc8c1d8d7c425ff93d95e/plans/parity/command-io-contracts.md).
+Lint 223 files, default/Logos 1,626 specs each, 33 verified Porting observations,
+IO/lifecycle/report/generated consumers, 17 upstream Command specs and isolated
+inventory pass; three reviewed rows remain partial. C1-C6 remain complete here.
+
+Original review scope: Command failure/input ownership and output preservation.
 
 1. Inspect `lrama/lib/lrama/command.rb` (`read_input`, `build_grammar`,
    `render_output`) and nearest source Command specs against native

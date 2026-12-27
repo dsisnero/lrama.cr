@@ -3,7 +3,7 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1-C6 are complete; the main ownership review is queued.
+  convenience work. C1-C6 are complete; the main ownership review handoff is published.
   [Completed area and packets](parity/generator-correctness.md); pins/counts unchanged.
 - **Latest gates — C6 complete:** lint 280 files; default/Logos
   1,895 specs each; all 61 native core requirements pass on actual default/Logos
@@ -13,13 +13,15 @@
   checks pass. Root inventory retains its nine known references; preserve store/stash.
   Fresh install/build/samples/examples and isolated inventory pass (1,982 rows; 17 warnings).
   [C6 receipts](../docs/receipts/product-qualification/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
-- **Next up — queued port review:**
-  1. **Command failure/input ownership (main; paused on this branch):** run paired
-     raising-IO, file-read, closed-input and parse-failure probes; retain stream
-     state and output bytes. Source closes only after successful reads.
-     [Source, regression and exit scope](parity/cli-argument-regressions.md#next-review-phase).
-  The generator correctness queue is closed. Convenience APIs and the resolver
-  re-audit remain deferred; preserve the shared store/stash before main work.
+- **Next up — reviewable main handoff:**
+  1. Review `fix/command-io-ownership` at `1458351`, based on main `c4155c4`;
+     pushed and synchronized, not merged. IO contracts agree; digit-leading output
+     class names are repaired. [Scope, acceptance and queued next probe](https://github.com/dsisnero/lrama.cr/blob/14583517360d5740273bc8c1d8d7c425ff93d95e/plans/parity/command-io-contracts.md).
+  2. Only after that handoff: probe `int32.cr` against source `int32.c`, then compile
+     both for a possible core-constant collision; add Red only if observed.
+  Review gates: lint 223; default/Logos 1,626 each; 33 Porting observations; IO/lifecycle/report,
+  source Command specs and isolated inventory pass (17 warnings).
+  Generator queue is closed. Stop here; convenience/residual/resolver work stays deferred; store/stash untouched.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -88,7 +90,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [C6 supported product](../docs/receipts/product-qualification/README.md), complete.
-- **Next phase:** queued main Command failure/input ownership review; convenience APIs and resolver re-audit deferred.
+- **Next phase:** published main Command IO review handoff; core-constant probe queued, convenience/resolver work deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
