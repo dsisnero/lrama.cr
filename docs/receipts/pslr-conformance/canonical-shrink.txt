@@ -1,0 +1,1 @@
+tried 84 candidates; generation only, missing-cache exception made safe to print

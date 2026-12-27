@@ -1,0 +1,13 @@
+# Diagnostic-only override: preserve the missing-cache failure but do not
+# recursively inspect the cyclic State/Grammar graph in Hash#[]'s exception.
+class Lrama::State
+  def goto_follow_set(nterm_token : Lrama::Grammar::Symbol)
+    return [] of Lrama::Grammar::Symbol if nterm_token.accept_symbol?
+    core = lalr_isocore
+    goto_action = core.transitions_by_symbol_number[nterm_token.number]?.as?(Action::Goto)
+    raise "Canonical diagnostic: goto missing" unless goto_action
+    matrix = core.follow_kernel_items[goto_action]? || raise "Canonical diagnostic: follow matrix missing"
+    initial = core.always_follows[goto_action]? || raise "Canonical diagnostic: always follows missing"
+    @kernels.select { |kernel| matrix[kernel] }.map { |kernel| item_lookahead_set[kernel] }.reduce(initial) { |result, terms| result | terms }
+  end
+end

@@ -85,6 +85,29 @@ describe "PSLR contextual precedence diagnostics" do
 end
 
 describe "Unmerged native PSLR" do
+  it "keeps a reduction empty when precedence removes every known lookahead" do
+    grammar = DeferredGeneratorCorrectness.lower_y("%token A\n%%\ns: n A;\nn: %empty;\n")
+    rule = grammar.rules.find { |entry| entry.lhs.try(&.name) == "n" } || raise "Missing epsilon rule"
+    token = grammar.find_symbol_by_s_value!("A")
+    state = Lrama::State.new(0, grammar.eof_symbol!, [Lrama::State::Item.new(rule, 0)])
+    state.compute_transitions_and_reduces
+    state.set_look_ahead(rule, [token])
+    reduce = state.reduces.first
+    reduce.add_not_selected_symbol(token)
+    state.acceptable_reduce_lookahead(reduce).should eq([] of Lrama::Grammar::Symbol)
+  end
+
+  it "honors an explicitly empty canonical epsilon-item snapshot" do
+    grammar = DeferredGeneratorCorrectness.lower_y("%token A\n%%\ns: n A;\nn: %empty;\n")
+    rule = grammar.rules.find { |entry| entry.lhs.try(&.name) == "n" } || raise "Missing epsilon rule"
+    item = Lrama::State::Item.new(rule, 0)
+    state = Lrama::State.new(0, grammar.eof_symbol!, [item])
+    state.compute_transitions_and_reduces
+    state.set_look_ahead(rule, [] of Lrama::Grammar::Symbol)
+    state.item_lookahead_set = {item => [] of Lrama::Grammar::Symbol}
+    state.acceptable_reduce_lookahead(state.reduces.first).should eq([] of Lrama::Grammar::Symbol)
+  end
+
   it "keeps distinct LR(1) lookaheads and refreshes public snapshots after LALR" do
     grammar = DeferredGeneratorCorrectness.lower_crg(<<-CRG)
       grammar CanonicalContexts

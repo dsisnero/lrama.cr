@@ -70,3 +70,21 @@ assertions are retained: 1,859 specs pass, 50 focused C5 contracts pass, lint
 the separate Logos seed and shared generated-runtime gates remain pending.
 The [native model and syntax boundaries](../../pslr-conformance.md) describe both
 finite products, LAC timing, legacy/context report distinctions and proof scope.
+
+The next default run finds a canonical-only generation failure at seed 79 and
+is stopped; it is not a completed 200/50 qualification. The reduction's known
+lookaheads are all removed by precedence, but `acceptable_reduce_lookahead`
+incorrectly falls through to unavailable LALR goto-follow caches. The initial
+missing-key exception attempts to inspect a cyclic graph and itself exceeds
+String's size limit. [Original native crash](canonical-generation-red.txt).
+
+A generation-only shrinker tries 84 candidates and reduces this to
+`canonical-empty-selection.y`: `s: n0 B`, `n0: %prec A | B`, with A below B in
+parser precedence. The [temporary diagnostic override](canonical-diagnostic.txt)
+only replaces missing-cache exception formatting; it neither supplies caches
+nor changes parser/scanner choices. No Crystal parser builds run during this
+shrink, and the oracle is unchanged. [Shrinker receipt](canonical-shrink.txt).
+[Two direct normal-suite Reds](canonical-empty-red.txt) independently confirm
+that exhausted selected lookaheads and an explicit empty canonical epsilon
+snapshot both incorrectly consult goto-follow data. Repair and requalification
+are pending at this checkpoint.
