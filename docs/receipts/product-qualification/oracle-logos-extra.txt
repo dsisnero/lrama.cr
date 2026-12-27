@@ -1,0 +1,13 @@
+byte-domain: pass
+canonical-empty-selection: pass
+canonical-mode: pass
+eof-layout: pass
+forbidden-transitive-tie: pass
+layout-before-fallback: pass
+nonconflicting-token-set: pass
+read-before-resolved-reduction: pass
+same-origin-paths: pass
+specific-no-tie: pass
+tied-lookahead-split: pass
+unreachable-scanner-conflict: pass
+unused-length-precedence: pass

@@ -1,0 +1,105 @@
+FFFFFF...........FFFFFF...........
+
+Failures:
+
+  1) Supported generated parser configurations rejects explicit PSLR parse.lac=none in y
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+  2) Supported generated parser configurations rejects explicit PSLR parse.lac=false in y
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+  3) Supported generated parser configurations rejects explicit PSLR parse.lac=0 in y
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+  4) Supported generated parser configurations rejects explicit PSLR parse.lac=off in y
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+  5) Supported generated parser configurations rejects explicit PSLR parse.lac=no in y
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+  6) Supported generated parser configurations rejects explicit PSLR parse.lac=typo in y
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+  7) Supported generated parser configurations rejects explicit PSLR parse.lac=none in crg
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+  8) Supported generated parser configurations rejects explicit PSLR parse.lac=false in crg
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+  9) Supported generated parser configurations rejects explicit PSLR parse.lac=0 in crg
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+ 10) Supported generated parser configurations rejects explicit PSLR parse.lac=off in crg
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+ 11) Supported generated parser configurations rejects explicit PSLR parse.lac=no in crg
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+ 12) Supported generated parser configurations rejects explicit PSLR parse.lac=typo in crg
+     Failure/Error: expect_raises(ParseError, /PSLR requires full LAC/) do
+
+       Expected ParseError but nothing was raised
+
+     # spec/product_configuration_spec.cr:40
+
+Finished in 13.29 milliseconds
+34 examples, 12 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=none in y
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=false in y
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=0 in y
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=off in y
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=no in y
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=typo in y
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=none in crg
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=false in crg
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=0 in crg
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=off in crg
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=no in crg
+crystal spec spec/product_configuration_spec.cr:39 # Supported generated parser configurations rejects explicit PSLR parse.lac=typo in crg

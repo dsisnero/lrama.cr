@@ -3,19 +3,19 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1-C5 are complete; C6 is next.
+  convenience work. C1-C5 are complete; C6 is active.
   [Active area and packets](parity/generator-correctness.md); pins/counts unchanged.
-- **Latest gates — C5:** lint 277 files; default/Logos 1,861 specs each;
-  all 61 native core requirements pass with LAC (68 fixed per frontend, plus
-  250 default / 30 Logos additional seeded grammars); 52 focused contracts.
-  C1 controls, C2's 100 configurations, C3's 40 / 1,060 witnesses, C4's eight,
-  C5's 48 / 100 traces, CRG/PSLR, typed values, params/CLI and 15 LAC/iCalendar checks pass.
-  Isolated inventory passes 1,982 rows (17 known warnings); preserve the shared
-  root store/stash and its nine absent Command-IO references.
-  [C5 receipts](../docs/receipts/pslr-conformance/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
+- **Latest gates — C6 normal qualification:** lint 280 files; default/Logos
+  1,895 specs each; all 61 native core requirements pass on actual default/Logos
+  frontends (30 additional Logos seeds). Matrix: 144 current passes, eight main
+  controls, 12 unprofiled controls, 24 explicit rejections; matched-scope timing.
+  C1-C5 generated controls, typed values, params/CLI, Ruby/C runtime and profiler
+  checks pass. Root inventory retains its nine known references; preserve store/stash.
+  Fresh install/build/isolated inventory acceptance remains before C6 closure.
+  [C6 receipts](../docs/receipts/product-qualification/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
 - **Next up — ordered correctness phases:**
-  1. **C6 next:** establish ordinary `.y` compatibility against `main`, then run
-     the supported interaction/performance matrix; unsupported combinations must
+  1. **C6 active:** finish fresh-checkout install/build, samples and isolated
+     inventory; then close evidence, commit and synchronize. Unsupported cells
      reject explicitly. [Matrix, source controls and exit checks](../docs/handoff/generator/C6.md).
   Convenience additions remain deferred until C6 acceptance, commit and synchronization.
 - **Main-branch port queue — paused here:** Command failure/input ownership review,

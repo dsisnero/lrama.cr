@@ -1,0 +1,46 @@
+grammar ProductState
+  start start
+  lr :@LR_TYPE@
+  prologue <<<
+require "@RUNTIME@"
+struct C6State
+  getter text : String
+  getter? recovered : Bool
+
+  def initialize(@text, @recovered)
+  end
+end
+
+def c6_state_shift(events : Array(String))
+  events << "shift"
+end
+
+def c6_state_error(events : Array(String))
+  events << "error"
+end
+  >>>
+  params do
+    parse events : Array(String)
+  end
+  hooks do
+    after_shift :c6_state_shift
+    after_shift_error_token :c6_state_error
+  end
+  tokens do
+    state STRING
+    token OPEN : String = /"/ in: INITIAL
+    token TEXT : String = /[a-z ]+/ in: STRING
+    token CLOSE : String = /"/ in: STRING
+    token BAD : String = "?" in: STRING
+  end
+  rule start : C6State
+    | OPEN, text: TEXT, CLOSE => <<<
+        events << "valid"
+        C6State.new(text, false)
+      >>>
+    | OPEN, error, CLOSE => <<<
+        events << "recovered"
+        C6State.new("recovered", true)
+      >>>
+  end
+end

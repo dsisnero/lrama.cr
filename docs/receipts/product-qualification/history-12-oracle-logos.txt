@@ -1,0 +1,7 @@
+PASS oracle selftest at 5155ce7aecf3b7e16d91e79e7e4f81cb8382439c
+Checking 68 fixed + 20 random + 10 pattern grammars (logos, seed 1000)
+requirements: pass 61, fail 0, unknown 0
+random grammars: 30, differences: 0 (254s)
+conforms
+PASS 13 additional maintained grammars
+PASS all 61 requirements; complete evidence: temp/pslr-conformance-logos-1000

@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "<ROOT>/scripts/benchmarks/product.py", line 103, in <module>
+    main()
+    ~~~~^^
+  File "<ROOT>/scripts/benchmarks/product.py", line 44, in main
+    command(["crystal", "build", "--release", work / "program.cr", "-o", work / "program"], checkout, out / f"{version}-build-runtime.log")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROOT>/scripts/benchmarks/product.py", line 34, in command
+    raise RuntimeError(f"{log}: exit {code}: {log.read_text(errors='replace')[-3500:]}")
+RuntimeError: <ROOT>/temp/c6-performance/main-build-runtime.log: exit 1: Showing last frame. Use --error-trace for full trace.
+
+There was a problem expanding macro 'macro_4978728464'
+
+Code in /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/json/to_json.cr:165:7
+
+ 165 | {% for key in T.keys %}
+       ^
+Called macro defined in /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/json/to_json.cr:165:7
+
+ 165 | {% for key in T.keys %}
+
+Which expanded to:
+
+   21 |
+   22 |         json.field "result" do
+ > 23 |           self[:result].to_json(json)
+                                        ^---
+Error: expected argument #1 to 'Char#to_json' to be IO, not JSON::Builder
+
+Overloads are:
+ - Object#to_json(io : IO)
+ - Object#to_json()

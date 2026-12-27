@@ -1,0 +1,9 @@
+UNSUPPORTED unsupported-pslr-none-y-default
+PASS primitives-y-default-lalr-none-default
+PASS primitives-y-default-lalr-none-logos
+state-y-default-lalr-none-default-run: exit 1: ["\"hello world\"",0,"hello world",false,[],["shift","shift","shift","valid","shift"]]
+Unhandled exception: Stateful action trace changed (Exception)
+  from temp/c6-boundaries/driver.cr:44:3 in '__crystal_main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:174:5 in 'main_user_code'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:160:7 in 'main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'

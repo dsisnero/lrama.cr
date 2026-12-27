@@ -1,0 +1,187 @@
+[
+  {
+    "name": "performance-final",
+    "command": [
+      "python3",
+      "scripts/benchmarks/product.py"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 43.94,
+    "log": "temp/c6-logs/gate-performance-final.log",
+    "sha256": "6998f38f6ded66c2e2e40de8fc662680371f390af5fab8caf18b2286b63d1378",
+    "receipt": "docs/receipts/product-qualification/gate-performance-final.txt",
+    "receipt_sha256": "6998f38f6ded66c2e2e40de8fc662680371f390af5fab8caf18b2286b63d1378"
+  },
+  {
+    "name": "lint",
+    "command": [
+      "make",
+      "lint"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 5.28,
+    "log": "temp/c6-logs/gate-lint.log",
+    "sha256": "dd1c80d0d6c9b5ea70ebc9a34d560dcdc7b90ddb6e4adf7d171431eae4b6e999",
+    "receipt": "docs/receipts/product-qualification/gate-lint.txt",
+    "receipt_sha256": "dd1c80d0d6c9b5ea70ebc9a34d560dcdc7b90ddb6e4adf7d171431eae4b6e999"
+  },
+  {
+    "name": "test",
+    "command": [
+      "make",
+      "test"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 17.15,
+    "log": "temp/c6-logs/gate-test.log",
+    "sha256": "1d315e10b6e90f1b1478e8bd2e57727c0c9cefcb94264234bdd51799c7b59aff",
+    "receipt": "docs/receipts/product-qualification/gate-test.txt",
+    "receipt_sha256": "1d315e10b6e90f1b1478e8bd2e57727c0c9cefcb94264234bdd51799c7b59aff"
+  },
+  {
+    "name": "crg",
+    "command": [
+      "make",
+      "-j1",
+      "spec-crg"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 1108.83,
+    "log": "temp/c6-logs/gate-crg.log",
+    "sha256": "c5c71f083ea12aa1f9289c79e852d4abfff26c61e708b058a596d25c687d098f",
+    "receipt": "docs/receipts/product-qualification/gate-crg.txt",
+    "receipt_sha256": "c5c71f083ea12aa1f9289c79e852d4abfff26c61e708b058a596d25c687d098f"
+  },
+  {
+    "name": "logos",
+    "command": [
+      "make",
+      "spec-logos"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 48.06,
+    "log": "temp/c6-logs/gate-logos.log",
+    "sha256": "e1f5c40a5b738a2da167537e0f59c7a958e4aa1b20c8d2c929c66fd07d0c93f7",
+    "receipt": "docs/receipts/product-qualification/gate-logos.txt",
+    "receipt_sha256": "e1f5c40a5b738a2da167537e0f59c7a958e4aa1b20c8d2c929c66fd07d0c93f7"
+  },
+  {
+    "name": "features",
+    "command": [
+      "bash",
+      "spec/integration/crystal_generator_features.sh"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 26.62,
+    "log": "temp/c6-logs/gate-features.log",
+    "sha256": "570f9b48eddbceafa400cb8781e0112bf41c88c07de693458d55b65c062ca717",
+    "receipt": "docs/receipts/product-qualification/gate-features.txt",
+    "receipt_sha256": "570f9b48eddbceafa400cb8781e0112bf41c88c07de693458d55b65c062ca717"
+  },
+  {
+    "name": "parameters",
+    "command": [
+      "bash",
+      "spec/integration/parameterized_contracts.sh"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 45.1,
+    "log": "temp/c6-logs/gate-parameters.log",
+    "sha256": "b6b588b0f78e9960ff2aa0f7c6d23018f06c0a4d1c5860d39c7dbb9918f6b69e",
+    "receipt": "docs/receipts/product-qualification/gate-parameters.txt",
+    "receipt_sha256": "b6b588b0f78e9960ff2aa0f7c6d23018f06c0a4d1c5860d39c7dbb9918f6b69e"
+  },
+  {
+    "name": "cli-lifecycle",
+    "command": [
+      "make",
+      "spec-cli-lifecycle"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 118.29,
+    "log": "temp/c6-logs/gate-cli-lifecycle.log",
+    "sha256": "aa888ea3ee2881246b06ed02845d4fd6bcd9996c5b369ad258070c22c3bdc597",
+    "receipt": "docs/receipts/product-qualification/gate-cli-lifecycle.txt",
+    "receipt_sha256": "aa888ea3ee2881246b06ed02845d4fd6bcd9996c5b369ad258070c22c3bdc597"
+  },
+  {
+    "name": "lac-ical",
+    "command": [
+      "crystal",
+      "spec",
+      "spec/pslr_lac_spec.cr",
+      "spec/ical_example_spec.cr"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 10.71,
+    "log": "temp/c6-logs/gate-lac-ical.log",
+    "sha256": "a9c4bb7470d4542dd955c644b5413e3b04de9ea31dd8595844a80e8f05f7a03a",
+    "receipt": "docs/receipts/product-qualification/gate-lac-ical.txt",
+    "receipt_sha256": "a9c4bb7470d4542dd955c644b5413e3b04de9ea31dd8595844a80e8f05f7a03a"
+  },
+  {
+    "name": "runtime-reference",
+    "command": [
+      "bash",
+      "spec/integration/runtime_execution.sh"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 66.43,
+    "log": "temp/c6-logs/gate-runtime-reference.log",
+    "sha256": "69a7ee6fb666ae38ed7e8d5cecd3ccd99a9ee76be0d835eeb825c44ffb99e383",
+    "receipt": "docs/receipts/product-qualification/gate-runtime-reference.txt",
+    "receipt_sha256": "69a7ee6fb666ae38ed7e8d5cecd3ccd99a9ee76be0d835eeb825c44ffb99e383"
+  },
+  {
+    "name": "alys",
+    "command": [
+      "make",
+      "spec-alys"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 4.55,
+    "log": "temp/c6-logs/gate-alys.log",
+    "sha256": "d124206cbfd0107d6866c82dc89eb621958591cbf4eb58d561e9d03f60827929",
+    "receipt": "docs/receipts/product-qualification/gate-alys.txt",
+    "receipt_sha256": "d124206cbfd0107d6866c82dc89eb621958591cbf4eb58d561e9d03f60827929"
+  },
+  {
+    "name": "preflight",
+    "command": [
+      "make",
+      "inventory-preflight"
+    ],
+    "exit": 0,
+    "known_shared_store_limitation": false,
+    "seconds": 0.2,
+    "log": "temp/c6-logs/gate-preflight.log",
+    "sha256": "0c962bf5de2b2b5a9115e838d9eb515015c0991a3bed533bf1dff9e404437a09",
+    "receipt": "docs/receipts/product-qualification/gate-preflight.txt",
+    "receipt_sha256": "0c962bf5de2b2b5a9115e838d9eb515015c0991a3bed533bf1dff9e404437a09"
+  },
+  {
+    "name": "inventory-root",
+    "command": [
+      "make",
+      "inventory"
+    ],
+    "exit": 2,
+    "known_shared_store_limitation": true,
+    "seconds": 2.98,
+    "log": "temp/c6-logs/gate-inventory-root.log",
+    "sha256": "910d78abccc4ff06fca87dc7a62ecbd788dcd1dec1700fffb59950adae71c44a",
+    "receipt": "docs/receipts/product-qualification/gate-inventory-root.txt",
+    "receipt_sha256": "7db1469ae007b6127c9a47a202e8be1240d735da9f2be61d52c94098af74ea6a"
+  }
+]

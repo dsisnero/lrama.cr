@@ -1,0 +1,12 @@
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit/product_qualification.py smoke
+UNSUPPORTED unsupported-pslr-none-y-default
+PASS primitives-y-default-lalr-none-default
+PASS primitives-y-default-lalr-none-logos
+PASS state-y-default-lalr-none-default
+UNSUPPORTED state-y-default-lalr-none-logos
+UNSUPPORTED unsupported-pslr-none-crg-default
+PASS primitives-crg-default-lalr-none-default
+PASS primitives-crg-default-lalr-none-logos
+PASS state-crg-default-lalr-none-default
+UNSUPPORTED state-crg-default-lalr-none-logos
+smoke: 6 supported cells pass; 4 explicit rejections; 0 unprofiled controls

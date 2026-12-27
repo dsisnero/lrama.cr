@@ -533,7 +533,20 @@ module Lrama
       validate_no_precedence_for_nterm!
       validate_rule_lhs_is_nterm!
       validate_duplicated_precedence!
+      validate_pslr_lac!
       validate_pslr_scanner_patterns!
+    end
+
+    private def validate_pslr_lac! : Nil
+      return unless pslr_defined?
+      return unless value = define["parse.lac"]?
+      return if {"full", "1", "true", "yes", "on"}.includes?(value.strip.downcase)
+
+      message = "PSLR requires full LAC; parse.lac=#{value.inspect} is unsupported"
+      if site = nodes.first?.try(&.location)
+        raise ParseError.new(site.generate_error_message(message))
+      end
+      raise ParseError.new(message)
     end
 
     private def validate_pslr_scanner_patterns! : Nil

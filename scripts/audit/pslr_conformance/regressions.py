@@ -17,6 +17,12 @@ def execute(command, log):
         raise RuntimeError(f"{command}: {log.read_text()}")
 
 
+def check_frontend(native, expected, log):
+    execute([str(native), "--frontend"], log)
+    actual = log.read_text().strip()
+    assert actual == expected, f"Grammar frontend mismatch: requested {expected}, compiled {actual}"
+
+
 def events(text, terminals):
     result = []
     for line in text.splitlines():
@@ -47,8 +53,9 @@ def main():
         native = WORK / f"native-{frontend}"
         command = ["crystal", "build", str(HERE / "native.cr"), "-o", str(native)]
         if frontend == "logos":
-            command.append("-Duse_logos_grammar_lexer")
+            command.append("-Duse_logos_lexer")
         execute(command, WORK / f"build-{frontend}.log")
+        check_frontend(native, frontend, WORK / f"frontend-{frontend}.log")
         os.environ["C5_NATIVE"] = str(native)
         for entry in corpus["entries"]:
             for canonical in [False, True]:

@@ -1,0 +1,10 @@
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit/product_qualification.py smoke
+primitives-y-default-lalr-none-default-build: exit 1: Showing last frame. Use --error-trace for full trace.
+
+In temp/c6-boundaries/parser.cr:253:137
+
+ 253 | result = C6Value.new(value_stack[stack_base + 0].as(Int32), value_stack[stack_base + 1].as(Float64), value_stack[stack_base + 2] + value_stack[stack_base + 3].as(String), value_stack[stack_base + 4].as(Bytes));
+                                                                                                                                        ^
+Error: undefined method '+' for Bool[33;1m (compile-time type is (Bool | C6Value | Char | Float32 | Float64 | Int32 | Int64 | Slice(UInt8) | String | Symbol | Nil))[39;22m
+
+make: *** [spec-product-smoke] Error 1

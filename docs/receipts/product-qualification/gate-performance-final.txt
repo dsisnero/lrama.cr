@@ -1,0 +1,4 @@
+Common status/result/action/error-position proofs match; diagnostic presentation extensions recorded; starting measurements
+main: generation and checked runtime measured
+current: generation and checked runtime measured
+Common semantic projections match; raw diagnostic presentation differences retained; no optimization claim

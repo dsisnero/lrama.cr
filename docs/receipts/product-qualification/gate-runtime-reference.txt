@@ -1,0 +1,1 @@
+15 runtime scenarios / 24 parses pass across eight programs; complete default, midrule/location and recovery hook traces match six source-generated C programs

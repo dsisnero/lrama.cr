@@ -1,0 +1,61 @@
+[
+  {
+    "name": "ordinary",
+    "source": "%locations\n%parse-param {events : Array(String)}\n%token NUM PLUS\n%lexer {\n token NUM /[0-9]+/ int\n token PLUS \"+\"\n}\n%%\nstart: expr { $$ = $1; events << \"start\"; };\nexpr: NUM { $$ = $1; events << \"num\"; }\n | expr PLUS NUM { $$ = $1.as(Int32) + $3.as(Int32); events << \"add\"; };\n",
+    "input": "1+2+3+4+5+6+7+8+9+10+11+12+13+14+15+16",
+    "result": 136,
+    "diagnostics": 0,
+    "events": [
+      "num",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "start"
+    ]
+  },
+  {
+    "name": "overlap",
+    "source": "%locations\n%parse-param {events : Array(String)}\n%token KW WORD\n%lexer {\n skip / +/\n token KW \"if\" string\n token WORD /[a-z]+/ string\n}\n%%\nstart: words { $$ = $1; events << \"start\"; };\nwords: KW { $$ = $1.as(String).size; events << \"kw\"; }\n | WORD { $$ = $1.as(String).size; events << \"word\"; }\n | words KW { $$ = $1.as(Int32) + $2.as(String).size; events << \"kw\"; }\n | words WORD { $$ = $1.as(Int32) + $2.as(String).size; events << \"word\"; };\n",
+    "input": "if ifelse hello",
+    "result": 13,
+    "diagnostics": 0,
+    "events": [
+      "kw",
+      "word",
+      "word",
+      "start"
+    ]
+  },
+  {
+    "name": "recovery-valid",
+    "source": "%locations\n%parse-param {events : Array(String)}\n%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]+/ int\n token SEMI \";\"\n token BAD \"?\"\n}\n%%\nstart: NUM SEMI { $$ = $1; events << \"ok\"; }\n | error SEMI { $$ = -1; events << \"recover\"; };\n",
+    "input": "7;",
+    "result": 7,
+    "diagnostics": 0,
+    "events": [
+      "ok"
+    ]
+  },
+  {
+    "name": "recovery-malformed",
+    "source": "%locations\n%parse-param {events : Array(String)}\n%token NUM SEMI BAD\n%lexer {\n token NUM /[0-9]+/ int\n token SEMI \";\"\n token BAD \"?\"\n}\n%%\nstart: NUM SEMI { $$ = $1; events << \"ok\"; }\n | error SEMI { $$ = -1; events << \"recover\"; };\n",
+    "input": "??;",
+    "result": -1,
+    "diagnostics": 1,
+    "events": [
+      "recover"
+    ]
+  }
+]

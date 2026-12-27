@@ -1,13 +1,23 @@
 # C5 native PSLR qualification — complete
 
-Current result: **all 61 native core requirements pass with LAC**, with no
+C5 recorded result: **all 61 native core requirements pass with LAC**, with no
 failures, unknowns or exclusions. Default qualification executes 68 fixed + 200
 random + 50 random-pattern grammars (seed 0); Logos executes 68 fixed + 20 random
 + 10 random-pattern grammars (seed 1000). Both also pass 13 maintained additional
 grammars. [Default report](default.md), [Logos report](logos.md),
 [61-row checklist](../../handoff/generator/C5-requirements.csv).
 
-Maintained gates pass: lint 277 files; default/Logos 1,861 specs each; 52 focused
+**Frontend evidence correction (C6):** the original Logos-labelled oracle and
+runtime-projection builds used the unrecognized `use_logos_grammar_lexer` flag.
+Those runs exercised the default grammar frontend. Their raw reports are
+retained as provenance; corrected actual-Logos runs and executable frontend
+identity checks pass in [C6 receipts](../product-qualification/README.md), including
+[actual Logos](../product-qualification/oracle-logos.md) and
+[fresh default](../product-qualification/oracle-default.md) reports.
+The default-frontend catalog/fuzz results remain valid. Do not use the original
+Logos labels as proof of frontend coverage.
+
+Maintained gates at the C5 checkpoint pass: lint 277 files; default/Logos 1,861 specs each; 52 focused
 C5 contracts; C1 controls, C2's 100 configurations, C3's 40 configurations /
 1,060 real parser witness replays / 80 acceptance controls, C4's eight
 configurations / 37 checks each, and C5's 48 generated configurations / 100 full

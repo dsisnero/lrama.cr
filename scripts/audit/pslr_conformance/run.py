@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from regressions import execute
+from regressions import execute, check_frontend
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
@@ -37,8 +37,9 @@ def main():
     native = work / "native"
     command = ["crystal", "build", str(HERE / "native.cr"), "-o", str(native)]
     if args.frontend == "logos":
-        command.append("-Duse_logos_grammar_lexer")
+        command.append("-Duse_logos_lexer")
     execute(command, work / "build.log")
+    check_frontend(native, args.frontend, work / "frontend.log")
     os.environ["C5_NATIVE"] = str(native)
     report = work / "report.md"
     command = ["ruby", str(oracle_cli), "check", f"--command=ruby {HERE / 'adapter.rb'}",

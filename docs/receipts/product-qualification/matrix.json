@@ -1,0 +1,4876 @@
+{
+  "summary": {
+    "total": 188,
+    "current_supported_passes": 144,
+    "pinned_main_controls": 8,
+    "unprofiled_fallback_controls": 12,
+    "explicit_rejections": 24,
+    "unknown": 0
+  },
+  "cells": [
+    {
+      "case": "ordinary-main-default-lalr-none-default",
+      "status": "pass",
+      "version": "main",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-main-default-lalr-none-logos",
+      "status": "pass",
+      "version": "main",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-main-default-ielr-none-default",
+      "status": "pass",
+      "version": "main",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-main-default-ielr-none-logos",
+      "status": "pass",
+      "version": "main",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-main-logos-lalr-none-default",
+      "status": "pass",
+      "version": "main",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-main-logos-lalr-none-logos",
+      "status": "pass",
+      "version": "main",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-main-logos-ielr-none-default",
+      "status": "pass",
+      "version": "main",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-main-logos-ielr-none-logos",
+      "status": "pass",
+      "version": "main",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-default-lalr-none-default",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-default-lalr-none-logos",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-default-lalr-full-default",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-default-lalr-full-logos",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-default-ielr-none-default",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-default-ielr-none-logos",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-default-ielr-full-default",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-default-ielr-full-logos",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-logos-lalr-none-default",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-logos-lalr-none-logos",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-logos-lalr-full-default",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-logos-lalr-full-logos",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-logos-ielr-none-default",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-logos-ielr-none-logos",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-logos-ielr-full-default",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "ordinary-current-logos-ielr-full-logos",
+      "status": "pass",
+      "version": "current",
+      "baseline_pin": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "scenarios": 15,
+      "parses": 24,
+      "trace_sha256": "306a3290f9f4b5b507e5a9951afc54602aa676cd12bf89f4481d5061c6fb775e",
+      "axes": {
+        "recovery": "per maintained scenario",
+        "semantic_values": "primitive generic channel",
+        "parameters": "common/parse/lex per scenario",
+        "hooks": "per maintained scenario",
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/runtime_execution/cases.json"
+      }
+    },
+    {
+      "case": "interaction-y-default-lalr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-y-default-lalr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-y-default-lalr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-y-default-lalr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-y-default-lalr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-y-default-lalr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-y-default-lalr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-y-default-lalr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-y-default-ielr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-y-default-ielr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-y-default-ielr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-y-default-ielr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-y-default-ielr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-y-default-ielr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-y-default-ielr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-y-default-ielr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-y-default-pslr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-y-default-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-y-default-pslr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-y-default-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-crg-default-lalr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-crg-default-lalr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-crg-default-lalr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-crg-default-lalr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-crg-default-lalr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-crg-default-lalr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-crg-default-lalr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-crg-default-lalr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-crg-default-ielr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-crg-default-ielr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-crg-default-ielr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-crg-default-ielr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-crg-default-ielr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-crg-default-ielr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-crg-default-ielr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-crg-default-ielr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-crg-default-pslr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-crg-default-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-crg-default-pslr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-crg-default-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-y-logos-lalr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-y-logos-lalr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-y-logos-lalr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-y-logos-lalr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-y-logos-lalr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-y-logos-lalr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-y-logos-lalr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-y-logos-lalr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-y-logos-ielr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-y-logos-ielr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-y-logos-ielr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-y-logos-ielr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-y-logos-ielr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-y-logos-ielr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-y-logos-ielr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-y-logos-ielr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-y-logos-pslr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-y-logos-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.y",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-y-logos-pslr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-y-logos-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.y",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-crg-logos-lalr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-crg-logos-lalr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-crg-logos-lalr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-crg-logos-lalr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-crg-logos-lalr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-crg-logos-lalr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-crg-logos-lalr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-crg-logos-lalr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-crg-logos-ielr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-crg-logos-ielr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "interaction",
+      "trace_sha256": "39dd68c5a48508607ec9876aa6e0c0dc60c5c742531204da2b6ee5c1c827e0d2",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-crg-logos-ielr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-crg-logos-ielr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-crg-logos-ielr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-crg-logos-ielr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-crg-logos-ielr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-crg-logos-ielr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "interaction-crg-logos-pslr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "interaction-crg-logos-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "interaction",
+      "trace_sha256": "c87a4b97d36187ecabc6feeeeb5cc1667d1591e7ef756a588ab3389f52b2e7fc",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C2Value class / String / Bool",
+        "parameters": [
+          "common",
+          "parse",
+          "lex"
+        ],
+        "hooks": [
+          "shift",
+          "before_reduce",
+          "after_reduce",
+          "error_shift",
+          "pop"
+        ],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/interaction.crg",
+        "error_reductions": true,
+        "predicates": true,
+        "repair_declaration": true
+      }
+    },
+    {
+      "case": "repair-crg-logos-pslr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "repair-crg-logos-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "repair",
+      "trace_sha256": "251cf5ba444a63032aac4bf4315cc0ba847cb5e68738ed72f8e5f563fd29ff88",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "String",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/error_reduction_correctness/repair.crg",
+        "repairs": true
+      }
+    },
+    {
+      "case": "unsupported-pslr-none-y-default",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "default",
+      "backend": "any",
+      "lr": "pslr",
+      "lac": "none",
+      "workload": "configuration",
+      "boundary": "PSLR requires full LAC; explicit none rejects during validation",
+      "axes": {
+        "recovery": "not executed",
+        "semantic_values": "not executed",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": "not executed",
+        "source": "spec/fixtures/product_qualification/primitives.y"
+      }
+    },
+    {
+      "case": "primitives-y-default-lalr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-y-default-lalr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-y-default-lalr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "state-y-default-lalr-none-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "primitives-y-default-lalr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-y-default-lalr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-y-default-lalr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "state-y-default-lalr-full-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "primitives-y-default-ielr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-y-default-ielr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-y-default-ielr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "state-y-default-ielr-none-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "primitives-y-default-ielr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-y-default-ielr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-y-default-ielr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "state-y-default-ielr-full-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "primitives-y-default-pslr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-y-default-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-y-default-pslr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "state-y-default-pslr-full-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "unsupported-pslr-none-crg-default",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "any",
+      "lr": "pslr",
+      "lac": "none",
+      "workload": "configuration",
+      "boundary": "PSLR requires full LAC; explicit none rejects during validation",
+      "axes": {
+        "recovery": "not executed",
+        "semantic_values": "not executed",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": "not executed",
+        "source": "spec/fixtures/product_qualification/primitives.crg"
+      }
+    },
+    {
+      "case": "primitives-crg-default-lalr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-crg-default-lalr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-crg-default-lalr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "state-crg-default-lalr-none-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "primitives-crg-default-lalr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-crg-default-lalr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-crg-default-lalr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "state-crg-default-lalr-full-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "primitives-crg-default-ielr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-crg-default-ielr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-crg-default-ielr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "state-crg-default-ielr-none-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "primitives-crg-default-ielr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-crg-default-ielr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-crg-default-ielr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "state-crg-default-ielr-full-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "primitives-crg-default-pslr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-crg-default-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-crg-default-pslr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "state-crg-default-pslr-full-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "default",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "unsupported-pslr-none-y-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "any",
+      "lr": "pslr",
+      "lac": "none",
+      "workload": "configuration",
+      "boundary": "PSLR requires full LAC; explicit none rejects during validation",
+      "axes": {
+        "recovery": "not executed",
+        "semantic_values": "not executed",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": "not executed",
+        "source": "spec/fixtures/product_qualification/primitives.y"
+      }
+    },
+    {
+      "case": "primitives-y-logos-lalr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-y-logos-lalr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-y-logos-lalr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "state-y-logos-lalr-none-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "primitives-y-logos-lalr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-y-logos-lalr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-y-logos-lalr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "state-y-logos-lalr-full-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "primitives-y-logos-ielr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-y-logos-ielr-none-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-y-logos-ielr-none-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "state-y-logos-ielr-none-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "primitives-y-logos-ielr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-y-logos-ielr-full-logos",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-y-logos-ielr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "state-y-logos-ielr-full-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "primitives-y-logos-pslr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-y-logos-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.y",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-y-logos-pslr-full-default",
+      "status": "pass",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "state-y-logos-pslr-full-logos",
+      "status": "unsupported",
+      "language": "y",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.y"
+      }
+    },
+    {
+      "case": "unsupported-pslr-none-crg-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "any",
+      "lr": "pslr",
+      "lac": "none",
+      "workload": "configuration",
+      "boundary": "PSLR requires full LAC; explicit none rejects during validation",
+      "axes": {
+        "recovery": "not executed",
+        "semantic_values": "not executed",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": "not executed",
+        "source": "spec/fixtures/product_qualification/primitives.crg"
+      }
+    },
+    {
+      "case": "primitives-crg-logos-lalr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-crg-logos-lalr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-crg-logos-lalr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "state-crg-logos-lalr-none-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "none",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "primitives-crg-logos-lalr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-crg-logos-lalr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-crg-logos-lalr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "state-crg-logos-lalr-full-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "lalr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "primitives-crg-logos-ielr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-crg-logos-ielr-none-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-crg-logos-ielr-none-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "state-crg-logos-ielr-none-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "none",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "primitives-crg-logos-ielr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-crg-logos-ielr-full-logos",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-crg-logos-ielr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "state-crg-logos-ielr-full-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "ielr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "primitives-crg-logos-pslr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "376222adaaff3dec7f91720a2cb4a256885871da1ee14e2c5ce7d95fd1a99da4",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "primitives-crg-logos-pslr-full-logos",
+      "status": "fallback_control",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "primitives",
+      "trace_sha256": "dc236ccc1dc9b38ce997f2e0c107d39462430bdf1225ca36fdc746a355b4f083",
+      "boundary": "unprofiled Logos compatibility control; not general PSLR equivalence",
+      "axes": {
+        "recovery": false,
+        "semantic_values": "Int32 / Float64 / String / Bytes / C6Value struct",
+        "parameters": [],
+        "hooks": [],
+        "lexer_states": [
+          "INITIAL"
+        ],
+        "source": "spec/fixtures/product_qualification/primitives.crg",
+        "unicode_byte_spans": true
+      }
+    },
+    {
+      "case": "state-crg-logos-pslr-full-default",
+      "status": "pass",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "default",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "state",
+      "trace_sha256": "48e65f5529c67e66cda4e5d0e106620e18103bcf546f63374f17a4dda7455cf1",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    },
+    {
+      "case": "state-crg-logos-pslr-full-logos",
+      "status": "unsupported",
+      "language": "crg",
+      "frontend": "logos",
+      "backend": "logos",
+      "lr": "pslr",
+      "lac": "full",
+      "workload": "state",
+      "boundary": "non-INITIAL states explicitly reject at compile time",
+      "axes": {
+        "recovery": true,
+        "semantic_values": "C6State struct / String",
+        "parameters": [
+          "parse"
+        ],
+        "hooks": [
+          "shift",
+          "error_shift"
+        ],
+        "lexer_states": [
+          "INITIAL",
+          "STRING"
+        ],
+        "source": "spec/fixtures/product_qualification/state.crg"
+      }
+    }
+  ]
+}

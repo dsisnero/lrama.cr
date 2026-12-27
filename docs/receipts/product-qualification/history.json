@@ -1,0 +1,197 @@
+[
+  {
+    "name": "ordinary",
+    "command": [
+      "python3",
+      "scripts/audit/product_qualification.py",
+      "ordinary"
+    ],
+    "exit": 0,
+    "seconds": 171.66,
+    "log": "temp/c6-logs/ordinary-qualified.log",
+    "sha256": "db0ef2b996fdcdcab029515e951bf06db991901ce47c6ddf2bd43637a12dd614",
+    "receipt": "docs/receipts/product-qualification/history-00-ordinary.txt",
+    "receipt_sha256": "db0ef2b996fdcdcab029515e951bf06db991901ce47c6ddf2bd43637a12dd614"
+  },
+  {
+    "name": "smoke",
+    "command": [
+      "make",
+      "spec-product-smoke"
+    ],
+    "exit": 2,
+    "seconds": 7.23,
+    "log": "temp/c6-logs/smoke-qualified.log",
+    "sha256": "f8ee19c4a29bbf57b7fe3e7a2b4bf8e938e81d8323af25c0ee3341758b1cd939",
+    "receipt": "docs/receipts/product-qualification/history-01-smoke.txt",
+    "receipt_sha256": "f8ee19c4a29bbf57b7fe3e7a2b4bf8e938e81d8323af25c0ee3341758b1cd939"
+  },
+  {
+    "name": "smoke",
+    "command": [
+      "make",
+      "spec-product-smoke"
+    ],
+    "exit": 0,
+    "seconds": 23.28,
+    "log": "temp/c6-logs/smoke-resumed.log",
+    "sha256": "df27ac9185979fedbc92bbf174667c23eac647f8c3c0415835f53dd02b010c94",
+    "receipt": "docs/receipts/product-qualification/history-02-smoke.txt",
+    "receipt_sha256": "df27ac9185979fedbc92bbf174667c23eac647f8c3c0415835f53dd02b010c94"
+  },
+  {
+    "name": "interactions",
+    "command": [
+      "python3",
+      "scripts/audit/product_qualification.py",
+      "interactions"
+    ],
+    "exit": 1,
+    "seconds": 12.44,
+    "log": "temp/c6-logs/interactions-resumed.log",
+    "sha256": "e65013b14e01a9f520dd54c3aa91b90d07a579a8c814cd2dc0784bfe581d65e0",
+    "receipt": "docs/receipts/product-qualification/history-03-interactions.txt",
+    "receipt_sha256": "41576c5200ab66815c4d14ec839872a5b1238bbed478a074aec89564d0bb8660"
+  },
+  {
+    "name": "interactions",
+    "command": [
+      "python3",
+      "scripts/audit/product_qualification.py",
+      "interactions"
+    ],
+    "exit": 0,
+    "seconds": 270.28,
+    "log": "temp/c6-logs/interactions-final-matrix.log",
+    "sha256": "e68d76b74e51a4f5f419d6ae76ada7e71d4ca2e51affa4e9407d7fda9a433f48",
+    "receipt": "docs/receipts/product-qualification/history-04-interactions.txt",
+    "receipt_sha256": "e68d76b74e51a4f5f419d6ae76ada7e71d4ca2e51affa4e9407d7fda9a433f48"
+  },
+  {
+    "name": "boundaries",
+    "command": [
+      "python3",
+      "scripts/audit/product_qualification.py",
+      "boundaries"
+    ],
+    "exit": 1,
+    "seconds": 18.85,
+    "log": "temp/c6-logs/boundaries-final-matrix.log",
+    "sha256": "6940dedbeff8bdeced04e55764756221fa7f5a26192cfa2f8e24a01765055b17",
+    "receipt": "docs/receipts/product-qualification/history-05-boundaries.txt",
+    "receipt_sha256": "920499a25797e9cff02ccd27ef5b9d2699329bd99d64ebe46874b9136a06328a"
+  },
+  {
+    "name": "boundaries",
+    "command": [
+      "python3",
+      "scripts/audit/product_qualification.py",
+      "boundaries"
+    ],
+    "exit": 0,
+    "seconds": 170.59,
+    "log": "temp/c6-logs/boundaries-qualified-final.log",
+    "sha256": "afb0464722fb35bb43cfbe7d7eb6dd9d19222ce6c14e5b77fd94137f76e7de5e",
+    "receipt": "docs/receipts/product-qualification/history-06-boundaries.txt",
+    "receipt_sha256": "afb0464722fb35bb43cfbe7d7eb6dd9d19222ce6c14e5b77fd94137f76e7de5e"
+  },
+  {
+    "name": "performance",
+    "command": [
+      "python3",
+      "scripts/benchmarks/product.py"
+    ],
+    "exit": 1,
+    "seconds": 14.89,
+    "log": "temp/c6-logs/performance-qualified-final.log",
+    "sha256": "f8189e12acb7fe7d96a2f70ca75a98ed01a7ee43e6f3a5a718ac14cb0e46bbce",
+    "receipt": "docs/receipts/product-qualification/history-07-performance.txt",
+    "receipt_sha256": "276d4a0c7596f1d4195ca12a48ab5a32359512412d759f21024b91f4b60f6782"
+  },
+  {
+    "name": "performance",
+    "command": [
+      "python3",
+      "scripts/benchmarks/product.py"
+    ],
+    "exit": 1,
+    "seconds": 12.33,
+    "log": "temp/c6-logs/performance-acceptance.log",
+    "sha256": "eb9c7dce22ac3f969511af402fb33852db9188f516f2e86f02c0a27366e323ab",
+    "receipt": "docs/receipts/product-qualification/history-08-performance.txt",
+    "receipt_sha256": "14c4cb6504c653dc81669ce9f2100a494308f7c311edf69e20d84fca912f6cc7"
+  },
+  {
+    "name": "performance",
+    "command": [
+      "python3",
+      "scripts/benchmarks/product.py"
+    ],
+    "exit": 1,
+    "seconds": 11.95,
+    "log": "temp/c6-logs/performance-qualified-complete.log",
+    "sha256": "b3519b3cd3df9a5433c07b3394094f9ca5b2630218c564a790e13357a7a32886",
+    "receipt": "docs/receipts/product-qualification/history-09-performance.txt",
+    "receipt_sha256": "c0e372d69e0b29a5d769ca4f39012647073f587444a8e205d9f725397a11f8ac"
+  },
+  {
+    "name": "performance",
+    "command": [
+      "python3",
+      "scripts/benchmarks/product.py"
+    ],
+    "exit": 1,
+    "seconds": 37.21,
+    "log": "temp/c6-logs/performance-qualified.log",
+    "sha256": "a6f8687f829b31fbda5afa0a901364515f6dc82815c933f8937bf1f420c8cffb",
+    "receipt": "docs/receipts/product-qualification/history-10-performance.txt",
+    "receipt_sha256": "bc13cab39fccc8b522827393855274c241e6fd1c6fc7166df643b3306220eda2"
+  },
+  {
+    "name": "performance",
+    "command": [
+      "python3",
+      "scripts/benchmarks/product.py"
+    ],
+    "exit": 0,
+    "seconds": 39.28,
+    "log": "temp/c6-logs/performance-verified.log",
+    "sha256": "03c9b3abebeb7b02c252a207d25f5338852fd72b86bf6533e54509cbf3fc85ce",
+    "receipt": "docs/receipts/product-qualification/history-11-performance.txt",
+    "receipt_sha256": "03c9b3abebeb7b02c252a207d25f5338852fd72b86bf6533e54509cbf3fc85ce"
+  },
+  {
+    "name": "oracle-logos",
+    "command": [
+      "python3",
+      "scripts/audit/pslr_conformance/run.py",
+      "--frontend=logos",
+      "--random=20",
+      "--patterns=10",
+      "--seed=1000"
+    ],
+    "exit": 0,
+    "seconds": 347.35,
+    "log": "temp/c6-logs/oracle-logos-verified.log",
+    "sha256": "a798fa99f245f8c0e64d9f2ec9f0f3763bb0fd78ff8befd9945644802d83e0bc",
+    "receipt": "docs/receipts/product-qualification/history-12-oracle-logos.txt",
+    "receipt_sha256": "a798fa99f245f8c0e64d9f2ec9f0f3763bb0fd78ff8befd9945644802d83e0bc"
+  },
+  {
+    "name": "oracle-default",
+    "command": [
+      "python3",
+      "scripts/audit/pslr_conformance/run.py",
+      "--frontend=default",
+      "--random=0",
+      "--patterns=0",
+      "--seed=6000"
+    ],
+    "exit": 0,
+    "seconds": 309.02,
+    "log": "temp/c6-logs/oracle-default-verified.log",
+    "sha256": "efc0310601e13314d3d02c8ec490a65a45ff312f749facad8d8b81df348bbb2e",
+    "receipt": "docs/receipts/product-qualification/history-13-oracle-default.txt",
+    "receipt_sha256": "efc0310601e13314d3d02c8ec490a65a45ff312f749facad8d8b81df348bbb2e"
+  }
+]

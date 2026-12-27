@@ -86,6 +86,8 @@ CRG
 
 crystal run src/lrama/main.cr -- "$scratch/features.crg" -o "$scratch/crg_parser.cr"
 cat > "$scratch/driver.cr" <<'CR'
+actual_backend = {% if flag?(:use_logos_generated_lexer) %} "logos" {% else %} "default" {% end %}
+raise "Generated backend mismatch: #{actual_backend}" unless ARGV.shift? == actual_backend
 require "./crg_parser"
 
 ctx = [] of Int32
@@ -112,8 +114,8 @@ for backend in default logos; do
   flags=()
   if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
   crystal build ${flags[@]+"${flags[@]}"} "$scratch/crg_parser.cr" -o "$scratch/crg_$backend"
-  crystal build "$scratch/driver.cr" -o "$scratch/driver_$backend"
-  "$scratch/driver_$backend" > "$scratch/$backend.out"
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/driver.cr" -o "$scratch/driver_$backend"
+  "$scratch/driver_$backend" "$backend" > "$scratch/$backend.out"
   diff -u "$scratch/expected" "$scratch/$backend.out"
 done
 cat > "$scratch/advanced.crg" <<'CRG'
@@ -150,6 +152,8 @@ CRG
 
 crystal run src/lrama/main.cr -- "$scratch/advanced.crg" -o "$scratch/advanced_parser.cr"
 cat > "$scratch/advanced_driver.cr" <<'CR'
+actual_backend = {% if flag?(:use_logos_generated_lexer) %} "logos" {% else %} "default" {% end %}
+raise "Generated backend mismatch: #{actual_backend}" unless ARGV.shift? == actual_backend
 require "./advanced_parser"
 
 parser = AdvancedParser.new
@@ -163,8 +167,8 @@ for backend in default logos; do
   flags=()
   if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
   crystal build ${flags[@]+"${flags[@]}"} "$scratch/advanced_parser.cr" -o "$scratch/advanced_$backend"
-  crystal build "$scratch/advanced_driver.cr" -o "$scratch/advanced_driver_$backend"
-  "$scratch/advanced_driver_$backend" > "$scratch/advanced_$backend.out"
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/advanced_driver.cr" -o "$scratch/advanced_driver_$backend"
+  "$scratch/advanced_driver_$backend" "$backend" > "$scratch/advanced_$backend.out"
   diff -u "$scratch/advanced.expected" "$scratch/advanced_$backend.out"
 done
 cat > "$scratch/state.crg" <<'CRG'
@@ -563,6 +567,8 @@ end
 CRG
 crystal run src/lrama/main.cr -- "$scratch/pslr_lac.crg" -o "$scratch/pslr_lac_parser.cr"
 cat > "$scratch/pslr_lac_driver.cr" <<'CR'
+actual_backend = {% if flag?(:use_logos_generated_lexer) %} "logos" {% else %} "default" {% end %}
+raise "Generated backend mismatch: #{actual_backend}" unless ARGV.shift? == actual_backend
 require "./pslr_lac_parser"
 invalid_counter = [] of Int32
 invalid = PslrLacParser.new(invalid_counter)
@@ -581,8 +587,8 @@ for backend in default logos; do
   flags=()
   if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
   crystal build ${flags[@]+"${flags[@]}"} "$scratch/pslr_lac_parser.cr" -o "$scratch/pslr_lac_parser_$backend"
-  crystal build "$scratch/pslr_lac_driver.cr" -o "$scratch/pslr_lac_driver_$backend"
-  "$scratch/pslr_lac_driver_$backend" > "$scratch/pslr_lac_$backend.out"
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/pslr_lac_driver.cr" -o "$scratch/pslr_lac_driver_$backend"
+  "$scratch/pslr_lac_driver_$backend" "$backend" > "$scratch/pslr_lac_$backend.out"
   diff -u "$scratch/pslr_lac.expected" "$scratch/pslr_lac_$backend.out"
 done
 
@@ -662,6 +668,8 @@ end
 CRG
 crystal run src/lrama/main.cr -- "$scratch/heredoc.crg" -o "$scratch/heredoc_parser.cr"
 cat > "$scratch/heredoc_driver.cr" <<'CR'
+actual_backend = {% if flag?(:use_logos_generated_lexer) %} "logos" {% else %} "default" {% end %}
+raise "Generated backend mismatch: #{actual_backend}" unless ARGV.shift? == actual_backend
 require "./heredoc_parser"
 parser = HeredocParser.new
 status = parser.parse(HeredocParserLexer.new("hello"))
@@ -674,8 +682,8 @@ for backend in default logos; do
   flags=()
   if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
   crystal build ${flags[@]+"${flags[@]}"} "$scratch/heredoc_parser.cr" -o "$scratch/heredoc_$backend"
-  crystal build "$scratch/heredoc_driver.cr" -o "$scratch/heredoc_driver_$backend"
-  "$scratch/heredoc_driver_$backend" > "$scratch/heredoc_$backend.out"
+  crystal build ${flags[@]+"${flags[@]}"} "$scratch/heredoc_driver.cr" -o "$scratch/heredoc_driver_$backend"
+  "$scratch/heredoc_driver_$backend" "$backend" > "$scratch/heredoc_$backend.out"
   diff -u "$scratch/heredoc.expected" "$scratch/heredoc_$backend.out"
 done
 

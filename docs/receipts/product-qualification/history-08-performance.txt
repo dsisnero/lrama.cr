@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "<ROOT>/scripts/benchmarks/product.py", line 103, in <module>
+    main()
+    ~~~~^^
+  File "<ROOT>/scripts/benchmarks/product.py", line 44, in main
+    command(["crystal", "build", "--release", work / "program.cr", "-o", work / "program"], checkout, out / f"{version}-build-runtime.log")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<ROOT>/scripts/benchmarks/product.py", line 34, in command
+    raise RuntimeError(f"{log}: exit {code}: {log.read_text(errors='replace')[-3500:]}")
+RuntimeError: <ROOT>/temp/c6-performance/main-build-runtime.log: exit 1: Showing last frame. Use --error-trace for full trace.
+
+There was a problem expanding macro 'measure_product'
+
+Code in temp/c6-perf/program.cr:535:1
+
+ 535 | measure_product("ordinary", "lalr", "none", Product0Lalr, Product0LalrLexer, "1+2+3+4+5+6+7+8+9+10+11+12+13+14+15+16", 136, 0, ["num","add","add","add","add","add","add","add","add","add","add","add","add","add","add","add","start"])
+       ^
+Called macro defined in temp/c6-perf/program.cr:4:1
+
+ 4 | macro measure_product(workload, lr, lac, parser_class, lexer_class, input, expected_result, expected_diagnostics, expected_events)
+
+Which expanded to:
+
+   10 | cold_ms = cold_started.elapsed.total_milliseconds
+   11 | cold_allocated = GC.stats.total_bytes - cold_allocated
+ > 12 | raise "Result/status changed" unless status == 0 && parser.result == 136
+                                                                   ^-----
+Error: undefined method 'result' for Product0Lalr

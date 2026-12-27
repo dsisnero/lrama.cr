@@ -3,9 +3,9 @@
 ## Resume here
 
 **Small-context resume:** start with [START_HERE](handoff/generator/START_HERE.md)
-and only the active phase packet. C1-C4 are complete; executable opt-in Red
-seeds remain for C5; do not preload this entire history or interpret
-normal-gate Green as correctness acceptance.
+and only the active phase packet. C1-C5 implementations are complete; C6 is
+active, including correction of mislabelled Logos oracle runs. Follow the
+canonical queue rather than interpreting historical counts as acceptance.
 
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
@@ -19,13 +19,13 @@ normal-gate Green as correctness acceptance.
 - **Reference papers:** [papers/README.md](papers/README.md) (local PDFs + section map)
 - **Implementation:** `src/lrama/crg/{ast,lexer,parser,lowerer,synthetic}.cr`, `src/lrama/lexical_conflicts.cr`, `src/lrama/scanner_accepts.cr`, `src/lrama/state.cr`, `src/lrama/states.cr`, `src/lrama/table_builder.cr`, `src/lrama/generator/templates/parser.ecr`
 - **Fixtures/benchmarks/examples:** `spec/fixtures/pslr/*.crg`, `spec/integration/pslr_fixtures.sh`, `scripts/benchmarks/{pslr_generated,crg_vs_y}.{cr,sh}`, [PSLR results](../benchmarks/pslr_generated.md), [crg/y results](../benchmarks/crg_vs_y.md), [MiniLang](../examples/minilang.crg), [iCalendar](../examples/ical.crg)
-- **Current focus:** C1-C4 are complete ([C4 receipts](receipts/native-code-literals/README.md)).
-  C5 nullable-pattern intake and pinned PSLR qualification is next; run
-  `make spec-correctness-c5` and follow its packet. C5/C6 remain acceptance blockers;
-  convenience work is deferred. [Native literal contract](native-code-literals.md).
+- **Current focus:** C6 supported compatibility/performance qualification is active.
+  [Supported matrix](generator-qualification.md) and [live receipts](receipts/product-qualification/README.md)
+  distinguish supported passes, explicit rejections and unprofiled fallback controls.
+  Convenience work remains deferred. [Native literal contract](native-code-literals.md).
   [Findings, Red contracts and exit criteria](generator-correctness.md).
-- **Ordered Next up:** C5 nullable-pattern rejection and pinned PSLR conformance → compatibility/performance qualification. Finish each
-  phase's gates, evidence and commit/sync before advancing.
+- **Ordered Next up:** finish C6 matrix, corrected frontend qualification, matched
+  performance, fresh-checkout and shared gates; then commit/synchronize.
 - **Ease-of-use additions:** deferred until the correctness acceptance criteria pass.
   Visitors, ASDL, module composition and other optional roadmap items are not the
   active queue. Preserve existing `.y` behavior and explicit experimental boundaries.
@@ -54,7 +54,8 @@ branch inventory passes 1,982 rows with 17 known warnings; the shared stashed-wo
 ledger remains untouched. [C2 receipts](receipts/error-reduction-correctness/README.md)
 and [C1 receipts](receipts/token-profile-correctness/README.md).
 [Vendor/paper verification](pslr-verification.md) distinguishes our full-paper
-PSLR target from the vendor's tested no-LAC subset; two C5 intake gaps remain open.
+PSLR target from the vendor's tested no-LAC subset. C5 intake/model repairs are
+complete; C6 is correcting frontend execution evidence before final acceptance.
 
 Recorded gates at the review baseline (2026-12-25; not correctness acceptance):
 Independent review reran lint (251 files) and all 1,731 specs successfully, then

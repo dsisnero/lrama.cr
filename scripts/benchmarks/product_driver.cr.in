@@ -1,0 +1,58 @@
+require "json"
+
+macro measure_product(workload, lr, lac, parser_class, lexer_class, input, expected_result, expected_diagnostics, expected_events)
+  if ARGV.none?(&.starts_with?("--only=")) || ARGV.includes?("--only=" + {{workload}} + "/" + {{lr}})
+  events = [] of String
+  parser = {{parser_class}}.new(events)
+  input = {{input}}
+  expected_events = {{expected_events}}
+  expected_offsets = {{expected_diagnostics}} == 0 ? [] of Tuple(Int32, Int32) : [{0, 1}]
+  GC.collect
+  cold_allocated = GC.stats.total_bytes
+  cold_started = Time.instant
+  status = parser.parse({{lexer_class}}.new(input))
+  cold_ms = cold_started.elapsed.total_milliseconds
+  cold_allocated = GC.stats.total_bytes - cold_allocated
+  raise "Result/status changed" unless status == 0 && parser.measured_result == {{expected_result}}
+  raise "Action order changed" unless events == expected_events
+  raise "Diagnostic count changed" unless parser.diagnostics.size == {{expected_diagnostics}}
+  raise "Error position changed" unless parser.measured_error_offsets == expected_offsets
+  puts({kind: "proof", workload: {{workload}}, lr: {{lr}}, lac: {{lac}}, status: status,
+        result: parser.measured_result, error_offsets: parser.measured_error_offsets, diagnostics: parser.diagnostics.map { |diag| {diag.message, diag.labels.map { |label| {label.range.begin, label.range.end} }} }, events: events}.to_json)
+  unless ARGV.includes?("--prove")
+    puts({kind: "cold-runtime", workload: {{workload}}, lr: {{lr}}, milliseconds: cold_ms, allocated_bytes: cold_allocated}.to_json)
+  end
+  unless ARGV.includes?("--prove") || ARGV.includes?("--cold-only")
+  100.times do
+    events.clear
+    parser.measured_error_offsets.clear
+    raise "Warmup failed" unless parser.parse({{lexer_class}}.new(input)) == 0
+  end
+  3.times do |run|
+    iterations = 2000
+    checksum = 0_i64
+    errors = 0
+    GC.collect
+    allocated = GC.stats.total_bytes
+    started = Time.instant
+    iterations.times do
+      events.clear
+      parser.measured_error_offsets.clear
+      raise "Parse status changed" unless parser.parse({{lexer_class}}.new(input)) == 0
+      raise "Action trace changed" unless events == expected_events
+      raise "Diagnostic count changed" unless parser.diagnostics.size == {{expected_diagnostics}}
+      raise "Error position changed" unless parser.measured_error_offsets == expected_offsets
+      checksum += parser.measured_result.as(Int32)
+      errors += parser.diagnostics.size
+    end
+    milliseconds = started.elapsed.total_milliseconds
+    allocated = GC.stats.total_bytes - allocated
+    raise "Checksum changed" unless checksum == {{expected_result}} * iterations
+    raise "Error checksum changed" unless errors == {{expected_diagnostics}} * iterations
+    puts({kind: "runtime", workload: {{workload}}, lr: {{lr}}, lac: {{lac}}, run: run, iterations: iterations,
+          input_bytes: input.bytesize, milliseconds: milliseconds, allocated_bytes: allocated,
+          checksum: checksum, errors: errors}.to_json)
+  end
+  end
+  end
+end

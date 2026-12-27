@@ -1,0 +1,2 @@
+["\"hello world\"",0,"hello world",false,[],["shift","shift","shift","valid","shift"]]
+["\"?\"",0,"recovered",true,["syntax error, expected: TEXT"],["shift","error","error","shift","recovered","shift"]]

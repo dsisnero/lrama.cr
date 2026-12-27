@@ -1,0 +1,25 @@
+PASS ordinary-main-default-lalr-none-default
+PASS ordinary-main-default-lalr-none-logos
+PASS ordinary-main-default-ielr-none-default
+PASS ordinary-main-default-ielr-none-logos
+PASS ordinary-main-logos-lalr-none-default
+PASS ordinary-main-logos-lalr-none-logos
+PASS ordinary-main-logos-ielr-none-default
+PASS ordinary-main-logos-ielr-none-logos
+PASS ordinary-current-default-lalr-none-default
+PASS ordinary-current-default-lalr-none-logos
+PASS ordinary-current-default-lalr-full-default
+PASS ordinary-current-default-lalr-full-logos
+PASS ordinary-current-default-ielr-none-default
+PASS ordinary-current-default-ielr-none-logos
+PASS ordinary-current-default-ielr-full-default
+PASS ordinary-current-default-ielr-full-logos
+PASS ordinary-current-logos-lalr-none-default
+PASS ordinary-current-logos-lalr-none-logos
+PASS ordinary-current-logos-lalr-full-default
+PASS ordinary-current-logos-lalr-full-logos
+PASS ordinary-current-logos-ielr-none-default
+PASS ordinary-current-logos-ielr-none-logos
+PASS ordinary-current-logos-ielr-full-default
+PASS ordinary-current-logos-ielr-full-logos
+ordinary: 24 supported cells pass; 0 explicit rejections

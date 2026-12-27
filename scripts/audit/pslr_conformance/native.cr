@@ -1,6 +1,11 @@
 require "json"
 require "../../../src/lrama"
 
+if ARGV == ["--frontend"]
+  puts({% if flag?(:use_logos_lexer) %} "logos" {% else %} "default" {% end %})
+  exit
+end
+
 # Audit projection of the generator's actual length-precedence matrix.
 class Lrama::Generator::Crystal
   def audit_length_modes

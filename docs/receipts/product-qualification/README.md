@@ -1,0 +1,108 @@
+# C6 supported-product qualification — normal gates Green
+
+Current execution records contain **144 current supported passes**, eight pinned
+main controls, 12 explicitly labelled unprofiled fallback controls and 24
+explicit rejections; no unknown cells. [Matrix](matrix.json).
+Both actual grammar frontends pass all 61 native core requirements and 13
+additional grammars; corrected Logos also passes 20 random + 10 pattern grammars
+(seed 1000). [Default](oracle-default.md), [Logos](oracle-logos.md).
+
+Lint (280 files), default/Logos (1,895 specs each), full `make -j1 spec-crg`,
+native types, params/CLI lifecycle, LAC/iCalendar, Ruby/C hook controls and profiler
+integration pass. [Gate records](gates.json), [source/input hashes](inputs.json).
+Root inventory retains exactly the nine known missing Command-IO references;
+the shared store/stash and vendor pins are preserved. No Ruby ledger claims change.
+
+Repeated cold/warm generation/parsing, allocation and table/state/source-size
+measurements are recorded after explicit semantic comparisons.
+[Measurements](performance-report.md), [raw data](performance-results.json),
+[raw/projection compatibility](performance-compatibility.json). Diagnostic
+presentation extensions are retained; no raw diagnostic equivalence or speed
+improvement is claimed. Fixed workloads on one host do not prove universal scope.
+
+**Remaining:** fresh-checkout install/build, examples/samples, isolated real
+SQLite audit and final commit/synchronization. C6 is not closed at this checkpoint.
+
+## Findings and Red/Green history
+
+Baseline at `7cb9169`: preflight, lint (277 files), 1,861 specs pass. Root
+inventory retains exactly the nine known missing Command-IO references; preserve
+its shared store/stash. No ledger mutation or vendor update is made.
+
+## Executed Red
+
+`TMPDIR=$PWD/temp/c6-tmp CRYSTAL_CACHE_DIR=$PWD/.crystal-cache bash spec/integration/crg_frontend.sh`
+with executable backend identity assertions fails at the first Logos driver:
+[actual failure](backend-red.txt). It was compiled without the Logos flag and
+reports `Generated backend mismatch: default`. Four affected driver builds are
+being corrected; parser-only compile success was insufficient execution evidence.
+
+Compatibility, interaction matrix, performance, fresh-checkout and shared gates
+remain pending. This is not C6 acceptance.
+
+## Oracle frontend Red
+
+The C5 runners passed the unrecognized `-Duse_logos_grammar_lexer` flag.
+`native --frontend` now exposes the actual compiled grammar frontend. Building
+with the former flag and requiring Logos fails with [requested Logos / compiled
+default](oracle-frontend-red.txt). Both maintained runners now require the actual
+identity and use `-Duse_logos_lexer`. Prior C5 Logos-labelled reports describe
+default-frontend execution; corrected Logos qualification is pending here.
+
+Pinned main predates LAC. Its ordinary controls have no LAC implementation;
+current none/full modes compare against its non-LAC traces, with an executable
+assertion of every current parser's `LAC_ENABLED` constant. Initial exploratory
+runs passing an ignored LAC define to main are not counted as LAC coverage.
+
+## Unsupported configuration Red/Green
+
+`crystal spec spec/product_configuration_spec.cr` records 34 examples with 12
+contract failures: explicit unsupported PSLR LAC settings returned without an
+error. [Red](configuration-red.txt). After grammar validation rejects these
+requests, all 34 examples pass. Existing default/full aliases and ordinary
+LALR/IELR none/full modes remain controls. No existing assertion was removed.
+
+The first primitive `.y` fixture used a trailing type for two declarations,
+which binds only the last token. That compile/setup failure is corrected by
+separate explicit declarations; it is not counted as behavioral Red. Matrix
+qualification is still in progress.
+
+[Supported-domain interpretation and commands](../../generator-qualification.md).
+
+## LAC diagnostic boundary in the expanded matrix
+
+The initial expansion incorrectly reused full-LAC expected diagnostics for
+`none`. Exactly one row differed (`a b c`): the non-LAC expected-token helper
+excludes EOF, reporting `syntax error` / `error:C:[]`; full LAC reports expected
+EOF. `ParserCore#expected_tokens` at pinned main `c4155c4` and current source
+both explicitly exclude EOF on the non-LAC path. This is preserved ordinary
+behavior, not a new runtime defect. The separate C6 non-LAC expected trace
+records only that source-derived distinction; all existing C2 full-LAC and
+recovery assertions remain unchanged. This probe is not behavioral Red.
+
+The stateful recovery fixture also retains the established two error-token shift
+hooks before the bad lookahead is discarded (the same sequence covered by C2's
+recovery traces). Its initial hand expectation omitted the second hook. The
+runtime syntax-error branch and maintained C2 trace confirm both shifts; the new
+complete expectation now includes them. No runtime recovery change is made.
+
+## Benchmark representation/setup boundary
+
+Pinned main has no generated `result` API. Both benchmark versions use the same
+read-only accepted-stack-value observer, restricted to the workloads' Int32
+results; no baseline implementation is modified. Status, values, full actions
+and diagnostics must agree before measured runs start. Preparatory compiler
+failures (JSON literal rendering, the absent API and serialization of an uncast
+legacy value union) are setup failures, not behavioral Red or timing results.
+
+The benchmark's first raw-proof comparison stopped before timings: pinned main
+prints numeric token ID `258` and has no diagnostic-label support (its runtime
+contains an explicit location-label TODO); current emits `NUM` and a `0...1`
+label. These existing presentation extensions are retained, not reverted or
+silently ignored. Both versions now report the actual error-token Location
+through the same observer. On the fixed ASCII workloads it is `0...1` on both.
+The comparator requires these exact raw presentation differences and identical
+status, value, action order and observed error positions before timings begin.
+The resulting compatibility record keeps both raw records and their explicitly
+mapped semantic projection. This does not claim raw diagnostic equivalence or a
+speed improvement. No runtime diagnostic implementation changes are made.

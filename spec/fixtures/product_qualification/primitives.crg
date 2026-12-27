@@ -1,0 +1,34 @@
+grammar ProductPrimitives
+  start start
+  lr :@LR_TYPE@
+  locations
+  prologue <<<
+require "@RUNTIME@"
+struct C6Value
+  getter integer : Int32
+  getter number : Float64
+  getter word : String
+  getter bytes : Bytes
+
+  def initialize(@integer, @number, @word, @bytes)
+  end
+end
+  >>>
+  tokens do
+    skip /[ \t\r\n]+/
+    token I : Int32 = /[0-9]+/ do |text|
+      text.to_i32
+    end
+    token F : Float64 = /[0-9]+\.[0-9]+/ do |text|
+      text.to_f64
+    end
+    token S : String = "é"
+    token ID : String = "word"
+    token B : Bytes = "xy" do |text|
+      text.to_slice
+    end
+  end
+  rule start : C6Value
+    | i: I, f: F, s: S, id: ID, b: B => C6Value.new(i, f, s + id, b)
+  end
+end
