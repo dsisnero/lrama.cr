@@ -21,7 +21,12 @@ The review recommends fail-fast typed fallible actions before automatic semantic
 recovery, provenance/inspection tooling, and explicit value/trivia/entry-point
 contracts before optional visitors, modules or incremental architectures. Proposed
 features remain unimplemented; E2 is a queued contract, not a completed capability.
-Document/JSON/link checks and a fresh committed-clone inventory remain before closure.
+Document/JSON/link checks pass. A fresh real committed clone at `8e65935`, with no
+inherited store and real pinned vendor clones, audits 1,982 rows with the known
+17 provider warnings and stays clean: [result](committed-clone.json),
+[log](committed-clone-inventory.txt). This is structural audit evidence, not a
+vendor migration or new verification eligibility. Research review is complete;
+E2 and vendor triage remain separate proposed behavior/migration work.
 
 The later user request adds [blog/vendor update readiness](../../research/vendor-update-readiness-2026-12-28.md).
 Read-only GitHub metadata freezes master/release comparisons, including the API

@@ -1,0 +1,15 @@
+{
+  "commit": "8e659357f8bead12e1b3a5a40b374853dfc37193",
+  "command": [
+    "make",
+    "inventory-preflight",
+    "inventory"
+  ],
+  "exit_code": 0,
+  "rows": 1982,
+  "known_provider_warnings": 17,
+  "inherited_store": false,
+  "clean": true,
+  "raw_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637",
+  "qualification": "Structural bootstrap/audit only; no vendor migration, new parity claims or inherited verification eligibility."
+}

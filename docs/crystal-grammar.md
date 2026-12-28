@@ -780,8 +780,8 @@ Multi-statement action with non-Crystal fence:
 
 Fence rules:
 
-- `<<<` and `>>>` are not valid Crystal token sequences, so action content
-  cannot be confused with grammar structure.
+- `<<<` and `>>>` delimit multi-statement action content. Recognition depends
+  on the delimiter rules and Crystal-aware scanning below, not punctuation alone.
 - The closing `>>>` must appear on its own line (indentation allowed).
 - The `.crg` lexer scans action content with Crystal lexical awareness
   (strings, char literals, comments, heredocs, interpolation) while looking for

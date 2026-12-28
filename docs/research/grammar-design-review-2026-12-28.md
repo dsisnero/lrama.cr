@@ -19,6 +19,8 @@ LALR/IELR lexing and the explicit PSLR/backend boundaries.
 Change the priority order and tighten the semantic contracts. The main gaps are
 explainability, predictable semantic values and errors, source/trivia ownership,
 and a clear distinction between grammar syntax and optional AST infrastructure.
+Keep the existing action fences and their host-language-aware scanning; punctuation
+alone cannot prevent delimiter collisions in strings, heredocs or comments.
 Adding every attractive generator feature would make the language harder to
 learn and maintain. Do not redesign working punctuation merely for resemblance
 to Crystal; compatibility and understandable behavior matter more.
