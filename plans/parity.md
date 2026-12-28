@@ -4,7 +4,7 @@
 
 - **Current focus — `feat/crystal-generator-core`:** C1-C6 plus reviewed main
   Command repairs form the accepted pre-E1 baseline at `1372310`; acceptance passes.
-  [Current synchronization evidence](../docs/receipts/main-feature-sync/README.md).
+  [Branch separation/build evidence](../docs/receipts/branch-separation/README.md).
 - **Merged gates:** lint 280; default/Logos 1,919 each; full serial CRG aggregate,
   144 current cells/eight main controls/12 fallback controls/24 rejections; both
   actual oracles pass 61 requirements + 13 grammars (Logos 30 extra seeds).

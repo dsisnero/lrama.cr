@@ -16,5 +16,8 @@ the workspace path. Full C1-C6 acceptance remains retained evidence at the exact
 same runtime/test input checkpoint; no behavioral change or invented Red occurs.
 
 Root inventory still exits 2 with the known preserved shared-store/export
-mismatch. A fresh committed-clone audit is next. The core is an accepted native
-generator baseline, not whole-port/vendor equivalence. Counts/pins are unchanged.
+mismatch. A fresh real committed clone at `a8c42bb`, with no inherited store,
+passes inventory for all 1,982 rows with the known 17 provider warnings and stays
+clean: [result](core-clean-inventory.json), [log](core-clean-inventory.txt). The
+core is an accepted native generator baseline, not whole-port/vendor equivalence.
+Counts/pins are unchanged.
