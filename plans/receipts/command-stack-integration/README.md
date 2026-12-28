@@ -57,12 +57,14 @@ retaining CRG/PSLR, supported configuration/profiling and all existing acceptanc
 contracts. Replay feature acceptance before synchronizing the feature branch.
 No convenience API, residual sweep or resolver re-audit is started here.
 
-## Publication blocker
+## Publication — resolved by explicit approval
 
-Clean acceptance is complete on `chore/command-stack-acceptance`. Automatic
-approval review rejected the direct default-branch push because main publication
-was not explicitly authorized. No rejected commit/push command ran; remote main
-remains c4155c4. Publishing this non-default candidate is the safe reviewable result,
-not a merge or workaround. An explicit user approval is required before a
-fast-forward-only update to main. After approval, recheck main has not moved and
-publish the exact accepted candidate; replay affected checks if its base changes.
+Automatic approval review initially rejected direct default-branch publication.
+The candidate was published safely on `chore/command-stack-acceptance`, and the
+user then explicitly authorized fast-forwarding main. After rechecking its head
+and candidate ancestry, remote main advanced from `c4155c4` to accepted candidate
+`bd221e1b9605794f90af27a27da59402c11f3286` without force or source changes.
+Local/remote hashes matched after publication. `approval-blocker.json` preserves
+the initial rejection and its resolution; this documentation follow-up records
+publication status only. The accepted source, dependency pins, ledger seed and
+verification inputs are unchanged, so the clean acceptance remains applicable.

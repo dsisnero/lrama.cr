@@ -3,15 +3,15 @@
 ## Where we are
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
-- **Current focus:** Command stack clean acceptance complete on non-default
-  `chore/command-stack-acceptance`; remote main is still `c4155c4`. Automatic
-  review blocked the default push pending explicit approval. [Evidence/blocker](receipts/command-stack-integration/README.md).
-- **Next up — main publication approval, then feature synchronization:**
-  1. Obtain explicit approval for the exact reviewed candidate, recheck main's head,
-     then fast-forward only. Do not merge/push main through an indirect workaround.
-  2. After publication, merge main into an isolated generator feature checkout,
-     retaining CRG/PSLR/C1-C6 and replaying feature/Command acceptance before sync.
-  Preserve root feature code/store/stash; naming closed, opaque code caller-owned.
+- **Current focus:** accepted Command IO/runtime/semantic naming stack published
+  to main by explicitly authorized fast-forward from `c4155c4` to `bd221e1`.
+  [Clean acceptance and resolved publication blocker](receipts/command-stack-integration/README.md).
+- **Next up — isolated generator feature synchronization:**
+  1. Merge current main into an isolated `feat/crystal-idiomatic-generator` checkout,
+     retaining CRG/PSLR/C1-C6, validation/profiling and all existing assertions.
+  2. Replay feature and Command acceptance before synchronizing that branch;
+     preserve the root feature code, shared ledger and original stash during preparation.
+  Naming closed; opaque consumer code stays caller responsibility.
   Convenience APIs, residual qualification and resolver re-audit remain deferred.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -77,8 +77,8 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [Command clean acceptance](receipts/command-stack-integration/README.md), complete; main push blocked.
-- **Next phase:** approved main publication, then isolated generator-feature sync; resolver re-audit deferred.
+- **Latest phase:** [Command stack publication](receipts/command-stack-integration/README.md), complete.
+- **Next phase:** isolated generator-feature synchronization; resolver re-audit deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
