@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "command": "vendor-diff",
+  "config_sha256": "3ff5195ea699d92e3e9a32e7abd4a69baa7d5052cc610b2c937be813e836fd4c",
+  "result": {
+    "from": "18a4532868ed3a8099502b99526898722a41496b",
+    "to": "9d26e4afb26d6986ab748a5eda1910f0718b8533",
+    "ledger_revision": "18a4532868ed3a8099502b99526898722a41496b",
+    "language": "ruby",
+    "tracked": 2,
+    "compared": 2,
+    "unchanged": 2,
+    "changed": 0,
+    "moved": 0,
+    "retired": 0,
+    "added": 0,
+    "added_outside_scope": 0,
+    "tracked_path_roots": [
+      "sample.rb"
+    ],
+    "files": {
+      "from": "18a4532868ed3a8099502b99526898722a41496b",
+      "to": "9d26e4afb26d6986ab748a5eda1910f0718b8533",
+      "changed": 1,
+      "added": 0,
+      "deleted": 0,
+      "renamed": 0,
+      "modified": 1,
+      "by_category": {
+        "other": 1
+      },
+      "data_files": [],
+      "sample": [
+        {
+          "status": "M",
+          "path": "sample.rb",
+          "category": "other",
+          "old_path": null
+        }
+      ]
+    },
+    "units": []
+  }
+}
