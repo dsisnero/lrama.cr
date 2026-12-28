@@ -83,9 +83,13 @@ an empty/punctuation-only stem gives `Parser`. Names colliding with the generate
 runtime or optional lexer namespace receive the same prefix: `int32.cr` gives
 `ParserInt32`, `string.cr` gives `ParserString`, and `j_s_o_n.cr` gives `ParserJSON`.
 This policy is stable across both grammar frontends and generated lexer backends.
-Use the derived name in consumer code. Constants introduced only by your own
-prologue remain your responsibility; this policy does not analyze arbitrary Crystal
-code. `make spec-command-class-names` checks the reserved namespace and executes
+Simple declared semantic types also protect the parser and emitted companion
+names. For example, `ast_node.cr` with `%type <AstNode>` selects `ParserAstNode`.
+Further collisions add further `Parser` prefixes. `Lexer` and `LogosToken`
+companions participate only with lexer rules; the policy stays stable across backend
+flags. Use the selected name in consumer code. Undeclared constants introduced
+only by your own prologue remain your responsibility; this policy does not analyze
+arbitrary Crystal code. `make spec-command-class-names` checks the reserved namespace and executes
 all maintained naming cases with typed consumers.
 
 ## CLI command and reporter/tracer APIs

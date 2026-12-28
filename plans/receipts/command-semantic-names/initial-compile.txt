@@ -1,0 +1,7 @@
+Showing last frame. Use --error-trace for full trace.
+
+In temp/prologue-name-probe/ast_node.cr:28:7
+
+ 28 | class AstNode < Lrama::Runtime::TypedParser(::AstNodeSemanticTypes::Value)
+            ^
+Error: superclass mismatch for class AstNode (Lrama::Runtime::TypedParser(AstNode | Bool | Char | Float32 | Float64 | Int32 | Int64 | Slice(UInt8) | String | Symbol | Nil) for Reference)

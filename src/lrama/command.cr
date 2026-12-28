@@ -108,7 +108,7 @@ module Lrama
     end
 
     private def render_output(tables : Generator::Crystal::Tables, grammar : Grammar)
-      class_name = parser_class_name(@options.outfile)
+      class_name = semantic_parser_class_name(@options.outfile, grammar)
       output = IO::Memory.new
       Generator::Crystal.new(
         grammar,
@@ -119,6 +119,20 @@ module Lrama
         @options.cst?
       ).render(output)
       File.write(@options.outfile, output.to_s)
+    end
+
+    private def semantic_parser_class_name(output_path : String, grammar : Grammar) : String
+      name = parser_class_name(output_path)
+      types = grammar.symbols.compact_map(&.tag).map(&.member)
+      has_lexer = grammar.lexer_spec.try { |spec| !spec.rules.empty? } || false
+      loop do
+        generated_names = [name, "#{name}SemanticTypes"]
+        if has_lexer
+          generated_names << "#{name}Lexer" << "#{name}LogosToken"
+        end
+        return name unless types.any? { |type| generated_names.includes?(type) }
+        name = "Parser#{name}"
+      end
     end
 
     private def parser_class_name(output_path : String) : String

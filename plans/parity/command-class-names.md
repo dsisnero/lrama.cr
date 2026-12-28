@@ -60,7 +60,9 @@ Batches keep duplicate Parser fallback controls in separate compilation units.
 Stop at review of the stacked `fix/command-class-names` branch; it includes the
 published Command IO parent and is not merged into main. Arbitrary constants
 introduced only by consumer prologue code remain outside this reserved policy.
-If that boundary is selected next, first generate `ast_node.cr` from the maintained
+The declared semantic-type portion is now qualified; [current repair and handoff](command-semantic-names.md).
+
+Original queued probe: first generate `ast_node.cr` from the maintained
 AST fixture, adjusting its consumer reference to AstNode, then compile it against
 its prologue-defined class AstNode. Add a Red only if an actual supported mismatch
 is observed. Source evidence: Command accepts output paths without class semantics;

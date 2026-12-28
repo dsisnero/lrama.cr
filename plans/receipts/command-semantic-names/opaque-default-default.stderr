@@ -1,0 +1,7 @@
+Showing last frame. Use --error-trace for full trace.
+
+In temp/command-semantic-names/opaque/default.cr:30:7
+
+ 30 | class Ast < Lrama::Runtime::TypedParser(::AstSemanticTypes::Value)
+            ^
+Error: superclass mismatch for class Ast (Lrama::Runtime::TypedParser(AstNode | Bool | Char | Float32 | Float64 | Int32 | Int64 | Slice(UInt8) | String | Symbol | Nil) for Reference)

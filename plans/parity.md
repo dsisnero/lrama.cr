@@ -3,16 +3,13 @@
 ## Where we are
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
-
-- **Current focus:** runtime parser-name collision repair complete on stacked
-  `fix/command-class-names`, based on the published Command IO review `1458351`.
-  Review branches are not merged. [Evidence and next handoff](parity/command-class-names.md).
-- **Next up — feature-sized phases:**
-  1. Review the scoped class-name branch; 126 runtime/lexer names receive stable
-     prefixes, ordinary/numeric controls retain behavior. Stop at this handoff.
-  2. Queued only: probe `ast_node.cr` against the AST fixture's prologue-defined
-     AstNode class, adjusting its consumer reference and compiling before choosing
-     a contract. [Source, scope and exit checks](parity/command-class-names.md#concrete-next-handoff).
+- **Current focus:** declared semantic-type naming repair complete on stacked
+  `fix/command-semantic-names` after `ad5e9cb`; all three reviews remain unmerged.
+  [Evidence, boundaries and integration handoff](parity/command-semantic-names.md).
+- **Next up — review/integration:**
+  1. Inspect the scoped main-to-review diff for the three Command IO/naming repairs,
+     then replay the documented gates in a clean checkout before integration.
+  2. Preserve feature code/store/stash. Naming is closed; opaque code stays caller responsibility; no override/parser queued.
   Broader residual qualification and resolver re-audit remain deferred.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -78,13 +75,17 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [parser class-name review](parity/command-class-names.md), complete reviewable handoff.
-- **Next phase:** consumer-prologue name collision probe, queued handoff only; resolver re-audit deferred.
+- **Latest phase:** [semantic-name review](parity/command-semantic-names.md), complete reviewable handoff.
+- **Next phase:** scoped stack review/integration; naming queue closed, resolver re-audit deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
+- **Semantic-name gates (2026-12-27):** lint 223; default/Logos 1,644; 44 new and 528
+  prior typed parses, four negative compiles, IO/lifecycle/report and source Command
+  specs pass. Inventory 1,982 (17 warnings); 33 verified observations; two rows stay
+  partial at revision 7. [Receipts](receipts/command-semantic-names/README.md).
 - **Class-name gates (2026-12-27):** lint 223; default/Logos 1,633 each; 528 typed
   generated parses, IO/lifecycle/report and 17 source Command specs pass. Preflight
   and isolated inventory pass (1,982 rows; 17 known warnings). Porting verifies 396

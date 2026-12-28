@@ -252,3 +252,10 @@ its explicit reserved policy and executes 528 typed parser invocations, plus a
 source C control. These generated executions are excluded from direct verification
 counts. Run/render Command rows remain partial; no whole-method completion is
 claimed. [Evidence](../plans/receipts/command-class-names/README.md).
+
+`PORTING_WORKFLOW=plans/semantic-names-workflow.json` verifies eleven source output
+paths and eleven native naming contracts in each grammar frontend. Source does not
+certify Crystal class semantics. `make spec-command-semantic-names` separately runs
+44 typed AST consumers and four explicit opaque-prologue compile boundaries; those
+executions are excluded from receipt counts. Run/render rows remain partial.
+[Evidence](../plans/receipts/command-semantic-names/README.md).

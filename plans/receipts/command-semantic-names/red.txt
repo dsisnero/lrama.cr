@@ -1,0 +1,3961 @@
+................FFFFFFFFF..
+
+Failures:
+
+  1) keeps generated names separate from semantic types: parser
+     Failure/Error: File.read(output).should contain("class #{item["expected"].as_s} <")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "module AstNodeSemanticTypes\n" +
+       "  alias Value = Lrama::Runtime::Value | AstNode\n" +
+       "  alias Token = Lrama::Runtime::TypedToken(Value)\n" +
+       "  alias Lexer = Lrama::Runtime::TypedLexer(Value)\n" +
+       "end\n" +
+       "\n" +
+       "class AstNode < Lrama::Runtime::TypedParser(::AstNodeSemanticTypes::Value)\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_A = 3\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 4\n" +
+       "\n" +
+       "  YYSYMBOL_start = 5\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 4\n" +
+       "\n" +
+       "  YYPACT = [-3, -4, 1, -4]\n" +
+       "  YYPGOTO = [-4, -4]\n" +
+       "  YYDEFACT = [0, 2, 0, 1]\n" +
+       "  YYDEFGOTO = [0, 2]\n" +
+       "  YYTABLE = [1, 3]\n" +
+       "  YYCHECK = [3, 0]\n" +
+       "  YYR1 = [0, 4, 5]\n" +
+       "  YYR2 = [0, 2, 1]\n" +
+       "  YYLAST = 1\n" +
+       "  YYPACT_NINF = -4\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 3\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = false\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"258\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 5\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(::AstNodeSemanticTypes::Value), locations : Array(Lrama::Runtime::Location?)) : ::AstNodeSemanticTypes::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # start -> A\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "\n" +
+       "require \"logos\"\n" +
+       "{% end %}\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "Logos.define AstNodeLogosToken do\n" +
+       "  error_type Nil\n" +
+       "  token \"a\", :R0, priority: 1\n" +
+       "end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "class AstNodeLexer\n" +
+       "  include ::AstNodeSemanticTypes::Lexer\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  @logos_lexer : Logos::Lexer(AstNodeLogosToken, String, Logos::NoExtras, Nil)? = nil\n" +
+       "{% end %}\n" +
+       "\n" +
+       "{% unless flag?(:use_logos_generated_lexer) %}\n" +
+       "  YYLEX_TABLES = [\n" +
+       "    [\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1\n" +
+       "  ]\n" +
+       "  ]\n" +
+       "  YYLEX_ROW_WIDTH = 256\n" +
+       "  YYLEX_ROW_MAP = [\n" +
+       "    [] of Int32\n" +
+       "  ]\n" +
+       "  YYLEX_ACCEPTS = [\n" +
+       "    [-1, 0]\n" +
+       "  ]\n" +
+       "{% end %}\n" +
+       "  YYLEX_STATE_COUNT = 1\n" +
+       "  YYLEX_KIND = [1]\n" +
+       "  YYLEX_TOKEN = [AstNode::YYSYMBOL_A]\n" +
+       "  YYLEX_VALUE_KIND = [0]\n" +
+       "  YYLEX_KEYWORD = [0]\n" +
+       "  \n" +
+       "  \n" +
+       "  STATE_INITIAL = 0\n" +
+       "  \n" +
+       "\n" +
+       "  def initialize(@input : String)\n" +
+       "    @index = 0\n" +
+       "    @bytes = @input.to_slice\n" +
+       "    @length = @bytes.size\n" +
+       "    @state = STATE_INITIAL\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "  def begin(state : Int32)\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    raise \"Logos generated lexer currently supports only INITIAL state\" unless state == STATE_INITIAL\n" +
+       "    @state = state\n" +
+       "{% else %}\n" +
+       "    if state < 0 || state >= YYLEX_STATE_COUNT\n" +
+       "      raise \"Unknown lexer state: \#{state}\"\n" +
+       "    end\n" +
+       "    @state = state\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "  def next_token : ::AstNodeSemanticTypes::Token\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    lexer = @logos_lexer ||= AstNodeLogosToken.lexer(@input)\n" +
+       "    loop do\n" +
+       "      token = lexer.next\n" +
+       "      return eof_token if token.is_a?(Iterator::Stop)\n" +
+       "\n" +
+       "      result = token.as(Logos::Result(AstNodeLogosToken, Nil))\n" +
+       "      unless result.ok?\n" +
+       "        bad = lexer.slice.to_slice.first?\n" +
+       "        raise \"Unexpected character: \#{bad || 0_u8}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      span = lexer.span\n" +
+       "      rule_index = logos_rule_index(result.unwrap)\n" +
+       "      raise \"Unexpected token: \#{lexer.slice}\" if rule_index < 0\n" +
+       "      @index = span.end\n" +
+       "      return build_token(rule_index, span.begin, span.end - span.begin)\n" +
+       "    end\n" +
+       "{% else %}\n" +
+       "    while @index < @length\n" +
+       "      start = @index\n" +
+       "      dfa_state = 0\n" +
+       "      last_accept = -1\n" +
+       "      last_index = start\n" +
+       "      table = YYLEX_TABLES[@state]\n" +
+       "      row_map = YYLEX_ROW_MAP[@state]\n" +
+       "      use_row_map = !row_map.empty?\n" +
+       "      accept = YYLEX_ACCEPTS[@state]\n" +
+       "\n" +
+       "      while @index < @length\n" +
+       "        byte = @bytes[@index]\n" +
+       "        byte_value = byte.to_i\n" +
+       "        row_index = use_row_map ? row_map[dfa_state] : dfa_state\n" +
+       "        next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]\n" +
+       "        break if next_state < 0\n" +
+       "        dfa_state = next_state\n" +
+       "        @index += 1\n" +
+       "        rule = accept[dfa_state]\n" +
+       "        if rule >= 0\n" +
+       "          last_accept = rule\n" +
+       "          last_index = @index\n" +
+       "        end\n" +
+       "      end\n" +
+       "\n" +
+       "      if last_accept < 0\n" +
+       "        byte = @bytes[start]\n" +
+       "        raise \"Unexpected character: \#{byte}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      @index = last_index\n" +
+       "      if YYLEX_KIND[last_accept] == 0\n" +
+       "        next\n" +
+       "      end\n" +
+       "      return build_token(last_accept, start, last_index - start)\n" +
+       "    end\n" +
+       "\n" +
+       "    eof_token\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  private def logos_rule_index(token : AstNodeLogosToken) : Int32\n" +
+       "    case token\n" +
+       "    when .r0?\n" +
+       "      0\n" +
+       "    else\n" +
+       "      -1\n" +
+       "    end\n" +
+       "  end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "  private def eof_token\n" +
+       "\n" +
+       "    ::AstNodeSemanticTypes::Token.new(AstNode::YYEOF)\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  private def build_token(rule_index : Int32, start : Int32, length : Int32)\n" +
+       "    token_id = YYLEX_TOKEN[rule_index]\n" +
+       "\n" +
+       "    location = nil\n" +
+       "\n" +
+       "    \n" +
+       "    value_kind = YYLEX_VALUE_KIND[rule_index]\n" +
+       "    if value_kind == 0\n" +
+       "      return ::AstNodeSemanticTypes::Token.new(token_id, location: location)\n" +
+       "    end\n" +
+       "    value =\n" +
+       "      case value_kind\n" +
+       "      when 1\n" +
+       "        parse_int(start, length)\n" +
+       "      when 2\n" +
+       "        parse_float(start, length)\n" +
+       "      when 3\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 4\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 5\n" +
+       "        @bytes[start, length]\n" +
+       "      else\n" +
+       "        nil\n" +
+       "      end\n" +
+       "    ::AstNodeSemanticTypes::Token.new(token_id, value, location)\n" +
+       "  end\n" +
+       "\n" +
+       "  \n" +
+       "\n" +
+       "  private def parse_int(start : Int32, length : Int32)\n" +
+       "    value = 0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value = value * 10 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "\n" +
+       "  private def parse_float(start : Int32, length : Int32)\n" +
+       "    value = 0.0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      break if byte == 46\n" +
+       "      value = value * 10.0 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    return value if i >= length\n" +
+       "    i += 1\n" +
+       "    scale = 0.1\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value += (byte - 48) * scale\n" +
+       "      scale *= 0.1\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "class AstNode\n" +
+       "  def self.run(io : IO = STDIN)\n" +
+       "    input = io.gets_to_end\n" +
+       "    parser = new\n" +
+       "    parser.parse(AstNodeLexer.new(input))\n" +
+       "    parser\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: "class ParserAstNode <"
+
+     # spec/command_contracts_spec.cr:243
+
+  2) keeps generated names separate from semantic types: lexer
+     Failure/Error: File.read(output).should contain("class #{item["expected"].as_s} <")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "module AstSemanticTypes\n" +
+       "  alias Value = Lrama::Runtime::Value | AstLexer\n" +
+       "  alias Token = Lrama::Runtime::TypedToken(Value)\n" +
+       "  alias Lexer = Lrama::Runtime::TypedLexer(Value)\n" +
+       "end\n" +
+       "\n" +
+       "class Ast < Lrama::Runtime::TypedParser(::AstSemanticTypes::Value)\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_A = 3\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 4\n" +
+       "\n" +
+       "  YYSYMBOL_start = 5\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 4\n" +
+       "\n" +
+       "  YYPACT = [-3, -4, 1, -4]\n" +
+       "  YYPGOTO = [-4, -4]\n" +
+       "  YYDEFACT = [0, 2, 0, 1]\n" +
+       "  YYDEFGOTO = [0, 2]\n" +
+       "  YYTABLE = [1, 3]\n" +
+       "  YYCHECK = [3, 0]\n" +
+       "  YYR1 = [0, 4, 5]\n" +
+       "  YYR2 = [0, 2, 1]\n" +
+       "  YYLAST = 1\n" +
+       "  YYPACT_NINF = -4\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 3\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = false\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"258\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 5\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(::AstSemanticTypes::Value), locations : Array(Lrama::Runtime::Location?)) : ::AstSemanticTypes::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # start -> A\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "\n" +
+       "require \"logos\"\n" +
+       "{% end %}\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "Logos.define AstLogosToken do\n" +
+       "  error_type Nil\n" +
+       "  token \"a\", :R0, priority: 1\n" +
+       "end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "class AstLexer\n" +
+       "  include ::AstSemanticTypes::Lexer\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  @logos_lexer : Logos::Lexer(AstLogosToken, String, Logos::NoExtras, Nil)? = nil\n" +
+       "{% end %}\n" +
+       "\n" +
+       "{% unless flag?(:use_logos_generated_lexer) %}\n" +
+       "  YYLEX_TABLES = [\n" +
+       "    [\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1\n" +
+       "  ]\n" +
+       "  ]\n" +
+       "  YYLEX_ROW_WIDTH = 256\n" +
+       "  YYLEX_ROW_MAP = [\n" +
+       "    [] of Int32\n" +
+       "  ]\n" +
+       "  YYLEX_ACCEPTS = [\n" +
+       "    [-1, 0]\n" +
+       "  ]\n" +
+       "{% end %}\n" +
+       "  YYLEX_STATE_COUNT = 1\n" +
+       "  YYLEX_KIND = [1]\n" +
+       "  YYLEX_TOKEN = [Ast::YYSYMBOL_A]\n" +
+       "  YYLEX_VALUE_KIND = [0]\n" +
+       "  YYLEX_KEYWORD = [0]\n" +
+       "  \n" +
+       "  \n" +
+       "  STATE_INITIAL = 0\n" +
+       "  \n" +
+       "\n" +
+       "  def initialize(@input : String)\n" +
+       "    @index = 0\n" +
+       "    @bytes = @input.to_slice\n" +
+       "    @length = @bytes.size\n" +
+       "    @state = STATE_INITIAL\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "  def begin(state : Int32)\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    raise \"Logos generated lexer currently supports only INITIAL state\" unless state == STATE_INITIAL\n" +
+       "    @state = state\n" +
+       "{% else %}\n" +
+       "    if state < 0 || state >= YYLEX_STATE_COUNT\n" +
+       "      raise \"Unknown lexer state: \#{state}\"\n" +
+       "    end\n" +
+       "    @state = state\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "  def next_token : ::AstSemanticTypes::Token\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    lexer = @logos_lexer ||= AstLogosToken.lexer(@input)\n" +
+       "    loop do\n" +
+       "      token = lexer.next\n" +
+       "      return eof_token if token.is_a?(Iterator::Stop)\n" +
+       "\n" +
+       "      result = token.as(Logos::Result(AstLogosToken, Nil))\n" +
+       "      unless result.ok?\n" +
+       "        bad = lexer.slice.to_slice.first?\n" +
+       "        raise \"Unexpected character: \#{bad || 0_u8}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      span = lexer.span\n" +
+       "      rule_index = logos_rule_index(result.unwrap)\n" +
+       "      raise \"Unexpected token: \#{lexer.slice}\" if rule_index < 0\n" +
+       "      @index = span.end\n" +
+       "      return build_token(rule_index, span.begin, span.end - span.begin)\n" +
+       "    end\n" +
+       "{% else %}\n" +
+       "    while @index < @length\n" +
+       "      start = @index\n" +
+       "      dfa_state = 0\n" +
+       "      last_accept = -1\n" +
+       "      last_index = start\n" +
+       "      table = YYLEX_TABLES[@state]\n" +
+       "      row_map = YYLEX_ROW_MAP[@state]\n" +
+       "      use_row_map = !row_map.empty?\n" +
+       "      accept = YYLEX_ACCEPTS[@state]\n" +
+       "\n" +
+       "      while @index < @length\n" +
+       "        byte = @bytes[@index]\n" +
+       "        byte_value = byte.to_i\n" +
+       "        row_index = use_row_map ? row_map[dfa_state] : dfa_state\n" +
+       "        next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]\n" +
+       "        break if next_state < 0\n" +
+       "        dfa_state = next_state\n" +
+       "        @index += 1\n" +
+       "        rule = accept[dfa_state]\n" +
+       "        if rule >= 0\n" +
+       "          last_accept = rule\n" +
+       "          last_index = @index\n" +
+       "        end\n" +
+       "      end\n" +
+       "\n" +
+       "      if last_accept < 0\n" +
+       "        byte = @bytes[start]\n" +
+       "        raise \"Unexpected character: \#{byte}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      @index = last_index\n" +
+       "      if YYLEX_KIND[last_accept] == 0\n" +
+       "        next\n" +
+       "      end\n" +
+       "      return build_token(last_accept, start, last_index - start)\n" +
+       "    end\n" +
+       "\n" +
+       "    eof_token\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  private def logos_rule_index(token : AstLogosToken) : Int32\n" +
+       "    case token\n" +
+       "    when .r0?\n" +
+       "      0\n" +
+       "    else\n" +
+       "      -1\n" +
+       "    end\n" +
+       "  end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "  private def eof_token\n" +
+       "\n" +
+       "    ::AstSemanticTypes::Token.new(Ast::YYEOF)\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  private def build_token(rule_index : Int32, start : Int32, length : Int32)\n" +
+       "    token_id = YYLEX_TOKEN[rule_index]\n" +
+       "\n" +
+       "    location = nil\n" +
+       "\n" +
+       "    \n" +
+       "    value_kind = YYLEX_VALUE_KIND[rule_index]\n" +
+       "    if value_kind == 0\n" +
+       "      return ::AstSemanticTypes::Token.new(token_id, location: location)\n" +
+       "    end\n" +
+       "    value =\n" +
+       "      case value_kind\n" +
+       "      when 1\n" +
+       "        parse_int(start, length)\n" +
+       "      when 2\n" +
+       "        parse_float(start, length)\n" +
+       "      when 3\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 4\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 5\n" +
+       "        @bytes[start, length]\n" +
+       "      else\n" +
+       "        nil\n" +
+       "      end\n" +
+       "    ::AstSemanticTypes::Token.new(token_id, value, location)\n" +
+       "  end\n" +
+       "\n" +
+       "  \n" +
+       "\n" +
+       "  private def parse_int(start : Int32, length : Int32)\n" +
+       "    value = 0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value = value * 10 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "\n" +
+       "  private def parse_float(start : Int32, length : Int32)\n" +
+       "    value = 0.0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      break if byte == 46\n" +
+       "      value = value * 10.0 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    return value if i >= length\n" +
+       "    i += 1\n" +
+       "    scale = 0.1\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value += (byte - 48) * scale\n" +
+       "      scale *= 0.1\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "class Ast\n" +
+       "  def self.run(io : IO = STDIN)\n" +
+       "    input = io.gets_to_end\n" +
+       "    parser = new\n" +
+       "    parser.parse(AstLexer.new(input))\n" +
+       "    parser\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: "class ParserAst <"
+
+     # spec/command_contracts_spec.cr:243
+
+  3) keeps generated names separate from semantic types: semantic-module
+     Failure/Error: File.read(output).should contain("class #{item["expected"].as_s} <")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "module AstSemanticTypes\n" +
+       "  alias Value = Lrama::Runtime::Value | AstSemanticTypes\n" +
+       "  alias Token = Lrama::Runtime::TypedToken(Value)\n" +
+       "  alias Lexer = Lrama::Runtime::TypedLexer(Value)\n" +
+       "end\n" +
+       "\n" +
+       "class Ast < Lrama::Runtime::TypedParser(::AstSemanticTypes::Value)\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_A = 3\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 4\n" +
+       "\n" +
+       "  YYSYMBOL_start = 5\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 4\n" +
+       "\n" +
+       "  YYPACT = [-3, -4, 1, -4]\n" +
+       "  YYPGOTO = [-4, -4]\n" +
+       "  YYDEFACT = [0, 2, 0, 1]\n" +
+       "  YYDEFGOTO = [0, 2]\n" +
+       "  YYTABLE = [1, 3]\n" +
+       "  YYCHECK = [3, 0]\n" +
+       "  YYR1 = [0, 4, 5]\n" +
+       "  YYR2 = [0, 2, 1]\n" +
+       "  YYLAST = 1\n" +
+       "  YYPACT_NINF = -4\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 3\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = false\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"258\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 5\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(::AstSemanticTypes::Value), locations : Array(Lrama::Runtime::Location?)) : ::AstSemanticTypes::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # start -> A\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "\n" +
+       "require \"logos\"\n" +
+       "{% end %}\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "Logos.define AstLogosToken do\n" +
+       "  error_type Nil\n" +
+       "  token \"a\", :R0, priority: 1\n" +
+       "end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "class AstLexer\n" +
+       "  include ::AstSemanticTypes::Lexer\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  @logos_lexer : Logos::Lexer(AstLogosToken, String, Logos::NoExtras, Nil)? = nil\n" +
+       "{% end %}\n" +
+       "\n" +
+       "{% unless flag?(:use_logos_generated_lexer) %}\n" +
+       "  YYLEX_TABLES = [\n" +
+       "    [\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1\n" +
+       "  ]\n" +
+       "  ]\n" +
+       "  YYLEX_ROW_WIDTH = 256\n" +
+       "  YYLEX_ROW_MAP = [\n" +
+       "    [] of Int32\n" +
+       "  ]\n" +
+       "  YYLEX_ACCEPTS = [\n" +
+       "    [-1, 0]\n" +
+       "  ]\n" +
+       "{% end %}\n" +
+       "  YYLEX_STATE_COUNT = 1\n" +
+       "  YYLEX_KIND = [1]\n" +
+       "  YYLEX_TOKEN = [Ast::YYSYMBOL_A]\n" +
+       "  YYLEX_VALUE_KIND = [0]\n" +
+       "  YYLEX_KEYWORD = [0]\n" +
+       "  \n" +
+       "  \n" +
+       "  STATE_INITIAL = 0\n" +
+       "  \n" +
+       "\n" +
+       "  def initialize(@input : String)\n" +
+       "    @index = 0\n" +
+       "    @bytes = @input.to_slice\n" +
+       "    @length = @bytes.size\n" +
+       "    @state = STATE_INITIAL\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "  def begin(state : Int32)\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    raise \"Logos generated lexer currently supports only INITIAL state\" unless state == STATE_INITIAL\n" +
+       "    @state = state\n" +
+       "{% else %}\n" +
+       "    if state < 0 || state >= YYLEX_STATE_COUNT\n" +
+       "      raise \"Unknown lexer state: \#{state}\"\n" +
+       "    end\n" +
+       "    @state = state\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "  def next_token : ::AstSemanticTypes::Token\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    lexer = @logos_lexer ||= AstLogosToken.lexer(@input)\n" +
+       "    loop do\n" +
+       "      token = lexer.next\n" +
+       "      return eof_token if token.is_a?(Iterator::Stop)\n" +
+       "\n" +
+       "      result = token.as(Logos::Result(AstLogosToken, Nil))\n" +
+       "      unless result.ok?\n" +
+       "        bad = lexer.slice.to_slice.first?\n" +
+       "        raise \"Unexpected character: \#{bad || 0_u8}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      span = lexer.span\n" +
+       "      rule_index = logos_rule_index(result.unwrap)\n" +
+       "      raise \"Unexpected token: \#{lexer.slice}\" if rule_index < 0\n" +
+       "      @index = span.end\n" +
+       "      return build_token(rule_index, span.begin, span.end - span.begin)\n" +
+       "    end\n" +
+       "{% else %}\n" +
+       "    while @index < @length\n" +
+       "      start = @index\n" +
+       "      dfa_state = 0\n" +
+       "      last_accept = -1\n" +
+       "      last_index = start\n" +
+       "      table = YYLEX_TABLES[@state]\n" +
+       "      row_map = YYLEX_ROW_MAP[@state]\n" +
+       "      use_row_map = !row_map.empty?\n" +
+       "      accept = YYLEX_ACCEPTS[@state]\n" +
+       "\n" +
+       "      while @index < @length\n" +
+       "        byte = @bytes[@index]\n" +
+       "        byte_value = byte.to_i\n" +
+       "        row_index = use_row_map ? row_map[dfa_state] : dfa_state\n" +
+       "        next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]\n" +
+       "        break if next_state < 0\n" +
+       "        dfa_state = next_state\n" +
+       "        @index += 1\n" +
+       "        rule = accept[dfa_state]\n" +
+       "        if rule >= 0\n" +
+       "          last_accept = rule\n" +
+       "          last_index = @index\n" +
+       "        end\n" +
+       "      end\n" +
+       "\n" +
+       "      if last_accept < 0\n" +
+       "        byte = @bytes[start]\n" +
+       "        raise \"Unexpected character: \#{byte}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      @index = last_index\n" +
+       "      if YYLEX_KIND[last_accept] == 0\n" +
+       "        next\n" +
+       "      end\n" +
+       "      return build_token(last_accept, start, last_index - start)\n" +
+       "    end\n" +
+       "\n" +
+       "    eof_token\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  private def logos_rule_index(token : AstLogosToken) : Int32\n" +
+       "    case token\n" +
+       "    when .r0?\n" +
+       "      0\n" +
+       "    else\n" +
+       "      -1\n" +
+       "    end\n" +
+       "  end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "  private def eof_token\n" +
+       "\n" +
+       "    ::AstSemanticTypes::Token.new(Ast::YYEOF)\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  private def build_token(rule_index : Int32, start : Int32, length : Int32)\n" +
+       "    token_id = YYLEX_TOKEN[rule_index]\n" +
+       "\n" +
+       "    location = nil\n" +
+       "\n" +
+       "    \n" +
+       "    value_kind = YYLEX_VALUE_KIND[rule_index]\n" +
+       "    if value_kind == 0\n" +
+       "      return ::AstSemanticTypes::Token.new(token_id, location: location)\n" +
+       "    end\n" +
+       "    value =\n" +
+       "      case value_kind\n" +
+       "      when 1\n" +
+       "        parse_int(start, length)\n" +
+       "      when 2\n" +
+       "        parse_float(start, length)\n" +
+       "      when 3\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 4\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 5\n" +
+       "        @bytes[start, length]\n" +
+       "      else\n" +
+       "        nil\n" +
+       "      end\n" +
+       "    ::AstSemanticTypes::Token.new(token_id, value, location)\n" +
+       "  end\n" +
+       "\n" +
+       "  \n" +
+       "\n" +
+       "  private def parse_int(start : Int32, length : Int32)\n" +
+       "    value = 0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value = value * 10 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "\n" +
+       "  private def parse_float(start : Int32, length : Int32)\n" +
+       "    value = 0.0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      break if byte == 46\n" +
+       "      value = value * 10.0 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    return value if i >= length\n" +
+       "    i += 1\n" +
+       "    scale = 0.1\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value += (byte - 48) * scale\n" +
+       "      scale *= 0.1\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "class Ast\n" +
+       "  def self.run(io : IO = STDIN)\n" +
+       "    input = io.gets_to_end\n" +
+       "    parser = new\n" +
+       "    parser.parse(AstLexer.new(input))\n" +
+       "    parser\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: "class ParserAst <"
+
+     # spec/command_contracts_spec.cr:243
+
+  4) keeps generated names separate from semantic types: logos-token
+     Failure/Error: File.read(output).should contain("class #{item["expected"].as_s} <")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "module AstSemanticTypes\n" +
+       "  alias Value = Lrama::Runtime::Value | AstLogosToken\n" +
+       "  alias Token = Lrama::Runtime::TypedToken(Value)\n" +
+       "  alias Lexer = Lrama::Runtime::TypedLexer(Value)\n" +
+       "end\n" +
+       "\n" +
+       "class Ast < Lrama::Runtime::TypedParser(::AstSemanticTypes::Value)\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_A = 3\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 4\n" +
+       "\n" +
+       "  YYSYMBOL_start = 5\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 4\n" +
+       "\n" +
+       "  YYPACT = [-3, -4, 1, -4]\n" +
+       "  YYPGOTO = [-4, -4]\n" +
+       "  YYDEFACT = [0, 2, 0, 1]\n" +
+       "  YYDEFGOTO = [0, 2]\n" +
+       "  YYTABLE = [1, 3]\n" +
+       "  YYCHECK = [3, 0]\n" +
+       "  YYR1 = [0, 4, 5]\n" +
+       "  YYR2 = [0, 2, 1]\n" +
+       "  YYLAST = 1\n" +
+       "  YYPACT_NINF = -4\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 3\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = false\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"258\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 5\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(::AstSemanticTypes::Value), locations : Array(Lrama::Runtime::Location?)) : ::AstSemanticTypes::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # start -> A\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "\n" +
+       "require \"logos\"\n" +
+       "{% end %}\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "Logos.define AstLogosToken do\n" +
+       "  error_type Nil\n" +
+       "  token \"a\", :R0, priority: 1\n" +
+       "end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "class AstLexer\n" +
+       "  include ::AstSemanticTypes::Lexer\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  @logos_lexer : Logos::Lexer(AstLogosToken, String, Logos::NoExtras, Nil)? = nil\n" +
+       "{% end %}\n" +
+       "\n" +
+       "{% unless flag?(:use_logos_generated_lexer) %}\n" +
+       "  YYLEX_TABLES = [\n" +
+       "    [\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1\n" +
+       "  ]\n" +
+       "  ]\n" +
+       "  YYLEX_ROW_WIDTH = 256\n" +
+       "  YYLEX_ROW_MAP = [\n" +
+       "    [] of Int32\n" +
+       "  ]\n" +
+       "  YYLEX_ACCEPTS = [\n" +
+       "    [-1, 0]\n" +
+       "  ]\n" +
+       "{% end %}\n" +
+       "  YYLEX_STATE_COUNT = 1\n" +
+       "  YYLEX_KIND = [1]\n" +
+       "  YYLEX_TOKEN = [Ast::YYSYMBOL_A]\n" +
+       "  YYLEX_VALUE_KIND = [0]\n" +
+       "  YYLEX_KEYWORD = [0]\n" +
+       "  \n" +
+       "  \n" +
+       "  STATE_INITIAL = 0\n" +
+       "  \n" +
+       "\n" +
+       "  def initialize(@input : String)\n" +
+       "    @index = 0\n" +
+       "    @bytes = @input.to_slice\n" +
+       "    @length = @bytes.size\n" +
+       "    @state = STATE_INITIAL\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "  def begin(state : Int32)\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    raise \"Logos generated lexer currently supports only INITIAL state\" unless state == STATE_INITIAL\n" +
+       "    @state = state\n" +
+       "{% else %}\n" +
+       "    if state < 0 || state >= YYLEX_STATE_COUNT\n" +
+       "      raise \"Unknown lexer state: \#{state}\"\n" +
+       "    end\n" +
+       "    @state = state\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "  def next_token : ::AstSemanticTypes::Token\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    lexer = @logos_lexer ||= AstLogosToken.lexer(@input)\n" +
+       "    loop do\n" +
+       "      token = lexer.next\n" +
+       "      return eof_token if token.is_a?(Iterator::Stop)\n" +
+       "\n" +
+       "      result = token.as(Logos::Result(AstLogosToken, Nil))\n" +
+       "      unless result.ok?\n" +
+       "        bad = lexer.slice.to_slice.first?\n" +
+       "        raise \"Unexpected character: \#{bad || 0_u8}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      span = lexer.span\n" +
+       "      rule_index = logos_rule_index(result.unwrap)\n" +
+       "      raise \"Unexpected token: \#{lexer.slice}\" if rule_index < 0\n" +
+       "      @index = span.end\n" +
+       "      return build_token(rule_index, span.begin, span.end - span.begin)\n" +
+       "    end\n" +
+       "{% else %}\n" +
+       "    while @index < @length\n" +
+       "      start = @index\n" +
+       "      dfa_state = 0\n" +
+       "      last_accept = -1\n" +
+       "      last_index = start\n" +
+       "      table = YYLEX_TABLES[@state]\n" +
+       "      row_map = YYLEX_ROW_MAP[@state]\n" +
+       "      use_row_map = !row_map.empty?\n" +
+       "      accept = YYLEX_ACCEPTS[@state]\n" +
+       "\n" +
+       "      while @index < @length\n" +
+       "        byte = @bytes[@index]\n" +
+       "        byte_value = byte.to_i\n" +
+       "        row_index = use_row_map ? row_map[dfa_state] : dfa_state\n" +
+       "        next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]\n" +
+       "        break if next_state < 0\n" +
+       "        dfa_state = next_state\n" +
+       "        @index += 1\n" +
+       "        rule = accept[dfa_state]\n" +
+       "        if rule >= 0\n" +
+       "          last_accept = rule\n" +
+       "          last_index = @index\n" +
+       "        end\n" +
+       "      end\n" +
+       "\n" +
+       "      if last_accept < 0\n" +
+       "        byte = @bytes[start]\n" +
+       "        raise \"Unexpected character: \#{byte}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      @index = last_index\n" +
+       "      if YYLEX_KIND[last_accept] == 0\n" +
+       "        next\n" +
+       "      end\n" +
+       "      return build_token(last_accept, start, last_index - start)\n" +
+       "    end\n" +
+       "\n" +
+       "    eof_token\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  private def logos_rule_index(token : AstLogosToken) : Int32\n" +
+       "    case token\n" +
+       "    when .r0?\n" +
+       "      0\n" +
+       "    else\n" +
+       "      -1\n" +
+       "    end\n" +
+       "  end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "  private def eof_token\n" +
+       "\n" +
+       "    ::AstSemanticTypes::Token.new(Ast::YYEOF)\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  private def build_token(rule_index : Int32, start : Int32, length : Int32)\n" +
+       "    token_id = YYLEX_TOKEN[rule_index]\n" +
+       "\n" +
+       "    location = nil\n" +
+       "\n" +
+       "    \n" +
+       "    value_kind = YYLEX_VALUE_KIND[rule_index]\n" +
+       "    if value_kind == 0\n" +
+       "      return ::AstSemanticTypes::Token.new(token_id, location: location)\n" +
+       "    end\n" +
+       "    value =\n" +
+       "      case value_kind\n" +
+       "      when 1\n" +
+       "        parse_int(start, length)\n" +
+       "      when 2\n" +
+       "        parse_float(start, length)\n" +
+       "      when 3\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 4\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 5\n" +
+       "        @bytes[start, length]\n" +
+       "      else\n" +
+       "        nil\n" +
+       "      end\n" +
+       "    ::AstSemanticTypes::Token.new(token_id, value, location)\n" +
+       "  end\n" +
+       "\n" +
+       "  \n" +
+       "\n" +
+       "  private def parse_int(start : Int32, length : Int32)\n" +
+       "    value = 0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value = value * 10 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "\n" +
+       "  private def parse_float(start : Int32, length : Int32)\n" +
+       "    value = 0.0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      break if byte == 46\n" +
+       "      value = value * 10.0 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    return value if i >= length\n" +
+       "    i += 1\n" +
+       "    scale = 0.1\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value += (byte - 48) * scale\n" +
+       "      scale *= 0.1\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "class Ast\n" +
+       "  def self.run(io : IO = STDIN)\n" +
+       "    input = io.gets_to_end\n" +
+       "    parser = new\n" +
+       "    parser.parse(AstLexer.new(input))\n" +
+       "    parser\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: "class ParserAst <"
+
+     # spec/command_contracts_spec.cr:243
+
+  5) keeps generated names separate from semantic types: repeated-prefix
+     Failure/Error: File.read(output).should contain("class #{item["expected"].as_s} <")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "module AstNodeSemanticTypes\n" +
+       "  alias Value = Lrama::Runtime::Value | AstNode | ParserAstNode\n" +
+       "  alias Token = Lrama::Runtime::TypedToken(Value)\n" +
+       "  alias Lexer = Lrama::Runtime::TypedLexer(Value)\n" +
+       "end\n" +
+       "\n" +
+       "class AstNode < Lrama::Runtime::TypedParser(::AstNodeSemanticTypes::Value)\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_A = 3\n" +
+       "\n" +
+       "  YYSYMBOL_EXTRA0 = 4\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 5\n" +
+       "\n" +
+       "  YYSYMBOL_start = 6\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 5\n" +
+       "\n" +
+       "  YYPACT = [-3, -4, 1, -4]\n" +
+       "  YYPGOTO = [-4, -4]\n" +
+       "  YYDEFACT = [0, 2, 0, 1]\n" +
+       "  YYDEFGOTO = [0, 2]\n" +
+       "  YYTABLE = [1, 3]\n" +
+       "  YYCHECK = [3, 0]\n" +
+       "  YYR1 = [0, 5, 6]\n" +
+       "  YYR2 = [0, 2, 1]\n" +
+       "  YYLAST = 1\n" +
+       "  YYPACT_NINF = -4\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 3\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = false\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"258\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"259\"\n" +
+       "    \n" +
+       "    when 5\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 6\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(::AstNodeSemanticTypes::Value), locations : Array(Lrama::Runtime::Location?)) : ::AstNodeSemanticTypes::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # start -> A\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "\n" +
+       "require \"logos\"\n" +
+       "{% end %}\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "Logos.define AstNodeLogosToken do\n" +
+       "  error_type Nil\n" +
+       "  token \"a\", :R0, priority: 1\n" +
+       "end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "class AstNodeLexer\n" +
+       "  include ::AstNodeSemanticTypes::Lexer\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  @logos_lexer : Logos::Lexer(AstNodeLogosToken, String, Logos::NoExtras, Nil)? = nil\n" +
+       "{% end %}\n" +
+       "\n" +
+       "{% unless flag?(:use_logos_generated_lexer) %}\n" +
+       "  YYLEX_TABLES = [\n" +
+       "    [\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1\n" +
+       "  ]\n" +
+       "  ]\n" +
+       "  YYLEX_ROW_WIDTH = 256\n" +
+       "  YYLEX_ROW_MAP = [\n" +
+       "    [] of Int32\n" +
+       "  ]\n" +
+       "  YYLEX_ACCEPTS = [\n" +
+       "    [-1, 0]\n" +
+       "  ]\n" +
+       "{% end %}\n" +
+       "  YYLEX_STATE_COUNT = 1\n" +
+       "  YYLEX_KIND = [1]\n" +
+       "  YYLEX_TOKEN = [AstNode::YYSYMBOL_A]\n" +
+       "  YYLEX_VALUE_KIND = [0]\n" +
+       "  YYLEX_KEYWORD = [0]\n" +
+       "  \n" +
+       "  \n" +
+       "  STATE_INITIAL = 0\n" +
+       "  \n" +
+       "\n" +
+       "  def initialize(@input : String)\n" +
+       "    @index = 0\n" +
+       "    @bytes = @input.to_slice\n" +
+       "    @length = @bytes.size\n" +
+       "    @state = STATE_INITIAL\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "  def begin(state : Int32)\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    raise \"Logos generated lexer currently supports only INITIAL state\" unless state == STATE_INITIAL\n" +
+       "    @state = state\n" +
+       "{% else %}\n" +
+       "    if state < 0 || state >= YYLEX_STATE_COUNT\n" +
+       "      raise \"Unknown lexer state: \#{state}\"\n" +
+       "    end\n" +
+       "    @state = state\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "  def next_token : ::AstNodeSemanticTypes::Token\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    lexer = @logos_lexer ||= AstNodeLogosToken.lexer(@input)\n" +
+       "    loop do\n" +
+       "      token = lexer.next\n" +
+       "      return eof_token if token.is_a?(Iterator::Stop)\n" +
+       "\n" +
+       "      result = token.as(Logos::Result(AstNodeLogosToken, Nil))\n" +
+       "      unless result.ok?\n" +
+       "        bad = lexer.slice.to_slice.first?\n" +
+       "        raise \"Unexpected character: \#{bad || 0_u8}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      span = lexer.span\n" +
+       "      rule_index = logos_rule_index(result.unwrap)\n" +
+       "      raise \"Unexpected token: \#{lexer.slice}\" if rule_index < 0\n" +
+       "      @index = span.end\n" +
+       "      return build_token(rule_index, span.begin, span.end - span.begin)\n" +
+       "    end\n" +
+       "{% else %}\n" +
+       "    while @index < @length\n" +
+       "      start = @index\n" +
+       "      dfa_state = 0\n" +
+       "      last_accept = -1\n" +
+       "      last_index = start\n" +
+       "      table = YYLEX_TABLES[@state]\n" +
+       "      row_map = YYLEX_ROW_MAP[@state]\n" +
+       "      use_row_map = !row_map.empty?\n" +
+       "      accept = YYLEX_ACCEPTS[@state]\n" +
+       "\n" +
+       "      while @index < @length\n" +
+       "        byte = @bytes[@index]\n" +
+       "        byte_value = byte.to_i\n" +
+       "        row_index = use_row_map ? row_map[dfa_state] : dfa_state\n" +
+       "        next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]\n" +
+       "        break if next_state < 0\n" +
+       "        dfa_state = next_state\n" +
+       "        @index += 1\n" +
+       "        rule = accept[dfa_state]\n" +
+       "        if rule >= 0\n" +
+       "          last_accept = rule\n" +
+       "          last_index = @index\n" +
+       "        end\n" +
+       "      end\n" +
+       "\n" +
+       "      if last_accept < 0\n" +
+       "        byte = @bytes[start]\n" +
+       "        raise \"Unexpected character: \#{byte}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      @index = last_index\n" +
+       "      if YYLEX_KIND[last_accept] == 0\n" +
+       "        next\n" +
+       "      end\n" +
+       "      return build_token(last_accept, start, last_index - start)\n" +
+       "    end\n" +
+       "\n" +
+       "    eof_token\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  private def logos_rule_index(token : AstNodeLogosToken) : Int32\n" +
+       "    case token\n" +
+       "    when .r0?\n" +
+       "      0\n" +
+       "    else\n" +
+       "      -1\n" +
+       "    end\n" +
+       "  end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "  private def eof_token\n" +
+       "\n" +
+       "    ::AstNodeSemanticTypes::Token.new(AstNode::YYEOF)\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  private def build_token(rule_index : Int32, start : Int32, length : Int32)\n" +
+       "    token_id = YYLEX_TOKEN[rule_index]\n" +
+       "\n" +
+       "    location = nil\n" +
+       "\n" +
+       "    \n" +
+       "    value_kind = YYLEX_VALUE_KIND[rule_index]\n" +
+       "    if value_kind == 0\n" +
+       "      return ::AstNodeSemanticTypes::Token.new(token_id, location: location)\n" +
+       "    end\n" +
+       "    value =\n" +
+       "      case value_kind\n" +
+       "      when 1\n" +
+       "        parse_int(start, length)\n" +
+       "      when 2\n" +
+       "        parse_float(start, length)\n" +
+       "      when 3\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 4\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 5\n" +
+       "        @bytes[start, length]\n" +
+       "      else\n" +
+       "        nil\n" +
+       "      end\n" +
+       "    ::AstNodeSemanticTypes::Token.new(token_id, value, location)\n" +
+       "  end\n" +
+       "\n" +
+       "  \n" +
+       "\n" +
+       "  private def parse_int(start : Int32, length : Int32)\n" +
+       "    value = 0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value = value * 10 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "\n" +
+       "  private def parse_float(start : Int32, length : Int32)\n" +
+       "    value = 0.0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      break if byte == 46\n" +
+       "      value = value * 10.0 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    return value if i >= length\n" +
+       "    i += 1\n" +
+       "    scale = 0.1\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value += (byte - 48) * scale\n" +
+       "      scale *= 0.1\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "class AstNode\n" +
+       "  def self.run(io : IO = STDIN)\n" +
+       "    input = io.gets_to_end\n" +
+       "    parser = new\n" +
+       "    parser.parse(AstNodeLexer.new(input))\n" +
+       "    parser\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: "class ParserParserAstNode <"
+
+     # spec/command_contracts_spec.cr:243
+
+  6) keeps generated names separate from semantic types: mixed-family
+     Failure/Error: File.read(output).should contain("class #{item["expected"].as_s} <")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "module AstSemanticTypes\n" +
+       "  alias Value = Lrama::Runtime::Value | Ast | ParserAstLexer\n" +
+       "  alias Token = Lrama::Runtime::TypedToken(Value)\n" +
+       "  alias Lexer = Lrama::Runtime::TypedLexer(Value)\n" +
+       "end\n" +
+       "\n" +
+       "class Ast < Lrama::Runtime::TypedParser(::AstSemanticTypes::Value)\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_A = 3\n" +
+       "\n" +
+       "  YYSYMBOL_EXTRA0 = 4\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 5\n" +
+       "\n" +
+       "  YYSYMBOL_start = 6\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 5\n" +
+       "\n" +
+       "  YYPACT = [-3, -4, 1, -4]\n" +
+       "  YYPGOTO = [-4, -4]\n" +
+       "  YYDEFACT = [0, 2, 0, 1]\n" +
+       "  YYDEFGOTO = [0, 2]\n" +
+       "  YYTABLE = [1, 3]\n" +
+       "  YYCHECK = [3, 0]\n" +
+       "  YYR1 = [0, 5, 6]\n" +
+       "  YYR2 = [0, 2, 1]\n" +
+       "  YYLAST = 1\n" +
+       "  YYPACT_NINF = -4\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 3\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = false\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"258\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"259\"\n" +
+       "    \n" +
+       "    when 5\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 6\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(::AstSemanticTypes::Value), locations : Array(Lrama::Runtime::Location?)) : ::AstSemanticTypes::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # start -> A\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "\n" +
+       "require \"logos\"\n" +
+       "{% end %}\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "Logos.define AstLogosToken do\n" +
+       "  error_type Nil\n" +
+       "  token \"a\", :R0, priority: 1\n" +
+       "end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "class AstLexer\n" +
+       "  include ::AstSemanticTypes::Lexer\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  @logos_lexer : Logos::Lexer(AstLogosToken, String, Logos::NoExtras, Nil)? = nil\n" +
+       "{% end %}\n" +
+       "\n" +
+       "{% unless flag?(:use_logos_generated_lexer) %}\n" +
+       "  YYLEX_TABLES = [\n" +
+       "    [\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1\n" +
+       "  ]\n" +
+       "  ]\n" +
+       "  YYLEX_ROW_WIDTH = 256\n" +
+       "  YYLEX_ROW_MAP = [\n" +
+       "    [] of Int32\n" +
+       "  ]\n" +
+       "  YYLEX_ACCEPTS = [\n" +
+       "    [-1, 0]\n" +
+       "  ]\n" +
+       "{% end %}\n" +
+       "  YYLEX_STATE_COUNT = 1\n" +
+       "  YYLEX_KIND = [1]\n" +
+       "  YYLEX_TOKEN = [Ast::YYSYMBOL_A]\n" +
+       "  YYLEX_VALUE_KIND = [0]\n" +
+       "  YYLEX_KEYWORD = [0]\n" +
+       "  \n" +
+       "  \n" +
+       "  STATE_INITIAL = 0\n" +
+       "  \n" +
+       "\n" +
+       "  def initialize(@input : String)\n" +
+       "    @index = 0\n" +
+       "    @bytes = @input.to_slice\n" +
+       "    @length = @bytes.size\n" +
+       "    @state = STATE_INITIAL\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "  def begin(state : Int32)\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    raise \"Logos generated lexer currently supports only INITIAL state\" unless state == STATE_INITIAL\n" +
+       "    @state = state\n" +
+       "{% else %}\n" +
+       "    if state < 0 || state >= YYLEX_STATE_COUNT\n" +
+       "      raise \"Unknown lexer state: \#{state}\"\n" +
+       "    end\n" +
+       "    @state = state\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "  def next_token : ::AstSemanticTypes::Token\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    lexer = @logos_lexer ||= AstLogosToken.lexer(@input)\n" +
+       "    loop do\n" +
+       "      token = lexer.next\n" +
+       "      return eof_token if token.is_a?(Iterator::Stop)\n" +
+       "\n" +
+       "      result = token.as(Logos::Result(AstLogosToken, Nil))\n" +
+       "      unless result.ok?\n" +
+       "        bad = lexer.slice.to_slice.first?\n" +
+       "        raise \"Unexpected character: \#{bad || 0_u8}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      span = lexer.span\n" +
+       "      rule_index = logos_rule_index(result.unwrap)\n" +
+       "      raise \"Unexpected token: \#{lexer.slice}\" if rule_index < 0\n" +
+       "      @index = span.end\n" +
+       "      return build_token(rule_index, span.begin, span.end - span.begin)\n" +
+       "    end\n" +
+       "{% else %}\n" +
+       "    while @index < @length\n" +
+       "      start = @index\n" +
+       "      dfa_state = 0\n" +
+       "      last_accept = -1\n" +
+       "      last_index = start\n" +
+       "      table = YYLEX_TABLES[@state]\n" +
+       "      row_map = YYLEX_ROW_MAP[@state]\n" +
+       "      use_row_map = !row_map.empty?\n" +
+       "      accept = YYLEX_ACCEPTS[@state]\n" +
+       "\n" +
+       "      while @index < @length\n" +
+       "        byte = @bytes[@index]\n" +
+       "        byte_value = byte.to_i\n" +
+       "        row_index = use_row_map ? row_map[dfa_state] : dfa_state\n" +
+       "        next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]\n" +
+       "        break if next_state < 0\n" +
+       "        dfa_state = next_state\n" +
+       "        @index += 1\n" +
+       "        rule = accept[dfa_state]\n" +
+       "        if rule >= 0\n" +
+       "          last_accept = rule\n" +
+       "          last_index = @index\n" +
+       "        end\n" +
+       "      end\n" +
+       "\n" +
+       "      if last_accept < 0\n" +
+       "        byte = @bytes[start]\n" +
+       "        raise \"Unexpected character: \#{byte}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      @index = last_index\n" +
+       "      if YYLEX_KIND[last_accept] == 0\n" +
+       "        next\n" +
+       "      end\n" +
+       "      return build_token(last_accept, start, last_index - start)\n" +
+       "    end\n" +
+       "\n" +
+       "    eof_token\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  private def logos_rule_index(token : AstLogosToken) : Int32\n" +
+       "    case token\n" +
+       "    when .r0?\n" +
+       "      0\n" +
+       "    else\n" +
+       "      -1\n" +
+       "    end\n" +
+       "  end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "  private def eof_token\n" +
+       "\n" +
+       "    ::AstSemanticTypes::Token.new(Ast::YYEOF)\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  private def build_token(rule_index : Int32, start : Int32, length : Int32)\n" +
+       "    token_id = YYLEX_TOKEN[rule_index]\n" +
+       "\n" +
+       "    location = nil\n" +
+       "\n" +
+       "    \n" +
+       "    value_kind = YYLEX_VALUE_KIND[rule_index]\n" +
+       "    if value_kind == 0\n" +
+       "      return ::AstSemanticTypes::Token.new(token_id, location: location)\n" +
+       "    end\n" +
+       "    value =\n" +
+       "      case value_kind\n" +
+       "      when 1\n" +
+       "        parse_int(start, length)\n" +
+       "      when 2\n" +
+       "        parse_float(start, length)\n" +
+       "      when 3\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 4\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 5\n" +
+       "        @bytes[start, length]\n" +
+       "      else\n" +
+       "        nil\n" +
+       "      end\n" +
+       "    ::AstSemanticTypes::Token.new(token_id, value, location)\n" +
+       "  end\n" +
+       "\n" +
+       "  \n" +
+       "\n" +
+       "  private def parse_int(start : Int32, length : Int32)\n" +
+       "    value = 0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value = value * 10 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "\n" +
+       "  private def parse_float(start : Int32, length : Int32)\n" +
+       "    value = 0.0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      break if byte == 46\n" +
+       "      value = value * 10.0 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    return value if i >= length\n" +
+       "    i += 1\n" +
+       "    scale = 0.1\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value += (byte - 48) * scale\n" +
+       "      scale *= 0.1\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "class Ast\n" +
+       "  def self.run(io : IO = STDIN)\n" +
+       "    input = io.gets_to_end\n" +
+       "    parser = new\n" +
+       "    parser.parse(AstLexer.new(input))\n" +
+       "    parser\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: "class ParserParserAst <"
+
+     # spec/command_contracts_spec.cr:243
+
+  7) keeps generated names separate from semantic types: empty
+     Failure/Error: File.read(output).should contain("class #{item["expected"].as_s} <")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "module ParserSemanticTypes\n" +
+       "  alias Value = Lrama::Runtime::Value | Parser\n" +
+       "  alias Token = Lrama::Runtime::TypedToken(Value)\n" +
+       "  alias Lexer = Lrama::Runtime::TypedLexer(Value)\n" +
+       "end\n" +
+       "\n" +
+       "class Parser < Lrama::Runtime::TypedParser(::ParserSemanticTypes::Value)\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_A = 3\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 4\n" +
+       "\n" +
+       "  YYSYMBOL_start = 5\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 4\n" +
+       "\n" +
+       "  YYPACT = [-3, -4, 1, -4]\n" +
+       "  YYPGOTO = [-4, -4]\n" +
+       "  YYDEFACT = [0, 2, 0, 1]\n" +
+       "  YYDEFGOTO = [0, 2]\n" +
+       "  YYTABLE = [1, 3]\n" +
+       "  YYCHECK = [3, 0]\n" +
+       "  YYR1 = [0, 4, 5]\n" +
+       "  YYR2 = [0, 2, 1]\n" +
+       "  YYLAST = 1\n" +
+       "  YYPACT_NINF = -4\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 3\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = false\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"258\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 5\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(::ParserSemanticTypes::Value), locations : Array(Lrama::Runtime::Location?)) : ::ParserSemanticTypes::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # start -> A\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "\n" +
+       "require \"logos\"\n" +
+       "{% end %}\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "Logos.define ParserLogosToken do\n" +
+       "  error_type Nil\n" +
+       "  token \"a\", :R0, priority: 1\n" +
+       "end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "class ParserLexer\n" +
+       "  include ::ParserSemanticTypes::Lexer\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  @logos_lexer : Logos::Lexer(ParserLogosToken, String, Logos::NoExtras, Nil)? = nil\n" +
+       "{% end %}\n" +
+       "\n" +
+       "{% unless flag?(:use_logos_generated_lexer) %}\n" +
+       "  YYLEX_TABLES = [\n" +
+       "    [\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1\n" +
+       "  ]\n" +
+       "  ]\n" +
+       "  YYLEX_ROW_WIDTH = 256\n" +
+       "  YYLEX_ROW_MAP = [\n" +
+       "    [] of Int32\n" +
+       "  ]\n" +
+       "  YYLEX_ACCEPTS = [\n" +
+       "    [-1, 0]\n" +
+       "  ]\n" +
+       "{% end %}\n" +
+       "  YYLEX_STATE_COUNT = 1\n" +
+       "  YYLEX_KIND = [1]\n" +
+       "  YYLEX_TOKEN = [Parser::YYSYMBOL_A]\n" +
+       "  YYLEX_VALUE_KIND = [0]\n" +
+       "  YYLEX_KEYWORD = [0]\n" +
+       "  \n" +
+       "  \n" +
+       "  STATE_INITIAL = 0\n" +
+       "  \n" +
+       "\n" +
+       "  def initialize(@input : String)\n" +
+       "    @index = 0\n" +
+       "    @bytes = @input.to_slice\n" +
+       "    @length = @bytes.size\n" +
+       "    @state = STATE_INITIAL\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "  def begin(state : Int32)\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    raise \"Logos generated lexer currently supports only INITIAL state\" unless state == STATE_INITIAL\n" +
+       "    @state = state\n" +
+       "{% else %}\n" +
+       "    if state < 0 || state >= YYLEX_STATE_COUNT\n" +
+       "      raise \"Unknown lexer state: \#{state}\"\n" +
+       "    end\n" +
+       "    @state = state\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "  def next_token : ::ParserSemanticTypes::Token\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    lexer = @logos_lexer ||= ParserLogosToken.lexer(@input)\n" +
+       "    loop do\n" +
+       "      token = lexer.next\n" +
+       "      return eof_token if token.is_a?(Iterator::Stop)\n" +
+       "\n" +
+       "      result = token.as(Logos::Result(ParserLogosToken, Nil))\n" +
+       "      unless result.ok?\n" +
+       "        bad = lexer.slice.to_slice.first?\n" +
+       "        raise \"Unexpected character: \#{bad || 0_u8}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      span = lexer.span\n" +
+       "      rule_index = logos_rule_index(result.unwrap)\n" +
+       "      raise \"Unexpected token: \#{lexer.slice}\" if rule_index < 0\n" +
+       "      @index = span.end\n" +
+       "      return build_token(rule_index, span.begin, span.end - span.begin)\n" +
+       "    end\n" +
+       "{% else %}\n" +
+       "    while @index < @length\n" +
+       "      start = @index\n" +
+       "      dfa_state = 0\n" +
+       "      last_accept = -1\n" +
+       "      last_index = start\n" +
+       "      table = YYLEX_TABLES[@state]\n" +
+       "      row_map = YYLEX_ROW_MAP[@state]\n" +
+       "      use_row_map = !row_map.empty?\n" +
+       "      accept = YYLEX_ACCEPTS[@state]\n" +
+       "\n" +
+       "      while @index < @length\n" +
+       "        byte = @bytes[@index]\n" +
+       "        byte_value = byte.to_i\n" +
+       "        row_index = use_row_map ? row_map[dfa_state] : dfa_state\n" +
+       "        next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]\n" +
+       "        break if next_state < 0\n" +
+       "        dfa_state = next_state\n" +
+       "        @index += 1\n" +
+       "        rule = accept[dfa_state]\n" +
+       "        if rule >= 0\n" +
+       "          last_accept = rule\n" +
+       "          last_index = @index\n" +
+       "        end\n" +
+       "      end\n" +
+       "\n" +
+       "      if last_accept < 0\n" +
+       "        byte = @bytes[start]\n" +
+       "        raise \"Unexpected character: \#{byte}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      @index = last_index\n" +
+       "      if YYLEX_KIND[last_accept] == 0\n" +
+       "        next\n" +
+       "      end\n" +
+       "      return build_token(last_accept, start, last_index - start)\n" +
+       "    end\n" +
+       "\n" +
+       "    eof_token\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  private def logos_rule_index(token : ParserLogosToken) : Int32\n" +
+       "    case token\n" +
+       "    when .r0?\n" +
+       "      0\n" +
+       "    else\n" +
+       "      -1\n" +
+       "    end\n" +
+       "  end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "  private def eof_token\n" +
+       "\n" +
+       "    ::ParserSemanticTypes::Token.new(Parser::YYEOF)\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  private def build_token(rule_index : Int32, start : Int32, length : Int32)\n" +
+       "    token_id = YYLEX_TOKEN[rule_index]\n" +
+       "\n" +
+       "    location = nil\n" +
+       "\n" +
+       "    \n" +
+       "    value_kind = YYLEX_VALUE_KIND[rule_index]\n" +
+       "    if value_kind == 0\n" +
+       "      return ::ParserSemanticTypes::Token.new(token_id, location: location)\n" +
+       "    end\n" +
+       "    value =\n" +
+       "      case value_kind\n" +
+       "      when 1\n" +
+       "        parse_int(start, length)\n" +
+       "      when 2\n" +
+       "        parse_float(start, length)\n" +
+       "      when 3\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 4\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 5\n" +
+       "        @bytes[start, length]\n" +
+       "      else\n" +
+       "        nil\n" +
+       "      end\n" +
+       "    ::ParserSemanticTypes::Token.new(token_id, value, location)\n" +
+       "  end\n" +
+       "\n" +
+       "  \n" +
+       "\n" +
+       "  private def parse_int(start : Int32, length : Int32)\n" +
+       "    value = 0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value = value * 10 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "\n" +
+       "  private def parse_float(start : Int32, length : Int32)\n" +
+       "    value = 0.0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      break if byte == 46\n" +
+       "      value = value * 10.0 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    return value if i >= length\n" +
+       "    i += 1\n" +
+       "    scale = 0.1\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value += (byte - 48) * scale\n" +
+       "      scale *= 0.1\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "class Parser\n" +
+       "  def self.run(io : IO = STDIN)\n" +
+       "    input = io.gets_to_end\n" +
+       "    parser = new\n" +
+       "    parser.parse(ParserLexer.new(input))\n" +
+       "    parser\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: "class ParserParser <"
+
+     # spec/command_contracts_spec.cr:243
+
+  8) keeps generated names separate from semantic types: numeric
+     Failure/Error: File.read(output).should contain("class #{item["expected"].as_s} <")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "module Parser42ParserSemanticTypes\n" +
+       "  alias Value = Lrama::Runtime::Value | Parser42Parser\n" +
+       "  alias Token = Lrama::Runtime::TypedToken(Value)\n" +
+       "  alias Lexer = Lrama::Runtime::TypedLexer(Value)\n" +
+       "end\n" +
+       "\n" +
+       "class Parser42Parser < Lrama::Runtime::TypedParser(::Parser42ParserSemanticTypes::Value)\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_A = 3\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 4\n" +
+       "\n" +
+       "  YYSYMBOL_start = 5\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 4\n" +
+       "\n" +
+       "  YYPACT = [-3, -4, 1, -4]\n" +
+       "  YYPGOTO = [-4, -4]\n" +
+       "  YYDEFACT = [0, 2, 0, 1]\n" +
+       "  YYDEFGOTO = [0, 2]\n" +
+       "  YYTABLE = [1, 3]\n" +
+       "  YYCHECK = [3, 0]\n" +
+       "  YYR1 = [0, 4, 5]\n" +
+       "  YYR2 = [0, 2, 1]\n" +
+       "  YYLAST = 1\n" +
+       "  YYPACT_NINF = -4\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 3\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = false\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"258\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 5\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(::Parser42ParserSemanticTypes::Value), locations : Array(Lrama::Runtime::Location?)) : ::Parser42ParserSemanticTypes::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # start -> A\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "\n" +
+       "require \"logos\"\n" +
+       "{% end %}\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "Logos.define Parser42ParserLogosToken do\n" +
+       "  error_type Nil\n" +
+       "  token \"a\", :R0, priority: 1\n" +
+       "end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "class Parser42ParserLexer\n" +
+       "  include ::Parser42ParserSemanticTypes::Lexer\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  @logos_lexer : Logos::Lexer(Parser42ParserLogosToken, String, Logos::NoExtras, Nil)? = nil\n" +
+       "{% end %}\n" +
+       "\n" +
+       "{% unless flag?(:use_logos_generated_lexer) %}\n" +
+       "  YYLEX_TABLES = [\n" +
+       "    [\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1\n" +
+       "  ]\n" +
+       "  ]\n" +
+       "  YYLEX_ROW_WIDTH = 256\n" +
+       "  YYLEX_ROW_MAP = [\n" +
+       "    [] of Int32\n" +
+       "  ]\n" +
+       "  YYLEX_ACCEPTS = [\n" +
+       "    [-1, 0]\n" +
+       "  ]\n" +
+       "{% end %}\n" +
+       "  YYLEX_STATE_COUNT = 1\n" +
+       "  YYLEX_KIND = [1]\n" +
+       "  YYLEX_TOKEN = [Parser42Parser::YYSYMBOL_A]\n" +
+       "  YYLEX_VALUE_KIND = [0]\n" +
+       "  YYLEX_KEYWORD = [0]\n" +
+       "  \n" +
+       "  \n" +
+       "  STATE_INITIAL = 0\n" +
+       "  \n" +
+       "\n" +
+       "  def initialize(@input : String)\n" +
+       "    @index = 0\n" +
+       "    @bytes = @input.to_slice\n" +
+       "    @length = @bytes.size\n" +
+       "    @state = STATE_INITIAL\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "  def begin(state : Int32)\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    raise \"Logos generated lexer currently supports only INITIAL state\" unless state == STATE_INITIAL\n" +
+       "    @state = state\n" +
+       "{% else %}\n" +
+       "    if state < 0 || state >= YYLEX_STATE_COUNT\n" +
+       "      raise \"Unknown lexer state: \#{state}\"\n" +
+       "    end\n" +
+       "    @state = state\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "  def next_token : ::Parser42ParserSemanticTypes::Token\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    lexer = @logos_lexer ||= Parser42ParserLogosToken.lexer(@input)\n" +
+       "    loop do\n" +
+       "      token = lexer.next\n" +
+       "      return eof_token if token.is_a?(Iterator::Stop)\n" +
+       "\n" +
+       "      result = token.as(Logos::Result(Parser42ParserLogosToken, Nil))\n" +
+       "      unless result.ok?\n" +
+       "        bad = lexer.slice.to_slice.first?\n" +
+       "        raise \"Unexpected character: \#{bad || 0_u8}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      span = lexer.span\n" +
+       "      rule_index = logos_rule_index(result.unwrap)\n" +
+       "      raise \"Unexpected token: \#{lexer.slice}\" if rule_index < 0\n" +
+       "      @index = span.end\n" +
+       "      return build_token(rule_index, span.begin, span.end - span.begin)\n" +
+       "    end\n" +
+       "{% else %}\n" +
+       "    while @index < @length\n" +
+       "      start = @index\n" +
+       "      dfa_state = 0\n" +
+       "      last_accept = -1\n" +
+       "      last_index = start\n" +
+       "      table = YYLEX_TABLES[@state]\n" +
+       "      row_map = YYLEX_ROW_MAP[@state]\n" +
+       "      use_row_map = !row_map.empty?\n" +
+       "      accept = YYLEX_ACCEPTS[@state]\n" +
+       "\n" +
+       "      while @index < @length\n" +
+       "        byte = @bytes[@index]\n" +
+       "        byte_value = byte.to_i\n" +
+       "        row_index = use_row_map ? row_map[dfa_state] : dfa_state\n" +
+       "        next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]\n" +
+       "        break if next_state < 0\n" +
+       "        dfa_state = next_state\n" +
+       "        @index += 1\n" +
+       "        rule = accept[dfa_state]\n" +
+       "        if rule >= 0\n" +
+       "          last_accept = rule\n" +
+       "          last_index = @index\n" +
+       "        end\n" +
+       "      end\n" +
+       "\n" +
+       "      if last_accept < 0\n" +
+       "        byte = @bytes[start]\n" +
+       "        raise \"Unexpected character: \#{byte}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      @index = last_index\n" +
+       "      if YYLEX_KIND[last_accept] == 0\n" +
+       "        next\n" +
+       "      end\n" +
+       "      return build_token(last_accept, start, last_index - start)\n" +
+       "    end\n" +
+       "\n" +
+       "    eof_token\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  private def logos_rule_index(token : Parser42ParserLogosToken) : Int32\n" +
+       "    case token\n" +
+       "    when .r0?\n" +
+       "      0\n" +
+       "    else\n" +
+       "      -1\n" +
+       "    end\n" +
+       "  end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "  private def eof_token\n" +
+       "\n" +
+       "    ::Parser42ParserSemanticTypes::Token.new(Parser42Parser::YYEOF)\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  private def build_token(rule_index : Int32, start : Int32, length : Int32)\n" +
+       "    token_id = YYLEX_TOKEN[rule_index]\n" +
+       "\n" +
+       "    location = nil\n" +
+       "\n" +
+       "    \n" +
+       "    value_kind = YYLEX_VALUE_KIND[rule_index]\n" +
+       "    if value_kind == 0\n" +
+       "      return ::Parser42ParserSemanticTypes::Token.new(token_id, location: location)\n" +
+       "    end\n" +
+       "    value =\n" +
+       "      case value_kind\n" +
+       "      when 1\n" +
+       "        parse_int(start, length)\n" +
+       "      when 2\n" +
+       "        parse_float(start, length)\n" +
+       "      when 3\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 4\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 5\n" +
+       "        @bytes[start, length]\n" +
+       "      else\n" +
+       "        nil\n" +
+       "      end\n" +
+       "    ::Parser42ParserSemanticTypes::Token.new(token_id, value, location)\n" +
+       "  end\n" +
+       "\n" +
+       "  \n" +
+       "\n" +
+       "  private def parse_int(start : Int32, length : Int32)\n" +
+       "    value = 0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value = value * 10 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "\n" +
+       "  private def parse_float(start : Int32, length : Int32)\n" +
+       "    value = 0.0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      break if byte == 46\n" +
+       "      value = value * 10.0 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    return value if i >= length\n" +
+       "    i += 1\n" +
+       "    scale = 0.1\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value += (byte - 48) * scale\n" +
+       "      scale *= 0.1\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "class Parser42Parser\n" +
+       "  def self.run(io : IO = STDIN)\n" +
+       "    input = io.gets_to_end\n" +
+       "    parser = new\n" +
+       "    parser.parse(Parser42ParserLexer.new(input))\n" +
+       "    parser\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: "class ParserParser42Parser <"
+
+     # spec/command_contracts_spec.cr:243
+
+  9) keeps generated names separate from semantic types: core-prefix
+     Failure/Error: File.read(output).should contain("class #{item["expected"].as_s} <")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "module ParserInt32SemanticTypes\n" +
+       "  alias Value = Lrama::Runtime::Value | ParserInt32\n" +
+       "  alias Token = Lrama::Runtime::TypedToken(Value)\n" +
+       "  alias Lexer = Lrama::Runtime::TypedLexer(Value)\n" +
+       "end\n" +
+       "\n" +
+       "class ParserInt32 < Lrama::Runtime::TypedParser(::ParserInt32SemanticTypes::Value)\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_A = 3\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 4\n" +
+       "\n" +
+       "  YYSYMBOL_start = 5\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 4\n" +
+       "\n" +
+       "  YYPACT = [-3, -4, 1, -4]\n" +
+       "  YYPGOTO = [-4, -4]\n" +
+       "  YYDEFACT = [0, 2, 0, 1]\n" +
+       "  YYDEFGOTO = [0, 2]\n" +
+       "  YYTABLE = [1, 3]\n" +
+       "  YYCHECK = [3, 0]\n" +
+       "  YYR1 = [0, 4, 5]\n" +
+       "  YYR2 = [0, 2, 1]\n" +
+       "  YYLAST = 1\n" +
+       "  YYPACT_NINF = -4\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 3\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = false\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"258\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 5\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(::ParserInt32SemanticTypes::Value), locations : Array(Lrama::Runtime::Location?)) : ::ParserInt32SemanticTypes::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # start -> A\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "\n" +
+       "require \"logos\"\n" +
+       "{% end %}\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "Logos.define ParserInt32LogosToken do\n" +
+       "  error_type Nil\n" +
+       "  token \"a\", :R0, priority: 1\n" +
+       "end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "class ParserInt32Lexer\n" +
+       "  include ::ParserInt32SemanticTypes::Lexer\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  @logos_lexer : Logos::Lexer(ParserInt32LogosToken, String, Logos::NoExtras, Nil)? = nil\n" +
+       "{% end %}\n" +
+       "\n" +
+       "{% unless flag?(:use_logos_generated_lexer) %}\n" +
+       "  YYLEX_TABLES = [\n" +
+       "    [\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,\n" +
+       "    -1, -1, -1, -1, -1, -1, -1, -1\n" +
+       "  ]\n" +
+       "  ]\n" +
+       "  YYLEX_ROW_WIDTH = 256\n" +
+       "  YYLEX_ROW_MAP = [\n" +
+       "    [] of Int32\n" +
+       "  ]\n" +
+       "  YYLEX_ACCEPTS = [\n" +
+       "    [-1, 0]\n" +
+       "  ]\n" +
+       "{% end %}\n" +
+       "  YYLEX_STATE_COUNT = 1\n" +
+       "  YYLEX_KIND = [1]\n" +
+       "  YYLEX_TOKEN = [ParserInt32::YYSYMBOL_A]\n" +
+       "  YYLEX_VALUE_KIND = [0]\n" +
+       "  YYLEX_KEYWORD = [0]\n" +
+       "  \n" +
+       "  \n" +
+       "  STATE_INITIAL = 0\n" +
+       "  \n" +
+       "\n" +
+       "  def initialize(@input : String)\n" +
+       "    @index = 0\n" +
+       "    @bytes = @input.to_slice\n" +
+       "    @length = @bytes.size\n" +
+       "    @state = STATE_INITIAL\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "  def begin(state : Int32)\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    raise \"Logos generated lexer currently supports only INITIAL state\" unless state == STATE_INITIAL\n" +
+       "    @state = state\n" +
+       "{% else %}\n" +
+       "    if state < 0 || state >= YYLEX_STATE_COUNT\n" +
+       "      raise \"Unknown lexer state: \#{state}\"\n" +
+       "    end\n" +
+       "    @state = state\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "  def next_token : ::ParserInt32SemanticTypes::Token\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "    lexer = @logos_lexer ||= ParserInt32LogosToken.lexer(@input)\n" +
+       "    loop do\n" +
+       "      token = lexer.next\n" +
+       "      return eof_token if token.is_a?(Iterator::Stop)\n" +
+       "\n" +
+       "      result = token.as(Logos::Result(ParserInt32LogosToken, Nil))\n" +
+       "      unless result.ok?\n" +
+       "        bad = lexer.slice.to_slice.first?\n" +
+       "        raise \"Unexpected character: \#{bad || 0_u8}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      span = lexer.span\n" +
+       "      rule_index = logos_rule_index(result.unwrap)\n" +
+       "      raise \"Unexpected token: \#{lexer.slice}\" if rule_index < 0\n" +
+       "      @index = span.end\n" +
+       "      return build_token(rule_index, span.begin, span.end - span.begin)\n" +
+       "    end\n" +
+       "{% else %}\n" +
+       "    while @index < @length\n" +
+       "      start = @index\n" +
+       "      dfa_state = 0\n" +
+       "      last_accept = -1\n" +
+       "      last_index = start\n" +
+       "      table = YYLEX_TABLES[@state]\n" +
+       "      row_map = YYLEX_ROW_MAP[@state]\n" +
+       "      use_row_map = !row_map.empty?\n" +
+       "      accept = YYLEX_ACCEPTS[@state]\n" +
+       "\n" +
+       "      while @index < @length\n" +
+       "        byte = @bytes[@index]\n" +
+       "        byte_value = byte.to_i\n" +
+       "        row_index = use_row_map ? row_map[dfa_state] : dfa_state\n" +
+       "        next_state = table[row_index * YYLEX_ROW_WIDTH + byte_value]\n" +
+       "        break if next_state < 0\n" +
+       "        dfa_state = next_state\n" +
+       "        @index += 1\n" +
+       "        rule = accept[dfa_state]\n" +
+       "        if rule >= 0\n" +
+       "          last_accept = rule\n" +
+       "          last_index = @index\n" +
+       "        end\n" +
+       "      end\n" +
+       "\n" +
+       "      if last_accept < 0\n" +
+       "        byte = @bytes[start]\n" +
+       "        raise \"Unexpected character: \#{byte}\"\n" +
+       "      end\n" +
+       "\n" +
+       "      @index = last_index\n" +
+       "      if YYLEX_KIND[last_accept] == 0\n" +
+       "        next\n" +
+       "      end\n" +
+       "      return build_token(last_accept, start, last_index - start)\n" +
+       "    end\n" +
+       "\n" +
+       "    eof_token\n" +
+       "{% end %}\n" +
+       "  end\n" +
+       "\n" +
+       "{% if flag?(:use_logos_generated_lexer) %}\n" +
+       "  private def logos_rule_index(token : ParserInt32LogosToken) : Int32\n" +
+       "    case token\n" +
+       "    when .r0?\n" +
+       "      0\n" +
+       "    else\n" +
+       "      -1\n" +
+       "    end\n" +
+       "  end\n" +
+       "{% end %}\n" +
+       "\n" +
+       "  private def eof_token\n" +
+       "\n" +
+       "    ::ParserInt32SemanticTypes::Token.new(ParserInt32::YYEOF)\n" +
+       "\n" +
+       "  end\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  private def build_token(rule_index : Int32, start : Int32, length : Int32)\n" +
+       "    token_id = YYLEX_TOKEN[rule_index]\n" +
+       "\n" +
+       "    location = nil\n" +
+       "\n" +
+       "    \n" +
+       "    value_kind = YYLEX_VALUE_KIND[rule_index]\n" +
+       "    if value_kind == 0\n" +
+       "      return ::ParserInt32SemanticTypes::Token.new(token_id, location: location)\n" +
+       "    end\n" +
+       "    value =\n" +
+       "      case value_kind\n" +
+       "      when 1\n" +
+       "        parse_int(start, length)\n" +
+       "      when 2\n" +
+       "        parse_float(start, length)\n" +
+       "      when 3\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 4\n" +
+       "        String.new(@bytes[start, length])\n" +
+       "      when 5\n" +
+       "        @bytes[start, length]\n" +
+       "      else\n" +
+       "        nil\n" +
+       "      end\n" +
+       "    ::ParserInt32SemanticTypes::Token.new(token_id, value, location)\n" +
+       "  end\n" +
+       "\n" +
+       "  \n" +
+       "\n" +
+       "  private def parse_int(start : Int32, length : Int32)\n" +
+       "    value = 0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value = value * 10 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "\n" +
+       "  private def parse_float(start : Int32, length : Int32)\n" +
+       "    value = 0.0\n" +
+       "    i = 0\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      break if byte == 46\n" +
+       "      value = value * 10.0 + (byte - 48)\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    return value if i >= length\n" +
+       "    i += 1\n" +
+       "    scale = 0.1\n" +
+       "    while i < length\n" +
+       "      byte = @bytes[start + i]\n" +
+       "      value += (byte - 48) * scale\n" +
+       "      scale *= 0.1\n" +
+       "      i += 1\n" +
+       "    end\n" +
+       "    value\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "class ParserInt32\n" +
+       "  def self.run(io : IO = STDIN)\n" +
+       "    input = io.gets_to_end\n" +
+       "    parser = new\n" +
+       "    parser.parse(ParserInt32Lexer.new(input))\n" +
+       "    parser\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: "class ParserParserInt32 <"
+
+     # spec/command_contracts_spec.cr:243
+
+Finished in 293.46 milliseconds
+27 examples, 9 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/command_contracts_spec.cr:232 # keeps generated names separate from semantic types: parser
+crystal spec spec/command_contracts_spec.cr:232 # keeps generated names separate from semantic types: lexer
+crystal spec spec/command_contracts_spec.cr:232 # keeps generated names separate from semantic types: semantic-module
+crystal spec spec/command_contracts_spec.cr:232 # keeps generated names separate from semantic types: logos-token
+crystal spec spec/command_contracts_spec.cr:232 # keeps generated names separate from semantic types: repeated-prefix
+crystal spec spec/command_contracts_spec.cr:232 # keeps generated names separate from semantic types: mixed-family
+crystal spec spec/command_contracts_spec.cr:232 # keeps generated names separate from semantic types: empty
+crystal spec spec/command_contracts_spec.cr:232 # keeps generated names separate from semantic types: numeric
+crystal spec spec/command_contracts_spec.cr:232 # keeps generated names separate from semantic types: core-prefix

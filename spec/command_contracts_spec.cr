@@ -1,3 +1,4 @@
+require "json"
 require "./spec_helper"
 
 private class RecordingCommand < Lrama::Command
@@ -226,3 +227,19 @@ end
     File.read(output).should contain("class Parser{{ name.id }} < Lrama::Runtime::Parser")
   end
 {% end %}
+
+JSON.parse(File.read("spec/fixtures/command_semantic_names/cases.json")).as_a.each do |item|
+  it "keeps generated names separate from semantic types: #{item["id"].as_s}" do
+    directory = command_directory
+    input = "#{directory}/grammar.y"
+    output = "#{directory}/#{item["file"].as_s}"
+    types = item["types"].as_a.map(&.as_s)
+    grammar = "%token A\n%type <#{types.first}> start\n"
+    types.skip(1).each_with_index { |name, index| grammar += "%token <#{name}> EXTRA#{index}\n" }
+    grammar += "%lexer {\n token A \"a\"\n}\n" unless item["lexer"]?.try(&.as_bool) == false
+    grammar += "%%\nstart: A;\n"
+    File.write(input, grammar)
+    Lrama::Command.new(["-o", output, input], IO::Memory.new, IO::Memory.new).run.should be_nil
+    File.read(output).should contain("class #{item["expected"].as_s} <")
+  end
+end
