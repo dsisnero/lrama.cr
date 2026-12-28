@@ -3,7 +3,7 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1-C6 are complete; the main class-name review handoff is published.
+  convenience work. C1-C6 are complete; the main semantic-name repair handoff is published.
   [Completed area and packets](parity/generator-correctness.md); pins/counts unchanged.
 - **Latest gates — C6 complete:** lint 280 files; default/Logos
   1,895 specs each; all 61 native core requirements pass on actual default/Logos
@@ -13,16 +13,16 @@
   checks pass. Root inventory retains its nine known references; preserve store/stash.
   Fresh install/build/samples/examples and isolated inventory pass (1,982 rows; 17 warnings).
   [C6 receipts](../docs/receipts/product-qualification/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
-- **Next up — reviewable main handoff:**
-  1. Review `fix/command-class-names` at `ad5e9cb`, stacked on Command IO `1458351`;
-     both are pushed/synchronized, not merged. The 126 runtime/lexer names now use
-     stable prefixes. [Scope, acceptance and next probe](https://github.com/dsisnero/lrama.cr/blob/ad5e9cb785e570b467a5e2d95cfd2524b765609e/plans/parity/command-class-names.md).
-  2. Only after that handoff: generate `ast_node.cr` with the maintained AST fixture's
-     prologue-defined AstNode, adjust its consumer reference and compile before choosing
-     a contract. Consumer-prologue-only names remain an explicit boundary.
-  Review gates: lint 223; default/Logos 1,633 each; 528 typed parses; 396 verified
-  observations; IO/lifecycle/report, 17 source specs and isolated inventory pass (17 warnings).
-  Generator queue is closed. Stop here; convenience/residual/resolver work stays deferred; store/stash untouched.
+- **Next up — scoped review/integration:**
+  1. Review `fix/command-semantic-names` at `de95065`, stacked on `ad5e9cb` and
+     Command IO `1458351`; all are pushed/synchronized, not merged into main.
+     [Contracts, boundaries, evidence and integration handoff](https://github.com/dsisnero/lrama.cr/blob/de950654062f444d4fc9bb9f326c3b333558108b/plans/parity/command-semantic-names.md).
+  2. Inspect the main-to-review diff, then replay documented gates in a clean checkout
+     before integration. Preserve the feature checkout, shared ledger and original stash.
+  Review gates: lint 223; default/Logos 1,644 each; 44 new and 528 prior typed parses;
+  four opaque-code boundaries, 33 verified observations, CLI/source and inventory pass (17 warnings).
+  Naming queue is closed. Undeclared consumer code stays caller responsibility;
+  convenience APIs, residual sweeps and resolver re-audit remain deferred.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -91,7 +91,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [C6 supported product](../docs/receipts/product-qualification/README.md), complete.
-- **Next phase:** published main class-name review; consumer-prologue probe queued, convenience/resolver work deferred.
+- **Next phase:** scoped main stack review/integration; naming closed, convenience/residual/resolver work deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

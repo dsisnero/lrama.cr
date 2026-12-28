@@ -76,7 +76,11 @@ inventory pass; three reviewed rows remain partial. C1-C6 remain complete here.
 The subsequent runtime-name collision phase is published as stacked
 `fix/command-class-names` at `ad5e9cb`, with 126 reserved names, 528 typed generated
 parses and 396 verified filename observations. [Current review and next probe](https://github.com/dsisnero/lrama.cr/blob/ad5e9cb785e570b467a5e2d95cfd2524b765609e/plans/parity/command-class-names.md).
-Neither branch is merged; the next consumer-prologue collision probe remains queued.
+The declared semantic-type portion is now qualified on stacked
+`fix/command-semantic-names` at `de95065`: 44 typed parses, four opaque-code
+boundaries and 33 verified observations pass. [Current contracts and integration handoff](https://github.com/dsisnero/lrama.cr/blob/de950654062f444d4fc9bb9f326c3b333558108b/plans/parity/command-semantic-names.md).
+All three reviews remain unmerged; naming implementation is closed, with scoped
+stack review/integration next. Undeclared prologue code remains caller responsibility.
 
 Original review scope: Command failure/input ownership and output preservation.
 
