@@ -5,8 +5,10 @@
 Start with [the parity plan](../plans/parity.md) → **Where we are** for focus,
 ordered next features, area status, and known gate failures. Follow the first
 **Next up** link to its feature-phase scope and shared acceptance criteria.
-On `feat/crystal-idiomatic-generator`, use the branch queue in that same plan;
-the main-branch port queue is explicitly paused. Follow the active area to its
+Use the branch queue in that same plan. The [branch policy](branch-policy.md)
+separates vendor tracking, the accepted generator core and its ergonomics child.
+`feat/crystal-idiomatic-generator` is preserved integration history; ongoing work
+uses `feat/crystal-generator-core` or `feat/crystal-generator-ergonomics`. Follow the active area to its
 small-context packet; the handoff is supporting detail, not a second current queue.
 Component fixes are internal tasks: continue across them until the whole active
 phase delivers its capability and passes its integrated checks. The phase plan

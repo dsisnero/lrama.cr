@@ -1,0 +1,13 @@
+{
+  "source_checkpoint": "1372310088cf1552b0bee9932799e83d9f45a68d",
+  "git_objects": {
+    "src": "3d3739b735170a8fc0acf3afd8b02a698bd2771d",
+    "spec": "bc51cf6315abbe3e715cd08a287d7843fd1e4f4f",
+    "Makefile": "0a82869256aa82e68e1fac78b7a7d295bf04ef5c",
+    "shard.lock": "3edf8f528c1ee5268d62435b1d1658eccd785e54",
+    "plans/inventory/ruby_baseline.json": "63f10c982c45c49021fe414406e62f0d387d73c0",
+    "lrama": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+    "racc": "a16078324a1f1605219fe01d9011cc08cfcaba83"
+  },
+  "qualification": "Core branch source/spec/Makefile/pins/ledger remain byte-identical to the tested pre-E1 checkpoint."
+}

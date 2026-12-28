@@ -1,0 +1,20 @@
+# Generator core and ergonomics branch separation
+
+User requested a clean, correct, compiling divergent generator baseline with
+new ergonomics branched from it. [Policy](../../branch-policy.md).
+
+`feat/crystal-generator-core` starts at pre-E1 checkpoint `1372310`. Its source,
+specs, Makefile, pins and ledger export remain byte-identical to that accepted
+checkpoint: [Git object proof](core-inputs.json). E1's native API stays on the
+child. Existing `feat/crystal-idiomatic-generator` history is preserved at
+`a51cb13`; no reset, force-push, branch deletion or stash application occurs.
+
+Fresh core gates: preflight, lint (280 files), default/actual Logos (1,919 specs
+each), generated lexer contracts and `make build` pass. [Commands](core-gates.json).
+Log hashes refer to original raw output; archived text strips ANSI and normalizes
+the workspace path. Full C1-C6 acceptance remains retained evidence at the exact
+same runtime/test input checkpoint; no behavioral change or invented Red occurs.
+
+Root inventory still exits 2 with the known preserved shared-store/export
+mismatch. A fresh committed-clone audit is next. The core is an accepted native
+generator baseline, not whole-port/vendor equivalence. Counts/pins are unchanged.
