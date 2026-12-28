@@ -1,0 +1,15 @@
+{
+  "command": [
+    "crystal",
+    "run",
+    "src/lrama/main.cr",
+    "--",
+    "spec/fixtures/parse_result/ast.crg",
+    "-o",
+    "temp/grammar-design-review/recovery_probe.cr"
+  ],
+  "exit_code": 0,
+  "observed": "ERROR_RECOVERY = false",
+  "input_sha256": "b2fc971f00c678a89617a1be2b80ab1943dd2123761ff58263daaac21f0da8ef",
+  "purpose": "Verify current documentation: an error production without -e does not automatically enable recovery."
+}

@@ -495,8 +495,9 @@ Completed in `5d3b5ed`:
 
 ## Deferred additions and prior roadmap
 
-Correctness phases C1–C4 and PSLR conformance block this queue. Do not start new
-conveniences while those acceptance checks are open.
+This is the prior roadmap, not the active queue. C1-C6 are complete within their
+recorded scopes. The [2026-12-28 review](research/grammar-design-review-2026-12-28.md)
+reassesses these ideas; follow the canonical plan and branch policy for new work.
 
 ### 1. Optional `.crg` extensions (small)
 

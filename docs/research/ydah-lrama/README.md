@@ -37,3 +37,12 @@ because it was reposted. The filenames follow displayed article dates.
 These context links are not counted as Lrama-focused articles. Off-site slides,
 linked articles, comments, photographs, and embedded social posts are not
 reproduced. [Machine-readable source list](sources.json).
+
+## Research recheck — 2026-12-28
+
+The public homepage/archive and site searches were rechecked for the design review.
+The latest Lrama-focused post located remains the April 2026 announcement. The
+August 31 Astel post supplies additional source-preserving tooling ideas, rather
+than a new Lrama grammar claim. See [blog and vendor-update assessment](../vendor-update-readiness-2026-12-28.md)
+for sources, discovery limits and exact upstream release/master observations.
+No full translated republication or vendor-pin change is introduced.

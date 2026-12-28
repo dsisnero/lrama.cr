@@ -1,8 +1,14 @@
 # Crystal grammar DSL (`.crg`): research, syntax proposal, and implementation plan
 
+See the [2026-12-28 design review](research/grammar-design-review-2026-12-28.md)
+for rechecked generator comparisons, corrected contracts and recommended priorities.
+This document mixes historical proposals with implementation notes; current status
+is in `plans/parity.md`, and new ergonomics belongs on its dedicated child branch.
+
 This document captures the design research and planned direction for a
 Crystal-native parser-generator syntax on branch
-`feat/crystal-idiomatic-generator`. `main` remains the upstream/vendor-tracking
+`feat/crystal-generator-ergonomics`, building on the accepted generator core.
+`main` remains the upstream/vendor-tracking
 parity branch; the existing `.y` frontend stays supported on this branch while
 the `.crg` frontend is developed.
 
@@ -488,7 +494,7 @@ tokens do
     self.begin(STATE_STRING)
     text
   end
-  token STRING_BODY : String = /[^"]*/ in: STRING
+  token STRING_BODY : String = /[^"]+/ in: STRING
   token STRING_CLOSE : String = /"/ in: STRING do |text|
     self.begin(STATE_INITIAL)
     text
@@ -546,8 +552,8 @@ end
 - `lex_tie LEFT, RIGHT` and `lex_no_tie LEFT, RIGHT` record lexical tie and
   explicit no-tie declarations for operands (token, set, or `yyall`); lowering
   validates operands and stores the declaration in the structured IR. Runtime
-  transitive tie closure and state-profile scanning are part of the pending PSLR
-  scanner work.
+  behavior and supported boundaries are described below and in
+  [generator qualification](generator-qualification.md).
 - `Lrama::LexicalConflictAnalyzer.new(lexer_spec).analyze` analyzes token
   patterns pairwise within shared lexer states (skip/layout patterns excluded)
   and returns `Lrama::LexicalConflict` records with kind `:identity` or
@@ -681,7 +687,8 @@ end
   r = values[stack_base + 2].as(Expr)
   result = BinOp.new(:add, l, r)
   ```
-- Unbound symbols are matched but ignored.
+- With an explicit action, unbound symbols do not introduce named action locals.
+  Default actions still collect nonliteral semantic values as described below.
 - If an alternative has no action:
   - zero semantic symbols -> `nil`
   - one semantic symbol -> forward its value
@@ -709,8 +716,9 @@ Semantics:
   - the single semantic value if it has exactly one,
   - a Crystal `Tuple` of semantic values in order if there are multiple.
 - Unbound literal punctuation is excluded from group collection.
-- Groups with quantifiers desugar into cached synthetic helper rules with
-  generated binding metadata; they are reused per `(symbol, quantifier)` pair.
+- Groups and quantifiers desugar into synthetic helper rules with generated
+  binding metadata. Current quantifier lowering allocates a unique helper per
+  call; general helper sharing is not a public contract.
 - Built-in combinators:
   - `separated_list(sep, item) : Array(Item)`
   - `separated_nonempty_list(sep, item) : Array(Item)`
@@ -740,7 +748,7 @@ rule call_args(item) : Array(Expr)
 end
 ```
 
-Later, full Crystal-like generic type parameters can be added:
+Type parameters in this form are already parsed and lowered:
 
 ```crystal
 rule separated<T>(sep, item: T) : Array(T)
@@ -748,8 +756,9 @@ rule separated<T>(sep, item: T) : Array(T)
 end
 ```
 
-Type-level parameter substitution is a separate milestone because rule
-expansion currently happens before Crystal type checking.
+Type bindings are substituted during lowering, before Crystal type checking.
+This does not imply arbitrary compiler-level generic inference. The `<T>` spelling
+is retained for compatibility even though it differs from Crystal method syntax.
 
 ### 4.8 Actions
 
@@ -808,12 +817,12 @@ rule stmt : Stmt
 end
 ```
 
-- Presence of `error` productions enables parser error recovery in generated
-  code (no CLI `-e` switch required).
-- `error` carries an error value (parse error/diagnostic) suitable for AST
-  error nodes.
-- `-e` remains accepted by the CLI as a compatibility override on `.y`
-  grammars.
+- Current CLI generation requires `-e` to enable recovery, including for `.crg`;
+  an error production alone does not enable it. Automatic activation is a future
+  design option, not implemented behavior.
+- The built-in recovery error symbol currently carries nil, not a diagnostic
+  object. A structured recovery context is proposed; diagnostics are available
+  separately. Typed `error_token` repair values are a distinct mechanism.
 
 ### 4.11 Params, hooks, initial action
 
@@ -846,11 +855,12 @@ end
 
 ### 4.12 Fallible actions and future sugar
 
-Not in the first release, but reserved syntax:
+Proposals below are not implemented syntax contracts:
 
 - `=>?` for fallible/possibly-error semantic actions (LALRPOP inspiration).
-- `# Label` on alternatives for optional generated AST nodes/visitors
-  (ANTLR inspiration).
+- Annotation-style alternative labels, e.g. `@[label(:Name)]`, for metadata and
+  optional CST traversal (ANTLR inspiration); `#` remains a comment. Semantic AST
+  generation is a separate opt-in design.
 - `fragment` patterns and regex composition inside `tokens do`.
 - `state :name do ... end` lexer modes.
 - `import`/module composition.
@@ -927,7 +937,8 @@ substitution. `.crg` should avoid that path:
   symbols; explicit `.crg` bindings have exact declared types and can use direct
   `.as(T)` where guaranteed.
 - Generated typed `result` accessor is driven by the start rule return type.
-- Future type-parameterized rules perform type substitution at expansion time.
+- Type-parameterized rules perform type substitution during lowering; Crystal
+  compiler checking follows generation.
 
 ### 5.4 Token/lexer IR and converters
 
