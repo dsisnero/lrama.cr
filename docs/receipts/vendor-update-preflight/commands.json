@@ -1,0 +1,40 @@
+{
+  "full_git_diff": [
+    "git",
+    "-C",
+    "lrama",
+    "diff",
+    "--name-status",
+    "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+    "15a5a018d11f59d04503b7591ce716d35f2bb565"
+  ],
+  "pinned_proposal": [
+    "ruby",
+    "scripts/porting.rb",
+    "vendor-diff",
+    "--language",
+    "ruby",
+    "--include-tests",
+    "--include-added",
+    "--from",
+    "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+    "--to",
+    "15a5a018d11f59d04503b7591ce716d35f2bb565",
+    "--emit-refresh",
+    "temp/vendor-refresh-full",
+    "--limit",
+    "25"
+  ],
+  "new_tool_old_source": [
+    "porting-v0.1.6",
+    "baseline",
+    "--config",
+    "temp/toolchain-review-config.json",
+    "--language",
+    "ruby",
+    "--include-tests",
+    "--out",
+    "temp/toolchain-review-baseline.json"
+  ],
+  "note": "Use the existing tested PORTING_BIN/grammar environment for the pinned proposal. New-tool runs are isolated baseline probes only, not approved toolchain replacements."
+}

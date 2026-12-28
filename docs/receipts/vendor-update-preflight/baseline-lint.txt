@@ -1,0 +1,10 @@
+mkdir -p bin
+crystal build lib/ameba/src/cli.cr -o bin/ameba
+crystal tool format --check src spec
+./bin/ameba src spec
+Inspecting 223 files
+
+...............................................................................................................................................................................................................................
+
+Finished in 793.36 milliseconds
+223 inspected, 0 failures

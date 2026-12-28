@@ -1,0 +1,27 @@
+[
+  {
+    "target": "inventory-preflight",
+    "exit_code": 0,
+    "seconds": 1.8
+  },
+  {
+    "target": "lint",
+    "exit_code": 0,
+    "seconds": 20.35
+  },
+  {
+    "target": "test",
+    "exit_code": 0,
+    "seconds": 10.86
+  },
+  {
+    "target": "inventory",
+    "exit_code": 0,
+    "seconds": 5.09
+  },
+  {
+    "target": "build",
+    "exit_code": 0,
+    "seconds": 4.8
+  }
+]

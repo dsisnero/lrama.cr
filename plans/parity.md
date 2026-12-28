@@ -3,16 +3,17 @@
 ## Where we are
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
-- **Current focus:** accepted Command IO/runtime/semantic naming stack published
-  to main by explicitly authorized fast-forward from `c4155c4` to `bd221e1`.
-  [Clean acceptance and resolved publication blocker](receipts/command-stack-integration/README.md).
-- **Next up — isolated generator feature synchronization:**
-  1. Merge current main into an isolated `feat/crystal-idiomatic-generator` checkout,
-     retaining CRG/PSLR/C1-C6, validation/profiling and all existing assertions.
-  2. Replay feature and Command acceptance before synchronizing that branch;
-     preserve the root feature code, shared ledger and original stash during preparation.
-  Naming closed; opaque consumer code stays caller responsibility.
-  Convenience APIs, residual qualification and resolver re-audit remain deferred.
+- **Current focus:** U0 vendor update preflight, before new ergonomics. Main's
+  accepted old-pin scope is not whole-port completion; 1,449 partial rows remain.
+  [Active packet](../docs/handoff/vendor/U0.md), [evidence](../docs/receipts/vendor-update-preflight/README.md).
+- **Next up — unblock the reviewed migration:**
+  1. Resolve Porting discovery/identity drift at the unchanged old pin; establish
+     lossless old-row coverage and content-aware Ruby change detection.
+  2. Regenerate/review full delta to `15a5a018`, migrate through real Porting, port
+     changed supported behavior and qualify main before merging into core, then ergonomics.
+  Full Git: 528 files/254 commits. The unapplied proposal has 4,052 rows; verified
+  v0.1.6 changes old discovery from 1,982 to 1,800, so the pin/store remain unchanged.
+  E2/residual/resolver work stays paused; preserve root store and original stash.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
   revision 2079. Independent review found two CLI regressions in that closeout; missing 0
@@ -78,7 +79,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [Command stack publication](receipts/command-stack-integration/README.md), complete.
-- **Next phase:** isolated generator-feature synchronization; resolver re-audit deferred.
+- **Next phase:** U0 toolchain gate, vendor migration/main qualification, then forward merges.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
