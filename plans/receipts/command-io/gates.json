@@ -1,0 +1,96 @@
+{
+  "gates": [
+    {
+      "gate": "format",
+      "exit": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": ""
+    },
+    {
+      "gate": "command-io",
+      "exit": 0,
+      "raw_sha256": "9dcdb94e15ae92b99676db5e087af09f9942d54ac9bdcf6622afe07d78acabd3",
+      "tail": "bash spec/integration/command_io_contracts.sh\n11 complete Command IO records and nine native boundaries match each frontend; actual CLI failures preserve output; two source C and twelve native parsers execute ordinary/digit-leading output paths.\n"
+    },
+    {
+      "gate": "cli-lifecycle",
+      "exit": 0,
+      "raw_sha256": "aa888ea3ee2881246b06ed02845d4fd6bcd9996c5b369ad258070c22c3bdc597",
+      "tail": "bash spec/integration/cli_lifecycle.sh\n55 option/lifecycle observations and 15 boundaries match both frontends; 17 CLI outcomes and 10 CLI boundaries match; four define modes execute in source C and sixteen native frontend/backend parsers with LALR/IELR distinction; stdin stays open.\n"
+    },
+    {
+      "gate": "cli-report",
+      "exit": 0,
+      "raw_sha256": "15dfde1efd5970b5ac47e1043cb866fe81fd1d496cbb00fe0bd0204278fe0267",
+      "tail": "bash spec/integration/cli_report_contracts.sh\n70 reporter/tracer/logger/duration/command observations and five explicit boundaries match source in both frontends\n"
+    },
+    {
+      "gate": "lint",
+      "exit": 0,
+      "raw_sha256": "2c461ed476a730e2f665b71c0087210b66267cad995dd23bb5d350ee669678bf",
+      "tail": "crystal tool format --check src spec\n./bin/ameba src spec\nInspecting 223 files\n\n...............................................................................................................................................................................................................................\n\nFinished in 796.77 milliseconds\n223 inspected, 0 failures\n"
+    },
+    {
+      "gate": "test",
+      "exit": 0,
+      "raw_sha256": "d022621348a3d941cd6b8e6763055e9532b4c1386a331f4ca0f0c17ca36b71dc",
+      "tail": ".................................................................................................................................................................................................................................................................................................................................................................................\n\nFinished in 931.83 milliseconds\n1626 examples, 0 failures, 0 errors, 0 pending\n"
+    },
+    {
+      "gate": "test-logos",
+      "exit": 0,
+      "raw_sha256": "a4fcf592fef26d602f82d224b95d999e64481a394e32e66c7f7125f613ca7858",
+      "tail": "........................................................................................................................................................................................................................................................................................................................................................................................\n\nFinished in 1.03 seconds\n1626 examples, 0 failures, 0 errors, 0 pending\n"
+    },
+    {
+      "gate": "inventory",
+      "exit": 0,
+      "raw_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637",
+      "tail": "ruby scripts/porting.rb preflight\nPorting native/SQLite/process backends and pinned binary/grammars verified.\nruby scripts/porting.rb inventory\ndeclaration discovery is complete; 17 test-provider report(s) failed\nSQLite inventory passed (1982 rows; source pin/digest, references and export match).\n"
+    },
+    {
+      "gate": "root-baseline",
+      "results": [
+        {
+          "target": "inventory-preflight",
+          "exit": 0,
+          "log": "temp/command-review-logs/root-inventory-preflight.log"
+        },
+        {
+          "target": "lint",
+          "exit": 0,
+          "log": "temp/command-review-logs/root-lint.log"
+        },
+        {
+          "target": "test",
+          "exit": 0,
+          "log": "temp/command-review-logs/root-test.log"
+        },
+        {
+          "target": "inventory",
+          "exit": 2,
+          "log": "temp/command-review-logs/root-inventory.log"
+        }
+      ]
+    },
+    {
+      "gate": "main-baseline",
+      "results": {
+        "inventory-preflight": 0,
+        "lint": 0,
+        "test": 0,
+        "inventory": 0
+      }
+    },
+    {
+      "gate": "upstream-command",
+      "exit": 0,
+      "command": "RUBYLIB=lib:spec /Users/dominic/.local/share/mise/installs/ruby/4.0.10/bin/ruby -rrspec/core -e \"exit RSpec::Core::Runner.run(ARGV)\" spec/lrama/command_spec.rb",
+      "raw_sha256": "2b1ddd497b110840dbc521db8cd78d6b4d13e24965b553113ba17e8b0a9dfd88",
+      "tail": ".................\n\nFinished in 0.17714 seconds (files took 0.30802 seconds to load)\n17 examples, 0 failures\n\nCoverage report generated for RSpec to coverage/index.html\nLine coverage: 4232 / 5097 (83.02%)\nBranch coverage: 678 / 1236 (54.85%)\n"
+    }
+  ],
+  "raw_red_sha256": "731608c7b7b422e30fbd496aa46dc96669f037703c3266f34a57484bf30cf116",
+  "raw_generated_red_sha256": "6ece0ee30cfac344cd47c4ceeb6cd9f415589f904a10d8d747db617009ac3629",
+  "locked_dependency_source_files_identical": 316
+}

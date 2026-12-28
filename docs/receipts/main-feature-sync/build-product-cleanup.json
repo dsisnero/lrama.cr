@@ -1,0 +1,8 @@
+[
+  "examples/ical_parser",
+  "examples/ical_parser.dwarf",
+  "examples/minilang_parser",
+  "examples/minilang_parser.dwarf",
+  "examples/sql_parser",
+  "examples/sql_parser.dwarf"
+]

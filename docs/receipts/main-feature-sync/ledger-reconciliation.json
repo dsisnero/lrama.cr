@@ -1,0 +1,14 @@
+{
+  "changed_rows": [
+    "lib/lrama/command.rb::method::Lrama::Command#read_input",
+    "lib/lrama/command.rb::method::Lrama::Command#render_output",
+    "lib/lrama/command.rb::method::Lrama::Command#run"
+  ],
+  "revision": {
+    "project_id": "d530dc4a18d764f0dea34a0ed1b39822",
+    "number": 3
+  },
+  "statuses_unchanged": true,
+  "c1_evidence_preserved": true,
+  "root_store_untouched": true
+}

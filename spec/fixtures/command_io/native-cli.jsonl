@@ -1,0 +1,4 @@
+["grammar", "file", 1, "", "temp/command-io-contracts/invalid.y:2:0: parse error on value 'start' (IDENTIFIER)\n   2 | start A;\n     | ^~~~~\n", "existing output\n"]
+["grammar", "stdin", 1, "", "virtual.y:2:0: parse error on value 'start' (IDENTIFIER)\n   2 | start A;\n     | ^~~~~\n", "existing output\n"]
+["render", "file", 1, "", "Custom skeletons are not supported for Crystal output. Use --skeleton=crystal/parser.ecr.\n", "existing output\n"]
+["render", "stdin", 1, "", "Custom skeletons are not supported for Crystal output. Use --skeleton=crystal/parser.ecr.\n", "existing output\n"]

@@ -1,0 +1,9 @@
+{
+  "src/lrama/command.cr": "8cb948965c230e36cbe506f6a78a148f5a499af81d590b4fb3e557bae39a7b42",
+  "src/lrama/generator/crystal.cr": "9df09862c0c7a12e6a0a1dc436e42c1dbf85b8f514e6d8fb3f009529d71b10d9",
+  "src/lrama/generator/templates/parser.ecr": "c3daad3fd40fc54a4b4143f6f32e6341925f5ecb37f29aff0d8b8296c8df53cc",
+  "Makefile": "150dc7ce01a04ee4ad9af3acec463b481f1aa747d35b0fce45ef133998302298",
+  "shard.lock": "10d467536c20b600d7e5cdbfec35d05eef1bf7bf477673b0a55070e76d55638e",
+  "shard.override.yml": "91ee35ced81f02f4971138b308aa8fd3ae6bbcdd85487900dd3ff5f985c5df2b",
+  "plans/inventory/ruby_baseline.json": "3d89d61f928037e330883ea5153cdda1cfbeadfa5425d6345dcad12fa79e8f9f"
+}

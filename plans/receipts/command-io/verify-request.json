@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "lib/lrama/command.rb::method::Lrama::Command#run",
+  "expected_revision": {
+    "project_id": "0d29e13abf65165435d05059f6df5661",
+    "number": 3
+  },
+  "check_ids": [
+    "command-io-source",
+    "command-io-native",
+    "command-io-logos"
+  ]
+}

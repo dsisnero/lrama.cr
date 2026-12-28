@@ -1,0 +1,662 @@
+[
+  {
+    "file": "a_r_g_f.cr",
+    "class": "ParserARGF",
+    "reserved": true
+  },
+  {
+    "file": "a_r_g_v.cr",
+    "class": "ParserARGV",
+    "reserved": true
+  },
+  {
+    "file": "always_inline.cr",
+    "class": "ParserAlwaysInline",
+    "reserved": true
+  },
+  {
+    "file": "argument_error.cr",
+    "class": "ParserArgumentError",
+    "reserved": true
+  },
+  {
+    "file": "array.cr",
+    "class": "ParserArray",
+    "reserved": true
+  },
+  {
+    "file": "atomic.cr",
+    "class": "ParserAtomic",
+    "reserved": true
+  },
+  {
+    "file": "base64.cr",
+    "class": "ParserBase64",
+    "reserved": true
+  },
+  {
+    "file": "bool.cr",
+    "class": "ParserBool",
+    "reserved": true
+  },
+  {
+    "file": "box.cr",
+    "class": "ParserBox",
+    "reserved": true
+  },
+  {
+    "file": "bytes.cr",
+    "class": "ParserBytes",
+    "reserved": true
+  },
+  {
+    "file": "call_convention.cr",
+    "class": "ParserCallConvention",
+    "reserved": true
+  },
+  {
+    "file": "channel.cr",
+    "class": "ParserChannel",
+    "reserved": true
+  },
+  {
+    "file": "char.cr",
+    "class": "ParserChar",
+    "reserved": true
+  },
+  {
+    "file": "class.cr",
+    "class": "ParserClass",
+    "reserved": true
+  },
+  {
+    "file": "codespan.cr",
+    "class": "ParserCodespan",
+    "reserved": true
+  },
+  {
+    "file": "comparable.cr",
+    "class": "ParserComparable",
+    "reserved": true
+  },
+  {
+    "file": "crystal.cr",
+    "class": "ParserCrystal",
+    "reserved": true
+  },
+  {
+    "file": "deprecated.cr",
+    "class": "ParserDeprecated",
+    "reserved": true
+  },
+  {
+    "file": "deque.cr",
+    "class": "ParserDeque",
+    "reserved": true
+  },
+  {
+    "file": "dir.cr",
+    "class": "ParserDir",
+    "reserved": true
+  },
+  {
+    "file": "division_by_zero_error.cr",
+    "class": "ParserDivisionByZeroError",
+    "reserved": true
+  },
+  {
+    "file": "e_n_v.cr",
+    "class": "ParserENV",
+    "reserved": true
+  },
+  {
+    "file": "e_o_l.cr",
+    "class": "ParserEOL",
+    "reserved": true
+  },
+  {
+    "file": "enum.cr",
+    "class": "ParserEnum",
+    "reserved": true
+  },
+  {
+    "file": "enumerable.cr",
+    "class": "ParserEnumerable",
+    "reserved": true
+  },
+  {
+    "file": "errno.cr",
+    "class": "ParserErrno",
+    "reserved": true
+  },
+  {
+    "file": "exception.cr",
+    "class": "ParserException",
+    "reserved": true
+  },
+  {
+    "file": "experimental.cr",
+    "class": "ParserExperimental",
+    "reserved": true
+  },
+  {
+    "file": "extern.cr",
+    "class": "ParserExtern",
+    "reserved": true
+  },
+  {
+    "file": "fiber.cr",
+    "class": "ParserFiber",
+    "reserved": true
+  },
+  {
+    "file": "file.cr",
+    "class": "ParserFile",
+    "reserved": true
+  },
+  {
+    "file": "flags.cr",
+    "class": "ParserFlags",
+    "reserved": true
+  },
+  {
+    "file": "float.cr",
+    "class": "ParserFloat",
+    "reserved": true
+  },
+  {
+    "file": "float32.cr",
+    "class": "ParserFloat32",
+    "reserved": true
+  },
+  {
+    "file": "float64.cr",
+    "class": "ParserFloat64",
+    "reserved": true
+  },
+  {
+    "file": "g_c.cr",
+    "class": "ParserGC",
+    "reserved": true
+  },
+  {
+    "file": "hash.cr",
+    "class": "ParserHash",
+    "reserved": true
+  },
+  {
+    "file": "i_o.cr",
+    "class": "ParserIO",
+    "reserved": true
+  },
+  {
+    "file": "index_error.cr",
+    "class": "ParserIndexError",
+    "reserved": true
+  },
+  {
+    "file": "indexable.cr",
+    "class": "ParserIndexable",
+    "reserved": true
+  },
+  {
+    "file": "int.cr",
+    "class": "ParserInt",
+    "reserved": true
+  },
+  {
+    "file": "int128.cr",
+    "class": "ParserInt128",
+    "reserved": true
+  },
+  {
+    "file": "int16.cr",
+    "class": "ParserInt16",
+    "reserved": true
+  },
+  {
+    "file": "int32.cr",
+    "class": "ParserInt32",
+    "reserved": true
+  },
+  {
+    "file": "int64.cr",
+    "class": "ParserInt64",
+    "reserved": true
+  },
+  {
+    "file": "int8.cr",
+    "class": "ParserInt8",
+    "reserved": true
+  },
+  {
+    "file": "intrinsics.cr",
+    "class": "ParserIntrinsics",
+    "reserved": true
+  },
+  {
+    "file": "invalid_byte_sequence_error.cr",
+    "class": "ParserInvalidByteSequenceError",
+    "reserved": true
+  },
+  {
+    "file": "iterable.cr",
+    "class": "ParserIterable",
+    "reserved": true
+  },
+  {
+    "file": "iterator.cr",
+    "class": "ParserIterator",
+    "reserved": true
+  },
+  {
+    "file": "j_s_o_n.cr",
+    "class": "ParserJSON",
+    "reserved": true
+  },
+  {
+    "file": "key_error.cr",
+    "class": "ParserKeyError",
+    "reserved": true
+  },
+  {
+    "file": "l_l_v_m.cr",
+    "class": "ParserLLVM",
+    "reserved": true
+  },
+  {
+    "file": "lib_byte_search_native.cr",
+    "class": "ParserLibByteSearchNative",
+    "reserved": true
+  },
+  {
+    "file": "lib_c.cr",
+    "class": "ParserLibC",
+    "reserved": true
+  },
+  {
+    "file": "lib_crystal_main.cr",
+    "class": "ParserLibCrystalMain",
+    "reserved": true
+  },
+  {
+    "file": "lib_g_c.cr",
+    "class": "ParserLibGC",
+    "reserved": true
+  },
+  {
+    "file": "lib_intrinsics.cr",
+    "class": "ParserLibIntrinsics",
+    "reserved": true
+  },
+  {
+    "file": "lib_m.cr",
+    "class": "ParserLibM",
+    "reserved": true
+  },
+  {
+    "file": "lib_p_c_r_e2.cr",
+    "class": "ParserLibPCRE2",
+    "reserved": true
+  },
+  {
+    "file": "lib_teddy_native.cr",
+    "class": "ParserLibTeddyNative",
+    "reserved": true
+  },
+  {
+    "file": "lib_unwind.cr",
+    "class": "ParserLibUnwind",
+    "reserved": true
+  },
+  {
+    "file": "link.cr",
+    "class": "ParserLink",
+    "reserved": true
+  },
+  {
+    "file": "logos.cr",
+    "class": "ParserLogos",
+    "reserved": true
+  },
+  {
+    "file": "lrama.cr",
+    "class": "ParserLrama",
+    "reserved": true
+  },
+  {
+    "file": "math.cr",
+    "class": "ParserMath",
+    "reserved": true
+  },
+  {
+    "file": "mutex.cr",
+    "class": "ParserMutex",
+    "reserved": true
+  },
+  {
+    "file": "naked.cr",
+    "class": "ParserNaked",
+    "reserved": true
+  },
+  {
+    "file": "named_tuple.cr",
+    "class": "ParserNamedTuple",
+    "reserved": true
+  },
+  {
+    "file": "nil.cr",
+    "class": "ParserNil",
+    "reserved": true
+  },
+  {
+    "file": "nil_assertion_error.cr",
+    "class": "ParserNilAssertionError",
+    "reserved": true
+  },
+  {
+    "file": "no_inline.cr",
+    "class": "ParserNoInline",
+    "reserved": true
+  },
+  {
+    "file": "no_return.cr",
+    "class": "ParserNoReturn",
+    "reserved": true
+  },
+  {
+    "file": "not_implemented_error.cr",
+    "class": "ParserNotImplementedError",
+    "reserved": true
+  },
+  {
+    "file": "number.cr",
+    "class": "ParserNumber",
+    "reserved": true
+  },
+  {
+    "file": "object.cr",
+    "class": "ParserObject",
+    "reserved": true
+  },
+  {
+    "file": "overflow_error.cr",
+    "class": "ParserOverflowError",
+    "reserved": true
+  },
+  {
+    "file": "packed.cr",
+    "class": "ParserPacked",
+    "reserved": true
+  },
+  {
+    "file": "path.cr",
+    "class": "ParserPath",
+    "reserved": true
+  },
+  {
+    "file": "pointer.cr",
+    "class": "ParserPointer",
+    "reserved": true
+  },
+  {
+    "file": "pretty_print.cr",
+    "class": "ParserPrettyPrint",
+    "reserved": true
+  },
+  {
+    "file": "primitive.cr",
+    "class": "ParserPrimitive",
+    "reserved": true
+  },
+  {
+    "file": "proc.cr",
+    "class": "ParserProc",
+    "reserved": true
+  },
+  {
+    "file": "process.cr",
+    "class": "ParserProcess",
+    "reserved": true
+  },
+  {
+    "file": "raises.cr",
+    "class": "ParserRaises",
+    "reserved": true
+  },
+  {
+    "file": "random.cr",
+    "class": "ParserRandom",
+    "reserved": true
+  },
+  {
+    "file": "range.cr",
+    "class": "ParserRange",
+    "reserved": true
+  },
+  {
+    "file": "reference.cr",
+    "class": "ParserReference",
+    "reserved": true
+  },
+  {
+    "file": "reference_storage.cr",
+    "class": "ParserReferenceStorage",
+    "reserved": true
+  },
+  {
+    "file": "regex.cr",
+    "class": "ParserRegex",
+    "reserved": true
+  },
+  {
+    "file": "returns_twice.cr",
+    "class": "ParserReturnsTwice",
+    "reserved": true
+  },
+  {
+    "file": "runtime_error.cr",
+    "class": "ParserRuntimeError",
+    "reserved": true
+  },
+  {
+    "file": "s_t_d_e_r_r.cr",
+    "class": "ParserSTDERR",
+    "reserved": true
+  },
+  {
+    "file": "s_t_d_i_n.cr",
+    "class": "ParserSTDIN",
+    "reserved": true
+  },
+  {
+    "file": "s_t_d_o_u_t.cr",
+    "class": "ParserSTDOUT",
+    "reserved": true
+  },
+  {
+    "file": "set.cr",
+    "class": "ParserSet",
+    "reserved": true
+  },
+  {
+    "file": "signal.cr",
+    "class": "ParserSignal",
+    "reserved": true
+  },
+  {
+    "file": "slice.cr",
+    "class": "ParserSlice",
+    "reserved": true
+  },
+  {
+    "file": "static_array.cr",
+    "class": "ParserStaticArray",
+    "reserved": true
+  },
+  {
+    "file": "steppable.cr",
+    "class": "ParserSteppable",
+    "reserved": true
+  },
+  {
+    "file": "string.cr",
+    "class": "ParserString",
+    "reserved": true
+  },
+  {
+    "file": "string_pool.cr",
+    "class": "ParserStringPool",
+    "reserved": true
+  },
+  {
+    "file": "struct.cr",
+    "class": "ParserStruct",
+    "reserved": true
+  },
+  {
+    "file": "symbol.cr",
+    "class": "ParserSymbol",
+    "reserved": true
+  },
+  {
+    "file": "sync.cr",
+    "class": "ParserSync",
+    "reserved": true
+  },
+  {
+    "file": "system.cr",
+    "class": "ParserSystem",
+    "reserved": true
+  },
+  {
+    "file": "system_error.cr",
+    "class": "ParserSystemError",
+    "reserved": true
+  },
+  {
+    "file": "target_feature.cr",
+    "class": "ParserTargetFeature",
+    "reserved": true
+  },
+  {
+    "file": "termios.cr",
+    "class": "ParserTermios",
+    "reserved": true
+  },
+  {
+    "file": "thread.cr",
+    "class": "ParserThread",
+    "reserved": true
+  },
+  {
+    "file": "thread_local.cr",
+    "class": "ParserThreadLocal",
+    "reserved": true
+  },
+  {
+    "file": "time.cr",
+    "class": "ParserTime",
+    "reserved": true
+  },
+  {
+    "file": "tuple.cr",
+    "class": "ParserTuple",
+    "reserved": true
+  },
+  {
+    "file": "type_cast_error.cr",
+    "class": "ParserTypeCastError",
+    "reserved": true
+  },
+  {
+    "file": "u_int128.cr",
+    "class": "ParserUInt128",
+    "reserved": true
+  },
+  {
+    "file": "u_int16.cr",
+    "class": "ParserUInt16",
+    "reserved": true
+  },
+  {
+    "file": "u_int32.cr",
+    "class": "ParserUInt32",
+    "reserved": true
+  },
+  {
+    "file": "u_int64.cr",
+    "class": "ParserUInt64",
+    "reserved": true
+  },
+  {
+    "file": "u_int8.cr",
+    "class": "ParserUInt8",
+    "reserved": true
+  },
+  {
+    "file": "unicode.cr",
+    "class": "ParserUnicode",
+    "reserved": true
+  },
+  {
+    "file": "union.cr",
+    "class": "ParserUnion",
+    "reserved": true
+  },
+  {
+    "file": "va_list.cr",
+    "class": "ParserVaList",
+    "reserved": true
+  },
+  {
+    "file": "value.cr",
+    "class": "ParserValue",
+    "reserved": true
+  },
+  {
+    "file": "void.cr",
+    "class": "ParserVoid",
+    "reserved": true
+  },
+  {
+    "file": "wasi_error.cr",
+    "class": "ParserWasiError",
+    "reserved": true
+  },
+  {
+    "file": "win_error.cr",
+    "class": "ParserWinError",
+    "reserved": true
+  },
+  {
+    "file": "parser.cr",
+    "class": "Parser",
+    "reserved": false
+  },
+  {
+    "file": "ordinary_parser.cr",
+    "class": "OrdinaryParser",
+    "reserved": false
+  },
+  {
+    "file": "42-parser.cr",
+    "class": "Parser42Parser",
+    "reserved": false
+  },
+  {
+    "file": "007.cr",
+    "class": "Parser007",
+    "reserved": false
+  },
+  {
+    "file": "---.cr",
+    "class": "Parser",
+    "reserved": false
+  },
+  {
+    "file": "int32_parser.cr",
+    "class": "Int32Parser",
+    "reserved": false
+  }
+]

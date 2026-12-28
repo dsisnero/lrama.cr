@@ -235,3 +235,27 @@ source/default/Logos observations. Integration separately compares six real CLI
 outcomes per frontend, generated execution and four full exception/range boundary
 records. [Evidence archive](../plans/receipts/integer-tokens/README.md). Six reviewed
 rows remain partial; the broader complete-port goal continues beyond this phase.
+
+`PORTING_WORKFLOW=plans/command-io-workflow.json` verifies eleven shared Command
+input/output observations in source/default/Logos. Nine exact error boundaries
+per implementation and four actual CLI failures are compared separately by
+`make spec-command-io`; generated execution covers two source C and twelve native
+consumers. Three reviewed Command rows remain partial for broader IO, exception,
+C/custom skeleton and public API domains. Do not apply whole-method completion.
+[The review evidence](../plans/receipts/command-io/README.md) records fresh Red/Green,
+verification, SQLite updates and acceptance gates.
+
+`PORTING_WORKFLOW=plans/class-names-workflow.json` verifies 132 supported output
+paths in source/default/Logos. Native checks also assert the exact derived class.
+`make spec-command-class-names` separately checks the runtime namespace against
+its explicit reserved policy and executes 528 typed parser invocations, plus a
+source C control. These generated executions are excluded from direct verification
+counts. Run/render Command rows remain partial; no whole-method completion is
+claimed. [Evidence](../plans/receipts/command-class-names/README.md).
+
+`PORTING_WORKFLOW=plans/semantic-names-workflow.json` verifies eleven source output
+paths and eleven native naming contracts in each grammar frontend. Source does not
+certify Crystal class semantics. `make spec-command-semantic-names` separately runs
+44 typed AST consumers and four explicit opaque-prologue compile boundaries; those
+executions are excluded from receipt counts. Run/render rows remain partial.
+[Evidence](../plans/receipts/command-semantic-names/README.md).

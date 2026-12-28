@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "id": "lib/lrama/command.rb::method::Lrama::Command#render_output",
+  "expected_revision": {
+    "project_id": "d530dc4a18d764f0dea34a0ed1b39822",
+    "number": 1
+  },
+  "operation_id": "feature-main-sync-render_output",
+  "patch": {
+    "notes": "Legacy declaration decision: lib/lrama/command.rb::method::render_output; original notes: Phase 1 diagnostic workflows seed CLI definitions/locations before node evaluation, preserve directive precedence, validate before rendering/warnings and buffer output before replacement. 34 exact source/native CLI observations and native failed-render/option checks; C/Crystal output, debug/trace/report surfaces and constructor/API domains remain scoped. See plans/parity/grammar-diagnostics.md. CLI/report API phase: 70 complete paired source/native/Logos observations now cover Logger output/IO returns, Reporter option routing/ordering/return values, Tracer keyword/Hash routing and all five public tracer subclasses, duration-disabled behavior and Command workflow order across file/STDIN inputs; five explicit boundaries preserve the CLI-only tracer alias, optional profile-gem modules, Command conflict class and header/C-Crystal/TTY/profile surfaces. Native Command now mirrors the source workflow and CLI delegates to it; C template output, header support, profile gems and TTY error styling remain explicit boundaries. See plans/parity/cli-report-api-contracts.md. Final acceptance review: retained partial evidence; native implementation and phase boundaries reviewed in residual-api-boundaries.md and full-acceptance-closeout.md. C1 native-generator correctness: LALR/IELR use ordinary maximal-munch/identity-priority scanning; automatic profiles are PSLR-only. Four Red .y/.crg mode executions become sixteen passing frontend/backend configurations (256 native status/result/profile-call/token records), with sixteen pinned-source C status/result controls. Explicit profile metadata/scans remain available; contextual consumers opt into PSLR with lexical precedence. See docs/receipts/token-profile-correctness/README.md. Native C/Crystal output and experimental PSLR domains remain partial; no new ported claim. Command IO review: eleven paired observations per frontend cover read/close failure ordering, file closure, parse/render failure and old-output preservation; exact error boundaries remain separate. Four actual CLI failures per implementation preserve output for file/named STDIN. Two source C and twelve native generated parses validate ordinary and digit-leading output names. Numeric names now gain a Parser prefix. Broader Ruby IO, exceptions and C/custom skeleton domains remain partial; see plans/parity/command-io-contracts.md. Parser naming review: 126 derivable constants from generated runtime/optional Logos imports gain a deterministic Parser prefix; six ordinary/numeric/empty controls retain existing names. Actual int32.cr compile Red and seven maintained public Command regressions precede the repair. Both grammar frontends and generated lexer backends execute 528 Int32/custom AST parses with prologue visibility; native direct checks assert all 132 expected names, while source accepts corresponding output paths. Runtime namespace drift is checked, not introspected to choose per-process names. Consumer-prologue-only constants and broader Ruby/C/API domains remain explicit partial boundaries. See plans/parity/command-class-names.md. Declared semantic naming: native Command avoids exact single-constant semantic tag names for the parser and SemanticTypes family, plus Lexer/LogosToken when lexer rules exist. It repeatedly adds Parser prefixes after existing runtime/digit fallback. Eleven maintained cases include repeated/mixed prefixes and external-lexer control; 44 typed AST parses pass across both grammar frontends and generated backends. Four negative compile boundaries retain undeclared opaque prologue collisions; there is no arbitrary Crystal scanning or new override API. Source observations establish corresponding output-path acceptance only. Broader prologue/import/macro, qualified/generic type and source/native API domains remain partial. See plans/parity/command-semantic-names.md.",
+    "references": [
+      {
+        "role": "implementation",
+        "locator": "src/lrama/cli.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "implementation",
+        "locator": "src/lrama/option_parser.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "implementation",
+        "locator": "src/lrama/grammar_parser.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "implementation",
+        "locator": "spec/diagnostics_spec.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "implementation",
+        "locator": "scripts/audit/diagnostics_cli.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "implementation",
+        "locator": "src/lrama/command.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/cli_report_contracts_spec.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/command_contracts_spec.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/cli_report_contracts.rb",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/cli_report_contracts.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/fixtures/cli_report_contracts/cases.json",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/fixtures/cli_report_contracts/oracle.jsonl",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/fixtures/cli_report_contracts/source-boundaries.jsonl",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/fixtures/cli_report_contracts/native-boundaries.jsonl",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/integration/cli_report_contracts.sh",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/parity/cli-report-api-contracts.md",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/receipts/cli-report/README.md",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "docs/development.md",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/parity/residual-api-boundaries.md",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/parity/full-acceptance-closeout.md",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/receipts/full-acceptance/README.md",
+        "scheme": "path"
+      },
+      {
+        "role": "implementation",
+        "locator": "src/lrama/generator/templates/parser.ecr",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/integration/token_profile_correctness.sh",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/fixtures/token_profile_correctness/source.y",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "docs/receipts/token-profile-correctness/README.md",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_io_contracts.rb",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_io_contracts.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_io_cli.py",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/integration/command_io_contracts.sh",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/parity/command-io-contracts.md",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/receipts/command-io/README.md",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_class_names.rb",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_class_names.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_class_names.py",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_runtime_names.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/integration/command_class_names.sh",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/fixtures/command_class_names/cases.json",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/parity/command-class-names.md",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/receipts/command-class-names/README.md",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_semantic_names.cr",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_semantic_names.rb",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_semantic_names.py",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "scripts/audit/command_semantic_names_boundary.py",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/integration/command_semantic_names.sh",
+        "scheme": "path"
+      },
+      {
+        "role": "test",
+        "locator": "spec/fixtures/command_semantic_names/cases.json",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/parity/command-semantic-names.md",
+        "scheme": "path"
+      },
+      {
+        "role": "documentation",
+        "locator": "plans/receipts/command-semantic-names/README.md",
+        "scheme": "path"
+      }
+    ]
+  },
+  "dry_run": false
+}

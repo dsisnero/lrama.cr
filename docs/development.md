@@ -75,6 +75,23 @@ execution across both grammar frontends and generated lexer backends. Help/
 version/error/debug/header/custom-skeleton/profile and native `--cst` surfaces
 remain explicit language boundaries.
 
+## Generated parser names
+
+Crystal output derives a PascalCase class name from the output basename:
+`ordinary_parser.cr` gives `OrdinaryParser`; `42-parser.cr` gives `Parser42Parser`;
+an empty/punctuation-only stem gives `Parser`. Names colliding with the generated
+runtime or optional lexer namespace receive the same prefix: `int32.cr` gives
+`ParserInt32`, `string.cr` gives `ParserString`, and `j_s_o_n.cr` gives `ParserJSON`.
+This policy is stable across both grammar frontends and generated lexer backends.
+Simple declared semantic types also protect the parser and emitted companion
+names. For example, `ast_node.cr` with `%type <AstNode>` selects `ParserAstNode`.
+Further collisions add further `Parser` prefixes. `Lexer` and `LogosToken`
+companions participate only with lexer rules; the policy stays stable across backend
+flags. Use the selected name in consumer code. Undeclared constants introduced
+only by your own prologue remain your responsibility; this policy does not analyze
+arbitrary Crystal code. `make spec-command-class-names` checks the reserved namespace and executes
+all maintained naming cases with typed consumers.
+
 ## CLI command and reporter/tracer APIs
 
 `Lrama::Command.new(argv[, stdout, stderr])` exposes the source-shaped workflow

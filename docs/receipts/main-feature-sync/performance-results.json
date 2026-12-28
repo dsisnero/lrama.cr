@@ -1,0 +1,3708 @@
+{
+  "main": {
+    "cold_execution": [
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "milliseconds": 0.528042,
+        "allocated_bytes": 32496,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "milliseconds": 0.027917,
+        "allocated_bytes": 32496,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "milliseconds": 0.022916,
+        "allocated_bytes": 32496,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "milliseconds": 0.022709,
+        "allocated_bytes": 31952,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "milliseconds": 0.020375,
+        "allocated_bytes": 31952,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "milliseconds": 0.021709,
+        "allocated_bytes": 31952,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "milliseconds": 0.244542,
+        "allocated_bytes": 6032,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "milliseconds": 0.009375,
+        "allocated_bytes": 6032,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "milliseconds": 0.008583,
+        "allocated_bytes": 6032,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "milliseconds": 0.009584,
+        "allocated_bytes": 4208,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "milliseconds": 0.008667,
+        "allocated_bytes": 4208,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "milliseconds": 0.00875,
+        "allocated_bytes": 4208,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "milliseconds": 0.016083,
+        "allocated_bytes": 2064,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "milliseconds": 0.006584,
+        "allocated_bytes": 2064,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "milliseconds": 0.006625,
+        "allocated_bytes": 2064,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "milliseconds": 0.007292,
+        "allocated_bytes": 2064,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "milliseconds": 0.007167,
+        "allocated_bytes": 2064,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "milliseconds": 0.006584,
+        "allocated_bytes": 2064,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "milliseconds": 0.011875,
+        "allocated_bytes": 3664,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "milliseconds": 0.010083,
+        "allocated_bytes": 3664,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "milliseconds": 0.010792,
+        "allocated_bytes": 3664,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "milliseconds": 0.009583,
+        "allocated_bytes": 3664,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "milliseconds": 0.00825,
+        "allocated_bytes": 3664,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "milliseconds": 0.008958,
+        "allocated_bytes": 3664,
+        "run": 2
+      }
+    ],
+    "process_runs": [
+      {
+        "seconds": 0.02050020801834762,
+        "metrics": [
+          {
+            "workload": "ordinary",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 2.718375,
+            "allocated_bytes": 236672,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 11555,
+            "input_bytes": 38
+          },
+          {
+            "workload": "ordinary",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.467083,
+            "allocated_bytes": 233456,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 11555,
+            "input_bytes": 38
+          },
+          {
+            "workload": "overlap",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.280042,
+            "allocated_bytes": 296384,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 14198,
+            "input_bytes": 15
+          },
+          {
+            "workload": "overlap",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.272625,
+            "allocated_bytes": 295344,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 14198,
+            "input_bytes": 15
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.138666,
+            "allocated_bytes": 234320,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.143292,
+            "allocated_bytes": 223056,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.141042,
+            "allocated_bytes": 228992,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 3
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.160084,
+            "allocated_bytes": 232608,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 3
+          }
+        ]
+      },
+      {
+        "seconds": 0.01070062501821667,
+        "metrics": [
+          {
+            "workload": "ordinary",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.526375,
+            "allocated_bytes": 236672,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 11555,
+            "input_bytes": 38
+          },
+          {
+            "workload": "ordinary",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.198667,
+            "allocated_bytes": 230032,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 11555,
+            "input_bytes": 38
+          },
+          {
+            "workload": "overlap",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.233584,
+            "allocated_bytes": 295840,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 14198,
+            "input_bytes": 15
+          },
+          {
+            "workload": "overlap",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.257083,
+            "allocated_bytes": 295728,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 14198,
+            "input_bytes": 15
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.127875,
+            "allocated_bytes": 233248,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.122292,
+            "allocated_bytes": 225264,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.141833,
+            "allocated_bytes": 229056,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 3
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.141125,
+            "allocated_bytes": 232624,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 3
+          }
+        ]
+      },
+      {
+        "seconds": 0.011024167062714696,
+        "metrics": [
+          {
+            "workload": "ordinary",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.51175,
+            "allocated_bytes": 236288,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 11555,
+            "input_bytes": 38
+          },
+          {
+            "workload": "ordinary",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.185042,
+            "allocated_bytes": 232832,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 11555,
+            "input_bytes": 38
+          },
+          {
+            "workload": "overlap",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.259792,
+            "allocated_bytes": 297152,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 14198,
+            "input_bytes": 15
+          },
+          {
+            "workload": "overlap",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.230208,
+            "allocated_bytes": 296816,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 14198,
+            "input_bytes": 15
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.136917,
+            "allocated_bytes": 231792,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.164792,
+            "allocated_bytes": 225888,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.136708,
+            "allocated_bytes": 227824,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 3
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.125708,
+            "allocated_bytes": 234736,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 12530,
+            "input_bytes": 3
+          }
+        ]
+      }
+    ],
+    "warm": [
+      {
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.513417,
+        "allocated_bytes": 236288,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 11555,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.189292,
+        "allocated_bytes": 232832,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 11555,
+        "input_bytes": 38
+      },
+      {
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.23475,
+        "allocated_bytes": 297152,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 14198,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.217208,
+        "allocated_bytes": 296832,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 14198,
+        "input_bytes": 15
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.125959,
+        "allocated_bytes": 230832,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.120833,
+        "allocated_bytes": 227040,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.11575,
+        "allocated_bytes": 228080,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.143625,
+        "allocated_bytes": 233232,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 3
+      },
+      {
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.176417,
+        "allocated_bytes": 217072,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 11555,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.151667,
+        "allocated_bytes": 229520,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 11555,
+        "input_bytes": 38
+      },
+      {
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.20475,
+        "allocated_bytes": 287040,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 14198,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.2525,
+        "allocated_bytes": 300848,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 14198,
+        "input_bytes": 15
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.115042,
+        "allocated_bytes": 228592,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.116375,
+        "allocated_bytes": 231520,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.128625,
+        "allocated_bytes": 235616,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.122458,
+        "allocated_bytes": 221760,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 3
+      },
+      {
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.139916,
+        "allocated_bytes": 224800,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 11555,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.135834,
+        "allocated_bytes": 223616,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 11555,
+        "input_bytes": 38
+      },
+      {
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.210084,
+        "allocated_bytes": 285248,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 14198,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.224375,
+        "allocated_bytes": 289600,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 14198,
+        "input_bytes": 15
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.117125,
+        "allocated_bytes": 236416,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.124417,
+        "allocated_bytes": 231248,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.115208,
+        "allocated_bytes": 233024,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.12825,
+        "allocated_bytes": 223376,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 3
+      },
+      {
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.133875,
+        "allocated_bytes": 219616,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 11555,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.132041,
+        "allocated_bytes": 226464,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 11555,
+        "input_bytes": 38
+      },
+      {
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.203958,
+        "allocated_bytes": 284560,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 14198,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.214333,
+        "allocated_bytes": 293632,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 14198,
+        "input_bytes": 15
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.117541,
+        "allocated_bytes": 231168,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.117416,
+        "allocated_bytes": 236640,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.117667,
+        "allocated_bytes": 229872,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.11725,
+        "allocated_bytes": 228368,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 12530,
+        "input_bytes": 3
+      }
+    ],
+    "execution": [
+      {
+        "kind": "proof",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 136,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "num",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "start"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "milliseconds": 0.018,
+        "allocated_bytes": 32624
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 14.3715,
+        "allocated_bytes": 44293248,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 15.079083,
+        "allocated_bytes": 44293072,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 14.349125,
+        "allocated_bytes": 44287808,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 136,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "num",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "start"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "milliseconds": 0.010625,
+        "allocated_bytes": 29760
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 14.986209,
+        "allocated_bytes": 44285920,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 14.477125,
+        "allocated_bytes": 44288208,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 14.714208,
+        "allocated_bytes": 44288416,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 13,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "kw",
+          "word",
+          "word",
+          "start"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "milliseconds": 0.006083,
+        "allocated_bytes": 4976
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 2.933916,
+        "allocated_bytes": 8029856,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 3.014625,
+        "allocated_bytes": 8036256,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 2.980459,
+        "allocated_bytes": 8031952,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 13,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "kw",
+          "word",
+          "word",
+          "start"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "milliseconds": 0.007708,
+        "allocated_bytes": 4560
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 2.932625,
+        "allocated_bytes": 8022800,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 2.919334,
+        "allocated_bytes": 8037712,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 2.906,
+        "allocated_bytes": 8032352,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 7,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "ok"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "milliseconds": 0.003541,
+        "allocated_bytes": 176
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.21725,
+        "allocated_bytes": 3678592,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.327583,
+        "allocated_bytes": 3677280,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.306084,
+        "allocated_bytes": 3683424,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 7,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "ok"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "milliseconds": 0.002167,
+        "allocated_bytes": 944
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.346917,
+        "allocated_bytes": 3672976,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.299709,
+        "allocated_bytes": 3682176,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.3205,
+        "allocated_bytes": 3680352,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": -1,
+        "error_offsets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "diagnostics": [
+          [
+            "syntax error, expected: 258",
+            []
+          ]
+        ],
+        "events": [
+          "recover"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "milliseconds": 0.006125,
+        "allocated_bytes": 4464
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.361334,
+        "allocated_bytes": 8408032,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.340209,
+        "allocated_bytes": 8415936,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.213208,
+        "allocated_bytes": 8416352,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": -1,
+        "error_offsets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "diagnostics": [
+          [
+            "syntax error, expected: 258",
+            []
+          ]
+        ],
+        "events": [
+          "recover"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "milliseconds": 0.005709,
+        "allocated_bytes": 10128
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.3695,
+        "allocated_bytes": 8407536,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.354875,
+        "allocated_bytes": 8417680,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.327583,
+        "allocated_bytes": 8415392,
+        "checksum": -2000,
+        "errors": 2000
+      }
+    ]
+  },
+  "current": {
+    "cold_execution": [
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "milliseconds": 0.018416,
+        "allocated_bytes": 34688,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "milliseconds": 0.017958,
+        "allocated_bytes": 34688,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "milliseconds": 0.016083,
+        "allocated_bytes": 34688,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "milliseconds": 0.019459,
+        "allocated_bytes": 37984,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "milliseconds": 0.018917,
+        "allocated_bytes": 37984,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "milliseconds": 0.017792,
+        "allocated_bytes": 37984,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "pslr",
+        "milliseconds": 0.018708,
+        "allocated_bytes": 33520,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "pslr",
+        "milliseconds": 0.018458,
+        "allocated_bytes": 33520,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "pslr",
+        "milliseconds": 0.018625,
+        "allocated_bytes": 33520,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "milliseconds": 0.0105,
+        "allocated_bytes": 4528,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "milliseconds": 0.010083,
+        "allocated_bytes": 4528,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "milliseconds": 0.009083,
+        "allocated_bytes": 4528,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "milliseconds": 0.012375,
+        "allocated_bytes": 4528,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "milliseconds": 0.0105,
+        "allocated_bytes": 4528,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "milliseconds": 0.010542,
+        "allocated_bytes": 4528,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "pslr",
+        "milliseconds": 0.012,
+        "allocated_bytes": 8656,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "pslr",
+        "milliseconds": 0.012291,
+        "allocated_bytes": 8656,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "pslr",
+        "milliseconds": 0.011,
+        "allocated_bytes": 8656,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "milliseconds": 0.00875,
+        "allocated_bytes": 2160,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "milliseconds": 0.00825,
+        "allocated_bytes": 2160,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "milliseconds": 0.007625,
+        "allocated_bytes": 2160,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "milliseconds": 0.008375,
+        "allocated_bytes": 2032,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "milliseconds": 0.008083,
+        "allocated_bytes": 2032,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "milliseconds": 0.007583,
+        "allocated_bytes": 2032,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "milliseconds": 0.00925,
+        "allocated_bytes": 2048,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "milliseconds": 0.0075,
+        "allocated_bytes": 2048,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "milliseconds": 0.008,
+        "allocated_bytes": 2048,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "milliseconds": 0.015083,
+        "allocated_bytes": 7296,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "milliseconds": 0.014917,
+        "allocated_bytes": 7296,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "milliseconds": 0.014834,
+        "allocated_bytes": 7296,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "milliseconds": 0.014166,
+        "allocated_bytes": 7296,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "milliseconds": 0.014291,
+        "allocated_bytes": 7296,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "milliseconds": 0.014291,
+        "allocated_bytes": 7296,
+        "run": 2
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "milliseconds": 0.013709,
+        "allocated_bytes": 7296,
+        "run": 0
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "milliseconds": 0.01225,
+        "allocated_bytes": 7296,
+        "run": 1
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "milliseconds": 0.013375,
+        "allocated_bytes": 7296,
+        "run": 2
+      }
+    ],
+    "process_runs": [
+      {
+        "seconds": 0.013189707999117672,
+        "metrics": [
+          {
+            "workload": "ordinary",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.575208,
+            "allocated_bytes": 243216,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 14743,
+            "input_bytes": 38
+          },
+          {
+            "workload": "ordinary",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.188709,
+            "allocated_bytes": 236448,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 14743,
+            "input_bytes": 38
+          },
+          {
+            "workload": "ordinary",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.305292,
+            "allocated_bytes": 537328,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 19500,
+            "input_bytes": 38
+          },
+          {
+            "workload": "overlap",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.284958,
+            "allocated_bytes": 347712,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 17466,
+            "input_bytes": 15
+          },
+          {
+            "workload": "overlap",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.262708,
+            "allocated_bytes": 371360,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 17466,
+            "input_bytes": 15
+          },
+          {
+            "workload": "overlap",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.448458,
+            "allocated_bytes": 945904,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 22419,
+            "input_bytes": 15
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.17,
+            "allocated_bytes": 212352,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.154625,
+            "allocated_bytes": 245856,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.242666,
+            "allocated_bytes": 607472,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 20593,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.13675,
+            "allocated_bytes": 212000,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 3
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.159083,
+            "allocated_bytes": 234224,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 3
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.2355,
+            "allocated_bytes": 619568,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 20593,
+            "input_bytes": 3
+          }
+        ]
+      },
+      {
+        "seconds": 0.012768915970809758,
+        "metrics": [
+          {
+            "workload": "ordinary",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.534625,
+            "allocated_bytes": 242928,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 14743,
+            "input_bytes": 38
+          },
+          {
+            "workload": "ordinary",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.204041,
+            "allocated_bytes": 232864,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 14743,
+            "input_bytes": 38
+          },
+          {
+            "workload": "ordinary",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.269458,
+            "allocated_bytes": 537616,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 19500,
+            "input_bytes": 38
+          },
+          {
+            "workload": "overlap",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.2885,
+            "allocated_bytes": 353584,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 17466,
+            "input_bytes": 15
+          },
+          {
+            "workload": "overlap",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.27025,
+            "allocated_bytes": 367296,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 17466,
+            "input_bytes": 15
+          },
+          {
+            "workload": "overlap",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.486,
+            "allocated_bytes": 948336,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 22419,
+            "input_bytes": 15
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.147958,
+            "allocated_bytes": 209424,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.148167,
+            "allocated_bytes": 241712,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.231375,
+            "allocated_bytes": 608256,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 20593,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.133959,
+            "allocated_bytes": 217360,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 3
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.1315,
+            "allocated_bytes": 230768,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 3
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.22225,
+            "allocated_bytes": 617520,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 20593,
+            "input_bytes": 3
+          }
+        ]
+      },
+      {
+        "seconds": 0.013411541935056448,
+        "metrics": [
+          {
+            "workload": "ordinary",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.496125,
+            "allocated_bytes": 242928,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 14743,
+            "input_bytes": 38
+          },
+          {
+            "workload": "ordinary",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.201417,
+            "allocated_bytes": 232864,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 14743,
+            "input_bytes": 38
+          },
+          {
+            "workload": "ordinary",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.281708,
+            "allocated_bytes": 537616,
+            "states": 7,
+            "table_entries": 4,
+            "core_table_bytes": 152,
+            "source_bytes": 19500,
+            "input_bytes": 38
+          },
+          {
+            "workload": "overlap",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.262542,
+            "allocated_bytes": 353584,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 17466,
+            "input_bytes": 15
+          },
+          {
+            "workload": "overlap",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.260542,
+            "allocated_bytes": 367296,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 17466,
+            "input_bytes": 15
+          },
+          {
+            "workload": "overlap",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.498958,
+            "allocated_bytes": 948336,
+            "states": 8,
+            "table_entries": 5,
+            "core_table_bytes": 184,
+            "source_bytes": 22419,
+            "input_bytes": 15
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.169917,
+            "allocated_bytes": 211392,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.157375,
+            "allocated_bytes": 242560,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-valid",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.230292,
+            "allocated_bytes": 607424,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 20593,
+            "input_bytes": 2
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "lalr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.161125,
+            "allocated_bytes": 217168,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 3
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "ielr",
+            "lac": "none",
+            "run": 0,
+            "generation_ms": 0.142042,
+            "allocated_bytes": 233024,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 15722,
+            "input_bytes": 3
+          },
+          {
+            "workload": "recovery-malformed",
+            "lr": "pslr",
+            "lac": "full",
+            "run": 0,
+            "generation_ms": 0.23475,
+            "allocated_bytes": 617616,
+            "states": 7,
+            "table_entries": 5,
+            "core_table_bytes": 144,
+            "source_bytes": 20593,
+            "input_bytes": 3
+          }
+        ]
+      }
+    ],
+    "warm": [
+      {
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.566042,
+        "allocated_bytes": 242736,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 14743,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.208083,
+        "allocated_bytes": 232656,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 14743,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 0,
+        "generation_ms": 0.271208,
+        "allocated_bytes": 533040,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 19500,
+        "input_bytes": 38
+      },
+      {
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.27925,
+        "allocated_bytes": 350592,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 17466,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.261667,
+        "allocated_bytes": 368288,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 17466,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 0,
+        "generation_ms": 0.463375,
+        "allocated_bytes": 950096,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 22419,
+        "input_bytes": 15
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.143375,
+        "allocated_bytes": 210128,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.142958,
+        "allocated_bytes": 240720,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 0,
+        "generation_ms": 0.271417,
+        "allocated_bytes": 613456,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 20593,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.130667,
+        "allocated_bytes": 213632,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "generation_ms": 0.128333,
+        "allocated_bytes": 228208,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 0,
+        "generation_ms": 0.232875,
+        "allocated_bytes": 621056,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 20593,
+        "input_bytes": 3
+      },
+      {
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.147833,
+        "allocated_bytes": 227808,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 14743,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.1465,
+        "allocated_bytes": 239376,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 14743,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 1,
+        "generation_ms": 0.237041,
+        "allocated_bytes": 514384,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 19500,
+        "input_bytes": 38
+      },
+      {
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.238833,
+        "allocated_bytes": 363712,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 17466,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.235542,
+        "allocated_bytes": 359728,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 17466,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 1,
+        "generation_ms": 0.446042,
+        "allocated_bytes": 951904,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 22419,
+        "input_bytes": 15
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.128708,
+        "allocated_bytes": 207248,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.1405,
+        "allocated_bytes": 249600,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 1,
+        "generation_ms": 0.211125,
+        "allocated_bytes": 600560,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 20593,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.122959,
+        "allocated_bytes": 219008,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "generation_ms": 0.124291,
+        "allocated_bytes": 229552,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 1,
+        "generation_ms": 0.206959,
+        "allocated_bytes": 616192,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 20593,
+        "input_bytes": 3
+      },
+      {
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.142791,
+        "allocated_bytes": 218240,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 14743,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.147375,
+        "allocated_bytes": 239360,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 14743,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 2,
+        "generation_ms": 0.207917,
+        "allocated_bytes": 519808,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 19500,
+        "input_bytes": 38
+      },
+      {
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.233125,
+        "allocated_bytes": 363232,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 17466,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.233708,
+        "allocated_bytes": 354464,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 17466,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 2,
+        "generation_ms": 0.407625,
+        "allocated_bytes": 953216,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 22419,
+        "input_bytes": 15
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.135625,
+        "allocated_bytes": 202864,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.126166,
+        "allocated_bytes": 252496,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 2,
+        "generation_ms": 0.205458,
+        "allocated_bytes": 606064,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 20593,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.138292,
+        "allocated_bytes": 215936,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "generation_ms": 0.123958,
+        "allocated_bytes": 229168,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 2,
+        "generation_ms": 0.22325,
+        "allocated_bytes": 615584,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 20593,
+        "input_bytes": 3
+      },
+      {
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.153834,
+        "allocated_bytes": 216432,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 14743,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.157666,
+        "allocated_bytes": 233808,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 14743,
+        "input_bytes": 38
+      },
+      {
+        "workload": "ordinary",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 3,
+        "generation_ms": 0.224667,
+        "allocated_bytes": 514224,
+        "states": 7,
+        "table_entries": 4,
+        "core_table_bytes": 152,
+        "source_bytes": 19500,
+        "input_bytes": 38
+      },
+      {
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.245792,
+        "allocated_bytes": 368096,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 17466,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.234583,
+        "allocated_bytes": 353760,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 17466,
+        "input_bytes": 15
+      },
+      {
+        "workload": "overlap",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 3,
+        "generation_ms": 0.396875,
+        "allocated_bytes": 957632,
+        "states": 8,
+        "table_entries": 5,
+        "core_table_bytes": 184,
+        "source_bytes": 22419,
+        "input_bytes": 15
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.128,
+        "allocated_bytes": 205696,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.125958,
+        "allocated_bytes": 245952,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 3,
+        "generation_ms": 0.234166,
+        "allocated_bytes": 603760,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 20593,
+        "input_bytes": 2
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.132834,
+        "allocated_bytes": 218464,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 3,
+        "generation_ms": 0.135083,
+        "allocated_bytes": 231808,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 15722,
+        "input_bytes": 3
+      },
+      {
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 3,
+        "generation_ms": 0.229667,
+        "allocated_bytes": 611776,
+        "states": 7,
+        "table_entries": 5,
+        "core_table_bytes": 144,
+        "source_bytes": 20593,
+        "input_bytes": 3
+      }
+    ],
+    "execution": [
+      {
+        "kind": "proof",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 136,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "num",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "start"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "milliseconds": 0.019833,
+        "allocated_bytes": 34816
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 14.20975,
+        "allocated_bytes": 44295280,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 14.365542,
+        "allocated_bytes": 44285104,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 14.614333,
+        "allocated_bytes": 44292928,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 136,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "num",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "start"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "milliseconds": 0.010542,
+        "allocated_bytes": 21552
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 14.525958,
+        "allocated_bytes": 44277984,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 14.853333,
+        "allocated_bytes": 44279680,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 16.897375,
+        "allocated_bytes": 44295648,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "ordinary",
+        "lr": "pslr",
+        "lac": "full",
+        "status": 0,
+        "result": 136,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "num",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "start"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "ordinary",
+        "lr": "pslr",
+        "milliseconds": 0.01225,
+        "allocated_bytes": 31424
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 17.765167,
+        "allocated_bytes": 44382688,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 18.495833,
+        "allocated_bytes": 44382224,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "ordinary",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 38,
+        "milliseconds": 16.300416,
+        "allocated_bytes": 44382288,
+        "checksum": 272000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 13,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "kw",
+          "word",
+          "word",
+          "start"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "milliseconds": 0.010209,
+        "allocated_bytes": 4640
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 3.020666,
+        "allocated_bytes": 8031392,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 2.787166,
+        "allocated_bytes": 8031824,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 2.990583,
+        "allocated_bytes": 8032352,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 13,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "kw",
+          "word",
+          "word",
+          "start"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "milliseconds": 0.01025,
+        "allocated_bytes": 8592
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 3.064,
+        "allocated_bytes": 8030080,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 2.883333,
+        "allocated_bytes": 8029424,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 3.113042,
+        "allocated_bytes": 8031936,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "overlap",
+        "lr": "pslr",
+        "lac": "full",
+        "status": 0,
+        "result": 13,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "kw",
+          "word",
+          "word",
+          "start"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "overlap",
+        "lr": "pslr",
+        "milliseconds": 0.005208,
+        "allocated_bytes": 7696
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 3.267333,
+        "allocated_bytes": 8126016,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 3.165125,
+        "allocated_bytes": 8130752,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "overlap",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 15,
+        "milliseconds": 3.495042,
+        "allocated_bytes": 8128288,
+        "checksum": 26000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 7,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "ok"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "milliseconds": 0.004125,
+        "allocated_bytes": 272
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.313458,
+        "allocated_bytes": 3676144,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.359958,
+        "allocated_bytes": 3676336,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.216375,
+        "allocated_bytes": 3681328,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 7,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "ok"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "milliseconds": 0.004083,
+        "allocated_bytes": 272
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.288792,
+        "allocated_bytes": 3677920,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.227416,
+        "allocated_bytes": 3677328,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.294375,
+        "allocated_bytes": 3682560,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "lac": "full",
+        "status": 0,
+        "result": 7,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "ok"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "milliseconds": 0.003292,
+        "allocated_bytes": 3536
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.354125,
+        "allocated_bytes": 3683200,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.448833,
+        "allocated_bytes": 3680352,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 2,
+        "milliseconds": 1.329,
+        "allocated_bytes": 3680400,
+        "checksum": 14000,
+        "errors": 0
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": -1,
+        "error_offsets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "diagnostics": [
+          [
+            "syntax error, expected: NUM",
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "events": [
+          "recover"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "milliseconds": 0.010792,
+        "allocated_bytes": 1088
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.84,
+        "allocated_bytes": 8956752,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.883417,
+        "allocated_bytes": 8959744,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.897291,
+        "allocated_bytes": 8962080,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": -1,
+        "error_offsets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "diagnostics": [
+          [
+            "syntax error, expected: NUM",
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "events": [
+          "recover"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "milliseconds": 0.006584,
+        "allocated_bytes": 5040
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.876292,
+        "allocated_bytes": 8953680,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.723834,
+        "allocated_bytes": 8960768,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.769125,
+        "allocated_bytes": 8964208,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "lac": "full",
+        "status": 0,
+        "result": -1,
+        "error_offsets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "diagnostics": [
+          [
+            "syntax error, expected: NUM",
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "events": [
+          "recover"
+        ]
+      },
+      {
+        "kind": "cold-runtime",
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "milliseconds": 0.005833,
+        "allocated_bytes": 15904
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 0,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 4.024583,
+        "allocated_bytes": 8955952,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 1,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.925333,
+        "allocated_bytes": 8961600,
+        "checksum": -2000,
+        "errors": 2000
+      },
+      {
+        "kind": "runtime",
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "lac": "full",
+        "run": 2,
+        "iterations": 2000,
+        "input_bytes": 3,
+        "milliseconds": 3.989791,
+        "allocated_bytes": 8967296,
+        "checksum": -2000,
+        "errors": 2000
+      }
+    ]
+  },
+  "scope": {
+    "baseline": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+    "inputs_sha256": "7f50964be8953a047894e4a3c3d7155b5b598179d319b879739c849adff4a109",
+    "process_cold": "fresh native process; OS/filesystem/compiler caches not purged",
+    "warm": "four generations/process; discard run zero",
+    "cold_runtime": "three fresh processes per grammar; first checked parse, excluding process startup and parser construction",
+    "runtime": "release, 100 warmups, three runs of 2000 checked parses; reused parser, new lexer; action assertions included",
+    "table_sizes": "packed yytable entries and payload bytes of eight Int32 parser arrays; excludes object capacity/overhead and scanner/profile auxiliary tables",
+    "pslr": "current-only; absent from pinned main; manual expected actions/results checked"
+  },
+  "environment": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "logical_cpus": 10,
+    "crystal": "Crystal 1.22.3 (2026-11-13)\n\nLLVM: 23.1.8\nDefault target: aarch64-apple-darwin27.3.0",
+    "shard_lock_sha256": "10d467536c20b600d7e5cdbfec35d05eef1bf7bf477673b0a55070e76d55638e"
+  }
+}

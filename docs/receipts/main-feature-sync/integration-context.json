@@ -1,0 +1,14 @@
+{
+  "feature_parent": "4bccc3aac2a3bb4916247fb5d8a690cf0275d9ed",
+  "main_parent": "80aa05ac9b658cd1798fd1551a913c6186b18a88",
+  "conflicts": [
+    "plans/inventory/ruby_baseline.json",
+    "plans/parity.md",
+    "plans/parity/cli-argument-regressions.md"
+  ],
+  "production_conflicts": [],
+  "source_changes_beyond_auto_merge": false,
+  "acceptance_in_progress": false,
+  "committed_clone_audit": "pending",
+  "root_synchronization": "pending"
+}

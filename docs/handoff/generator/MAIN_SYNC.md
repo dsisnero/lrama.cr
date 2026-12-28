@@ -1,4 +1,4 @@
-# Queued: synchronize main Command repairs into the generator feature
+# Active: synchronize main Command repairs into the generator feature
 
 Main has integrated the reviewed Command IO/runtime-name/semantic-name stack at
 80aa05ac9b658cd1798fd1551a913c6186b18a88. C1-C6 remain complete at the feature checkpoint; this
@@ -31,3 +31,5 @@ Makefile and normal/generated specs. The isolated main acceptance receipt is
 plans/receipts/command-stack-integration/README.md on 80aa05ac9b658cd1798fd1551a913c6186b18a88.
 Naming rules cover runtime constants and simple declared semantic tags; opaque
 consumer prologue/import/macro declarations remain caller responsibility.
+
+The isolated merge passed full acceptance; committed-clone audit and root synchronization remain. Current evidence: docs/receipts/main-feature-sync/README.md.

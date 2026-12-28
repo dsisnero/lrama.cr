@@ -14,6 +14,11 @@ Changes are grouped by release date and category. Only user-facing changes are i
 
 ### Fixed
 
+- Crystal parser names now remain valid for digit-leading output filenames and
+  avoid the generated runtime/lexer namespace and simple declared semantic types,
+  including emitted companion names. Ordinary names keep their existing form.
+
+
 - Precedence declarations now support optional metadata and shared member writers;
   comparisons of one missing rank raise for ordering, matching upstream behavior.
 

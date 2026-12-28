@@ -2,26 +2,20 @@
 
 ## Where we are
 
-- **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1-C6 are complete; reviewed Command repairs are now on main.
-  [Completed area and packets](parity/generator-correctness.md); pins/counts unchanged.
-- **Latest gates — C6 complete:** lint 280 files; default/Logos
-  1,895 specs each; all 61 native core requirements pass on actual default/Logos
-  frontends (30 additional Logos seeds). Matrix: 144 current passes, eight main
-  controls, 12 unprofiled controls, 24 explicit rejections; matched-scope timing.
-  C1-C5 generated controls, typed values, params/CLI, Ruby/C runtime and profiler
-  checks pass. Root inventory retains its nine known references; preserve store/stash.
-  Fresh install/build/samples/examples and isolated inventory pass (1,982 rows; 17 warnings).
-  [C6 receipts](../docs/receipts/product-qualification/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
-- **Next up — isolated generator-feature synchronization:**
-  1. Main was authorized and fast-forwarded to accepted `bd221e1`; publication
-     status is recorded at `80aa05a`. [Acceptance and resolved blocker](https://github.com/dsisnero/lrama.cr/blob/80aa05ac9b658cd1798fd1551a913c6186b18a88/plans/receipts/command-stack-integration/README.md).
-  2. Follow [the synchronization packet](../docs/handoff/generator/MAIN_SYNC.md): merge
-     main in an isolated feature checkout, preserving CRG/PSLR/C1-C6 and assertions;
-     replay feature and Command gates before synchronizing this branch.
-  Preserve root feature code/store/stash during preparation. No force push or reset.
-  Clean main gates: lint 223; default/Logos 1,644; naming/IO/CLI/params/typed runtime;
-  fresh inventory 1,982 (17 warnings), three fresh profiles/462 observations pass.
+- **Current focus — `feat/crystal-idiomatic-generator`:** C1-C6 plus reviewed main
+  Command repairs are merged in isolated `chore/feature-main-sync`; acceptance passes.
+  [Current synchronization evidence](../docs/receipts/main-feature-sync/README.md).
+- **Merged gates:** lint 280; default/Logos 1,919 each; full serial CRG aggregate,
+  144 current cells/eight main controls/12 fallback controls/24 rejections; both
+  actual oracles pass 61 requirements + 13 grammars (Logos 30 extra seeds).
+  Command/CLI/params/types/profiler/build/examples/samples and performance controls
+  pass. Isolated SQLite audits 1,982 rows (17 warnings); 462 observations reverify.
+- **Next up — finish synchronization:**
+  1. Commit the reviewed merge and audit a fresh clone from its merged seed.
+  2. Publish/fast-forward this feature, recheck root inventory and record its actual
+     residual failure without resetting the shared store or touching the stash.
+  Scope: [synchronization packet](../docs/handoff/generator/MAIN_SYNC.md).
+  Root baseline is nine missing Command-IO refs; no root inventory Green is claimed.
   Naming closed; opaque code caller-owned; convenience/residual/resolver work deferred.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
@@ -91,7 +85,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [C6 supported product](../docs/receipts/product-qualification/README.md), complete.
-- **Next phase:** isolated feature synchronization with published main; naming closed, resolver work deferred.
+- **Next phase:** finish committed-clone audit/publication/root verification; resolver work deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

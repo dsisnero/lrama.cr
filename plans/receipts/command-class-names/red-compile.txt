@@ -1,0 +1,7 @@
+Showing last frame. Use --error-trace for full trace.
+
+In temp/class-name-probe/int32.cr:10:7
+
+ 10 | class Int32 < Lrama::Runtime::Parser
+            ^
+Error: Int32 is not a class, it's a struct

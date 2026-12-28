@@ -1,0 +1,16 @@
+{
+  "action": "git push origin main",
+  "status": "resolved-by-explicit-user-approval",
+  "reason": "Default-branch publication was not explicitly authorized by the user; clean isolated validation does not authorize publication.",
+  "accepted_code": "de950654062f444d4fc9bb9f326c3b333558108b",
+  "safe_alternative": "Publish chore/command-stack-acceptance for review; require explicit approval before a fast-forward-only main update.",
+  "initial_status": "blocked-by-automatic-approval-review",
+  "remote_main_at_rejection": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+  "resolution": {
+    "user_authorization": "i give you permission to fast-forward main",
+    "publication": "fast-forward-only",
+    "published_candidate": "bd221e1b9605794f90af27a27da59402c11f3286",
+    "observed_remote_main": "bd221e1b9605794f90af27a27da59402c11f3286",
+    "force_push": false
+  }
+}

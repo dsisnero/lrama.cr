@@ -1,0 +1,8 @@
+{
+  "feature_workflow_unchanged": true,
+  "main_render_and_naming_unchanged": true,
+  "src/lrama/generator/crystal.cr_unchanged_from_feature": true,
+  "src/lrama/generator/templates/parser.ecr_unchanged_from_feature": true,
+  "shard.lock_unchanged_from_feature": true,
+  "shard.override.yml_unchanged_from_feature": true
+}

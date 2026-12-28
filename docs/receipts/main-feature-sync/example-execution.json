@@ -1,0 +1,26 @@
+[
+  {
+    "case": "minilang-valid",
+    "exit": 0,
+    "stdout": "18\n4\nresult=4\n",
+    "stderr": ""
+  },
+  {
+    "case": "minilang-invalid",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: syntax error, expected: IDENT\n  \u250c\u2500 <stdin>:1:5\n  \u2502\n1 \u2502 let = ;\n  \u2502     ^ unexpected EQUALS\n  \u2502\n  = expected: IDENT\n\n"
+  },
+  {
+    "case": "ical-valid",
+    "exit": 0,
+    "stdout": "ICALendars: 1 components=2 events\nVCALENDAR\n  VERSION:2.0\n  PRODID:-//Lrama//iCalendar Demo//EN\n  CALSCALE:GREGORIAN\n  METHOD:PUBLISH\n  X-WR-CALNAME:Lrama demo\n  VEVENT\n    UID:demo-1@lrama.example\n    DTSTAMP:20260101T000000Z\n    DTSTART;TZID=America/New_York:20260115T090000\n    DTEND;TZID=America/New_York:20260115T100000\n    SUMMARY:Lrama advanced features demo, planning meeting\n    DESCRIPTION:Line one\nLine two with escaped semicolon; and comma,\n    LOCATION:Room 42, Building A\n    CATEGORIES:parser,calendar\n    GEO:37.386013;-122.082932\n    RRULE:FREQ=WEEKLY;BYDAY=MO,WE;COUNT=10\n    ATTENDEE;CN=Doe, Jane;ROLE=REQ-PARTICIPANT:mailto:jane@example.com\n    VALARM\n      ACTION:DISPLAY\n      TRIGGER:-PT15M\n      DESCRIPTION:Reminder for the meeting\n  VEVENT\n    UID:demo-2@lrama.example\n    DTSTAMP:20260101T000000Z\n    DTSTART:20260201T120000Z\n    SUMMARY:Folded summary that continues on the next line\n    X-LRAMA-EXPR:14\n    X-LRAMA-EXPR:512\n    X-LRAMA-EXPR:-4\n",
+    "stderr": ""
+  },
+  {
+    "case": "ical-invalid",
+    "exit": 1,
+    "stdout": "ICALendars: 1 components=1 events\nVCALENDAR\n  VERSION:2.0\n  PRODID:-//Lrama//Broken//EN\n  VEVENT\n    UID:broken@example.com\n    DTSTAMP:20260101T000000Z\n    SUMMARY:Recovered event\n",
+    "stderr": "7:1-7:29: syntax error (token=TEXT, expected=BEGIN|END|EXPR_PROPERTY|IDENT|NEWLINE)\n4:1-10:1: component VEVENT closed by VTODO\n"
+  }
+]

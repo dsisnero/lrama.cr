@@ -1,0 +1,93 @@
+[
+  {
+    "id": "parser",
+    "file": "ast_node.cr",
+    "types": [
+      "AstNode"
+    ],
+    "expected": "ParserAstNode"
+  },
+  {
+    "id": "lexer",
+    "file": "ast.cr",
+    "types": [
+      "AstLexer"
+    ],
+    "expected": "ParserAst"
+  },
+  {
+    "id": "semantic-module",
+    "file": "ast.cr",
+    "types": [
+      "AstSemanticTypes"
+    ],
+    "expected": "ParserAst"
+  },
+  {
+    "id": "logos-token",
+    "file": "ast.cr",
+    "types": [
+      "AstLogosToken"
+    ],
+    "expected": "ParserAst"
+  },
+  {
+    "id": "repeated-prefix",
+    "file": "ast_node.cr",
+    "types": [
+      "AstNode",
+      "ParserAstNode"
+    ],
+    "expected": "ParserParserAstNode"
+  },
+  {
+    "id": "mixed-family",
+    "file": "ast.cr",
+    "types": [
+      "Ast",
+      "ParserAstLexer"
+    ],
+    "expected": "ParserParserAst"
+  },
+  {
+    "id": "empty",
+    "file": "---.cr",
+    "types": [
+      "Parser"
+    ],
+    "expected": "ParserParser"
+  },
+  {
+    "id": "numeric",
+    "file": "42-parser.cr",
+    "types": [
+      "Parser42Parser"
+    ],
+    "expected": "ParserParser42Parser"
+  },
+  {
+    "id": "core-prefix",
+    "file": "int32.cr",
+    "types": [
+      "ParserInt32"
+    ],
+    "expected": "ParserParserInt32"
+  },
+  {
+    "id": "ordinary",
+    "file": "ast.cr",
+    "types": [
+      "AstNode"
+    ],
+    "expected": "Ast"
+  },
+  {
+    "id": "external-lexer",
+    "file": "ast.cr",
+    "types": [
+      "AstLexer"
+    ],
+    "expected": "Ast",
+    "lexer": false
+  }
+]

@@ -1,0 +1,607 @@
+{
+  "baseline": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+  "raw": {
+    "main": [
+      {
+        "kind": "proof",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 136,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "num",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "start"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 136,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "num",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "start"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 13,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "kw",
+          "word",
+          "word",
+          "start"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 13,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "kw",
+          "word",
+          "word",
+          "start"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 7,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "ok"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 7,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "ok"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": -1,
+        "error_offsets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "diagnostics": [
+          [
+            "syntax error, expected: 258",
+            []
+          ]
+        ],
+        "events": [
+          "recover"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": -1,
+        "error_offsets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "diagnostics": [
+          [
+            "syntax error, expected: 258",
+            []
+          ]
+        ],
+        "events": [
+          "recover"
+        ]
+      }
+    ],
+    "current": [
+      {
+        "kind": "proof",
+        "workload": "ordinary",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 136,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "num",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "start"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "ordinary",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 136,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "num",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "start"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "ordinary",
+        "lr": "pslr",
+        "lac": "full",
+        "status": 0,
+        "result": 136,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "num",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "start"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "overlap",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 13,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "kw",
+          "word",
+          "word",
+          "start"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "overlap",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 13,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "kw",
+          "word",
+          "word",
+          "start"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "overlap",
+        "lr": "pslr",
+        "lac": "full",
+        "status": 0,
+        "result": 13,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "kw",
+          "word",
+          "word",
+          "start"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-valid",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": 7,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "ok"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-valid",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": 7,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "ok"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-valid",
+        "lr": "pslr",
+        "lac": "full",
+        "status": 0,
+        "result": 7,
+        "error_offsets": [],
+        "diagnostics": [],
+        "events": [
+          "ok"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-malformed",
+        "lr": "lalr",
+        "lac": "none",
+        "status": 0,
+        "result": -1,
+        "error_offsets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "diagnostics": [
+          [
+            "syntax error, expected: NUM",
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "events": [
+          "recover"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-malformed",
+        "lr": "ielr",
+        "lac": "none",
+        "status": 0,
+        "result": -1,
+        "error_offsets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "diagnostics": [
+          [
+            "syntax error, expected: NUM",
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "events": [
+          "recover"
+        ]
+      },
+      {
+        "kind": "proof",
+        "workload": "recovery-malformed",
+        "lr": "pslr",
+        "lac": "full",
+        "status": 0,
+        "result": -1,
+        "error_offsets": [
+          [
+            0,
+            1
+          ]
+        ],
+        "diagnostics": [
+          [
+            "syntax error, expected: NUM",
+            [
+              [
+                0,
+                1
+              ]
+            ]
+          ]
+        ],
+        "events": [
+          "recover"
+        ]
+      }
+    ]
+  },
+  "matched_semantic_projection": [
+    {
+      "kind": "proof",
+      "workload": "ordinary",
+      "lr": "lalr",
+      "lac": "none",
+      "status": 0,
+      "result": 136,
+      "error_offsets": [],
+      "diagnostics": [],
+      "events": [
+        "num",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "start"
+      ]
+    },
+    {
+      "kind": "proof",
+      "workload": "ordinary",
+      "lr": "ielr",
+      "lac": "none",
+      "status": 0,
+      "result": 136,
+      "error_offsets": [],
+      "diagnostics": [],
+      "events": [
+        "num",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "add",
+        "start"
+      ]
+    },
+    {
+      "kind": "proof",
+      "workload": "overlap",
+      "lr": "lalr",
+      "lac": "none",
+      "status": 0,
+      "result": 13,
+      "error_offsets": [],
+      "diagnostics": [],
+      "events": [
+        "kw",
+        "word",
+        "word",
+        "start"
+      ]
+    },
+    {
+      "kind": "proof",
+      "workload": "overlap",
+      "lr": "ielr",
+      "lac": "none",
+      "status": 0,
+      "result": 13,
+      "error_offsets": [],
+      "diagnostics": [],
+      "events": [
+        "kw",
+        "word",
+        "word",
+        "start"
+      ]
+    },
+    {
+      "kind": "proof",
+      "workload": "recovery-valid",
+      "lr": "lalr",
+      "lac": "none",
+      "status": 0,
+      "result": 7,
+      "error_offsets": [],
+      "diagnostics": [],
+      "events": [
+        "ok"
+      ]
+    },
+    {
+      "kind": "proof",
+      "workload": "recovery-valid",
+      "lr": "ielr",
+      "lac": "none",
+      "status": 0,
+      "result": 7,
+      "error_offsets": [],
+      "diagnostics": [],
+      "events": [
+        "ok"
+      ]
+    },
+    {
+      "kind": "proof",
+      "workload": "recovery-malformed",
+      "lr": "lalr",
+      "lac": "none",
+      "status": 0,
+      "result": -1,
+      "error_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "diagnostics": [
+        [
+          "syntax error, expected: NUM",
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        "recover"
+      ]
+    },
+    {
+      "kind": "proof",
+      "workload": "recovery-malformed",
+      "lr": "ielr",
+      "lac": "none",
+      "status": 0,
+      "result": -1,
+      "error_offsets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "diagnostics": [
+        [
+          "syntax error, expected: NUM",
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "events": [
+        "recover"
+      ]
+    }
+  ],
+  "presentation_boundaries": [
+    "main displays numeric token ID 258; current displays NUM",
+    "main emits no diagnostic labels; current labels 0...1; actual observed error-token offsets match 0...1 on both"
+  ]
+}
