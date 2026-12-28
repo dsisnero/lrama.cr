@@ -1,0 +1,15 @@
+{
+  "checkpoint": "1c91182d6f35d03c2cbfb54c98540b191bfe66a4",
+  "exit_codes": {
+    "lint": 0,
+    "test": 0,
+    "inventory": 2
+  },
+  "raw_sha256": {
+    "lint": "21f69b0cba4363d550821ed940e2f1421e585dd5323ab10f1c6b9a0c4ed108a0",
+    "test": "c14e85b988a2543c86a59c38ec3a987cd12a84d137ce72d042c588b0b9eaf74a",
+    "inventory": "5c213c9508a6c8b005b0e484ae7185d3f6b7f025b4d554d57f1f47e49e7e5347"
+  },
+  "inventory_limitation": "Preserved shared store differs from committed export; no root store mutation performed.",
+  "stash": "e58ba9aab4b0e1339d9ae5e648244c8065c24fcf"
+}

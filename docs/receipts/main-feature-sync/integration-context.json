@@ -10,5 +10,11 @@
   "source_changes_beyond_auto_merge": false,
   "acceptance_in_progress": false,
   "committed_clone_audit": "passed at 76c060a",
-  "root_synchronization": "pending"
+  "root_synchronization": "completed at 1c91182; completion documentation follows",
+  "root_gate_exit_codes": {
+    "lint": 0,
+    "test": 0,
+    "inventory": 2
+  },
+  "root_inventory_limitation": "Preserved shared store differs from committed export"
 }

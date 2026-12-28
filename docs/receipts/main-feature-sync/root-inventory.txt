@@ -1,0 +1,5 @@
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+ruby scripts/porting.rb inventory
+scripts/porting.rb:57:in '<main>': Store differs from committed export; export reviewed ledger changes before continuing (RuntimeError)
+make: *** [inventory] Error 1

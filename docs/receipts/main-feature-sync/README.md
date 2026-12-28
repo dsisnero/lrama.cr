@@ -53,17 +53,27 @@ Three profiles are reverified against the reconciled project: IO 33, runtime nam
 396, semantic names 33 (462 observations), all pass with zero skips and fresh
 eligibility. `verify-*`, `request-*`, and `config-*` archive actual Porting outputs.
 The isolated inventory passes 1,982 rows with 17 known provider warnings. Root
-baseline has the preserved nine missing references; store/stash remain untouched.
+baseline had nine missing references; the synchronized root result is recorded below.
+The store and stash remain untouched.
 
-## Committed-clone acceptance and remaining publication
+## Committed-clone acceptance and publication
 
 A fresh clone at merge commit `76c060a` bootstraps its own store from the merged
 seed and audits all 1,982 rows with the known 17 warnings. [Result](committed-clone.json),
 [log](committed-clone-inventory.txt). It inherited no store and stayed clean. This
 is structural bootstrap/audit evidence; it does not reuse prior-project eligibility.
 
-Publish/synchronize the tested feature branch, then recheck the root inventory
-and record its actual residual diagnostic.
-Do not reset/overwrite root plans/project or apply/delete the stash. The root gate
-is not claimed Green based on the isolated audit. No naming/convenience/resolver
-feature begins during this synchronization.
+The feature and isolated integration branches were published at `1c91182`; the root
+feature checkout fast-forwarded to that tested checkpoint. Main remains `80aa05a`.
+[Root results](root-synchronized.json): lint passes 280 files and default specs pass
+1,919 examples. Root inventory exits 2: `Store differs from committed export; export
+reviewed ledger changes before continuing`. The missing-reference failure no longer
+occurs. This preserved shared-store mismatch is a remaining root gate limitation;
+the isolated audit does not make that gate Green. No store reset/export overwrite
+or stash application/deletion occurred. Original stash remains
+`e58ba9aab4b0e1339d9ae5e648244c8065c24fcf`.
+
+Synchronization is complete at the documented boundary. Next is a read-only release
+review of the completed generator feature relative to main. Publishing the entire
+feature to main needs separate explicit authorization; the prior permission covered
+the reviewed main Command repair stack. Convenience and resolver work stay deferred.

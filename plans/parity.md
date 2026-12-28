@@ -3,20 +3,21 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** C1-C6 plus reviewed main
-  Command repairs are merged in isolated `chore/feature-main-sync`; acceptance passes.
+  Command repairs are synchronized and published on the feature at `1c91182`; acceptance passes.
   [Current synchronization evidence](../docs/receipts/main-feature-sync/README.md).
 - **Merged gates:** lint 280; default/Logos 1,919 each; full serial CRG aggregate,
   144 current cells/eight main controls/12 fallback controls/24 rejections; both
   actual oracles pass 61 requirements + 13 grammars (Logos 30 extra seeds).
   Command/CLI/params/types/profiler/build/examples/samples and performance controls
   pass. Isolated SQLite audits 1,982 rows (17 warnings); 462 observations reverify.
-- **Next up — finish synchronization:**
-  1. Merge `76c060a` and its fresh committed-clone audit pass (1,982 rows/17 warnings).
-  2. Publish/fast-forward this feature, recheck root inventory and record its actual
-     residual failure without resetting the shared store or touching the stash.
-  Scope: [synchronization packet](../docs/handoff/generator/MAIN_SYNC.md).
-  Root baseline is nine missing Command-IO refs; no root inventory Green is claimed.
-  Naming closed; opaque code caller-owned; convenience/residual/resolver work deferred.
+- **Next up — release review:**
+  1. Review the completed generator feature against main for concrete release blockers,
+     using the [synchronization evidence](../docs/receipts/main-feature-sync/README.md).
+  2. Present the release scope for explicit authorization before publishing the entire
+     generator feature to main; previous permission covered only the Command repairs.
+  Root lint/specs pass (280/1,919). Root inventory now reports a preserved shared
+  store/export mismatch; isolated audit passes. Do not reset the store or touch the
+  stash. Naming closed; convenience/residual/resolver work deferred.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -85,7 +86,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [C6 supported product](../docs/receipts/product-qualification/README.md), complete.
-- **Next phase:** finish committed-clone audit/publication/root verification; resolver work deferred.
+- **Next phase:** read-only release review against main; resolver work deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
