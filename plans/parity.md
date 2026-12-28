@@ -3,7 +3,7 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1-C6 are complete; Command stack clean acceptance is published.
+  convenience work. C1-C6 are complete; reviewed Command repairs are now on main.
   [Completed area and packets](parity/generator-correctness.md); pins/counts unchanged.
 - **Latest gates — C6 complete:** lint 280 files; default/Logos
   1,895 specs each; all 61 native core requirements pass on actual default/Logos
@@ -13,14 +13,14 @@
   checks pass. Root inventory retains its nine known references; preserve store/stash.
   Fresh install/build/samples/examples and isolated inventory pass (1,982 rows; 17 warnings).
   [C6 receipts](../docs/receipts/product-qualification/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
-- **Next up — explicit main publication approval:**
-  1. Acceptance candidate `bd221e1` on `chore/command-stack-acceptance` contains
-     all three fixes plus clean receipts/changelog. [Evidence and approval blocker](https://github.com/dsisnero/lrama.cr/blob/bd221e1b9605794f90af27a27da59402c11f3286/plans/receipts/command-stack-integration/README.md).
-     Automatic approval review rejected the default push; remote main stays `c4155c4`.
-  2. Obtain approval to fast-forward main to that candidate and record publication;
-     recheck main's head first. No indirect default-branch update or force push.
-  After publication, prepare isolated feature sync with C1-C6/Command gates; preserve root store/stash.
-  Clean gates: lint 223; default/Logos 1,644; naming/IO/CLI/params/typed runtime;
+- **Next up — isolated generator-feature synchronization:**
+  1. Main was authorized and fast-forwarded to accepted `bd221e1`; publication
+     status is recorded at `80aa05a`. [Acceptance and resolved blocker](https://github.com/dsisnero/lrama.cr/blob/80aa05ac9b658cd1798fd1551a913c6186b18a88/plans/receipts/command-stack-integration/README.md).
+  2. Follow [the synchronization packet](../docs/handoff/generator/MAIN_SYNC.md): merge
+     main in an isolated feature checkout, preserving CRG/PSLR/C1-C6 and assertions;
+     replay feature and Command gates before synchronizing this branch.
+  Preserve root feature code/store/stash during preparation. No force push or reset.
+  Clean main gates: lint 223; default/Logos 1,644; naming/IO/CLI/params/typed runtime;
   fresh inventory 1,982 (17 warnings), three fresh profiles/462 observations pass.
   Naming closed; opaque code caller-owned; convenience/residual/resolver work deferred.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
@@ -91,7 +91,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [C6 supported product](../docs/receipts/product-qualification/README.md), complete.
-- **Next phase:** approved main publication, then isolated feature sync; naming closed, resolver work deferred.
+- **Next phase:** isolated feature synchronization with published main; naming closed, resolver work deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

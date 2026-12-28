@@ -82,10 +82,11 @@ boundaries and 33 verified observations pass. [Current contracts and integration
 All three reviews passed fresh clean acceptance on `chore/command-stack-acceptance`
 `bd221e1`: install/build, lint 223, default/Logos 1,644, generated/CLI/params/typed
 runtime and fresh SQLite/462 profile observations pass. [Publication blocker and evidence](https://github.com/dsisnero/lrama.cr/blob/bd221e1b9605794f90af27a27da59402c11f3286/plans/receipts/command-stack-integration/README.md).
-Automatic approval review rejected default-branch publication without explicit
-authorization. Remote main remains `c4155c4`; next is approval for a fast-forward
-and publication status update, then isolated feature synchronization. Naming is
-closed; undeclared prologue code remains caller responsibility.
+The initial automatic approval rejection is resolved by the user's explicit
+permission. Main advanced by fast-forward to `bd221e1`; publication status is
+recorded at `80aa05a`. [Resolved publication receipt](https://github.com/dsisnero/lrama.cr/blob/80aa05ac9b658cd1798fd1551a913c6186b18a88/plans/receipts/command-stack-integration/README.md).
+Next is isolated feature synchronization under docs/handoff/generator/MAIN_SYNC.md.
+Naming is closed; undeclared prologue code remains caller responsibility.
 
 Original review scope: Command failure/input ownership and output preservation.
 
