@@ -1,0 +1,40 @@
+{
+  "old_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "target": "15a5a018d11f59d04503b7591ce716d35f2bb565",
+  "commits": 254,
+  "changed_files": 528,
+  "git_status_counts": {
+    "M": 150,
+    "A": 378
+  },
+  "git_numstat": {
+    "insertions": 41445,
+    "deletions": 3695
+  },
+  "old_rows": 1982,
+  "proposed_rows": 4052,
+  "proposed_status_counts": {
+    "skipped": 41,
+    "missing": 2327,
+    "intentional_divergence": 231,
+    "partial": 1219,
+    "ported": 234
+  },
+  "proposal_counts": {
+    "survivors": 1725,
+    "additions": 2327,
+    "retirements": 257,
+    "identity_conflicts": 0,
+    "metadata_changes": 0,
+    "correspondences": 0
+  },
+  "old_manifest_sha256": "a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de",
+  "new_manifest_sha256": "5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215",
+  "proposal_sha256": "22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7",
+  "applied": false,
+  "limitations": [
+    "Pinned tool compares only discovery signatures for Ruby; changed=0 is not a body-equivalence claim.",
+    "Verified v0.1.6 changes the unchanged-pin discovery to 1800 rows; 1112 old IDs disappear and 930 new IDs appear.",
+    "No refresh, migrate, update, complete or pin change was applied."
+  ]
+}

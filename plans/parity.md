@@ -2,10 +2,10 @@
 
 ## Where we are
 
-- **Current focus — `feat/crystal-generator-ergonomics`:** grammar design review
-  is complete; E1 remains the latest implemented convenience.
-  [Research/recommendations](../docs/research/grammar-design-review-2026-12-28.md),
-  [E1 guide](../docs/parse-results.md), [vendor update assessment](../docs/research/vendor-update-readiness-2026-12-28.md).
+- **Current focus — U0 vendor update preflight:** qualify the update on main
+  before adding E2. [Active packet](../docs/handoff/vendor/U0.md) and
+  [comparison/toolchain gate](../docs/receipts/vendor-update-preflight/README.md).
+  The old pin and ledger are unchanged. E1 remains accepted on this branch.
 - **Latest gates:** lint 283; default/actual Logos 1,930 each; full serial CRG,
   typed consumers, generated features, params and CLI lifecycle pass. Fresh committed
   clone inventory passes 1,982 rows/17 known warnings. Root inventory retains the
@@ -13,14 +13,13 @@
 - **Retained C6 qualification:** 144 current cells/eight main controls/12 fallback
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
-- **Next up — E2 typed fallible actions (queued proposal):**
-  1. Define the boxed success/failure contract; add the first failing `=>?`
-     parser/lowering spec, then generated fail-fast action/converter consumers.
-  2. Preserve exceptions, nil/false, exact diagnostics/spans and reuse; complete
-     [E2 integration/exit checks](../docs/handoff/generator/E2.md) before claiming support.
-  Grammar source remains unchanged by this research. Shared correctness fixes go
-  to core first; new conveniences stay here. Preserve the shared store/stash.
-  No whole-child merge to main or vendor update; resolver work stays deferred.
+- **Next up — U0 (active; migration gated):**
+  1. Integrate the published Ruby discovery fix into the current Porting engine;
+     prove unchanged old-pin identities and content-aware vendor comparison.
+  2. Review the full real Porting migration, qualify changed supported behavior
+     and complete main acceptance; merge main → core → ergonomics with gates.
+  3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md)
+     only after U0 exits. Keep conveniences here and the root store/stash intact.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -89,7 +88,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [E1 parse-result ergonomics](../docs/handoff/generator/E1.md), complete.
-- **Next phase:** E2 fail-fast typed action/converter failures; resolver work deferred.
+- **Next phase:** U0 vendor qualification/forward integration; E2 paused, resolver work deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
