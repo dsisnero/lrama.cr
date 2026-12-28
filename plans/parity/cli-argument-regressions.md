@@ -79,8 +79,13 @@ parses and 396 verified filename observations. [Current review and next probe](h
 The declared semantic-type portion is now qualified on stacked
 `fix/command-semantic-names` at `de95065`: 44 typed parses, four opaque-code
 boundaries and 33 verified observations pass. [Current contracts and integration handoff](https://github.com/dsisnero/lrama.cr/blob/de950654062f444d4fc9bb9f326c3b333558108b/plans/parity/command-semantic-names.md).
-All three reviews remain unmerged; naming implementation is closed, with scoped
-stack review/integration next. Undeclared prologue code remains caller responsibility.
+All three reviews passed fresh clean acceptance on `chore/command-stack-acceptance`
+`bd221e1`: install/build, lint 223, default/Logos 1,644, generated/CLI/params/typed
+runtime and fresh SQLite/462 profile observations pass. [Publication blocker and evidence](https://github.com/dsisnero/lrama.cr/blob/bd221e1b9605794f90af27a27da59402c11f3286/plans/receipts/command-stack-integration/README.md).
+Automatic approval review rejected default-branch publication without explicit
+authorization. Remote main remains `c4155c4`; next is approval for a fast-forward
+and publication status update, then isolated feature synchronization. Naming is
+closed; undeclared prologue code remains caller responsibility.
 
 Original review scope: Command failure/input ownership and output preservation.
 

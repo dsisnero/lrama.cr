@@ -3,7 +3,7 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** correctness before
-  convenience work. C1-C6 are complete; the main semantic-name repair handoff is published.
+  convenience work. C1-C6 are complete; Command stack clean acceptance is published.
   [Completed area and packets](parity/generator-correctness.md); pins/counts unchanged.
 - **Latest gates — C6 complete:** lint 280 files; default/Logos
   1,895 specs each; all 61 native core requirements pass on actual default/Logos
@@ -13,16 +13,16 @@
   checks pass. Root inventory retains its nine known references; preserve store/stash.
   Fresh install/build/samples/examples and isolated inventory pass (1,982 rows; 17 warnings).
   [C6 receipts](../docs/receipts/product-qualification/README.md), [safe inventory](../docs/handoff/generator/GATES.md).
-- **Next up — scoped review/integration:**
-  1. Review `fix/command-semantic-names` at `de95065`, stacked on `ad5e9cb` and
-     Command IO `1458351`; all are pushed/synchronized, not merged into main.
-     [Contracts, boundaries, evidence and integration handoff](https://github.com/dsisnero/lrama.cr/blob/de950654062f444d4fc9bb9f326c3b333558108b/plans/parity/command-semantic-names.md).
-  2. Inspect the main-to-review diff, then replay documented gates in a clean checkout
-     before integration. Preserve the feature checkout, shared ledger and original stash.
-  Review gates: lint 223; default/Logos 1,644 each; 44 new and 528 prior typed parses;
-  four opaque-code boundaries, 33 verified observations, CLI/source and inventory pass (17 warnings).
-  Naming queue is closed. Undeclared consumer code stays caller responsibility;
-  convenience APIs, residual sweeps and resolver re-audit remain deferred.
+- **Next up — explicit main publication approval:**
+  1. Acceptance candidate `bd221e1` on `chore/command-stack-acceptance` contains
+     all three fixes plus clean receipts/changelog. [Evidence and approval blocker](https://github.com/dsisnero/lrama.cr/blob/bd221e1b9605794f90af27a27da59402c11f3286/plans/receipts/command-stack-integration/README.md).
+     Automatic approval review rejected the default push; remote main stays `c4155c4`.
+  2. Obtain approval to fast-forward main to that candidate and record publication;
+     recheck main's head first. No indirect default-branch update or force push.
+  After publication, prepare isolated feature sync with C1-C6/Command gates; preserve root store/stash.
+  Clean gates: lint 223; default/Logos 1,644; naming/IO/CLI/params/typed runtime;
+  fresh inventory 1,982 (17 warnings), three fresh profiles/462 observations pass.
+  Naming closed; opaque code caller-owned; convenience/residual/resolver work deferred.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -91,7 +91,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [C6 supported product](../docs/receipts/product-qualification/README.md), complete.
-- **Next phase:** scoped main stack review/integration; naming closed, convenience/residual/resolver work deferred.
+- **Next phase:** approved main publication, then isolated feature sync; naming closed, resolver work deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
