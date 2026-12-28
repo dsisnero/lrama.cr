@@ -1,0 +1,10 @@
+{
+  "status": "partial",
+  "diagnostics_by_code": {
+    "missing_signature": 853
+  },
+  "warnings": [
+    "declaration discovery is complete; 17 test-provider report(s) failed"
+  ],
+  "raw_report_sha256": "e6a411110495e7f30268e1d00a1d3aa9ae31ce86be199ea7e65248a2c671d692"
+}

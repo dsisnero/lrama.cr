@@ -1,5 +1,11 @@
 # Output-derived parser class names
 
+Integration status: the three reviewed Command repairs passed
+[clean acceptance](../receipts/command-stack-integration/README.md); publication
+to main awaits explicit approval after automatic review blocked the default push.
+Earlier branch/unmerged and next-handoff notes below describe their original
+checkpoints; current ordering is canonical in ../parity.md.
+
 Active on `fix/command-class-names`, based on the published Command IO review
 `1458351`; neither review branch is merged into main. The user authorized this
 queued phase after the previous handoff. Root store/stash stay preserved.

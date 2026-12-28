@@ -3,14 +3,16 @@
 ## Where we are
 
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
-- **Current focus:** declared semantic-type naming repair complete on stacked
-  `fix/command-semantic-names` after `ad5e9cb`; all three reviews remain unmerged.
-  [Evidence, boundaries and integration handoff](parity/command-semantic-names.md).
-- **Next up — review/integration:**
-  1. Inspect the scoped main-to-review diff for the three Command IO/naming repairs,
-     then replay the documented gates in a clean checkout before integration.
-  2. Preserve feature code/store/stash. Naming is closed; opaque code stays caller responsibility; no override/parser queued.
-  Broader residual qualification and resolver re-audit remain deferred.
+- **Current focus:** Command stack clean acceptance complete on non-default
+  `chore/command-stack-acceptance`; remote main is still `c4155c4`. Automatic
+  review blocked the default push pending explicit approval. [Evidence/blocker](receipts/command-stack-integration/README.md).
+- **Next up — main publication approval, then feature synchronization:**
+  1. Obtain explicit approval for the exact reviewed candidate, recheck main's head,
+     then fast-forward only. Do not merge/push main through an indirect workaround.
+  2. After publication, merge main into an isolated generator feature checkout,
+     retaining CRG/PSLR/C1-C6 and replaying feature/Command acceptance before sync.
+  Preserve root feature code/store/stash; naming closed, opaque code caller-owned.
+  Convenience APIs, residual qualification and resolver re-audit remain deferred.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
   revision 2079. Independent review found two CLI regressions in that closeout; missing 0
@@ -75,13 +77,17 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [semantic-name review](parity/command-semantic-names.md), complete reviewable handoff.
-- **Next phase:** scoped stack review/integration; naming queue closed, resolver re-audit deferred.
+- **Latest phase:** [Command clean acceptance](receipts/command-stack-integration/README.md), complete; main push blocked.
+- **Next phase:** approved main publication, then isolated generator-feature sync; resolver re-audit deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
+- **Clean main acceptance (2026-12-27):** install/build, lint 223, default/Logos
+  1,644 each, name/IO/CLI/params/typed-runtime gates pass. Fresh SQLite audits 1,982
+  rows (17 warnings); three fresh profiles pass 462 observations at revision 0.
+  [Evidence and limitations](receipts/command-stack-integration/README.md).
 - **Semantic-name gates (2026-12-27):** lint 223; default/Logos 1,644; 44 new and 528
   prior typed parses, four negative compiles, IO/lifecycle/report and source Command
   specs pass. Inventory 1,982 (17 warnings); 33 verified observations; two rows stay
@@ -90,12 +96,6 @@
   generated parses, IO/lifecycle/report and 17 source Command specs pass. Preflight
   and isolated inventory pass (1,982 rows; 17 known warnings). Porting verifies 396
   observations; two rows stay partial at revision 5. [Receipts](receipts/command-class-names/README.md).
-- **Command review gates (2026-12-27):** lint 223 files; default/Logos 1,626 specs each;
-  IO/lifecycle/report, two source C and twelve native filename consumers, unchanged
-  source Command specs, preflight and isolated inventory pass. Thirty-three direct
-  Porting observations pass; three partial rows gain scoped evidence at fresh-store
-  revision 3, counts unchanged. Reconciliation retains 853 missing signatures.
-  [Evidence](receipts/command-io/README.md). Known 17 provider warnings persist.
 - **Latest repair gates (2026-12-22 UTC):** lint (223 files), default/Logos tests
   (1,620 examples each), generated lexer contracts, CLI lifecycle (55 shared /
   15 boundary records, 17 CLI workflows, 16 generated parsers), CLI report (70 shared /

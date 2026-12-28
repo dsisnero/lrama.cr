@@ -1,0 +1,17 @@
+{
+  "rows": 1982,
+  "changed_rows": [
+    "lib/lrama/command.rb::method::Lrama::Command#read_input",
+    "lib/lrama/command.rb::method::Lrama::Command#render_output",
+    "lib/lrama/command.rb::method::Lrama::Command#run"
+  ],
+  "status_counts": {
+    "skipped": 41,
+    "intentional_divergence": 248,
+    "partial": 1449,
+    "ported": 244
+  },
+  "source_baseline_unchanged": true,
+  "all_statuses_unchanged": true,
+  "seed_sha256": "a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de"
+}

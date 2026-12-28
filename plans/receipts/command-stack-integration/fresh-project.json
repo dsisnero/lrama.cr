@@ -1,0 +1,12 @@
+{
+  "revision": {
+    "project_id": "83b09edaf2d8beb1100321e34bb8b4a4",
+    "number": 0
+  },
+  "row_count": 1982,
+  "provenance": {
+    "format": "sqlite",
+    "source": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/command-stack-integration/plans/project/ledger.sqlite3",
+    "sha256": "a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de"
+  }
+}

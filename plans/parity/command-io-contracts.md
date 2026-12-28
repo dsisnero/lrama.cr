@@ -1,5 +1,11 @@
 # Command failure/input ownership and output preservation
 
+Integration status: the three reviewed Command repairs passed
+[clean acceptance](../receipts/command-stack-integration/README.md); publication
+to main awaits explicit approval after automatic review blocked the default push.
+Earlier branch/unmerged and next-handoff notes below describe their original
+checkpoints; current ordering is canonical in ../parity.md.
+
 ## Scope and source contract
 
 Review on main checkpoint `c4155c4`, isolated from the generator feature branch,

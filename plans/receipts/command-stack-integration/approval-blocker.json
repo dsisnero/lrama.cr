@@ -1,0 +1,8 @@
+{
+  "action": "git push origin main",
+  "status": "blocked-by-automatic-approval-review",
+  "reason": "Default-branch publication was not explicitly authorized by the user; clean isolated validation does not authorize publication.",
+  "remote_main": "c4155c40cca72ae039ac2c4a948103455e744b2f",
+  "accepted_code": "de950654062f444d4fc9bb9f326c3b333558108b",
+  "safe_alternative": "Publish chore/command-stack-acceptance for review; require explicit approval before a fast-forward-only main update."
+}

@@ -1,5 +1,11 @@
 # Declared semantic-type / generated-name collisions
 
+Integration status: the three reviewed Command repairs passed
+[clean acceptance](../receipts/command-stack-integration/README.md); publication
+to main awaits explicit approval after automatic review blocked the default push.
+Earlier branch/unmerged and next-handoff notes below describe their original
+checkpoints; current ordering is canonical in ../parity.md.
+
 Active on isolated `fix/command-semantic-names`, stacked on published `ad5e9cb`.
 The user selected the queued AstNode probe; review branches remain unmerged.
 
