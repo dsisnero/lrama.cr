@@ -1,0 +1,9 @@
+{
+  "commit": "a8c42bbc5e4c9bb620498d7c2e2ec3b210958db6",
+  "exit_code": 0,
+  "rows": 1982,
+  "known_provider_warnings": 17,
+  "inherited_store": false,
+  "clean": true,
+  "raw_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637"
+}

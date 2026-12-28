@@ -1,0 +1,19 @@
+{
+  "source_checkpoint": "a51cb13333b0008d445e51d2e24832abccbadc4e",
+  "core_parent": "0cf77e046b850ff9e3c5995956143fd95965f04b",
+  "git_objects": {
+    "src": "fe449df62abac8a67eb8adc63d871bf7a61240b5",
+    "spec": "298c8aff288ae0d09aa4235670414b7862c8e7a7",
+    "Makefile": "b69d97936b6569c6aa5f5d554f39a2626120b280",
+    "shard.lock": "3edf8f528c1ee5268d62435b1d1658eccd785e54",
+    "plans/inventory/ruby_baseline.json": "63f10c982c45c49021fe414406e62f0d387d73c0",
+    "lrama": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+    "racc": "a16078324a1f1605219fe01d9011cc08cfcaba83"
+  },
+  "production_conflicts": [],
+  "document_conflicts": [
+    "docs/handoff/generator/START_HERE.md",
+    "plans/parity.md"
+  ],
+  "qualification": "Documentation-only merge forward; tested production/spec/Makefile/pin/ledger objects unchanged from E1 acceptance."
+}

@@ -4,7 +4,7 @@ Start with [the canonical status and queue](../../../plans/parity.md#where-we-ar
 as required by `AGENTS.md` and `docs/resuming.md`. This packet supports that plan.
 
 **Goal:** finish correctness before Crystal convenience features. Work on
-`feat/crystal-idiomatic-generator`; C1-C6 are complete ([C6 receipts](../../receipts/product-qualification/README.md)). Follow the canonical next queue. Preserve the stash and vendor pins.
+`feat/crystal-generator-ergonomics`; C1-C6 are complete ([C6 receipts](../../receipts/product-qualification/README.md)). Follow the canonical next queue. Preserve the stash and vendor pins.
 
 ## First five minutes
 
@@ -21,7 +21,8 @@ After the baseline gates required by `AGENTS.md`, follow the canonical next
 queued scope. C6's packet and the smoke target above are completed controls,
 not a new acceptance blocker. Preserve the shared store/stash and use isolated
 inventory. Do not preload all historical packets. User-authorized [E1 parse-result ergonomics](E1.md) is complete. Follow the
-canonical queue for the next work.
+canonical queue for the next work. [Branch policy](../../branch-policy.md) keeps
+shared correctness fixes in core and new conveniences on this child.
 
 | Order | Work packet | Maintained command / first action | Meaning of a Green seed |
 | --- | --- | --- | --- |

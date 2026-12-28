@@ -1,0 +1,55 @@
+[
+  {
+    "command": [
+      "make",
+      "inventory-preflight"
+    ],
+    "exit_code": 0,
+    "seconds": 2.44,
+    "raw_sha256": "0c962bf5de2b2b5a9115e838d9eb515015c0991a3bed533bf1dff9e404437a09"
+  },
+  {
+    "command": [
+      "make",
+      "lint"
+    ],
+    "exit_code": 0,
+    "seconds": 35.25,
+    "raw_sha256": "d470c9ed73afbbad33f2d0252b379ab65bc71d6659ed1c94eda3b50f11f9ca1f"
+  },
+  {
+    "command": [
+      "make",
+      "test"
+    ],
+    "exit_code": 0,
+    "seconds": 28.63,
+    "raw_sha256": "de0b36032ab731cb60a4b59eedd41f460c3bf11be69cfed4bcdef9074cfca418"
+  },
+  {
+    "command": [
+      "make",
+      "inventory"
+    ],
+    "exit_code": 2,
+    "seconds": 4.02,
+    "raw_sha256": "5c213c9508a6c8b005b0e484ae7185d3f6b7f025b4d554d57f1f47e49e7e5347"
+  },
+  {
+    "command": [
+      "make",
+      "build"
+    ],
+    "exit_code": 0,
+    "seconds": 8.35,
+    "raw_sha256": "8ea7d907b419beb36a0f6598f8ec264af5fe3911d372b82034b236d89cec33fb"
+  },
+  {
+    "command": [
+      "make",
+      "spec-logos"
+    ],
+    "exit_code": 0,
+    "raw_sha256": "1cdb4d3f916d1e8cd06570259d63d95f51eb9fe09f9c0b95297954f29d5039c1"
+  }
+]

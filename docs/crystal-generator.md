@@ -8,7 +8,8 @@ scopes, including correction of mislabelled Logos oracle runs. Follow the
 canonical queue rather than interpreting historical counts as acceptance.
 
 
-- **Working branch:** `feat/crystal-idiomatic-generator`
+- **Working branch:** `feat/crystal-generator-ergonomics`; shared correctness
+  belongs to core per the [branch policy](branch-policy.md).
 - **Pinned C6 comparator:** `c4155c4`; current main Command repairs at `80aa05a`
   are synchronized into this feature ([receipt](receipts/main-feature-sync/README.md)).
 - **Review baseline:** `2955fdc` (latest implementation commit `5667cec`); subsequent correctness work is recorded below and in the linked phase plan.
@@ -27,7 +28,7 @@ canonical queue rather than interpreting historical counts as acceptance.
   [API guide](parse-results.md).
   [Native literal contract](native-code-literals.md).
   [Findings, Red contracts and exit criteria](generator-correctness.md).
-- **Ordered Next up:** follow the canonical plan for release review against main.
+- **Ordered Next up:** follow the canonical plan for ergonomics API review against core.
 - **Ease-of-use additions:** E1 is complete after correctness acceptance.
   Visitors, ASDL, module composition and other optional roadmap items are not the
   active queue. Preserve existing `.y` behavior and explicit experimental boundaries.

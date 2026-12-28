@@ -2,7 +2,7 @@
 
 ## Where we are
 
-- **Current focus — `feat/crystal-idiomatic-generator`:** E1 parse-result ergonomics
+- **Current focus — `feat/crystal-generator-ergonomics`:** E1 parse-result ergonomics
   is complete: typed values, status and independent diagnostics returned together.
   [E1 evidence](../docs/receipts/parse-result-ergonomics/README.md),
   [user guide](../docs/parse-results.md).
@@ -13,12 +13,13 @@
 - **Retained C6 qualification:** 144 current cells/eight main controls/12 fallback
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
-- **Next up — release review:**
-  1. Review the complete feature against main for release blockers, using E1 and
-     C6 receipts; check documented supported modes, native boundaries and API usage.
-  2. Present the concrete release scope before whole-feature main publication;
-     previous permission covered only the Command repairs. No new Ruby parity claim.
-  Further ergonomics can follow concrete usage friction; resolver work stays deferred.
+- **Next up — ergonomics API review:**
+  1. Review E1 usage/consumer contracts against core before choosing the next
+     concrete convenience; require a scoped Red/Green packet for new behavior.
+  2. Keep shared correctness/build fixes on core first, then merge them forward.
+     New conveniences stay on this child per [branch policy](../docs/branch-policy.md).
+  Main remains vendor-tracking; do not merge the whole child back into it.
+  Preserve the shared store/stash. Resolver work stays deferred.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -87,7 +88,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [E1 parse-result ergonomics](../docs/handoff/generator/E1.md), complete.
-- **Next phase:** read-only release review against main; resolver work deferred.
+- **Next phase:** ergonomics API review against core; resolver work deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

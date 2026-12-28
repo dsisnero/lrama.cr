@@ -1,10 +1,12 @@
 # lrama
 
-> **Branch note:** `plans/parity.md` is the canonical current status and ordered
-> **Next up** for this branch too. Its active area links the
-> [low-context handoff](docs/handoff/generator/START_HERE.md) and phase packets.
-> Read only the active packet; `main` remains the vendor-tracking parity branch.
->
+> **Branch note:** `plans/parity.md` is canonical current status and ordered
+> **Next up** on each branch. `main` tracks vendor parity; `feat/crystal-generator-core`
+> maintains the accepted native generator; `feat/crystal-generator-ergonomics`
+> adds conveniences on top. Follow [branch boundaries](docs/branch-policy.md).
+> Read only the active [handoff packet](docs/handoff/generator/START_HERE.md).
+> New ergonomics must not enter core as a side effect of shared correctness work.
+
 > **How to resume:** read [plans/parity.md](plans/parity.md), starting with its
 > **Where we are** block and ordered **Next up** list. Run `make lint`,
 > `make test`, and `make inventory`; compare failures with the recorded baseline.
