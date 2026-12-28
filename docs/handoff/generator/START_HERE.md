@@ -20,8 +20,8 @@ make spec-product-smoke
 After the baseline gates required by `AGENTS.md`, follow the canonical next
 queued scope. C6's packet and the smoke target above are completed controls,
 not a new acceptance blocker. Preserve the shared store/stash and use isolated
-inventory. Do not preload all historical packets. User-authorized ergonomics now follows
-the active [E1 packet](E1.md) in the canonical queue.
+inventory. Do not preload all historical packets. User-authorized [E1 parse-result ergonomics](E1.md) is complete. Follow the
+canonical queue for the next work.
 
 | Order | Work packet | Maintained command / first action | Meaning of a Green seed |
 | --- | --- | --- | --- |

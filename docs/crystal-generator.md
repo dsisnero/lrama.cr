@@ -23,11 +23,12 @@ canonical queue rather than interpreting historical counts as acceptance.
 - **Current focus:** C6 supported compatibility/performance qualification is complete.
   [Supported matrix](generator-qualification.md) and [live receipts](receipts/product-qualification/README.md)
   distinguish supported passes, explicit rejections and unprofiled fallback controls.
-  User-authorized result ergonomics follows the [E1 packet](handoff/generator/E1.md).
+  User-authorized [E1 result ergonomics](handoff/generator/E1.md) is complete;
+  [API guide](parse-results.md).
   [Native literal contract](native-code-literals.md).
   [Findings, Red contracts and exit criteria](generator-correctness.md).
-- **Ordered Next up:** follow the canonical plan for E1 parse-result ergonomics.
-- **Ease-of-use additions:** E1 follows completed correctness acceptance.
+- **Ordered Next up:** follow the canonical plan for release review against main.
+- **Ease-of-use additions:** E1 is complete after correctness acceptance.
   Visitors, ASDL, module composition and other optional roadmap items are not the
   active queue. Preserve existing `.y` behavior and explicit experimental boundaries.
 - **Execution:** run Crystal gates sequentially to avoid shared `.crystal-cache`

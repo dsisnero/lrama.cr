@@ -3,20 +3,22 @@
 ## Where we are
 
 - **Current focus — `feat/crystal-idiomatic-generator`:** E1 parse-result ergonomics
-  is Green with normal/runtime gates passing; fresh committed-clone audit remains.
-  [E1 evidence](../docs/receipts/parse-result-ergonomics/README.md).
+  is complete: typed values, status and independent diagnostics returned together.
+  [E1 evidence](../docs/receipts/parse-result-ergonomics/README.md),
+  [user guide](../docs/parse-results.md).
 - **Latest gates:** lint 283; default/actual Logos 1,930 each; full serial CRG,
-  typed parse-result consumers, generated features, params and CLI lifecycle pass.
-  Root inventory retains the preserved shared store/export mismatch.
+  typed consumers, generated features, params and CLI lifecycle pass. Fresh committed
+  clone inventory passes 1,982 rows/17 known warnings. Root inventory retains the
+  preserved shared store/export mismatch; keep that store and the stash untouched.
 - **Retained C6 qualification:** 144 current cells/eight main controls/12 fallback
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
-- **Next up — finish E1:**
-  1. Commit the tested candidate and audit a fresh real clone's isolated SQLite store.
-  2. Record that result, close [E1](../docs/handoff/generator/E1.md), review and publish
-     the feature branch; then perform a read-only release review against main.
-  Preserve the shared store/stash. Whole-feature main publication needs separate
-  explicit authorization. No new Ruby parity claim; resolver work stays deferred.
+- **Next up — release review:**
+  1. Review the complete feature against main for release blockers, using E1 and
+     C6 receipts; check documented supported modes, native boundaries and API usage.
+  2. Present the concrete release scope before whole-feature main publication;
+     previous permission covered only the Command repairs. No new Ruby parity claim.
+  Further ergonomics can follow concrete usage friction; resolver work stays deferred.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -84,8 +86,8 @@
     Missing means unaudited, not proven absent. These are not completion percentages.
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
-- **Latest phase:** [C6 supported product](../docs/receipts/product-qualification/README.md), complete.
-- **Next phase:** E1 parse-result ergonomics; release review follows; resolver work deferred.
+- **Latest phase:** [E1 parse-result ergonomics](../docs/handoff/generator/E1.md), complete.
+- **Next phase:** read-only release review against main; resolver work deferred.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

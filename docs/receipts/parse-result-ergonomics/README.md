@@ -51,5 +51,14 @@ at the synchronized baseline; it is not claimed as rerun for this additive wrapp
 Root inventory exits 2 with the same shared-store/export mismatch as baseline:
 [raw diagnostic](gate-inventory.txt). No store reset, status mutation, seed export
 edit, vendor or dependency update occurred. The original stash stays preserved.
-A fresh committed-clone audit remains the final acceptance step. No release or
-whole-port completion is claimed. [Scoped review](review.md).
+A real fresh clone at `4549bb8`, with local pinned vendor clones and no inherited
+store, bootstraps and audits 1,982 rows with the 17 known provider warnings. The
+clone stays clean. [Result](committed-clone.json), [log](committed-clone-inventory.txt).
+This is structural audit evidence, not new verification eligibility or whole-port
+completion. Ordinary counts remain 244 ported / 1,449 partial / 248 intentional
+divergence / 41 skipped; the committed seed and pins are unchanged.
+
+E1 is complete at this documented boundary. The next step is a read-only release
+review against main. Whole-feature publication to main requires separate explicit
+authorization; the previous permission covered the reviewed Command stack.
+[Scoped review](review.md).
