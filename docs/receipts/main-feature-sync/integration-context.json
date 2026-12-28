@@ -9,6 +9,6 @@
   "production_conflicts": [],
   "source_changes_beyond_auto_merge": false,
   "acceptance_in_progress": false,
-  "committed_clone_audit": "pending",
+  "committed_clone_audit": "passed at 76c060a",
   "root_synchronization": "pending"
 }

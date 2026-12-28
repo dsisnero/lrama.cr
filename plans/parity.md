@@ -11,7 +11,7 @@
   Command/CLI/params/types/profiler/build/examples/samples and performance controls
   pass. Isolated SQLite audits 1,982 rows (17 warnings); 462 observations reverify.
 - **Next up — finish synchronization:**
-  1. Commit the reviewed merge and audit a fresh clone from its merged seed.
+  1. Merge `76c060a` and its fresh committed-clone audit pass (1,982 rows/17 warnings).
   2. Publish/fast-forward this feature, recheck root inventory and record its actual
      residual failure without resetting the shared store or touching the stash.
   Scope: [synchronization packet](../docs/handoff/generator/MAIN_SYNC.md).

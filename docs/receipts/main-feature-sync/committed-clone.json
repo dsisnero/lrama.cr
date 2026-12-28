@@ -1,0 +1,12 @@
+{
+  "commit": "76c060aea61c12100df3127ca4894b14bb6fcd80",
+  "rows": 1982,
+  "revision": {
+    "project_id": "56107d78939a08167920b78db6ab9f34",
+    "number": 0
+  },
+  "inventory_sha256": "13c73863bc0d4b300add0184fa9978b22c6232ae1c446c4c794b42802a473637",
+  "warning_count": 17,
+  "clean_tracked_tree": true,
+  "verification_boundary": "fresh bootstrap/audit only; archived eligibility is not reused for this project identity"
+}

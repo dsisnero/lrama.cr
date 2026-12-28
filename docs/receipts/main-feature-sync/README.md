@@ -55,10 +55,15 @@ eligibility. `verify-*`, `request-*`, and `config-*` archive actual Porting outp
 The isolated inventory passes 1,982 rows with 17 known provider warnings. Root
 baseline has the preserved nine missing references; store/stash remain untouched.
 
-## Closure still pending
+## Committed-clone acceptance and remaining publication
 
-Audit a fresh committed clone from the merged seed, publish/synchronize the feature
-branch, then recheck the root inventory and record its actual residual diagnostic.
+A fresh clone at merge commit `76c060a` bootstraps its own store from the merged
+seed and audits all 1,982 rows with the known 17 warnings. [Result](committed-clone.json),
+[log](committed-clone-inventory.txt). It inherited no store and stayed clean. This
+is structural bootstrap/audit evidence; it does not reuse prior-project eligibility.
+
+Publish/synchronize the tested feature branch, then recheck the root inventory
+and record its actual residual diagnostic.
 Do not reset/overwrite root plans/project or apply/delete the stash. The root gate
 is not claimed Green based on the isolated audit. No naming/convenience/resolver
 feature begins during this synchronization.
