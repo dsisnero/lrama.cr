@@ -1,0 +1,9 @@
+{
+  "core_tip": "0cf77e046b850ff9e3c5995956143fd95965f04b",
+  "ergonomics_merge": "323035a660a79aa8bbab916039ad676b91884ecc",
+  "core_is_ancestor_of_ergonomics": true,
+  "e1_is_ancestor_of_core": false,
+  "legacy_integration": "a51cb13333b0008d445e51d2e24832abccbadc4e",
+  "main": "80aa05ac9b658cd1798fd1551a913c6186b18a88",
+  "history_rewritten": false
+}

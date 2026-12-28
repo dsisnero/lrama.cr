@@ -6,6 +6,7 @@
   is complete: typed values, status and independent diagnostics returned together.
   [E1 evidence](../docs/receipts/parse-result-ergonomics/README.md),
   [user guide](../docs/parse-results.md).
+  [Branch separation/build evidence](../docs/receipts/branch-separation/README.md).
 - **Latest gates:** lint 283; default/actual Logos 1,930 each; full serial CRG,
   typed consumers, generated features, params and CLI lifecycle pass. Fresh committed
   clone inventory passes 1,982 rows/17 known warnings. Root inventory retains the

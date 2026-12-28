@@ -34,6 +34,10 @@ unrelated acceptance.
 
 Fresh ergonomics preflight, lint (283), default/actual Logos (1,930 each), generated
 lexer contracts and `make build` pass: [commands](ergonomics-gates.json). Root
-inventory retains the same preserved shared-store/export mismatch. Fresh committed
-child inventory remains the last acceptance step before publication. Main and the
-original published integration branch stay unchanged; no new parity claim occurs.
+inventory retains the same preserved shared-store/export mismatch. A fresh real
+committed clone at `323035a` audits 1,982 rows with the known 17 warnings and stays
+clean: [result](ergonomics-clean-inventory.json), [log](ergonomics-clean-inventory.txt).
+[Ancestry](ancestry.json) proves the accepted core tip is an ancestor of the child,
+while E1 is absent from core's ancestry. Main and the original integration branch
+stay unchanged; no new parity claim occurs. Branch separation is complete; ongoing
+work follows each branch's canonical queue and the shared branch policy.
