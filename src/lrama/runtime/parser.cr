@@ -166,6 +166,13 @@ module Lrama
 
       private EMPTY_LOCATIONS = [] of Location?
 
+      # Parse once and retain the outcome independently of later parser reuse.
+      # Inference preserves generated subclasses' narrowed start-value types.
+      def parse_result(lexer : L)
+        status = parse(lexer)
+        ParseResult.new(status, result, @diagnostics, @diagnostic_source)
+      end
+
       # ameba:disable Metrics/CyclomaticComplexity
       def parse(lexer : L) : Int32
         reset_stacks

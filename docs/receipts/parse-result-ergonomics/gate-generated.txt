@@ -1,0 +1,6 @@
+bash spec/integration/parse_result.sh
+typed, recovery, reuse, params, nil, false, rejection and exception controls pass
+typed, recovery, reuse, params, nil, false, rejection and exception controls pass
+typed, recovery, reuse, params, nil, false, rejection and exception controls pass
+typed, recovery, reuse, params, nil, false, rejection and exception controls pass
+Parse-result consumers execute across both grammar frontends and generated lexer backends.

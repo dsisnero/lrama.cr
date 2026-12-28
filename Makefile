@@ -65,9 +65,13 @@ spec-precedence:
 	python3 scripts/audit/precedence_contracts.py
 
 .PHONY: spec-crg
-spec-crg: spec-token-profile-correctness spec-error-reduction spec-error-witnesses-runtime spec-native-code-literals-runtime spec-pslr-runtime spec-product-smoke
+spec-crg: spec-token-profile-correctness spec-error-reduction spec-error-witnesses-runtime spec-native-code-literals-runtime spec-pslr-runtime spec-product-smoke spec-parse-result
 	bash spec/integration/crg_frontend.sh
 	bash spec/integration/pslr_fixtures.sh
+
+.PHONY: spec-parse-result
+spec-parse-result:
+	bash spec/integration/parse_result.sh
 
 .PHONY: spec-product-smoke spec-product-matrix
 spec-product-smoke:
@@ -524,6 +528,7 @@ help:
 	@echo "  spec-cli-report - Compare command/logger/reporter/tracer contracts and boundaries"
 	@echo "  spec-crg           - Generate and execute .crg grammar parsers across lexer backends"
 	@echo "  spec-product-smoke - Check primitive, stateful and rejected backend/configuration cells"
+	@echo "  spec-parse-result - Execute typed parse-result API consumers across both lexer backends"
 	@echo "  spec-product-matrix - Run the full supported interaction and boundary matrix"
 	@echo "  spec-error-reduction - Run generated LAC/error-reduction interaction contracts"
 	@echo "  spec-error-witnesses[-runtime] - Replay native/generated error witnesses"

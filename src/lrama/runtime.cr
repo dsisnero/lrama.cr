@@ -1,4 +1,5 @@
 require "./runtime/diagnostics"
+require "./runtime/parse_result"
 require "./runtime/location"
 require "./runtime/token"
 require "./runtime/token_profile"

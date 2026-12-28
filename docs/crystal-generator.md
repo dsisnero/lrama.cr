@@ -9,7 +9,8 @@ canonical queue rather than interpreting historical counts as acceptance.
 
 
 - **Working branch:** `feat/crystal-idiomatic-generator`
-- **Vendor/parity baseline:** `main` at `c4155c4` (`origin/main`), left untouched
+- **Pinned C6 comparator:** `c4155c4`; current main Command repairs at `80aa05a`
+  are synchronized into this feature ([receipt](receipts/main-feature-sync/README.md)).
 - **Review baseline:** `2955fdc` (latest implementation commit `5667cec`); subsequent correctness work is recorded below and in the linked phase plan.
 - **Preserved old work:** `stash@{0}` — `On main: wip: command-io contracts + ical example + generator token_name fix` (the iCalendar `.y` example was converted to [examples/ical.crg](../examples/ical.crg))
 - **Design/research:** [crystal-grammar.md](crystal-grammar.md); [migration guide](crg-migration.md)
@@ -22,17 +23,17 @@ canonical queue rather than interpreting historical counts as acceptance.
 - **Current focus:** C6 supported compatibility/performance qualification is complete.
   [Supported matrix](generator-qualification.md) and [live receipts](receipts/product-qualification/README.md)
   distinguish supported passes, explicit rejections and unprofiled fallback controls.
-  Convenience work remains deferred. [Native literal contract](native-code-literals.md).
+  User-authorized result ergonomics follows the [E1 packet](handoff/generator/E1.md).
+  [Native literal contract](native-code-literals.md).
   [Findings, Red contracts and exit criteria](generator-correctness.md).
-- **Ordered Next up:** the canonical plan queues main's Command failure/input
-  ownership review; convenience APIs remain deferred.
-- **Ease-of-use additions:** deferred until the correctness acceptance criteria pass.
+- **Ordered Next up:** follow the canonical plan for E1 parse-result ergonomics.
+- **Ease-of-use additions:** E1 follows completed correctness acceptance.
   Visitors, ASDL, module composition and other optional roadmap items are not the
   active queue. Preserve existing `.y` behavior and explicit experimental boundaries.
 - **Execution:** run Crystal gates sequentially to avoid shared `.crystal-cache`
-  races; `temp/` and `.crystal-cache/` are ignored. The shared inventory store still
-  references stashed main work; C1/C2 use an isolated, bootstrapped branch store.
-  [Inventory isolation and receipts](receipts/token-profile-correctness/README.md).
+  races; `temp/` and `.crystal-cache/` are ignored. Preserve the shared inventory
+  store: it differs from the synchronized export. Use a real isolated branch store.
+  [Current inventory evidence](receipts/main-feature-sync/README.md).
 
 Start a resumed session with:
 

@@ -22,10 +22,11 @@ already requires C1's sixteen-configuration matrix; do not detach that regressio
 
 ## Inventory: preserve the old store/stash
 
-The shared ignored `plans/project` store belongs to preserved/stashed main work;
-it references files absent on this branch. Do not delete, reset or overwrite it
-to make inventory green. C1's [evidence](../../receipts/token-profile-correctness/README.md)
-records the baseline issue and isolated validation.
+The shared ignored `plans/project` store belongs to preserved/stashed main work.
+After main synchronization it differs from the committed export; the earlier
+missing-reference failure is historical. Do not delete, reset or overwrite it to
+make inventory green. [Current evidence](../../receipts/main-feature-sync/README.md)
+records the synchronized root result and fresh isolated validation.
 
 After committing, validate a fresh local branch clone with its own SQLite store:
 

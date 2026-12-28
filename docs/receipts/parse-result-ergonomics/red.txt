@@ -1,0 +1,33 @@
+....................FFF
+
+Failures:
+
+  1) parse-result ergonomics returns acceptance, value and diagnostics together
+     Failure/Error: fail "ParserCore must provide parse_result(lexer)"
+
+       ParserCore must provide parse_result(lexer)
+
+     # spec/runtime_parser_spec.cr:523
+
+  2) parse-result ergonomics distinguishes an accepted nil value from rejection
+     Failure/Error: fail "ParserCore must provide parse_result(lexer) for nil results"
+
+       ParserCore must provide parse_result(lexer) for nil results
+
+     # spec/runtime_parser_spec.cr:535
+
+  3) parse-result ergonomics retains rejection diagnostics after parser reuse
+     Failure/Error: fail "ParserCore must return independent parse results"
+
+       ParserCore must return independent parse results
+
+     # spec/runtime_parser_spec.cr:553
+
+Finished in 2.48 milliseconds
+23 examples, 3 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/runtime_parser_spec.cr:511 # parse-result ergonomics returns acceptance, value and diagnostics together
+crystal spec spec/runtime_parser_spec.cr:527 # parse-result ergonomics distinguishes an accepted nil value from rejection
+crystal spec spec/runtime_parser_spec.cr:539 # parse-result ergonomics retains rejection diagnostics after parser reuse

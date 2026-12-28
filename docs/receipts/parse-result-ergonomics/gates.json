@@ -1,0 +1,105 @@
+[
+  {
+    "name": "lint",
+    "command": [
+      "make",
+      "lint"
+    ],
+    "exit_code": 0,
+    "seconds": 7.22,
+    "raw_sha256": "82b1ffce575108682cc49353d3f42bf7f9227e2330a550c97964bf86de0907bf"
+  },
+  {
+    "name": "focused",
+    "command": [
+      "crystal",
+      "spec",
+      "spec/runtime_parser_spec.cr",
+      "spec/runtime_parse_result_spec.cr"
+    ],
+    "exit_code": 0,
+    "seconds": 5.13,
+    "raw_sha256": "bb331c070a61eef4c2bd1e43d49179487ae2f4b324d38946d5a7097ca77dc399"
+  },
+  {
+    "name": "generated",
+    "command": [
+      "make",
+      "spec-parse-result"
+    ],
+    "exit_code": 0,
+    "seconds": 46.43,
+    "raw_sha256": "017d8cf5604b8327199afd8afe15664e616974ad1f5bdf3e8eec6013885cdca3"
+  },
+  {
+    "name": "test",
+    "command": [
+      "make",
+      "test"
+    ],
+    "exit_code": 0,
+    "seconds": 14.97,
+    "raw_sha256": "ab9bb2f8a969e2bc91eee82f1da9a4c45f4c346925b3e73cc9c64996694ef15b"
+  },
+  {
+    "name": "logos",
+    "command": [
+      "make",
+      "spec-logos"
+    ],
+    "exit_code": 0,
+    "seconds": 36.74,
+    "raw_sha256": "4649594c2c3d02ab29a840c34631544d8bd37fb5d4ed99d2f59e0a5228900902"
+  },
+  {
+    "name": "crg",
+    "command": [
+      "make",
+      "-j1",
+      "spec-crg"
+    ],
+    "exit_code": 0,
+    "seconds": 1141.32,
+    "raw_sha256": "91e0d4a6b718169071bdf5030b820f4c6a570693cf8aa499fac6eaa9641d8f05"
+  },
+  {
+    "name": "generator-features",
+    "command": [
+      "bash",
+      "spec/integration/crystal_generator_features.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 36.63,
+    "raw_sha256": "570f9b48eddbceafa400cb8781e0112bf41c88c07de693458d55b65c062ca717"
+  },
+  {
+    "name": "parameterized",
+    "command": [
+      "bash",
+      "spec/integration/parameterized_contracts.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 46.37,
+    "raw_sha256": "b6b588b0f78e9960ff2aa0f7c6d23018f06c0a4d1c5860d39c7dbb9918f6b69e"
+  },
+  {
+    "name": "cli-lifecycle",
+    "command": [
+      "make",
+      "spec-cli-lifecycle"
+    ],
+    "exit_code": 0,
+    "seconds": 118.24,
+    "raw_sha256": "aa888ea3ee2881246b06ed02845d4fd6bcd9996c5b369ad258070c22c3bdc597"
+  },
+  {
+    "name": "inventory",
+    "command": [
+      "make",
+      "inventory"
+    ],
+    "exit_code": 2,
+    "seconds": 4.04,
+    "raw_sha256": "5c213c9508a6c8b005b0e484ae7185d3f6b7f025b4d554d57f1f47e49e7e5347"
+  }
+]

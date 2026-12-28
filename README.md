@@ -91,6 +91,10 @@ crystal run src/lrama/main.cr -- -e sample/calc.y -o sample/calc_parser.cr
 Optional Logos grammar and generated lexer backends are described in the
 [Development Guide](docs/development.md#optional-logos-lexer-backends).
 
+Generated parsers also offer `parse_result(lexer)`, which returns the semantic
+value, status and diagnostics together. See [using parser results](docs/parse-results.md)
+for typed values, recovery and diagnostic snapshots across parser reuse.
+
 ## Lexer Tuning
 
 By default the generated lexer uses fast tables and a byte-slice loop. For very large DFAs, you can opt into more compact tables or a keyword trie:

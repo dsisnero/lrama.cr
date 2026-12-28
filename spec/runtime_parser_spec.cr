@@ -505,3 +505,39 @@ describe "runtime parse lifecycle and locations" do
     parser.merged([Lrama::Runtime::Location.new(2, 3, 2, 5), Lrama::Runtime::Location.new(4, 1, 4, 2)] of Lrama::Runtime::Location?).should eq(Lrama::Runtime::Location.new(2, 3, 4, 2))
   end
 end
+
+describe "parse-result ergonomics" do
+  it "returns acceptance, value and diagnostics together" do
+    parser = RuntimeResultParser.new
+    tokens = [RuntimeParser::SYM_NUM, RuntimeParser::SYM_LF].map { |sym| Lrama::Runtime::Token.new(sym) }
+    outcome = parser.parse_result(RuntimeLexer.new(tokens, "42\n"))
+    outcome.status.should eq(0)
+    outcome.accepted?.should be_true
+    outcome.success?.should be_true
+    outcome.value.should eq(42)
+    outcome.diagnostics.should be_empty
+    outcome.diagnostic_source.should eq("42\n")
+  end
+
+  it "distinguishes an accepted nil value from rejection" do
+    parser = RuntimeParser.new
+    outcome = parser.parse_result(RuntimeLexer.new([] of Lrama::Runtime::Token))
+    outcome.accepted?.should be_true
+    outcome.success?.should be_true
+    outcome.value.should be_nil
+  end
+
+  it "retains rejection diagnostics after parser reuse" do
+    parser = RuntimeResultParser.new
+    bad = parser.parse_result(RuntimeLexer.new([Lrama::Runtime::Token.new(RuntimeParser::SYM_UNDEF)], "?"))
+    bad.status.should eq(1)
+    bad.accepted?.should be_false
+    bad.success?.should be_false
+    bad.value.should be_nil
+    message = bad.diagnostics.first.message
+    parser.parse(RuntimeLexer.new([] of Lrama::Runtime::Token)).should eq(0)
+    bad.diagnostics.size.should eq(1)
+    bad.diagnostics.first.message.should eq(message)
+    bad.diagnostic_source.should eq("?")
+  end
+end

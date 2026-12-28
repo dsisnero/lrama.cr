@@ -1,0 +1,35 @@
+grammar ResultAst
+  start start
+  lr :pslr
+  locations
+  prologue <<<
+class ResultNode
+  getter number : Int32
+  def initialize(@number : Int32)
+  end
+end
+  >>>
+  params do
+    common context : Array(Int32)
+    parse offset : Int32
+    lex prefix : String
+  end
+  initial do
+    context << offset
+  end
+  tokens do
+    token NUM : Int32 = /[0-9]+/ do |text|
+      text.to_i + context.last + prefix.size
+    end
+    token SEMI = ";"
+    token BAD = "?"
+    skip /[ ]+/
+  end
+  rule start : ResultNode
+    | n: NUM, SEMI => <<<
+      raise ArgumentError.new("action sentinel") if n == 1009
+      ResultNode.new(n + offset)
+      >>>
+    | error, SEMI => ResultNode.new(-1)
+  end
+end

@@ -20,7 +20,8 @@ make spec-product-smoke
 After the baseline gates required by `AGENTS.md`, follow the canonical next
 queued scope. C6's packet and the smoke target above are completed controls,
 not a new acceptance blocker. Preserve the shared store/stash and use isolated
-inventory. Do not preload all historical packets or start convenience APIs.
+inventory. Do not preload all historical packets. User-authorized ergonomics now follows
+the active [E1 packet](E1.md) in the canonical queue.
 
 | Order | Work packet | Maintained command / first action | Meaning of a Green seed |
 | --- | --- | --- | --- |
@@ -60,7 +61,8 @@ shards or vendor submodules merely to resume. Use [gate/inventory instructions](
 
 ## Authority and pins
 
-- Ordinary vendor/parity baseline: `main` at `c4155c4`; Ruby lrama
+- Pinned C6 ordinary comparator: `c4155c4`. Main's Command repairs at `80aa05a`
+  are synchronized into the feature. Ruby lrama remains pinned at
   `6e5d75d9679195e0973e87b7d0736da0dfb6549c`.
 - PSLR comparison/oracle: `ydah/lrama` at
   `5155ce7aecf3b7e16d91e79e7e4f81cb8382439c`.
