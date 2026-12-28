@@ -46,6 +46,19 @@ custom Porting build. A compatible integration is being tested in isolated
 tooling clones; this finding alone does not qualify a new binary.
 Do not adopt that tool or rewrite the ledger to make the count match.
 
+The existing published CLI regression gives a focused acceptance check: the
+verified v0.1.6 CLI finds only three of nine method declarations, while the pinned
+custom tool finds all nine. This covers setters, distinct receivers, repeated
+branches and literal-eval declarations. [Red](tooling-ruby-red.json),
+[pinned control](tooling-ruby-pinned-control.json). The source is the unchanged
+`a310f07` Porting regression, exercised through the real CLI.
+
+A separate body-only Ruby fixture also exposes the missing end-to-end coverage:
+Git reports one modified file but v0.1.6 reports zero changed declarations.
+[Actual CLI result](tooling-ruby-body-red.json). Generic Ruby discovery omits
+source spans; the published Ruby inventory fix supplies physical spans. The
+combined build must pass a real body-change regression as well as identity checks.
+
 Next concrete action: establish a reviewed Porting build with the validated Ruby
 identity/coverage behavior and content-aware refresh, or review a complete lossless
 identity migration. Prove the unchanged old baseline first, then regenerate the

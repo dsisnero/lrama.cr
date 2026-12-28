@@ -1,0 +1,21 @@
+{
+  "phase": "Red",
+  "expected_methods": 9,
+  "actual_methods": 3,
+  "names": [
+    "Example.branch",
+    "Example.call",
+    "Example.render"
+  ],
+  "command": [
+    "/private/tmp/lrama-vendor-porting-cache/v0.1.6/darwin-aarch64/porting",
+    "baseline",
+    "--config",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-porting-ruby-probe/porting.json",
+    "--language",
+    "ruby",
+    "--out",
+    "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-porting-ruby-probe/baseline.json"
+  ],
+  "exit": 0
+}

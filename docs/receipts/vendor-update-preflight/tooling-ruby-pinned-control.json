@@ -1,0 +1,15 @@
+{
+  "expected_methods": 9,
+  "actual_methods": 9,
+  "names": [
+    "InventoryProbe::Example#branch [ruby:335]",
+    "InventoryProbe::Example#branch [ruby:386]",
+    "InventoryProbe::Example#call",
+    "InventoryProbe::Example#embedded",
+    "InventoryProbe::Example#nested",
+    "InventoryProbe::Example#render",
+    "InventoryProbe::Example#value=",
+    "InventoryProbe::Example.call",
+    "InventoryProbe::Example.render"
+  ]
+}
