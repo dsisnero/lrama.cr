@@ -7,11 +7,11 @@
   accepted old-pin scope is not whole-port completion; 1,449 partial rows remain.
   [Active packet](../docs/handoff/vendor/U0.md), [evidence](../docs/receipts/vendor-update-preflight/README.md).
 - **Next up — unblock the reviewed migration:**
-  1. Add instance-cache tag/name Reds in the [inline packet](../docs/handoff/vendor/INLINE.md);
+  1. Add pure-forwarding/conversion Reds in the [inline packet](../docs/handoff/vendor/INLINE.md);
      finish forwarding/stdlib typing and review 418 changed/257 retired/2,327 added rows.
   2. Regenerate/review full delta to `15a5a018`, migrate through real Porting, port
      changed supported behavior and qualify main before merging into core, then ergonomics.
-  [Parameterized binding](../docs/receipts/vendor-parameterized-binding/README.md) passes lint 229/default+Logos 1,698;
+  [Instance identity](../docs/receipts/vendor-instance-identity/README.md) passes lint 230/default+Logos 1,707;
   exact latest-stdlib graph is Red; tagged equivalence is now normal. No vendor/ledger update or forward merge yet.
   E2/residual/resolver work stays paused; preserve root store and original stash.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)

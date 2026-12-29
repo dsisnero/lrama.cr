@@ -1,0 +1,16 @@
+[
+  {
+    "native": "%{\nclass VendorInlineCounter\n  property ticks = 0\nend\n%}\n%token wrap_A A B\n%parse-param { counter : VendorInlineCounter }\n%lexer {\n token wrap_A /h/\n token A /a/\n token B /b/\n}\n%rule wrap(X): X;\n%%\nstart: wrap(A) { puts \"value=4\"; };\nwrap_A_2: B;\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%union { int i; }\n%token wrap_A A B\n%parse-param { int *counter }\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message);\n}\n%rule wrap(X): X;\n%%\nstart: wrap(A) { printf(\"value=4\\n\"); };\nwrap_A_2: B;\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static int pos = 0;\n  const char *input = \"a\";\n  char c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos + 1;\n  location->last_column = pos + 1 + (c != 0);\n  if (!c) return 0;\n  pos++;\n  value->i = 0;\n  if (c == 'h') return wrap_A;\n  return c == 'a' ? A : B;\n}\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message) {\n  (void)location; (void)counter; puts(message);\n}\nint main(void) {\n  int counter = 0;\n  int status = yyparse(&counter);\n  printf(\"ticks=%d\\nstatus=%d\\n\", counter, status);\n  return status;\n}\n",
+    "expected": "value=4\nticks=0\nstatus=0\n",
+    "name": "reserved-instance-name",
+    "input": "a"
+  },
+  {
+    "native": "%{\nclass VendorInlineCounter\n  property ticks = 0\nend\n%}\n%token A_B A B\n%parse-param { counter : VendorInlineCounter }\n%lexer {\n token A_B /h/\n token A /a/\n token B /b/\n}\n%rule wrap(X): X;\n%rule wrap(X,Y): X Y;\n%%\nstart: wrap(A_B) wrap(A,B) wrap(A_B) wrap(A,B) { puts \"value=4\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%union { int i; }\n%token A_B A B\n%parse-param { int *counter }\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message);\n}\n%rule wrap(X): X;\n%rule wrap(X,Y): X Y;\n%%\nstart: wrap(A_B) wrap(A,B) wrap(A_B) wrap(A,B) { printf(\"value=4\\n\"); };\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static int pos = 0;\n  const char *input = \"habhab\";\n  char c = input[pos];\n  location->first_line = location->last_line = 1;\n  location->first_column = pos + 1;\n  location->last_column = pos + 1 + (c != 0);\n  if (!c) return 0;\n  pos++;\n  value->i = 0;\n  if (c == 'h') return A_B;\n  return c == 'a' ? A : B;\n}\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message) {\n  (void)location; (void)counter; puts(message);\n}\nint main(void) {\n  int counter = 0;\n  int status = yyparse(&counter);\n  printf(\"ticks=%d\\nstatus=%d\\n\", counter, status);\n  return status;\n}\n",
+    "expected": "value=4\nticks=0\nstatus=0\n",
+    "name": "distinct-call-expressions",
+    "input": "habhab"
+  }
+]

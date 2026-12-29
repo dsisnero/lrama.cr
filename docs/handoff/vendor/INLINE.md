@@ -23,18 +23,22 @@ reductions](../../receipts/vendor-inline-locations/README.md): pure range replay
 custom locations, empty/default ranges and primitive inline zeros, with separate
 C/native rendering and retained source provenance. The old expression-only path
 remains until reviewed migration. The [arity/binding/forwarded-tag component](../../receipts/vendor-parameterized-binding/README.md)
-now passes. Broader defaults, instance identity/tag conflicts, conversions, native
-nominal types and the new library remain incomplete.
+now passes. The [instance identity/tag/name component](../../receipts/vendor-instance-identity/README.md)
+also passes. Broader defaults, conversions, native nominal types and the new
+library remain incomplete.
 
 ## Concrete next implementation
 
-1. Keep the exact latest-library graph Red required. Add instance-cache Reds:
-   repeated `wrap(A)` calls with conflicting explicit tags must reject; a declared
-   `wrap_A` terminal/nonterminal must not collide with the generated instance name.
-   Source evidence is `Resolver#created_lhs`/`create_lhs` at the frozen revision.
-2. Port expression-keyed instance identity/tag checks and reserved-name allocation.
-   Finish forwarding optimization, defaults/conversions, inline-only nominal types
-   and source C diagnostics while preserving every existing assertion/oracle.
+1. Keep the exact latest-library graph Red required. Add pure-forwarding Reds:
+   `%inline pass(X): X { $$ = $1; }` used through an alias before a value-reading
+   midrule must add no saved reduction when its explicit/inferred tags agree.
+   Contrast an explicit different-member tag, which must retain conversion.
+   Source: `Inline::Action#forwarded_position`/`prepare_inline_action` and
+   `RuleBuilder#add_parameterized_action` at the frozen revision.
+2. Port forwarding/default behavior in the structured native/C action model,
+   retaining saved actions for side effects and conversions. Qualify empty
+   ordinary/inline defaults, alias/LHS/midrule values, locations, inline-only
+   nominal types and source C diagnostics with both frontends and real parsers.
 3. Install the frozen stdlib and qualify real empty/nonempty/overload/alias/nested,
    recovery and reuse consumers on both frontends. The exact production graph and
    promoted tagged assertions must pass together before closing this dependency.

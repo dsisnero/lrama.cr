@@ -480,6 +480,8 @@ module Lrama
 
     def normalize_rules
       add_accept_rule
+      @parameterized_resolver.reserved_names.concat(terms.map(&.name))
+      @parameterized_resolver.reserved_names.concat(@rule_builders.compact_map(&.lhs.try(&.name)))
       setup_rules
       seen = Set(Int32).new
       @rule_builders.each do |builder|

@@ -1,0 +1,10 @@
+[
+  "%union { int i; double d; }\n%token A B C\n%rule wrap(X): X;\n%%\nstart: wrap(A)<i> B | C wrap(A)<d>;\n",
+  "%union { int i; double d; }\n%token A B C\n%rule wrap(X): X;\n%%\nstart: wrap(A)<d> B | C wrap(A)<i>;\n",
+  "%union { int i; double d; }\n%token A\n%type <i> wrap_A\n%rule wrap(X): X;\n%%\nstart: wrap(A)<d>;\n",
+  "%union { int i; double d; }\n%token <i> A\n%rule wrap(X): X { $$ = $1; };\n%rule outer(X): wrap(X)<d> ';';\n%%\nstart: wrap(A) | '-' outer(A);\n",
+  "%union { int i; double d; }\n%token A\n%rule wrap(X): X { $$ = $1; };\n%rule outer(X): wrap(X)<d> ';';\n%%\nstart: wrap(A) | '-' outer(A);\n",
+  "%union { int i; }\n%token A\n%rule many(X): %empty | many(X) X;\n%%\nstart: many(A)<i> '+' | '-' many(A)<i>;\n",
+  "%token A wrap_A\n%rule wrap(X): X;\n%%\nstart: wrap(A) wrap_A wrap_A_2;\nwrap_A_2: A;\n",
+  "%token A B A_B\n%rule wrap(X): X;\n%rule wrap(X,Y): X Y;\n%%\nstart: wrap(A_B) wrap(A,B) wrap(A_B) wrap(A,B);\n"
+]

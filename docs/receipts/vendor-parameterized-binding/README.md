@@ -87,3 +87,9 @@ main qualification and branch forward merges remain required.
 
 No vendor/Racc/PSLR pin, ledger decision, exported status or native-extension
 boundary changes in this checkpoint. The root shared store/stash stay preserved.
+
+## Subsequent U0 work
+
+[Instance identity and allocation](../vendor-instance-identity/README.md) now
+complete the next component recorded above. Latest-source library/default and
+forwarding/conversion integration remains required; U0 is not closed.

@@ -1,0 +1,52 @@
+[
+  {
+    "target": "lint",
+    "exit": 0,
+    "seconds": 3.08
+  },
+  {
+    "target": "test",
+    "exit": 0,
+    "seconds": 33.58
+  },
+  {
+    "target": "spec-logos",
+    "exit": 0,
+    "seconds": 66.69
+  },
+  {
+    "target": "spec-vendor-inline",
+    "exit": 0,
+    "seconds": 133.38
+  },
+  {
+    "target": "spec-parameterized-contracts",
+    "exit": 0,
+    "seconds": 61.62
+  },
+  {
+    "target": "spec-parameterized-registry",
+    "exit": 0,
+    "seconds": 70.79
+  },
+  {
+    "target": "spec-rule-builders",
+    "exit": 0,
+    "seconds": 72.66
+  },
+  {
+    "target": "spec-normalized-rules",
+    "exit": 0,
+    "seconds": 66.26
+  },
+  {
+    "target": "spec-synthetic-tags",
+    "exit": 0,
+    "seconds": 63.79
+  },
+  {
+    "target": "spec-type-registry",
+    "exit": 2,
+    "seconds": 9.53
+  }
+]

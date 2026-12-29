@@ -1,0 +1,52 @@
+[
+  {
+    "target": "spec-type-registry",
+    "exit": 0,
+    "seconds": 41.14
+  },
+  {
+    "target": "lint",
+    "exit": 0,
+    "seconds": 2.54
+  },
+  {
+    "target": "test",
+    "exit": 0,
+    "seconds": 17.14
+  },
+  {
+    "target": "spec-logos",
+    "exit": 0,
+    "seconds": 28.39
+  },
+  {
+    "target": "spec-vendor-inline",
+    "exit": 0,
+    "seconds": 62.55
+  },
+  {
+    "target": "spec-parameterized-contracts",
+    "exit": 0,
+    "seconds": 38.37
+  },
+  {
+    "target": "spec-parameterized-registry",
+    "exit": 0,
+    "seconds": 37.9
+  },
+  {
+    "target": "inventory",
+    "exit": 0,
+    "seconds": 4.38
+  },
+  {
+    "target": "build",
+    "exit": 0,
+    "seconds": 8.64
+  },
+  {
+    "target": "spec-vendor-intake",
+    "exit": 2,
+    "seconds": 4.61
+  }
+]

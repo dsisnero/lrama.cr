@@ -1,0 +1,2 @@
+bash spec/integration/synthetic_tags.sh
+41 complete synthetic/located tag, translation, lowering and state observations match both frontends; sixteen native and four source C parses exercise ordinary, parameterized, inline and midrule tags.

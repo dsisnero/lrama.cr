@@ -11,6 +11,9 @@ module Lrama
         property? logical_locations : Bool = false
         getter inline_stack_builders = {} of Inline::StackAction => Grammar::RuleBuilder
         property declared_tags = {} of String => Lexer::Token::Tag?
+        getter instantiations = {} of String => Node::RuleRhs::InstantiateRule
+        getter reserved_names = Set(String).new
+        @created_instances = {} of String => Tuple(Grammar::Symbol::Id, Lexer::Token::Tag?)
 
         def initialize
           @rules = [] of Rule
@@ -87,6 +90,41 @@ module Lrama
 
         def created_lhs(lhs_s_value : String)
           @created_lhs_list.reverse.find { |created_lhs| created_lhs.name == lhs_s_value }
+        end
+
+        def created_lhs(node : Node::RuleRhs::InstantiateRule)
+          entry = @created_instances[node.expression]?
+          return unless entry
+          lhs, previous_tag = entry
+          tag = node.lhs_tag
+          return lhs if !tag || previous_tag == tag
+
+          previous = @instantiations[lhs.name]
+          message = node.location.generate_error_message("Conflicting tag #{tag.s_value} for parameterized rule instance `#{node.expression}`")
+          note = previous_tag ? "previous instantiation has tag #{previous_tag.s_value}" : "previous instantiation has no tag"
+          raise ParseError.new("#{message}\n#{previous.location.generate_error_message(note)}")
+        end
+
+        def create_lhs(node : Node::RuleRhs::InstantiateRule, base : String)
+          name = base
+          suffix = 2
+          while @reserved_names.includes?(name) || @instantiations.has_key?(name)
+            name = "#{base}_#{suffix}"
+            suffix += 1
+          end
+          tag = @declared_tags[name]?
+          if tag && (explicit = node.lhs_tag) && explicit != tag
+            message = node.location.generate_error_message("Conflicting tag #{explicit.s_value} for parameterized rule instance `#{node.expression}`")
+            note = tag.location!.generate_error_message("`#{name}` declared with tag #{tag.s_value}")
+            raise ParseError.new("#{message}\n#{note}")
+          end
+
+          lhs = Grammar::Symbol::Id.new(name: name, kind: :ident)
+          tag ||= value_tag(node)
+          @instantiations[name] = node
+          @created_instances[node.expression] = {lhs, tag}
+          @created_lhs_list << lhs
+          {lhs, tag}
         end
 
         def redefined_rules

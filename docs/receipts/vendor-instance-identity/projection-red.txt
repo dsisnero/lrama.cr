@@ -1,0 +1,18 @@
+........F
+
+Failures:
+
+  1) Latest-vendor parameterized instance identity retains the old rule tag projection while checking the effective declared instance type
+     Failure/Error: rule.lhs_tag.try(&.member).should eq("d")
+
+       Expected: "d"
+            got: "i"
+
+     # spec/vendor_instance_identity_spec.cr:59
+
+Finished in 6.1 milliseconds
+9 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_instance_identity_spec.cr:56 # Latest-vendor parameterized instance identity retains the old rule tag projection while checking the effective declared instance type

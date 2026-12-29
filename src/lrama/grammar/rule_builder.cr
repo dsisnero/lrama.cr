@@ -172,22 +172,22 @@ module Lrama
       end
 
       private def instantiate_rule(token : Node::RuleRhs::InstantiateRule)
+        if created_lhs = @parameterized_resolver.created_lhs(token)
+          return created_lhs
+        end
         parameterized_rule = @parameterized_resolver.find_rule(token)
         raise "Unexpected token. #{token}" unless parameterized_rule
 
         bindings = @parameterized_resolver.bind(parameterized_rule, token.args)
-        lhs_s_value = bindings.concatenated_args_str(token)
-        if created_lhs = @parameterized_resolver.created_lhs(lhs_s_value)
-          return created_lhs
-        end
-        lhs_id = Symbol::Id.new(name: lhs_s_value, kind: :ident)
-        @parameterized_resolver.created_lhs_list << lhs_id
+        lhs_id, lhs_tag = @parameterized_resolver.create_lhs(token, bindings.concatenated_args_str(token))
         parameterized_rule.rhs.each do |rhs|
           rule_builder = RuleBuilder.new(
             @rule_counter,
             @midrule_action_counter,
             @parameterized_resolver,
-            lhs_tag: token.lhs_tag || parameterized_rule.tag || @parameterized_resolver.value_tag(token)
+            # Retain the pinned public rule metadata; instance reuse above
+            # checks the effective declared/inferred tag returned by create_lhs.
+            lhs_tag: token.lhs_tag || parameterized_rule.tag || lhs_tag
           )
           rule_builder.lhs = lhs_id
           rule_builder.lhs_location = token.location
