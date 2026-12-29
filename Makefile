@@ -520,3 +520,8 @@ help:
 	@echo "  run_vcard_sample   - Generate/build/run the vCard parser sample"
 	@echo "  run_vcard_rfc_sample - Generate/build/run the RFC-style vCard parser sample"
 	@echo "  help               - Show this help"
+
+# Required U0 acceptance; retained as a failing contract until typed stdlib ports.
+.PHONY: spec-vendor-intake
+spec-vendor-intake:
+	CRYSTAL_CACHE_DIR=$(CRYSTAL_CACHE_DIR) crystal spec spec/deferred/vendor_typed_stdlib.cr

@@ -859,16 +859,14 @@ module Lrama
 
     private def handle_parameterized_rhs_instantiate(builder : Array(Grammar::Node::Base), ident : Lexer::Token::Ident)
       on_action_error("intermediate %prec in a rule", ident) if @trailing_prec_seen
-      expect_token("(")
-      args = parse_parameterized_args
-      closing = expect_token(")")[1].as(Lexer::Token::Base)
+      call = parse_parameterized_call(ident)
       named_ref = parse_named_ref
       tag = parse_optional_tag
       builder << Grammar::Node::RuleRhs::InstantiateRule.new(
-        name: ident.text_value,
-        location: merge_rhs_locations(ident.location!, tag.try(&.location!) || closing.location!),
+        name: call.name,
+        location: merge_rhs_locations(call.location, tag.try(&.location!)),
         alias_name: named_ref,
-        args: args,
+        args: call.args,
         lhs_tag: tag
       )
       true
@@ -934,19 +932,16 @@ module Lrama
 
     private def handle_rhs_instantiate(builder : Array(Grammar::Node::Base), ident : Lexer::Token::Ident)
       on_action_error("intermediate %prec in a rule", ident) if @trailing_prec_seen
-      expect_token("(")
-      args = parse_parameterized_args
-      expect_token(")")
+      call = parse_parameterized_call(ident, legacy_rhs_location: true)
       named_ref = parse_named_ref
       tag = parse_optional_tag
-      token = Grammar::Node::RuleRhs::InstantiateRule.new(
-        name: ident.text_value,
-        location: merge_rhs_locations(ident.location!, tag.try(&.location!)),
-        args: args,
+      builder.push(Grammar::Node::RuleRhs::InstantiateRule.new(
+        name: call.name,
+        location: merge_rhs_locations(call.location, tag.try(&.location!)),
+        args: call.args,
         lhs_tag: tag,
         alias_name: named_ref
-      )
-      builder.push(token)
+      ))
       true
     end
 
@@ -1023,14 +1018,7 @@ module Lrama
 
       if token[0] == :IDENTIFIER && peek_token_value == "("
         ident = token[1].as(Lexer::Token::Ident)
-        expect_token("(")
-        args = parse_parameterized_args
-        closing = expect_token(")")[1].as(Lexer::Token::Base)
-        return Grammar::Node::RuleRhs::InstantiateRule.new(
-          name: ident.text_value,
-          location: merge_rhs_locations(ident.location!, closing.location!),
-          args: args
-        )
+        return parse_parameterized_call(ident)
       end
 
       symbol = symbol_token_from(token)
@@ -1043,6 +1031,32 @@ module Lrama
         name: suffix[0],
         location: merge_rhs_locations(symbol.location!, suffix[1]),
         args: [Grammar::Node::RuleRhs.symbol(symbol)] of Grammar::Node::RuleRhs::Value
+      )
+    end
+
+    private def parse_parameterized_call(ident : Lexer::Token::Ident, legacy_rhs_location : Bool = false)
+      expect_token("(")
+      args = parse_parameterized_args
+      closing = expect_token(")")[1].as(Lexer::Token::Base)
+      call = Grammar::Node::RuleRhs::InstantiateRule.new(
+        name: ident.text_value,
+        location: merge_rhs_locations(ident.location!, closing.location!),
+        args: args
+      )
+      suffix = parse_parameterized_suffix
+      unless suffix
+        # Keep the currently pinned source's unsuffixed ordinary-RHS extent.
+        # Latest-source extent migration is reviewed with the vendor baseline.
+        return call unless legacy_rhs_location
+        return Grammar::Node::RuleRhs::InstantiateRule.new(
+          name: call.name, args: call.args, location: ident.location!
+        )
+      end
+
+      Grammar::Node::RuleRhs::InstantiateRule.new(
+        name: suffix[0],
+        location: merge_rhs_locations(call.location, suffix[1]),
+        args: [call] of Grammar::Node::RuleRhs::Value
       )
     end
 

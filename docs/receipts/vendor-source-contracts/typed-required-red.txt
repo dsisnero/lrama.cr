@@ -1,0 +1,36 @@
+CRYSTAL_CACHE_DIR=/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/.crystal-cache crystal spec spec/deferred/vendor_typed_stdlib.cr
+..E
+
+Failures:
+
+  1) latest-vendor typed standard-library acceptance matches explicit standard-library calls with nested arguments, aliases and tags
+
+       Tag is not specified for '$$' in 'preceded_'='_A -> '=' A' (Exception)
+         from src/lrama/grammar/code/rule_action.cr:69:11 in 'raise_tag_not_found_error'
+         from src/lrama/grammar/code/rule_action.cr:19:15 in 'reference_to_c'
+         from src/lrama/grammar/code.cr:51:23 in 'replace_reference'
+         from src/lrama/grammar/code.cr:43:20 in 'translated_code'
+         from src/lrama/grammar/rule.cr:134:9 in 'translated_code'
+         from spec/vendor_suffix_composition_spec.cr:12:47 in 'signature'
+         from spec/deferred/vendor_typed_stdlib.cr:12:16 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+Finished in 14.26 milliseconds
+3 examples, 0 failures, 1 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/deferred/vendor_typed_stdlib.cr:6 # latest-vendor typed standard-library acceptance matches explicit standard-library calls with nested arguments, aliases and tags
+make: *** [spec-vendor-intake] Error 1

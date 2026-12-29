@@ -7,12 +7,12 @@
   accepted old-pin scope is not whole-port completion; 1,449 partial rows remain.
   [Active packet](../docs/handoff/vendor/U0.md), [evidence](../docs/receipts/vendor-update-preflight/README.md).
 - **Next up — unblock the reviewed migration:**
-  1. Review 418 changed/257 retired/2,327 added rows with the accepted tool;
-     resolve identity review and establish latest-source fixtures/native Reds.
+  1. Finish the required [typed inline/stdlib Red](../docs/handoff/vendor/INLINE.md);
+     retain suffix syntax Green and review 418 changed/257 retired/2,327 added rows.
   2. Regenerate/review full delta to `15a5a018`, migrate through real Porting, port
      changed supported behavior and qualify main before merging into core, then ergonomics.
-  Tool adoption preserves all 1,982 old rows; normal/default/Logos/inventory gates
-  pass. Full Git: 528 files/254 commits; 334 stale claims require review before migration.
+  Suffix syntax passes lint 225/default+Logos 1,646 and parameterized runtime gates;
+  `make spec-vendor-intake` remains Red. No vendor/ledger update or forward merge yet.
   E2/residual/resolver work stays paused; preserve root store and original stash.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
