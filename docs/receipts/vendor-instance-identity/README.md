@@ -84,3 +84,9 @@ qualify the frozen stdlib. See the [active packet](../../handoff/vendor/INLINE.m
 Full source/identity review, real Porting migration, main qualification and
 main → core → ergonomics integration remain required. Pins, ledger counts,
 exported decisions, native boundaries, root shared store and stash are unchanged.
+
+## Subsequent U0 work
+
+[Pure forwarding](../vendor-inline-forwarding/README.md) completes the next
+component recorded above. Ordinary defaults, native cross-member conversion,
+nominal types/diagnostics and latest-library integration still gate U0.

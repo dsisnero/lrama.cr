@@ -129,7 +129,8 @@ module Lrama
         end
 
         private def plan_action(rhs, index, token, rule)
-          inner = rhs.action || Node::RuleRhs::Action.new(code: Lexer::Token::UserCode.new("", location: token.location), location: token.location)
+          forwarded = forwarded_position(rhs, token, rule)
+          inner = inline_action(rhs, token, forwarded)
           outer = @rule_builder.action
           following = following_actions(index)
           original = outer_program(outer)
@@ -137,13 +138,33 @@ module Lrama
           binds = zero || inner.code.references.any? { |ref| ref.type == :dollar && {"$", rule.name}.includes?(ref.name) }
           custom = inner.code.references.any? { |ref| ref.type == :at && {"$", rule.name}.includes?(ref.name) }
           saved = (binds && needs_stack_value?(following, index)) || (custom && needs_saved_location?(following, index))
-          value, location, prefix, stack_action, size = inline_value_plan(rhs, index, token, rule, inner, saved, binds, zero, original)
-          program = original.expand(index, size, prefix, value, default_value: binds, location: location)
+          value, location, prefix, stack_action, size = inline_value_plan(rhs, index, token, rule, inner, saved, binds, zero, original, forwarded)
+          default_value = binds || (forwarded.try { |position| position > 1 } || false)
+          program = original.expand(index, size, prefix, value, default_value: default_value, location: location)
           program.validate_tags!(rule.name, token.location) if @rule_builder.parameterized_resolver.union_defined?
           code = PlannedCode.new(program, location: (outer || inner).code.location)
           action = Node::RuleRhs::Action.new(code: code, alias_name: outer.try(&.alias_name), tag: outer.try(&.tag), location: (outer || inner).location)
           midrules = rewrite_midrules(following, original, index, size, value, location, saved, prefix)
           Expansion.new(action, stack_action, midrules)
+        end
+
+        private def inline_action(rhs, token, forwarded)
+          inner = rhs.action || Node::RuleRhs::Action.new(code: Lexer::Token::UserCode.new("", location: token.location), location: token.location)
+          return inner unless forwarded
+          Node::RuleRhs::Action.new(code: Lexer::Token::UserCode.new("", location: inner.code.location), location: inner.location)
+        end
+
+        private def forwarded_position(rhs, token, rule)
+          forwarded = rhs.forwarded_value(rule.name)
+          return unless forwarded
+          position, symbol = forwarded
+          resolver = @rule_builder.parameterized_resolver
+          explicit = resolver.explicit_tag(token.as(Node::RuleRhs::Value), rule)
+          return position unless explicit
+
+          args = token.is_a?(Node::RuleRhs::InstantiateRule) ? token.args : [] of Node::RuleRhs::Value
+          symbol = resolver.bind(rule, args).resolve_symbol(symbol)
+          position if resolver.value_tag(symbol).try(&.member) == explicit.member
         end
 
         private def rewrite_midrules(following, original, index, size, value, location, saved, prefix)
@@ -166,10 +187,10 @@ module Lrama
           end
         end
 
-        private def inline_value_plan(rhs, index, token, rule, inner, saved, binds, zero, original)
+        private def inline_value_plan(rhs, index, token, rule, inner, saved, binds, zero, original, forwarded)
           local = "yyinline_#{@rule_builder.parameterized_resolver.inline_counter.increment}"
           tag = @rule_builder.parameterized_resolver.explicit_tag(token.as(Node::RuleRhs::Value), rule) || @rule_builder.parameterized_resolver.value_tag(token.as(Node::RuleRhs::Value))
-          value = saved ? Operand.slot(index + rhs.symbols.size + 1, tag) : (binds ? Operand.new(local: local, tag: tag) : Operand.slot(index + 1, tag))
+          value = saved ? Operand.slot(index + rhs.symbols.size + 1, tag) : (binds ? Operand.new(local: local, tag: tag) : Operand.slot(index + (forwarded || 1), tag))
           locations = inline_location_plan(index, rhs.symbols.size, local, original, saved)
           symbols = rhs.symbols.map(&.as(Node::RuleRhs::Rhs))
           body = inline_body(inner.code, symbols, rule, index, saved ? nil : local, tag, token.location, locations.target)

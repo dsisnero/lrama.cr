@@ -528,4 +528,4 @@ spec-vendor-intake:
 
 .PHONY: spec-vendor-inline
 spec-vendor-inline:
-	bash spec/integration/vendor_inline.sh spec/fixtures/vendor/inline_execution.json spec/fixtures/vendor/inline_saved_execution.json spec/fixtures/vendor/inline_locations_execution.json spec/fixtures/vendor/inline_shared_locations_execution.json spec/fixtures/vendor/parameterized_binding_execution.json spec/fixtures/vendor/instance_identity_execution.json
+	bash spec/integration/vendor_inline.sh spec/fixtures/vendor/inline_execution.json spec/fixtures/vendor/inline_saved_execution.json spec/fixtures/vendor/inline_locations_execution.json spec/fixtures/vendor/inline_shared_locations_execution.json spec/fixtures/vendor/parameterized_binding_execution.json spec/fixtures/vendor/instance_identity_execution.json spec/fixtures/vendor/inline_forwarding_execution.json

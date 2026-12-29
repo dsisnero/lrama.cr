@@ -1,0 +1,7 @@
+[
+  "%union { int i; }\n%token <i> A\n%rule %inline pass(X): X { $$ = $1; };\n%%\nstart: pass(A)[v] { consume($v); } A;\n",
+  "%union { int i; }\n%token <i> A B\n%rule %inline second(X,Y): X Y { $$ = $Y; };\n%%\nstart: second(A,B)[v] { consume($v); } A;\n",
+  "%union { int i; }\n%token <i> A B\n%rule %inline pass(X): X { $$ = $1; };\n%rule %inline second(X,Y): X Y { $$ = $2; };\n%%\nstart: pass(second(A,B));\n",
+  "%union { int i; double d; }\n%token <i> A\n%rule %inline pass(X): X { $$ = $1; };\n%%\nstart: pass(A)[v]<d> { consume($v); } A;\n",
+  "%union { int i; }\n%token <i> A\n%rule %inline pass(X) <i>: X { tick(); $$ = $1; };\n%%\nstart: pass(A)[v] { consume($v); } A;\n"
+]
