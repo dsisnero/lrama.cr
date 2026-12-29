@@ -1,0 +1,17 @@
+....F......
+
+Failures:
+
+  1) Structured inline actions keeps union tag validation for saved inline values
+     Failure/Error: expect_raises(Exception, "Tag is not specified for inline rule 'ticked'") do
+
+       Expected Exception but nothing was raised
+
+     # spec/vendor_inline_program_spec.cr:47
+
+Finished in 7.89 milliseconds
+11 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_inline_program_spec.cr:46 # Structured inline actions keeps union tag validation for saved inline values

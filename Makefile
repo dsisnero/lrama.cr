@@ -525,3 +525,8 @@ help:
 .PHONY: spec-vendor-intake
 spec-vendor-intake:
 	CRYSTAL_CACHE_DIR=$(CRYSTAL_CACHE_DIR) crystal spec spec/deferred/vendor_typed_stdlib.cr
+
+.PHONY: spec-vendor-inline
+spec-vendor-inline:
+	bash spec/integration/vendor_inline.sh
+	VENDOR_INLINE_CASES=spec/fixtures/vendor/inline_saved_execution.json bash spec/integration/vendor_inline.sh

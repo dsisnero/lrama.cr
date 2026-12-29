@@ -1,0 +1,101 @@
+# U0 progress: saved inline action values
+
+This is a component checkpoint in the **open** vendor update, against frozen
+source `15a5a018d11f59d04503b7591ce716d35f2bb565`. It does not qualify the vendor
+pin, migrate inventory or close the typed-inline/stdlib dependency.
+
+## Contract and implementation
+
+An inline statement action which assigns `$$` executes once. Repeated references
+read its saved result. Sibling prefixes execute in order; nested prefixes run
+before the enclosing action. A later midrule which reads the value requires a
+generated reduction to carry it on the semantic stack. A midrule which does not
+read it does not move the inline side effect earlier.
+
+`Inline::Program` keeps user text, original source spans, explicit value operands,
+ordered prefixes, default whole-value copies and saved stack operands separate.
+Its C projection uses `YYSTYPE`; the Crystal renderer consumes the operands
+directly. It never parses generated C to recover native semantics. Reference
+clones leave source templates intact. Parameterized inline definitions accept their declared tags, and
+union tag checks and illegal following-reference checks remain enforced.
+
+Source: `grammar/inline/action.rb`, its `expanded_action.rb`/`stack_action.rb`
+helpers, `inline/resolver.rb`, and `parser.y` in the frozen checkout. The current
+old-pin expression-only inline contract remains on its existing path. Mixing
+that expression path into a saved statement plan is explicitly rejected pending
+the reviewed migration; existing assertions and old-pin oracle fixtures remain
+unchanged.
+
+## Red evidence
+
+- Fresh baseline: inventory preflight, lint 225, default 1,646 and real inventory
+  1,982 pass. `make spec-vendor-intake` has its recorded three examples / one
+  error: untyped `preceded` cannot translate `$$`. No setup failure is counted.
+- [Repeated-result Red](once-red.txt): latest-source C returns `value=28`,
+  `ticks=1`, `status=0`; generated native code instead pastes the statement action
+  twice inside a value interpolation and fails to compile. This is a generated
+  program contract failure after the generator itself compiled successfully.
+- [Union-tag Red](tags-red.txt): 11 examples / one assertion failure; the new
+  saved-value path initially failed to reject the missing tag. The latest-source
+  parser independently rejects it with `Tag is not specified for inline rule
+  'ticked'`.
+- [Call-site provenance Red](span-red.txt): 18 examples / one failure; the saved
+  reduction pointed at definition line 2 instead of call line 4. Latest-source
+  inspection confirms call line 4; the action body retains definition line 2.
+- [Saved-midrule Red](saved-red.txt): the source C parser passes `mid=14`,
+  `value=18`, `ticks=1`, `status=0`; native preparation rejects missing structured
+  stack transport. This is the intended behavior failure, not setup.
+
+The declared-inline-tag example also recorded a native TAG parse error in the
+initial unit run. The unrelated draft source-line expectation and invalid nested
+argument-tag fixture in that run were test-adapter mistakes, not parity Reds;
+neither is used as behavior evidence here.
+
+## Execution checks
+
+Run from `chore/vendor-main-update` with the qualified Porting environment from `docs/porting.md`, the root
+absolute `CRYSTAL_CACHE_DIR`, and `TMPDIR` under root `temp/`:
+
+```sh
+VENDOR_INTAKE_SOURCE=/absolute/path/to/frozen-15a5a018 make spec-vendor-inline
+```
+
+The target verifies the exact source SHA. Twelve fixtures exercise repeated
+reads, siblings, nesting, aliases, following positions, an unused result, parser
+reuse, saved/nested/empty/sibling midrules and a deferred side effect. Each runs
+the unchanged latest-source C model, both native frontends' C action projections,
+and both frontends with both generated lexer backends. The C projection harness
+first requires identical production shapes, then uses the source's tables and
+output renderer with the native action projection. Every executable must match
+the maintained expected output; executions have a 30-second timeout.
+
+There are 12 source C executables, 24 projected C executables and 48 Crystal
+configurations. The reuse fixture parses twice on the same native parser object.
+Eighteen maintained normal specs additionally check source-template/spans,
+comment/string reference exclusion, union/following-reference assertions and
+absence of free inline locals in generated midrule actions.
+
+The [full integration matrix](gates.json) and the later
+[provenance-fix gates](span-gates.json) record command exits/timings. The latter
+reruns normal/default/Logos, the affected saved-value generated consumer, inventory
+and build after the metadata repair. The full 12-fixture matrix precedes only that
+metadata correction; it is not represented as a second full matrix run.
+Archive copies strip terminal colors and trailing whitespace; original logs
+remain under `temp/vendor-update-logs/`.
+
+## Still required
+
+Logical inline locations, empty default values, pass-through tag inference,
+arity-aware binding and cycle ancestry, explicit conversions and the latest
+standard library are incomplete. Native semantic type registration for types
+used only by inline locals, and exact source C diagnostic directives, also remain
+unqualified; the executable cases here use native primitive values/C union tags. Unsupported structured location/empty-value
+paths report an error. The original `make spec-vendor-intake` contract remains
+required and Red; syntax/saved-value Green does not substitute for it.
+
+Next: add a source/native generated consumer for a multi-symbol inline location
+assigned/read through a later midrule, then extend the operand/prefix model to
+logical locations and dependency-only replay. Continue the active
+[INLINE packet](../../handoff/vendor/INLINE.md), then U0's source review, real
+ledger migration and main qualification. Source/vendor/Racc/PSLR pins and ledger
+counts are unchanged; no new completion decision is claimed.

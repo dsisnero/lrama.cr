@@ -1,0 +1,32 @@
+[
+  {
+    "target": "lint",
+    "exit": 0,
+    "seconds": 7.35
+  },
+  {
+    "target": "test",
+    "exit": 0,
+    "seconds": 16.68
+  },
+  {
+    "target": "spec-logos",
+    "exit": 0,
+    "seconds": 68.88
+  },
+  {
+    "target": "saved-runtime",
+    "exit": 0,
+    "seconds": 32.21
+  },
+  {
+    "target": "inventory",
+    "exit": 0,
+    "seconds": 5.04
+  },
+  {
+    "target": "build",
+    "exit": 0,
+    "seconds": 10.72
+  }
+]

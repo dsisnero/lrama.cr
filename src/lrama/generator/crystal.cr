@@ -160,6 +160,20 @@ module Lrama
       end
 
       private def translate_action(rule : Grammar::Rule, code : Lexer::Token::UserCode)
+        if code.is_a?(Grammar::Inline::PlannedCode)
+          return code.program.render_crystal do |operand|
+            if local = operand.local
+              local
+            else
+              ref = operand.reference || raise "Missing inline operand"
+              if operand.whole?
+                "value_stack[stack_base + #{(ref.index || raise "Missing inline stack index") - 1}]"
+              else
+                reference_to_crystal(rule, ref)
+              end
+            end
+          end
+        end
         translated = code.s_value.dup
         code.references.reverse_each do |ref|
           translated = replace_reference(translated, rule, ref)

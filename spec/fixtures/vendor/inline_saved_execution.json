@@ -1,0 +1,37 @@
+[
+  {
+    "native": "%{\nclass VendorInlineCounter\n  property ticks = 0\nend\n%}\n%union { int Int32; }\n%token <Int32> NUM\n%parse-param { counter : VendorInlineCounter }\n%lexer {\n token NUM /[0-9]/ int\n}\n%rule %inline ticked(X): X { counter.ticks += 1; $$ = $1.as(Int32) + 10; };\n%%\nstart: ticked(NUM) <Int32> { puts \"mid=#{$1}\"; } NUM { puts \"value=#{$1 + $3.as(Int32)}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%union { int i; }\n%token <i> NUM\n%parse-param { int *counter }\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message);\n}\n%rule %inline ticked(X): X { (*counter)++; $$ = $1 + 10; };\n%%\nstart: ticked(NUM) <i> { printf(\"mid=%d\\n\", $1); } NUM { printf(\"value=%d\\n\", $1 + $3); };\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static int pos = 0;\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  location->last_column = pos + (pos < 2);\n  if (pos++ >= 2) return 0;\n  value->i = 4;\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message) {\n  (void)location; (void)counter; puts(message);\n}\nint main(void) {\n  int counter = 0;\n  int status = yyparse(&counter);\n  printf(\"ticks=%d\\nstatus=%d\\n\", counter, status);\n  return status;\n}\n",
+    "expected": "mid=14\nvalue=18\nticks=1\nstatus=0\n",
+    "name": "saved-midrule",
+    "input": "44"
+  },
+  {
+    "native": "%{\nclass VendorInlineCounter\n  property ticks = 0\nend\n%}\n%union { int Int32; }\n%token <Int32> NUM\n%parse-param { counter : VendorInlineCounter }\n%lexer {\n token NUM /[0-9]/ int\n}\n%rule %inline ticked(X) <Int32>: X { counter.ticks += 1; $$ = $1.as(Int32) + 10; };\n%%\nstart: ticked(ticked(NUM)) <Int32> { puts \"mid=#{$1}\"; } NUM { puts \"value=#{$1 + $3.as(Int32)}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%union { int i; }\n%token <i> NUM\n%parse-param { int *counter }\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message);\n}\n%rule %inline ticked(X) <i>: X { (*counter)++; $$ = $1 + 10; };\n%%\nstart: ticked(ticked(NUM)) <i> { printf(\"mid=%d\\n\", $1); } NUM { printf(\"value=%d\\n\", $1 + $3); };\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static int pos = 0;\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  location->last_column = pos + (pos < 2);\n  if (pos++ >= 2) return 0;\n  value->i = 4;\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message) {\n  (void)location; (void)counter; puts(message);\n}\nint main(void) {\n  int counter = 0;\n  int status = yyparse(&counter);\n  printf(\"ticks=%d\\nstatus=%d\\n\", counter, status);\n  return status;\n}\n",
+    "expected": "mid=24\nvalue=28\nticks=2\nstatus=0\n",
+    "name": "nested-saved",
+    "input": "44"
+  },
+  {
+    "native": "%{\nclass VendorInlineCounter\n  property ticks = 0\nend\n%}\n%union { int Int32; }\n%token <Int32> NUM\n%parse-param { counter : VendorInlineCounter }\n%lexer {\n token NUM /[0-9]/ int\n}\n%rule %inline ticked(X): %empty { counter.ticks += 1; $$ = 7; };\n%%\nstart: ticked(NUM) <Int32> { puts \"mid=#{$1}\"; } NUM { puts \"value=#{$1 + $3.as(Int32)}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%union { int i; }\n%token <i> NUM\n%parse-param { int *counter }\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message);\n}\n%rule %inline ticked(X): %empty { (*counter)++; $$ = 7; };\n%%\nstart: ticked(NUM) <i> { printf(\"mid=%d\\n\", $1); } NUM { printf(\"value=%d\\n\", $1 + $3); };\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static int pos = 0;\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  location->last_column = pos + (pos < 1);\n  if (pos++ >= 1) return 0;\n  value->i = 4;\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message) {\n  (void)location; (void)counter; puts(message);\n}\nint main(void) {\n  int counter = 0;\n  int status = yyparse(&counter);\n  printf(\"ticks=%d\\nstatus=%d\\n\", counter, status);\n  return status;\n}\n",
+    "expected": "mid=7\nvalue=11\nticks=1\nstatus=0\n",
+    "name": "empty-saved",
+    "input": "4"
+  },
+  {
+    "native": "%{\nclass VendorInlineCounter\n  property ticks = 0\nend\n%}\n%union { int Int32; }\n%token <Int32> NUM\n%parse-param { counter : VendorInlineCounter }\n%lexer {\n token NUM /[0-9]/ int\n}\n%rule %inline ticked(X): X { counter.ticks += 1; $$ = $1.as(Int32) + 10; };\n%%\nstart: ticked(NUM) <Int32> { puts \"mid=#{$1}\"; } ticked(NUM) <Int32> { puts \"value=#{$1 + $3}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%union { int i; }\n%token <i> NUM\n%parse-param { int *counter }\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message);\n}\n%rule %inline ticked(X): X { (*counter)++; $$ = $1 + 10; };\n%%\nstart: ticked(NUM) <i> { printf(\"mid=%d\\n\", $1); } ticked(NUM) <i> { printf(\"value=%d\\n\", $1 + $3); };\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static int pos = 0;\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  location->last_column = pos + (pos < 2);\n  if (pos++ >= 2) return 0;\n  value->i = 4;\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message) {\n  (void)location; (void)counter; puts(message);\n}\nint main(void) {\n  int counter = 0;\n  int status = yyparse(&counter);\n  printf(\"ticks=%d\\nstatus=%d\\n\", counter, status);\n  return status;\n}\n",
+    "expected": "mid=14\nvalue=28\nticks=2\nstatus=0\n",
+    "name": "sibling-saved",
+    "input": "44"
+  },
+  {
+    "native": "%{\nclass VendorInlineCounter\n  property ticks = 0\nend\n%}\n%union { int Int32; }\n%token <Int32> NUM\n%parse-param { counter : VendorInlineCounter }\n%lexer {\n token NUM /[0-9]/ int\n}\n%rule %inline ticked(X): X { counter.ticks += 1; $$ = $1.as(Int32) + 10; };\n%%\nstart: ticked(NUM) <Int32> { puts \"mid=#{counter.ticks}\"; } NUM { puts \"value=#{$1 + $3.as(Int32)}\"; };\n",
+    "source": "%{\n#include <stdio.h>\n%}\n%locations\n%union { int i; }\n%token <i> NUM\n%parse-param { int *counter }\n%code provides {\nstatic int yylex(YYSTYPE *value, YYLTYPE *location);\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message);\n}\n%rule %inline ticked(X): X { (*counter)++; $$ = $1 + 10; };\n%%\nstart: ticked(NUM) <i> { printf(\"mid=%d\\n\", *counter); } NUM { printf(\"value=%d\\n\", $1 + $3); };\n%%\nstatic int yylex(YYSTYPE *value, YYLTYPE *location) {\n  static int pos = 0;\n  location->first_line = location->last_line = 1;\n  location->first_column = pos;\n  location->last_column = pos + (pos < 2);\n  if (pos++ >= 2) return 0;\n  value->i = 4;\n  return NUM;\n}\nstatic void yyerror(YYLTYPE *location, int *counter, const char *message) {\n  (void)location; (void)counter; puts(message);\n}\nint main(void) {\n  int counter = 0;\n  int status = yyparse(&counter);\n  printf(\"ticks=%d\\nstatus=%d\\n\", counter, status);\n  return status;\n}\n",
+    "expected": "mid=0\nvalue=18\nticks=1\nstatus=0\n",
+    "name": "deferred-effect",
+    "input": "44"
+  }
+]

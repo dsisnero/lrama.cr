@@ -4,6 +4,8 @@ module Lrama
       class Resolver
         property rules : Array(Rule)
         property created_lhs_list : Array(Grammar::Symbol::Id)
+        getter inline_counter = Counter.new(1)
+        property? union_defined : Bool = false
 
         def initialize
           @rules = [] of Rule

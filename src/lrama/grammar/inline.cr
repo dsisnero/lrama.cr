@@ -1,3 +1,4 @@
+require "./inline/program"
 require "./inline/resolver"
 
 module Lrama

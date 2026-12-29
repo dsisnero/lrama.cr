@@ -7,12 +7,12 @@
   accepted old-pin scope is not whole-port completion; 1,449 partial rows remain.
   [Active packet](../docs/handoff/vendor/U0.md), [evidence](../docs/receipts/vendor-update-preflight/README.md).
 - **Next up — unblock the reviewed migration:**
-  1. Finish the required [typed inline/stdlib Red](../docs/handoff/vendor/INLINE.md);
-     retain suffix syntax Green and review 418 changed/257 retired/2,327 added rows.
+  1. Add the logical-location consumer in the [inline packet](../docs/handoff/vendor/INLINE.md);
+     finish forwarding/stdlib typing and review 418 changed/257 retired/2,327 added rows.
   2. Regenerate/review full delta to `15a5a018`, migrate through real Porting, port
      changed supported behavior and qualify main before merging into core, then ergonomics.
-  Suffix syntax passes lint 225/default+Logos 1,646 and parameterized runtime gates;
-  `make spec-vendor-intake` remains Red. No vendor/ledger update or forward merge yet.
+  [Saved inline values](../docs/receipts/vendor-inline-actions/README.md) pass lint 227/default+Logos 1,664;
+  required stdlib intake is still Red. No vendor/ledger update or forward merge yet.
   E2/residual/resolver work stays paused; preserve root store and original stash.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -79,7 +79,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [Command stack publication](receipts/command-stack-integration/README.md), complete.
-- **Next phase:** U0 toolchain gate, vendor migration/main qualification, then forward merges.
+- **Next phase:** U0 logical locations/stdlib, vendor migration/main qualification, then forward merges.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

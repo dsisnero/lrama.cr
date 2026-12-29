@@ -22,10 +22,11 @@ These are grammar/semantic behavior failures after successful compilation; neith
 is an environment setup failure. Earlier fixture-adapter compile errors were
 corrected before recording this contract. Keep both assertions intact.
 
-Next: implement suffix AST composition in ordinary RHS, parameterized definitions
-and nested arguments; then port the changed typed pass-through/inline/stdlibrary
-semantics before claiming complete integration. Full U0 acceptance, source/identity
-review, real migration and forward branch qualification remain outstanding.
+The syntax checkpoint below resolves the first Red. Changed typed pass-through,
+inline and standard-library semantics remain open; the subsequent
+[saved-action component](../vendor-inline-actions/README.md) preserves once-only
+results and midrule transport. Full U0 acceptance, source/identity review, real
+migration and forward branch qualification remain outstanding.
 
 ## Syntax component Green; U0 integration remains open
 

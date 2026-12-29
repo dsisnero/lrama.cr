@@ -379,6 +379,7 @@ module Lrama
     end
 
     def resolve_inline_rules
+      @parameterized_resolver.union_defined = !union.nil?
       validate_inline_rules!
 
       while @rule_builders.any?(&.has_inline_rules?)

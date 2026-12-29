@@ -678,13 +678,11 @@ module Lrama
         args = parse_rule_args
         expect_token(")")
         tag = nil
-        if !inline
-          tag_token = next_token
-          if tag_token && tag_token[0] == :TAG
-            tag = tag_token[1].as(Lexer::Token::Tag)
-          else
-            unread_token(tag_token) if tag_token
-          end
+        tag_token = next_token
+        if tag_token && tag_token[0] == :TAG
+          tag = tag_token[1].as(Lexer::Token::Tag)
+        else
+          unread_token(tag_token) if tag_token
         end
         colon = expect_token(":")[1]
         rhs_list = parse_parameterized_rhs_list
