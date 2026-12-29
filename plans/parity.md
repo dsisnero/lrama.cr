@@ -7,12 +7,12 @@
   accepted old-pin scope is not whole-port completion; 1,449 partial rows remain.
   [Active packet](../docs/handoff/vendor/U0.md), [evidence](../docs/receipts/vendor-update-preflight/README.md).
 - **Next up — unblock the reviewed migration:**
-  1. Resolve Porting discovery/identity drift at the unchanged old pin; establish
-     lossless old-row coverage and content-aware Ruby change detection.
+  1. Fix the real constant-value fingerprint Red without losing old identities;
+     finish exact engine/app acceptance and regenerate the incomplete vendor preview.
   2. Regenerate/review full delta to `15a5a018`, migrate through real Porting, port
      changed supported behavior and qualify main before merging into core, then ergonomics.
-  Full Git: 528 files/254 commits. The unapplied proposal has 4,052 rows; verified
-  v0.1.6 changes old discovery from 1,982 to 1,800, so the pin/store remain unchanged.
+  Full Git: 528 files/254 commits. The provisional preview preserves 1,982 old
+  rows and finds 414 changed/332 stale claims. Exact tool acceptance remains pending.
   E2/residual/resolver work stays paused; preserve root store and original stash.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at

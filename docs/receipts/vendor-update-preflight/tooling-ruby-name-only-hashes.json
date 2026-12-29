@@ -1,0 +1,58 @@
+{
+  "old_pin": "18a4532868ed3a8099502b99526898722a41496b",
+  "new_pin": "9d26e4afb26d6986ab748a5eda1910f0718b8533",
+  "file_changed": 1,
+  "reported_changed": 0,
+  "name_only_hashes": {
+    "read": "3316348dbadfb7b11c7c2ea235949419e23f9fa898ad2c198f999617912a9925",
+    "Reader": "d8554253f56d58e88bc82df1e41507c325e2a6ceb27cf7c33838c05f1325c3cc"
+  },
+  "snapshots": [
+    {
+      "snapshot": "source.18a4532868ed3a8099502b99526898722a41496b.entities.json",
+      "entities": [
+        {
+          "id": "sample.rb::method::Reader.read",
+          "name": "Reader.read",
+          "kind": "method",
+          "file": "sample.rb",
+          "qualified_name": null,
+          "signature": null,
+          "content_sha256": "3316348dbadfb7b11c7c2ea235949419e23f9fa898ad2c198f999617912a9925"
+        },
+        {
+          "id": "sample.rb::type::Reader",
+          "name": "Reader",
+          "kind": "type",
+          "file": "sample.rb",
+          "qualified_name": null,
+          "signature": null,
+          "content_sha256": "d8554253f56d58e88bc82df1e41507c325e2a6ceb27cf7c33838c05f1325c3cc"
+        }
+      ]
+    },
+    {
+      "snapshot": "source.9d26e4afb26d6986ab748a5eda1910f0718b8533.entities.json",
+      "entities": [
+        {
+          "id": "sample.rb::method::Reader.read",
+          "name": "Reader.read",
+          "kind": "method",
+          "file": "sample.rb",
+          "qualified_name": null,
+          "signature": null,
+          "content_sha256": "3316348dbadfb7b11c7c2ea235949419e23f9fa898ad2c198f999617912a9925"
+        },
+        {
+          "id": "sample.rb::type::Reader",
+          "name": "Reader",
+          "kind": "type",
+          "file": "sample.rb",
+          "qualified_name": null,
+          "signature": null,
+          "content_sha256": "d8554253f56d58e88bc82df1e41507c325e2a6ceb27cf7c33838c05f1325c3cc"
+        }
+      ]
+    }
+  ]
+}
