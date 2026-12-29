@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "command": "vendor-diff",
+  "config_sha256": "15e4c5f539d40bc675923b8e233082ce72c75eb7389ec1b031e7f3e3f4f9b311",
+  "result": {
+    "from": "42d4591abd86fa64c716097706f2bb1818dd1051",
+    "to": "4d626254781a9ada37d1233214eef6f1c26e6d63",
+    "ledger_revision": "42d4591abd86fa64c716097706f2bb1818dd1051",
+    "language": "ruby",
+    "tracked": 1,
+    "compared": 1,
+    "unchanged": 1,
+    "changed": 0,
+    "moved": 0,
+    "retired": 0,
+    "added": 0,
+    "added_outside_scope": 0,
+    "tracked_path_roots": [
+      "sample.rb"
+    ],
+    "files": {
+      "from": "42d4591abd86fa64c716097706f2bb1818dd1051",
+      "to": "4d626254781a9ada37d1233214eef6f1c26e6d63",
+      "changed": 1,
+      "added": 0,
+      "deleted": 0,
+      "renamed": 0,
+      "modified": 1,
+      "by_category": {
+        "other": 1
+      },
+      "data_files": [],
+      "sample": [
+        {
+          "status": "M",
+          "path": "sample.rb",
+          "category": "other",
+          "old_path": null
+        }
+      ]
+    },
+    "units": [],
+    "out": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-porting-constant-probe/snapshots"
+  }
+}

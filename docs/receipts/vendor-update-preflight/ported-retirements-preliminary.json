@@ -1,0 +1,363 @@
+{
+  "old_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "target_pin": "15a5a018d11f59d04503b7591ce716d35f2bb565",
+  "proposal_applied": false,
+  "review": "Preliminary source-diff review only; regenerate with the qualified tool before migration. No ledger or exported status changed.",
+  "rows": [
+    {
+      "old_id": "lib/lrama/lexer.rb::method::Lrama::Lexer#identifier_colon?",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/lexer_trivia_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/lexer_trivia.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/integration/lexer_trivia.sh",
+          "scheme": "path"
+        }
+      ],
+      "preliminary_review": "Removed source helper; token-kind dispatch, IDENT_COLON_PATTERN and new whitespace/comment scanners replace the old structure. No automatic one-to-one mapping is justified.",
+      "mapping_approved": false
+    },
+    {
+      "old_id": "lib/lrama/lexer.rb::method::Lrama::Lexer#lex_comment",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/lexer_trivia_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/lexer_trivia.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/integration/lexer_trivia.sh",
+          "scheme": "path"
+        }
+      ],
+      "preliminary_review": "Removed source helper; token-kind dispatch, IDENT_COLON_PATTERN and new whitespace/comment scanners replace the old structure. No automatic one-to-one mapping is justified.",
+      "mapping_approved": false
+    },
+    {
+      "old_id": "lib/lrama/lexer.rb::method::Lrama::Lexer#skip_trivia",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/lexer_trivia_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/lexer_trivia.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/integration/lexer_trivia.sh",
+          "scheme": "path"
+        }
+      ],
+      "preliminary_review": "Removed source helper; token-kind dispatch, IDENT_COLON_PATTERN and new whitespace/comment scanners replace the old structure. No automatic one-to-one mapping is justified.",
+      "mapping_approved": false
+    },
+    {
+      "old_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#lalr_isocores_with_splits",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/reporter/ielr.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/analysis_reports_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/analysis_reports.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_report_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/command_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_report_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_report_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/cases.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/oracle.jsonl",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/source-boundaries.jsonl",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/native-boundaries.jsonl",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_report_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-report-api-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/receipts/cli-report/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        }
+      ],
+      "preliminary_review": "isocore_groups now returns groups, filters omitted members and uses creation order. This is more than a method rename; require report and omitted-state characterization before any carry/completion claim.",
+      "mapping_approved": false
+    },
+    {
+      "old_id": "lib/lrama/state.rb::method::Lrama::State#closure=",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/state_transitions_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/state_transitions.cr",
+          "scheme": "path"
+        }
+      ],
+      "preliminary_review": "State/lookahead architecture changed. Review removal versus replacement against the new source and regression cases; no mapping or new status approved.",
+      "mapping_approved": false
+    },
+    {
+      "old_id": "lib/lrama/state.rb::method::Lrama::State#internal_dependencies",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/state_transitions_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/state_transitions.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/kernel_follows_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/kernel_follows.cr",
+          "scheme": "path"
+        }
+      ],
+      "preliminary_review": "State/lookahead architecture changed. Review removal versus replacement against the new source and regression cases; no mapping or new status approved.",
+      "mapping_approved": false
+    },
+    {
+      "old_id": "lib/lrama/state.rb::method::Lrama::State#successor_dependencies",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/states.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/kernel_follows_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/support/kernel_follows.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/kernel_follows.cr",
+          "scheme": "path"
+        }
+      ],
+      "preliminary_review": "State/lookahead architecture changed. Review removal versus replacement against the new source and regression cases; no mapping or new status approved.",
+      "mapping_approved": false
+    },
+    {
+      "old_id": "lib/lrama/states.rb::method::Lrama::States#compute_goto_bitmaps",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/states.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/kernel_follows_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/support/kernel_follows.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/kernel_follows.cr",
+          "scheme": "path"
+        }
+      ],
+      "preliminary_review": "State/lookahead architecture changed. Review removal versus replacement against the new source and regression cases; no mapping or new status approved.",
+      "mapping_approved": false
+    },
+    {
+      "old_id": "lib/lrama/states.rb::method::Lrama::States#compute_goto_internal_or_predecessor_dependencies",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/states.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/item_origins_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/support/item_origins.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/item_origins.cr",
+          "scheme": "path"
+        }
+      ],
+      "preliminary_review": "State/lookahead architecture changed. Review removal versus replacement against the new source and regression cases; no mapping or new status approved.",
+      "mapping_approved": false
+    },
+    {
+      "old_id": "lib/lrama/states.rb::method::Lrama::States#compute_goto_internal_relation",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/states.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/kernel_follows_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/support/kernel_follows.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/kernel_follows.cr",
+          "scheme": "path"
+        }
+      ],
+      "preliminary_review": "State/lookahead architecture changed. Review removal versus replacement against the new source and regression cases; no mapping or new status approved.",
+      "mapping_approved": false
+    }
+  ]
+}

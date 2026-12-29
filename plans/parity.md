@@ -14,8 +14,8 @@
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
 - **Next up — U0 (active; migration gated):**
-  1. Integrate the published Ruby discovery fix into the current Porting engine;
-     prove unchanged old-pin identities and content-aware vendor comparison.
+  1. Fix the real constant-value fingerprint Red while preserving all old IDs;
+     finish exact engine/app acceptance and regenerate the incomplete vendor preview.
   2. Review the full real Porting migration, qualify changed supported behavior
      and complete main acceptance; merge main → core → ergonomics with gates.
   3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md)

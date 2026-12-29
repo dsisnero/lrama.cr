@@ -1,0 +1,23 @@
+[
+  {
+    "kind": "type",
+    "changed_ids": [
+      "sample.rb::type::Reader"
+    ],
+    "status": "pass"
+  },
+  {
+    "kind": "namespace",
+    "changed_ids": [
+      "sample.rb::namespace::Config"
+    ],
+    "status": "pass"
+  },
+  {
+    "kind": "test",
+    "changed_ids": [
+      "sample_spec.rb::test::parses"
+    ],
+    "status": "pass"
+  }
+]

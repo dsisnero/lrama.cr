@@ -22,7 +22,11 @@ remain under the isolated checkout's `temp/vendor-refresh-full`; regenerate with
 the [exact commands](commands.json); [Porting result](porting-emit-refresh-full.json).
 No ledger status was hand-edited and no migration was applied. Retirement/move
 candidates need actual review, including ten old ported rows not carried by this
-proposal. New missing rows are not completed functionality.
+proposal. [Preliminary source review](ported-retirements-preliminary.json) identifies
+three removed lexer helpers, one IELR grouping helper whose return shape and
+filtering changed, and six state/lookahead helpers requiring architecture review.
+No one-to-one mapping or carried completion is approved by that review.
+New missing rows are not completed functionality.
 
 ## Migration gate
 
@@ -55,8 +59,10 @@ branches and literal-eval declarations. [Red](tooling-ruby-red.json),
 
 A separate body-only Ruby fixture also exposes the missing end-to-end coverage:
 Git reports one modified file but v0.1.6 reports zero changed declarations.
-[Actual CLI result](tooling-ruby-body-red.json). Generic Ruby discovery omits
-source spans; the published Ruby inventory fix supplies physical spans. The
+[Actual CLI result](tooling-ruby-body-red.json). The saved snapshots show Ruby spans covering only names: the hashes equal
+SHA-256 of `read` and `Reader` at both revisions, excluding the edited method
+body. [Snapshot evidence](tooling-ruby-name-only-hashes.json). The published
+Ruby inventory fix supplies physical spans of complete declarations. The
 combined build must pass a real body-change regression as well as identity checks.
 
 Next concrete action: establish a reviewed Porting build with the validated Ruby
@@ -75,3 +81,36 @@ Fresh ergonomics checkout gates in this continuation: preflight, lint 283 and
 mismatch; it was left intact. [Results](ergonomics-baseline.json),
 [known inventory failure](ergonomics-inventory-known-failure.txt). Main
 qualification above was performed in the isolated real clone, not this shared store.
+
+## Compatible build: provisional results
+
+A temporary local dependency override combines the published Ruby fix with the
+current C#/SML engine. The method-identity and method-body CLI regressions pass, including exact
+complete-method hashes: [provisional Green](tooling-cli-provisional-green.txt).
+The unchanged old baseline preserves all 1,982 IDs, subjects, metadata and the
+complete existing SQLite export: [qualification](old-baseline-provisional.json).
+Audit is clean; the same 17 provider-report failures are aggregated in one warning.
+
+The [content-aware preview](compatible-preview-provisional.json) compares all
+1,982 rows: 414 changed, 257 retired and 2,327 added, with 332 stale claims
+(77 ported/255 partial). Its 4,052-row new manifest equals the old tool's proposal
+exactly. None of those 77 historical ported IDs has a matching current completion
+policy in the workflow files. Review/reverification remains required; no new
+completion is certified. Nothing was applied.
+
+Full engine acceptance and an exact published engine/app pin are still pending.
+The local override and its binary are provisional and must not become a committed
+dependency or an adopted toolchain pin. Regenerate this evidence with the exact
+tested commit before treating the tooling gate as closed.
+
+A further real CLI check finds an unresolved constant-value gap: `LIMIT = 1`
+to `LIMIT = 2` changes one Git file but reports zero changed declarations.
+[Actual Red](tooling-ruby-constant-red.json). Constant spans still cover the
+assignment target, excluding its value. The 414 changed/332 stale counts are
+therefore incomplete for value-only edits. Fix this with a maintained regression,
+preserve all old identities and assertions, then regenerate the vendor preview.
+The compatible toolchain is not adopted and the tooling gate remains open.
+
+Additional provisional CLI controls detect class, module and lexical RSpec body
+edits: [results](tooling-span-controls-provisional.json). These focused controls
+do not close the unresolved constant-value case or certify semantic equivalence.

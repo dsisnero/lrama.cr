@@ -1,0 +1,14 @@
+{
+  "source_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "binary": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-porting-tooling/bin/porting",
+  "binary_sha256": "870cc314cb1835d0afaac1a337539badd2705b61e5e67902fccf246b779f1025",
+  "rows": 1982,
+  "metadata_scope_kinds_subjects_ids_preserved": true,
+  "old_store_export_equal": true,
+  "audit_warnings": 1,
+  "vendor_migration_applied": false,
+  "build_status": "Provisional local path override; exact engine/app pins and full acceptance still pending",
+  "audit_warning_messages": [
+    "declaration discovery is complete; 17 test-provider report(s) failed"
+  ]
+}
