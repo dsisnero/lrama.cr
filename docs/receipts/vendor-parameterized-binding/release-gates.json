@@ -1,0 +1,12 @@
+[
+  {
+    "target": "spec-vendor-inline",
+    "exit": 0,
+    "seconds": 91.72
+  },
+  {
+    "target": "spec-vendor-intake",
+    "exit": 2,
+    "seconds": 5.3
+  }
+]

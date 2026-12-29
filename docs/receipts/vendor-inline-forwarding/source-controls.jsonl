@@ -1,0 +1,5 @@
+{"index":0,"rules":[["$accept",["start","YYEOF"],null],["$@1",[]," consume((yyvsp[0].i)); "],["start",["A","$@1","A"],null]]}
+{"index":1,"rules":[["$accept",["start","YYEOF"],null],["$@1",[]," consume((yyvsp[0].i)); "],["start",["A","B","$@1","A"]," yyval = (yyvsp[1 + (-2 - 1)]); "]]}
+{"index":2,"rules":[["$accept",["start","YYEOF"],null],["start",["A","B"]," yyval = (yyvsp[1 + (0 - 1)]); "]]}
+{"index":3,"rules":[["$accept",["start","YYEOF"],null],["@1",[]," yyval = (yyvsp[1 + (0 - 1)]); { \n#line 3\n yyval.d = (yyvsp[0].i); \n#line 3\n } "],["$@2",[]," consume((yyvsp[0].d)); "],["start",["A","@1","$@2","A"]," yyval = (yyvsp[1 + (-2 - 1)]); "]]}
+{"index":4,"rules":[["$accept",["start","YYEOF"],null],["@1",[]," yyval = (yyvsp[1 + (0 - 1)]); { \n#line 3\n tick(); yyval.i = (yyvsp[0].i); \n#line 3\n } "],["$@2",[]," consume((yyvsp[0].i)); "],["start",["A","@1","$@2","A"]," yyval = (yyvsp[1 + (-2 - 1)]); "]]}

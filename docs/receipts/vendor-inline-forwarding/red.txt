@@ -1,0 +1,36 @@
+FFF..
+
+Failures:
+
+  1) Latest-vendor pure inline forwarding forwards an alias into a midrule without saving a duplicate value
+     Failure/Error: grammar.rules.last.rhs!.map(&.name).should eq(["A", "$@1", "A"])
+
+       Expected: ["A", "$@1", "A"]
+            got: ["A", "@1", "$@2", "A"]
+
+     # spec/vendor_inline_forwarding_spec.cr:14
+
+  2) Latest-vendor pure inline forwarding uses the actual forwarded position of a sequence
+     Failure/Error: grammar.rules.last.rhs!.map(&.name).should eq(["A", "B", "$@1", "A"])
+
+       Expected: ["A", "B", "$@1", "A"]
+            got: ["A", "B", "@1", "$@2", "A"]
+
+     # spec/vendor_inline_forwarding_spec.cr:20
+
+  3) Latest-vendor pure inline forwarding composes nested forwarding and a caller's default value
+     Failure/Error: grammar.rules.last.translated_code(grammar).to_s.should contain("yyval = (yyvsp[1 + (0 - 1)])")
+
+       Expected:   " YYSTYPE yyinline_2; yyinline_2 = (yyvsp[1 + (-1 - 1)]);  {  (yyinline_2.i) = (yyvsp[0].i);  }  YYSTYPE yyinline_1; yyinline_1 = (yyinline_2);  {  (yyinline_1.i) = (yyinline_2.i);  }  yyval = (yyinline_1); "
+       to include: "yyval = (yyvsp[1 + (0 - 1)])"
+
+     # spec/vendor_inline_forwarding_spec.cr:27
+
+Finished in 2.94 milliseconds
+5 examples, 3 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_inline_forwarding_spec.cr:12 # Latest-vendor pure inline forwarding forwards an alias into a midrule without saving a duplicate value
+crystal spec spec/vendor_inline_forwarding_spec.cr:18 # Latest-vendor pure inline forwarding uses the actual forwarded position of a sequence
+crystal spec spec/vendor_inline_forwarding_spec.cr:24 # Latest-vendor pure inline forwarding composes nested forwarding and a caller's default value

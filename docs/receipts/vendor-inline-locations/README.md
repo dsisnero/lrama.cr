@@ -88,9 +88,11 @@ there is no skip, pending or allow-failure conversion of that target. Archive
 copies remove terminal colors/trailing whitespace; originals remain in owned
 `temp/vendor-update-logs/` files.
 
-## Remaining U0 work
+## Subsequent U0 work
 
-First add arity/last-definition Reds from the frozen resolver. A bare terminal
+The subsequent [binding receipt](../vendor-parameterized-binding/README.md)
+records repaired arity/binding/tag behavior and the promoted tagged control.
+The next step recorded at this checkpoint was arity/last-definition Reds. A bare terminal
 `helper`, `helper(A)` and `helper(A,B)` must select different applicable entries;
 the source's normalized RHS is `helper A B A` when the two-argument definition is
 `Y X`. Later ordinary definitions must shadow inline definitions of the same

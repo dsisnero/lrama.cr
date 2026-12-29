@@ -1,0 +1,80 @@
+FFFFF.EF
+
+Failures:
+
+  1) Latest-vendor parameterized instance identity rejects <d> after <i> for the same call expression
+     Failure/Error: error = expect_raises(ParseError, "Conflicting tag <#{second}> for parameterized rule instance `wrap(A)`") do
+
+       Expected ParseError but nothing was raised
+
+     # spec/vendor_instance_identity_spec.cr:14
+
+  2) Latest-vendor parameterized instance identity rejects <i> after <d> for the same call expression
+     Failure/Error: error = expect_raises(ParseError, "Conflicting tag <#{second}> for parameterized rule instance `wrap(A)`") do
+
+       Expected ParseError but nothing was raised
+
+     # spec/vendor_instance_identity_spec.cr:14
+
+  3) Latest-vendor parameterized instance identity rejects an explicit tag conflicting with the generated name's declared type
+     Failure/Error: error = expect_raises(ParseError, "Conflicting tag <d> for parameterized rule instance `wrap(A)`") do
+
+       Expected ParseError but nothing was raised
+
+     # spec/vendor_instance_identity_spec.cr:22
+
+  4) Latest-vendor parameterized instance identity rejects an incompatible nested call when the first instance has tag <i>
+     Failure/Error: error = expect_raises(ParseError, "Conflicting tag <d> for parameterized rule instance `wrap(A)`") do
+
+       Expected ParseError but nothing was raised
+
+     # spec/vendor_instance_identity_spec.cr:30
+
+  5) Latest-vendor parameterized instance identity rejects an incompatible nested call when the first instance has no tag
+     Failure/Error: error = expect_raises(ParseError, "Conflicting tag <d> for parameterized rule instance `wrap(A)`") do
+
+       Expected ParseError but nothing was raised
+
+     # spec/vendor_instance_identity_spec.cr:30
+
+  6) Latest-vendor parameterized instance identity separates calls whose flattened generated names coincide
+     Failure/Error: grammar.rules.last.rhs!.map(&.name).should eq(["wrap_A_B", "wrap_A_B_2", "wrap_A_B", "wrap_A_B_2"])
+
+       Expected: ["wrap_A_B", "wrap_A_B_2", "wrap_A_B", "wrap_A_B_2"]
+            got: ["wrap_A_B", "wrap_A_B", "wrap_A_B", "wrap_A_B"]
+
+     # spec/vendor_instance_identity_spec.cr:52
+
+  7) Latest-vendor parameterized instance identity skips both terminal and ordinary nonterminal names during instance allocation
+
+       [BUG] LHS of wrap_A -> A (line: 4) is terminal symbol. It should be nonterminal symbol. (Exception)
+         from src/lrama/grammar.cr:640:7 in 'validate_rule_lhs_is_nterm!'
+         from src/lrama/grammar.cr:582:7 in 'validate!'
+         from ./vendor_instance_identity_spec.cr:7:3 in 'vendor_instance_grammar'
+         from spec/vendor_instance_identity_spec.cr:45:15 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+Finished in 6.38 milliseconds
+8 examples, 6 failures, 1 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_instance_identity_spec.cr:13 # Latest-vendor parameterized instance identity rejects <d> after <i> for the same call expression
+crystal spec spec/vendor_instance_identity_spec.cr:13 # Latest-vendor parameterized instance identity rejects <i> after <d> for the same call expression
+crystal spec spec/vendor_instance_identity_spec.cr:21 # Latest-vendor parameterized instance identity rejects an explicit tag conflicting with the generated name's declared type
+crystal spec spec/vendor_instance_identity_spec.cr:29 # Latest-vendor parameterized instance identity rejects an incompatible nested call when the first instance has tag <i>
+crystal spec spec/vendor_instance_identity_spec.cr:29 # Latest-vendor parameterized instance identity rejects an incompatible nested call when the first instance has no tag
+crystal spec spec/vendor_instance_identity_spec.cr:50 # Latest-vendor parameterized instance identity separates calls whose flattened generated names coincide
+crystal spec spec/vendor_instance_identity_spec.cr:44 # Latest-vendor parameterized instance identity skips both terminal and ordinary nonterminal names during instance allocation

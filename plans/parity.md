@@ -5,8 +5,8 @@
 - **Current focus — U0 vendor update preflight:** qualify the update on main
   before adding E2. [Active packet](../docs/handoff/vendor/U0.md) and
   [comparison/toolchain gate](../docs/receipts/vendor-update-preflight/README.md).
-  Tooling, suffix syntax, saved values and logical ranges pass on the isolated update branch.
-  The vendor pin/ledger are unchanged; typed integration remains Red and E2 stays paused.
+  Tooling, saved values, ranges, binding, identity and forwarding pass on the isolated update branch.
+  The vendor pin/ledger are unchanged; the exact latest-library graph remains Red; E2 stays paused.
 - **Latest gates:** lint 283; default/actual Logos 1,930 each; full serial CRG,
   typed consumers, generated features, params and CLI lifecycle pass. Fresh committed
   clone inventory passes 1,982 rows/17 known warnings. Root inventory retains the
@@ -15,8 +15,8 @@
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
 - **Next up — U0 (active; migration gated):**
-  1. Add the arity/last-definition Red in the [inline packet](../docs/handoff/vendor/INLINE.md) on
-     `chore/vendor-main-update` (`bc1e6a5`); [logical ranges pass](../docs/receipts/vendor-inline-locations/README.md), stdlib stays Red.
+  1. Add empty-default/native-conversion Reds in the [inline packet](../docs/handoff/vendor/INLINE.md) on
+     `chore/vendor-main-update` (`950d98c`); [forwarding passes](../docs/receipts/vendor-inline-forwarding/README.md), stdlib stays Red.
   2. Review the full real Porting migration, qualify changed supported behavior
      and complete main acceptance; merge main → core → ergonomics with gates.
   3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md)

@@ -1,0 +1,80 @@
+...FEE
+
+Failures:
+
+  1) Latest-vendor parameterized binding infers a common tag from the value forwarded by an ordinary instance
+     Failure/Error: rule.lhs.try(&.tag.try(&.member)).should eq("i")
+
+       Expected: "i"
+            got: nil
+
+     # spec/vendor_parameterized_binding_spec.cr:31
+
+  2) Latest-vendor parameterized binding resolves named parameters before equal arguments erase their distinction
+
+       vendor_binding.y:2:28: Referring symbol `A` is duplicated.
+          2 | %rule pair(X,Y): X Y { $$ = $X - $Y; };
+            |                             ^~
+        (ParseError)
+         from src/lrama/lexer/token/base.cr:76:11 in 'invalid_ref'
+         from src/lrama/grammar/rule_builder.cr:234:17 in 'numberize_references'
+         from src/lrama/grammar/rule_builder.cr:106:9 in 'preprocess_references'
+         from src/lrama/grammar/rule_builder.cr:88:9 in 'setup_rules'
+         from src/lrama/grammar/rule_builder.cr:170:17 in 'process_rhs'
+         from src/lrama/grammar/rule_builder.cr:89:9 in 'setup_rules'
+         from src/lrama/grammar.cr:487:29 in 'setup_rules'
+         from src/lrama/grammar.cr:473:7 in 'normalize_rules'
+         from src/lrama/grammar.cr:557:7 in 'prepare'
+         from ./vendor_parameterized_binding_spec.cr:6:3 in 'vendor_binding_grammar'
+         from spec/vendor_parameterized_binding_spec.cr:36:15 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+  3) Latest-vendor parameterized binding applies a parameter naming a rule inside inline and ordinary templates
+
+       Parameterized rule does not exist. `F` (Exception)
+         from src/lrama/grammar/parameterized/resolver.cr:60:11 in 'select_rules_by_name'
+         from src/lrama/grammar/parameterized/resolver.cr:48:19 in 'select_rules'
+         from src/lrama/grammar/parameterized/resolver.cr:24:11 in 'find_rule'
+         from src/lrama/grammar/rule_builder.cr:143:34 in 'process_rhs'
+         from src/lrama/grammar/rule_builder.cr:89:9 in 'setup_rules'
+         from src/lrama/grammar/rule_builder.cr:170:17 in 'process_rhs'
+         from src/lrama/grammar/rule_builder.cr:89:9 in 'setup_rules'
+         from src/lrama/grammar.cr:487:29 in 'setup_rules'
+         from src/lrama/grammar.cr:473:7 in 'normalize_rules'
+         from src/lrama/grammar.cr:557:7 in 'prepare'
+         from ./vendor_parameterized_binding_spec.cr:6:3 in 'vendor_binding_grammar'
+         from spec/vendor_parameterized_binding_spec.cr:42:15 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+Finished in 5.14 milliseconds
+6 examples, 1 failures, 2 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_parameterized_binding_spec.cr:28 # Latest-vendor parameterized binding infers a common tag from the value forwarded by an ordinary instance
+crystal spec spec/vendor_parameterized_binding_spec.cr:35 # Latest-vendor parameterized binding resolves named parameters before equal arguments erase their distinction
+crystal spec spec/vendor_parameterized_binding_spec.cr:41 # Latest-vendor parameterized binding applies a parameter naming a rule inside inline and ordinary templates

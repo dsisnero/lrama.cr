@@ -1,0 +1,49 @@
+CRYSTAL_CACHE_DIR=/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/.crystal-cache crystal spec spec/deferred/vendor_typed_stdlib.cr
+...F
+
+Failures:
+
+  1) latest-vendor standard-library production integration matches the frozen source production graph for the original tagged fixture
+     Failure/Error: actual.should eq(expected)
+
+       Expected: [{"$accept", ["program", "YYEOF"]},
+        {"option_preceded_'='_A", []},
+        {"option_preceded_'='_A", ["'='", "A"]},
+        {"list_terminated_nonempty_list_';'", []},
+        {"nonempty_list_delimited_'('_A_')'", ["'('", "A", "')'"]},
+        {"nonempty_list_delimited_'('_A_')'",
+         ["nonempty_list_delimited_'('_A_')'", "'('", "A", "')'"]},
+        {"list_terminated_nonempty_list_';'",
+         ["list_terminated_nonempty_list_';'",
+          "nonempty_list_delimited_'('_A_')'",
+          "';'"]},
+        {"block_nonempty_list_delimited",
+         ["'{'", "list_terminated_nonempty_list_';'", "'}'"]},
+        {"program", ["option_preceded_'='_A", "block_nonempty_list_delimited"]}]
+            got: [{"$accept", ["program", "YYEOF"]},
+        {"option_preceded_'='_A", []},
+        {"preceded_'='_A", ["'='", "A"]},
+        {"option_preceded_'='_A", ["preceded_'='_A"]},
+        {"list_terminated_nonempty_list_';'", []},
+        {"delimited_'('_A_')'", ["'('", "A", "')'"]},
+        {"nonempty_list_delimited_'('_A_')'", ["delimited_'('_A_')'"]},
+        {"nonempty_list_delimited_'('_A_')'",
+         ["nonempty_list_delimited_'('_A_')'", "delimited_'('_A_')'"]},
+        {"terminated_nonempty_list_delimited_';'",
+         ["nonempty_list_delimited_'('_A_')'", "';'"]},
+        {"list_terminated_nonempty_list_';'",
+         ["list_terminated_nonempty_list_';'",
+          "terminated_nonempty_list_delimited_';'"]},
+        {"block_nonempty_list_delimited",
+         ["'{'", "list_terminated_nonempty_list_';'", "'}'"]},
+        {"program", ["option_preceded_'='_A", "block_nonempty_list_delimited"]}]
+
+     # spec/deferred/vendor_typed_stdlib.cr:16
+
+Finished in 19.58 milliseconds
+4 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/deferred/vendor_typed_stdlib.cr:7 # latest-vendor standard-library production integration matches the frozen source production graph for the original tagged fixture
+make: *** [spec-vendor-intake] Error 1

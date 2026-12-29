@@ -1,0 +1,2 @@
+bash spec/integration/normalized_rules.sh
+16 scoped normalized rule/index/state observations match both frontends; twelve native and three source C parses exercise replacement, index selection and rebuilt action edits.
