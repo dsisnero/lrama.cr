@@ -9,10 +9,11 @@ frozen migration history. They are not parallel working ledgers.
 
 The tested build is recorded in
 [toolchain.json](../plans/inventory/porting-migration/toolchain.json).
-Until a compatible release is reviewed, configure this host with:
+The accepted custom app/engine pins retain all old identities and include Ruby
+content extents. Configure this host with:
 
 ```bash
-export PORTING_BIN=/Users/dominic/.codex/worktrees/ruby-discovery/porting/bin/porting
+export PORTING_BIN=/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting
 export PORTING_GRAMMAR_DIR="$HOME/.cache/porting/v0.1.3/darwin-aarch64/grammars"
 make inventory-preflight
 make lint

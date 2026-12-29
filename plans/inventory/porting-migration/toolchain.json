@@ -1,9 +1,9 @@
 {
   "version": 1,
   "local_build": true,
-  "chiasmus_commit": "601b89e519e67a0c9bac6284370389b405730cb3",
-  "porting_commit": "a310f07369c9d546ec731ff10ecea01265162e03",
-  "porting_binary_sha256": "eb2b9b64d34a44637eb747aac65aab3f1b04ab24f78a690e099f0be6da73cd6e",
+  "chiasmus_commit": "5c65993933a47991ffeb0def11fd4642186b4b02",
+  "porting_commit": "5cdcfd034ff16f1ea4bab5ae2a11476f442fcb08",
+  "porting_binary_sha256": "06ed8914de6e2e949f9001e4df5cdd70bc0611a221ae1b70b86881924f1e914e",
   "build_flags": [
     "porting_native",
     "porting_sqlite",

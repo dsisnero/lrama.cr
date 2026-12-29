@@ -1,0 +1,16 @@
+{
+  "source_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "binary": "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+  "binary_sha256": "06ed8914de6e2e949f9001e4df5cdd70bc0611a221ae1b70b86881924f1e914e",
+  "rows": 1982,
+  "metadata_scope_kinds_subjects_ids_preserved": true,
+  "old_store_export_equal": true,
+  "audit_warnings": 1,
+  "vendor_migration_applied": false,
+  "porting_commit": "5cdcfd034ff16f1ea4bab5ae2a11476f442fcb08",
+  "chiasmus_commit": "5c65993933a47991ffeb0def11fd4642186b4b02",
+  "build_status": "Exact published engine/app pins; no dependency override; complete app and engine acceptance passed",
+  "audit_warning_messages": [
+    "declaration discovery is complete; 17 test-provider report(s) failed"
+  ]
+}

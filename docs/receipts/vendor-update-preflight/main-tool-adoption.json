@@ -1,0 +1,32 @@
+[
+  {
+    "target": "inventory-preflight",
+    "exit": 0,
+    "seconds": 0.48
+  },
+  {
+    "target": "lint",
+    "exit": 0,
+    "seconds": 1.48
+  },
+  {
+    "target": "test",
+    "exit": 0,
+    "seconds": 14.35
+  },
+  {
+    "target": "spec-logos",
+    "exit": 0,
+    "seconds": 27.99
+  },
+  {
+    "target": "inventory",
+    "exit": 0,
+    "seconds": 4.01
+  },
+  {
+    "target": "build",
+    "exit": 0,
+    "seconds": 1.95
+  }
+]
