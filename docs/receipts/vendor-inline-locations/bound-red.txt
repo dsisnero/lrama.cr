@@ -1,0 +1,17 @@
+F
+
+Failures:
+
+  1) Logical inline locations bounds growing instances encountered during location reachability
+     Failure/Error: expect_raises(Exception, "exceeds 200 symbols") { inline_location_grammar(source) }
+
+       Expected Exception but nothing was raised
+
+     # spec/vendor_inline_locations_spec.cr:51
+
+Finished in 15.13 milliseconds
+1 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_inline_locations_spec.cr:47 # Logical inline locations bounds growing instances encountered during location reachability

@@ -18,35 +18,30 @@ Normative source is `15a5a018`:
 - `parameterized/resolver.rb` and `rhs.rb`: arity, explicit/inferred tags and
   pass-through values; `lib/lrama/grammar/stdlib.y` changes defaults and overloads.
 
-The accepted statement-action component uses structured operands/prefixes for
-once-only effects, saved values and following midrules, with separate native and
-C renderers. [Evidence](../../receipts/vendor-inline-actions/README.md). The old
-expression-only contract remains on its existing compatibility path until the
-reviewed migration. Do not paste the source's generated `YYSTYPE`, `YYLTYPE`,
-`yyval`, C arrays or `YYLLOC_DEFAULT` strings into native output. Logical locations,
-empty defaults, forwarding inference and the new library remain incomplete.
+The accepted saved-action component now has [logical ranges and shared saved
+reductions](../../receipts/vendor-inline-locations/README.md): pure range replay,
+custom locations, empty/default ranges and primitive inline zeros, with separate
+C/native rendering and retained source provenance. The old expression-only path
+remains until reviewed migration. Broader defaults, inferred tags, overloaded/
+higher-order binding, native nominal types and the new library remain incomplete.
 
 ## Concrete next implementation
 
-1. Keep the tagged standard-library Red required. Add a real source-C/native
-   consumer with a multi-symbol inline location assigned/read through a following
-   midrule. Assert its logical range and once-only side effect. The current
-   structured location path explicitly rejects this missing transport.
-2. Extend `Inline::Program` with logical location operands, ordered location
-   prefixes and dependency-only replay. Keep original source spans and separate C
-   and Crystal renderers. Never replay user side effects to reconstruct locations.
-3. Complete shared-alternative midrule/default-value transport, whole-value and
-   location reference shifts. Existing repeated/sibling/nested/empty/saved-value
-   consumers and parser reuse must stay Green.
-4. Port arity-aware inline binding, pass-through tag inference and cycle ancestry;
-   then update the native standard library from the frozen source. Keep concrete
-   location/default-value and action timing behavior observable in real parsers.
-5. Cover empty defaults, explicit tag conversion, native AST/object types used
-   only by inline locals, locations used only by later alternatives and cycles,
-   plus the existing aliases/nesting/midrules/reuse cases. Qualify original source
-   spans and C diagnostic directives alongside value/location behavior.
-   Run both frontends and actual generated programs. Promote the repaired tagged
-   contract into normal gates; only then claim this dependency complete.
+1. Keep the tagged stdlib Red required. Add an arity/last-definition Red:
+   `%token helper A B`, inline `helper(X): X` and `helper(X,Y): Y X` must lower
+   `helper helper(A) helper(A,B)` to `helper A B A`. The frozen source passes;
+   native lookup still chooses inline definitions by name alone. Also cover a
+   later ordinary definition shadowing inline at the same arity.
+2. Port arity-aware binding, `Rhs#forwarded_value`, explicit/common tag inference
+   and cycle ancestry, including a parameter used as a rule. Preserve the saved
+   value/location consumers and every existing assertion/old-pin oracle.
+3. Finish implicit/ordinary defaults, explicit conversions, native AST/object
+   types used only by inline locals, and source C diagnostic directives. Keep
+   source spans and unknown/incomplete native boundaries explicit.
+4. Update the native stdlib from the frozen source, with real empty/nonempty,
+   overload, alias, nested, recovery and parser-reuse consumers on both frontends.
+   Promote the repaired original tagged contract into normal gates. Only then
+   claim the typed-inline/stdlib dependency complete.
 
 No source pin, ledger migration or main/core/ergonomics forward merge is qualified
 by the syntax control alone. U0's remaining IELR/table/source review also remains

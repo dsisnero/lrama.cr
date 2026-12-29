@@ -125,7 +125,7 @@ module Lrama
         @rules = [rule]
         @parameterized_rules = @rule_builders_for_parameterized.flat_map(&.rules)
         @midrule_action_rules = @rule_builders_for_derived_rules.flat_map(&.rules)
-        @midrule_action_rules.each(&.original_rule=(rule))
+        @midrule_action_rules.each { |midrule| midrule.original_rule ||= rule }
       end
 
       private def process_rhs
@@ -173,25 +173,13 @@ module Lrama
             end
             replaced_rhs_locations << token.location
           when Node::RuleRhs::Action
-            prefix = token.code.referred? ? "@" : "$@"
-            tag = token.tag || lhs_tag
-            new_token = Symbol::Id.new(name: "#{prefix}#{@midrule_action_counter.increment}", kind: :ident)
-            replaced_rhs << new_token
+            rule_builder = if token.is_a?(Inline::StackAction)
+                             @parameterized_resolver.inline_stack_builders[token] ||= build_midrule(token, index)
+                           else
+                             build_midrule(token, index)
+                           end
+            replaced_rhs << (rule_builder.lhs || raise "Missing midrule LHS")
             replaced_rhs_locations << nil
-
-            rule_builder = RuleBuilder.new(
-              @rule_counter,
-              @midrule_action_counter,
-              @parameterized_resolver,
-              index,
-              lhs_tag: tag,
-              skip_preprocess_references: true
-            )
-            rule_builder.lhs = new_token
-            rule_builder.add_rhs(token)
-            rule_builder.complete_input
-            rule_builder.setup_rules
-
             @rule_builders_for_derived_rules << rule_builder
           when Node::RuleRhs::Empty
             # No-op
@@ -202,6 +190,19 @@ module Lrama
 
         @replaced_rhs = replaced_rhs
         @replaced_rhs_locations = replaced_rhs_locations
+      end
+
+      private def build_midrule(token : Node::RuleRhs::Action, index : Int32)
+        prefix = token.code.referred? ? "@" : "$@"
+        tag = token.tag || lhs_tag
+        new_token = Symbol::Id.new(name: "#{prefix}#{@midrule_action_counter.increment}", kind: :ident)
+        builder = RuleBuilder.new(@rule_counter, @midrule_action_counter, @parameterized_resolver,
+          index, lhs_tag: tag, skip_preprocess_references: true)
+        builder.lhs = new_token
+        builder.add_rhs(token)
+        builder.complete_input
+        builder.setup_rules
+        builder
       end
 
       private def resolve_inline_rules

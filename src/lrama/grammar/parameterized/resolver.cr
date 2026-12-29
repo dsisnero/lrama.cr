@@ -2,10 +2,14 @@ module Lrama
   class Grammar
     module Parameterized
       class Resolver
+        MAX_INSTANCE_SIZE = 200
+
         property rules : Array(Rule)
         property created_lhs_list : Array(Grammar::Symbol::Id)
         getter inline_counter = Counter.new(1)
         property? union_defined : Bool = false
+        property? logical_locations : Bool = false
+        getter inline_stack_builders = {} of Inline::StackAction => Grammar::RuleBuilder
 
         def initialize
           @rules = [] of Rule

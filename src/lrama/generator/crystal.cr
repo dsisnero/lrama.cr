@@ -162,11 +162,15 @@ module Lrama
       private def translate_action(rule : Grammar::Rule, code : Lexer::Token::UserCode)
         if code.is_a?(Grammar::Inline::PlannedCode)
           return code.program.render_crystal do |operand|
-            if local = operand.local
+            if operand.zero?
+              inline_zero_value(operand.tag)
+            elsif local = operand.local
               local
             else
               ref = operand.reference || raise "Missing inline operand"
-              if operand.whole?
+              if operand.location? && ref.index == 0
+                "(stack_base > 0 ? location_stack[stack_base - 1]? : initial_location)"
+              elsif operand.whole?
                 "value_stack[stack_base + #{(ref.index || raise "Missing inline stack index") - 1}]"
               else
                 reference_to_crystal(rule, ref)
@@ -179,6 +183,22 @@ module Lrama
           translated = replace_reference(translated, rule, ref)
         end
         translated
+      end
+
+      private def inline_zero_value(tag : Lexer::Token::Tag?) : String
+        case name = tag.try(&.member)
+        when "Int32"   then "0"
+        when "Int64"   then "0_i64"
+        when "Float32" then "0.0_f32"
+        when "Float64" then "0.0"
+        when "Bool"    then "false"
+        when "Char"    then "'\\0'"
+        when nil
+          raise "Native inline zero values with %union require a declared type" if @grammar.union
+          "0"
+        else
+          raise "Native inline zero value for #{name} is not qualified"
+        end
       end
 
       private def translate_error_token(code : Lexer::Token::UserCode)

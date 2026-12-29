@@ -83,19 +83,19 @@ metadata correction; it is not represented as a second full matrix run.
 Archive copies strip terminal colors and trailing whitespace; original logs
 remain under `temp/vendor-update-logs/`.
 
-## Still required
+## Subsequent work
 
-Logical inline locations, empty default values, pass-through tag inference,
-arity-aware binding and cycle ancestry, explicit conversions and the latest
+This checkpoint left logical locations and empty defaults open; their subsequent
+[range/shared-reduction receipt](../vendor-inline-locations/README.md) records
+new coverage. Pass-through tag inference, arity-aware binding and cycle ancestry, explicit conversions and the latest
 standard library are incomplete. Native semantic type registration for types
 used only by inline locals, and exact source C diagnostic directives, also remain
-unqualified; the executable cases here use native primitive values/C union tags. Unsupported structured location/empty-value
-paths report an error. The original `make spec-vendor-intake` contract remains
-required and Red; syntax/saved-value Green does not substitute for it.
+unqualified; the executable cases here use native primitive values/C union tags.
+Native zero types outside qualified primitive channels still report an error.
+The original `make spec-vendor-intake` contract remains required and Red; syntax/saved-value Green does not substitute for it.
 
-Next: add a source/native generated consumer for a multi-symbol inline location
-assigned/read through a later midrule, then extend the operand/prefix model to
-logical locations and dependency-only replay. Continue the active
-[INLINE packet](../../handoff/vendor/INLINE.md), then U0's source review, real
+The logical-location next step recorded here was completed in the subsequent
+receipt; arity-aware lookup and forwarding/tag inference are now next. Continue
+the active [INLINE packet](../../handoff/vendor/INLINE.md), then U0's source review, real
 ledger migration and main qualification. Source/vendor/Racc/PSLR pins and ledger
 counts are unchanged; no new completion decision is claimed.

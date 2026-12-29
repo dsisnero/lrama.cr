@@ -381,6 +381,7 @@ module Lrama
     def resolve_inline_rules
       @parameterized_resolver.union_defined = !union.nil?
       validate_inline_rules!
+      @parameterized_resolver.logical_locations = @locations || inline_locations?
 
       while @rule_builders.any?(&.has_inline_rules?)
         @rule_builders = @rule_builders.flat_map do |builder|
@@ -390,6 +391,55 @@ module Lrama
             [builder]
           end
         end
+      end
+    end
+
+    private def uses_locations?(action : Node::RuleRhs::Action?)
+      action.try(&.code.references.any? { |ref| ref.type == :at }) || false
+    end
+
+    private def inline_locations? : Bool
+      return true if @rule_builders.any? { |builder| uses_locations?(builder.action) || builder.rhs.any? { |node| node.is_a?(Node::RuleRhs::Action) && uses_locations?(node) } }
+      return false unless parameterized_rules.any? { |rule| rule.rhs.any? { |rhs| uses_locations?(rhs.action) } }
+      pending = @rule_builders.flat_map(&.rhs)
+      visited = Set(Tuple(Parameterized::Rule, String)).new
+      while node = pending.pop?
+        next unless node.is_a?(Node::RuleRhs::ValueNode)
+        rule = @parameterized_resolver.find_inline(node)
+        rule ||= @parameterized_resolver.find_rule(node) if node.is_a?(Node::RuleRhs::InstantiateRule)
+        next unless rule && visited.add?({rule, location_instance_key(node)})
+        args = node.is_a?(Node::RuleRhs::InstantiateRule) ? node.args : [] of Node::RuleRhs::Value
+        bindings = Binding.new(rule.parameters, args)
+        rule.rhs.each do |rhs|
+          return true if uses_locations?(rhs.action)
+          rhs.symbols.each { |symbol| pending << bindings.resolve_symbol(symbol) }
+        end
+      end
+      false
+    end
+
+    private def location_instance_key(node : Node::RuleRhs::ValueNode) : String
+      if location_instance_size(node) > Parameterized::Resolver::MAX_INSTANCE_SIZE
+        raise node.location.generate_error_message("Expansion of parameterized rule `#{node.name}` exceeds #{Parameterized::Resolver::MAX_INSTANCE_SIZE} symbols")
+      end
+      location_expression(node)
+    end
+
+    private def location_instance_size(node : Node::RuleRhs::ValueNode) : Int32
+      return 1 unless node.is_a?(Node::RuleRhs::InstantiateRule)
+      size = 1
+      node.args.each do |arg|
+        size += location_instance_size(arg)
+        return size if size > Parameterized::Resolver::MAX_INSTANCE_SIZE
+      end
+      size
+    end
+
+    private def location_expression(node : Node::RuleRhs::ValueNode) : String
+      if node.is_a?(Node::RuleRhs::InstantiateRule)
+        "#{node.name}(#{node.args.map { |arg| location_expression(arg) }.join(",")})"
+      else
+        node.name
       end
     end
 
@@ -421,8 +471,10 @@ module Lrama
     def normalize_rules
       add_accept_rule
       setup_rules
+      seen = Set(Int32).new
       @rule_builders.each do |builder|
         builder.rules.each do |rule|
+          next unless seen.add?(rule.id || raise "Missing normalized rule ID")
           lhs_id = rule._lhs
           add_nterm(lhs_id, nil, rule.lhs_tag, location: rule._lhs_location) if lhs_id
           @rules << rule

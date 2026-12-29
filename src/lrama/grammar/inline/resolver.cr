@@ -7,6 +7,13 @@ module Lrama
           stack_action : Node::RuleRhs::Action?,
           midrules : Hash(Int32, Node::RuleRhs::Action)
 
+        record LocationPlan,
+          range : LocationRange?,
+          replacement : Operand?,
+          target : Operand?,
+          definition : LocationDefinition?,
+          dependencies : Array(LocationDefinition)
+
         def initialize(@rule_builder : Grammar::RuleBuilder)
         end
 
@@ -79,7 +86,9 @@ module Lrama
         end
 
         private def structured_action?(rhs, rule)
-          rhs.action.try(&.code.references.any? { |ref| ref.type == :dollar && {"$", rule.name}.includes?(ref.name) }) || false
+          action = rhs.action
+          return @rule_builder.parameterized_resolver.logical_locations? unless action
+          action.code.references.any? { |ref| ref.type.in?({:dollar, :at}) && {"$", rule.name}.includes?(ref.name) }
         end
 
         private def replace_action(rhs : Grammar::Parameterized::Rhs, index : Int32)
@@ -117,44 +126,89 @@ module Lrama
         end
 
         private def plan_action(rhs, index, token, rule)
-          inner = rhs.action || raise "Inline action missing"
+          inner = rhs.action || Node::RuleRhs::Action.new(code: Lexer::Token::UserCode.new("", location: token.location), location: token.location)
           outer = @rule_builder.action
           following = following_actions(index)
-          saved = needs_stack_value?(following, index)
-          value, prefix, stack_action, size = inline_value_plan(rhs, index, token, rule, inner, saved)
-          program = outer_program(outer).expand(index, size, prefix, value)
+          original = outer_program(outer)
+          zero = empty_value_read?(rhs, index, token, rule, original, following, outer)
+          binds = zero || inner.code.references.any? { |ref| ref.type == :dollar && {"$", rule.name}.includes?(ref.name) }
+          custom = inner.code.references.any? { |ref| ref.type == :at && {"$", rule.name}.includes?(ref.name) }
+          saved = (binds && needs_stack_value?(following, index)) || (custom && needs_saved_location?(following, index))
+          value, location, prefix, stack_action, size = inline_value_plan(rhs, index, token, rule, inner, saved, binds, zero, original)
+          program = original.expand(index, size, prefix, value, default_value: binds, location: location)
           program.validate_tags!(rule.name, token.location) if @rule_builder.parameterized_resolver.union_defined?
           code = PlannedCode.new(program, location: (outer || inner).code.location)
           action = Node::RuleRhs::Action.new(code: code, alias_name: outer.try(&.alias_name), tag: outer.try(&.tag), location: (outer || inner).location)
-          midrules = following.to_h do |position, previous|
-            origin = @rule_builder.rhs[position].as(Node::RuleRhs::Action)
-            {position, planned_node(previous.expand(index, size, nil, value, default_value: false), origin)}
-          end
+          midrules = rewrite_midrules(following, original, index, size, value, location, saved, prefix)
           Expansion.new(action, stack_action, midrules)
+        end
+
+        private def rewrite_midrules(following, original, index, size, value, location, saved, prefix)
+          following.to_h do |position, previous|
+            origin = @rule_builder.rhs[position].as(Node::RuleRhs::Action)
+            rewritten = previous.expand(index, size, nil, value, default_value: false, location: location)
+            if !saved && (definition = prefix.try(&.location_definition)) && needs_midrule_location?(previous, position, index)
+              dependencies = original.location_dependencies(original.previous_location(index))
+              rewritten = rewritten.with_location_setup(dependencies + [definition])
+            end
+            {position, planned_node(rewritten, origin)}
+          end
         end
 
         private def needs_stack_value?(following, index)
           following.values.any? do |program|
-            program.body.pieces.any? do |piece|
-              piece.is_a?(Operand) && piece.reference.try { |ref| ref.type != :at && ref.index == index + 1 }
+            program.operands.any? do |piece|
+              piece.reference.try { |ref| ref.type != :at && ref.index == index + 1 }
             end
           end
         end
 
-        private def inline_value_plan(rhs, index, token, rule, inner, saved)
+        private def inline_value_plan(rhs, index, token, rule, inner, saved, binds, zero, original)
           local = "yyinline_#{@rule_builder.parameterized_resolver.inline_counter.increment}"
           tag = token.is_a?(Node::RuleRhs::InstantiateRule) ? token.lhs_tag || rule.tag : rule.tag
-          value = saved ? Operand.slot(index + rhs.symbols.size + 1, tag) : Operand.new(local: local, tag: tag)
+          value = saved ? Operand.slot(index + rhs.symbols.size + 1, tag) : (binds ? Operand.new(local: local, tag: tag) : Operand.slot(index + 1, tag))
+          locations = inline_location_plan(index, rhs.symbols.size, local, original, saved)
           symbols = rhs.symbols.map(&.as(Node::RuleRhs::Rhs))
-          body = inline_body(inner.code, symbols, rule, index, saved ? nil : local, tag, token.location)
-          initial = rhs.symbols.empty? ? nil : Operand.slot(index + 1)
-          stack_action = saved ? planned_stack_node(Program.new([] of Prefix, body, initial), token, tag) : nil
-          prefix = saved ? nil : Prefix.new(index + rhs.symbols.size, local, initial, body)
+          body = inline_body(inner.code, symbols, rule, index, saved ? nil : local, tag, token.location, locations.target)
+          initial = inline_initial_value(rhs, index, binds, zero, tag)
+          stack_action = saved ? planned_stack_node(Program.new([] of Prefix, body, initial, locations.range, locations.dependencies), token, tag) : nil
+          prefix = saved ? nil : Prefix.new(index + rhs.symbols.size, local, initial, body, locations.definition, binds)
           size = rhs.symbols.size + (saved ? 1 : 0)
-          {value, prefix, stack_action, size}
+          {value, locations.replacement, prefix, stack_action, size}
         end
 
-        private def inline_body(code, symbols, rule, index, local, tag, call_location)
+        private def inline_initial_value(rhs, index, binds, zero, tag)
+          return Operand.zero_value(tag) if zero
+          Operand.slot(index + 1) if binds && !rhs.symbols.empty?
+        end
+
+        private def empty_value_read?(rhs, index, token, rule, original, following, outer)
+          return false if rhs.action || !rhs.symbols.empty?
+          explicit = rule.tag || (token.is_a?(Node::RuleRhs::InstantiateRule) ? token.lhs_tag : nil)
+          return true if index == 0 && default_value?(outer) && (explicit || !rule.parameters.empty?)
+          return true if needs_stack_value?(following, index)
+          original.operands.any? { |operand| operand.reference.try { |ref| ref.type != :at && ref.index == index + 1 } }
+        end
+
+        private def default_value?(outer)
+          return true unless outer
+          code = outer.code
+          code.is_a?(PlannedCode) && !code.program.initial && code.program.body.pieces.all? { |piece| piece.is_a?(String) && piece.empty? }
+        end
+
+        private def inline_location_plan(index, size, local, original, saved)
+          unless @rule_builder.parameterized_resolver.logical_locations?
+            return LocationPlan.new(nil, nil, nil, nil, [] of LocationDefinition)
+          end
+          location = saved ? Operand.location_slot(index + size + 1) : Operand.local_location("#{local}_loc")
+          range = LocationRange.for_range(index, size, original.previous_location(index))
+          definition = LocationDefinition.new("#{local}_loc", range)
+          target = saved ? Operand.new(Reference.new(type: :at, name: "$", first_column: 0, last_column: 0), location: true) : location
+          dependencies = saved ? original.location_dependencies(range.previous) : [] of LocationDefinition
+          LocationPlan.new(range, location, target, definition, dependencies)
+        end
+
+        private def inline_body(code, symbols, rule, index, local, tag, call_location, location_target)
           Text.capture(code, symbols, rule.name).rewrite do |operand|
             ref = operand.reference || raise "Missing user reference"
             if ref.type == :dollar && ref.name == "$"
@@ -170,7 +224,7 @@ module Lrama
                 Operand.new(target)
               end
             elsif ref.name == "$"
-              raise "Inline logical location assignments require structured location transport"
+              location_target || raise "Inline logical location assignment missing its range"
             else
               shifted = ref.dup
               shifted.index = shifted.number = (ref.index || raise "Missing inline reference index") + index
@@ -188,7 +242,8 @@ module Lrama
                                   code.program
                                 else
                                   text = Text.capture(code, @rule_builder.rhs, @rule_builder.lhs.try(&.name), @rule_builder.lhs_alias_name, position: position + 1)
-                                  Program.new([] of Prefix, text)
+                                  location = @rule_builder.parameterized_resolver.logical_locations? ? LocationRange.for_range(position, 0) : nil
+                                  Program.new([] of Prefix, text, default_location: location)
                                 end
           end
           actions
@@ -196,19 +251,58 @@ module Lrama
 
         private def planned_node(program, origin, tag = origin.tag)
           code = PlannedCode.new(program, location: origin.code.location)
-          Node::RuleRhs::Action.new(code: code, alias_name: origin.alias_name, tag: tag, location: origin.location)
+          if origin.is_a?(StackAction)
+            StackAction.new(code: code, alias_name: origin.alias_name, tag: tag, location: origin.location)
+          else
+            Node::RuleRhs::Action.new(code: code, alias_name: origin.alias_name, tag: tag, location: origin.location)
+          end
         end
 
         private def planned_stack_node(program, token, tag)
           code = PlannedCode.new(program, location: token.location)
-          Node::RuleRhs::Action.new(code: code, tag: tag, location: token.location)
+          StackAction.new(code: code, tag: tag, location: token.location)
         end
 
         private def outer_program(outer)
           existing = outer.try(&.code)
           return existing.program if existing.is_a?(PlannedCode)
           text = existing ? Text.capture(existing, @rule_builder.rhs, @rule_builder.lhs.try(&.name), @rule_builder.lhs_alias_name) : Text.new([] of String | Operand)
-          Program.new([] of Prefix, text)
+          location = @rule_builder.parameterized_resolver.logical_locations? ? LocationRange.for_range(0, @rule_builder.rhs.size) : nil
+          Program.new([] of Prefix, text, default_location: location)
+        end
+
+        private def location_successors(index)
+          last = index
+          values = Set(Int32).new
+          while node = @rule_builder.rhs[last + 1]?
+            rule = @rule_builder.parameterized_resolver.find_inline(node)
+            break unless rule
+            last += 1
+            values << last + 1 if may_bind_value?(rule)
+          end
+          {last, values}
+        end
+
+        private def may_bind_value?(rule)
+          return true unless rule.parameters.empty?
+          rule.rhs.any? do |rhs|
+            rhs.action || rhs.symbols.empty? || rhs.symbols.any? { |symbol| @rule_builder.parameterized_resolver.find_inline(symbol) }
+          end
+        end
+
+        private def needs_midrule_location?(program, position, index)
+          last, values = location_successors(index)
+          return true if position == last + 1
+          program.operands.any? do |operand|
+            operand.reference.try do |ref|
+              number = ref.index
+              number && (ref.type == :at ? number.in?(index + 1..last + 1) : values.includes?(number))
+            end
+          end
+        end
+
+        private def needs_saved_location?(following, index)
+          following.any? { |position, program| needs_midrule_location?(program, position, index) }
         end
       end
     end
