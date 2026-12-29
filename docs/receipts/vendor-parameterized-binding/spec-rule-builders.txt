@@ -1,0 +1,2 @@
+bash spec/integration/rule_builders.sh
+39 complete builder registry/lowering/state observations match both frontends; sixteen native and four source C parses exercise selection, factory edits, inline and parameterized preparation.

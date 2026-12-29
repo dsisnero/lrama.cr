@@ -380,6 +380,16 @@ module Lrama
 
     def resolve_inline_rules
       @parameterized_resolver.union_defined = !union.nil?
+      tags = {} of String => Lexer::Token::Tag?
+      parameterized_rules.each { |rule| tags[rule.name] = rule.tag if rule.parameters.empty? }
+      terms.each do |symbol|
+        tags[symbol.name] = symbol.tag
+        if name = symbol.alias_name
+          tags[name] = symbol.tag
+        end
+      end
+      types.each { |type| tags[type.id.name] = type.tag }
+      @parameterized_resolver.declared_tags = tags
       validate_inline_rules!
       @parameterized_resolver.logical_locations = @locations || inline_locations?
 
@@ -409,7 +419,7 @@ module Lrama
         rule ||= @parameterized_resolver.find_rule(node) if node.is_a?(Node::RuleRhs::InstantiateRule)
         next unless rule && visited.add?({rule, location_instance_key(node)})
         args = node.is_a?(Node::RuleRhs::InstantiateRule) ? node.args : [] of Node::RuleRhs::Value
-        bindings = Binding.new(rule.parameters, args)
+        bindings = @parameterized_resolver.bind(rule, args)
         rule.rhs.each do |rhs|
           return true if uses_locations?(rhs.action)
           rhs.symbols.each { |symbol| pending << bindings.resolve_symbol(symbol) }

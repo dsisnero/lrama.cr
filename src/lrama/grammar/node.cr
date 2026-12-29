@@ -18,6 +18,8 @@ module Lrama
         abstract class ValueNode < Base
           abstract def name : String
           abstract def alias_name : String?
+
+          property inline_ancestors = [] of String
         end
 
         class Symbol < ValueNode
@@ -38,9 +40,15 @@ module Lrama
           getter args : Array(Value)
           getter alias_name : String?
           getter lhs_tag : Lexer::Token::Tag?
+          getter size : Int32
 
           def initialize(*, @name : String, @args : Array(Value), @alias_name : String? = nil, @lhs_tag : Lexer::Token::Tag? = nil, location : Lexer::Location)
+            @size = 1 + @args.sum { |arg| arg.is_a?(InstantiateRule) ? arg.size : 1 }
             super(location: location)
+          end
+
+          def expression : String
+            "#{name}(#{args.map { |arg| arg.is_a?(InstantiateRule) ? arg.expression : arg.name }.join(", ")})"
           end
         end
 

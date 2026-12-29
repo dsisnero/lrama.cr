@@ -66,13 +66,16 @@ module Lrama
         )
           @rule_builder.rhs.each_with_index do |tok, idx|
             if idx == index
+              call = token.is_a?(Node::RuleRhs::InstantiateRule) ? token.expression : token.as(Node::RuleRhs::Symbol).name
+              if token.as(Node::RuleRhs::ValueNode).inline_ancestors.includes?(call)
+                raise token.location.generate_error_message("Recursive inline definition detected: #{call}.")
+              end
+              args = token.is_a?(Node::RuleRhs::InstantiateRule) ? token.args : [] of Node::RuleRhs::Value
+              bindings = @rule_builder.parameterized_resolver.bind(rule, args)
               rhs.symbols.each do |sym|
-                if token.is_a?(Node::RuleRhs::InstantiateRule)
-                  bindings = Grammar::Binding.new(rule.parameters, token.args)
-                  builder.add_rhs(bindings.resolve_symbol(sym))
-                else
-                  builder.add_rhs(sym)
-                end
+                resolved = bindings.resolve_symbol(sym).dup
+                resolved.inline_ancestors = token.as(Node::RuleRhs::ValueNode).inline_ancestors + [call]
+                builder.add_rhs(resolved)
               end
               if stack_action = expansion.try(&.stack_action)
                 builder.add_rhs(stack_action)
@@ -165,7 +168,7 @@ module Lrama
 
         private def inline_value_plan(rhs, index, token, rule, inner, saved, binds, zero, original)
           local = "yyinline_#{@rule_builder.parameterized_resolver.inline_counter.increment}"
-          tag = token.is_a?(Node::RuleRhs::InstantiateRule) ? token.lhs_tag || rule.tag : rule.tag
+          tag = @rule_builder.parameterized_resolver.explicit_tag(token.as(Node::RuleRhs::Value), rule) || @rule_builder.parameterized_resolver.value_tag(token.as(Node::RuleRhs::Value))
           value = saved ? Operand.slot(index + rhs.symbols.size + 1, tag) : (binds ? Operand.new(local: local, tag: tag) : Operand.slot(index + 1, tag))
           locations = inline_location_plan(index, rhs.symbols.size, local, original, saved)
           symbols = rhs.symbols.map(&.as(Node::RuleRhs::Rhs))

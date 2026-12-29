@@ -1,16 +1,18 @@
 # ameba:disable Lint/SpecFilename
-# Explicit required U0 acceptance target; not discovered by the default spec glob.
+# Required U0 acceptance against the frozen source, outside default discovery.
 require "../vendor_suffix_composition_spec"
+require "json"
 
-describe "latest-vendor typed standard-library acceptance" do
-  it "matches explicit standard-library calls with nested arguments, aliases and tags" do
+describe "latest-vendor standard-library production integration" do
+  it "matches the frozen source production graph for the original tagged fixture" do
     source = File.read(File.join(__DIR__, "..", "fixtures", "vendor", "suffix_composition.y"))
-    expanded = source
-      .sub("terminated(X, ';')*", "list(terminated(X, ';'))")
-      .sub("preceded('=', A)?", "option(preceded('=', A))")
-      .sub("delimited('(', A, ')')+", "nonempty_list(delimited('(', A, ')'))")
-    expected = VendorSuffixContract.signature(expanded)
-    expected.should_not be_empty
-    VendorSuffixContract.signature(source).should eq(expected)
+    oracle = JSON.parse(File.read(File.join(__DIR__, "..", "fixtures", "vendor", "suffix_latest_productions.json")))
+    oracle["source_pin"].as_s.should eq("15a5a018d11f59d04503b7591ce716d35f2bb565")
+    expected = oracle["productions"].as_a.map do |row|
+      {row[0].as_s, row[1].as_a.map(&.as_s)}
+    end
+    expected.size.should eq(9)
+    actual = VendorSuffixContract.signature(source).map { |row| {row[0], row[1]} }
+    actual.should eq(expected)
   end
 end

@@ -1,0 +1,27 @@
+[
+  {
+    "target": "spec-actions",
+    "exit": 0,
+    "seconds": 6.51
+  },
+  {
+    "target": "spec-rule-builders",
+    "exit": 0,
+    "seconds": 44.51
+  },
+  {
+    "target": "spec-normalized-rules",
+    "exit": 0,
+    "seconds": 44.44
+  },
+  {
+    "target": "spec-synthetic-tags",
+    "exit": 0,
+    "seconds": 47.74
+  },
+  {
+    "target": "spec-type-registry",
+    "exit": 0,
+    "seconds": 55.29
+  }
+]

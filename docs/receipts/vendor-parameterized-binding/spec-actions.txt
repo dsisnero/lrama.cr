@@ -1,0 +1,2 @@
+bash spec/integration/action_contracts.sh
+Action and complete declaration contract probes agree

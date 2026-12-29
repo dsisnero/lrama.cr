@@ -6,6 +6,8 @@ scratch="$PWD/temp/vendor-inline"
 mkdir -p "$scratch"
 oracle="${VENDOR_INTAKE_SOURCE:?set VENDOR_INTAKE_SOURCE to the frozen latest-source checkout}"
 test "$(git -C "$oracle" rev-parse HEAD)" = 15a5a018d11f59d04503b7591ce716d35f2bb565
+"${RUBY:-ruby}" scripts/audit/vendor_suffix_graph.rb "$oracle" > "$scratch/suffix-source.json"
+diff -u spec/fixtures/vendor/suffix_latest_productions.json "$scratch/suffix-source.json"
 run_parser() {
   python3 - "$1" <<'PY'
 import subprocess, sys

@@ -99,6 +99,15 @@ module Lrama
         rhs.any? { |token| @parameterized_resolver.find_inline(token) }
       end
 
+      def self.expand_inline_rules(builders : Array(RuleBuilder)) : Array(RuleBuilder)
+        while builders.any?(&.has_inline_rules?)
+          builders = builders.flat_map do |builder|
+            builder.has_inline_rules? ? Inline::Resolver.new(builder).resolve : [builder]
+          end
+        end
+        builders
+      end
+
       private def freeze_rhs
       end
 
@@ -140,37 +149,7 @@ module Lrama
             replaced_rhs << Symbol::Id.from_token(token.token)
             replaced_rhs_locations << token.token.location
           when Node::RuleRhs::InstantiateRule
-            parameterized_rule = @parameterized_resolver.find_rule(token)
-            raise "Unexpected token. #{token}" unless parameterized_rule
-
-            bindings = Grammar::Binding.new(parameterized_rule.parameters, token.args)
-            lhs_s_value = bindings.concatenated_args_str(token)
-            if created_lhs = @parameterized_resolver.created_lhs(lhs_s_value)
-              replaced_rhs << created_lhs
-            else
-              lhs_id = Symbol::Id.new(name: lhs_s_value, kind: :ident)
-              replaced_rhs << lhs_id
-              @parameterized_resolver.created_lhs_list << lhs_id
-              parameterized_rule.rhs.each do |rhs|
-                rule_builder = RuleBuilder.new(
-                  @rule_counter,
-                  @midrule_action_counter,
-                  @parameterized_resolver,
-                  lhs_tag: token.lhs_tag || parameterized_rule.tag
-                )
-                rule_builder.lhs = lhs_id
-                rule_builder.lhs_location = token.location
-                rhs.symbols.each { |sym| rule_builder.add_rhs(bindings.resolve_symbol(sym)) }
-                rule_builder.line = line
-                rule_builder.precedence_sym = rhs.precedence_sym
-                if action = rhs.resolve_action(bindings)
-                  rule_builder.add_rhs(action)
-                end
-                rule_builder.complete_input
-                rule_builder.setup_rules
-                @rule_builders_for_parameterized << rule_builder
-              end
-            end
+            replaced_rhs << instantiate_rule(token)
             replaced_rhs_locations << token.location
           when Node::RuleRhs::Action
             rule_builder = if token.is_a?(Inline::StackAction)
@@ -190,6 +169,61 @@ module Lrama
 
         @replaced_rhs = replaced_rhs
         @replaced_rhs_locations = replaced_rhs_locations
+      end
+
+      private def instantiate_rule(token : Node::RuleRhs::InstantiateRule)
+        parameterized_rule = @parameterized_resolver.find_rule(token)
+        raise "Unexpected token. #{token}" unless parameterized_rule
+
+        bindings = @parameterized_resolver.bind(parameterized_rule, token.args)
+        lhs_s_value = bindings.concatenated_args_str(token)
+        if created_lhs = @parameterized_resolver.created_lhs(lhs_s_value)
+          return created_lhs
+        end
+        lhs_id = Symbol::Id.new(name: lhs_s_value, kind: :ident)
+        @parameterized_resolver.created_lhs_list << lhs_id
+        parameterized_rule.rhs.each do |rhs|
+          rule_builder = RuleBuilder.new(
+            @rule_counter,
+            @midrule_action_counter,
+            @parameterized_resolver,
+            lhs_tag: token.lhs_tag || parameterized_rule.tag || @parameterized_resolver.value_tag(token)
+          )
+          rule_builder.lhs = lhs_id
+          rule_builder.lhs_location = token.location
+          rhs.symbols.each { |sym| rule_builder.add_rhs(bindings.resolve_symbol(sym)) }
+          rule_builder.line = line
+          rule_builder.precedence_sym = rhs.precedence_sym
+          if action = parameterized_action(rhs, bindings, parameterized_rule, rule_builder.lhs_tag)
+            rule_builder.add_rhs(action)
+          end
+          rule_builder.complete_input
+          RuleBuilder.expand_inline_rules([rule_builder]).each do |expanded|
+            expanded.setup_rules
+            @rule_builders_for_parameterized << expanded
+          end
+        end
+        lhs_id
+      end
+
+      private def parameterized_action(rhs, bindings, parameterized_rule, tag)
+        if @parameterized_resolver.union_defined? && !tag
+          if forwarded = rhs.forwarded_value(parameterized_rule.name)
+            # A whole default value needs no union member read. Retain the
+            # current pin's other explicit-action projections until migration.
+            if forwarded[0] == 1
+              return
+            end
+            unless @parameterized_resolver.value_tag(bindings.resolve_symbol(forwarded[1]))
+              code = Inline::PlannedCode.new(Inline::Program.new([] of Inline::Prefix,
+                Inline::Text.new([] of String | Inline::Operand), Inline::Operand.slot(forwarded[0])),
+                location: rhs.action.try(&.code.location))
+              origin = rhs.action || raise "Missing forwarding action"
+              return Node::RuleRhs::Action.new(code: code, alias_name: origin.alias_name, tag: origin.tag, location: origin.location)
+            end
+          end
+        end
+        rhs.resolve_action(bindings)
       end
 
       private def build_midrule(token : Node::RuleRhs::Action, index : Int32)
@@ -224,7 +258,7 @@ module Lrama
           next unless node.is_a?(Node::RuleRhs::Action)
           token = node.code
           token.references.each do |ref|
-            if ref_name = ref.name
+            if (ref_name = ref.name) && !ref.number
               if ref_name == "$"
                 ref.name = "$"
               else

@@ -92,10 +92,13 @@ standard library are incomplete. Native semantic type registration for types
 used only by inline locals, and exact source C diagnostic directives, also remain
 unqualified; the executable cases here use native primitive values/C union tags.
 Native zero types outside qualified primitive channels still report an error.
-The original `make spec-vendor-intake` contract remains required and Red; syntax/saved-value Green does not substitute for it.
+The original tagged equivalence is now repaired and normal; the stricter
+[latest-library graph](../vendor-parameterized-binding/README.md) remains a
+required Red. Syntax/saved-value Green does not substitute for integration.
 
 The logical-location next step recorded here was completed in the subsequent
-receipt; arity-aware lookup and forwarding/tag inference are now next. Continue
+receipt. Arity/binding/forwarded tags also pass in the subsequent binding
+receipt; instance identity and the latest library are now next. Continue
 the active [INLINE packet](../../handoff/vendor/INLINE.md), then U0's source review, real
 ledger migration and main qualification. Source/vendor/Racc/PSLR pins and ledger
 counts are unchanged; no new completion decision is claimed.

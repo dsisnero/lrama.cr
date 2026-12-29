@@ -41,17 +41,16 @@ Existing unsuffixed ordinary-RHS extents are retained while the committed vendor
 pin stays old. The latest-source extent migration remains explicit U0 work; no
 old paired oracle was edited to fit output.
 
-The unchanged tagged fixture is a required explicit acceptance target,
-`make spec-vendor-intake`, outside the default discovery glob until its semantic
-dependency is repaired. It returns nonzero on failure; there is no pending,
-skip or allow-failure conversion. Its assertions are unchanged. Normal syntax
-Green is not full U0 Green. [Concrete inline bridge](../../handoff/vendor/INLINE.md).
+The original tagged fixture was initially kept in a required explicit target
+outside default discovery until repaired. Its recorded three-example runtime Red
+is preserved in [typed-required-red.txt](typed-required-red.txt).
 
-The exact required target currently runs three examples: both normal syntax/AST
-controls pass and the tagged case reports the intended missing-`$$`-tag runtime
-error. [Required acceptance Red](typed-required-red.txt). Its moved-fixture
-adapter was corrected before recording this Red; no setup error is counted as a
-contract failure. U0 is explicitly incomplete.
+The subsequent [binding/tag component](../vendor-parameterized-binding/README.md)
+repairs that example and promotes its unchanged assertions to normal gates.
+`make spec-vendor-intake` now additionally requires the exact frozen-source
+nine-production graph. It has four examples: three normal controls pass and the
+current-source graph comparison fails because the native library is still old.
+This stricter gate remains non-allow-failure and U0 remains incomplete.
 
 Archived console logs normalize trailing whitespace only; original command
 outputs remain in the owned temporary evidence directory.
