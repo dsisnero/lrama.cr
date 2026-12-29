@@ -1,0 +1,37 @@
+[
+  {
+    "target": "lint",
+    "exit": 0,
+    "seconds": 1.19
+  },
+  {
+    "target": "test",
+    "exit": 0,
+    "seconds": 10.68
+  },
+  {
+    "target": "spec-logos",
+    "exit": 0,
+    "seconds": 29.84
+  },
+  {
+    "target": "spec-parameterized-contracts",
+    "exit": 0,
+    "seconds": 37.56
+  },
+  {
+    "target": "spec-parameterized-registry",
+    "exit": 0,
+    "seconds": 38.05
+  },
+  {
+    "target": "inventory",
+    "exit": 0,
+    "seconds": 4.05
+  },
+  {
+    "target": "build",
+    "exit": 0,
+    "seconds": 4.94
+  }
+]

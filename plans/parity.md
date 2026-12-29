@@ -5,7 +5,8 @@
 - **Current focus — U0 vendor update preflight:** qualify the update on main
   before adding E2. [Active packet](../docs/handoff/vendor/U0.md) and
   [comparison/toolchain gate](../docs/receipts/vendor-update-preflight/README.md).
-  The old pin and ledger are unchanged. E1 remains accepted on this branch.
+  Tooling is qualified; suffix syntax is accepted on the isolated main-based branch.
+  The vendor pin/ledger are unchanged; typed integration remains Red and E2 stays paused.
 - **Latest gates:** lint 283; default/actual Logos 1,930 each; full serial CRG,
   typed consumers, generated features, params and CLI lifecycle pass. Fresh committed
   clone inventory passes 1,982 rows/17 known warnings. Root inventory retains the
@@ -14,8 +15,8 @@
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
 - **Next up — U0 (active; migration gated):**
-  1. Fix the real constant-value fingerprint Red while preserving all old IDs;
-     finish exact engine/app acceptance and regenerate the incomplete vendor preview.
+  1. Continue the [typed inline/stdlib Red](../docs/handoff/vendor/INLINE.md) on
+     `chore/vendor-main-update` (`21c284b`); suffix syntax passes its normal gates.
   2. Review the full real Porting migration, qualify changed supported behavior
      and complete main acceptance; merge main → core → ergonomics with gates.
   3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md)
@@ -88,7 +89,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [E1 parse-result ergonomics](../docs/handoff/generator/E1.md), complete.
-- **Next phase:** U0 vendor qualification/forward integration; E2 paused, resolver work deferred.
+- **Next phase:** finish U0 typed semantics/vendor qualification/forward integration; E2 paused.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

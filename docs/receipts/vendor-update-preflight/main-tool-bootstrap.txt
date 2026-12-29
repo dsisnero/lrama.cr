@@ -1,0 +1,48 @@
+Cloning into '/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/main-tool-bootstrap'...
+done.
+Updating files:  50% (687/1369)Updating files:  51% (699/1369)Updating files:  52% (712/1369)Updating files:  53% (726/1369)Updating files:  54% (740/1369)Updating files:  55% (753/1369)Updating files:  56% (767/1369)Updating files:  57% (781/1369)Updating files:  58% (795/1369)Updating files:  59% (808/1369)Updating files:  60% (822/1369)Updating files:  61% (836/1369)Updating files:  62% (849/1369)Updating files:  63% (863/1369)Updating files:  64% (877/1369)Updating files:  65% (890/1369)Updating files:  66% (904/1369)Updating files:  67% (918/1369)Updating files:  68% (931/1369)Updating files:  69% (945/1369)Updating files:  70% (959/1369)Updating files:  71% (972/1369)Updating files:  72% (986/1369)Updating files:  73% (1000/1369)Updating files:  74% (1014/1369)Updating files:  75% (1027/1369)Updating files:  76% (1041/1369)Updating files:  77% (1055/1369)Updating files:  78% (1068/1369)Updating files:  79% (1082/1369)Updating files:  80% (1096/1369)Updating files:  81% (1109/1369)Updating files:  82% (1123/1369)Updating files:  83% (1137/1369)Updating files:  84% (1150/1369)Updating files:  85% (1164/1369)Updating files:  86% (1178/1369)Updating files:  87% (1192/1369)Updating files:  88% (1205/1369)Updating files:  89% (1219/1369)Updating files:  90% (1233/1369)Updating files:  91% (1246/1369)Updating files:  92% (1260/1369)Updating files:  93% (1274/1369)Updating files:  94% (1287/1369)Updating files:  95% (1301/1369)Updating files:  96% (1315/1369)Updating files:  97% (1328/1369)Updating files:  98% (1342/1369)Updating files:  99% (1356/1369)Updating files: 100% (1369/1369)Updating files: 100% (1369/1369), done.
+Cloning into '/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/main-tool-bootstrap/lrama'...
+done.
+Note: switching to '6e5d75d9679195e0973e87b7d0736da0dfb6549c'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Cloning into '/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/main-tool-bootstrap/racc'...
+done.
+Note: switching to 'a16078324a1f1605219fe01d9011cc08cfcaba83'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+ruby scripts/porting.rb inventory
+declaration discovery is complete; 17 test-provider report(s) failed
+SQLite inventory passed (1982 rows; source pin/digest, references and export match).

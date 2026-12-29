@@ -1,0 +1,17 @@
+..F
+
+Failures:
+
+  1) Ruby source constant vendor comparison reports a value-only change with the same qualified constant identity
+     Failure/Error: {% if flag?(:porting_native) && flag?(:porting_sqlite) %}
+
+       Expected: nil not to be nil
+
+     # spec/app_regression_spec.cr:624
+
+Finished in 1.07 seconds
+3 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/app_regression_spec.cr:624 # Ruby source constant vendor comparison reports a value-only change with the same qualified constant identity
