@@ -1,0 +1,14 @@
+bash spec/integration/vendor_inline.sh
+repeated: source C, two native C projections and four Crystal configurations pass.
+siblings: source C, two native C projections and four Crystal configurations pass.
+nested: source C, two native C projections and four Crystal configurations pass.
+unread: source C, two native C projections and four Crystal configurations pass.
+alias: source C, two native C projections and four Crystal configurations pass.
+following: source C, two native C projections and four Crystal configurations pass.
+parser-reuse: source C, two native C projections and four Crystal configurations pass.
+VENDOR_INLINE_CASES=spec/fixtures/vendor/inline_saved_execution.json bash spec/integration/vendor_inline.sh
+saved-midrule: source C, two native C projections and four Crystal configurations pass.
+nested-saved: source C, two native C projections and four Crystal configurations pass.
+empty-saved: source C, two native C projections and four Crystal configurations pass.
+sibling-saved: source C, two native C projections and four Crystal configurations pass.
+deferred-effect: source C, two native C projections and four Crystal configurations pass.

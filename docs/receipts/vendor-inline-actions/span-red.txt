@@ -1,0 +1,18 @@
+.....F............
+
+Failures:
+
+  1) Structured inline actions places saved reductions at the call while retaining the action's source span
+     Failure/Error: code.location.try(&.first_line).should eq(4)
+
+       Expected: 4
+            got: 2
+
+     # spec/vendor_inline_program_spec.cr:56
+
+Finished in 12.56 milliseconds
+18 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_inline_program_spec.cr:52 # Structured inline actions places saved reductions at the call while retaining the action's source span

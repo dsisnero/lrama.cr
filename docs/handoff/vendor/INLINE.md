@@ -18,33 +18,35 @@ Normative source is `15a5a018`:
 - `parameterized/resolver.rb` and `rhs.rb`: arity, explicit/inferred tags and
   pass-through values; `lib/lrama/grammar/stdlib.y` changes defaults and overloads.
 
-Native `Inline::Resolver#replace_action` still substitutes the inner text into
-outer references. It cannot guarantee once-only effects. The source's replacement
-is not directly renderable by the Crystal backend: it emits `YYSTYPE`, `YYLTYPE`,
-`yyval`, C arrays and `YYLLOC_DEFAULT`. Native generation currently rewrites user
-`$`/`@` references, without a renderer for those generated C constructs.
+The accepted statement-action component uses structured operands/prefixes for
+once-only effects, saved values and following midrules, with separate native and
+C renderers. [Evidence](../../receipts/vendor-inline-actions/README.md). The old
+expression-only contract remains on its existing compatibility path until the
+reviewed migration. Do not paste the source's generated `YYSTYPE`, `YYLTYPE`,
+`yyval`, C arrays or `YYLLOC_DEFAULT` strings into native output. Logical locations,
+empty defaults, forwarding inference and the new library remain incomplete.
 
 ## Concrete next implementation
 
-1. Keep the recorded tagged Red. Add an actual source-C/native-Crystal consumer:
-   a tagged inline `ticked(X)` increments a counter and returns a value referenced
-   twice by its caller. Expected counter is one, with identical returned values.
-2. Introduce a structured inline expansion plan carrying ordered action prefixes,
-   result kind (forwarded slot, saved local/stack slot, empty), explicit tag and
-   logical location calculation. Preserve original source nodes/spans. Render C
-   for source-shaped code projections and Crystal through the existing semantic
-   channel; do not reinterpret generated C with string substitutions.
-3. Port the source ordering, reference shifts (including whole stack values),
-   saved results, following midrules and location dependencies onto that plan.
-   Preserve every current parser/runtime assertion and boundary.
+1. Keep the tagged standard-library Red required. Add a real source-C/native
+   consumer with a multi-symbol inline location assigned/read through a following
+   midrule. Assert its logical range and once-only side effect. The current
+   structured location path explicitly rejects this missing transport.
+2. Extend `Inline::Program` with logical location operands, ordered location
+   prefixes and dependency-only replay. Keep original source spans and separate C
+   and Crystal renderers. Never replay user side effects to reconstruct locations.
+3. Complete shared-alternative midrule/default-value transport, whole-value and
+   location reference shifts. Existing repeated/sibling/nested/empty/saved-value
+   consumers and parser reuse must stay Green.
 4. Port arity-aware inline binding, pass-through tag inference and cycle ancestry;
    then update the native standard library from the frozen source. Keep concrete
    location/default-value and action timing behavior observable in real parsers.
-5. Cover empty/nonempty alternatives, adjacent/nested inline calls, aliases,
-   explicit tag conversion, later midrules, locations used only by later
-   alternatives, malformed cycles and parser reuse. Run default/Logos and actual
-   generated-runtime checks. Promote the repaired tagged contract into normal
-   gates; only then claim this dependency complete.
+5. Cover empty defaults, explicit tag conversion, native AST/object types used
+   only by inline locals, locations used only by later alternatives and cycles,
+   plus the existing aliases/nesting/midrules/reuse cases. Qualify original source
+   spans and C diagnostic directives alongside value/location behavior.
+   Run both frontends and actual generated programs. Promote the repaired tagged
+   contract into normal gates; only then claim this dependency complete.
 
 No source pin, ledger migration or main/core/ergonomics forward merge is qualified
 by the syntax control alone. U0's remaining IELR/table/source review also remains

@@ -1,0 +1,5 @@
+In temp/vendor-inline/program.cr:173:42
+
+ 173 | puts "value=#{ counter.ticks += 1; result = value_stack[stack_base + 0].as(Int32) + 10;  +  counter.ticks += 1; result = value_stack[stack_base + 0].as(Int32) + 10; }";
+                                         ^
+Error: Unterminated string interpolation
