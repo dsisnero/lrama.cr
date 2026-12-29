@@ -1,0 +1,19 @@
+mid=0,1-1,1-1
+value=4,1-2
+ticks=0
+status=0
+Unhandled exception: inline_execution.y:-1:-1: Can not refer following component. 1 >= 1.
+  -1 |   return status;
+     |                ^
+ (ParseError)
+  from src/lrama/lexer/token/base.cr:76:11 in 'invalid_ref'
+  from src/lrama/grammar/rule_builder.cr:248:15 in 'numberize_references'
+  from src/lrama/grammar/rule_builder.cr:106:9 in 'preprocess_references'
+  from src/lrama/grammar/rule_builder.cr:88:9 in 'setup_rules'
+  from src/lrama/grammar.cr:487:29 in 'setup_rules'
+  from src/lrama/grammar.cr:473:7 in 'normalize_rules'
+  from src/lrama/grammar.cr:557:7 in 'prepare'
+  from scripts/audit/vendor_inline_execution.cr:8:1 in '__crystal_main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:174:5 in 'main_user_code'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:160:7 in 'main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'

@@ -1,0 +1,5 @@
+mid=1,2-3,3-3
+value=4,2-4
+ticks=1
+status=0
+scripts/audit/vendor_inline_execution.rb:12:in '<main>': Native/source production shapes differ (RuntimeError)

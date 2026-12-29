@@ -1,0 +1,12 @@
+Unhandled exception: Inline logical location assignments require structured location transport (Exception)
+  from src/lrama/grammar/inline/resolver.cr:173:15 in 'inline_body'
+  from src/lrama/grammar/inline/resolver.cr:149:18 in 'inline_value_plan'
+  from src/lrama/grammar/inline/resolver.cr:124:47 in 'plan_action'
+  from src/lrama/grammar/inline/resolver.cr:38:55 in 'build_rule'
+  from src/lrama/grammar/inline/resolver.cr:18:38 in 'resolve'
+  from src/lrama/grammar.cr:388:13 in 'resolve_inline_rules'
+  from src/lrama/grammar.cr:504:7 in 'prepare'
+  from scripts/audit/vendor_inline_execution.cr:8:1 in '__crystal_main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:174:5 in 'main_user_code'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:160:7 in 'main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
