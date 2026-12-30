@@ -47,5 +47,9 @@
   },
   "idempotent_replay_unchanged": true,
   "canonical_migration_applied": false,
-  "baseline_sha256": "11b0d98b44528432438d53b4ad286dec11afcb7f9a92ffe96ff0c0e95d68e83e"
+  "baseline_sha256": "11b0d98b44528432438d53b4ad286dec11afcb7f9a92ffe96ff0c0e95d68e83e",
+  "target_audit_warnings": [
+    "declaration discovery is complete; 35 test-provider report(s) failed"
+  ],
+  "canonical_provider_reports_failed": 17
 }

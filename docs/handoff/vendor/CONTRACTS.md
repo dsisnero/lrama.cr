@@ -24,5 +24,7 @@ export or infer acceptance from the 4,052-row structural audit.
 5. Establish reviewed current policies for affected historical claims, verify and
    complete only supported contracts through real Porting. Retain explicit partial
    and native boundaries; all additions and remaining Git/context changes still
-   require assessment. Canonical migration/main acceptance and main → core →
+   require assessment. Target audit has 35 source-provider report failures versus
+   17 at the old pin; assess that boundary without counting them as executed tests.
+   Canonical migration/main acceptance and main → core →
    ergonomics follow only after U0's whole checklist passes. E2 remains paused.

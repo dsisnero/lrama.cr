@@ -55,8 +55,11 @@ their new offset suffixes. The export has 4,052 rows:
 | Skipped | 41 |
 | Missing / native assessment outstanding | 2,185 |
 
-The structural audit finds all 4,052 source identities and has zero errors; it is
-not behavior acceptance. Replaying the same operation is idempotent and leaves
+The structural audit finds all 4,052 source identities and has zero errors. It
+aggregates **35 target-source test-provider report failures**, compared with the
+17 at the unchanged canonical pin. These are source-discovery/provider boundaries,
+not executed Ruby or native test results; they remain to be assessed during target
+qualification. The structural audit is not behavior acceptance. Replaying the same operation is idempotent and leaves
 the complete export unchanged. [Negative checks](rejection-checks.json) reject a
 stale revision, wrong proposal hash and duplicate target; the export remains
 unchanged after all three failures. This is migration validation, not behavioral
