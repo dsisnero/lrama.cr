@@ -1,0 +1,128 @@
+[
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 2.0,
+    "log": "lexer-gate-00.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 12.49,
+    "log": "lexer-gate-01.txt"
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 32.95,
+    "log": "lexer-gate-02.txt"
+  },
+  {
+    "command": "make spec-vendor-lexer",
+    "exit": 0,
+    "seconds": 7.47,
+    "log": "lexer-gate-03.txt"
+  },
+  {
+    "command": "make spec-bodies",
+    "exit": 0,
+    "seconds": 32.53,
+    "log": "lexer-gate-04.txt"
+  },
+  {
+    "command": "make spec-quoting",
+    "exit": 0,
+    "seconds": 33.88,
+    "log": "lexer-gate-05.txt"
+  },
+  {
+    "command": "make spec-trivia",
+    "exit": 0,
+    "seconds": 30.93,
+    "log": "lexer-gate-06.txt"
+  },
+  {
+    "command": "make spec-directives",
+    "exit": 0,
+    "seconds": 37.0,
+    "log": "lexer-gate-07.txt"
+  },
+  {
+    "command": "make spec-strings",
+    "exit": 0,
+    "seconds": 27.5,
+    "log": "lexer-gate-08.txt"
+  },
+  {
+    "command": "make spec-params",
+    "exit": 0,
+    "seconds": 71.4,
+    "log": "lexer-gate-09.txt"
+  },
+  {
+    "command": "make spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 99.94,
+    "log": "lexer-gate-10.txt"
+  },
+  {
+    "command": "make spec-cli-report",
+    "exit": 0,
+    "seconds": 23.65,
+    "log": "lexer-gate-11.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 59.57,
+    "log": "lexer-gate-12.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-semantic-values",
+    "exit": 0,
+    "seconds": 96.16,
+    "log": "lexer-gate-13.txt"
+  },
+  {
+    "command": "make spec-vendor-intake",
+    "exit": 0,
+    "seconds": 5.09,
+    "log": "lexer-gate-14.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-vendor-inline",
+    "exit": 0,
+    "seconds": 148.6,
+    "log": "lexer-gate-15.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-rules",
+    "exit": 0,
+    "seconds": 70.4,
+    "log": "lexer-gate-16.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-cli",
+    "exit": 0,
+    "seconds": 31.48,
+    "log": "lexer-gate-17.txt"
+  },
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.22,
+    "log": "lexer-gate-18.txt"
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 4.27,
+    "log": "lexer-gate-19.txt"
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 9.12,
+    "log": "lexer-gate-20.txt"
+  }
+]

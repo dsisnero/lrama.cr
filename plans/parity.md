@@ -5,8 +5,8 @@
 - **Current focus — U0 vendor update preflight:** qualify the update on main
   before adding E2. [Active packet](../docs/handoff/vendor/U0.md) and
   [comparison/toolchain gate](../docs/receipts/vendor-update-preflight/README.md).
-  The isolated update branch passes typed stdlib, state/table and unit-policy acceptance.
-  Raw-string/chunk qualification and vendor/ledger migration remain open; E2 stays paused.
+  The isolated update branch passes typed stdlib, state/table, unit-policy and raw-string intake.
+  Full identity review and vendor/ledger migration remain open; E2 stays paused.
 - **Latest gates:** lint 283; default/actual Logos 1,930 each; full serial CRG,
   typed consumers, generated features, params and CLI lifecycle pass. Fresh committed
   clone inventory passes 1,982 rows/17 known warnings. Root inventory retains the
@@ -15,9 +15,9 @@
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
 - **Next up — U0 (active; migration gated):**
-  1. Qualify [raw-string/chunk capture](../docs/handoff/vendor/LEXER.md), spans and reference exclusions.
-     `chore/vendor-main-update` (`56b731e`) passes [unit-policy acceptance](../docs/receipts/vendor-unit-rules/README.md).
-  2. Review the full real Porting migration, qualify changed supported behavior
+  1. Review all 418 changed/257 retired/2,327 added identities and 334 stale claims.
+     `chore/vendor-main-update` (`8c09264`) passes [lexer acceptance](../docs/receipts/vendor-lexer/README.md).
+  2. Apply the reviewed real Porting migration, reverify affected claims
      and complete main acceptance; merge main → core → ergonomics with gates.
   3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md)
      only after U0 exits. Keep conveniences here and the root store/stash intact.
