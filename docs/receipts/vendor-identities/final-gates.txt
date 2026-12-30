@@ -1,0 +1,14 @@
+crystal tool format --check src spec
+./bin/ameba src spec
+Inspecting 243 files
+...................................................................................................................................................................................................................................................
+Finished in 865.14 milliseconds
+243 inspected, 0 failures
+crystal spec
+Finished in 1.42 seconds
+1864 examples, 0 failures, 0 errors, 0 pending
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+ruby scripts/porting.rb inventory
+declaration discovery is complete; 17 test-provider report(s) failed
+SQLite inventory passed (1982 rows; source pin/digest, references and export match).

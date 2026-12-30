@@ -1,0 +1,51 @@
+{
+  "from_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "to_pin": "15a5a018d11f59d04503b7591ce716d35f2bb565",
+  "proposal_sha256": "22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7",
+  "tracked": 1982,
+  "compared": 1982,
+  "unchanged": 1307,
+  "changed": 418,
+  "retired": 257,
+  "added": 2327,
+  "report_units": 3002,
+  "mapped_identities": 142,
+  "mapped_statuses": {
+    "partial": 140,
+    "intentional_divergence": 2
+  },
+  "unmapped_retirements": 115,
+  "survivors_preserved_exactly": 1725,
+  "mapped_decisions_and_references_preserved": true,
+  "rehearsal_rows": 4052,
+  "rehearsal_statuses": {
+    "skipped": 41,
+    "intentional_divergence": 233,
+    "partial": 1359,
+    "ported": 234,
+    "missing": 2185
+  },
+  "stale": {
+    "count": 334,
+    "pending": 334,
+    "certified": 0,
+    "verification_configured": true,
+    "verification_profile": "lrama-counter",
+    "policies_configured": 1,
+    "missing_policies": 334,
+    "by_priority": {
+      "0": 77,
+      "1": 257
+    },
+    "by_kind": {
+      "constant": 2,
+      "method": 162,
+      "namespace": 60,
+      "test": 17,
+      "type": 93
+    }
+  },
+  "idempotent_replay_unchanged": true,
+  "canonical_migration_applied": false,
+  "baseline_sha256": "11b0d98b44528432438d53b4ad286dec11afcb7f9a92ffe96ff0c0e95d68e83e"
+}

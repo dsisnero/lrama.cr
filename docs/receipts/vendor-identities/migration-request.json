@@ -1,0 +1,584 @@
+{
+  "version": 1,
+  "old_id": "spec/ielr/differential_spec.rb::test::detects a change in #{artifact} [rspec:1953]",
+  "new_id": "spec/ielr/differential_spec.rb::test::detects a change in #{artifact} [rspec:1958]",
+  "proposal_sha256": "22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7",
+  "reviewer": "Codex",
+  "basis": "Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.",
+  "mappings": [
+    {
+      "old_id": "spec/ielr/differential_spec.rb::test::detects a change in #{artifact} [rspec:1953]",
+      "new_id": "spec/ielr/differential_spec.rb::test::detects a change in #{artifact} [rspec:1958]"
+    },
+    {
+      "old_id": "spec/ielr/grammar_spec.rb::test::builds parser tables for seed #{seed} [rspec:3352]",
+      "new_id": "spec/ielr/grammar_spec.rb::test::builds parser tables for seed #{seed} [rspec:3359]"
+    },
+    {
+      "old_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:1686]",
+      "new_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:12818]"
+    },
+    {
+      "old_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:257]",
+      "new_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:1309]"
+    },
+    {
+      "old_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after discarding #{lr_type} reduction lookaheads [rspec:5455]",
+      "new_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after discarding #{lr_type} reduction lookaheads [rspec:16587]"
+    },
+    {
+      "old_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after resolving a previously recorded #{lr_type} shift conflict [rspec:4998]",
+      "new_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after resolving a previously recorded #{lr_type} shift conflict [rspec:16130]"
+    },
+    {
+      "old_id": "spec/lrama/context_spec.rb::test::builds #{lr_type} tables for duplicate alternatives #{alternatives.inspect} [rspec:12360]",
+      "new_id": "spec/lrama/context_spec.rb::test::builds #{lr_type} tables for duplicate alternatives #{alternatives.inspect} [rspec:13014]"
+    },
+    {
+      "old_id": "spec/lrama/context_spec.rb::test::omits #{lr_type} reductions already discarded by precedence [rspec:10068]",
+      "new_id": "spec/lrama/context_spec.rb::test::omits #{lr_type} reductions already discarded by precedence [rspec:10722]"
+    },
+    {
+      "old_id": "spec/lrama/context_spec.rb::test::resolves #{lr_type} R/R conflicts by rule order with #{rules.lines.first.strip} first [rspec:11361]",
+      "new_id": "spec/lrama/context_spec.rb::test::resolves #{lr_type} R/R conflicts by rule order with #{rules.lines.first.strip} first [rspec:12015]"
+    },
+    {
+      "old_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:11632]",
+      "new_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:12879]"
+    },
+    {
+      "old_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:14388]",
+      "new_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:15635]"
+    },
+    {
+      "old_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:17203]",
+      "new_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:18450]"
+    },
+    {
+      "old_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:2052]",
+      "new_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:3299]"
+    },
+    {
+      "old_id": "spec/lrama/counterexamples_spec.rb::test::finds both derivations for duplicate alternatives #{alternatives.inspect} [rspec:243]",
+      "new_id": "spec/lrama/counterexamples_spec.rb::test::finds both derivations for duplicate alternatives #{alternatives.inspect} [rspec:1490]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/code_spec.rb::test::preserves multibyte text when translating references with suffix #{suffix.inspect} [rspec:8852]",
+      "new_id": "spec/lrama/grammar/code_spec.rb::test::preserves multibyte text when translating references with suffix #{suffix.inspect} [rspec:9855]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10045]",
+      "new_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:11048]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:14335]",
+      "new_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:16148]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:9412]",
+      "new_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10415]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:9620]",
+      "new_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10623]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:9810]",
+      "new_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10813]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/code_spec.rb::test::uses the default semantic value type [rspec:13548]",
+      "new_id": "spec/lrama/grammar/code_spec.rb::test::uses the default semantic value type [rspec:15329]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:12021]",
+      "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:13315]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:14245]",
+      "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:18046]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:15431]",
+      "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:19232]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:16325]",
+      "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:20126]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:17202]",
+      "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:21003]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:18100]",
+      "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:21901]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:6497]",
+      "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:7791]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:9550]",
+      "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:10844]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by id [rspec:4836]",
+      "new_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by id [rspec:4847]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::prefers symbol destructors over tag destructors with tag_first=#{tag_first} [rspec:7797]",
+      "new_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::prefers symbol destructors over tag destructors with tag_first=#{tag_first} [rspec:7808]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:4993]",
+      "new_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:5004]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:6319]",
+      "new_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:6330]"
+    },
+    {
+      "old_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::returns nil if symbol not found [rspec:5978]",
+      "new_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::returns nil if symbol not found [rspec:5989]"
+    },
+    {
+      "old_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:1703]",
+      "new_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:3306]"
+    },
+    {
+      "old_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:5772]",
+      "new_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:6941]"
+    },
+    {
+      "old_id": "spec/lrama/grammar_spec.rb::test::raises error with all messages joined [rspec:3132]",
+      "new_id": "spec/lrama/grammar_spec.rb::test::raises error with all messages joined"
+    },
+    {
+      "old_id": "spec/lrama/grammar_spec.rb::test::raises error with message [rspec:2213]",
+      "new_id": "spec/lrama/grammar_spec.rb::test::raises error with message [rspec:3816]"
+    },
+    {
+      "old_id": "spec/lrama/integration_spec.rb::test::does not create errors from discarded shifts in #{lr_type} parsers [rspec:3220]",
+      "new_id": "spec/lrama/integration_spec.rb::test::does not create errors from discarded shifts in #{lr_type} parsers [rspec:6135]"
+    },
+    {
+      "old_id": "spec/lrama/integration_spec.rb::test::honors discarded reduction lookaheads in #{lr_type} parsers [rspec:3884]",
+      "new_id": "spec/lrama/integration_spec.rb::test::honors discarded reduction lookaheads in #{lr_type} parsers [rspec:6799]"
+    },
+    {
+      "old_id": "spec/lrama/integration_spec.rb::test::prefers the earlier empty rule in #{lr_type} R/R conflicts [rspec:4552]",
+      "new_id": "spec/lrama/integration_spec.rb::test::prefers the earlier empty rule in #{lr_type} R/R conflicts [rspec:8094]"
+    },
+    {
+      "old_id": "spec/lrama/integration_spec.rb::test::preserves nonassociative errors after removing obsolete #{lr_type} S/R conflicts [rspec:2532]",
+      "new_id": "spec/lrama/integration_spec.rb::test::preserves nonassociative errors after removing obsolete #{lr_type} S/R conflicts [rspec:5447]"
+    },
+    {
+      "old_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:8742]",
+      "new_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:14221]"
+    },
+    {
+      "old_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:9284]",
+      "new_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:14763]"
+    },
+    {
+      "old_id": "spec/lrama/integration_spec.rb::test::works without errors [rspec:14238]",
+      "new_id": "spec/lrama/integration_spec.rb::test::works without errors"
+    },
+    {
+      "old_id": "spec/lrama/lexer/token/user_code_spec.rb::test::ignores references in a continued line comment with #{newline.inspect} [rspec:4493]",
+      "new_id": "spec/lrama/lexer/token/user_code_spec.rb::test::ignores references in a continued line comment with #{newline.inspect} [rspec:4715]"
+    },
+    {
+      "old_id": "spec/lrama/lexer_spec.rb::test::(anonymous it) [rspec:40895]",
+      "new_id": "spec/lrama/lexer_spec.rb::test::(anonymous it) [rspec:41637]"
+    },
+    {
+      "old_id": "spec/lrama/lexer_spec.rb::test::finds the action terminator after #{code.inspect} [rspec:36447]",
+      "new_id": "spec/lrama/lexer_spec.rb::test::finds the action terminator after #{code.inspect} [rspec:36486]"
+    },
+    {
+      "old_id": "spec/lrama/lexer_spec.rb::test::lexes an action containing an escaped C string in #{code.inspect} [rspec:38754]",
+      "new_id": "spec/lrama/lexer_spec.rb::test::lexes an action containing an escaped C string in #{code.inspect} [rspec:38836]"
+    },
+    {
+      "old_id": "spec/lrama/lexer_spec.rb::test::lexes the escaped string alias #{literal.inspect} [rspec:39710]",
+      "new_id": "spec/lrama/lexer_spec.rb::test::lexes the escaped string alias #{literal.inspect} [rspec:39792]"
+    },
+    {
+      "old_id": "spec/lrama/lexer_spec.rb::test::preserves C operators and comments in #{code.inspect} [rspec:42717]",
+      "new_id": "spec/lrama/lexer_spec.rb::test::preserves C operators and comments in #{code.inspect} [rspec:43459]"
+    },
+    {
+      "old_id": "spec/lrama/lexer_spec.rb::test::rejects an unterminated C comment #{code.inspect} before #{end_symbol.inspect} [rspec:42026]",
+      "new_id": "spec/lrama/lexer_spec.rb::test::rejects an unterminated C comment #{code.inspect} before #{end_symbol.inspect} [rspec:42768]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:10049]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:13054]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:9689]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:12694]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:6830]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:9835]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:8343]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:11348]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:9246]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:12251]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:15353]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:19587]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:15742]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:19976]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:16135]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:20369]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:5297]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:8302]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:7225]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:10230]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:8643]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:11648]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:9458]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:12463]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:5790]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:8795]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:8941]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:11946]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:14262]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:17267]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:14600]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:17605]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::doesn [rspec:11172]",
+      "new_id": "spec/lrama/output_spec.rb::test::doesn [rspec:15830]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::doesn [rspec:11793]",
+      "new_id": "spec/lrama/output_spec.rb::test::doesn [rspec:16451]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:5083]",
+      "new_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:8012]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:6252]",
+      "new_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:9181]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:10739]",
+      "new_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:13668]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:9967]",
+      "new_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:12896]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:173060]",
+      "new_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:194134]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:173675]",
+      "new_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:194749]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::allows one %prec per alternative and resets the state between rules [rspec:172469]",
+      "new_id": "spec/lrama/parser_spec.rb::test::allows one %prec per alternative and resets the state between rules [rspec:193543]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::assigns unused token codes like Bison for #{declarations.inspect} [rspec:200316]",
+      "new_id": "spec/lrama/parser_spec.rb::test::assigns unused token codes like Bison for #{declarations.inspect} [rspec:221657]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::attaches an additional literal to a later named token: #{declaration.inspect} [rspec:40618]",
+      "new_id": "spec/lrama/parser_spec.rb::test::attaches an additional literal to a later named token: #{declaration.inspect} [rspec:42455]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:195138]",
+      "new_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:216212]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:195814]",
+      "new_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:216888]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands inlining rules [rspec:146811]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands inlining rules [rspec:159949]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:100473]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:103251]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:102821]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:105599]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:105294]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:108072]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:113827]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:116626]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:117316]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:120115]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:121958]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:124757]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:124854]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:137486]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:128012]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:140644]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:132467]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:145099]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:74690]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:78092]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:78753]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:82155]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:82512]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:85914]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:96484]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:99262]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::expands suffixes in every argument position and in rule definitions [rspec:50403]",
+      "new_id": "spec/lrama/parser_spec.rb::test::expands suffixes in every argument position and in rule definitions [rspec:54566]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:174289]",
+      "new_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:195363]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:180453]",
+      "new_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:201527]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::preserves each suffixed argument [rspec:50867]",
+      "new_id": "spec/lrama/parser_spec.rb::test::preserves each suffixed argument [rspec:55030]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::preserves metadata when repeating a numbered token: #{declaration.inspect} [rspec:38064]",
+      "new_id": "spec/lrama/parser_spec.rb::test::preserves metadata when repeating a numbered token: #{declaration.inspect} [rspec:39901]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::preserves the EOF symbol when naming token zero#{alias_name} [rspec:40123]",
+      "new_id": "spec/lrama/parser_spec.rb::test::preserves the EOF symbol when naming token zero#{alias_name} [rspec:41960]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::preserves token metadata across declarations: #{declarations.inspect} [rspec:36524]",
+      "new_id": "spec/lrama/parser_spec.rb::test::preserves token metadata across declarations: #{declarations.inspect} [rspec:38279]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:135204]",
+      "new_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:147836]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:135460]",
+      "new_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:148092]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:191853]",
+      "new_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:212927]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:197147]",
+      "new_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:218488]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:197791]",
+      "new_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:219132]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:198379]",
+      "new_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:219720]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::rejects #{description} [rspec:193732]",
+      "new_id": "spec/lrama/parser_spec.rb::test::rejects #{description} [rspec:214806]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:172101]",
+      "new_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:193175]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:199204]",
+      "new_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:220545]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::rejects a duplicate token code when the rule uses #{rhs.inspect} [rspec:39094]",
+      "new_id": "spec/lrama/parser_spec.rb::test::rejects a duplicate token code when the rule uses #{rhs.inspect} [rspec:40931]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::rejects a redeclared token type: #{declarations.inspect} [rspec:37624]",
+      "new_id": "spec/lrama/parser_spec.rb::test::rejects a redeclared token type: #{declarations.inspect} [rspec:39461]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::rejects an out-of-range character code in #{literal.inspect} [rspec:7820]",
+      "new_id": "spec/lrama/parser_spec.rb::test::rejects an out-of-range character code in #{literal.inspect} [rspec:7922]"
+    },
+    {
+      "old_id": "spec/lrama/parser_spec.rb::test::rejects assigning an occupied code to an existing token: #{declaration} [rspec:39456]",
+      "new_id": "spec/lrama/parser_spec.rb::test::rejects assigning an occupied code to an existing token: #{declaration} [rspec:41293]"
+    },
+    {
+      "old_id": "spec/lrama/state_spec.rb::test::keeps unconditional, empty and conditional contributions distinct with reverse order #{reverse} [rspec:29800]",
+      "new_id": "spec/lrama/state_spec.rb::test::keeps unconditional, empty and conditional contributions distinct with reverse order #{reverse} [rspec:20267]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:19707]",
+      "new_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:22924]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:27395]",
+      "new_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:30702]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:32517]",
+      "new_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:35824]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:33882]",
+      "new_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:37189]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:70406]",
+      "new_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:68858]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:74294]",
+      "new_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:72746]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:76535]",
+      "new_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:74987]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:80915]",
+      "new_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:79367]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::reports #{shared_token ?  [rspec:38927]",
+      "new_id": "spec/lrama/states_spec.rb::test::reports #{shared_token ?  [rspec:42505]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::reports only remaining #{lr_type} S/R conflicts after #{description} [rspec:35989]",
+      "new_id": "spec/lrama/states_spec.rb::test::reports only remaining #{lr_type} S/R conflicts after #{description} [rspec:39296]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::repropagates changed and new annotations to every predecessor when contributions become #{contributions.inspect} [rspec:57782]",
+      "new_id": "spec/lrama/states_spec.rb::test::repropagates changed and new annotations to every predecessor when contributions become #{contributions.inspect} [rspec:62357]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::resolved as  [rspec:43267]",
+      "new_id": "spec/lrama/states_spec.rb::test::resolved as  [rspec:46845]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::reuses lookahead sets without changing transitions or tables for #{description} when no states split [rspec:67166]",
+      "new_id": "spec/lrama/states_spec.rb::test::reuses lookahead sets without changing transitions or tables for #{description} when no states split [rspec:65618]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::splits nested reductions with the shared tail #{rhs} without conflicts [rspec:9851]",
+      "new_id": "spec/lrama/states_spec.rb::test::splits nested reductions with the shared tail #{rhs} without conflicts [rspec:13068]"
+    },
+    {
+      "old_id": "spec/lrama/states_spec.rb::test::splits reductions with the shared RHS #{rhs} without conflicts [rspec:8221]",
+      "new_id": "spec/lrama/states_spec.rb::test::splits reductions with the shared RHS #{rhs} without conflicts [rspec:11532]"
+    },
+    {
+      "old_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:2049]",
+      "new_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:2792]"
+    },
+    {
+      "old_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:2288]",
+      "new_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:3031]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:7429]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:10434]"
+    },
+    {
+      "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:8013]",
+      "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:11018]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:8645]",
+      "new_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:11574]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:8926]",
+      "new_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:11855]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:9205]",
+      "new_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:12134]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:9471]",
+      "new_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:12400]"
+    },
+    {
+      "old_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:9728]",
+      "new_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:12657]"
+    },
+    {
+      "old_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:1192]",
+      "new_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:2711]"
+    },
+    {
+      "old_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:1276]",
+      "new_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:2795]"
+    }
+  ],
+  "expected_revision": {
+    "project_id": "ab33d2db409c62f5c2c375ad50818ac5",
+    "number": 0
+  },
+  "operation_id": "u0-reviewed-identities-142",
+  "dry_run": false
+}
