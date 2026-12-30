@@ -7,12 +7,12 @@
   accepted old-pin scope is not whole-port completion; 1,449 partial rows remain.
   [Active packet](../docs/handoff/vendor/U0.md), [evidence](../docs/receipts/vendor-update-preflight/README.md).
 - **Next up — unblock the reviewed migration:**
-  1. Add empty-default/native-conversion Reds in the [inline packet](../docs/handoff/vendor/INLINE.md);
-     finish forwarding/stdlib typing and review 418 changed/257 retired/2,327 added rows.
+  1. Review ten ported retirements in [U0](../docs/handoff/vendor/U0.md), starting with lexer trivia/IELR groups;
+     add analysis/table Reds and review all 418 changed/257 retired/2,327 added rows.
   2. Regenerate/review full delta to `15a5a018`, migrate through real Porting, port
      changed supported behavior and qualify main before merging into core, then ergonomics.
-  [Pure forwarding](../docs/receipts/vendor-inline-forwarding/README.md) passes lint 231/default+Logos 1,712;
-  exact latest-stdlib graph is Red; tagged equivalence is now normal. No vendor/ledger update or forward merge yet.
+  [Typed stdlib integration](../docs/receipts/vendor-typed-stdlib/README.md) passes lint 237/default+Logos 1,734;
+  exact library graph and tagged equivalence are normal. No vendor/ledger update or forward merge yet.
   E2/residual/resolver work stays paused; preserve root store and original stash.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -79,7 +79,7 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [Command stack publication](receipts/command-stack-integration/README.md), complete.
-- **Next phase:** U0 instance identity/stdlib, vendor migration/main qualification, then forward merges.
+- **Next phase:** U0 analysis/identity review, vendor migration/main qualification, then forward merges.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the

@@ -1,0 +1,4 @@
+....
+
+Finished in 4.96 milliseconds
+4 examples, 0 failures, 0 errors, 0 pending

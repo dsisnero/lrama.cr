@@ -1,0 +1,65 @@
+EFFF
+
+Failures:
+
+  1) Inline implicit defaults shifts later numeric references across a multi-symbol implicit rule
+     Failure/Error: grammar.rules.last.translated_code(grammar).to_s.should contain("use((yyvsp[0]))")
+
+       Expected:   " use((yyvsp[-1])); "
+       to include: "use((yyvsp[0]))"
+
+     # spec/vendor_inline_defaults_spec.cr:19
+
+  2) Inline implicit defaults keeps an implicit empty first value instead of returning the following token
+     Failure/Error: grammar.rules.last.token_code.try(&.s_value).to_s.should contain("static YYSTYPE yyzero")
+
+       Expected:   ""
+       to include: "static YYSTYPE yyzero"
+
+     # spec/vendor_inline_defaults_spec.cr:24
+
+  3) Inline implicit defaults rejects a read of an explicit empty inline action with no symbols
+     Failure/Error: expect_raises(Exception, "must assign to $$") do
+
+       Expected Exception but nothing was raised
+
+     # spec/vendor_inline_defaults_spec.cr:28
+
+  4) Inline implicit defaults preserves a named value of a rule without an action
+
+       implicit.y:4:25: Referring symbol `v` is not found.
+          4 | start: plain(A)[v] { use($v); };
+            |                          ^~
+        (ParseError)
+         from src/lrama/lexer/token/base.cr:76:11 in 'invalid_ref'
+         from src/lrama/grammar/rule_builder.cr:300:19 in 'numberize_references'
+         from src/lrama/grammar/rule_builder.cr:115:9 in 'preprocess_references'
+         from src/lrama/grammar/rule_builder.cr:88:9 in 'setup_rules'
+         from src/lrama/grammar.cr:499:29 in 'setup_rules'
+         from src/lrama/grammar.cr:485:7 in 'normalize_rules'
+         from src/lrama/grammar.cr:569:7 in 'prepare'
+         from ./vendor_inline_defaults_spec.cr:6:3 in 'vendor_implicit_grammar'
+         from spec/vendor_inline_defaults_spec.cr:13:15 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:364:14 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+Finished in 3.07 milliseconds
+4 examples, 3 failures, 1 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_inline_defaults_spec.cr:17 # Inline implicit defaults shifts later numeric references across a multi-symbol implicit rule
+crystal spec spec/vendor_inline_defaults_spec.cr:22 # Inline implicit defaults keeps an implicit empty first value instead of returning the following token
+crystal spec spec/vendor_inline_defaults_spec.cr:27 # Inline implicit defaults rejects a read of an explicit empty inline action with no symbols
+crystal spec spec/vendor_inline_defaults_spec.cr:12 # Inline implicit defaults preserves a named value of a rule without an action

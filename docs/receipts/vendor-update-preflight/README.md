@@ -42,7 +42,10 @@ not certify behavior. [Ten ported retirement candidates](ported-retirements-prel
 include removed lexer helpers, changed IELR grouping and state/lookahead helpers;
 no automatic mapping or carried completion is approved by that preliminary review.
 
-Next: review all identity/behavior changes, establish latest-source normative
+The [typed inline/stdlib component](../vendor-typed-stdlib/README.md) now has
+normal graph and generated-runtime acceptance. Vendor/ledger migration remains open.
+
+Next: review all identity/behavior changes, establish latest-source analysis/table normative
 fixtures and Reds, and use only real revision-checked Porting migration/export
 in an isolated store. Qualify main before merging forward into core and ergonomics.
 Do not merge the native child wholesale into main. [Active packet](../../handoff/vendor/U0.md).

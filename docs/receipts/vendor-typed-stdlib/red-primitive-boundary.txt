@@ -1,0 +1,17 @@
+.......F
+
+Failures:
+
+  1) Latest-vendor parameterized defaults and conversion reports an unqualified ordinary primitive conversion before execution
+     Failure/Error: expect_raises(Exception, "Native forwarding conversion to Bool is not qualified") do
+
+       Expected Exception but nothing was raised
+
+     # spec/vendor_default_conversion_spec.cr:66
+
+Finished in 8.09 milliseconds
+8 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_default_conversion_spec.cr:62 # Latest-vendor parameterized defaults and conversion reports an unqualified ordinary primitive conversion before execution

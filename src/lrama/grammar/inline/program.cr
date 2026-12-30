@@ -4,14 +4,20 @@ module Lrama
       # Semantic operands survive subsequent expansions without parsing generated
       # C. User text and its source location stay separate from generated storage.
       class Operand
+        NATIVE_VALUE_TYPES = %w[Bool Char Float32 Float64 Int32 Int64 String Symbol]
+
         getter reference : Reference?
         getter local : String?
         getter tag : Lexer::Token::Tag?
         getter? whole : Bool
         getter? location : Bool
         getter? zero : Bool
+        getter conversion : Lexer::Token::Tag?
+        # Source stack-index references follow a plain forward's value slot;
+        # implicit defaults retain expansion-end indexing.
+        getter? forwarded : Bool
 
-        def initialize(@reference : Reference? = nil, @local : String? = nil, @tag : Lexer::Token::Tag? = nil, @whole : Bool = false, @location : Bool = false, @zero : Bool = false)
+        def initialize(@reference : Reference? = nil, @local : String? = nil, @tag : Lexer::Token::Tag? = nil, @whole : Bool = false, @location : Bool = false, @zero : Bool = false, @conversion : Lexer::Token::Tag? = nil, @forwarded : Bool = false)
         end
 
         def self.zero_value(tag : Lexer::Token::Tag?)
@@ -26,12 +32,12 @@ module Lrama
           new(local: name, location: true)
         end
 
-        def self.slot(index : Int32, tag : Lexer::Token::Tag? = nil)
-          new(Reference.new(type: :dollar, index: index, number: index, first_column: 0, last_column: 0), tag: tag, whole: true)
+        def self.slot(index : Int32, tag : Lexer::Token::Tag? = nil, forwarded : Bool = false)
+          new(Reference.new(type: :dollar, index: index, number: index, first_column: 0, last_column: 0), tag: tag, whole: true, forwarded: forwarded)
         end
 
         def whole_value
-          Operand.new(@reference, @local, @tag, whole: true)
+          Operand.new(@reference, @local, @tag, whole: true, conversion: @conversion, forwarded: @forwarded)
         end
 
         def to_c : String
@@ -49,8 +55,8 @@ module Lrama
         def rewrite(index : Int32, size : Int32, replacement : Operand, location : Operand? = nil) : Operand
           ref = @reference
           return self unless ref && (position = ref.index) && position > index
-          if position == index + 1 && ref.type == :dollar
-            if value = replace_value(ref, replacement)
+          if position == index + 1
+            if value = replace_inline_reference(ref, replacement)
               return value
             end
           end
@@ -61,18 +67,30 @@ module Lrama
           shifted = ref.dup
           shifted.index = position + size - 1
           shifted.number = shifted.index
-          Operand.new(shifted, tag: @tag, whole: @whole, location: @location)
+          Operand.new(shifted, tag: @tag, whole: @whole, location: @location, conversion: @conversion, forwarded: @forwarded)
+        end
+
+        private def replace_inline_reference(ref, replacement) : Operand?
+          case ref.type
+          when :dollar
+            replace_value(ref, replacement)
+          when :index
+            return unless replacement.forwarded?
+            shifted = ref.dup
+            shifted.index = shifted.number = replacement.reference.try(&.index) || ref.index
+            Operand.new(shifted, tag: @tag, whole: @whole, location: @location, conversion: @conversion, forwarded: @forwarded)
+          end
         end
 
         private def replace_value(ref, replacement) : Operand?
           if replacement.local
-            return Operand.new(local: replacement.local, tag: ref.ex_tag.as?(Lexer::Token::Tag) || replacement.tag, whole: @whole)
+            return Operand.new(local: replacement.local, tag: ref.ex_tag.as?(Lexer::Token::Tag) || replacement.tag, whole: @whole, conversion: @conversion, forwarded: @forwarded)
           end
           if target = replacement.reference
             forwarded = ref.dup
             forwarded.index = forwarded.number = target.index
             forwarded.ex_tag ||= replacement.tag
-            Operand.new(forwarded, whole: @whole)
+            Operand.new(forwarded, whole: @whole, conversion: @conversion, forwarded: @forwarded)
           end
         end
       end
@@ -183,6 +201,13 @@ module Lrama
         def to_c : String
           render(&.to_c)
         end
+
+        def inline_to_c(caller_line : Int32? = nil) : String
+          text = to_c
+          line = @location.try(&.first_line)
+          return text if text.empty? || !line
+          "\n#line #{line}\n#{text}\n#line #{caller_line || line}\n"
+        end
       end
 
       class Prefix
@@ -211,7 +236,7 @@ module Lrama
         getter default_location : LocationRange?
         getter location_setup : Array(LocationDefinition)
 
-        def initialize(@prefixes : Array(Prefix), @body : Text, @initial : Operand? = nil, @default_location : LocationRange? = nil, @location_setup = [] of LocationDefinition)
+        def initialize(@prefixes : Array(Prefix), @body : Text, @initial : Operand? = nil, @default_location : LocationRange? = nil, @location_setup = [] of LocationDefinition, @inline_body : Bool = false, @caller_line : Int32? = nil)
         end
 
         def expand(index : Int32, size : Int32, prefix : Prefix?, value : Operand, default_value : Bool = true, location : Operand? = nil)
@@ -221,7 +246,7 @@ module Lrama
           initial = @initial.try(&.rewrite(index, size, value, location))
           initial ||= value.whole_value if default_value && index == 0
           Program.new(before + (prefix ? [prefix] : [] of Prefix) + rewritten, body, initial,
-            @default_location.try(&.rewrite(index, size, value, location)), @location_setup.map(&.rewrite(index, size, value, location)))
+            @default_location.try(&.rewrite(index, size, value, location)), @location_setup.map(&.rewrite(index, size, value, location)), @inline_body, @caller_line)
         end
 
         def to_c : String
@@ -239,7 +264,7 @@ module Lrama
                   output << " { static YYSTYPE yyzero; #{prefix.local} = yyzero; }"
                 end
               end
-              output << " { " << prefix.body.to_c << " } "
+              output << " { " << prefix.body.inline_to_c(@body.location.try(&.first_line)) << " } "
             end
             if initial = @initial
               output << initial_value_to_c("yyval", initial)
@@ -247,7 +272,7 @@ module Lrama
             if location = @default_location
               output << location.to_c("@$")
             end
-            output << @body.to_c
+            output << (@inline_body ? @body.inline_to_c(@caller_line) : @body.to_c)
           end
         end
 
@@ -310,7 +335,7 @@ module Lrama
         end
 
         def with_location_setup(definitions : Array(LocationDefinition))
-          Program.new(@prefixes, @body, @initial, @default_location, (definitions + @location_setup).uniq(&.name))
+          Program.new(@prefixes, @body, @initial, @default_location, (definitions + @location_setup).uniq(&.name), @inline_body, @caller_line)
         end
 
         def validate_tags!(rule_name : String, location : Lexer::Location)

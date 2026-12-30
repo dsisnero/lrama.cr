@@ -1,0 +1,7 @@
+--- ../vendor-update-logs/default-inline-index-source.txt	2026-12-29 18:14:53
++++ ../vendor-update-logs/default-inline-index-native-red.txt	2026-12-29 18:14:54
+@@ -1,3 +1,3 @@
+-value=-2
++value=-1
+ ticks=0
+ status=0

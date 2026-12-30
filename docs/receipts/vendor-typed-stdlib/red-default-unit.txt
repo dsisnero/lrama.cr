@@ -1,0 +1,221 @@
+FF
+
+Failures:
+
+  1) Latest-vendor parameterized defaults and conversion zero initializes an empty typed ordinary instance
+     Failure/Error: code.should_not be_nil
+
+       Expected: nil not to be nil
+
+     # spec/vendor_default_conversion_spec.cr:16
+
+  2) Latest-vendor parameterized defaults and conversion emits a native numeric conversion for an explicitly retagged forward
+     Failure/Error: output.to_s.should contain(".to_f64")
+
+       Expected:   "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "class DefaultParser < Lrama::Runtime::Parser\n" +
+       "\n" +
+       "\n" +
+       "  YYSYMBOL_YYEOF = 0\n" +
+       "\n" +
+       "  YYSYMBOL_YYerror = 1\n" +
+       "\n" +
+       "  YYSYMBOL_YYUNDEF = 2\n" +
+       "\n" +
+       "  YYSYMBOL_A = 3\n" +
+       "\n" +
+       "  YYSYMBOL_YYACCEPT = 4\n" +
+       "\n" +
+       "  YYSYMBOL_5_1 = 5\n" +
+       "\n" +
+       "  YYSYMBOL_6_2 = 6\n" +
+       "\n" +
+       "  YYSYMBOL_start = 7\n" +
+       "\n" +
+       "  YYEMPTY = -2\n" +
+       "  YYERROR = 1\n" +
+       "  YYEOF = 0\n" +
+       "  YYNTOKENS = 4\n" +
+       "\n" +
+       "  YYPACT = [-3, -4, 1, -4, -4, -1, -4]\n" +
+       "  YYPGOTO = [-4, -4, -4, -4]\n" +
+       "  YYDEFACT = [0, 2, 0, 3, 1, 0, 4]\n" +
+       "  YYDEFGOTO = [0, 3, 5, 2]\n" +
+       "  YYTABLE = [1, 4, 6]\n" +
+       "  YYCHECK = [3, 0, 3]\n" +
+       "  YYR1 = [0, 4, 5, 6, 7]\n" +
+       "  YYR2 = [0, 2, 0, 0, 4]\n" +
+       "  YYLAST = 2\n" +
+       "  YYPACT_NINF = -4\n" +
+       "  YYTABLE_NINF = -1\n" +
+       "  YYFINAL = 4\n" +
+       "  ERROR_RECOVERY = false\n" +
+       "  HAS_LOCATIONS = false\n" +
+       "\n" +
+       "  def yypact : Array(Int32)\n" +
+       "    YYPACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypgoto : Array(Int32)\n" +
+       "    YYPGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefact : Array(Int32)\n" +
+       "    YYDEFACT\n" +
+       "  end\n" +
+       "\n" +
+       "  def yydefgoto : Array(Int32)\n" +
+       "    YYDEFGOTO\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable : Array(Int32)\n" +
+       "    YYTABLE\n" +
+       "  end\n" +
+       "\n" +
+       "  def yycheck : Array(Int32)\n" +
+       "    YYCHECK\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr1 : Array(Int32)\n" +
+       "    YYR1\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyr2 : Array(Int32)\n" +
+       "    YYR2\n" +
+       "  end\n" +
+       "\n" +
+       "  def yylast : Int32\n" +
+       "    YYLAST\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyntokens : Int32\n" +
+       "    YYNTOKENS\n" +
+       "  end\n" +
+       "\n" +
+       "  def yypact_ninf : Int32\n" +
+       "    YYPACT_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yytable_ninf : Int32\n" +
+       "    YYTABLE_NINF\n" +
+       "  end\n" +
+       "\n" +
+       "  def yyfinal : Int32\n" +
+       "    YYFINAL\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_symbol : Int32\n" +
+       "    YYERROR\n" +
+       "  end\n" +
+       "\n" +
+       "  def eof_symbol : Int32\n" +
+       "    YYEOF\n" +
+       "  end\n" +
+       "\n" +
+       "  def error_recovery? : Bool\n" +
+       "    ERROR_RECOVERY\n" +
+       "  end\n" +
+       "\n" +
+       "   def has_locations? : Bool\n" +
+       "     HAS_LOCATIONS\n" +
+       "    end\n" +
+       "\n" +
+       "    protected def token_name(sym : Int32) : String\n" +
+       "    case sym\n" +
+       "    \n" +
+       "    when 0\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 1\n" +
+       "      \"256\"\n" +
+       "    \n" +
+       "    when 2\n" +
+       "      \"257\"\n" +
+       "    \n" +
+       "    when 3\n" +
+       "      \"258\"\n" +
+       "    \n" +
+       "    when 4\n" +
+       "      \"0\"\n" +
+       "    \n" +
+       "    when 5\n" +
+       "      \"1\"\n" +
+       "    \n" +
+       "    when 6\n" +
+       "      \"2\"\n" +
+       "    \n" +
+       "    when 7\n" +
+       "      \"3\"\n" +
+       "    \n" +
+       "    else\n" +
+       "      \"token#\#{sym}\"\n" +
+       "    end\n" +
+       "  end\n" +
+       "  \n" +
+       "\n" +
+       "  CST_ENABLED = false\n" +
+       "  \n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "\n" +
+       "  def reduce(rule : Int32, values : Array(Lrama::Runtime::Value), locations : Array(Lrama::Runtime::Location?)) : Lrama::Runtime::Value\n" +
+       "    stack_base = values.size - yyr2[rule]\n" +
+       "    case rule\n" +
+       "    when 0\n" +
+       "      nil\n" +
+       "\n" +
+       "    when 1\n" +
+       "      # $accept -> start YYEOF\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 2\n" +
+       "      # @1 -> ε\n" +
+       "      stack_base = values.size - 1\n" +
+       "      result = nil\n" +
+       "      result = value_stack[stack_base + 0]\n" +
+       "       result = value_stack[stack_base + 0];\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 3\n" +
+       "      # $@2 -> ε\n" +
+       "      stack_base = values.size - 2\n" +
+       "      result = nil\n" +
+       "       consume(value_stack[stack_base + 1].as(Float64));\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    when 4\n" +
+       "      # start -> A @1 $@2 A\n" +
+       "      result = value_stack[stack_base + 0]?\n" +
+       "      result = value_stack[stack_base + 1]\n" +
+       "      result\n" +
+       "\n" +
+       "\n" +
+       "    else\n" +
+       "      nil\n" +
+       "    end\n" +
+       "  end\n" +
+       "end\n" +
+       "\n" +
+       "\n"
+       to include: ".to_f64"
+
+     # spec/vendor_default_conversion_spec.cr:26
+
+Finished in 5.73 milliseconds
+2 examples, 2 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_default_conversion_spec.cr:12 # Latest-vendor parameterized defaults and conversion zero initializes an empty typed ordinary instance
+crystal spec spec/vendor_default_conversion_spec.cr:20 # Latest-vendor parameterized defaults and conversion emits a native numeric conversion for an explicitly retagged forward

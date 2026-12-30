@@ -674,9 +674,7 @@ module Lrama
         @grammar.nodes << Grammar::Node::ParameterizedRule.new(name: rule_name, parameters: [] of Lexer::Token::Base, rhs_list: rhs_list, is_inline: true, location: merge_rhs_locations(@declaration_location, last))
       when :IDENTIFIER
         rule_name = token[1].text_value
-        expect_token("(")
-        args = parse_rule_args
-        expect_token(")")
+        args = parse_parameterized_parameters(inline)
         tag = nil
         tag_token = next_token
         if tag_token && tag_token[0] == :TAG
@@ -693,6 +691,19 @@ module Lrama
       end
 
       consume_semicolons(required: @section == :rules)
+    end
+
+    private def parse_parameterized_parameters(inline : Bool)
+      token = next_token
+      if token && token[0] == "("
+        args = parse_rule_args
+        expect_token(")")
+        args
+      else
+        syntax_error(token) unless inline
+        unread_token(token) if token
+        [] of Lexer::Token::Base
+      end
     end
 
     private def parameterized_last_location(rhs_list : Array(Array(Grammar::Node::Base)), fallback : Lexer::Location)

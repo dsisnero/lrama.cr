@@ -5,6 +5,7 @@ entry = JSON.parse(File.read(ARGV[3]? || "spec/fixtures/vendor/inline_execution.
 projection = ARGV[2]? == "c"
 file = Lrama::Lexer::GrammarFile.new("inline_execution.y", entry[projection ? "source" : "native"].as_s)
 grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(file)).parse
+Lrama::Stdlib.merge_into(grammar)
 grammar.prepare
 grammar.validate!
 if projection
@@ -20,7 +21,8 @@ states = Lrama::States.new(grammar)
 states.compute
 File.open(ARGV[0], "w") do |output|
   output.puts "require \"../../src/lrama/runtime\""
-  Lrama::Generator::Crystal.new(grammar, Lrama::TableBuilder.new(states, grammar).to_tables, "VendorInlineParser").render(output)
+  Lrama::Generator::Crystal.new(grammar, Lrama::TableBuilder.new(states, grammar).to_tables, "VendorInlineParser",
+    error_recovery: entry["recovery"]?.try(&.as_bool) || false).render(output)
   output.puts "counter = VendorInlineCounter.new"
   output.puts "parser = VendorInlineParser.new(counter)"
   output.puts "status = parser.parse(VendorInlineParserLexer.new(#{entry["input"].as_s.inspect}))"

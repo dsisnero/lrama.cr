@@ -1,0 +1,14 @@
+Unhandled exception: inline_execution.y:17:19: parse error on value '<Int32>' (TAG)
+  17 | %rule %inline none <Int32>: %empty { $$ = 9; };
+     |                    ^~~~~~~
+ (ParseError)
+  from src/lrama/grammar_parser.cr:1133:7 in 'syntax_error'
+  from src/lrama/grammar_parser.cr:388:7 in 'expect_token'
+  from src/lrama/grammar_parser.cr:677:9 in 'parse_rule_declaration'
+  from src/lrama/grammar_parser.cr:113:9 in 'handle_declaration_token'
+  from src/lrama/grammar_parser.cr:80:17 in 'handle_token'
+  from src/lrama/grammar_parser.cr:67:9 in 'parse'
+  from scripts/audit/vendor_inline_execution.cr:7:11 in '__crystal_main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:174:5 in 'main_user_code'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:160:7 in 'main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'

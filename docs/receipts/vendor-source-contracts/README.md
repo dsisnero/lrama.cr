@@ -54,3 +54,10 @@ This stricter gate remains non-allow-failure and U0 remains incomplete.
 
 Archived console logs normalize trailing whitespace only; original command
 outputs remain in the owned temporary evidence directory.
+
+## Subsequent typed-library integration
+
+The [typed stdlib receipt](../vendor-typed-stdlib/README.md) completes the bridge
+recorded as pending above: the exact library graph is Green and normal, alongside
+real default/conversion, nominal, compiler-location and library consumers. U0's
+source/identity review, real migration and main qualification remain open.

@@ -11,7 +11,11 @@ diff -u spec/fixtures/vendor/suffix_latest_productions.json "$scratch/suffix-sou
 run_parser() {
   python3 - "$1" <<'PY'
 import subprocess, sys
-result = subprocess.run([sys.argv[1]], capture_output=True, text=True, timeout=30, check=True)
+result = subprocess.run([sys.argv[1]], capture_output=True, text=True, timeout=30)
+if result.returncode:
+    sys.stderr.write(result.stdout)
+    sys.stderr.write(result.stderr)
+    raise SystemExit(result.returncode)
 assert not result.stderr, result.stderr
 sys.stdout.write(result.stdout)
 PY
@@ -40,7 +44,8 @@ for ((index=0; index<count; index++)); do
   "${CC:-cc}" -w "$scratch/source-$index.c" -o "$scratch/source-$index"
   run_parser "$scratch/source-$index" > "$scratch/source-$index.txt"
   diff -u "$scratch/expected-$index.txt" "$scratch/source-$index.txt"
-  cat "$scratch/source-$index.txt" >> "$scratch/source-all.txt"
+  standalone=$("${RUBY:-ruby}" -rjson -e 'puts JSON.parse(File.read(ARGV[0]))[Integer(ARGV[1])].fetch("standalone", false)' "$cases" "$index")
+  if [[ "$standalone" != true ]]; then cat "$scratch/source-$index.txt" >> "$scratch/source-all.txt"; fi
 done
 for frontend in default logos; do
   bundle="$scratch/bundle-$frontend.cr"
@@ -52,6 +57,18 @@ for frontend in default logos; do
     "${CC:-cc}" -w "$scratch/projected.c" -o "$scratch/projected"
     run_parser "$scratch/projected" > "$scratch/projected.txt"
     diff -u "$scratch/source-$index.txt" "$scratch/projected.txt"
+    standalone=$("${RUBY:-ruby}" -rjson -e 'puts JSON.parse(File.read(ARGV[0]))[Integer(ARGV[1])].fetch("standalone", false)' "$cases" "$index")
+    if [[ "$standalone" == true ]]; then
+      for backend in default logos; do
+        flags=()
+        if [[ "$backend" == logos ]]; then flags=(-Duse_logos_generated_lexer); fi
+        binary="$scratch/$frontend-$backend-$index"
+        crystal build ${flags[@]+"${flags[@]}"} "$scratch/program.cr" -o "$binary"
+        run_parser "$binary" > "$binary.txt"
+        diff -u "$scratch/source-$index.txt" "$binary.txt"
+      done
+      continue
+    fi
     python3 - "$bundle" "$scratch/program.cr" "$index" <<'PY'
 from pathlib import Path
 import sys
@@ -77,3 +94,5 @@ PY
   echo "$frontend: $count generated parsers match source C with both generated lexer backends."
 done
 echo "$count source C controls, $((count * 2)) C action projections and $((count * 4)) native parser configurations pass."
+
+bash spec/integration/vendor_inline_lines.sh "$scratch" "$oracle"

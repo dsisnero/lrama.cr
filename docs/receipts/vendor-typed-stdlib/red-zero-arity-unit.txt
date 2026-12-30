@@ -1,0 +1,35 @@
+E
+
+Failures:
+
+  1) accepts a tag on a zero-arity inline definition
+
+       none.y:2:19: parse error on value '<Int32>' (TAG)
+          2 | %rule %inline none <Int32>: %empty { $$ = 9; };
+            |                    ^~~~~~~
+        (ParseError)
+         from src/lrama/grammar_parser.cr:1133:7 in 'syntax_error'
+         from src/lrama/grammar_parser.cr:388:7 in 'expect_token'
+         from src/lrama/grammar_parser.cr:677:9 in 'parse_rule_declaration'
+         from src/lrama/grammar_parser.cr:113:9 in 'handle_declaration_token'
+         from src/lrama/grammar_parser.cr:80:17 in 'handle_token'
+         from src/lrama/grammar_parser.cr:67:9 in 'parse'
+         from spec/vendor_zero_arity_tag_spec.cr:6:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:50:13 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/example.cr:38:16 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:20:23 in 'internal_run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/context.cr:173:7 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:219:7 in 'execute_examples'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/spec/dsl.cr:194:13 in '->'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/at_exit_handlers.cr:26:17 in 'run'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:109:14 in 'exit'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:94:5 in 'main'
+         from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+
+
+Finished in 1.69 milliseconds
+1 examples, 0 failures, 1 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_zero_arity_tag_spec.cr:3 # accepts a tag on a zero-arity inline definition

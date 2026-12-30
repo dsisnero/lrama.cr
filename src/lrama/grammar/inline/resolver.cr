@@ -42,7 +42,7 @@ module Lrama
             @rule_builder.parameterized_resolver,
             lhs_tag: @rule_builder.lhs_tag
           )
-          expansion = structured_action?(rhs, rule) ? plan_action(rhs, index, token, rule) : nil
+          expansion = structured_action?(rhs, rule, token) ? plan_action(rhs, index, token, rule) : nil
           resolve_rhs(builder, rhs, index, token, rule, expansion)
           builder.lhs = @rule_builder.lhs
           builder.lhs_location = @rule_builder.lhs_location
@@ -88,10 +88,30 @@ module Lrama
           end
         end
 
-        private def structured_action?(rhs, rule)
+        private def structured_action?(rhs, rule, token)
           action = rhs.action
-          return @rule_builder.parameterized_resolver.logical_locations? unless action
+          unless action
+            return @rule_builder.parameterized_resolver.logical_locations? || implicit_action_needed?(rhs, rule, token)
+          end
+          return true if empty_inline_action?(action)
           action.code.references.any? { |ref| ref.type.in?({:dollar, :at}) && {"$", rule.name}.includes?(ref.name) }
+        end
+
+        private def implicit_action_needed?(rhs, rule, token)
+          node = token.as(Node::RuleRhs::Value)
+          tag = @rule_builder.parameterized_resolver.explicit_tag(node, rule)
+          return true if rhs.symbols.empty? && (tag || !rule.parameters.empty?)
+          actions = @rule_builder.rhs.select(Node::RuleRhs::Action)
+          if action = @rule_builder.action
+            actions << action
+          end
+          return true if rhs.symbols.size != 1 && !actions.empty?
+          names = [node.name, node.alias_name].compact
+          actions.any? { |consumer| consumer.code.references.any? { |ref| names.includes?(ref.name) } }
+        end
+
+        private def empty_inline_action?(action)
+          action.code.s_value.gsub(/\/\*.*?\*\/|\/\/[^\n]*|\s+/m, "").empty?
         end
 
         private def replace_action(rhs : Grammar::Parameterized::Rhs, index : Int32)
@@ -134,6 +154,7 @@ module Lrama
           outer = @rule_builder.action
           following = following_actions(index)
           original = outer_program(outer)
+          validate_empty_inline_read!(rhs, token, rule, index, original, following)
           zero = empty_value_read?(rhs, index, token, rule, original, following, outer)
           binds = zero || inner.code.references.any? { |ref| ref.type == :dollar && {"$", rule.name}.includes?(ref.name) }
           custom = inner.code.references.any? { |ref| ref.type == :at && {"$", rule.name}.includes?(ref.name) }
@@ -146,6 +167,15 @@ module Lrama
           action = Node::RuleRhs::Action.new(code: code, alias_name: outer.try(&.alias_name), tag: outer.try(&.tag), location: (outer || inner).location)
           midrules = rewrite_midrules(following, original, index, size, value, location, saved, prefix)
           Expansion.new(action, stack_action, midrules)
+        end
+
+        private def validate_empty_inline_read!(rhs, token, rule, index, original, following)
+          action = rhs.action
+          return unless action && rhs.symbols.empty? && empty_inline_action?(action)
+          return unless @rule_builder.parameterized_resolver.explicit_tag(token.as(Node::RuleRhs::Value), rule)
+          if ([original] + following.values).any? { |program| program.operands.any? { |operand| operand.reference.try { |ref| ref.type == :dollar && ref.index == index + 1 } } }
+            raise token.location.generate_error_message("Empty inline rule '#{rule.name}' must assign to $$ before its value can be read.")
+          end
         end
 
         private def inline_action(rhs, token, forwarded)
@@ -190,15 +220,30 @@ module Lrama
         private def inline_value_plan(rhs, index, token, rule, inner, saved, binds, zero, original, forwarded)
           local = "yyinline_#{@rule_builder.parameterized_resolver.inline_counter.increment}"
           tag = @rule_builder.parameterized_resolver.explicit_tag(token.as(Node::RuleRhs::Value), rule) || @rule_builder.parameterized_resolver.value_tag(token.as(Node::RuleRhs::Value))
-          value = saved ? Operand.slot(index + rhs.symbols.size + 1, tag) : (binds ? Operand.new(local: local, tag: tag) : Operand.slot(index + (forwarded || 1), tag))
+          value = saved ? Operand.slot(index + rhs.symbols.size + 1, tag) : (binds ? Operand.new(local: local, tag: tag) : Operand.slot(index + (forwarded || 1), tag, forwarded: !forwarded.nil?))
           locations = inline_location_plan(index, rhs.symbols.size, local, original, saved)
           symbols = rhs.symbols.map(&.as(Node::RuleRhs::Rhs))
-          body = inline_body(inner.code, symbols, rule, index, saved ? nil : local, tag, token.location, locations.target)
+          conversion = forwarding_conversion(rhs, token, rule)
+          body = inline_body(inner.code, symbols, rule, index, saved ? nil : local, tag, token.location, locations.target, conversion)
           initial = inline_initial_value(rhs, index, binds, zero, tag)
-          stack_action = saved ? planned_stack_node(Program.new([] of Prefix, body, initial, locations.range, locations.dependencies), token, tag) : nil
+          saved_program = Program.new([] of Prefix, body, initial, locations.range, locations.dependencies,
+            inline_body: true, caller_line: original.body.location.try(&.first_line))
+          stack_action = saved ? planned_stack_node(saved_program, token, tag) : nil
           prefix = saved ? nil : Prefix.new(index + rhs.symbols.size, local, initial, body, locations.definition, binds)
           size = rhs.symbols.size + (saved ? 1 : 0)
           {value, locations.replacement, prefix, stack_action, size}
+        end
+
+        private def forwarding_conversion(rhs, token, rule)
+          forwarded = rhs.forwarded_value(rule.name)
+          return unless forwarded
+          resolver = @rule_builder.parameterized_resolver
+          target = resolver.explicit_tag(token.as(Node::RuleRhs::Value), rule)
+          return unless target
+          args = token.is_a?(Node::RuleRhs::InstantiateRule) ? token.args : [] of Node::RuleRhs::Value
+          source = resolver.value_tag(resolver.bind(rule, args).resolve_symbol(forwarded[1]))
+          return unless source && source.member != target.member
+          {forwarded[0], source, target}
         end
 
         private def inline_initial_value(rhs, index, binds, zero, tag)
@@ -232,7 +277,7 @@ module Lrama
           LocationPlan.new(range, location, target, definition, dependencies)
         end
 
-        private def inline_body(code, symbols, rule, index, local, tag, call_location, location_target)
+        private def inline_body(code, symbols, rule, index, local, tag, call_location, location_target, conversion)
           Text.capture(code, symbols, rule.name).rewrite do |operand|
             ref = operand.reference || raise "Missing user reference"
             if ref.type == :dollar && ref.name == "$"
@@ -250,10 +295,19 @@ module Lrama
             elsif ref.name == "$"
               location_target || raise "Inline logical location assignment missing its range"
             else
-              shifted = ref.dup
-              shifted.index = shifted.number = (ref.index || raise "Missing inline reference index") + index
-              Operand.new(shifted)
+              shifted_inner_operand(ref, index, conversion)
             end
+          end
+        end
+
+        private def shifted_inner_operand(ref, index, conversion)
+          shifted = ref.dup
+          shifted.index = shifted.number = (ref.index || raise "Missing inline reference index") + index
+          if conversion && ref.type == :dollar && ref.index == conversion[0]
+            shifted.ex_tag ||= conversion[1]
+            Operand.new(shifted, conversion: conversion[2])
+          else
+            Operand.new(shifted)
           end
         end
 

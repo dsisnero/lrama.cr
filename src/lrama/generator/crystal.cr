@@ -63,7 +63,20 @@ module Lrama
       PRIMITIVE_VALUE_TYPES = %w[Nil Bool Char Float32 Float64 Int32 Int64 String Symbol]
 
       private def declared_value_types : Array(String)
-        @grammar.symbols.compact_map(&.tag).map(&.member).select do |name|
+        tags = @grammar.symbols.compact_map(&.tag)
+        @grammar.rules.each do |rule|
+          code = rule.token_code
+          next unless code.is_a?(Grammar::Inline::PlannedCode)
+          code.program.operands.each do |operand|
+            if tag = operand.tag
+              tags << tag
+            end
+            if tag = operand.reference.try(&.ex_tag).as?(Lexer::Token::Tag)
+              tags << tag
+            end
+          end
+        end
+        tags.map(&.member).select do |name|
           /\A[A-Z][a-zA-Z0-9_]*\z/.matches?(name) && !PRIMITIVE_VALUE_TYPES.includes?(name)
         end.uniq!.sort!
       end
@@ -162,20 +175,7 @@ module Lrama
       private def translate_action(rule : Grammar::Rule, code : Lexer::Token::UserCode)
         if code.is_a?(Grammar::Inline::PlannedCode)
           return code.program.render_crystal do |operand|
-            if operand.zero?
-              inline_zero_value(operand.tag)
-            elsif local = operand.local
-              local
-            else
-              ref = operand.reference || raise "Missing inline operand"
-              if operand.location? && ref.index == 0
-                "(stack_base > 0 ? location_stack[stack_base - 1]? : initial_location)"
-              elsif operand.whole?
-                "value_stack[stack_base + #{(ref.index || raise "Missing inline stack index") - 1}]"
-              else
-                reference_to_crystal(rule, ref)
-              end
-            end
+            inline_operand_to_crystal(rule, operand)
           end
         end
         translated = code.s_value.dup
@@ -183,6 +183,44 @@ module Lrama
           translated = replace_reference(translated, rule, ref)
         end
         translated
+      end
+
+      private def inline_operand_to_crystal(rule, operand)
+        value = if operand.zero?
+                  inline_zero_value(operand.tag)
+                elsif local = operand.local
+                  local
+                else
+                  ref = operand.reference || raise "Missing inline operand"
+                  if operand.location? && ref.index == 0
+                    "(stack_base > 0 ? location_stack[stack_base - 1]? : initial_location)"
+                  elsif operand.whole?
+                    "value_stack[stack_base + #{(ref.index || raise "Missing inline stack index") - 1}]"
+                  else
+                    reference_to_crystal(rule, ref)
+                  end
+                end
+        if conversion = operand.conversion
+          source = operand.reference.try(&.ex_tag).as?(Lexer::Token::Tag) || operand.tag
+          native_numeric_conversion(value, conversion, source)
+        else
+          value
+        end
+      end
+
+      private def native_numeric_conversion(value, tag, source)
+        unless source.try(&.member).in?({"Int32", "Int64", "Float32", "Float64"})
+          raise "Native forwarding conversion from #{source.try(&.member) || "unknown"} to #{tag.member} is not qualified"
+        end
+        method = case tag.member
+                 when "Int32"   then "to_i32"
+                 when "Int64"   then "to_i64"
+                 when "Float32" then "to_f32"
+                 when "Float64" then "to_f64"
+                 else
+                   raise "Native forwarding conversion to #{tag.member} is not qualified"
+                 end
+        "(#{value}).#{method}"
       end
 
       private def inline_zero_value(tag : Lexer::Token::Tag?) : String

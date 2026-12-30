@@ -1,0 +1,57 @@
+[
+  {
+    "target": "lint",
+    "exit": 0,
+    "seconds": 1.71
+  },
+  {
+    "target": "test",
+    "exit": 0,
+    "seconds": 8.82
+  },
+  {
+    "target": "spec-logos",
+    "exit": 0,
+    "seconds": 32.16
+  },
+  {
+    "target": "spec-vendor-intake",
+    "exit": 0,
+    "seconds": 4.89
+  },
+  {
+    "target": "spec-vendor-inline",
+    "exit": 0,
+    "seconds": 148.68
+  },
+  {
+    "target": "spec-actions",
+    "exit": 0,
+    "seconds": 6.66
+  },
+  {
+    "target": "spec-semantic-values",
+    "exit": 0,
+    "seconds": 91.96
+  },
+  {
+    "target": "spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 99.91
+  },
+  {
+    "target": "spec-cli-report",
+    "exit": 0,
+    "seconds": 23.2
+  },
+  {
+    "target": "inventory",
+    "exit": 0,
+    "seconds": 4.36
+  },
+  {
+    "target": "build",
+    "exit": 0,
+    "seconds": 6.02
+  }
+]

@@ -1,0 +1,7 @@
+Unhandled exception: Cast from Nil to Int32 failed, at /Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-inline/bundle-default.cr:188:22 (TypeCastError)
+  from temp/vendor-inline/bundle-default.cr:188:22 in 'reduce'
+  from src/lrama/runtime/parser.cr:294:21 in 'parse'
+  from temp/vendor-inline/bundle-default.cr:456:10 in '__crystal_main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:174:5 in 'main_user_code'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:160:7 in 'main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'

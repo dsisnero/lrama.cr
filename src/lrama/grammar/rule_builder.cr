@@ -194,8 +194,10 @@ module Lrama
           rhs.symbols.each { |sym| rule_builder.add_rhs(bindings.resolve_symbol(sym)) }
           rule_builder.line = line
           rule_builder.precedence_sym = rhs.precedence_sym
-          if action = parameterized_action(rhs, bindings, parameterized_rule, rule_builder.lhs_tag)
+          if action = parameterized_action(rhs, bindings, parameterized_rule, rule_builder.lhs_tag, lhs_tag)
             rule_builder.add_rhs(action)
+          elsif !rhs.action && rhs.symbols.empty?
+            rule_builder.add_parameterized_zero(token.location, lhs_tag)
           end
           rule_builder.complete_input
           RuleBuilder.expand_inline_rules([rule_builder]).each do |expanded|
@@ -206,7 +208,17 @@ module Lrama
         lhs_id
       end
 
-      private def parameterized_action(rhs, bindings, parameterized_rule, tag)
+      protected def add_parameterized_zero(location, tag)
+        return if !tag && @parameterized_resolver.union_defined?
+        program = Inline::Program.new([] of Inline::Prefix, Inline::Text.new([] of String | Inline::Operand), Inline::Operand.zero_value(tag))
+        code = Inline::PlannedCode.new(program, location: location)
+        add_rhs(Node::RuleRhs::Action.new(code: code, location: location))
+      end
+
+      private def parameterized_action(rhs, bindings, parameterized_rule, tag, effective_tag)
+        if converted = native_forwarding_action(rhs, bindings, parameterized_rule, effective_tag)
+          return converted
+        end
         if @parameterized_resolver.union_defined? && !tag
           if forwarded = rhs.forwarded_value(parameterized_rule.name)
             # A whole default value needs no union member read. Retain the
@@ -224,6 +236,24 @@ module Lrama
           end
         end
         rhs.resolve_action(bindings)
+      end
+
+      private def native_forwarding_action(rhs, bindings, rule, target)
+        forwarded = rhs.forwarded_value(rule.name)
+        return unless forwarded && target
+        source = @parameterized_resolver.value_tag(bindings.resolve_symbol(forwarded[1]))
+        return unless source && source.member != target.member
+        return unless [source, target].all? { |tag| Inline::Operand::NATIVE_VALUE_TYPES.includes?(tag.member) }
+
+        action = rhs.action || raise "Missing forwarding action"
+        body = Inline::Text.capture(action.code, rhs.symbols.map(&.as(Node::RuleRhs::Rhs)), rule.name).rewrite do |operand|
+          ref = operand.reference || raise "Missing forwarding reference"
+          resolved = ref.dup
+          resolved.ex_tag = ref.name == "$" ? target : source
+          Inline::Operand.new(resolved, conversion: ref.name == "$" ? nil : target)
+        end
+        code = Inline::PlannedCode.new(Inline::Program.new([] of Inline::Prefix, body), location: action.code.location)
+        Node::RuleRhs::Action.new(code: code, alias_name: action.alias_name, tag: action.tag, location: action.location)
       end
 
       private def build_midrule(token : Node::RuleRhs::Action, index : Int32)
