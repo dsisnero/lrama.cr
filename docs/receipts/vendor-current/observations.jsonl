@@ -1,0 +1,121 @@
+{"name":"type constructor locations","kind":"constructor","value":{"available":true,"location":["current.y",1,0,1,4,"current.y:1:0: declaration\n   1 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"parsed type locations","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type <i> expr\n     |           ^~~~"]],["other","ident","<s>",["current.y",2,11,2,16,"current.y:2:11: declaration\n   2 | %nterm <s> other\n     |            ^~~~~"]]]}
+{"name":"explicit rules retain nonproductive declarations","kind":"trace","value":""}
+{"name":"constructor ident/<i>/ascii","kind":"constructor","value":{"available":true,"location":["current.y",1,0,1,4,"current.y:1:0: declaration\n   1 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor ident/<i>/unicode","kind":"constructor","value":{"available":true,"location":["current.y",1,3,1,7,"current.y:1:3: declaration\n   1 | Ω🙂 expr\n     |    ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor ident/<i>/CRLF","kind":"constructor","value":{"available":true,"location":["current.y",2,0,2,4,"current.y:2:0: declaration\n   2 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor ident/<i>/multiline","kind":"constructor","value":{"available":true,"location":["current.y",1,0,2,3,"current.y:1:0: declaration\n   1 | one\ntwo\n     | ^~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor ident/None/ascii","kind":"constructor","value":{"available":true,"location":["current.y",1,0,1,4,"current.y:1:0: declaration\n   1 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor ident/None/unicode","kind":"constructor","value":{"available":true,"location":["current.y",1,3,1,7,"current.y:1:3: declaration\n   1 | Ω🙂 expr\n     |    ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor ident/None/CRLF","kind":"constructor","value":{"available":true,"location":["current.y",2,0,2,4,"current.y:2:0: declaration\n   2 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor ident/None/multiline","kind":"constructor","value":{"available":true,"location":["current.y",1,0,2,3,"current.y:1:0: declaration\n   1 | one\ntwo\n     | ^~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor char/<i>/ascii","kind":"constructor","value":{"available":true,"location":["current.y",1,0,1,4,"current.y:1:0: declaration\n   1 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor char/<i>/unicode","kind":"constructor","value":{"available":true,"location":["current.y",1,3,1,7,"current.y:1:3: declaration\n   1 | Ω🙂 expr\n     |    ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor char/<i>/CRLF","kind":"constructor","value":{"available":true,"location":["current.y",2,0,2,4,"current.y:2:0: declaration\n   2 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor char/<i>/multiline","kind":"constructor","value":{"available":true,"location":["current.y",1,0,2,3,"current.y:1:0: declaration\n   1 | one\ntwo\n     | ^~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor char/None/ascii","kind":"constructor","value":{"available":true,"location":["current.y",1,0,1,4,"current.y:1:0: declaration\n   1 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor char/None/unicode","kind":"constructor","value":{"available":true,"location":["current.y",1,3,1,7,"current.y:1:3: declaration\n   1 | Ω🙂 expr\n     |    ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor char/None/CRLF","kind":"constructor","value":{"available":true,"location":["current.y",2,0,2,4,"current.y:2:0: declaration\n   2 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor char/None/multiline","kind":"constructor","value":{"available":true,"location":["current.y",1,0,2,3,"current.y:1:0: declaration\n   1 | one\ntwo\n     | ^~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor string/<i>/ascii","kind":"constructor","value":{"available":true,"location":["current.y",1,0,1,4,"current.y:1:0: declaration\n   1 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor string/<i>/unicode","kind":"constructor","value":{"available":true,"location":["current.y",1,3,1,7,"current.y:1:3: declaration\n   1 | Ω🙂 expr\n     |    ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor string/<i>/CRLF","kind":"constructor","value":{"available":true,"location":["current.y",2,0,2,4,"current.y:2:0: declaration\n   2 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor string/<i>/multiline","kind":"constructor","value":{"available":true,"location":["current.y",1,0,2,3,"current.y:1:0: declaration\n   1 | one\ntwo\n     | ^~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor string/None/ascii","kind":"constructor","value":{"available":true,"location":["current.y",1,0,1,4,"current.y:1:0: declaration\n   1 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor string/None/unicode","kind":"constructor","value":{"available":true,"location":["current.y",1,3,1,7,"current.y:1:3: declaration\n   1 | Ω🙂 expr\n     |    ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor string/None/CRLF","kind":"constructor","value":{"available":true,"location":["current.y",2,0,2,4,"current.y:2:0: declaration\n   2 | expr\n     | ^~~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"constructor string/None/multiline","kind":"constructor","value":{"available":true,"location":["current.y",1,0,2,3,"current.y:1:0: declaration\n   1 | one\ntwo\n     | ^~~"],"id_same":true,"tag_same":true,"location_same":true,"default_nil":true,"explicit_nil":true,"equal_ignoring_location":true}}
+{"name":"parsed type/basic/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type <i> expr\n     |           ^~~~"]]]}
+{"name":"parsed type/basic/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type <i> expr\n     |           ^~~~"]]]}
+{"name":"parsed type/multiple/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type <i> expr other\n     |           ^~~~"]],["other","ident","<i>",["current.y",1,15,1,20,"current.y:1:15: declaration\n   1 | %type <i> expr other\n     |                ^~~~~"]]]}
+{"name":"parsed type/multiple/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type <i> expr other\n     |           ^~~~"]],["other","ident","<i>",["current.y",1,15,1,20,"current.y:1:15: declaration\n   1 | %type <i> expr other\n     |                ^~~~~"]]]}
+{"name":"parsed type/tabs/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type\t<i>\texpr\n     |      \t   \t^~~~"]]]}
+{"name":"parsed type/tabs/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type\t<i>\texpr\n     |      \t   \t^~~~"]]]}
+{"name":"parsed type/unicode/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,19,1,23,"current.y:1:19: declaration\n   1 | %type <i> /* Ω🙂 */ expr\n     |                    ^~~~"]]]}
+{"name":"parsed type/unicode/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,19,1,23,"current.y:1:19: declaration\n   1 | %type <i> /* Ω🙂 */ expr\n     |                    ^~~~"]]]}
+{"name":"parsed type/CRLF/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type <i> expr\r\n     |           ^~~~"]]]}
+{"name":"parsed type/CRLF/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type <i> expr\r\n     |           ^~~~"]]]}
+{"name":"parsed type/untagged/False","kind":"types","value":[["expr","ident",null,["current.y",1,6,1,10,"current.y:1:6: declaration\n   1 | %type expr\n     |       ^~~~"]]]}
+{"name":"parsed type/untagged/True","kind":"types","value":[["expr","ident",null,["current.y",1,6,1,10,"current.y:1:6: declaration\n   1 | %type expr\n     |       ^~~~"]]]}
+{"name":"parsed type/multiline/False","kind":"types","value":[["expr","ident","<i>",["current.y",2,1,2,5,"current.y:2:1: declaration\n   2 |  expr other\n     |  ^~~~"]],["other","ident","<i>",["current.y",2,6,2,11,"current.y:2:6: declaration\n   2 |  expr other\n     |       ^~~~~"]]]}
+{"name":"parsed type/multiline/True","kind":"types","value":[["expr","ident","<i>",["current.y",2,1,2,5,"current.y:2:1: declaration\n   2 |  expr other\n     |  ^~~~"]],["other","ident","<i>",["current.y",2,6,2,11,"current.y:2:6: declaration\n   2 |  expr other\n     |       ^~~~~"]]]}
+{"name":"parsed type/tags/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type <i> expr <s> other\n     |           ^~~~"]],["other","ident","<s>",["current.y",1,19,1,24,"current.y:1:19: declaration\n   1 | %type <i> expr <s> other\n     |                    ^~~~~"]]]}
+{"name":"parsed type/tags/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,10,1,14,"current.y:1:10: declaration\n   1 | %type <i> expr <s> other\n     |           ^~~~"]],["other","ident","<s>",["current.y",1,19,1,24,"current.y:1:19: declaration\n   1 | %type <i> expr <s> other\n     |                    ^~~~~"]]]}
+{"name":"parsed nterm/basic/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,11,1,15,"current.y:1:11: declaration\n   1 | %nterm <i> expr\n     |            ^~~~"]]]}
+{"name":"parsed nterm/basic/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,11,1,15,"current.y:1:11: declaration\n   1 | %nterm <i> expr\n     |            ^~~~"]]]}
+{"name":"parsed nterm/multiple/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,11,1,15,"current.y:1:11: declaration\n   1 | %nterm <i> expr other\n     |            ^~~~"]],["other","ident","<i>",["current.y",1,16,1,21,"current.y:1:16: declaration\n   1 | %nterm <i> expr other\n     |                 ^~~~~"]]]}
+{"name":"parsed nterm/multiple/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,11,1,15,"current.y:1:11: declaration\n   1 | %nterm <i> expr other\n     |            ^~~~"]],["other","ident","<i>",["current.y",1,16,1,21,"current.y:1:16: declaration\n   1 | %nterm <i> expr other\n     |                 ^~~~~"]]]}
+{"name":"parsed nterm/tabs/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,11,1,15,"current.y:1:11: declaration\n   1 | %nterm\t<i>\texpr\n     |       \t   \t^~~~"]]]}
+{"name":"parsed nterm/tabs/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,11,1,15,"current.y:1:11: declaration\n   1 | %nterm\t<i>\texpr\n     |       \t   \t^~~~"]]]}
+{"name":"parsed nterm/unicode/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,20,1,24,"current.y:1:20: declaration\n   1 | %nterm <i> /* Ω🙂 */ expr\n     |                     ^~~~"]]]}
+{"name":"parsed nterm/unicode/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,20,1,24,"current.y:1:20: declaration\n   1 | %nterm <i> /* Ω🙂 */ expr\n     |                     ^~~~"]]]}
+{"name":"parsed nterm/CRLF/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,11,1,15,"current.y:1:11: declaration\n   1 | %nterm <i> expr\r\n     |            ^~~~"]]]}
+{"name":"parsed nterm/CRLF/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,11,1,15,"current.y:1:11: declaration\n   1 | %nterm <i> expr\r\n     |            ^~~~"]]]}
+{"name":"parsed nterm/untagged/False","kind":"types","value":[["expr","ident",null,["current.y",1,7,1,11,"current.y:1:7: declaration\n   1 | %nterm expr\n     |        ^~~~"]]]}
+{"name":"parsed nterm/untagged/True","kind":"types","value":[["expr","ident",null,["current.y",1,7,1,11,"current.y:1:7: declaration\n   1 | %nterm expr\n     |        ^~~~"]]]}
+{"name":"parsed nterm/multiline/False","kind":"types","value":[["expr","ident","<i>",["current.y",2,1,2,5,"current.y:2:1: declaration\n   2 |  expr other\n     |  ^~~~"]],["other","ident","<i>",["current.y",2,6,2,11,"current.y:2:6: declaration\n   2 |  expr other\n     |       ^~~~~"]]]}
+{"name":"parsed nterm/multiline/True","kind":"types","value":[["expr","ident","<i>",["current.y",2,1,2,5,"current.y:2:1: declaration\n   2 |  expr other\n     |  ^~~~"]],["other","ident","<i>",["current.y",2,6,2,11,"current.y:2:6: declaration\n   2 |  expr other\n     |       ^~~~~"]]]}
+{"name":"parsed nterm/tags/False","kind":"types","value":[["expr","ident","<i>",["current.y",1,11,1,15,"current.y:1:11: declaration\n   1 | %nterm <i> expr <s> other\n     |            ^~~~"]],["other","ident","<s>",["current.y",1,20,1,25,"current.y:1:20: declaration\n   1 | %nterm <i> expr <s> other\n     |                     ^~~~~"]]]}
+{"name":"parsed nterm/tags/True","kind":"types","value":[["expr","ident","<i>",["current.y",1,11,1,15,"current.y:1:11: declaration\n   1 | %nterm <i> expr <s> other\n     |            ^~~~"]],["other","ident","<s>",["current.y",1,20,1,25,"current.y:1:20: declaration\n   1 | %nterm <i> expr <s> other\n     |                     ^~~~~"]]]}
+{"name":"trace productive/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\n"}
+{"name":"trace productive/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\n"}
+{"name":"trace productive/disabled","kind":"trace","value":""}
+{"name":"trace productive/default","kind":"trace","value":""}
+{"name":"trace productive/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a'\n"}
+{"name":"trace nullable/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> ε\n"}
+{"name":"trace nullable/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> ε\n"}
+{"name":"trace nullable/disabled","kind":"trace","value":""}
+{"name":"trace nullable/default","kind":"trace","value":""}
+{"name":"trace nullable/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> ε\nGrammar rules:\n$accept -> start YYEOF\nstart -> ε\n"}
+{"name":"trace dead alternative/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> dead\ndead -> dead\n"}
+{"name":"trace dead alternative/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> dead\ndead -> dead\n"}
+{"name":"trace dead alternative/disabled","kind":"trace","value":""}
+{"name":"trace dead alternative/default","kind":"trace","value":""}
+{"name":"trace dead alternative/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> dead\ndead -> dead\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> dead\ndead -> dead\n"}
+{"name":"trace dead RHS/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> 'x' dead\ndead -> dead\n"}
+{"name":"trace dead RHS/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> 'x' dead\ndead -> dead\n"}
+{"name":"trace dead RHS/disabled","kind":"trace","value":""}
+{"name":"trace dead RHS/default","kind":"trace","value":""}
+{"name":"trace dead RHS/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> 'x' dead\ndead -> dead\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> 'x' dead\ndead -> dead\n"}
+{"name":"trace unreachable dead/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nunused -> unused\n"}
+{"name":"trace unreachable dead/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nunused -> unused\n"}
+{"name":"trace unreachable dead/disabled","kind":"trace","value":""}
+{"name":"trace unreachable dead/default","kind":"trace","value":""}
+{"name":"trace unreachable dead/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nunused -> unused\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nunused -> unused\n"}
+{"name":"trace empty RHS/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' empty\nempty -> ε\n"}
+{"name":"trace empty RHS/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' empty\nempty -> ε\n"}
+{"name":"trace empty RHS/disabled","kind":"trace","value":""}
+{"name":"trace empty RHS/default","kind":"trace","value":""}
+{"name":"trace empty RHS/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' empty\nempty -> ε\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a' empty\nempty -> ε\n"}
+{"name":"trace midrule/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\n"}
+{"name":"trace midrule/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\n"}
+{"name":"trace midrule/disabled","kind":"trace","value":""}
+{"name":"trace midrule/default","kind":"trace","value":""}
+{"name":"trace midrule/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\n"}
+{"name":"trace valued midrule/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\n"}
+{"name":"trace valued midrule/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\n"}
+{"name":"trace valued midrule/disabled","kind":"trace","value":""}
+{"name":"trace valued midrule/default","kind":"trace","value":""}
+{"name":"trace valued midrule/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\n"}
+{"name":"trace adjacent midrules/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\n"}
+{"name":"trace adjacent midrules/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\n"}
+{"name":"trace adjacent midrules/disabled","kind":"trace","value":""}
+{"name":"trace adjacent midrules/default","kind":"trace","value":""}
+{"name":"trace adjacent midrules/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\n"}
+{"name":"trace final action/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\n"}
+{"name":"trace final action/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\n"}
+{"name":"trace final action/disabled","kind":"trace","value":""}
+{"name":"trace final action/default","kind":"trace","value":""}
+{"name":"trace final action/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a'\n"}
+{"name":"trace parameter punctuation/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nwrap_'@' -> '@'\nstart -> wrap_'@'\nwrap_'$' -> '$'\nstart -> wrap_'$'\n"}
+{"name":"trace parameter punctuation/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nwrap_'@' -> '@'\nstart -> wrap_'@'\nwrap_'$' -> '$'\nstart -> wrap_'$'\n"}
+{"name":"trace parameter punctuation/disabled","kind":"trace","value":""}
+{"name":"trace parameter punctuation/default","kind":"trace","value":""}
+{"name":"trace parameter punctuation/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nwrap_'@' -> '@'\nstart -> wrap_'@'\nwrap_'$' -> '$'\nstart -> wrap_'$'\nGrammar rules:\n$accept -> start YYEOF\nwrap_'@' -> '@'\nstart -> wrap_'@'\nwrap_'$' -> '$'\nstart -> wrap_'$'\n"}
+{"name":"trace cyclic nullable/enabled","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> chain\nchain -> empty chain\nchain -> ε\nempty -> ε\n"}
+{"name":"trace cyclic nullable/rules ignored","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> chain\nchain -> empty chain\nchain -> ε\nempty -> ε\n"}
+{"name":"trace cyclic nullable/disabled","kind":"trace","value":""}
+{"name":"trace cyclic nullable/default","kind":"trace","value":""}
+{"name":"trace cyclic nullable/wrapper","kind":"trace","value":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> chain\nchain -> empty chain\nchain -> ε\nempty -> ε\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a'\nstart -> chain\nchain -> empty chain\nchain -> ε\nempty -> ε\n"}
+{"name":"trace write sequence","kind":"trace","value":{"text":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' empty\nempty -> ε\n","writes":["Grammar rules:","\n","$accept -> start YYEOF","\n","start -> 'a' empty","\n","empty -> ε","\n"]}}
+{"name":"trace repeated wrapper write sequence","kind":"trace","value":{"text":"Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\nGrammar rules:\n$accept -> start YYEOF\nstart -> 'a' 'b'\n","writes":["Grammar rules:","\n","$accept -> start YYEOF","\n","start -> 'a' 'b'","\n","Grammar rules:","\n","$accept -> start YYEOF","\n","start -> 'a' 'b'","\n"]}}

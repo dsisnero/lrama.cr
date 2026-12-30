@@ -1,0 +1,117 @@
+FF
+
+Failures:
+
+  1) preserves current-source trace write sequence
+     Failure/Error: VendorCurrentObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "trace write sequence",
+        "kind" => "trace",
+        "value" =>
+         {"text" =>
+           "Grammar rules:\n" +
+           "$accept -> start YYEOF\n" +
+           "start -> 'a' empty\n" +
+           "empty -> ε\n",
+          "writes" =>
+           ["Grammar rules:",
+            "\n",
+            "$accept -> start YYEOF",
+            "\n",
+            "start -> 'a' empty",
+            "\n",
+            "empty -> ε",
+            "\n"]}}
+            got: {"name" => "trace write sequence",
+        "kind" => "trace",
+        "value" =>
+         {"text" =>
+           "Grammar rules:\n" +
+           "$accept -> start YYEOF\n" +
+           "start -> 'a' empty\n" +
+           "empty -> ε\n",
+          "writes" =>
+           ["Grammar rules:",
+            "\n",
+            "$accept",
+            " -> ",
+            "start YYEOF",
+            "\n",
+            "start",
+            " -> ",
+            "'a' empty",
+            "\n",
+            "empty",
+            " -> ",
+            "ε",
+            "\n"]}}
+
+     # spec/vendor_current_spec.cr:8
+
+  2) preserves current-source trace repeated wrapper write sequence
+     Failure/Error: VendorCurrentObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "trace repeated wrapper write sequence",
+        "kind" => "trace",
+        "value" =>
+         {"text" =>
+           "Grammar rules:\n" +
+           "$accept -> start YYEOF\n" +
+           "start -> 'a' 'b'\n" +
+           "Grammar rules:\n" +
+           "$accept -> start YYEOF\n" +
+           "start -> 'a' 'b'\n",
+          "writes" =>
+           ["Grammar rules:",
+            "\n",
+            "$accept -> start YYEOF",
+            "\n",
+            "start -> 'a' 'b'",
+            "\n",
+            "Grammar rules:",
+            "\n",
+            "$accept -> start YYEOF",
+            "\n",
+            "start -> 'a' 'b'",
+            "\n"]}}
+            got: {"name" => "trace repeated wrapper write sequence",
+        "kind" => "trace",
+        "value" =>
+         {"text" =>
+           "Grammar rules:\n" +
+           "$accept -> start YYEOF\n" +
+           "start -> 'a' 'b'\n" +
+           "Grammar rules:\n" +
+           "$accept -> start YYEOF\n" +
+           "start -> 'a' 'b'\n",
+          "writes" =>
+           ["Grammar rules:",
+            "\n",
+            "$accept",
+            " -> ",
+            "start YYEOF",
+            "\n",
+            "start",
+            " -> ",
+            "'a' 'b'",
+            "\n",
+            "Grammar rules:",
+            "\n",
+            "$accept",
+            " -> ",
+            "start YYEOF",
+            "\n",
+            "start",
+            " -> ",
+            "'a' 'b'",
+            "\n"]}}
+
+     # spec/vendor_current_spec.cr:8
+
+Finished in 10.8 milliseconds
+2 examples, 2 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_current_spec.cr:6 # preserves current-source trace write sequence
+crystal spec spec/vendor_current_spec.cr:6 # preserves current-source trace repeated wrapper write sequence

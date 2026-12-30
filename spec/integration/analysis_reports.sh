@@ -8,7 +8,23 @@ ruby_command="${RUBY:-ruby}"
 if [[ -z "${RUBY:-}" && -x "$HOME/.local/share/mise/installs/ruby/latest/bin/ruby" ]]; then
   ruby_command="$HOME/.local/share/mise/installs/ruby/latest/bin/ruby"
 fi
-"$ruby_command" scripts/audit/analysis_reports.rb > "$scratch/ruby.jsonl"
+"$ruby_command" scripts/audit/analysis_reports.rb > "$scratch/old-pin.jsonl"
+# Only explicit-rule trace semantics moved to the frozen intake source. All
+# report/annotation/other-trace rows retain their actual ordinary-pin oracle.
+python3 - "$scratch/old-pin.jsonl" spec/fixtures/vendor/current/analysis-traces.jsonl "$scratch/ruby.jsonl" <<'PYTHON'
+import json, sys
+from pathlib import Path
+old = [json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines()]
+current = [json.loads(line) for line in Path(sys.argv[2]).read_text().splitlines()]
+keys = lambda row: tuple(row[:4])
+assert len(old) == 294 and len(current) == 36
+assert all(row[0] == 'trace' and row[3] in ('explicit', 'both-rules') for row in current)
+replacements = {keys(row): row for row in current}
+assert len(replacements) == 36
+assert set(replacements) == {keys(row) for row in old if row[0] == 'trace' and row[3] in ('explicit', 'both-rules')}
+rows = [replacements[keys(row)] if row[0] == 'trace' and row[3] in ('explicit', 'both-rules') else row for row in old]
+Path(sys.argv[3]).write_text(''.join(json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n' for row in rows))
+PYTHON
 "$ruby_command" scripts/audit/analysis_reports_cli.rb > "$scratch/cli-ruby.jsonl"
 for frontend in default logos; do
   flags=(--error-trace)
@@ -61,4 +77,4 @@ PY
     done
   done
 done
-echo "294 complete report/annotation/trace observations and 50 CLI workflows match Ruby per frontend; eight generated programs tie report state IDs to 40 parse outcomes"
+echo "258 old-pin observations plus 36 frozen-current explicit traces and 50 old-pin CLI workflows match Ruby per frontend; eight generated programs tie report state IDs to 40 parse outcomes"

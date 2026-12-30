@@ -1,0 +1,3 @@
+["trace",0,"only_explicit_rules","Grammar rules:\n$accept -> expr YYEOF\nexpr -> ε\n"]
+["trace",1,"only_explicit_rules","Grammar rules:\n$accept -> expr YYEOF\nexpr -> NUM\n"]
+["trace",2,"only_explicit_rules","Grammar rules:\n$accept -> expr YYEOF\nexpr -> ε\nexpr -> NUM NUM\n"]

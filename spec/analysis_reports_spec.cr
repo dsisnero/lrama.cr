@@ -121,8 +121,7 @@ it "retains the native explicit-rule trace alias in CLI output" do
   output = IO::Memory.new
   Lrama::CLI.run(["--trace=only-explicit-rules", "-o", "#{directory}/parser.cr", input], output, errors).should eq(0)
   output.to_s.should be_empty
-  errors.to_s.should contain("Grammar rules:\n")
-  errors.to_s.should_not contain("empty -> ε")
+  errors.to_s.should eq("Grammar rules:\n$accept -> start YYEOF\nstart -> 'a' empty\nempty -> ε\n")
 end
 
 it "rejects invalid report selection before replacing parser or report files" do

@@ -1,0 +1,100 @@
+make lint
+./bin/ameba src spec
+Inspecting 245 files
+.....................................................................................................................................................................................................................................................
+Finished in 885.98 milliseconds
+245 inspected, 0 failures
+
+make test
+crystal spec
+Finished in 1.4 seconds
+1985 examples, 0 failures, 0 errors, 0 pending
+
+make spec-logos
+crystal spec -Duse_logos_lexer
+Finished in 1.5 seconds
+1985 examples, 0 failures, 0 errors, 0 pending
+bash spec/integration/logos_generated_lexer.sh
+Generated lexer contracts pass for default and Logos backends.
+
+make spec-vendor-current
+bash spec/integration/vendor_current.sh
+default: 121 complete metadata/trace observations and 24 native CLI traces match frozen-source API output (documented alias adapter).
+logos: 121 complete metadata/trace observations and 24 native CLI traces match frozen-source API output (documented alias adapter).
+39 report/Rule-gate explicit traces are revalidated against actual frozen source.
+
+make spec-analysis-reports
+bash spec/integration/analysis_reports.sh
+258 old-pin observations plus 36 frozen-current explicit traces and 50 old-pin CLI workflows match Ruby per frontend; eight generated programs tie report state IDs to 40 parse outcomes
+
+make spec-cli-report
+bash spec/integration/cli_report_contracts.sh
+70 reporter/tracer/logger/duration/command observations and five explicit boundaries match source in both frontends
+
+make spec-type-registry
+bash spec/integration/type_registry.sh
+39 complete shared type registry/lowering/state observations match both frontends; two formerly divergent reference-location snapshots now match the source; sixteen native and four source C parses exercise reordered, rebuilt, parameterized and inline tags.
+
+make spec-rule-values
+bash spec/integration/rule_values.sh
+38 old-pin Rule equality/display/diagnostic/trace observations plus three frozen-current explicit traces match Ruby in both frontends
+
+make spec-rule-code-projections
+bash spec/integration/rule_code_projections.sh
+104 rule/code/diagram/state observations match both frontends; 31 exception and eleven renderer records retain complete backend boundaries; seven source and fourteen native C action projections plus four source C and sixteen Crystal parses execute default/zero/empty/index semantics.
+
+make spec-params
+bash spec/integration/generator_params.sh
+All parameter blocks match Ruby; zero/single/plural/common/empty generated APIs execute in both lexer backends
+
+make spec-cli-lifecycle
+bash spec/integration/cli_lifecycle.sh
+55 option/lifecycle observations and 15 boundaries match both frontends; 17 CLI outcomes and 10 CLI boundaries match; four define modes execute in source C and sixteen native frontend/backend parsers with LALR/IELR distinction; stdin stays open.
+
+VENDOR_UNIT_RULES=true make spec-runtime-execution
+bash spec/integration/runtime_execution.sh
+15 runtime scenarios / 24 parses pass across eight programs; complete default, midrule/location and recovery hook traces match six source-generated C programs
+
+VENDOR_UNIT_RULES=true make spec-semantic-values
+bash spec/integration/semantic_values.sh
+Eight semantic scenarios / nine parses match sixteen source C programs across LALR/IELR; 72 typed Crystal parses plus four real CLI AST parses pass across both lexer modes.
+
+make spec-vendor-intake
+CRYSTAL_CACHE_DIR=/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/.crystal-cache crystal spec spec/deferred/vendor_typed_stdlib.cr
+......
+Finished in 35.06 milliseconds
+6 examples, 0 failures, 0 errors, 0 pending
+
+VENDOR_UNIT_RULES=true make spec-vendor-inline
+default: 82 generated parsers match source C with both generated lexer backends.
+logos: 82 generated parsers match source C with both generated lexer backends.
+82 source C controls, 164 C action projections and 328 native parser configurations pass.
+Six source/default/Logos C diagnostics retain the helper and caller source lines.
+
+make spec-vendor-unit-rules
+164 complete native renders are identical with unit elimination requested or disabled.
+default: 352 complete source/metadata/export configurations, 164 identical native renders and 40 parser cases pass.
+164 complete native renders are identical with unit elimination requested or disabled.
+logos: 352 complete source/metadata/export configurations, 164 identical native renders and 40 parser cases pass.
+40 source C parsers and 160 preserved native configurations pass with unit flags disabled/enabled and parser reuse.
+
+make spec-vendor-unit-cli
+bash spec/integration/vendor_unit_cli.sh
+default: disabled/enabled/bare CLI output is identical; invalid flag rejected; typed AST executes with both lexer backends.
+logos: disabled/enabled/bare CLI output is identical; invalid flag rejected; typed AST executes with both lexer backends.
+
+make inventory-preflight
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+
+make inventory
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.
+ruby scripts/porting.rb inventory
+declaration discovery is complete; 17 test-provider report(s) failed
+SQLite inventory passed (1982 rows; source pin/digest, references and export match).
+
+make build
+shards build
+I: Dependencies are satisfied
+I: Building: lrama

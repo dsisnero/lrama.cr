@@ -209,8 +209,9 @@ module Lrama
     end
 
     def add_type(id : Grammar::Symbol::Id | Lexer::Token::Base, tag : Lexer::Token::Tag?)
+      location = id.is_a?(Grammar::Symbol::Id) ? nil : id.location
       id = id.is_a?(Grammar::Symbol::Id) ? id : Grammar::Symbol::Id.from_token(id)
-      @types << Type.new(id: id, tag: tag)
+      @types << Type.new(id: id, tag: tag, location: location)
     end
 
     def add_left(sym : Grammar::Symbol, precedence : Int32, lineno : Int32)

@@ -549,3 +549,7 @@ spec-vendor-unit-cli:
 .PHONY: spec-vendor-lexer
 spec-vendor-lexer:
 	bash spec/integration/vendor_lexer.sh
+
+.PHONY: spec-vendor-current
+spec-vendor-current:
+	bash spec/integration/vendor_current.sh

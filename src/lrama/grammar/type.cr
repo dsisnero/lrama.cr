@@ -3,8 +3,9 @@ module Lrama
     class Type
       getter id : Symbol::Id
       getter tag : Lexer::Token::Tag?
+      getter location : Lexer::Location?
 
-      def initialize(*, @id : Symbol::Id, @tag : Lexer::Token::Tag?)
+      def initialize(*, @id : Symbol::Id, @tag : Lexer::Token::Tag?, @location : Lexer::Location? = nil)
       end
 
       # Match upstream declaration equality, including the runtime class guard.

@@ -1,0 +1,956 @@
+[
+  {
+    "name": "type constructor locations",
+    "kind": "constructor"
+  },
+  {
+    "name": "parsed type locations",
+    "kind": "types",
+    "text": "%type <i> expr\n%nterm <s> other\n%%\nexpr: ;\nother: ;\n"
+  },
+  {
+    "name": "explicit rules retain nonproductive declarations",
+    "kind": "trace",
+    "text": "%rule wrap(X): X;\n%%\nstart: 'a' { setup(); } empty | chain | wrap('@');\nempty: %empty;\nchain: 'x' chain;\n"
+  },
+  {
+    "name": "constructor ident/<i>/ascii",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "ident",
+    "tag": "<i>",
+    "site_text": "expr",
+    "site_coords": [
+      1,
+      0,
+      1,
+      4
+    ]
+  },
+  {
+    "name": "constructor ident/<i>/unicode",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "ident",
+    "tag": "<i>",
+    "site_text": "Ω🙂 expr",
+    "site_coords": [
+      1,
+      3,
+      1,
+      7
+    ]
+  },
+  {
+    "name": "constructor ident/<i>/CRLF",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "ident",
+    "tag": "<i>",
+    "site_text": "line\r\nexpr",
+    "site_coords": [
+      2,
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "name": "constructor ident/<i>/multiline",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "ident",
+    "tag": "<i>",
+    "site_text": "one\ntwo",
+    "site_coords": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "constructor ident/None/ascii",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "ident",
+    "tag": null,
+    "site_text": "expr",
+    "site_coords": [
+      1,
+      0,
+      1,
+      4
+    ]
+  },
+  {
+    "name": "constructor ident/None/unicode",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "ident",
+    "tag": null,
+    "site_text": "Ω🙂 expr",
+    "site_coords": [
+      1,
+      3,
+      1,
+      7
+    ]
+  },
+  {
+    "name": "constructor ident/None/CRLF",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "ident",
+    "tag": null,
+    "site_text": "line\r\nexpr",
+    "site_coords": [
+      2,
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "name": "constructor ident/None/multiline",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "ident",
+    "tag": null,
+    "site_text": "one\ntwo",
+    "site_coords": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "constructor char/<i>/ascii",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "char",
+    "tag": "<i>",
+    "site_text": "expr",
+    "site_coords": [
+      1,
+      0,
+      1,
+      4
+    ]
+  },
+  {
+    "name": "constructor char/<i>/unicode",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "char",
+    "tag": "<i>",
+    "site_text": "Ω🙂 expr",
+    "site_coords": [
+      1,
+      3,
+      1,
+      7
+    ]
+  },
+  {
+    "name": "constructor char/<i>/CRLF",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "char",
+    "tag": "<i>",
+    "site_text": "line\r\nexpr",
+    "site_coords": [
+      2,
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "name": "constructor char/<i>/multiline",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "char",
+    "tag": "<i>",
+    "site_text": "one\ntwo",
+    "site_coords": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "constructor char/None/ascii",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "char",
+    "tag": null,
+    "site_text": "expr",
+    "site_coords": [
+      1,
+      0,
+      1,
+      4
+    ]
+  },
+  {
+    "name": "constructor char/None/unicode",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "char",
+    "tag": null,
+    "site_text": "Ω🙂 expr",
+    "site_coords": [
+      1,
+      3,
+      1,
+      7
+    ]
+  },
+  {
+    "name": "constructor char/None/CRLF",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "char",
+    "tag": null,
+    "site_text": "line\r\nexpr",
+    "site_coords": [
+      2,
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "name": "constructor char/None/multiline",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "char",
+    "tag": null,
+    "site_text": "one\ntwo",
+    "site_coords": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "constructor string/<i>/ascii",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "string",
+    "tag": "<i>",
+    "site_text": "expr",
+    "site_coords": [
+      1,
+      0,
+      1,
+      4
+    ]
+  },
+  {
+    "name": "constructor string/<i>/unicode",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "string",
+    "tag": "<i>",
+    "site_text": "Ω🙂 expr",
+    "site_coords": [
+      1,
+      3,
+      1,
+      7
+    ]
+  },
+  {
+    "name": "constructor string/<i>/CRLF",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "string",
+    "tag": "<i>",
+    "site_text": "line\r\nexpr",
+    "site_coords": [
+      2,
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "name": "constructor string/<i>/multiline",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "string",
+    "tag": "<i>",
+    "site_text": "one\ntwo",
+    "site_coords": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "constructor string/None/ascii",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "string",
+    "tag": null,
+    "site_text": "expr",
+    "site_coords": [
+      1,
+      0,
+      1,
+      4
+    ]
+  },
+  {
+    "name": "constructor string/None/unicode",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "string",
+    "tag": null,
+    "site_text": "Ω🙂 expr",
+    "site_coords": [
+      1,
+      3,
+      1,
+      7
+    ]
+  },
+  {
+    "name": "constructor string/None/CRLF",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "string",
+    "tag": null,
+    "site_text": "line\r\nexpr",
+    "site_coords": [
+      2,
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "name": "constructor string/None/multiline",
+    "kind": "constructor",
+    "id": "expr",
+    "id_kind": "string",
+    "tag": null,
+    "site_text": "one\ntwo",
+    "site_coords": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "parsed type/basic/False",
+    "kind": "types",
+    "text": "%type <i> expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed type/basic/True",
+    "kind": "types",
+    "text": "%type <i> expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed type/multiple/False",
+    "kind": "types",
+    "text": "%type <i> expr other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed type/multiple/True",
+    "kind": "types",
+    "text": "%type <i> expr other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed type/tabs/False",
+    "kind": "types",
+    "text": "%type\t<i>\texpr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed type/tabs/True",
+    "kind": "types",
+    "text": "%type\t<i>\texpr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed type/unicode/False",
+    "kind": "types",
+    "text": "%type <i> /* Ω🙂 */ expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed type/unicode/True",
+    "kind": "types",
+    "text": "%type <i> /* Ω🙂 */ expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed type/CRLF/False",
+    "kind": "types",
+    "text": "%type <i> expr\r\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed type/CRLF/True",
+    "kind": "types",
+    "text": "%type <i> expr\r\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed type/untagged/False",
+    "kind": "types",
+    "text": "%type expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed type/untagged/True",
+    "kind": "types",
+    "text": "%type expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed type/multiline/False",
+    "kind": "types",
+    "text": "%type <i>\n expr other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed type/multiline/True",
+    "kind": "types",
+    "text": "%type <i>\n expr other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed type/tags/False",
+    "kind": "types",
+    "text": "%type <i> expr <s> other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed type/tags/True",
+    "kind": "types",
+    "text": "%type <i> expr <s> other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed nterm/basic/False",
+    "kind": "types",
+    "text": "%nterm <i> expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed nterm/basic/True",
+    "kind": "types",
+    "text": "%nterm <i> expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed nterm/multiple/False",
+    "kind": "types",
+    "text": "%nterm <i> expr other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed nterm/multiple/True",
+    "kind": "types",
+    "text": "%nterm <i> expr other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed nterm/tabs/False",
+    "kind": "types",
+    "text": "%nterm\t<i>\texpr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed nterm/tabs/True",
+    "kind": "types",
+    "text": "%nterm\t<i>\texpr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed nterm/unicode/False",
+    "kind": "types",
+    "text": "%nterm <i> /* Ω🙂 */ expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed nterm/unicode/True",
+    "kind": "types",
+    "text": "%nterm <i> /* Ω🙂 */ expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed nterm/CRLF/False",
+    "kind": "types",
+    "text": "%nterm <i> expr\r\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed nterm/CRLF/True",
+    "kind": "types",
+    "text": "%nterm <i> expr\r\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed nterm/untagged/False",
+    "kind": "types",
+    "text": "%nterm expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed nterm/untagged/True",
+    "kind": "types",
+    "text": "%nterm expr\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed nterm/multiline/False",
+    "kind": "types",
+    "text": "%nterm <i>\n expr other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed nterm/multiline/True",
+    "kind": "types",
+    "text": "%nterm <i>\n expr other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "parsed nterm/tags/False",
+    "kind": "types",
+    "text": "%nterm <i> expr <s> other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": false
+  },
+  {
+    "name": "parsed nterm/tags/True",
+    "kind": "types",
+    "text": "%nterm <i> expr <s> other\n%%\nexpr: ;\nother: ;\n",
+    "prepare": true
+  },
+  {
+    "name": "trace productive/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a';\n",
+    "enabled": true
+  },
+  {
+    "name": "trace productive/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: 'a';\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace productive/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a';\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace productive/default",
+    "kind": "trace",
+    "text": "%%\nstart: 'a';\n"
+  },
+  {
+    "name": "trace productive/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: 'a';\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace nullable/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: %empty;\n",
+    "enabled": true
+  },
+  {
+    "name": "trace nullable/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: %empty;\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace nullable/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: %empty;\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace nullable/default",
+    "kind": "trace",
+    "text": "%%\nstart: %empty;\n"
+  },
+  {
+    "name": "trace nullable/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: %empty;\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace dead alternative/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | dead;\ndead: dead;\n",
+    "enabled": true
+  },
+  {
+    "name": "trace dead alternative/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | dead;\ndead: dead;\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace dead alternative/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | dead;\ndead: dead;\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace dead alternative/default",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | dead;\ndead: dead;\n"
+  },
+  {
+    "name": "trace dead alternative/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | dead;\ndead: dead;\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace dead RHS/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | 'x' dead;\ndead: dead;\n",
+    "enabled": true
+  },
+  {
+    "name": "trace dead RHS/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | 'x' dead;\ndead: dead;\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace dead RHS/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | 'x' dead;\ndead: dead;\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace dead RHS/default",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | 'x' dead;\ndead: dead;\n"
+  },
+  {
+    "name": "trace dead RHS/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | 'x' dead;\ndead: dead;\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace unreachable dead/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a';\nunused: unused;\n",
+    "enabled": true
+  },
+  {
+    "name": "trace unreachable dead/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: 'a';\nunused: unused;\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace unreachable dead/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a';\nunused: unused;\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace unreachable dead/default",
+    "kind": "trace",
+    "text": "%%\nstart: 'a';\nunused: unused;\n"
+  },
+  {
+    "name": "trace unreachable dead/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: 'a';\nunused: unused;\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace empty RHS/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' empty;\nempty: %empty;\n",
+    "enabled": true
+  },
+  {
+    "name": "trace empty RHS/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' empty;\nempty: %empty;\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace empty RHS/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' empty;\nempty: %empty;\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace empty RHS/default",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' empty;\nempty: %empty;\n"
+  },
+  {
+    "name": "trace empty RHS/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' empty;\nempty: %empty;\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace midrule/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } 'b';\n",
+    "enabled": true
+  },
+  {
+    "name": "trace midrule/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } 'b';\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace midrule/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } 'b';\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace midrule/default",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } 'b';\n"
+  },
+  {
+    "name": "trace midrule/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } 'b';\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace valued midrule/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { $$ = 1; } 'b' { $$ = $2; };\n",
+    "enabled": true
+  },
+  {
+    "name": "trace valued midrule/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { $$ = 1; } 'b' { $$ = $2; };\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace valued midrule/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { $$ = 1; } 'b' { $$ = $2; };\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace valued midrule/default",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { $$ = 1; } 'b' { $$ = $2; };\n"
+  },
+  {
+    "name": "trace valued midrule/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { $$ = 1; } 'b' { $$ = $2; };\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace adjacent midrules/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } { more(); } 'b';\n",
+    "enabled": true
+  },
+  {
+    "name": "trace adjacent midrules/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } { more(); } 'b';\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace adjacent midrules/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } { more(); } 'b';\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace adjacent midrules/default",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } { more(); } 'b';\n"
+  },
+  {
+    "name": "trace adjacent midrules/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } { more(); } 'b';\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace final action/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { finish(); };\n",
+    "enabled": true
+  },
+  {
+    "name": "trace final action/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { finish(); };\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace final action/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { finish(); };\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace final action/default",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { finish(); };\n"
+  },
+  {
+    "name": "trace final action/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { finish(); };\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace parameter punctuation/enabled",
+    "kind": "trace",
+    "text": "%rule wrap(X): X;\n%%\nstart: wrap('@') | wrap('$');\n",
+    "enabled": true
+  },
+  {
+    "name": "trace parameter punctuation/rules ignored",
+    "kind": "trace",
+    "text": "%rule wrap(X): X;\n%%\nstart: wrap('@') | wrap('$');\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace parameter punctuation/disabled",
+    "kind": "trace",
+    "text": "%rule wrap(X): X;\n%%\nstart: wrap('@') | wrap('$');\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace parameter punctuation/default",
+    "kind": "trace",
+    "text": "%rule wrap(X): X;\n%%\nstart: wrap('@') | wrap('$');\n"
+  },
+  {
+    "name": "trace parameter punctuation/wrapper",
+    "kind": "trace",
+    "text": "%rule wrap(X): X;\n%%\nstart: wrap('@') | wrap('$');\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace cyclic nullable/enabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | chain;\nchain: empty chain | %empty;\nempty: %empty;\n",
+    "enabled": true
+  },
+  {
+    "name": "trace cyclic nullable/rules ignored",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | chain;\nchain: empty chain | %empty;\nempty: %empty;\n",
+    "enabled": true,
+    "rules": true
+  },
+  {
+    "name": "trace cyclic nullable/disabled",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | chain;\nchain: empty chain | %empty;\nempty: %empty;\n",
+    "enabled": false,
+    "rules": true
+  },
+  {
+    "name": "trace cyclic nullable/default",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | chain;\nchain: empty chain | %empty;\nempty: %empty;\n"
+  },
+  {
+    "name": "trace cyclic nullable/wrapper",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' | chain;\nchain: empty chain | %empty;\nempty: %empty;\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2
+  },
+  {
+    "name": "trace write sequence",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' empty;\nempty: %empty;\n",
+    "enabled": true,
+    "chunks": true
+  },
+  {
+    "name": "trace repeated wrapper write sequence",
+    "kind": "trace",
+    "text": "%%\nstart: 'a' { setup(); } 'b';\n",
+    "enabled": true,
+    "via": "wrapper",
+    "repeat": 2,
+    "chunks": true
+  }
+]
