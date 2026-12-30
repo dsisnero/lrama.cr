@@ -384,7 +384,7 @@ module Lrama
         return nested - 1
       end
       return nested if capture_code_fragment(io)
-      if fragment = @scanner.scan(/[^"'{}\n\/%#]+/)
+      if fragment = @scanner.scan(/[^"'{}\n\/%#R]+/)
         append_code_fragment(io, fragment)
       else
         consume_code_char(io)
@@ -393,6 +393,13 @@ module Lrama
     end
 
     private def capture_code_fragment(io : String::Builder) : Bool
+      # Match the source's C++ raw literals atomically; their contents may contain
+      # quotes, braces and comment markers. The embedded Crystal lexer DSL owns
+      # its own literal syntax.
+      if !@lexer_spec_body && (literal = @scanner.scan(/R"([^\s()\\]{0,16})\(.*?\)\1"/m))
+        append_code_fragment(io, literal)
+        return true
+      end
       # The embedded lexer DSL owns slash-delimited regexes and literal strings.
       if @lexer_spec_body && (pattern = @scanner.scan(/\/(?:\\.|[^\/\\\n])*\//))
         append_code_fragment(io, pattern)

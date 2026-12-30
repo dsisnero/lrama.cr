@@ -7,12 +7,12 @@
   accepted old-pin scope is not whole-port completion; 1,449 partial rows remain.
   [Active packet](../docs/handoff/vendor/U0.md), [evidence](../docs/receipts/vendor-update-preflight/README.md).
 - **Next up — unblock the reviewed migration:**
-  1. Qualify [raw-string/chunk/reference capture](../docs/handoff/vendor/LEXER.md): paired full-token/span Red,
-     then review all 418 changed/257 retired/2,327 added rows and 334 stale claims.
-  2. Regenerate/review full delta to `15a5a018`, migrate through real Porting, port
-     changed supported behavior and qualify main before merging into core, then ergonomics.
-  [Unit-table/native policy acceptance](../docs/receipts/vendor-unit-rules/README.md): lint 241/default+Logos 1,766;
-  inventory 1,982; 352 full configurations and 40 source/160 native parsers pass. Migration/merges remain queued.
+  1. Regenerate/review all 418 changed/257 retired/2,327 added rows and 334 stale claims,
+     carrying the qualified [lexer/reference boundaries](../docs/handoff/vendor/LEXER.md).
+  2. Apply the reviewed migration to `15a5a018` through real Porting, reverify affected claims
+     and qualify main before merging into core, then ergonomics; use Reds for remaining behavior.
+  [Lexer acceptance](../docs/receipts/vendor-lexer/README.md): 98 full observations per frontend; lint 243/default+Logos 1,864.
+  Inventory 1,982; typed/stdlib/unit-policy consumers pass. Migration/merges remain queued.
   E2/residual/resolver work stays paused; preserve root store and original stash.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at

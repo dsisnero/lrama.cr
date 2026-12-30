@@ -545,3 +545,7 @@ spec-vendor-unit-rules:
 .PHONY: spec-vendor-unit-cli
 spec-vendor-unit-cli:
 	bash spec/integration/vendor_unit_cli.sh
+
+.PHONY: spec-vendor-lexer
+spec-vendor-lexer:
+	bash spec/integration/vendor_lexer.sh

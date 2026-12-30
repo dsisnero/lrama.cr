@@ -1,0 +1,688 @@
+[
+  {
+    "name": "raw action delimiter",
+    "prefix": "{",
+    "body": " const char *s = R\"x(\"} {)x\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "raw prologue delimiter",
+    "prefix": "%{",
+    "body": " const char *s = R\"x(\"%} /*)x\"; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "raw epilogue comment",
+    "prefix": "",
+    "body": "const char *s = R\"x(\"/*)x\";\n",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "action empty delimiter",
+    "prefix": "{",
+    "body": " R\"(\"} %} /* $1 @2)\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action sixteen delimiter",
+    "prefix": "{",
+    "body": " R\"abcdefghijklmnop(\"} %} /*)abcdefghijklmnop\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action seventeen fallback",
+    "prefix": "{",
+    "body": " R\"abcdefghijklmnopq(plain)abcdefghijklmnopq\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action space delimiter fallback",
+    "prefix": "{",
+    "body": " R\"bad delim(plain)bad delim\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action backslash delimiter fallback",
+    "prefix": "{",
+    "body": " R\"bad\\delim(plain)bad\\delim\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action ordinary R",
+    "prefix": "{",
+    "body": " RR Result Rvalue; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action raw prefixes",
+    "prefix": "{",
+    "body": " u8R\"x(\"} /*)x\"; LR\"(%)\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action raw reference text",
+    "prefix": "{",
+    "body": " R\"x($1 @2 $$ @$)x\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action raw embedded quote refs",
+    "prefix": "{",
+    "body": " R\"x(\" $1 @2) x )x\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action raw multiline",
+    "prefix": "{",
+    "body": " R\"tag(\n\"} %} /*\nΩ $1\n)tag\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action raw CRLF",
+    "prefix": "{",
+    "body": " R\"tag(\r\n\"} %} /*\r\nΩ $1\r\n)tag\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action raw misleading close",
+    "prefix": "{",
+    "body": " R\"tag()ta\" } /* )tag\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action nested braces",
+    "prefix": "{",
+    "body": " { R\"tag(\"} {)tag\"; { $$ = $1; } } ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action block comment",
+    "prefix": "{",
+    "body": " /* R\"x( } %} $1 )x\" */ $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action line comment",
+    "prefix": "{",
+    "body": " // R\"x( } %} $1 )x\"\n $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action continued LF",
+    "prefix": "{",
+    "body": " // ignored \\\n } %} $1\n $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action continued CRLF",
+    "prefix": "{",
+    "body": " // ignored \\\r\n } %} $1\r\n $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action escaped quote",
+    "prefix": "{",
+    "body": " \"escaped \\\" } %} $1\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action unicode columns",
+    "prefix": "{",
+    "body": " Ω = R\"字(\"} %} /*)字\"; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "action character quote",
+    "prefix": "{",
+    "body": " '\\''; '}'; $$ = $1; ",
+    "end": "}",
+    "suffix": "}; NEXT"
+  },
+  {
+    "name": "prologue empty delimiter",
+    "prefix": "%{",
+    "body": " R\"(\"} %} /* $1 @2)\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue sixteen delimiter",
+    "prefix": "%{",
+    "body": " R\"abcdefghijklmnop(\"} %} /*)abcdefghijklmnop\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue seventeen fallback",
+    "prefix": "%{",
+    "body": " R\"abcdefghijklmnopq(plain)abcdefghijklmnopq\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue space delimiter fallback",
+    "prefix": "%{",
+    "body": " R\"bad delim(plain)bad delim\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue backslash delimiter fallback",
+    "prefix": "%{",
+    "body": " R\"bad\\delim(plain)bad\\delim\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue ordinary R",
+    "prefix": "%{",
+    "body": " RR Result Rvalue; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue raw prefixes",
+    "prefix": "%{",
+    "body": " u8R\"x(\"} /*)x\"; LR\"(%)\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue raw reference text",
+    "prefix": "%{",
+    "body": " R\"x($1 @2 $$ @$)x\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue raw embedded quote refs",
+    "prefix": "%{",
+    "body": " R\"x(\" $1 @2) x )x\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue raw multiline",
+    "prefix": "%{",
+    "body": " R\"tag(\n\"} %} /*\nΩ $1\n)tag\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue raw CRLF",
+    "prefix": "%{",
+    "body": " R\"tag(\r\n\"} %} /*\r\nΩ $1\r\n)tag\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue raw misleading close",
+    "prefix": "%{",
+    "body": " R\"tag()ta\" } /* )tag\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue nested braces",
+    "prefix": "%{",
+    "body": " { R\"tag(\"} {)tag\"; { $$ = $1; } } ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue block comment",
+    "prefix": "%{",
+    "body": " /* R\"x( } %} $1 )x\" */ $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue line comment",
+    "prefix": "%{",
+    "body": " // R\"x( } %} $1 )x\"\n $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue continued LF",
+    "prefix": "%{",
+    "body": " // ignored \\\n } %} $1\n $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue continued CRLF",
+    "prefix": "%{",
+    "body": " // ignored \\\r\n } %} $1\r\n $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue escaped quote",
+    "prefix": "%{",
+    "body": " \"escaped \\\" } %} $1\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue unicode columns",
+    "prefix": "%{",
+    "body": " Ω = R\"字(\"} %} /*)字\"; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "prologue character quote",
+    "prefix": "%{",
+    "body": " '\\''; '}'; $$ = $1; ",
+    "end": "%}",
+    "suffix": "%} NEXT"
+  },
+  {
+    "name": "epilogue empty delimiter",
+    "prefix": "",
+    "body": " R\"(\"} %} /* $1 @2)\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue sixteen delimiter",
+    "prefix": "",
+    "body": " R\"abcdefghijklmnop(\"} %} /*)abcdefghijklmnop\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue seventeen fallback",
+    "prefix": "",
+    "body": " R\"abcdefghijklmnopq(plain)abcdefghijklmnopq\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue space delimiter fallback",
+    "prefix": "",
+    "body": " R\"bad delim(plain)bad delim\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue backslash delimiter fallback",
+    "prefix": "",
+    "body": " R\"bad\\delim(plain)bad\\delim\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue ordinary R",
+    "prefix": "",
+    "body": " RR Result Rvalue; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue raw prefixes",
+    "prefix": "",
+    "body": " u8R\"x(\"} /*)x\"; LR\"(%)\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue raw reference text",
+    "prefix": "",
+    "body": " R\"x($1 @2 $$ @$)x\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue raw embedded quote refs",
+    "prefix": "",
+    "body": " R\"x(\" $1 @2) x )x\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue raw multiline",
+    "prefix": "",
+    "body": " R\"tag(\n\"} %} /*\nΩ $1\n)tag\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue raw CRLF",
+    "prefix": "",
+    "body": " R\"tag(\r\n\"} %} /*\r\nΩ $1\r\n)tag\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue raw misleading close",
+    "prefix": "",
+    "body": " R\"tag()ta\" } /* )tag\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue nested braces",
+    "prefix": "",
+    "body": " { R\"tag(\"} {)tag\"; { $$ = $1; } } ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue block comment",
+    "prefix": "",
+    "body": " /* R\"x( } %} $1 )x\" */ $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue line comment",
+    "prefix": "",
+    "body": " // R\"x( } %} $1 )x\"\n $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue continued LF",
+    "prefix": "",
+    "body": " // ignored \\\n } %} $1\n $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue continued CRLF",
+    "prefix": "",
+    "body": " // ignored \\\r\n } %} $1\r\n $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue escaped quote",
+    "prefix": "",
+    "body": " \"escaped \\\" } %} $1\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue unicode columns",
+    "prefix": "",
+    "body": " Ω = R\"字(\"} %} /*)字\"; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue character quote",
+    "prefix": "",
+    "body": " '\\''; '}'; $$ = $1; ",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue empty",
+    "prefix": "",
+    "body": "",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue final newline",
+    "prefix": "",
+    "body": "plain\n",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue final CRLF",
+    "prefix": "",
+    "body": "Ω\r\n",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue continuation LF",
+    "prefix": "",
+    "body": "plain\\\n",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue continuation CRLF",
+    "prefix": "",
+    "body": "plain\\\r\n",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue raw EOF",
+    "prefix": "",
+    "body": "R\"x(/*)x\"",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue unterminated raw",
+    "prefix": "",
+    "body": "R\"x(plain",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "epilogue unterminated comment",
+    "prefix": "",
+    "body": "/* plain",
+    "end": "\\Z",
+    "suffix": ""
+  },
+  {
+    "name": "action unterminated raw fallback",
+    "prefix": "{",
+    "end": "}",
+    "suffix": "}; NEXT",
+    "body": " R\"x(plain\"; $$ = $1; "
+  },
+  {
+    "name": "action wrong terminator fallback",
+    "prefix": "{",
+    "end": "}",
+    "suffix": "}; NEXT",
+    "body": " R\"x(plain)y\"; $$ = $1; "
+  },
+  {
+    "name": "action parenthesis delimiter fallback",
+    "prefix": "{",
+    "end": "}",
+    "suffix": "}; NEXT",
+    "body": " R\"bad)(plain)bad)\"; $$ = $1; "
+  },
+  {
+    "name": "action raw adjacent",
+    "prefix": "{",
+    "end": "}",
+    "suffix": "}; NEXT",
+    "body": "R\"x(\"} %})x\" R\"y(\"/*)y\";"
+  },
+  {
+    "name": "action raw escaped content",
+    "prefix": "{",
+    "end": "}",
+    "suffix": "}; NEXT",
+    "body": "R\"x(\\\"} %} /*\\\n)x\";"
+  },
+  {
+    "name": "prologue unterminated raw fallback",
+    "prefix": "%{",
+    "end": "%}",
+    "suffix": "%} NEXT",
+    "body": " R\"x(plain\"; $$ = $1; "
+  },
+  {
+    "name": "prologue wrong terminator fallback",
+    "prefix": "%{",
+    "end": "%}",
+    "suffix": "%} NEXT",
+    "body": " R\"x(plain)y\"; $$ = $1; "
+  },
+  {
+    "name": "prologue parenthesis delimiter fallback",
+    "prefix": "%{",
+    "end": "%}",
+    "suffix": "%} NEXT",
+    "body": " R\"bad)(plain)bad)\"; $$ = $1; "
+  },
+  {
+    "name": "prologue raw adjacent",
+    "prefix": "%{",
+    "end": "%}",
+    "suffix": "%} NEXT",
+    "body": "R\"x(\"} %})x\" R\"y(\"/*)y\";"
+  },
+  {
+    "name": "prologue raw escaped content",
+    "prefix": "%{",
+    "end": "%}",
+    "suffix": "%} NEXT",
+    "body": "R\"x(\\\"} %} /*\\\n)x\";"
+  },
+  {
+    "name": "epilogue unterminated raw fallback",
+    "prefix": "",
+    "end": "\\Z",
+    "suffix": "",
+    "body": " R\"x(plain\"; $$ = $1; "
+  },
+  {
+    "name": "epilogue wrong terminator fallback",
+    "prefix": "",
+    "end": "\\Z",
+    "suffix": "",
+    "body": " R\"x(plain)y\"; $$ = $1; "
+  },
+  {
+    "name": "epilogue parenthesis delimiter fallback",
+    "prefix": "",
+    "end": "\\Z",
+    "suffix": "",
+    "body": " R\"bad)(plain)bad)\"; $$ = $1; "
+  },
+  {
+    "name": "epilogue raw adjacent",
+    "prefix": "",
+    "end": "\\Z",
+    "suffix": "",
+    "body": "R\"x(\"} %})x\" R\"y(\"/*)y\";"
+  },
+  {
+    "name": "epilogue raw escaped content",
+    "prefix": "",
+    "end": "\\Z",
+    "suffix": "",
+    "body": "R\"x(\\\"} %} /*\\\n)x\";"
+  },
+  {
+    "name": "action rejects seventeen raw delimiter",
+    "prefix": "{",
+    "end": "}",
+    "suffix": "}; NEXT",
+    "body": "R\"abcdefghijklmnopq(\"} %} /*)abcdefghijklmnopq\"; $$ = $1; "
+  },
+  {
+    "name": "action rejects space raw delimiter",
+    "prefix": "{",
+    "end": "}",
+    "suffix": "}; NEXT",
+    "body": "R\"bad delim(\"} %} /*)bad delim\"; $$ = $1; "
+  },
+  {
+    "name": "action rejects backslash raw delimiter",
+    "prefix": "{",
+    "end": "}",
+    "suffix": "}; NEXT",
+    "body": "R\"bad\\delim(\"} %} /*)bad\\delim\"; $$ = $1; "
+  },
+  {
+    "name": "action rejects parenthesis raw delimiter",
+    "prefix": "{",
+    "end": "}",
+    "suffix": "}; NEXT",
+    "body": "R\"bad)(\"} %} /*)bad)\"; $$ = $1; "
+  },
+  {
+    "name": "prologue rejects seventeen raw delimiter",
+    "prefix": "%{",
+    "end": "%}",
+    "suffix": "%} NEXT",
+    "body": "R\"abcdefghijklmnopq(\"} %} /*)abcdefghijklmnopq\"; $$ = $1; "
+  },
+  {
+    "name": "prologue rejects space raw delimiter",
+    "prefix": "%{",
+    "end": "%}",
+    "suffix": "%} NEXT",
+    "body": "R\"bad delim(\"} %} /*)bad delim\"; $$ = $1; "
+  },
+  {
+    "name": "prologue rejects backslash raw delimiter",
+    "prefix": "%{",
+    "end": "%}",
+    "suffix": "%} NEXT",
+    "body": "R\"bad\\delim(\"} %} /*)bad\\delim\"; $$ = $1; "
+  },
+  {
+    "name": "prologue rejects parenthesis raw delimiter",
+    "prefix": "%{",
+    "end": "%}",
+    "suffix": "%} NEXT",
+    "body": "R\"bad)(\"} %} /*)bad)\"; $$ = $1; "
+  },
+  {
+    "name": "epilogue rejects seventeen raw delimiter",
+    "prefix": "",
+    "end": "\\Z",
+    "suffix": "",
+    "body": "R\"abcdefghijklmnopq(\"} %} /*)abcdefghijklmnopq\"; $$ = $1; "
+  },
+  {
+    "name": "epilogue rejects space raw delimiter",
+    "prefix": "",
+    "end": "\\Z",
+    "suffix": "",
+    "body": "R\"bad delim(\"} %} /*)bad delim\"; $$ = $1; "
+  },
+  {
+    "name": "epilogue rejects backslash raw delimiter",
+    "prefix": "",
+    "end": "\\Z",
+    "suffix": "",
+    "body": "R\"bad\\delim(\"} %} /*)bad\\delim\"; $$ = $1; "
+  },
+  {
+    "name": "epilogue rejects parenthesis raw delimiter",
+    "prefix": "",
+    "end": "\\Z",
+    "suffix": "",
+    "body": "R\"bad)(\"} %} /*)bad)\"; $$ = $1; "
+  }
+]
