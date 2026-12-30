@@ -141,6 +141,8 @@ puts ["zero", OriginObservations.gotos(initial.predecessor_dependencies(transiti
 
 JSON.parse(File.read("spec/fixtures/annotation_paths/cases.json")).each do |entry|
   grammar = ItemOrigins.grammar(entry["text"])
+  # Compare the full graph with the ordinary pre-pruning vendor oracle.
+  grammar.define["lr.keep-unreachable-state"] = "true"
   engine = ItemOrigins::Engine.new(grammar, Lrama::Tracer.new(Lrama::Logger.new))
   empty = engine.gotos
   engine.compute

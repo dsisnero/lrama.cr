@@ -580,6 +580,7 @@ module Lrama
 
     def validate!
       symbols_resolver.validate!
+      keep_unreachable_state?
       validate_no_precedence_for_nterm!
       validate_rule_lhs_is_nterm!
       validate_duplicated_precedence!
@@ -607,6 +608,16 @@ module Lrama
 
     def ielr_defined?
       @define.has_key?("lr.type") && @define["lr.type"] == "ielr"
+    end
+
+    def keep_unreachable_state?
+      return false unless @define.has_key?("lr.keep-unreachable-state")
+      case @define["lr.keep-unreachable-state"]
+      when "", "true" then true
+      when "false"    then false
+      else
+        raise "invalid value for %define Boolean variable 'lr.keep-unreachable-state'"
+      end
     end
 
     def fill_sym_to_rules

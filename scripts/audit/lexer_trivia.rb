@@ -1,5 +1,5 @@
 require "json"
-require_relative "../../lrama/lib/lrama"
+require File.expand_path("lib/lrama", ARGV[0] || File.expand_path("../../lrama", __dir__))
 
 def trivia_site(location)
   [location.first_line, location.first_column, location.last_line, location.last_column]

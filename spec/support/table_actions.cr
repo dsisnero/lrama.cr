@@ -3,8 +3,10 @@ require "./conflict_counts"
 module TableActions
   CASES = JSON.parse(File.read("spec/fixtures/table_actions/cases.json")).as_a
 
-  def self.build(entry : JSON::Any, mode : String, shuffled : Bool)
-    grammar, states = ConflictCountCases.build(entry["text"].as_s, mode)
+  def self.build(entry : JSON::Any, mode : String, shuffled : Bool, keep_unreachable : Bool = false)
+    text = entry["text"].as_s
+    text = text.sub("%%", "%define lr.keep-unreachable-state true\n%%") if keep_unreachable
+    grammar, states = ConflictCountCases.build(text, mode)
     states.states.each(&.reduces.reverse!) if shuffled
     {grammar, states, Lrama::TableBuilder.new(states, grammar)}
   end

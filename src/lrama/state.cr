@@ -27,7 +27,7 @@ module Lrama
 
     alias ItemLookaheadDependency = Tuple(State, Item, Array(Tuple(State, Item)))
 
-    getter id : Int32
+    property id : Int32
     getter accessing_symbol : Grammar::Symbol
     getter kernels : Array(Item)
     getter items : Array(Item)
@@ -181,6 +181,11 @@ module Lrama
 
     def selected_term_transitions
       term_transitions.reject(&.not_selected)
+    end
+
+    # Keep gotos and selected shifts; transitions retains the full graph.
+    def selected_transitions
+      transitions.reject { |transition| transition.is_a?(Action::Shift) && transition.not_selected }
     end
 
     def transitions

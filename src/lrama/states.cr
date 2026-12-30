@@ -11,6 +11,7 @@ module Lrama
     getter states : Array(State)
 
     @nterm_transitions : Array(State::Action::Goto)?
+    @original_states : Array(State)?
 
     def initialize(@grammar : Grammar, @tracer : Tracer = Tracer.new)
       @bitmap_to_terms_cache = {} of Array(Int32) => Array(Grammar::Symbol)
@@ -28,10 +29,15 @@ module Lrama
       report_duration(:compute_lr0_states) { compute_lr0_states }
       report_duration(:compute_look_ahead_sets) { compute_look_ahead_sets }
       report_duration(:compute_conflicts) { compute_conflicts(:lalr) }
-      report_duration(:compute_default_reduction) { compute_default_reduction }
+      finalize_states
     end
 
     def compute_ielr
+      if original = @original_states
+        @states = original
+        @original_states = nil
+        renumber_states(@states)
+      end
       report_duration(:clear_conflicts) { clear_conflicts }
       report_duration(:compute_predecessors) { compute_predecessors }
       report_duration(:compute_follow_kernel_items) { compute_follow_kernel_items }
@@ -45,7 +51,51 @@ module Lrama
         report_duration(:compute_look_ahead_sets) { compute_look_ahead_sets }
       end
       report_duration(:compute_conflicts) { compute_conflicts(:ielr) }
+      finalize_states
+    end
+
+    # Includes omitted states; their current IDs need not equal creation positions.
+    def states_in_creation_order
+      @original_states || @states
+    end
+
+    # IDs alone do not establish membership in the active parser graph.
+    def includes?(state : State)
+      @states[state.id]?.try(&.same?(state)) || false
+    end
+
+    private def finalize_states
       report_duration(:compute_default_reduction) { compute_default_reduction }
+      remove_unreachable_states unless @grammar.keep_unreachable_state?
+    end
+
+    private def remove_unreachable_states
+      return unless @states.any? { |state| state.split_state? || state.term_transitions.any?(&.not_selected) }
+      reached = Set(Int32).new
+      queue = [@states.first]
+      reached << queue.first.id
+      index = 0
+      while state = queue[index]?
+        state.selected_transitions.each do |transition|
+          queue << transition.to_state if reached.add?(transition.to_state.id)
+        end
+        index += 1
+      end
+      return if reached.size == @states.size
+      # Disabled shifts still reference omitted targets in the full graph.
+      @original_states = @states
+      @states, omitted = @states.partition { |entry| reached.includes?(entry.id) }
+      renumber_states(@states + omitted)
+    end
+
+    private def renumber_states(ordered)
+      ids = {} of Int32 => Int32
+      ordered.each_with_index do |state, id|
+        ids[state.id] = id
+        state.id = id
+      end
+      @lookback_relation = @lookback_relation.transform_keys { |id| ids[id] }
+      @la = @la.transform_keys { |id| ids[id] }
     end
 
     def states_count
@@ -656,10 +706,11 @@ module Lrama
         split_state.lookaheads_recomputed = true
         split_state.item_lookahead_set = propagating_lookaheads
       else
-        merge_lookaheads(split_state, propagating_lookaheads)
         if state.items_to_state[transition.to_items].id != split_state.id
           state.update_transition(transition, split_state)
         end
+        # Recursive propagation must observe the redirected edge.
+        merge_lookaheads(split_state, propagating_lookaheads)
       end
     end
 

@@ -3,7 +3,8 @@ require 'stringio'
 require_relative '../../lrama/lib/lrama'
 
 def build(source, mode, tracer = Lrama::Tracer.new(StringIO.new))
-  grammar = Lrama::Parser.new(source, 'analysis.y').parse
+  # Explicit old-pin graph policy; latest default behavior has its own gate.
+  grammar = Lrama::Parser.new(source.sub("%%", "%define lr.keep-unreachable-state true\n%%"), 'analysis.y').parse
   grammar.define['lr.type'] = mode
   grammar.prepare
   grammar.validate!

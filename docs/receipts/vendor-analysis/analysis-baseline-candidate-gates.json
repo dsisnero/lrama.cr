@@ -1,0 +1,22 @@
+[
+  {
+    "target": "inventory-preflight",
+    "exit": 0,
+    "seconds": 0.12
+  },
+  {
+    "target": "lint",
+    "exit": 0,
+    "seconds": 1.67
+  },
+  {
+    "target": "test",
+    "exit": 0,
+    "seconds": 12.52
+  },
+  {
+    "target": "inventory",
+    "exit": 0,
+    "seconds": 4.39
+  }
+]

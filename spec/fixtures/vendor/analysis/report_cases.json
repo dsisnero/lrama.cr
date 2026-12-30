@@ -1,0 +1,10 @@
+[
+  {
+    "name": "disabled-shift",
+    "source": "%define lr.type ielr\n%left 'x'\n%%\ns: 'p' t 'x' | 'p' 'x' u 'd' | 'p' 'x' v 'e' | 'q' u 'e' | 'q' v 'd';\nt: %empty %prec 'x';\nu: 'b';\nv: 'b';\n"
+  },
+  {
+    "name": "omitted-core",
+    "source": "%define lr.type ielr\n%left 'x'\n%%\ns: 'p' t 'x' | 'p' 'x' u 'd' | 'p' 'x' v 'e' | 'p' 'x' w 'f' | 'q' 'r' 's' u 'e' | 'q' 'r' 's' v 'f' | 'q' 'r' 's' w 'd' | 'r' 'r' 's' u 'f' | 'r' 'r' 's' v 'd' | 'r' 'r' 's' w 'e';\nt: %empty %prec 'x';\nu: 'b';\nv: 'b';\nw: 'b';\n"
+  }
+]

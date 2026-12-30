@@ -46,6 +46,8 @@ JSON.parse(File.read("spec/fixtures/table_actions/cases.json")).each do |entry|
   ["lalr", "ielr"].each do |mode|
     [false, true].each do |shuffled|
       grammar = Lrama::Parser.new("%define lr.type #{mode}\n#{entry['text']}", "table_actions.y").parse
+      # Match the native probe's explicit old-pin full-graph policy.
+      grammar.define["lr.keep-unreachable-state"] = "true"
       grammar.prepare
       grammar.validate!
       states = Lrama::States.new(grammar, Lrama::Tracer.new(Lrama::Logger.new))

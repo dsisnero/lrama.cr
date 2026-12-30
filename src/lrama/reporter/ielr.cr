@@ -10,12 +10,12 @@ module Lrama
 
       def report(io : IO, states : Lrama::States) : Nil
         return unless @enabled && states.ielr_defined?
-        cores = lalr_isocores_with_splits(states)
-        return if cores.empty?
+        groups = isocore_groups(states)
+        return if groups.empty?
         @incoming_transitions = build_incoming_transitions(states)
         token_names = states.terms.to_h { |term| {term.number || raise("Missing terminal number"), term.display_name} }
         io << "IELR Isocores\n\n"
-        cores.each { |core| report_isocore_set(io, core, token_names) }
+        groups.each { |group| report_isocore_set(io, group, token_names, states) }
       ensure
         @incoming_transitions = nil
       end
@@ -24,20 +24,31 @@ module Lrama
         states.states.select { |state| !state.split_state? && state.ielr_isocores.size > 1 }
       end
 
+      private def isocore_groups(states : Lrama::States)
+        groups = [] of Array(Lrama::State)
+        states.states_in_creation_order.each do |state|
+          next if state.split_state? || state.ielr_isocores.size < 2
+          group = state.ielr_isocores.select { |member| states.includes?(member) }
+          groups << group.sort_by(&.id) if group.size > 1
+        end
+        groups
+      end
+
       private def build_incoming_transitions(states : Lrama::States)
         index = Hash(Lrama::State, Array(Transition)).new { |hash, state| hash[state] = [] of Transition }
         states.states.each do |state|
-          state.transitions.each { |transition| index[transition.to_state] << transition }
+          state.selected_transitions.each { |transition| index[transition.to_state] << transition }
         end
         index
       end
 
-      private def report_isocore_set(io : IO, core : Lrama::State, token_names : Hash(Int32, String)) : Nil
-        isocores = core.ielr_isocores.sort_by(&.id)
-        io << "    Isocore of LALR state #{core.id}: IELR states #{isocores.map(&.id).join(", ")}\n\n"
+      private def report_isocore_set(io : IO, isocores : Array(Lrama::State), token_names : Hash(Int32, String), states : Lrama::States) : Nil
+        core = isocores.first.lalr_isocore
+        origin = states.includes?(core) ? "LALR state #{core.id}" : "omitted LALR state"
+        io << "    Isocore of #{origin}: IELR states #{isocores.map(&.id).join(", ")}\n\n"
         report_incoming_transitions(io, isocores)
         report_item_lookahead_differences(io, isocores, token_names)
-        report_dominant_contributions(io, isocores)
+        report_dominant_contributions(io, isocores, states)
         io << '\n'
       end
 
@@ -72,14 +83,18 @@ module Lrama
         io << '\n'
       end
 
-      private def report_dominant_contributions(io : IO, isocores : Array(Lrama::State)) : Nil
+      private def report_dominant_contributions(io : IO, isocores : Array(Lrama::State), states : Lrama::States) : Nil
         reported = false
-        isocores.first.lalr_isocore.annotation_list.each do |entry|
+        core = isocores.first.lalr_isocore
+        core.annotation_list.each do |entry|
+          next unless entry.state.same?(core) || states.includes?(entry.state)
+          next if entry.actions.any? { |action| action.is_a?(Lrama::State::Action::Shift) && !states.includes?(action.to_state) }
           contributions = isocores.map { |isocore| entry.dominant_contribution(isocore.item_lookahead_set, isocore.kernels) }
           next if contributions.compact.uniq!.size <= 1
           io << "      Why it split\n" unless reported
           reported = true
-          io << "        token #{entry.token.display_name} (conflict in LALR state #{entry.state.id})\n"
+          origin = states.includes?(entry.state) ? "LALR state #{entry.state.id}" : "omitted LALR state"
+          io << "        token #{entry.token.display_name} (conflict in #{origin})\n"
           isocores.zip(contributions).each do |isocore, contribution|
             io << "          state #{isocore.id} #{isocore_label(isocore)}: #{format_dominant_contribution(contribution)}\n"
           end

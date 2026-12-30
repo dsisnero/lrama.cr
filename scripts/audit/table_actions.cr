@@ -1,5 +1,6 @@
 require "../../spec/support/table_actions"
 
+# Compare complete raw layouts with the ordinary pre-pruning vendor oracle.
 if ARGV.first? == "--render"
   path = ARGV[1]
   File.open(path, "w") do |output|
@@ -27,7 +28,7 @@ CRYSTAL
     TableActions::CASES.each do |entry|
       ["lalr", "ielr"].each do |mode|
         [false, true].each do |shuffled|
-          grammar, _, table = TableActions.build(entry, mode, shuffled)
+          grammar, _, table = TableActions.build(entry, mode, shuffled, keep_unreachable: true)
           name = "ActionTableParser#{index}"
           Lrama::Generator::Crystal.new(grammar, table.to_tables, class_name: name).render(output)
           tokens = {} of Char => Int32
@@ -52,7 +53,7 @@ end
 TableActions::CASES.each do |entry|
   ["lalr", "ielr"].each do |mode|
     [false, true].each do |shuffled|
-      grammar, states, table = TableActions.build(entry, mode, shuffled)
+      grammar, states, table = TableActions.build(entry, mode, shuffled, keep_unreachable: true)
       inputs = entry["inputs"].as_a.map { |input| [input[0].as_s, TableActions.accepts?(grammar, table, input[0].as_s)] }
       puts [entry["name"].as_s, mode, shuffled,
             states.states.map { |state| [state.id, grammar.terms.map { |term| TableActions.action(table, state.id, term.number || raise "Missing number") }] },

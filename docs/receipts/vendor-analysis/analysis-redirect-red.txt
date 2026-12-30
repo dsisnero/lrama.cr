@@ -1,0 +1,18 @@
+..F.
+
+Failures:
+
+  1) accepts the canonical-LR sentence after recursive merging in redirect_order
+     Failure/Error: VendorAnalysis.accepts?(grammar, states, sentence).should be_true
+
+       Expected: true
+            got: false
+
+     # spec/vendor_analysis_spec.cr:40
+
+Finished in 46.62 milliseconds
+4 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_analysis_spec.cr:37 # accepts the canonical-LR sentence after recursive merging in redirect_order

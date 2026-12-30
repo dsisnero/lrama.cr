@@ -72,6 +72,8 @@ puts ["zero", OriginObservations.gotos(initial.predecessor_dependencies(transiti
 
 JSON.parse(File.read("spec/fixtures/annotation_paths/cases.json")).as_a.each do |entry|
   grammar, _ = ConflictCountCases.build(entry["text"].as_s)
+  # Compare the full graph with the ordinary pre-pruning vendor oracle.
+  grammar.define["lr.keep-unreachable-state"] = "true"
   engine = ItemOrigins::Engine.new(grammar)
   empty = engine.gotos
   engine.compute
