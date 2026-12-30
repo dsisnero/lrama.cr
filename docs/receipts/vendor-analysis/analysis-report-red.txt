@@ -1,0 +1,87 @@
+FF
+
+Failures:
+
+  1) Latest-vendor IELR state visibility omits a split reached only through a disabled shift while honoring explicit retention
+     Failure/Error: vendor_analysis_report(source).should be_empty
+
+       Expected: "IELR Isocores\n" +
+       "\n" +
+       "    Isocore of LALR state 6: IELR states 6, 17\n" +
+       "\n" +
+       "      Incoming transitions\n" +
+       "        state 2 -- 'b' --> state 6 [LALR core]\n" +
+       "        state 4 -- 'b' --> state 17 [IELR split]\n" +
+       "\n" +
+       "      Lookahead differences\n" +
+       "        'b' •  (rule 7)\n" +
+       "          state 6 [LALR core]: ['e']\n" +
+       "          state 17 [IELR split]: ['d']\n" +
+       "        'b' •  (rule 8)\n" +
+       "          state 6 [LALR core]: ['d']\n" +
+       "          state 17 [IELR split]: ['e']\n" +
+       "\n" +
+       "      Why it split\n" +
+       "        token 'd' (conflict in LALR state 6)\n" +
+       "          state 6 [LALR core]: reduce using rule 8 (v)\n" +
+       "          state 17 [IELR split]: reduce using rule 7 (u)\n" +
+       "        token 'e' (conflict in LALR state 6)\n" +
+       "          state 6 [LALR core]: reduce using rule 7 (u)\n" +
+       "          state 17 [IELR split]: reduce using rule 8 (v)\n" +
+       "\n" +
+       "\n" to be empty
+
+     # spec/vendor_analysis_spec.cr:20
+
+  2) Latest-vendor IELR state visibility reports surviving splits even when their original core is omitted
+     Failure/Error: ["omitted LALR state", "IELR states 24, 25", "Lookahead differences", "Why it split"].each { |text| report.should contain(text) }
+
+       Expected:   "IELR Isocores\n" +
+       "\n" +
+       "    Isocore of LALR state 10: IELR states 10, 32, 33\n" +
+       "\n" +
+       "      Incoming transitions\n" +
+       "        state 5 -- 'b' --> state 10 [LALR core]\n" +
+       "        state 15 -- 'b' --> state 32 [IELR split]\n" +
+       "        state 16 -- 'b' --> state 33 [IELR split]\n" +
+       "\n" +
+       "      Lookahead differences\n" +
+       "        'b' •  (rule 12)\n" +
+       "          state 10 [LALR core]: ['d']\n" +
+       "          state 32 [IELR split]: ['e']\n" +
+       "          state 33 [IELR split]: ['f']\n" +
+       "        'b' •  (rule 13)\n" +
+       "          state 10 [LALR core]: ['e']\n" +
+       "          state 32 [IELR split]: ['f']\n" +
+       "          state 33 [IELR split]: ['d']\n" +
+       "        'b' •  (rule 14)\n" +
+       "          state 10 [LALR core]: ['f']\n" +
+       "          state 32 [IELR split]: ['d']\n" +
+       "          state 33 [IELR split]: ['e']\n" +
+       "\n" +
+       "      Why it split\n" +
+       "        token 'd' (conflict in LALR state 10)\n" +
+       "          state 10 [LALR core]: reduce using rule 12 (u)\n" +
+       "          state 32 [IELR split]: reduce using rule 14 (w)\n" +
+       "          state 33 [IELR split]: reduce using rule 13 (v)\n" +
+       "        token 'e' (conflict in LALR state 10)\n" +
+       "          state 10 [LALR core]: reduce using rule 13 (v)\n" +
+       "          state 32 [IELR split]: reduce using rule 12 (u)\n" +
+       "          state 33 [IELR split]: reduce using rule 14 (w)\n" +
+       "        token 'f' (conflict in LALR state 10)\n" +
+       "          state 10 [LALR core]: reduce using rule 14 (w)\n" +
+       "          state 32 [IELR split]: reduce using rule 13 (v)\n" +
+       "          state 33 [IELR split]: reduce using rule 12 (u)\n" +
+       "\n" +
+       "\n"
+       to include: "omitted LALR state"
+
+     # spec/vendor_analysis_spec.cr:26
+
+Finished in 9.29 milliseconds
+2 examples, 2 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_analysis_spec.cr:18 # Latest-vendor IELR state visibility omits a split reached only through a disabled shift while honoring explicit retention
+crystal spec spec/vendor_analysis_spec.cr:24 # Latest-vendor IELR state visibility reports surviving splits even when their original core is omitted

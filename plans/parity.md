@@ -5,8 +5,8 @@
 - **Current focus — U0 vendor update preflight:** qualify the update on main
   before adding E2. [Active packet](../docs/handoff/vendor/U0.md) and
   [comparison/toolchain gate](../docs/receipts/vendor-update-preflight/README.md).
-  The typed inline/stdlib bridge passes on the isolated update branch.
-  Its exact library graph is normal and Green; vendor/ledger migration remains open; E2 stays paused.
+  The isolated update branch passes typed stdlib and selected-state/IELR analysis acceptance.
+  Ten source retirements are reviewed; vendor/ledger migration remains open and E2 stays paused.
 - **Latest gates:** lint 283; default/actual Logos 1,930 each; full serial CRG,
   typed consumers, generated features, params and CLI lifecycle pass. Fresh committed
   clone inventory passes 1,982 rows/17 known warnings. Root inventory retains the
@@ -15,8 +15,8 @@
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
 - **Next up — U0 (active; migration gated):**
-  1. Review ten ported retirements and analysis/table contracts in [U0](../docs/handoff/vendor/U0.md) on
-     `chore/vendor-main-update` (`18e0c45`); [typed stdlib integration passes](../docs/receipts/vendor-typed-stdlib/README.md).
+  1. Compare frozen Context action/goto semantics and packing with native TableBuilder in [U0](../docs/handoff/vendor/U0.md).
+     `chore/vendor-main-update` (`8581174`) passes [analysis acceptance](../docs/receipts/vendor-analysis/README.md).
   2. Review the full real Porting migration, qualify changed supported behavior
      and complete main acceptance; merge main → core → ergonomics with gates.
   3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md)

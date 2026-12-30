@@ -1,0 +1,17 @@
+F
+
+Failures:
+
+  1) validates the keep-unreachable Boolean before state construction
+     Failure/Error: expect_raises(Exception, "invalid value for %define Boolean variable 'lr.keep-unreachable-state'") { grammar.validate! }
+
+       Expected Exception but nothing was raised
+
+     # temp/vendor-analysis/boolean_validation_spec.cr:8
+
+Finished in 1.07 milliseconds
+1 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec temp/vendor-analysis/boolean_validation_spec.cr:3 # validates the keep-unreachable Boolean before state construction

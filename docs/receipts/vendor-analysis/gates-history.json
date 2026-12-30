@@ -1,0 +1,172 @@
+[
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 2.62
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 11.99
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 29.2
+  },
+  {
+    "command": "make spec-analysis-reports",
+    "exit": 0,
+    "seconds": 97.43
+  },
+  {
+    "command": "make spec-transitions",
+    "exit": 0,
+    "seconds": 11.34
+  },
+  {
+    "command": "make spec-kernel-follows",
+    "exit": 0,
+    "seconds": 11.27
+  },
+  {
+    "command": "make spec-items",
+    "exit": 0,
+    "seconds": 11.07
+  },
+  {
+    "command": "make spec-origins",
+    "exit": 2,
+    "seconds": 4.52
+  },
+  {
+    "command": "make spec-annotations",
+    "exit": 0,
+    "seconds": 11.86
+  },
+  {
+    "command": "make spec-materialization",
+    "exit": 0,
+    "seconds": 11.27
+  },
+  {
+    "command": "make spec-table-actions",
+    "exit": 2,
+    "seconds": 8.09
+  },
+  {
+    "command": "make spec-trivia",
+    "exit": 0,
+    "seconds": 28.39
+  },
+  {
+    "command": "make spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 97.53
+  },
+  {
+    "command": "make spec-cli-report",
+    "exit": 0,
+    "seconds": 23.35
+  },
+  {
+    "command": "make spec-vendor-intake",
+    "exit": 0,
+    "seconds": 4.83
+  },
+  {
+    "command": "make spec-vendor-inline",
+    "exit": 0,
+    "seconds": 146.46
+  },
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.15
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 4.15
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 9.05
+  },
+  {
+    "command": "make spec-origins",
+    "exit": 0,
+    "seconds": 11.25
+  },
+  {
+    "command": "make spec-table-actions",
+    "exit": 0,
+    "seconds": 22.3
+  },
+  {
+    "command": "make spec-vendor-analysis",
+    "exit": 0,
+    "seconds": 43.79
+  },
+  {
+    "command": "make spec-params",
+    "exit": 0,
+    "seconds": 79.5
+  },
+  {
+    "command": "make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 66.98
+  },
+  {
+    "command": "make spec-semantic-values",
+    "exit": 0,
+    "seconds": 98.94
+  },
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 2.91
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 13.72
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 35.22
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 4.3
+  },
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 1.82
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 9.36
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 33.06
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 4.27
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 2.47
+  }
+]

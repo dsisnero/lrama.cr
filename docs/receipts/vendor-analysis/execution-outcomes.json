@@ -1,0 +1,298 @@
+[
+  {
+    "name": "disabled-shift",
+    "source": "%define lr.type ielr\n%left 'x'\n%%\ns: 'p' t 'x' | 'p' 'x' u 'd' | 'p' 'x' v 'e' | 'q' u 'e' | 'q' v 'd';\nt: %empty %prec 'x';\nu: 'b';\nv: 'b';\n",
+    "native": "%token TOK_B TOK_D TOK_E TOK_P TOK_Q TOK_X\n%define lr.type ielr\n%left TOK_X\n%lexer {\n token TOK_B /b/\n token TOK_D /d/\n token TOK_E /e/\n token TOK_P /p/\n token TOK_Q /q/\n token TOK_X /x/\n}\n%%\ns: TOK_P t TOK_X | TOK_P TOK_X u TOK_D | TOK_P TOK_X v TOK_E | TOK_Q u TOK_E | TOK_Q v TOK_D;\nt: %empty %prec TOK_X;\nu: TOK_B;\nv: TOK_B;\n",
+    "observations": [
+      {
+        "input": "px",
+        "status": 0
+      },
+      {
+        "input": "qbe",
+        "status": 0
+      },
+      {
+        "input": "qbd",
+        "status": 0
+      },
+      {
+        "input": "pxbd",
+        "status": 1
+      },
+      {
+        "input": "pxbe",
+        "status": 1
+      },
+      {
+        "input": "",
+        "status": 1
+      },
+      {
+        "input": "qb",
+        "status": 1
+      },
+      {
+        "input": "p",
+        "status": 1
+      }
+    ]
+  },
+  {
+    "name": "disabled-shift-keep",
+    "source": "%define lr.keep-unreachable-state true\n%define lr.type ielr\n%left 'x'\n%%\ns: 'p' t 'x' | 'p' 'x' u 'd' | 'p' 'x' v 'e' | 'q' u 'e' | 'q' v 'd';\nt: %empty %prec 'x';\nu: 'b';\nv: 'b';\n",
+    "native": "%token TOK_B TOK_D TOK_E TOK_P TOK_Q TOK_X\n%define lr.keep-unreachable-state true\n%define lr.type ielr\n%left TOK_X\n%lexer {\n token TOK_B /b/\n token TOK_D /d/\n token TOK_E /e/\n token TOK_P /p/\n token TOK_Q /q/\n token TOK_X /x/\n}\n%%\ns: TOK_P t TOK_X | TOK_P TOK_X u TOK_D | TOK_P TOK_X v TOK_E | TOK_Q u TOK_E | TOK_Q v TOK_D;\nt: %empty %prec TOK_X;\nu: TOK_B;\nv: TOK_B;\n",
+    "observations": [
+      {
+        "input": "px",
+        "status": 0
+      },
+      {
+        "input": "qbe",
+        "status": 0
+      },
+      {
+        "input": "qbd",
+        "status": 0
+      },
+      {
+        "input": "pxbd",
+        "status": 1
+      },
+      {
+        "input": "pxbe",
+        "status": 1
+      },
+      {
+        "input": "",
+        "status": 1
+      },
+      {
+        "input": "qb",
+        "status": 1
+      },
+      {
+        "input": "p",
+        "status": 1
+      }
+    ]
+  },
+  {
+    "name": "omitted-core",
+    "source": "%define lr.type ielr\n%left 'x'\n%%\ns: 'p' t 'x' | 'p' 'x' u 'd' | 'p' 'x' v 'e' | 'p' 'x' w 'f' | 'q' 'r' 's' u 'e' | 'q' 'r' 's' v 'f' | 'q' 'r' 's' w 'd' | 'r' 'r' 's' u 'f' | 'r' 'r' 's' v 'd' | 'r' 'r' 's' w 'e';\nt: %empty %prec 'x';\nu: 'b';\nv: 'b';\nw: 'b';\n",
+    "native": "%token TOK_B TOK_D TOK_E TOK_F TOK_P TOK_Q TOK_R TOK_S TOK_X\n%define lr.type ielr\n%left TOK_X\n%lexer {\n token TOK_B /b/\n token TOK_D /d/\n token TOK_E /e/\n token TOK_F /f/\n token TOK_P /p/\n token TOK_Q /q/\n token TOK_R /r/\n token TOK_S /s/\n token TOK_X /x/\n}\n%%\ns: TOK_P t TOK_X | TOK_P TOK_X u TOK_D | TOK_P TOK_X v TOK_E | TOK_P TOK_X w TOK_F | TOK_Q TOK_R TOK_S u TOK_E | TOK_Q TOK_R TOK_S v TOK_F | TOK_Q TOK_R TOK_S w TOK_D | TOK_R TOK_R TOK_S u TOK_F | TOK_R TOK_R TOK_S v TOK_D | TOK_R TOK_R TOK_S w TOK_E;\nt: %empty %prec TOK_X;\nu: TOK_B;\nv: TOK_B;\nw: TOK_B;\n",
+    "observations": [
+      {
+        "input": "px",
+        "status": 0
+      },
+      {
+        "input": "qrsbe",
+        "status": 0
+      },
+      {
+        "input": "qrsbf",
+        "status": 0
+      },
+      {
+        "input": "qrsbd",
+        "status": 0
+      },
+      {
+        "input": "rrsbf",
+        "status": 0
+      },
+      {
+        "input": "rrsbd",
+        "status": 0
+      },
+      {
+        "input": "rrsbe",
+        "status": 0
+      },
+      {
+        "input": "pxbd",
+        "status": 1
+      },
+      {
+        "input": "pxbe",
+        "status": 1
+      },
+      {
+        "input": "pxbf",
+        "status": 1
+      },
+      {
+        "input": "",
+        "status": 1
+      },
+      {
+        "input": "qrsb",
+        "status": 1
+      }
+    ]
+  },
+  {
+    "name": "omitted-core-keep",
+    "source": "%define lr.keep-unreachable-state true\n%define lr.type ielr\n%left 'x'\n%%\ns: 'p' t 'x' | 'p' 'x' u 'd' | 'p' 'x' v 'e' | 'p' 'x' w 'f' | 'q' 'r' 's' u 'e' | 'q' 'r' 's' v 'f' | 'q' 'r' 's' w 'd' | 'r' 'r' 's' u 'f' | 'r' 'r' 's' v 'd' | 'r' 'r' 's' w 'e';\nt: %empty %prec 'x';\nu: 'b';\nv: 'b';\nw: 'b';\n",
+    "native": "%token TOK_B TOK_D TOK_E TOK_F TOK_P TOK_Q TOK_R TOK_S TOK_X\n%define lr.keep-unreachable-state true\n%define lr.type ielr\n%left TOK_X\n%lexer {\n token TOK_B /b/\n token TOK_D /d/\n token TOK_E /e/\n token TOK_F /f/\n token TOK_P /p/\n token TOK_Q /q/\n token TOK_R /r/\n token TOK_S /s/\n token TOK_X /x/\n}\n%%\ns: TOK_P t TOK_X | TOK_P TOK_X u TOK_D | TOK_P TOK_X v TOK_E | TOK_P TOK_X w TOK_F | TOK_Q TOK_R TOK_S u TOK_E | TOK_Q TOK_R TOK_S v TOK_F | TOK_Q TOK_R TOK_S w TOK_D | TOK_R TOK_R TOK_S u TOK_F | TOK_R TOK_R TOK_S v TOK_D | TOK_R TOK_R TOK_S w TOK_E;\nt: %empty %prec TOK_X;\nu: TOK_B;\nv: TOK_B;\nw: TOK_B;\n",
+    "observations": [
+      {
+        "input": "px",
+        "status": 0
+      },
+      {
+        "input": "qrsbe",
+        "status": 0
+      },
+      {
+        "input": "qrsbf",
+        "status": 0
+      },
+      {
+        "input": "qrsbd",
+        "status": 0
+      },
+      {
+        "input": "rrsbf",
+        "status": 0
+      },
+      {
+        "input": "rrsbd",
+        "status": 0
+      },
+      {
+        "input": "rrsbe",
+        "status": 0
+      },
+      {
+        "input": "pxbd",
+        "status": 1
+      },
+      {
+        "input": "pxbe",
+        "status": 1
+      },
+      {
+        "input": "pxbf",
+        "status": 1
+      },
+      {
+        "input": "",
+        "status": 1
+      },
+      {
+        "input": "qrsb",
+        "status": 1
+      }
+    ]
+  },
+  {
+    "name": "redirect_order",
+    "source": "%define lr.type ielr\n%token t0 t1\n%%\nstart: n0 ;\nn0: t0 n4 | t1 t1 t1 n0 ;\nn1: n3 ;\nn2: t1 t1 n7 ;\nn3: n6 | t1 n1 ;\nn4: n5 | n2 ;\nn5: n1 ;\nn6: %empty | n7 n0 ;\nn7: t1 t0 | n0 ;\n",
+    "native": "%define lr.type ielr\n%token t0 t1\n%lexer {\n token t0 /0/\n token t1 /1/\n}\n%%\nstart: n0 ;\nn0: t0 n4 | t1 t1 t1 n0 ;\nn1: n3 ;\nn2: t1 t1 n7 ;\nn3: n6 | t1 n1 ;\nn4: n5 | n2 ;\nn5: n1 ;\nn6: %empty | n7 n0 ;\nn7: t1 t0 | n0 ;\n",
+    "observations": [
+      {
+        "input": "01110",
+        "status": 0
+      },
+      {
+        "input": "0",
+        "status": 0
+      },
+      {
+        "input": "0110",
+        "status": 0
+      },
+      {
+        "input": "110",
+        "status": 1
+      },
+      {
+        "input": "",
+        "status": 1
+      }
+    ]
+  },
+  {
+    "name": "redirect_order-keep",
+    "source": "%define lr.keep-unreachable-state true\n%define lr.type ielr\n%token t0 t1\n%%\nstart: n0 ;\nn0: t0 n4 | t1 t1 t1 n0 ;\nn1: n3 ;\nn2: t1 t1 n7 ;\nn3: n6 | t1 n1 ;\nn4: n5 | n2 ;\nn5: n1 ;\nn6: %empty | n7 n0 ;\nn7: t1 t0 | n0 ;\n",
+    "native": "%define lr.keep-unreachable-state true\n%define lr.type ielr\n%token t0 t1\n%lexer {\n token t0 /0/\n token t1 /1/\n}\n%%\nstart: n0 ;\nn0: t0 n4 | t1 t1 t1 n0 ;\nn1: n3 ;\nn2: t1 t1 n7 ;\nn3: n6 | t1 n1 ;\nn4: n5 | n2 ;\nn5: n1 ;\nn6: %empty | n7 n0 ;\nn7: t1 t0 | n0 ;\n",
+    "observations": [
+      {
+        "input": "01110",
+        "status": 0
+      },
+      {
+        "input": "0",
+        "status": 0
+      },
+      {
+        "input": "0110",
+        "status": 0
+      },
+      {
+        "input": "110",
+        "status": 1
+      },
+      {
+        "input": "",
+        "status": 1
+      }
+    ]
+  },
+  {
+    "name": "recursive_merge",
+    "source": "%define lr.type ielr\n%token t0 t1 t2 t3\n%left t1\n%%\nstart: n0 ;\nn0: %empty | t1 n3 | n5 t2 | t0 n1 t3 n4 t2 ;\nn1: t1 t0 | n3 ;\nn2: %empty | t2 n4 | n2 t1 %prec t0 | t3 %prec t3 | t0 n2 %prec t2 ;\nn3: t1 t3 | t0 n5 | %prec t1 ;\nn4: t1 | %empty | n2 t0 t3 t2 %prec t2 | n3 t0 n2 t0 %prec t1 | n2 %prec t0 ;\nn5: t3 t3 | %empty | t1 | t0 t2 n1 n1 | n4 n1 n3 n1 ;\n",
+    "native": "%define lr.type ielr\n%token t0 t1 t2 t3\n%left t1\n%lexer {\n token t0 /0/\n token t1 /1/\n token t2 /2/\n token t3 /3/\n}\n%%\nstart: n0 ;\nn0: %empty | t1 n3 | n5 t2 | t0 n1 t3 n4 t2 ;\nn1: t1 t0 | n3 ;\nn2: %empty | t2 n4 | n2 t1 %prec t0 | t3 %prec t3 | t0 n2 %prec t2 ;\nn3: t1 t3 | t0 n5 | %prec t1 ;\nn4: t1 | %empty | n2 t0 t3 t2 %prec t2 | n3 t0 n2 t0 %prec t1 | n2 %prec t0 ;\nn5: t3 t3 | %empty | t1 | t0 t2 n1 n1 | n4 n1 n3 n1 ;\n",
+    "observations": [
+      {
+        "input": "0021312",
+        "status": 0
+      },
+      {
+        "input": "",
+        "status": 0
+      },
+      {
+        "input": "00",
+        "status": 1
+      },
+      {
+        "input": "1",
+        "status": 0
+      },
+      {
+        "input": "33",
+        "status": 1
+      }
+    ]
+  },
+  {
+    "name": "recursive_merge-keep",
+    "source": "%define lr.keep-unreachable-state true\n%define lr.type ielr\n%token t0 t1 t2 t3\n%left t1\n%%\nstart: n0 ;\nn0: %empty | t1 n3 | n5 t2 | t0 n1 t3 n4 t2 ;\nn1: t1 t0 | n3 ;\nn2: %empty | t2 n4 | n2 t1 %prec t0 | t3 %prec t3 | t0 n2 %prec t2 ;\nn3: t1 t3 | t0 n5 | %prec t1 ;\nn4: t1 | %empty | n2 t0 t3 t2 %prec t2 | n3 t0 n2 t0 %prec t1 | n2 %prec t0 ;\nn5: t3 t3 | %empty | t1 | t0 t2 n1 n1 | n4 n1 n3 n1 ;\n",
+    "native": "%define lr.keep-unreachable-state true\n%define lr.type ielr\n%token t0 t1 t2 t3\n%left t1\n%lexer {\n token t0 /0/\n token t1 /1/\n token t2 /2/\n token t3 /3/\n}\n%%\nstart: n0 ;\nn0: %empty | t1 n3 | n5 t2 | t0 n1 t3 n4 t2 ;\nn1: t1 t0 | n3 ;\nn2: %empty | t2 n4 | n2 t1 %prec t0 | t3 %prec t3 | t0 n2 %prec t2 ;\nn3: t1 t3 | t0 n5 | %prec t1 ;\nn4: t1 | %empty | n2 t0 t3 t2 %prec t2 | n3 t0 n2 t0 %prec t1 | n2 %prec t0 ;\nn5: t3 t3 | %empty | t1 | t0 t2 n1 n1 | n4 n1 n3 n1 ;\n",
+    "observations": [
+      {
+        "input": "0021312",
+        "status": 0
+      },
+      {
+        "input": "",
+        "status": 0
+      },
+      {
+        "input": "00",
+        "status": 1
+      },
+      {
+        "input": "1",
+        "status": 0
+      },
+      {
+        "input": "33",
+        "status": 1
+      }
+    ]
+  }
+]

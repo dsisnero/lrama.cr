@@ -1,0 +1,393 @@
+{
+  "old_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "target_pin": "15a5a018d11f59d04503b7591ce716d35f2bb565",
+  "proposal_applied": false,
+  "review": "Source/context retirement review against frozen 15a5a018. No ledger mutation; this artifact records review decisions, not Porting statuses.",
+  "rows": [
+    {
+      "old_id": "lib/lrama/lexer.rb::method::Lrama::Lexer#identifier_colon?",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/lexer_trivia_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/lexer_trivia.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/integration/lexer_trivia.sh",
+          "scheme": "path"
+        }
+      ],
+      "mapping_approved": false,
+      "source_replacement": "Lexer#lex_token and IDENT_COLON_PATTERN; skip_whitespace_and_comments",
+      "native_policy": "Lexer#identifier_followed_by_colon?",
+      "evidence_scope": "41 frozen-source lexical/parsed trivia observations; bounded corpus only",
+      "decision": "Retire old source occurrence during reviewed migration; classify new occurrences separately. Preserve native compatibility behavior. No automatic mapping or completion carry."
+    },
+    {
+      "old_id": "lib/lrama/lexer.rb::method::Lrama::Lexer#lex_comment",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/lexer_trivia_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/lexer_trivia.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/integration/lexer_trivia.sh",
+          "scheme": "path"
+        }
+      ],
+      "mapping_approved": false,
+      "source_replacement": "Lexer#skip_block_comment; skip_whitespace_and_comments",
+      "native_policy": "Lexer#lex_comment",
+      "evidence_scope": "41 frozen-source lexical/parsed trivia observations; bounded corpus only",
+      "decision": "Retire old source occurrence during reviewed migration; classify new occurrences separately. Preserve native compatibility behavior. No automatic mapping or completion carry."
+    },
+    {
+      "old_id": "lib/lrama/lexer.rb::method::Lrama::Lexer#skip_trivia",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/lexer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/lexer_trivia_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/lexer_trivia.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/integration/lexer_trivia.sh",
+          "scheme": "path"
+        }
+      ],
+      "mapping_approved": false,
+      "source_replacement": "Lexer#lex_token non-consuming classifier; skip_whitespace_and_comments",
+      "native_policy": "Lexer#skip_trivia",
+      "evidence_scope": "41 frozen-source lexical/parsed trivia observations; raw strings/chunk scanner changes remain unqualified",
+      "decision": "Retire old source occurrence during reviewed migration; classify new occurrences separately. Preserve native compatibility behavior. No automatic mapping or completion carry."
+    },
+    {
+      "old_id": "lib/lrama/reporter/ielr.rb::method::Lrama::Reporter::Ielr#lalr_isocores_with_splits",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/reporter/ielr.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/analysis_reports_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/analysis_reports.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_report_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/command_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_report_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_report_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/cases.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/oracle.jsonl",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/source-boundaries.jsonl",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/native-boundaries.jsonl",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_report_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-report-api-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/receipts/cli-report/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        }
+      ],
+      "mapping_approved": false,
+      "source_replacement": "Reporter::Ielr#isocore_groups; States#states_in_creation_order and #include?",
+      "native_policy": "Reporter::Ielr#lalr_isocores_with_splits retained; report uses new #isocore_groups",
+      "evidence_scope": "four complete report/state-order comparisons per frontend; active/omitted groups and generated runtime corpus",
+      "decision": "Retire old source occurrence during reviewed migration; classify new occurrences separately. Preserve native compatibility behavior. No automatic mapping or completion carry."
+    },
+    {
+      "old_id": "lib/lrama/state.rb::method::Lrama::State#closure=",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/state_transitions_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/state_transitions.cr",
+          "scheme": "path"
+        }
+      ],
+      "mapping_approved": false,
+      "source_replacement": "State#setup_core; State::SharedClosure; lazy State#closure/#items and #core_copy",
+      "native_policy": "State#closure= retained",
+      "evidence_scope": "existing state materialization/item gates plus current reachability/runtime regressions; compact source storage not ported",
+      "decision": "Retire old source occurrence during reviewed migration; classify new occurrences separately. Preserve native compatibility behavior. No automatic mapping or completion carry."
+    },
+    {
+      "old_id": "lib/lrama/state.rb::method::Lrama::State#internal_dependencies",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/state_transitions_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/state_transitions.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/kernel_follows_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/kernel_follows.cr",
+          "scheme": "path"
+        }
+      ],
+      "mapping_approved": false,
+      "source_replacement": "State::SharedClosure internal graph; States::Lookaheads#closure_dependencies/#goto_dependencies",
+      "native_policy": "State#internal_dependencies retained",
+      "evidence_scope": "existing annotation/follow/dependency gates; compact source graph not ported",
+      "decision": "Retire old source occurrence during reviewed migration; classify new occurrences separately. Preserve native compatibility behavior. No automatic mapping or completion carry."
+    },
+    {
+      "old_id": "lib/lrama/state.rb::method::Lrama::State#successor_dependencies",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/states.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/kernel_follows_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/support/kernel_follows.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/kernel_follows.cr",
+          "scheme": "path"
+        }
+      ],
+      "mapping_approved": false,
+      "source_replacement": "States::Lookaheads#read_successors and goto-node graph",
+      "native_policy": "State#successor_dependencies retained",
+      "evidence_scope": "existing dependency/follow gates; compact source graph not ported",
+      "decision": "Retire old source occurrence during reviewed migration; classify new occurrences separately. Preserve native compatibility behavior. No automatic mapping or completion carry."
+    },
+    {
+      "old_id": "lib/lrama/states.rb::method::Lrama::States#compute_goto_bitmaps",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/states.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/kernel_follows_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/support/kernel_follows.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/kernel_follows.cr",
+          "scheme": "path"
+        }
+      ],
+      "mapping_approved": false,
+      "source_replacement": "States::Lookaheads#kernel_dependencies/#goto_dependencies; States#compute_goto_tables",
+      "native_policy": "States#compute_goto_bitmaps retained",
+      "evidence_scope": "existing kernel/follow gates; no one-to-one API equivalence asserted",
+      "decision": "Retire old source occurrence during reviewed migration; classify new occurrences separately. Preserve native compatibility behavior. No automatic mapping or completion carry."
+    },
+    {
+      "old_id": "lib/lrama/states.rb::method::Lrama::States#compute_goto_internal_or_predecessor_dependencies",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/states.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/item_origins_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/support/item_origins.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/item_origins.cr",
+          "scheme": "path"
+        }
+      ],
+      "mapping_approved": false,
+      "source_replacement": "States::Lookaheads dependency graph and goto-node solving over isocores",
+      "native_policy": "States#compute_goto_internal_or_predecessor_dependencies retained",
+      "evidence_scope": "existing dependency/follow gates; compact source graph not ported",
+      "decision": "Retire old source occurrence during reviewed migration; classify new occurrences separately. Preserve native compatibility behavior. No automatic mapping or completion carry."
+    },
+    {
+      "old_id": "lib/lrama/states.rb::method::Lrama::States#compute_goto_internal_relation",
+      "old_recorded_status": "ported",
+      "old_references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/states.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/kernel_follows_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/support/kernel_follows.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/kernel_follows.cr",
+          "scheme": "path"
+        }
+      ],
+      "mapping_approved": false,
+      "source_replacement": "State::SharedClosure internal graph; States::Lookaheads and States#compute_goto_tables",
+      "native_policy": "States#compute_goto_internal_relation retained",
+      "evidence_scope": "existing dependency/follow gates; compact source graph not ported",
+      "decision": "Retire old source occurrence during reviewed migration; classify new occurrences separately. Preserve native compatibility behavior. No automatic mapping or completion carry."
+    }
+  ]
+}
