@@ -1,0 +1,101 @@
+FFF
+
+Failures:
+
+  1) preserves current-source type constructor locations
+     Failure/Error: VendorCurrentObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "type constructor locations",
+        "kind" => "constructor",
+        "value" =>
+         {"available" => true,
+          "location" =>
+           ["current.y",
+            1,
+            0,
+            1,
+            4,
+            "current.y:1:0: declaration\n" + "   1 | expr\n" + "     | ^~~~"],
+          "id_same" => true,
+          "tag_same" => true,
+          "location_same" => true,
+          "default_nil" => true,
+          "explicit_nil" => true,
+          "equal_ignoring_location" => true}}
+            got: {"name" => "type constructor locations",
+        "kind" => "constructor",
+        "value" => {"available" => false}}
+
+     # spec/vendor_current_spec.cr:8
+
+  2) preserves current-source parsed type locations
+     Failure/Error: VendorCurrentObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "parsed type locations",
+        "kind" => "types",
+        "value" =>
+         [["expr",
+           "ident",
+           "<i>",
+           ["current.y",
+            1,
+            10,
+            1,
+            14,
+            "current.y:1:10: declaration\n" +
+            "   1 | %type <i> expr\n" +
+            "     |           ^~~~"]],
+          ["other",
+           "ident",
+           "<s>",
+           ["current.y",
+            2,
+            11,
+            2,
+            16,
+            "current.y:2:11: declaration\n" +
+            "   2 | %nterm <s> other\n" +
+            "     |            ^~~~~"]]]}
+            got: {"name" => "parsed type locations",
+        "kind" => "types",
+        "value" =>
+         [["expr", "ident", "<i>", "missing-location-api"],
+          ["other", "ident", "<s>", "missing-location-api"]]}
+
+     # spec/vendor_current_spec.cr:8
+
+  3) preserves current-source explicit rules retain nonproductive declarations
+     Failure/Error: VendorCurrentObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "explicit rules retain nonproductive declarations",
+        "kind" => "trace",
+        "value" =>
+         "Grammar rules:\n" +
+         "$accept -> start YYEOF\n" +
+         "start -> 'a' empty\n" +
+         "start -> chain\n" +
+         "wrap_'@' -> '@'\n" +
+         "start -> wrap_'@'\n" +
+         "empty -> ε\n" +
+         "chain -> 'x' chain\n"}
+            got: {"name" => "explicit rules retain nonproductive declarations",
+        "kind" => "trace",
+        "value" =>
+         "Grammar rules:\n" +
+         "$accept -> start YYEOF\n" +
+         "start -> 'a'\n" +
+         "start -> chain\n" +
+         "wrap_'@' -> '@'\n" +
+         "start -> wrap_'@'\n" +
+         "chain -> 'x' chain\n"}
+
+     # spec/vendor_current_spec.cr:8
+
+Finished in 8.52 milliseconds
+3 examples, 3 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_current_spec.cr:6 # preserves current-source type constructor locations
+crystal spec spec/vendor_current_spec.cr:6 # preserves current-source parsed type locations
+crystal spec spec/vendor_current_spec.cr:6 # preserves current-source explicit rules retain nonproductive declarations

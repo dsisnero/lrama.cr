@@ -5,8 +5,8 @@
 - **Current focus — U0 vendor update preflight:** qualify the update on main
   before adding E2. [Active packet](../docs/handoff/vendor/U0.md) and
   [comparison/toolchain gate](../docs/receipts/vendor-update-preflight/README.md).
-  The isolated update branch passes typed stdlib, state/table, unit-policy and raw-string intake.
-  Full identity review and vendor/ledger migration remain open; E2 stays paused.
+  The isolated update branch qualifies typed stdlib, state/table/unit policy, raw capture and Type/trace contracts.
+  Two bounded rehearsal contracts are certified; 332 pending claims and migration remain open; E2 stays paused.
 - **Latest gates:** lint 283; default/actual Logos 1,930 each; full serial CRG,
   typed consumers, generated features, params and CLI lifecycle pass. Fresh committed
   clone inventory passes 1,982 rows/17 known warnings. Root inventory retains the
@@ -15,9 +15,9 @@
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
 - **Next up — U0 (active; migration gated):**
-  1. Qualify [current-source contracts](../docs/handoff/vendor/CONTRACTS.md): Type locations and explicit-rule trace first.
-     `chore/vendor-main-update` (`e9fef23`) records the [identity rehearsal](../docs/receipts/vendor-identities/README.md).
-  2. Finish full source/native assessment and 334 stale claims, then apply the reviewed migration
+  1. Qualify [warning options/explicit-empty diagnostics](../docs/handoff/vendor/WARNINGS.md), then remaining contracts.
+     `chore/vendor-main-update` (`46fbece`) passes [Type/trace qualification](../docs/receipts/vendor-current/README.md).
+  2. Finish full source/native assessment and 332 pending claims, then apply the reviewed migration
      and complete main acceptance; merge main → core → ergonomics with gates.
   3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md)
      only after U0 exits. Keep conveniences here and the root store/stash intact.

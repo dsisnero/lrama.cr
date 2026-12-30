@@ -1,0 +1,21 @@
+F
+
+Failures:
+
+  1) retains the native explicit-rule trace alias in CLI output
+     Failure/Error: errors.to_s.should_not contain("empty -> ε")
+
+       Expected: value "Grammar rules:\n" +
+       "$accept -> start YYEOF\n" +
+       "start -> 'a' empty\n" +
+       "empty -> ε\n"
+       to not include: "empty -> ε"
+
+     # spec/analysis_reports_spec.cr:125
+
+Finished in 24.86 milliseconds
+1 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/analysis_reports_spec.cr:115 # retains the native explicit-rule trace alias in CLI output

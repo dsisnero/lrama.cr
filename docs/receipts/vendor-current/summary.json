@@ -1,0 +1,15 @@
+{
+  "certified": 2,
+  "pending": 332,
+  "canonical_migration_applied": false,
+  "rehearsal_changed_ids": [
+    "lib/lrama/grammar/type.rb::method::Lrama::Grammar::Type#initialize",
+    "lib/lrama/tracer/only_explicit_rules.rb::method::Lrama::Tracer::OnlyExplicitRules#trace"
+  ],
+  "rehearsal_rows": 4052,
+  "evidence": [
+    "bcbe211838ef244ec97cfed5429962fb7cc9265b7ce8cd5bfe0c19c61e64785a",
+    "50e16cc143030e6159499939ec0bf941ed9f3da3fff4988b70a9c5877ecd7c77"
+  ],
+  "note": "Bounded Type construction and prepared built-in-rule trace contracts only; canonical old-pin ledger untouched."
+}

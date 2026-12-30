@@ -1,0 +1,22 @@
+[
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.16
+  },
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 41.34
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 16.74
+  },
+  {
+    "command": "make inventory",
+    "exit": 2,
+    "seconds": 4.07
+  }
+]

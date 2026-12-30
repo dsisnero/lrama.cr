@@ -1,0 +1,7 @@
+{
+  "railroad_diagrams_version": "1.1.0",
+  "railroad_diagrams_archive_sha256": "7ce28f1767a657ab784aff09928b96906b88bc5ce566723d7020e4ff5f36d904",
+  "rexml_version": "3.5.2",
+  "staged_in": "temp/linked-diagrams/reference-gems",
+  "dependency_or_vendor_update": false
+}

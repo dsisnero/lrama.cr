@@ -1,0 +1,122 @@
+[
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 3.4,
+    "log": "current-gate-00.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 16.11,
+    "log": "current-gate-01.txt"
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 29.68,
+    "log": "current-gate-02.txt"
+  },
+  {
+    "command": "make spec-vendor-current",
+    "exit": 0,
+    "seconds": 30.63,
+    "log": "current-gate-03.txt"
+  },
+  {
+    "command": "make spec-analysis-reports",
+    "exit": 0,
+    "seconds": 92.91,
+    "log": "current-gate-04.txt"
+  },
+  {
+    "command": "make spec-cli-report",
+    "exit": 0,
+    "seconds": 23.65,
+    "log": "current-gate-05.txt"
+  },
+  {
+    "command": "make spec-type-registry",
+    "exit": 0,
+    "seconds": 41.86,
+    "log": "current-gate-06.txt"
+  },
+  {
+    "command": "make spec-rule-values",
+    "exit": 0,
+    "seconds": 9.96,
+    "log": "current-gate-07.txt"
+  },
+  {
+    "command": "make spec-rule-code-projections",
+    "exit": 0,
+    "seconds": 64.99,
+    "log": "current-gate-08.txt"
+  },
+  {
+    "command": "make spec-params",
+    "exit": 0,
+    "seconds": 80.57,
+    "log": "current-gate-09.txt"
+  },
+  {
+    "command": "make spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 111.75,
+    "log": "current-gate-10.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 69.8,
+    "log": "current-gate-11.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-semantic-values",
+    "exit": 0,
+    "seconds": 104.17,
+    "log": "current-gate-12.txt"
+  },
+  {
+    "command": "make spec-vendor-intake",
+    "exit": 0,
+    "seconds": 5.57,
+    "log": "current-gate-13.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-vendor-inline",
+    "exit": 0,
+    "seconds": 150.27,
+    "log": "current-gate-14.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-rules",
+    "exit": 0,
+    "seconds": 71.91,
+    "log": "current-gate-15.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-cli",
+    "exit": 0,
+    "seconds": 35.49,
+    "log": "current-gate-16.txt"
+  },
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.17,
+    "log": "current-gate-17.txt"
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 4.29,
+    "log": "current-gate-18.txt"
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 8.05,
+    "log": "current-gate-19.txt"
+  }
+]
