@@ -1,0 +1,92 @@
+[
+  {
+    "target": "inventory-preflight",
+    "exit": 0,
+    "seconds": 0.25
+  },
+  {
+    "target": "lint",
+    "exit": 0,
+    "seconds": 1.38
+  },
+  {
+    "target": "test",
+    "exit": 0,
+    "seconds": 9.48
+  },
+  {
+    "target": "spec-logos",
+    "exit": 0,
+    "seconds": 28.84
+  },
+  {
+    "target": "spec-vendor-intake",
+    "exit": 0,
+    "seconds": 4.88
+  },
+  {
+    "target": "spec-vendor-inline",
+    "exit": 0,
+    "seconds": 146.53
+  },
+  {
+    "target": "spec-parameterized-contracts",
+    "exit": 0,
+    "seconds": 38.16
+  },
+  {
+    "target": "spec-parameterized-registry",
+    "exit": 0,
+    "seconds": 38.65
+  },
+  {
+    "target": "spec-rule-builders",
+    "exit": 0,
+    "seconds": 40.34
+  },
+  {
+    "target": "spec-normalized-rules",
+    "exit": 0,
+    "seconds": 41.06
+  },
+  {
+    "target": "spec-synthetic-tags",
+    "exit": 0,
+    "seconds": 42.54
+  },
+  {
+    "target": "spec-type-registry",
+    "exit": 0,
+    "seconds": 44.76
+  },
+  {
+    "target": "spec-actions",
+    "exit": 0,
+    "seconds": 7.25
+  },
+  {
+    "target": "spec-semantic-values",
+    "exit": 0,
+    "seconds": 99.44
+  },
+  {
+    "target": "spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 105.18
+  },
+  {
+    "target": "spec-cli-report",
+    "exit": 0,
+    "seconds": 26.13
+  },
+  {
+    "target": "inventory",
+    "exit": 0,
+    "seconds": 4.27
+  },
+  {
+    "target": "build",
+    "exit": 0,
+    "seconds": 5.86
+  }
+]

@@ -42,7 +42,10 @@ not certify behavior. [Ten ported retirement candidates](ported-retirements-prel
 include removed lexer helpers, changed IELR grouping and state/lookahead helpers;
 no automatic mapping or carried completion is approved by that preliminary review.
 
-Next: review all identity/behavior changes, establish latest-source normative
+The [typed inline/stdlib component](../vendor-typed-stdlib/README.md) now has
+normal graph and generated-runtime acceptance. Vendor/ledger migration remains open.
+
+Next: review all identity/behavior changes, establish latest-source analysis/table normative
 fixtures and Reds, and use only real revision-checked Porting migration/export
 in an isolated store. Qualify main before merging forward into core and ergonomics.
 Do not merge the native child wholesale into main. [Active packet](../../handoff/vendor/U0.md).
@@ -59,10 +62,3 @@ Older provisional summaries are retained as historical, explicitly incomplete
 results. The previous 414/332 counts are superseded by the current 418/334.
 Full source review also covers context outside captured declaration extents;
 DeepWiki's index is only a navigation aid, not proof of current behavior.
-
-Fresh committed main-based clone bootstrap also passes 1,982 rows with the exact
-accepted toolchain: [bootstrap](main-tool-bootstrap.txt). The main-based update
-branch now includes the syntax component at `21c284b`: normal default/Logos
-1,646 and parameterized runtime controls pass. The required tagged semantic
-acceptance remains Red. No vendor pin, real migration or forward merge occurred.
-[Source contracts](../vendor-source-contracts/README.md).

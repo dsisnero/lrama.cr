@@ -70,6 +70,13 @@ main → core → ergonomics forward integration remain required.
 No vendor/Racc/PSLR pin, ledger decision/export, parity count or native-extension
 boundary changes. The root shared store and original stash remain preserved.
 
+## Subsequent typed-library integration
+
+The [typed stdlib receipt](../vendor-typed-stdlib/README.md) completes the bridge
+recorded as pending above: the exact library graph is Green and normal, alongside
+real default/conversion, nominal, compiler-location and library consumers. U0's
+source/identity review, real migration and main qualification remain open.
+
 ## Ergonomics handoff refresh
 
 Implementation is published on `chore/vendor-main-update` at `950d98c`

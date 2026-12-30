@@ -1,0 +1,15 @@
+Unhandled exception: inline_execution.y:19:39: Referring symbol `v` is not found.
+  19 | start: ioption(NUM)[v] { puts "value=#{$v.as(Int32)}"; };
+     |                                        ^~
+ (ParseError)
+  from src/lrama/lexer/token/base.cr:76:11 in 'invalid_ref'
+  from src/lrama/grammar/rule_builder.cr:300:19 in 'numberize_references'
+  from src/lrama/grammar/rule_builder.cr:115:9 in 'preprocess_references'
+  from src/lrama/grammar/rule_builder.cr:88:9 in 'setup_rules'
+  from src/lrama/grammar.cr:499:29 in 'setup_rules'
+  from src/lrama/grammar.cr:485:7 in 'normalize_rules'
+  from src/lrama/grammar.cr:569:7 in 'prepare'
+  from scripts/audit/vendor_inline_execution.cr:9:1 in '__crystal_main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:174:5 in 'main_user_code'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:160:7 in 'main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'

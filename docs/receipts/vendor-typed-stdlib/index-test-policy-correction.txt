@@ -1,0 +1,18 @@
+.....F
+
+Failures:
+
+  1) keeps the value's physical stack index through group(A,B)
+     Failure/Error: VendorSuffixContract.signature(source).last[2].to_s.should contain("(-1 - 1)")
+
+       Expected:   " {  }  use((0 - 1)); "
+       to include: "(-1 - 1)"
+
+     # spec/vendor_stdlib_spec.cr:21
+
+Finished in 48.88 milliseconds
+6 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_stdlib_spec.cr:19 # keeps the value's physical stack index through group(A,B)

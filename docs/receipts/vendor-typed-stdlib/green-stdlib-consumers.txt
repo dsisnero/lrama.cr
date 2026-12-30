@@ -1,0 +1,4 @@
+default: 22 generated parsers match source C with both generated lexer backends.
+logos: 22 generated parsers match source C with both generated lexer backends.
+22 source C controls, 44 C action projections and 88 native parser configurations pass.
+Six source/default/Logos C diagnostics retain the helper and caller source lines.

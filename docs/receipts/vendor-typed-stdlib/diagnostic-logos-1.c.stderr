@@ -1,0 +1,28 @@
+inline_execution.y:14:188: error: call to undeclared function 'missing_caller_helper'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   14 |                                             { yyval = (yyvsp[1 + (-2 - 1)]);  { YYLTYPE rhs[] = { (yylsp[-4]), (yylsp[-2]), (yylsp[-1]), (yylsp[0]) }; YYLLOC_DEFAULT((yyloc), rhs, 3); }  missing_caller_helper((yyvsp[-2].i)); }
+      |                                                                                                                                                                                            ^
+inline_execution.y:14:81: warning: array index 1 is past the end of the array (that has type 'YYLTYPE[1]' (aka 'struct YYLTYPE[1]')) [-Warray-bounds]
+   14 |                     { { YYLTYPE rhs[] = { (yylsp[0]) }; YYLLOC_DEFAULT((yyloc), rhs, 0); }  *counter += (yyvsp[0].i); }
+      |                                                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-inline/diagnostics/logos-1.c:750:46: note: expanded from macro 'YYLLOC_DEFAULT'
+  750 |           (Current).first_line   = YYRHSLOC (Rhs, 1).first_line;        \
+      |                                              ^    ~
+/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-inline/diagnostics/logos-1.c:765:28: note: expanded from macro 'YYRHSLOC'
+  765 | #define YYRHSLOC(Rhs, K) ((Rhs)[K])
+      |                            ^    ~
+inline_execution.y:14:25: note: array 'rhs' declared here
+   14 |                     { { YYLTYPE rhs[] = { (yylsp[0]) }; YYLLOC_DEFAULT((yyloc), rhs, 0); }  *counter += (yyvsp[0].i); }
+      |                         ^
+inline_execution.y:14:81: warning: array index 1 is past the end of the array (that has type 'YYLTYPE[1]' (aka 'struct YYLTYPE[1]')) [-Warray-bounds]
+   14 |                     { { YYLTYPE rhs[] = { (yylsp[0]) }; YYLLOC_DEFAULT((yyloc), rhs, 0); }  *counter += (yyvsp[0].i); }
+      |                                                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-inline/diagnostics/logos-1.c:751:46: note: expanded from macro 'YYLLOC_DEFAULT'
+  751 |           (Current).first_column = YYRHSLOC (Rhs, 1).first_column;      \
+      |                                              ^    ~
+/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-inline/diagnostics/logos-1.c:765:28: note: expanded from macro 'YYRHSLOC'
+  765 | #define YYRHSLOC(Rhs, K) ((Rhs)[K])
+      |                            ^    ~
+inline_execution.y:14:25: note: array 'rhs' declared here
+   14 |                     { { YYLTYPE rhs[] = { (yylsp[0]) }; YYLLOC_DEFAULT((yyloc), rhs, 0); }  *counter += (yyvsp[0].i); }
+      |                         ^
+2 warnings and 1 error generated.

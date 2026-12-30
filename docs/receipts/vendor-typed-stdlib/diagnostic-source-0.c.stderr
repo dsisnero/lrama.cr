@@ -1,0 +1,4 @@
+inline_execution.y:12:12: error: call to undeclared function 'missing_inline_helper'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   12 |  yyval.i = missing_inline_helper((yyvsp[0].i));
+      |            ^
+1 error generated.

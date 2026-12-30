@@ -1,0 +1,25 @@
+........FF
+
+Failures:
+
+  1) Latest-vendor parameterized defaults and conversion rejects a nonnumeric source in a ordinary numeric forward
+     Failure/Error: expect_raises(Exception, "Native forwarding conversion from String to Int32 is not qualified") do
+
+       Expected Exception but nothing was raised
+
+     # spec/vendor_default_conversion_spec.cr:75
+
+  2) Latest-vendor parameterized defaults and conversion rejects a nonnumeric source in a inline numeric forward
+     Failure/Error: expect_raises(Exception, "Native forwarding conversion from String to Int32 is not qualified") do
+
+       Expected Exception but nothing was raised
+
+     # spec/vendor_default_conversion_spec.cr:75
+
+Finished in 8.63 milliseconds
+10 examples, 2 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_default_conversion_spec.cr:71 # Latest-vendor parameterized defaults and conversion rejects a nonnumeric source in a ordinary numeric forward
+crystal spec spec/vendor_default_conversion_spec.cr:71 # Latest-vendor parameterized defaults and conversion rejects a nonnumeric source in a inline numeric forward

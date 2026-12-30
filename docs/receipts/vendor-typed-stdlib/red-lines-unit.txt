@@ -1,0 +1,27 @@
+FF
+
+Failures:
+
+  1) Inline C source directives enters the helper line and returns to the caller's action
+     Failure/Error: code.should contain("\n#line 3\n")
+
+       Expected:   " YYSTYPE yyinline_1; yyinline_1 = (yyvsp[1 + (0 - 1)]);  {  (yyinline_1) = (yyvsp[0]) + 1;  }  yyval = (yyinline_1);  use((yyinline_1)); "
+       to include: "\n" + "#line 3\n"
+
+     # spec/vendor_inline_source_lines_spec.cr:15
+
+  2) Inline C source directives retains call-site provenance while locating a saved helper body
+     Failure/Error: code.scan("\n#line 3\n").size.should eq(2)
+
+       Expected: 2
+            got: 0
+
+     # spec/vendor_inline_source_lines_spec.cr:23
+
+Finished in 2.4 milliseconds
+2 examples, 2 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_inline_source_lines_spec.cr:12 # Inline C source directives enters the helper line and returns to the caller's action
+crystal spec spec/vendor_inline_source_lines_spec.cr:19 # Inline C source directives retains call-site provenance while locating a saved helper body
