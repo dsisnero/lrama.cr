@@ -1,0 +1,35 @@
+.FF.F
+
+Failures:
+
+  1) applies source unit-rule policy ""
+     Failure/Error: entering_unit_states.should eq(value.in?({"", "true"}) ? [] of Int32 : [1, 6])
+
+       Expected: []
+            got: [1, 6]
+
+     # spec/vendor_unit_rules_spec.cr:22
+
+  2) applies source unit-rule policy "true"
+     Failure/Error: entering_unit_states.should eq(value.in?({"", "true"}) ? [] of Int32 : [1, 6])
+
+       Expected: []
+            got: [1, 6]
+
+     # spec/vendor_unit_rules_spec.cr:22
+
+  3) applies source unit-rule policy "invalid"
+     Failure/Error: expect_raises(Exception, "invalid value for %define Boolean variable 'lr.eliminate-unit-rules'") { Lrama::TableBuilder.new(states, grammar) }
+
+       Expected Exception but nothing was raised
+
+     # spec/vendor_unit_rules_spec.cr:18
+
+Finished in 11.45 milliseconds
+5 examples, 3 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_unit_rules_spec.cr:15 # applies source unit-rule policy ""
+crystal spec spec/vendor_unit_rules_spec.cr:15 # applies source unit-rule policy "true"
+crystal spec spec/vendor_unit_rules_spec.cr:15 # applies source unit-rule policy "invalid"

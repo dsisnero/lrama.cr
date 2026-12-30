@@ -1,31 +1,25 @@
-# Queued U0 unit-rule runtime capability review
+# U0 unit-rule table/runtime policy — accepted scope; U0 remains active
 
-Frozen source `15a5a018`; metadata/table acceptance does not implement this opt-in.
-Source contracts: `Context#eliminable_unit_rule` / `follow_eliminated_unit_rules`,
-`Grammar#eliminate_unit_rules?`, `Command` preserve policy, `Interpreter` and
-`template/bison/yacc.c` unit reduction branch. `spec/lrama/context_spec.rb` names
-states 1 and 6 and supplies the maintained metadata grammar.
+Frozen source `15a5a018`; candidate base `1a63563`; ordinary pin `6e5d75d`.
+[Red/Green, policy and source/native evidence](../../receipts/vendor-unit-rules/README.md).
 
-1. Capture Red before implementation: in that grammar, enabling
-   `%define lr.eliminate-unit-rules` removes destinations 1 and 6 from Context
-   tables; native currently retains them. Explicit source preserve mode restores
-   all reductions. Characterize absent/empty/true/false/invalid values and the
-   preserve override separately, including validation timing.
-2. Define native policy before redirecting any tables. Native default reductions
-   can convert value types and invoke location/hook/recovery behavior even when
-   source `token_code` is nil. Classification (`yyunit`) alone does not prove
-   such reductions can be skipped. Source Interpreter preserves reductions for
-   CST/trace; native consumers likewise need explicit preservation where required.
-3. Integrate low-level tables and real emitted parsers together: chained unit
-   rules, explicit/empty actions as barriers, states with competing shifts,
-   nullable/recursive rules, default errors and nonassoc, LALR/IELR, retention,
-   typed conversion/nominal values, locations, hook counts, parser reuse and
-   recovery/LAC boundaries supported on main. Compare source C at its supported
-   boundary. Do not transplant optimized tables into the old runtime unchecked.
-4. Preserve source/native metadata, normal/frontend/report/table/CLI/parameter/
-   typed/stdlib gates, isolated SQLite inventory and build; record native limits.
-   If the optimization stays source-only, retain that explicit classification in
-   the reviewed migration rather than carrying a completion claim.
-5. Complete U0's remaining lexer and full identity/delta review, real migration
-   and main qualification before forward integration. A bounded table corpus
-   does not complete vendor/ledger migration or main qualification.
+Implemented: source Boolean semantics and timing, opt-in raw shift/GOTO redirects,
+explicit `preserve_unit_rules` constructor override, action/competing-transition
+barriers and unit-chain following without changing the state graph.
+Native `to_tables` deliberately exports preserved tables, like source Interpreter,
+so implicit conversions, CST, locations, hooks and recovery observe all reductions.
+The source C stack-replacement fast path is not a native runtime feature or speedup.
+
+Five initial examples produced three contract failures. Nine normal examples now
+pass. All 352 raw-table/metadata/runtime-export configurations match source per
+frontend. All 164 complete native renders are identical across requested/disabled
+flags; 40 source C/160 native parser configurations pass with parser reuse.
+Flag-enabled native runtime/typed/stdlib and actual CLI consumers qualify the
+preservation policy. Bounded cases do not prove universal grammar equivalence.
+No ledger/export/pin update or forward merge is made by this intake.
+
+Next: [raw-string/chunk and reference capture](LEXER.md), then full 418 changed /
+257 retired / 2,327 added and 334 stale claim review, real Porting migration and
+main qualification before main → core → ergonomics. E2 stays paused; preserve
+root shared store and original stash. Record native preservation explicitly in
+migration rather than carrying a source optimized-runtime completion claim.
