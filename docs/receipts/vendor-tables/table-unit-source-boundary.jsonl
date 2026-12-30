@@ -1,0 +1,5 @@
+{"value":null,"unit_states":[1,6],"optimized_destinations":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],"preserved_destinations":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],"yyunit":[0,0,1,1,0,1,0,1,0]}
+{"value":"","unit_states":[1,6],"optimized_destinations":[0,2,3,4,5,7,8,9,10,11,12,13],"preserved_destinations":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],"yyunit":[0,0,1,1,0,1,0,1,0]}
+{"value":"true","unit_states":[1,6],"optimized_destinations":[0,2,3,4,5,7,8,9,10,11,12,13],"preserved_destinations":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],"yyunit":[0,0,1,1,0,1,0,1,0]}
+{"value":"false","unit_states":[1,6],"optimized_destinations":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],"preserved_destinations":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],"yyunit":[0,0,1,1,0,1,0,1,0]}
+{"value":"invalid","error":"invalid value for %define Boolean variable 'lr.eliminate-unit-rules'"}

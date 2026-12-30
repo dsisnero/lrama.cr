@@ -1,0 +1,50 @@
+[
+  {
+    "workspace": "root",
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.28
+  },
+  {
+    "workspace": "root",
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 40.28
+  },
+  {
+    "workspace": "root",
+    "command": "make test",
+    "exit": 0,
+    "seconds": 11.0
+  },
+  {
+    "workspace": "root",
+    "command": "make inventory",
+    "exit": 2,
+    "seconds": 4.36
+  },
+  {
+    "workspace": "candidate",
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.11
+  },
+  {
+    "workspace": "candidate",
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 1.92
+  },
+  {
+    "workspace": "candidate",
+    "command": "make test",
+    "exit": 0,
+    "seconds": 13.84
+  },
+  {
+    "workspace": "candidate",
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 4.56
+  }
+]

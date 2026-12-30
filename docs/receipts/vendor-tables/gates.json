@@ -1,0 +1,87 @@
+[
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 1.9
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 16.13
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 39.47
+  },
+  {
+    "command": "make spec-table-actions",
+    "exit": 0,
+    "seconds": 27.0
+  },
+  {
+    "command": "make spec-vendor-analysis",
+    "exit": 0,
+    "seconds": 68.32
+  },
+  {
+    "command": "make spec-analysis-reports",
+    "exit": 0,
+    "seconds": 134.33
+  },
+  {
+    "command": "make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 100.59
+  },
+  {
+    "command": "make spec-params",
+    "exit": 0,
+    "seconds": 113.16
+  },
+  {
+    "command": "make spec-semantic-values",
+    "exit": 0,
+    "seconds": 170.75
+  },
+  {
+    "command": "make spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 151.55
+  },
+  {
+    "command": "make spec-cli-report",
+    "exit": 0,
+    "seconds": 36.09
+  },
+  {
+    "command": "make spec-vendor-intake",
+    "exit": 0,
+    "seconds": 8.02
+  },
+  {
+    "command": "make spec-vendor-inline",
+    "exit": 0,
+    "seconds": 321.97
+  },
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.33
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 7.57
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 15.54
+  },
+  {
+    "command": "make spec-vendor-tables",
+    "exit": 0,
+    "evidence": "table-generated.txt"
+  }
+]

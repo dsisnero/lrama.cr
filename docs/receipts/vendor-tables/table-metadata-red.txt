@@ -1,0 +1,63 @@
+FFFFFF
+
+Failures:
+
+  1) exposes the frozen source yyrbase metadata
+     Failure/Error: {% for name in %w[yyrbase yyrgoto yydlen yydbase yydgoto yyunit] %}
+
+       Expected: true
+            got: false
+
+     # spec/vendor_tables_spec.cr:9
+
+  2) exposes the frozen source yyrgoto metadata
+     Failure/Error: {% for name in %w[yyrbase yyrgoto yydlen yydbase yydgoto yyunit] %}
+
+       Expected: true
+            got: false
+
+     # spec/vendor_tables_spec.cr:9
+
+  3) exposes the frozen source yydlen metadata
+     Failure/Error: {% for name in %w[yyrbase yyrgoto yydlen yydbase yydgoto yyunit] %}
+
+       Expected: true
+            got: false
+
+     # spec/vendor_tables_spec.cr:9
+
+  4) exposes the frozen source yydbase metadata
+     Failure/Error: {% for name in %w[yyrbase yyrgoto yydlen yydbase yydgoto yyunit] %}
+
+       Expected: true
+            got: false
+
+     # spec/vendor_tables_spec.cr:9
+
+  5) exposes the frozen source yydgoto metadata
+     Failure/Error: {% for name in %w[yyrbase yyrgoto yydlen yydbase yydgoto yyunit] %}
+
+       Expected: true
+            got: false
+
+     # spec/vendor_tables_spec.cr:9
+
+  6) exposes the frozen source yyunit metadata
+     Failure/Error: {% for name in %w[yyrbase yyrgoto yydlen yydbase yydgoto yyunit] %}
+
+       Expected: true
+            got: false
+
+     # spec/vendor_tables_spec.cr:9
+
+Finished in 20.85 milliseconds
+6 examples, 6 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_tables_spec.cr:9 # exposes the frozen source yyrbase metadata
+crystal spec spec/vendor_tables_spec.cr:9 # exposes the frozen source yyrgoto metadata
+crystal spec spec/vendor_tables_spec.cr:9 # exposes the frozen source yydlen metadata
+crystal spec spec/vendor_tables_spec.cr:9 # exposes the frozen source yydbase metadata
+crystal spec spec/vendor_tables_spec.cr:9 # exposes the frozen source yydgoto metadata
+crystal spec spec/vendor_tables_spec.cr:9 # exposes the frozen source yyunit metadata
