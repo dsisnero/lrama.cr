@@ -611,12 +611,20 @@ module Lrama
     end
 
     def keep_unreachable_state?
-      return false unless @define.has_key?("lr.keep-unreachable-state")
-      case @define["lr.keep-unreachable-state"]
-      when "", "true" then true
-      when "false"    then false
+      define_boolean?("lr.keep-unreachable-state")
+    end
+
+    def eliminate_unit_rules?
+      define_boolean?("lr.eliminate-unit-rules")
+    end
+
+    private def define_boolean?(name : String)
+      return false unless @define.has_key?(name)
+      case @define[name]
+      when nil, "", "true" then true
+      when "false"         then false
       else
-        raise "invalid value for %define Boolean variable 'lr.keep-unreachable-state'"
+        raise "invalid value for %define Boolean variable '#{name}'"
       end
     end
 

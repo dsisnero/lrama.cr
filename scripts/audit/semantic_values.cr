@@ -8,6 +8,9 @@ File.open(ARGV[0], "w") do |output|
     grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(Lrama::Lexer::GrammarFile.new("semantic.y", entry["native"].as_s))).parse
     grammar.prepare
     grammar.validate!
+    if value = ENV["VENDOR_UNIT_RULES"]?
+      grammar.define["lr.eliminate-unit-rules"] = value
+    end
     states = Lrama::States.new(grammar)
     states.compute
     states.compute_ielr if ARGV.includes?("--ielr")

@@ -8,6 +8,9 @@ grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(file)).parse
 Lrama::Stdlib.merge_into(grammar)
 grammar.prepare
 grammar.validate!
+if value = ENV["VENDOR_UNIT_RULES"]?
+  grammar.define["lr.eliminate-unit-rules"] = value
+end
 if projection
   rows = grammar.rules.reject { |rule| rule.lhs.try(&.name) == "$accept" }.map do |rule|
     code = rule.token_code

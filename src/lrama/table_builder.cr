@@ -19,7 +19,9 @@ module Lrama
     @yydbase : Array(Int32)?
     @yydgoto : Array(Int32)?
 
-    def initialize(@states : States, @grammar : Grammar)
+    def initialize(@states : States, @grammar : Grammar, *, preserve_unit_rules : Bool = false)
+      @eliminate_unit_rules = @grammar.eliminate_unit_rules? && !preserve_unit_rules
+      @eliminable_unit_rules = {} of Int32 => Grammar::Rule?
       @yydefact = [] of Int32
       @yydefgoto = [] of Int32
       @yypact = [] of Int32
@@ -79,10 +81,10 @@ module Lrama
       @yydgoto ||= @yydefact.map { |rule| yyrgoto[rule] }
     end
 
-    # Classification only; native tables retain all reductions and semantic hooks.
+    # Classification does not imply a native semantic conversion can be skipped.
     def yyunit : Array(Int32)
       [0] + @states.rules.map do |rule|
-        rule.rhs!.size == 1 && rule.token_code.nil? && !rule.initial_rule? ? 1 : 0
+        unit_rule_without_action?(rule) ? 1 : 0
       end
     end
 
@@ -106,7 +108,13 @@ module Lrama
       @grammar.eof_symbol!.number || 0
     end
 
+    # Native defaults, hooks, locations and recovery observe every reduction.
+    # Like the source Interpreter, native exports use the preserved graph.
     def to_tables : Generator::Crystal::Tables
+      if @eliminate_unit_rules
+        return TableBuilder.new(@states, @grammar, preserve_unit_rules: true).to_tables
+      end
+
       Generator::Crystal::Tables.new(
         yypact: @yypact,
         yypgoto: @yypgoto,
@@ -152,6 +160,28 @@ module Lrama
       @states.states.size + (nterm_number - @states.terms.size)
     end
 
+    private def unit_rule_without_action?(rule : Grammar::Rule)
+      rule.rhs!.size == 1 && rule.token_code.nil? && !rule.initial_rule?
+    end
+
+    private def eliminable_unit_rule(state : State) : Grammar::Rule?
+      return unless @eliminate_unit_rules
+      @eliminable_unit_rules.fetch(state.id) do
+        rule = state.default_reduction_rule
+        @eliminable_unit_rules[state.id] =
+          if rule && unit_rule_without_action?(rule) && state.term_transitions.empty? && state.nterm_transitions.empty? && state.reduces.size == 1
+            rule
+          end
+      end
+    end
+
+    private def follow_eliminated_unit_rules(from_state : State, to_state : State) : State
+      while rule = eliminable_unit_rule(to_state)
+        to_state = from_state.transition(rule.lhs || raise "Missing unit rule lhs")
+      end
+      to_state
+    end
+
     private def compute_tables
       compute_yydefact
       compute_yydefgoto
@@ -177,7 +207,7 @@ module Lrama
 
         state.selected_term_transitions.each do |shift|
           number = shift.next_sym.number || 0
-          actions[number] = shift.to_state.id
+          actions[number] = follow_eliminated_unit_rules(state, shift.to_state).id
         end
 
         state.resolved_conflicts.select { |conflict| conflict.which == :error }.each do |conflict|
@@ -220,7 +250,7 @@ module Lrama
         state.nterm_transitions.each do |goto|
           key = goto.next_sym
           nterm_to_to_states[key] ||= [] of Tuple(State, State)
-          nterm_to_to_states[key] << {state, goto.to_state}
+          nterm_to_to_states[key] << {state, follow_eliminated_unit_rules(state, goto.to_state)}
         end
       end
 

@@ -537,3 +537,11 @@ spec-vendor-analysis:
 .PHONY: spec-vendor-tables
 spec-vendor-tables:
 	bash spec/integration/vendor_tables.sh
+
+.PHONY: spec-vendor-unit-rules
+spec-vendor-unit-rules:
+	bash spec/integration/vendor_unit_rules.sh
+
+.PHONY: spec-vendor-unit-cli
+spec-vendor-unit-cli:
+	bash spec/integration/vendor_unit_cli.sh
