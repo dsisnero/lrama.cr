@@ -1,0 +1,1005 @@
+[
+  {
+    "old_id": "spec/ielr/differential_spec.rb::test::detects a change in #{artifact} [rspec:1953]",
+    "new_id": "spec/ielr/differential_spec.rb::test::detects a change in #{artifact} [rspec:1958]",
+    "source_sha256": "02e2f38ddf766c54c2a87a79b55a52ee9f1d7b8fe8df33e3ffd3c399d524fc8c",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/ielr/grammar_spec.rb::test::builds parser tables for seed #{seed} [rspec:3352]",
+    "new_id": "spec/ielr/grammar_spec.rb::test::builds parser tables for seed #{seed} [rspec:3359]",
+    "source_sha256": "d7cc5efcf70964b801e3668ec8d5c0097e97746af3a2d8a12169ff93a1a31684",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:1686]",
+    "new_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:12818]",
+    "source_sha256": "e023643f9d13d7624301497ee4f8cbfa58e1089730985aa23673b4ae91705b5b",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:257]",
+    "new_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:1309]",
+    "source_sha256": "619f3794fb045f4c03d240721e50f756da71b292bdbe282bdb12216c91aac4bd",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after discarding #{lr_type} reduction lookaheads [rspec:5455]",
+    "new_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after discarding #{lr_type} reduction lookaheads [rspec:16587]",
+    "source_sha256": "9de997ce5be0cfabceec2a4a034b9777e1e1c68effd388082a94fbc834aaf537",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after resolving a previously recorded #{lr_type} shift conflict [rspec:4998]",
+    "new_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after resolving a previously recorded #{lr_type} shift conflict [rspec:16130]",
+    "source_sha256": "954905607cf8641fc913efb3053508dbb3d7279e66d43ba6f9c0182ce83dd89e",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/context_spec.rb::test::builds #{lr_type} tables for duplicate alternatives #{alternatives.inspect} [rspec:12360]",
+    "new_id": "spec/lrama/context_spec.rb::test::builds #{lr_type} tables for duplicate alternatives #{alternatives.inspect} [rspec:13014]",
+    "source_sha256": "684c18b244310c6fefc40972faba5ed91768f691625e24a90f647838aa0bdb89",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/context_spec.rb::test::omits #{lr_type} reductions already discarded by precedence [rspec:10068]",
+    "new_id": "spec/lrama/context_spec.rb::test::omits #{lr_type} reductions already discarded by precedence [rspec:10722]",
+    "source_sha256": "1fa70c13537c95faa0bc7f543b55fcdb00cb312862a4ae8ba2e2f822574815ae",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/context_spec.rb::test::resolves #{lr_type} R/R conflicts by rule order with #{rules.lines.first.strip} first [rspec:11361]",
+    "new_id": "spec/lrama/context_spec.rb::test::resolves #{lr_type} R/R conflicts by rule order with #{rules.lines.first.strip} first [rspec:12015]",
+    "source_sha256": "b15bf7d44dc2021f347336200e681faef13a7fa92134dc0380c230cce9f78a82",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:11632]",
+    "new_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:12879]",
+    "source_sha256": "850f22aed8db7aa6dcbde8aae80aab46a04b7bfe9fdd07b2be6f03a179563365",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:14388]",
+    "new_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:15635]",
+    "source_sha256": "d7e53ac66a39716c3418529e6ccc9420bfc17635d472da27050ac4ce713b7d76",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:17203]",
+    "new_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:18450]",
+    "source_sha256": "eef6e1ac2432b539982b90667dafeeb7540f1376c488d258262faafb9bcf79b8",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:2052]",
+    "new_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:3299]",
+    "source_sha256": "f5f9229987ebb35d2ce67069289cb5a9000fcf27b3b1397c3bc71a1a281eb336",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/counterexamples_spec.rb::test::finds both derivations for duplicate alternatives #{alternatives.inspect} [rspec:243]",
+    "new_id": "spec/lrama/counterexamples_spec.rb::test::finds both derivations for duplicate alternatives #{alternatives.inspect} [rspec:1490]",
+    "source_sha256": "e071540a0ade104d863edaba16177237899f7ed284db36b2288ddc684a429ffb",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/code_spec.rb::test::preserves multibyte text when translating references with suffix #{suffix.inspect} [rspec:8852]",
+    "new_id": "spec/lrama/grammar/code_spec.rb::test::preserves multibyte text when translating references with suffix #{suffix.inspect} [rspec:9855]",
+    "source_sha256": "64775aaf74b99cc26370dcb6c1eb181350ec8d29bfe8dd0082236321d1e5e2db",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10045]",
+    "new_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:11048]",
+    "source_sha256": "bf36ba9b00403ab9edafb7e9ac01a2074bb577a063ac387f587a28b7afa750b5",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:14335]",
+    "new_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:16148]",
+    "source_sha256": "d05fbf60e981167ca2fb57297c6944a96fde6129b18864e1cefdbf5e2d14e419",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:9412]",
+    "new_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10415]",
+    "source_sha256": "3066fc9d7abdcd03efd4d1eb68424b0087a7ce652ac3a3d0ab05e6393f217ca1",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:9620]",
+    "new_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10623]",
+    "source_sha256": "b886dcb26a5688e6d62cabfe2566fbb8c3ef85140c8164eebfa89d85abf88db7",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:9810]",
+    "new_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10813]",
+    "source_sha256": "90c6a29546b73fb5989b1925cd9ef7679af82e543e4fa871df76ce21d2bbac57",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/code_spec.rb::test::uses the default semantic value type [rspec:13548]",
+    "new_id": "spec/lrama/grammar/code_spec.rb::test::uses the default semantic value type [rspec:15329]",
+    "source_sha256": "659241a109e90c3ae5f814fd3f2f24fb199ee55e6658db2a62570d99f2641a92",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:12021]",
+    "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:13315]",
+    "source_sha256": "8395e43066575f0e0f029cfee13dc2601805018e489e5fd47ca29f0dedd88b53",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:14245]",
+    "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:18046]",
+    "source_sha256": "46c4c49e9d39278d718655c28b8e2f4afce2aa8dfa73ad485ed52b53a1bf7c81",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:15431]",
+    "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:19232]",
+    "source_sha256": "33ab8127b47968c7546a15488e486adfaa782ac339679db87268c2a36419d471",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:16325]",
+    "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:20126]",
+    "source_sha256": "2ba3ff6c7e67ed835bea5db8e110bbf46d94bbd1d331a8819b70619b906baf5e",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:17202]",
+    "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:21003]",
+    "source_sha256": "f363958fd057b81f7b8b1f97c526b0ff6d037fceef11de8ef1932c8073946fc8",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:18100]",
+    "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:21901]",
+    "source_sha256": "a14586152f15acd21473a6e7c5f3b7cf180b455a5b361220e847ed4857743999",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:6497]",
+    "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:7791]",
+    "source_sha256": "030113590ed1c4815d6e6665cebc24ffbc207ce69f101fff033d5e95e5ceb3bf",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:9550]",
+    "new_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:10844]",
+    "source_sha256": "fb9ef390175acac3f36e3a2949da563249e1f87912d8b12d040409ebf025494c",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by id [rspec:4836]",
+    "new_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by id [rspec:4847]",
+    "source_sha256": "a3f7f2b445b2cb0a11beaf780da549c2c743a76cb72daa0a715226ccdad25067",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::prefers symbol destructors over tag destructors with tag_first=#{tag_first} [rspec:7797]",
+    "new_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::prefers symbol destructors over tag destructors with tag_first=#{tag_first} [rspec:7808]",
+    "source_sha256": "6d4bed483dec7f5f13807937359881ffaa3319e1098b4ab30592ffa8a86db381",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:4993]",
+    "new_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:5004]",
+    "source_sha256": "724aa13d4e208ef8efd04958235d03f0cde37f9ef994b5ea74c47265cdcf4c61",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:6319]",
+    "new_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:6330]",
+    "source_sha256": "7e0a5b450617aaf7cb98648a61ca3a68352a39ecac24a6901d6970e726965e1f",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::returns nil if symbol not found [rspec:5978]",
+    "new_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::returns nil if symbol not found [rspec:5989]",
+    "source_sha256": "76f13553e3f5f074f037e9fe18a70cd85119eecae9463ff64d27dac96bbfff3d",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:1703]",
+    "new_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:3306]",
+    "source_sha256": "abfa4cf2a206e8724b4f524b3b6c04887f47a9eb1d4fe2197602fe5e4b73612f",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:5772]",
+    "new_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:6941]",
+    "source_sha256": "2775ab08f84a692e6ccdbd5468b4cf8274c5994b88425091a90e9b9ce95e48e8",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar_spec.rb::test::raises error with all messages joined [rspec:3132]",
+    "new_id": "spec/lrama/grammar_spec.rb::test::raises error with all messages joined",
+    "source_sha256": "073576d149aaeb07a38efcda49969a55323d989350a5e067026ab80629f9aa6f",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/grammar_spec.rb::test::raises error with message [rspec:2213]",
+    "new_id": "spec/lrama/grammar_spec.rb::test::raises error with message [rspec:3816]",
+    "source_sha256": "8fff0bdc99405301c7fc00cddfa5f7c38202e995dbc0068ecc3479c80e6794a8",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/integration_spec.rb::test::does not create errors from discarded shifts in #{lr_type} parsers [rspec:3220]",
+    "new_id": "spec/lrama/integration_spec.rb::test::does not create errors from discarded shifts in #{lr_type} parsers [rspec:6135]",
+    "source_sha256": "0acfbb0ae13969c721367155ba416e34baed80a8170f0e9577d5568a7b8e84f8",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/integration_spec.rb::test::honors discarded reduction lookaheads in #{lr_type} parsers [rspec:3884]",
+    "new_id": "spec/lrama/integration_spec.rb::test::honors discarded reduction lookaheads in #{lr_type} parsers [rspec:6799]",
+    "source_sha256": "d3a6a9343188b8d9cc4ce20d036554ba9f8b4de7f0ced4729934154349f05482",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/integration_spec.rb::test::prefers the earlier empty rule in #{lr_type} R/R conflicts [rspec:4552]",
+    "new_id": "spec/lrama/integration_spec.rb::test::prefers the earlier empty rule in #{lr_type} R/R conflicts [rspec:8094]",
+    "source_sha256": "74fbd8a002f7010be9a4c62a3b76b36b2ba08efc819054a2403dec7a256e030d",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/integration_spec.rb::test::preserves nonassociative errors after removing obsolete #{lr_type} S/R conflicts [rspec:2532]",
+    "new_id": "spec/lrama/integration_spec.rb::test::preserves nonassociative errors after removing obsolete #{lr_type} S/R conflicts [rspec:5447]",
+    "source_sha256": "fd6854bb012c34ba13eea09747286f84547b5cb078b9878675180b05de5c583f",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:8742]",
+    "new_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:14221]",
+    "source_sha256": "c926024e9e9cfedeb3ad42e0137dea8895b36394c145448b284d98c816469879",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:9284]",
+    "new_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:14763]",
+    "source_sha256": "ad46223b2e6ffef56325f181f5805d952283e02d8afb956d48fb24f7c04bf105",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/integration_spec.rb::test::works without errors [rspec:14238]",
+    "new_id": "spec/lrama/integration_spec.rb::test::works without errors",
+    "source_sha256": "1380ee9ac57d82e138e12f91835ec6f53677d3d5864b1fb8c410f3d3620bb708",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/lexer/token/user_code_spec.rb::test::ignores references in a continued line comment with #{newline.inspect} [rspec:4493]",
+    "new_id": "spec/lrama/lexer/token/user_code_spec.rb::test::ignores references in a continued line comment with #{newline.inspect} [rspec:4715]",
+    "source_sha256": "83bb353795befec8b0b8e7c2f44954709d7191af16ba7d211054ffbfa332d3f7",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/lexer_spec.rb::test::(anonymous it) [rspec:40895]",
+    "new_id": "spec/lrama/lexer_spec.rb::test::(anonymous it) [rspec:41637]",
+    "source_sha256": "656aa6b2b6a39b33c5c9bc4e36a1cc00f8594b974fc6af16afc65a11aff25593",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/lexer_spec.rb::test::finds the action terminator after #{code.inspect} [rspec:36447]",
+    "new_id": "spec/lrama/lexer_spec.rb::test::finds the action terminator after #{code.inspect} [rspec:36486]",
+    "source_sha256": "28caf26cb725d7de4ebd975eb3dc5a755f6a0142682e91a34027726321543918",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/lexer_spec.rb::test::lexes an action containing an escaped C string in #{code.inspect} [rspec:38754]",
+    "new_id": "spec/lrama/lexer_spec.rb::test::lexes an action containing an escaped C string in #{code.inspect} [rspec:38836]",
+    "source_sha256": "1684f06b95f819b3c75197cb851c4d91524b7ae2944677f69ecf529f186b9da1",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/lexer_spec.rb::test::lexes the escaped string alias #{literal.inspect} [rspec:39710]",
+    "new_id": "spec/lrama/lexer_spec.rb::test::lexes the escaped string alias #{literal.inspect} [rspec:39792]",
+    "source_sha256": "830448d3c21c887627521f2d00f310d90fa2e1f11de583645a3ceb6550af0ddf",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/lexer_spec.rb::test::preserves C operators and comments in #{code.inspect} [rspec:42717]",
+    "new_id": "spec/lrama/lexer_spec.rb::test::preserves C operators and comments in #{code.inspect} [rspec:43459]",
+    "source_sha256": "8ffd4c153308ba974f2288e24bf846ad86e780be0875abdd2135b4ccec5ecf06",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/lexer_spec.rb::test::rejects an unterminated C comment #{code.inspect} before #{end_symbol.inspect} [rspec:42026]",
+    "new_id": "spec/lrama/lexer_spec.rb::test::rejects an unterminated C comment #{code.inspect} before #{end_symbol.inspect} [rspec:42768]",
+    "source_sha256": "03294597984cef0424b4fc526d4862be5627470515c736a7b908b8e126c170ab",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:10049]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:13054]",
+    "source_sha256": "1cc6287a45b2f86e9944beedbac877bb6d427155087f1886610fdeccf4909a21",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:9689]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:12694]",
+    "source_sha256": "bc09c993dbe520752f3f09df4724c74220a21b6907a58b477255d89dab0eb6c9",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:6830]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:9835]",
+    "source_sha256": "477ecbb2f2d373cac62f2c8ab207df713a3a9301a2968aa0b37f0ea1f314f8c0",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:8343]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:11348]",
+    "source_sha256": "799c65c14e4b40e67d42d0cb04058fbd836c7bceed4eafc10283df2e2fac345a",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:9246]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:12251]",
+    "source_sha256": "9458699d30de2640acc5fc5bbb51267a8c8510794f818bfd4ba815ece804501b",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:15353]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:19587]",
+    "source_sha256": "935212fd61277bedc1a65e467b4df692b38daa745aab96d7ef04a3bb838529ae",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:15742]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:19976]",
+    "source_sha256": "953c75718edfee477c8786386960253abbf37e749c530b92ec46be4d3ba68bad",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:16135]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:20369]",
+    "source_sha256": "a1360571f031ce9645aa4d577b9af326339d9ab868a869fc1b7e97c186f80a27",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:5297]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:8302]",
+    "source_sha256": "e63f5ee069cbb939076786e09e44e6868117104d6b096d4ee93f51438dcb5e42",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:7225]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:10230]",
+    "source_sha256": "442aeea0ba42a3ba47117615839625e613fdf300f0f5b583c0c997ff6774ad25",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:8643]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:11648]",
+    "source_sha256": "a9e01fab20435ce6c7e0b9b11bcfc1e334bf2050148e359e0b5bcd2e700342f9",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:9458]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:12463]",
+    "source_sha256": "28c0820f543079d9ef985a824181f34694ca54f25000bcc5b499050d77b4b2ff",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:5790]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:8795]",
+    "source_sha256": "e2c95f3e149f6a7e7d3847095d01128408ae1b9efbacee265db4be284da886a5",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:8941]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:11946]",
+    "source_sha256": "35575b79684c1442c893531bbaed101048ae1ca902ecb3e4ca29e8945d279fa5",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:14262]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:17267]",
+    "source_sha256": "d492c63270d05a346a5ab47d4531934f3dab94c0ac1ff3b8c281e454e9273e1d",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:14600]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:17605]",
+    "source_sha256": "14cb6bcbb5a032d94e0bc171165bbe7bb79acdc9a141417533840d3e68488ecb",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::doesn [rspec:11172]",
+    "new_id": "spec/lrama/output_spec.rb::test::doesn [rspec:15830]",
+    "source_sha256": "f9203e046e7ac8ef78bc535acd03bc4df7ee4c5c4350f3da50e4dbdb8b488975",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::doesn [rspec:11793]",
+    "new_id": "spec/lrama/output_spec.rb::test::doesn [rspec:16451]",
+    "source_sha256": "935eec7a0de96431f250d3aa6aa8769be6aea33cc1dfb6fb261e487f7dee5c16",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:5083]",
+    "new_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:8012]",
+    "source_sha256": "a451540b1efc46cfaeb5562cc59e5a27984499f030a6cb1cb3f7c7e8be35d1c9",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:6252]",
+    "new_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:9181]",
+    "source_sha256": "c00970324106fb56af7bca0d1adc75247a9f3d5ed152930760b60f47d82da561",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:10739]",
+    "new_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:13668]",
+    "source_sha256": "e68ff0ea4d53664df3a3fc5a91f5a55804c6199bbd8af2cd0be55a061cde759b",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:9967]",
+    "new_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:12896]",
+    "source_sha256": "61623150b8eda2536f7215f4b236da8745120c1fa2ff8197536e89bd33d9d76a",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:173060]",
+    "new_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:194134]",
+    "source_sha256": "73c59d192c85bb98fad0443e002a5a2314d5302afc8a01b8cef66d2c65ba1703",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:173675]",
+    "new_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:194749]",
+    "source_sha256": "01069d00e5890b34204e7a539f535ff0f73e412ded5f84fc3b48ef63a4c60791",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::allows one %prec per alternative and resets the state between rules [rspec:172469]",
+    "new_id": "spec/lrama/parser_spec.rb::test::allows one %prec per alternative and resets the state between rules [rspec:193543]",
+    "source_sha256": "18b17d712bfc59f12ee355d3bf1508e7892c7a548e9d4232b308ae99b9e8e51a",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::assigns unused token codes like Bison for #{declarations.inspect} [rspec:200316]",
+    "new_id": "spec/lrama/parser_spec.rb::test::assigns unused token codes like Bison for #{declarations.inspect} [rspec:221657]",
+    "source_sha256": "0d0ee3bafe4a1b9aca320dd6aa50b188e2c21c7f27d6c5cb74aceec4fc67236f",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::attaches an additional literal to a later named token: #{declaration.inspect} [rspec:40618]",
+    "new_id": "spec/lrama/parser_spec.rb::test::attaches an additional literal to a later named token: #{declaration.inspect} [rspec:42455]",
+    "source_sha256": "4463361b9897135e7f12b64617e1eb19b30e43976ee6d3b6d24de8b99e47fe41",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:195138]",
+    "new_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:216212]",
+    "source_sha256": "39950ac01aec7976d710c8895e34c190dc4ac9d02788658b50add4f6c479c78a",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:195814]",
+    "new_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:216888]",
+    "source_sha256": "446a50286f262e88cd339702514a99a04a63c2ab753d7b2e79865ce57358ab54",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands inlining rules [rspec:146811]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands inlining rules [rspec:159949]",
+    "source_sha256": "493531d59fbb2caad6479bb78290fb2230ac87c435d7536c80ecadf616bccfd8",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:100473]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:103251]",
+    "source_sha256": "0a14fb743bcd919a40322be97096bbdf2b1950d96f61fbb8f01aa9518898fdc9",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:102821]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:105599]",
+    "source_sha256": "5cf6a1bf3a9ca329f0417d3ffb2d3fa52be02c5ae92e8c17775ee784fdc39728",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:105294]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:108072]",
+    "source_sha256": "d6b89c0c6c07b332e9f18696cff54f21941adeff2618801996c24c6dbbe2f8cb",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:113827]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:116626]",
+    "source_sha256": "bb0e3ba85ca9226bf0dc03e2a50cb8a6a9022adcf89e2ec25734792af1f433ed",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:117316]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:120115]",
+    "source_sha256": "a5a0ca95319277890e32acaf0b932059fc0195d9540cb9a92d585fbc020c6d83",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:121958]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:124757]",
+    "source_sha256": "89670185f4b65a01381ec7c580a8180ef9dd3fe68a6b238a3a403aaa5acf4a79",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:124854]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:137486]",
+    "source_sha256": "13ed666511c2fb39112cb15fb141ae4958dbeb69f10552c3ab886c6f07877735",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:128012]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:140644]",
+    "source_sha256": "746b24ce5f60bae6560ad85af1dcc7dc9edea0e708de261a5c7ea5a32de288d3",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:132467]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:145099]",
+    "source_sha256": "5b131a5cbfee3d662ac6a2cf3816cfbbe0707767eb0c4ee64f015fa0f2693d2f",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:74690]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:78092]",
+    "source_sha256": "eae2848f526055ea83538bfb3e11ca1f948f45a830953e4f0a2173e7499b4535",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:78753]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:82155]",
+    "source_sha256": "aea2ff97896d20d619e314119f4896662efb6f7b83d6160202a65ae80af2de16",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:82512]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:85914]",
+    "source_sha256": "7459bbbbc797f5d561f02ddd6981a4a599ebb2788499c9ba8a132a1fb0807712",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:96484]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:99262]",
+    "source_sha256": "7bd0f3a023417acf3fe7884695b7fdc2b51b91f4a6a1f725e86c13051cbf722f",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::expands suffixes in every argument position and in rule definitions [rspec:50403]",
+    "new_id": "spec/lrama/parser_spec.rb::test::expands suffixes in every argument position and in rule definitions [rspec:54566]",
+    "source_sha256": "4b55e86b6a3005ff5672db2ba44b9a3a04f6df82622f58615437611a3fcd56bb",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:174289]",
+    "new_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:195363]",
+    "source_sha256": "9986f060ed6b9009254dc59a9348964cf70c78078dddd5839c1a4b4138048b4b",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:180453]",
+    "new_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:201527]",
+    "source_sha256": "1fa3fbe8c9193193fd55c0b7fe9424e7bdcc8bb3a1e56565621ce70a45b7211e",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::preserves each suffixed argument [rspec:50867]",
+    "new_id": "spec/lrama/parser_spec.rb::test::preserves each suffixed argument [rspec:55030]",
+    "source_sha256": "c1df52151c02729e1119f23ea91a0908df9138907c22f33777c034364e804566",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::preserves metadata when repeating a numbered token: #{declaration.inspect} [rspec:38064]",
+    "new_id": "spec/lrama/parser_spec.rb::test::preserves metadata when repeating a numbered token: #{declaration.inspect} [rspec:39901]",
+    "source_sha256": "2e48d486c0480e44b9bc19e8109994426f15d9d7bad2905174c6da53870d4772",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::preserves the EOF symbol when naming token zero#{alias_name} [rspec:40123]",
+    "new_id": "spec/lrama/parser_spec.rb::test::preserves the EOF symbol when naming token zero#{alias_name} [rspec:41960]",
+    "source_sha256": "a3e3e7a95a0106dc79a13ecc433d443198518dbe92a8666c859fe530f29f357b",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::preserves token metadata across declarations: #{declarations.inspect} [rspec:36524]",
+    "new_id": "spec/lrama/parser_spec.rb::test::preserves token metadata across declarations: #{declarations.inspect} [rspec:38279]",
+    "source_sha256": "e8dae8e7803be24c8d712fc9c8ccc87ca385617c468ea08ea33ac1e4bd8a9d8f",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:135204]",
+    "new_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:147836]",
+    "source_sha256": "491fd636807f74b90dd72e40a9667b0a0c6811b24d20b2095a320664747719c6",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:135460]",
+    "new_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:148092]",
+    "source_sha256": "7af67d1dda70c31ee59a7a8ccfdc64da96401395a123fe2af235094d7b4b6850",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:191853]",
+    "new_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:212927]",
+    "source_sha256": "8b4c9318c52a94849428b87fd27265c5c1497656e965f85598f85afc456399ee",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:197147]",
+    "new_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:218488]",
+    "source_sha256": "17aa32ba3fc34c1b3ffc219947c331bd0e869c6e0c82f378acca329321616908",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:197791]",
+    "new_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:219132]",
+    "source_sha256": "f3d37c5247e01a854417937a0f1c04e084312208e913b25161ec4ca21928d895",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:198379]",
+    "new_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:219720]",
+    "source_sha256": "1284e84e6e91cf99fec09fbe5995ffc49833e87ab7c52292238f35f34f048141",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::rejects #{description} [rspec:193732]",
+    "new_id": "spec/lrama/parser_spec.rb::test::rejects #{description} [rspec:214806]",
+    "source_sha256": "05754a4ab8cc3d6f0faf1ee52c2363d801eddd0ce63a9af655f12a095d97bffd",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:172101]",
+    "new_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:193175]",
+    "source_sha256": "d6da01ecb3c91ea570444840ba2eb18aeea0ec96c1b9e6693f3fbc1cc2861acb",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:199204]",
+    "new_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:220545]",
+    "source_sha256": "fca85f09a0350ee7ea5bead948c043f7314f7a261a51553273b36b81a36eafd5",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::rejects a duplicate token code when the rule uses #{rhs.inspect} [rspec:39094]",
+    "new_id": "spec/lrama/parser_spec.rb::test::rejects a duplicate token code when the rule uses #{rhs.inspect} [rspec:40931]",
+    "source_sha256": "9ff384f8ab664dbca8acd9ca98f64e0d55357c985a06b93d56c974ce439e160f",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::rejects a redeclared token type: #{declarations.inspect} [rspec:37624]",
+    "new_id": "spec/lrama/parser_spec.rb::test::rejects a redeclared token type: #{declarations.inspect} [rspec:39461]",
+    "source_sha256": "b4593c5c10cd3b478f2f9ceeb8f011bfefd56a5bdee8f60c9d0fdd78d60e7b9a",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::rejects an out-of-range character code in #{literal.inspect} [rspec:7820]",
+    "new_id": "spec/lrama/parser_spec.rb::test::rejects an out-of-range character code in #{literal.inspect} [rspec:7922]",
+    "source_sha256": "54a9fc94df5e7b7839e8f70e97faa483e1b5bb6f6a5b17bb3103cd3d1fa0760e",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/parser_spec.rb::test::rejects assigning an occupied code to an existing token: #{declaration} [rspec:39456]",
+    "new_id": "spec/lrama/parser_spec.rb::test::rejects assigning an occupied code to an existing token: #{declaration} [rspec:41293]",
+    "source_sha256": "daea3f26be4c3c2092a7b24a999054879439b3dc908fa24324913f67cc87e901",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/state_spec.rb::test::keeps unconditional, empty and conditional contributions distinct with reverse order #{reverse} [rspec:29800]",
+    "new_id": "spec/lrama/state_spec.rb::test::keeps unconditional, empty and conditional contributions distinct with reverse order #{reverse} [rspec:20267]",
+    "source_sha256": "cabdb16500934895f33950959d54e28c3403b7dfa49a5b49d43d8824face4871",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:19707]",
+    "new_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:22924]",
+    "source_sha256": "9a6f8168269f76cec0a6598a0837a186106ea74fb3d9bb1bb276d4394fb56422",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:27395]",
+    "new_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:30702]",
+    "source_sha256": "895a31fde008fb07f4e1f09421fb62190e33b2e3b9257732112052ba33e2e595",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:32517]",
+    "new_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:35824]",
+    "source_sha256": "5617f4c5f289a0c9bd0f9370536e5f0cb49c6f35ae9665e52cb810250069a2f4",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:33882]",
+    "new_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:37189]",
+    "source_sha256": "572aabb73a9eb45e0f43ecff8dc255716d3d3f0a5036682c25c45e034f2180ad",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:70406]",
+    "new_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:68858]",
+    "source_sha256": "a46baf0fbc8ff84f04b7a4d60fb2a91d5cd16f6db335db32539003e098b440a0",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:74294]",
+    "new_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:72746]",
+    "source_sha256": "86a0a5d8f0b86f095156b9887c54b1892b8b2a7313343d97249967de302c6081",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:76535]",
+    "new_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:74987]",
+    "source_sha256": "859e29984e6036680fa8dd676be7e20d713a75ad7e83db8ae3f6bbbe08fb081a",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:80915]",
+    "new_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:79367]",
+    "source_sha256": "d4a23d006d0454825269bda9892799e5f7bb396394c7c710de58f0c19f9129fd",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::reports #{shared_token ?  [rspec:38927]",
+    "new_id": "spec/lrama/states_spec.rb::test::reports #{shared_token ?  [rspec:42505]",
+    "source_sha256": "e72832734df2dcd4958b31cf930b3fd9aeb498b6642173bdec502efa340b49e4",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::reports only remaining #{lr_type} S/R conflicts after #{description} [rspec:35989]",
+    "new_id": "spec/lrama/states_spec.rb::test::reports only remaining #{lr_type} S/R conflicts after #{description} [rspec:39296]",
+    "source_sha256": "5aae9c045acce9162049c176dda93b195e9dfa9ef969e647a70579e87c9d8d16",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::repropagates changed and new annotations to every predecessor when contributions become #{contributions.inspect} [rspec:57782]",
+    "new_id": "spec/lrama/states_spec.rb::test::repropagates changed and new annotations to every predecessor when contributions become #{contributions.inspect} [rspec:62357]",
+    "source_sha256": "15e12de4a15780ba170a0028eccfd896f6d7d2d3e54bde80403535f60f199602",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::resolved as  [rspec:43267]",
+    "new_id": "spec/lrama/states_spec.rb::test::resolved as  [rspec:46845]",
+    "source_sha256": "b47884f2dd30ec3e10de618ac6568c0f669f925c376d9d0c9173d89fc4b0f916",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::reuses lookahead sets without changing transitions or tables for #{description} when no states split [rspec:67166]",
+    "new_id": "spec/lrama/states_spec.rb::test::reuses lookahead sets without changing transitions or tables for #{description} when no states split [rspec:65618]",
+    "source_sha256": "9f495969d829c965c109c5e9859aae943e5319ea8c8c47f57ea5a3890b46208a",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::splits nested reductions with the shared tail #{rhs} without conflicts [rspec:9851]",
+    "new_id": "spec/lrama/states_spec.rb::test::splits nested reductions with the shared tail #{rhs} without conflicts [rspec:13068]",
+    "source_sha256": "089ad246b6b9480a6e42d4cc04007e5ba057885ce05b824c27525c85f3ed866e",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/states_spec.rb::test::splits reductions with the shared RHS #{rhs} without conflicts [rspec:8221]",
+    "new_id": "spec/lrama/states_spec.rb::test::splits reductions with the shared RHS #{rhs} without conflicts [rspec:11532]",
+    "source_sha256": "f5a28d7ca6e7a3aae1fd693f64476b2909b1d54eed519f78f2d0f4cfd16f04f9",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:2049]",
+    "new_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:2792]",
+    "source_sha256": "fea01fa22453f159998eef354ef3310da61254e1b50bd9002b28320c7de78cd3",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:2288]",
+    "new_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:3031]",
+    "source_sha256": "616830240058eb39f568f4cf0771afbce7734f0c726d5635f8b19fedd56b8f1e",
+    "recorded_status": "partial",
+    "basis": "Unique same-file/kind/label/content fingerprint match; only RSpec byte-offset suffix changes; preserve partial decision, not a completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:7429]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:10434]",
+    "source_sha256": "b392eb4b02f28479b7d56a945fd9d141c76a00894d36bfc8809e159af483b9ab",
+    "recorded_status": "partial",
+    "context": "when -v option is passed",
+    "basis": "Duplicate bodies disambiguated by reviewed unchanged enclosing context and setup; byte-identical preceding 340 bytes plus body hash; no behavior completion."
+  },
+  {
+    "old_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:8013]",
+    "new_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:11018]",
+    "source_sha256": "b392eb4b02f28479b7d56a945fd9d141c76a00894d36bfc8809e159af483b9ab",
+    "recorded_status": "partial",
+    "context": "when --verbose option is passed",
+    "basis": "Duplicate bodies disambiguated by reviewed unchanged enclosing context and setup; byte-identical preceding 340 bytes plus body hash; no behavior completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:8645]",
+    "new_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:11574]",
+    "source_sha256": "46dbd21dd99e405e8a19434d325378cc5b5f8c49efef9ca420c284944ce9c724",
+    "recorded_status": "partial",
+    "context": "header file is in the current directory",
+    "basis": "Duplicate bodies disambiguated by reviewed unchanged enclosing context and setup; byte-identical preceding 340 bytes plus body hash; no behavior completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:8926]",
+    "new_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:11855]",
+    "source_sha256": "46dbd21dd99e405e8a19434d325378cc5b5f8c49efef9ca420c284944ce9c724",
+    "recorded_status": "partial",
+    "context": "header file and output file are in the same parent directory",
+    "basis": "Duplicate bodies disambiguated by reviewed unchanged enclosing context and setup; byte-identical preceding 340 bytes plus body hash; no behavior completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:9205]",
+    "new_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:12134]",
+    "source_sha256": "46dbd21dd99e405e8a19434d325378cc5b5f8c49efef9ca420c284944ce9c724",
+    "recorded_status": "partial",
+    "context": "header file and output file are in the same subdirectory",
+    "basis": "Duplicate bodies disambiguated by reviewed unchanged enclosing context and setup; byte-identical preceding 340 bytes plus body hash; no behavior completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:9471]",
+    "new_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:12400]",
+    "source_sha256": "46dbd21dd99e405e8a19434d325378cc5b5f8c49efef9ca420c284944ce9c724",
+    "recorded_status": "partial",
+    "context": "the same directory is spelled differently",
+    "basis": "Duplicate bodies disambiguated by reviewed unchanged enclosing context and setup; byte-identical preceding 340 bytes plus body hash; no behavior completion."
+  },
+  {
+    "old_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:9728]",
+    "new_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:12657]",
+    "source_sha256": "46dbd21dd99e405e8a19434d325378cc5b5f8c49efef9ca420c284944ce9c724",
+    "recorded_status": "partial",
+    "context": "directory name starts with ~",
+    "basis": "Duplicate bodies disambiguated by reviewed unchanged enclosing context and setup; byte-identical preceding 340 bytes plus body hash; no behavior completion."
+  },
+  {
+    "old_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:1192]",
+    "new_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:2711]",
+    "source_sha256": "16488bac2bb6d55597754cf7886ea201e55b7c393e6d96ce02be6869c53707c0",
+    "recorded_status": "intentional_divergence",
+    "context": "ERB keyword trim_mode branch",
+    "basis": "Same file/owner/method and byte-identical branch body; Ruby offset suffix changes. Retain existing C/ERB native boundary."
+  },
+  {
+    "old_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:1276]",
+    "new_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:2795]",
+    "source_sha256": "7ba2797d3794f16f16df8fbaca0877c18279bb35f63c3be3553feac81915f059",
+    "recorded_status": "intentional_divergence",
+    "context": "ERB positional trim_mode branch",
+    "basis": "Same file/owner/method and byte-identical branch body; Ruby offset suffix changes. Retain existing C/ERB native boundary."
+  }
+]

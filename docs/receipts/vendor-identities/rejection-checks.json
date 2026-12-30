@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "name": "stale-revision",
+      "exit": 1,
+      "error": {
+        "code": "revision_conflict",
+        "message": "Expected revision does not match the project revision",
+        "details": {
+          "current_revision": {
+            "project_id": "ab33d2db409c62f5c2c375ad50818ac5",
+            "number": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "wrong-proposal",
+      "exit": 1,
+      "error": {
+        "code": "invalid_migration",
+        "message": "Review does not identify the exact refresh proposal",
+        "details": null
+      }
+    },
+    {
+      "name": "duplicate-target",
+      "exit": 1,
+      "error": {
+        "code": "invalid_migration",
+        "message": "Reviewed pairs must map distinct retired exact IDs to distinct added exact IDs",
+        "details": null
+      }
+    }
+  ],
+  "export_unchanged": true
+}

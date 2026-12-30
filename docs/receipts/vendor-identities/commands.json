@@ -1,0 +1,99 @@
+[
+  {
+    "name": "refresh",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "refresh",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "preview",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "migrate",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-migrate-preview.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "apply",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "migrate",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-migrate-apply.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "export",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "export",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-config.json",
+      "--out",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-export.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "audit",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "audit",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-config.json",
+      "--language",
+      "ruby",
+      "--include-tests"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "stale",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "stale",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-config.json",
+      "--file",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/full-refresh/stale-completion.json",
+      "--limit",
+      "10000"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "idempotent-replay",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "migrate",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-migrate-apply.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "replay-export",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "export",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-config.json",
+      "--out",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/reviewed-replay-export.json"
+    ],
+    "exit": 0
+  }
+]

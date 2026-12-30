@@ -15,9 +15,9 @@
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
 - **Next up — U0 (active; migration gated):**
-  1. Review all 418 changed/257 retired/2,327 added identities and 334 stale claims.
-     `chore/vendor-main-update` (`8c09264`) passes [lexer acceptance](../docs/receipts/vendor-lexer/README.md).
-  2. Apply the reviewed real Porting migration, reverify affected claims
+  1. Qualify [current-source contracts](../docs/handoff/vendor/CONTRACTS.md): Type locations and explicit-rule trace first.
+     `chore/vendor-main-update` (`e9fef23`) records the [identity rehearsal](../docs/receipts/vendor-identities/README.md).
+  2. Finish full source/native assessment and 334 stale claims, then apply the reviewed migration
      and complete main acceptance; merge main → core → ergonomics with gates.
   3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md)
      only after U0 exits. Keep conveniences here and the root store/stash intact.
