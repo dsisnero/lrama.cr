@@ -533,3 +533,7 @@ spec-vendor-inline:
 .PHONY: spec-vendor-analysis
 spec-vendor-analysis:
 	bash spec/integration/vendor_analysis.sh
+
+.PHONY: spec-vendor-tables
+spec-vendor-tables:
+	bash spec/integration/vendor_tables.sh

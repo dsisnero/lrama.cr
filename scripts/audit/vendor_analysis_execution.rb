@@ -5,7 +5,7 @@ $LOAD_PATH.unshift(File.join(root, 'lib'))
 require 'lrama'
 require 'lrama/pipeline'
 
-entry = JSON.parse(File.read('spec/fixtures/vendor/analysis/execution.json')).fetch(Integer(ARGV.fetch(2)))
+entry = JSON.parse(File.read(ARGV[3] || 'spec/fixtures/vendor/analysis/execution.json')).fetch(Integer(ARGV.fetch(2)))
 prologue = <<~GRAMMAR
   %{
   #include <stdio.h>
@@ -38,6 +38,7 @@ epilogue = <<~CODE
 CODE
 grammar = Lrama::Pipeline.new.build_grammar(prologue + entry.fetch('source') + epilogue, 'analysis.y')
 states = Lrama::Pipeline.new.compute_states(grammar)
+states.states.each { |state| state.reduces = state.reduces.reverse } if entry['shuffled']
 File.open(ARGV.fetch(0), 'w') do |output|
   Lrama::Output.new(out: output, output_file_path: ARGV[0], template_name: 'bison/yacc.c',
                     grammar_file_path: 'analysis.y', context: Lrama::Context.new(states), grammar: grammar).render

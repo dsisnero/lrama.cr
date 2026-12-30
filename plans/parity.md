@@ -7,12 +7,12 @@
   accepted old-pin scope is not whole-port completion; 1,449 partial rows remain.
   [Active packet](../docs/handoff/vendor/U0.md), [evidence](../docs/receipts/vendor-update-preflight/README.md).
 - **Next up — unblock the reviewed migration:**
-  1. Follow [accepted analysis / next table review](../docs/handoff/vendor/ANALYSIS.md): compare frozen Context action/goto
-     semantics and packing with native TableBuilder; review all 418 changed/257 retired/2,327 added rows.
+  1. Qualify [unit-rule runtime policy](../docs/handoff/vendor/UNIT_RULES.md): opt-in redirect Red and native
+     value/hook/location safeguards; review remaining lexer and all 418 changed/257 retired/2,327 added rows.
   2. Regenerate/review full delta to `15a5a018`, migrate through real Porting, port
      changed supported behavior and qualify main before merging into core, then ergonomics.
-  [Analysis/retirement acceptance](../docs/receipts/vendor-analysis/README.md): lint 239/default+Logos 1,748;
-  inventory 1,982, 14 focused specs and 32 generated configurations pass. Vendor/ledger/merges remain queued.
+  [Table metadata/runtime acceptance](../docs/receipts/vendor-tables/README.md): lint 240/default+Logos 1,757;
+  inventory 1,982, nine new normal specs and 80 source/320 native configurations pass. Migration/merges remain queued.
   E2/residual/resolver work stays paused; preserve root store and original stash.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at

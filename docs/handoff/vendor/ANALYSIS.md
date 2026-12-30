@@ -12,7 +12,10 @@ Fourteen normal focused specs and eight source C/32 native generated parser
 configurations pass, including parser reuse and both retention policies.
 Bounded sentences do not prove complete language equivalence.
 
-## Next within U0
+The subsequent [table qualification](TABLES.md) now owns Context metadata and
+layout/runtime acceptance. The active order remains in the canonical plan.
+
+## Subsequent work within U0
 
 1. Compare frozen `Context` action/goto selection and packing with native
    `TableBuilder`, beginning with `spec/fixtures/table_actions/cases.json` under

@@ -13,6 +13,12 @@ module Lrama
     getter yypact_ninf : Int32
     getter yytable_ninf : Int32
 
+    @yyrbase : Array(Int32)?
+    @yyrgoto : Array(Int32)?
+    @yydlen : Array(Int32)?
+    @yydbase : Array(Int32)?
+    @yydgoto : Array(Int32)?
+
     def initialize(@states : States, @grammar : Grammar)
       @yydefact = [] of Int32
       @yydefgoto = [] of Int32
@@ -42,6 +48,42 @@ module Lrama
         values << rule.rhs!.size
       end
       values
+    end
+
+    # Action number 0 is the error sentinel; grammar rule IDs use id + 1.
+    def yyrbase : Array(Int32)
+      @yyrbase ||= [0] + @states.rules.map do |rule|
+        @yypgoto[nterm_number_to_sequence_number(rule.lhs.try(&.number) || raise "Missing rule lhs number")]
+      end
+    end
+
+    def yyrgoto : Array(Int32)
+      @yyrgoto ||= [0] + @states.rules.map do |rule|
+        @yydefgoto[nterm_number_to_sequence_number(rule.lhs.try(&.number) || raise "Missing rule lhs number")]
+      end
+    end
+
+    # State-indexed metadata for the default reduction, including the zero rule.
+    def yydlen : Array(Int32)
+      @yydlen ||= begin
+        lengths = yyr2
+        @yydefact.map { |rule| lengths[rule] }
+      end
+    end
+
+    def yydbase : Array(Int32)
+      @yydbase ||= @yydefact.map { |rule| yyrbase[rule] }
+    end
+
+    def yydgoto : Array(Int32)
+      @yydgoto ||= @yydefact.map { |rule| yyrgoto[rule] }
+    end
+
+    # Classification only; native tables retain all reductions and semantic hooks.
+    def yyunit : Array(Int32)
+      [0] + @states.rules.map do |rule|
+        rule.rhs!.size == 1 && rule.token_code.nil? && !rule.initial_rule? ? 1 : 0
+      end
     end
 
     def yyfinal : Int32
