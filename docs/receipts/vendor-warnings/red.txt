@@ -1,0 +1,164 @@
+..FFFF.....FFFFFFFFFF
+
+Failures:
+
+  1) preserves frozen-source warning explicit provenance
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "explicit provenance",
+        "value" => {"builders" => [[true, 0]], "parameterized" => []}}
+            got: {"name" => "explicit provenance", "value" => {"available" => false}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+  2) preserves frozen-source warning implicit provenance
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "implicit provenance",
+        "value" => {"builders" => [[false, 0]], "parameterized" => []}}
+            got: {"name" => "implicit provenance", "value" => {"available" => false}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+  3) preserves frozen-source warning parameterized provenance
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "parameterized provenance",
+        "value" => {"builders" => [[false, 1]], "parameterized" => [[true, false]]}}
+            got: {"name" => "parameterized provenance", "value" => {"available" => false}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+  4) preserves frozen-source warning shift conflict
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "shift conflict",
+        "value" =>
+         "warning: shift/reduce conflicts: 1 found\n" +
+         "note: rerun with option '-Wcounterexamples' to generate conflict counterexamples\n"}
+            got: {"name" => "shift conflict",
+        "value" => "warning: shift/reduce conflicts: 1 found\n"}
+
+     # spec/vendor_warnings_spec.cr:8
+
+  5) preserves frozen-source warning options ['-Wnone']
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "options ['-Wnone']",
+        "value" => {"warnings" => false, "options" => {"none" => true}}}
+            got: {"name" => "options ['-Wnone']",
+        "value" => {"error" => "Invalid option: -Wnone"}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+  6) preserves frozen-source warning options ['-Wcex']
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "options ['-Wcex']",
+        "value" => {"warnings" => false, "options" => {"counterexamples" => true}}}
+            got: {"name" => "options ['-Wcex']",
+        "value" => {"error" => "Invalid option: -Wcex"}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+  7) preserves frozen-source warning options ['--warnings=counterexamples']
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "options ['--warnings=counterexamples']",
+        "value" => {"warnings" => false, "options" => {"counterexamples" => true}}}
+            got: {"name" => "options ['--warnings=counterexamples']",
+        "value" => {"error" => "Invalid option: --warnings=counterexamples"}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+  8) preserves frozen-source warning options ['-Wall,none']
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "options ['-Wall,none']",
+        "value" => {"warnings" => false, "options" => {"none" => true}}}
+            got: {"name" => "options ['-Wall,none']",
+        "value" => {"error" => "Invalid option: -Wall,none"}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+  9) preserves frozen-source warning options ['-Wnone,all']
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "options ['-Wnone,all']",
+        "value" => {"warnings" => true, "options" => {}}}
+            got: {"name" => "options ['-Wnone,all']",
+        "value" => {"error" => "Invalid option: -Wnone,all"}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+ 10) preserves frozen-source warning options ['-Wcex,no-cex']
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "options ['-Wcex,no-cex']",
+        "value" => {"warnings" => false, "options" => {}}}
+            got: {"name" => "options ['-Wcex,no-cex']",
+        "value" => {"error" => "Invalid option: -Wcex,no-cex"}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+ 11) preserves frozen-source warning options ['-Wnone', '-Wcex']
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "options ['-Wnone', '-Wcex']",
+        "value" =>
+         {"warnings" => false,
+          "options" => {"none" => true, "counterexamples" => true}}}
+            got: {"name" => "options ['-Wnone', '-Wcex']",
+        "value" => {"error" => "Invalid option: -Wnone"}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+ 12) preserves frozen-source warning options ['-Wcex', '-Wnone']
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "options ['-Wcex', '-Wnone']",
+        "value" => {"warnings" => false, "options" => {"none" => true}}}
+            got: {"name" => "options ['-Wcex', '-Wnone']",
+        "value" => {"error" => "Invalid option: -Wcex"}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+ 13) preserves frozen-source warning options ['-Wnone,cex,all']
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "options ['-Wnone,cex,all']",
+        "value" => {"warnings" => true, "options" => {"counterexamples" => true}}}
+            got: {"name" => "options ['-Wnone,cex,all']",
+        "value" => {"error" => "Invalid option: -Wnone,cex,all"}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+ 14) preserves frozen-source warning options ['-Wbad']
+     Failure/Error: VendorWarningObservation.observe(entry).should eq(oracle)
+
+       Expected: {"name" => "options ['-Wbad']",
+        "value" => {"error" => "Invalid warning option \"bad\"."}}
+            got: {"name" => "options ['-Wbad']",
+        "value" => {"error" => "Invalid option: -Wbad"}}
+
+     # spec/vendor_warnings_spec.cr:8
+
+Finished in 12.57 milliseconds
+21 examples, 14 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning explicit provenance
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning implicit provenance
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning parameterized provenance
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning shift conflict
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning options ['-Wnone']
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning options ['-Wcex']
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning options ['--warnings=counterexamples']
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning options ['-Wall,none']
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning options ['-Wnone,all']
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning options ['-Wcex,no-cex']
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning options ['-Wnone', '-Wcex']
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning options ['-Wcex', '-Wnone']
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning options ['-Wnone,cex,all']
+crystal spec spec/vendor_warnings_spec.cr:6 # preserves frozen-source warning options ['-Wbad']

@@ -1,0 +1,158 @@
+[
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 1.71,
+    "log": "gates/warning-final-gate-00.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 14.19,
+    "log": "gates/warning-final-gate-01.txt"
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 30.72,
+    "log": "gates/warning-final-gate-02.txt"
+  },
+  {
+    "command": "make spec-vendor-current",
+    "exit": 0,
+    "seconds": 31.14,
+    "log": "gates/warning-final-gate-03.txt"
+  },
+  {
+    "command": "make spec-vendor-warnings",
+    "exit": 0,
+    "seconds": 36.89,
+    "log": "gates/warning-final-gate-04.txt"
+  },
+  {
+    "command": "make spec-diagnostics",
+    "exit": 0,
+    "seconds": 73.21,
+    "log": "gates/warning-final-gate-05.txt"
+  },
+  {
+    "command": "make spec-empty-warnings",
+    "exit": 0,
+    "seconds": 52.85,
+    "log": "gates/warning-final-gate-06.txt"
+  },
+  {
+    "command": "bash spec/integration/conflict_counts.sh",
+    "exit": 0,
+    "seconds": 14.41,
+    "log": "gates/warning-final-gate-07.txt"
+  },
+  {
+    "command": "make spec-analysis-reports",
+    "exit": 0,
+    "seconds": 113.5,
+    "log": "gates/warning-final-gate-08.txt"
+  },
+  {
+    "command": "make spec-cli-report",
+    "exit": 0,
+    "seconds": 26.08,
+    "log": "gates/warning-final-gate-09.txt"
+  },
+  {
+    "command": "make spec-type-registry",
+    "exit": 0,
+    "seconds": 47.23,
+    "log": "gates/warning-final-gate-10.txt"
+  },
+  {
+    "command": "make spec-rule-values",
+    "exit": 0,
+    "seconds": 10.2,
+    "log": "gates/warning-final-gate-11.txt"
+  },
+  {
+    "command": "make spec-rule-code-projections",
+    "exit": 0,
+    "seconds": 67.66,
+    "log": "gates/warning-final-gate-12.txt"
+  },
+  {
+    "command": "make spec-params",
+    "exit": 0,
+    "seconds": 84.81,
+    "log": "gates/warning-final-gate-13.txt"
+  },
+  {
+    "command": "make spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 97.5,
+    "log": "gates/warning-final-gate-14.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 65.76,
+    "log": "gates/warning-final-gate-15.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-semantic-values",
+    "exit": 0,
+    "seconds": 109.94,
+    "log": "gates/warning-final-gate-16.txt"
+  },
+  {
+    "command": "make spec-vendor-intake",
+    "exit": 0,
+    "seconds": 6.29,
+    "log": "gates/warning-final-gate-17.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-vendor-inline",
+    "exit": 0,
+    "seconds": 176.09,
+    "log": "gates/warning-final-gate-18.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-rules",
+    "exit": 0,
+    "seconds": 87.47,
+    "log": "gates/warning-final-gate-19.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-cli",
+    "exit": 0,
+    "seconds": 47.63,
+    "log": "gates/warning-final-gate-20.txt"
+  },
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.18,
+    "log": "gates/warning-final-gate-21.txt"
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 7.6,
+    "log": "gates/warning-final-gate-22.txt"
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 23.19,
+    "log": "gates/warning-final-gate-23.txt"
+  },
+  {
+    "command": "make spec-token-warnings",
+    "exit": 0,
+    "seconds": 14.66,
+    "log": "gates/warning-final-gate-24.txt"
+  },
+  {
+    "command": "make spec-mixed-warnings",
+    "exit": 0,
+    "seconds": 66.62,
+    "log": "gates/warning-final-gate-25.txt"
+  }
+]

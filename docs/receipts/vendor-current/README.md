@@ -4,6 +4,8 @@ Implementation is isolated on `chore/vendor-main-update`. Normative source is
 `15a5a018d11f59d04503b7591ce716d35f2bb565`. The canonical vendor/export remain at
 `6e5d75d9679195e0973e87b7d0736da0dfb6549c`; this component does not close U0.
 
+The earlier receipts below are refreshed by the expanded [warning profile](../vendor-warnings/README.md), which records current rehearsal counts.
+
 ## Behavior and bounds
 
 `Grammar::Type` accepts an optional `location:`, retains the supplied object,
