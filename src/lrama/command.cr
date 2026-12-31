@@ -23,7 +23,7 @@ module Lrama
       @options = OptionParser.parse(argv)
       @tracer = Tracer.new(@stderr, @options.trace_opts || {} of Symbol => Bool)
       @reporter = Reporter.new(@options.report_opts || {} of Symbol => Bool)
-      @warnings = Warnings.new(@logger, @options.warnings?)
+      @warnings = Warnings.new(@logger, @options.warnings?, @options.warning_opts)
     end
 
     def initialize(options : Options, @stdout : IO = STDOUT, @stderr : IO = STDERR)
@@ -31,7 +31,7 @@ module Lrama
       @logger = Logger.new(@stderr)
       @tracer = Tracer.new(@stderr, @options.trace_opts || {} of Symbol => Bool)
       @reporter = Reporter.new(@options.report_opts || {} of Symbol => Bool)
-      @warnings = Warnings.new(@logger, @options.warnings?)
+      @warnings = Warnings.new(@logger, @options.warnings?, @options.warning_opts)
     end
 
     def run
@@ -51,6 +51,7 @@ module Lrama
       render_reports(states) if @options.report_file
       @tracer.trace(grammar)
       render_diagram(grammar)
+      @warnings.warn_inline_midrules(grammar)
       states.validate!(@logger)
       render_output(tables, grammar)
       @warnings.warn(grammar, states)

@@ -52,7 +52,15 @@ JSON.parse(File.read("spec/fixtures/diagnostics/cases.json")).as_a.each do |entr
         logger.messages.should eq(separate.first) unless enabled
         warning.warn(grammar, states)
         logger.messages.should eq(messages + messages)
-        output.to_s.should eq((messages.map { |message| "warning: #{message}\n" }.join) * 2)
+        rendered = String.build do |io|
+          separate.each_with_index do |component, index|
+            component.each { |message| io << "warning: #{message}\n" }
+            if index == 1 && !component.empty?
+              io << "note: rerun with option '-Wcounterexamples' to generate conflict counterexamples\n"
+            end
+          end
+        end
+        output.to_s.should eq(rendered * 2)
       end
     end
   end

@@ -31,8 +31,8 @@ module Lrama
           when Node::RuleRhs::Symbol, Node::RuleRhs::InstantiateRule then rhs.symbols << part
           when Node::RuleRhs::Action                                 then rhs.action = part
           when Node::RuleRhs::Prec                                   then rhs.precedence_sym = find_symbol_by_id!(Symbol::Id.from_token(part.token), location: part.location)
-          when Node::RuleRhs::Empty
-          else raise "Unknown RHS node: #{part}"
+          when Node::RuleRhs::Empty                                  then rhs.explicit_empty = true
+          else                                                            raise "Unknown RHS node: #{part}"
           end
         end
         rhs

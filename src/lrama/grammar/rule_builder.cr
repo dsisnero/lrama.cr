@@ -5,6 +5,7 @@ module Lrama
       property lhs_location : Lexer::Location?
       property lhs_alias_name : String?
       property line : Int32?
+      property? explicit_empty : Bool = false
       getter rule_counter : Counter
       getter midrule_action_counter : Counter
       getter parameterized_resolver : Grammar::Parameterized::Resolver
@@ -54,7 +55,11 @@ module Lrama
 
       def add_rhs(node : Node::RuleRhs::Rhs)
         @line ||= node.location.first_line
-        @rhs << node
+        if node.is_a?(Node::RuleRhs::Empty)
+          @explicit_empty = true
+        else
+          @rhs << node
+        end
         @trailing_precedence = false
       end
 
@@ -191,6 +196,7 @@ module Lrama
           )
           rule_builder.lhs = lhs_id
           rule_builder.lhs_location = token.location
+          rule_builder.explicit_empty = rhs.explicit_empty?
           rhs.symbols.each { |sym| rule_builder.add_rhs(bindings.resolve_symbol(sym)) }
           rule_builder.line = line
           rule_builder.precedence_sym = rhs.precedence_sym
@@ -308,12 +314,15 @@ module Lrama
             end
             ref.index = ref.number if ref.number
             next if ref.type == :at
-            if ref_index = ref.index
-              token.invalid_ref(ref, "Can not refer following component. #{ref.index} >= #{index}.") if ref_index >= index
-              mark_rhs_node_referred(rhs[ref_index - 1])
-            end
+            mark_rhs_reference(token, ref, index)
           end
         end
+      end
+
+      private def mark_rhs_reference(token, ref, index)
+        return unless ref_index = ref.index
+        token.invalid_ref(ref, "Can not refer following component. #{ref.index} >= #{index}.") if ref_index >= index
+        mark_rhs_node_referred(rhs[ref_index - 1]) if ref_index > 0
       end
 
       private def mark_rhs_node_referred(node : Node::RuleRhs::Rhs)

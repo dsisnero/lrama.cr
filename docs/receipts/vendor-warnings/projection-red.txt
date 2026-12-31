@@ -1,0 +1,14 @@
+bash spec/integration/rule_code_projections.sh
+Unhandled exception: Index out of bounds (IndexError)
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/indexable.cr:89:20 in '[]'
+  from src/lrama/grammar/rule_builder.cr:319:38 in 'numberize_references'
+  from src/lrama/grammar/rule_builder.cr:120:9 in 'preprocess_references'
+  from src/lrama/grammar/rule_builder.cr:93:9 in 'setup_rules'
+  from src/lrama/grammar.cr:500:29 in 'setup_rules'
+  from src/lrama/grammar.cr:486:7 in 'normalize_rules'
+  from src/lrama/grammar.cr:573:7 in 'prepare'
+  from scripts/audit/rule_code_projections.cr:72:3 in '__crystal_main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:174:5 in 'main_user_code'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/main.cr:160:7 in 'main'
+  from /opt/homebrew/Cellar/crystal/1.22.3/share/crystal/src/crystal/system/unix/main.cr:9:12 in 'main'
+make: *** [spec-rule-code-projections] Error 1

@@ -554,7 +554,10 @@ module Lrama
 
     def fill_symbols
       fill_symbol_number
-      symbols_resolver.fill_nterm_type(@types)
+      retained_types = @types.reject do |type|
+        parameterized_resolver.find_inline_by_name(type.id.name, 0) && nterms.none? { |symbol| symbol.id == type.id }
+      end
+      symbols_resolver.fill_nterm_type(retained_types)
       symbols_resolver.fill_printer(@printers)
       symbols_resolver.fill_destructor(@destructors)
       symbols_resolver.fill_error_token(@error_tokens)

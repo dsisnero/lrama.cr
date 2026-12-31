@@ -15,6 +15,10 @@ module Lrama
       @out << "warning: " << message << "\n"
     end
 
+    def note(message : String)
+      @out << "note: " << message << "\n"
+    end
+
     def error(message : String)
       @out << "error: " << message << "\n"
     end

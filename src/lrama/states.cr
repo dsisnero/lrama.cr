@@ -25,6 +25,16 @@ module Lrama
       @la = {} of Int32 => Hash(Int32, Bitmap::Bitmap)
     end
 
+    @warning_counterexamples : Counterexamples?
+    @warning_examples = {} of State => Array(Counterexamples::Example)
+
+    def counterexamples_for(state : State) : Array(Counterexamples::Example)
+      @warning_examples[state] ||= begin
+        counterexamples = @warning_counterexamples ||= Counterexamples.new(self)
+        counterexamples.compute(state, all_tokens: true)
+      end
+    end
+
     def compute
       report_duration(:compute_lr0_states) { compute_lr0_states }
       report_duration(:compute_look_ahead_sets) { compute_look_ahead_sets }

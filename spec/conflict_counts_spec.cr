@@ -21,6 +21,7 @@ describe "Conflict counts and precedence selection" do
         expected = String.build do |io|
           io << "warning: shift/reduce conflicts: #{entry["sr"].as_i} found\n" if entry["sr"].as_i > 0
           io << "warning: reduce/reduce conflicts: #{entry["rr"].as_i} found\n" if entry["rr"].as_i > 0
+          io << "note: rerun with option '-Wcounterexamples' to generate conflict counterexamples\n" if entry["sr"].as_i > 0 || entry["rr"].as_i > 0
         end
         warning.to_s.should eq(expected)
       end

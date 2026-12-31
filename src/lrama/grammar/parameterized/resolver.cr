@@ -6,6 +6,7 @@ module Lrama
 
         property rules : Array(Rule)
         property created_lhs_list : Array(Grammar::Symbol::Id)
+        getter inline_midrules = {} of Lexer::Location => String
         getter inline_counter = Counter.new(1)
         property? union_defined : Bool = false
         property? logical_locations : Bool = false
@@ -32,7 +33,11 @@ module Lrama
           return unless token.is_a?(Node::RuleRhs::Symbol) || token.is_a?(Node::RuleRhs::InstantiateRule)
           validate_size(token)
           arity = token.is_a?(Node::RuleRhs::InstantiateRule) ? token.args.size : 0
-          rule = @rules.reverse.find { |candidate| candidate.name == token.name && candidate.required_parameters_count == arity }
+          find_inline_by_name(token.name, arity)
+        end
+
+        def find_inline_by_name(name : String, arity : Int32)
+          rule = @rules.reverse.find { |candidate| candidate.name == name && candidate.required_parameters_count == arity }
           rule if rule.try(&.inline?)
         end
 

@@ -54,6 +54,7 @@ module Lrama
       @trace = [] of String
       @report = [] of String
       @profile = [] of String
+      @warning = [] of String
       @parser = nil.as(::OptionParser?)
     end
 
@@ -63,6 +64,8 @@ module Lrama
       @options.trace_opts = validate_trace(@trace)
       report_options = @options.report_opts = validate_report(@report)
       @options.profile_opts = validate_profile(@profile)
+      @options.warning_opts = validate_warning(@warning)
+      @options.warnings = @warning.includes?("all") && !@options.warning_opts[:none]?
 
       grammar_file = argv.shift?
       raise OptionError.new("File should be specified") unless grammar_file
@@ -187,7 +190,18 @@ module Lrama
         parser.on("-v", "--verbose", "same as '--report=state'") { @report << "states" }
         parser.separator ""
         parser.separator "Diagnostics:"
-        parser.on("-W", "--warnings", "report the warnings") { @options.warnings = true }
+        parser.on("-W [CATEGORY]", "--warnings [CATEGORY]", "report the warnings") do |value|
+          categories = if value.empty?
+                         current_argument == "--warnings=" ? [] of String : ["all"]
+                       else
+                         entries = value.split(',')
+                         while entries.last? == ""
+                           entries.pop
+                         end
+                         entries
+                       end
+          @warning.concat(categories)
+        end
         parser.separator ""
         parser.separator "Error Recovery:"
         parser.on("-e", "enable error recovery") { @options.error_recovery = true }
@@ -260,6 +274,26 @@ module Lrama
       end
 
       h
+    end
+
+    private def validate_warning(warning : Array(String)) : Hash(Symbol, Bool)
+      options = {} of Symbol => Bool
+      warning.each do |entry|
+        case entry
+        when "none"
+          options.clear
+          options[:none] = true
+        when "all"
+          options.delete(:none)
+        when "counterexamples", "cex"
+          options[:counterexamples] = true
+        when "no-counterexamples", "no-cex"
+          options.delete(:counterexamples)
+        else
+          raise OptionError.new("Invalid warning option \"#{entry}\".")
+        end
+      end
+      options
     end
 
     private def validate_profile(profile : Array(String)) : Hash(Symbol, Bool)

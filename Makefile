@@ -553,3 +553,7 @@ spec-vendor-lexer:
 .PHONY: spec-vendor-current
 spec-vendor-current:
 	bash spec/integration/vendor_current.sh
+
+.PHONY: spec-vendor-warnings
+spec-vendor-warnings:
+	bash spec/integration/vendor_warnings.sh

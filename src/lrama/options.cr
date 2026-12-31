@@ -11,6 +11,7 @@ module Lrama
     property trace_opts : Hash(Symbol, Bool)?
     property report_opts : Hash(Symbol, Bool)?
     property? warnings : Bool
+    property warning_opts : Hash(Symbol, Bool) = {} of Symbol => Bool
     property y : IO
     property? debug : Bool
     property define : Hash(String?, String?)

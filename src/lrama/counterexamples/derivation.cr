@@ -26,6 +26,38 @@ module Lrama
         render_strings_for_report.join("\n")
       end
 
+      def render_symbols_for_example(&block : Grammar::Symbol, Array(String) ->) : Array(String)
+        render_symbols_for_example(true, block)
+      end
+
+      def expands_lookahead? : Bool
+        node = self.as(Derivation?)
+        while current = node
+          return true if current.right.try(&.left)
+          node = current.left
+        end
+        false
+      end
+
+      protected def render_symbols_for_example(mark_conflict : Bool, callback : Proc(Grammar::Symbol, Array(String), Nil)?) : Array(String)
+        result = mark_conflict ? item.symbols_before_dot.map { |symbol| Counterexamples.symbol_name(symbol) } : [] of String
+        tail = item.symbols_after_dot
+        if child = left
+          result.concat(child.render_symbols_for_example(mark_conflict, callback))
+          if sibling = right.try(&.left)
+            result.concat(sibling.render_symbols_for_example(false, nil))
+            tail = tail.skip(2)
+          else
+            tail = tail.skip(1)
+          end
+        elsif mark_conflict
+          result << "•"
+        end
+        tail.each { |symbol| result << Counterexamples.symbol_name(symbol) }
+        callback.try(&.call((item.rule.lhs || raise "Rule LHS missing"), result))
+        result
+      end
+
       private def render_for_report(derivation : Derivation, offset : Int32, strings : Array(String), index : Int32)
         item = derivation.item
         if strings[index]?

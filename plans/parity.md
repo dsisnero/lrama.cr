@@ -7,11 +7,11 @@
   accepted old-pin scope is not whole-port completion; 1,449 partial rows remain.
   [Active packet](../docs/handoff/vendor/U0.md), [evidence](../docs/receipts/vendor-update-preflight/README.md).
 - **Next up — unblock the reviewed migration:**
-  1. Qualify [warning options/explicit-empty diagnostics](../docs/handoff/vendor/WARNINGS.md); then remaining source contracts.
-     Type construction/prepared tracing have two current rehearsal receipts; 332 claims remain pending.
+  1. Qualify [located parameterized errors](../docs/handoff/vendor/PARAMETER_ERRORS.md); then remaining source contracts.
+     Warnings/tracing/type construction have five bounded receipts; 331 stale claims remain pending.
   2. Apply the reviewed migration to `15a5a018` through real Porting, reverify affected claims
      and qualify main before merging into core, then ergonomics; use Reds for remaining behavior.
-  [Current contracts](../docs/receipts/vendor-current/README.md): 121 paired cases; lint 245/default+Logos 1,985.
+  [Warnings](../docs/receipts/vendor-warnings/README.md) add 109 paired cases/98 CLI workflows; lint 247/default+Logos 2,094.
   Canonical inventory remains 1,982; rehearsal audit 4,052. Migration/merges remain queued.
   E2/residual/resolver work stays paused; preserve root store and original stash.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)

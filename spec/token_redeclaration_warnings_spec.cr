@@ -90,7 +90,8 @@ end
       if conflict && enabled
         lines = errors.to_s.lines
         lines.first.should contain("redeclared")
-        lines.last.should eq("warning: shift/reduce conflicts: 1 found")
+        lines[-2].should eq("warning: shift/reduce conflicts: 1 found")
+        lines.last.should eq("note: rerun with option '-Wcounterexamples' to generate conflict counterexamples")
       else
         errors.to_s.should_not contain("shift/reduce conflicts")
       end

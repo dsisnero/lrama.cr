@@ -229,6 +229,7 @@ module Lrama
           saved_program = Program.new([] of Prefix, body, initial, locations.range, locations.dependencies,
             inline_body: true, caller_line: original.body.location.try(&.first_line))
           stack_action = saved ? planned_stack_node(saved_program, token, tag) : nil
+          @rule_builder.parameterized_resolver.inline_midrules[token.location] = rule.name if stack_action
           prefix = saved ? nil : Prefix.new(index + rhs.symbols.size, local, initial, body, locations.definition, binds)
           size = rhs.symbols.size + (saved ? 1 : 0)
           {value, locations.replacement, prefix, stack_action, size}

@@ -109,6 +109,8 @@ describe Lrama::GrammarParser do
     inst.lhs_tag.should_not be_nil
     inst.lhs_tag.try(&.s_value).should eq "<tag>"
 
-    grammar.rule_builders.last.rhs.first.should be_a(Lrama::Grammar::Node::RuleRhs::Empty)
+    grammar.rule_builders.last.rhs.should be_empty
+    grammar.rule_builders.last.explicit_empty?.should be_true
+    grammar.nodes.select(Lrama::Grammar::Node::Rule).last.rhs.first.should be_a(Lrama::Grammar::Node::RuleRhs::Empty)
   end
 end

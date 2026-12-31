@@ -35,6 +35,11 @@ module Lrama
       setup_productions
     end
 
+    def self.symbol_name(symbol : Grammar::Symbol) : String
+      name = symbol.display_name
+      name == "\"end of file\"" ? "$end" : name
+    end
+
     def to_s
       "#<Counterexamples>"
     end
@@ -43,13 +48,17 @@ module Lrama
       to_s
     end
 
-    def compute(conflict_state : State) : Array(Example)
+    def compute(conflict_state : State, all_tokens : Bool = false) : Array(Example)
       examples = [] of Example
 
       conflict_state.conflicts.each do |conflict|
         next if @exceed_cumulative_time_limit
 
         begin
+          if all_tokens
+            examples.concat(warning_examples(conflict_state, conflict))
+            next
+          end
           example = case conflict
                     when State::ShiftReduceConflict
                       shift_reduce_example(conflict_state, conflict)
@@ -64,6 +73,30 @@ module Lrama
       end
 
       examples
+    end
+
+    private def warning_examples(conflict_state, conflict) : Array(Example)
+      examples = [] of Example
+      conflict.symbols.each do |symbol|
+        break if @exceed_cumulative_time_limit
+        begin
+          example = case conflict
+                    when State::ShiftReduceConflict
+                      shift_reduce_example(conflict_state, conflict, symbol)
+                    when State::ReduceReduceConflict
+                      reduce_reduce_examples(conflict_state, conflict, symbol)
+                    end
+          examples << example if example
+        rescue ex : TimeoutError
+          STDERR.puts "Counterexamples calculation for state #{conflict_state.id} #{ex.message} with #{@iterate_count} iteration"
+          increment_total_duration(PathSearchTimeLimit)
+        end
+      end
+      examples.group_by(&.merge_key).values.map do |group|
+        first = group.first
+        group.skip(1).each { |other| first.conflict_symbols << other.conflict_symbol }
+        first
+      end
     end
 
     private def get_state_item(state : State, item : State::Item)
@@ -150,8 +183,7 @@ module Lrama
       @triples[key] ||= Triple.new(state_item, precise_lookahead_set)
     end
 
-    private def shift_reduce_example(conflict_state : State, conflict : State::ShiftReduceConflict)
-      conflict_symbol = conflict.symbols.first?
+    private def shift_reduce_example(conflict_state : State, conflict : State::ShiftReduceConflict, conflict_symbol : Grammar::Symbol? = conflict.symbols.first?)
       return unless conflict_symbol
 
       shift_conflict_item = conflict_state.items.find { |item| item.next_sym == conflict_symbol }
@@ -167,8 +199,7 @@ module Lrama
       Example.new(path1, path2, conflict, conflict_symbol, self)
     end
 
-    private def reduce_reduce_examples(conflict_state : State, conflict : State::ReduceReduceConflict)
-      conflict_symbol = conflict.symbols.first?
+    private def reduce_reduce_examples(conflict_state : State, conflict : State::ReduceReduceConflict, conflict_symbol : Grammar::Symbol? = conflict.symbols.first?)
       return unless conflict_symbol
 
       path1 = with_timeout("#shortest_path:") do

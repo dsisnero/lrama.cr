@@ -16,6 +16,7 @@ module Lrama
         @conflict_symbol : Grammar::Symbol,
         @counterexamples : Counterexamples,
       )
+        @conflict_symbols = [@conflict_symbol]
       end
 
       def type
@@ -36,6 +37,69 @@ module Lrama
 
       def derivations2
         @derivations2 ||= build_derivations(path2 || raise "Counterexample path2 is missing")
+      end
+
+      getter conflict_symbols : Array(Grammar::Symbol)
+      @example_strings : Tuple(String, String)?
+
+      def example1
+        example_strings[0]
+      end
+
+      def example2
+        example_strings[1]
+      end
+
+      def same_example?
+        example1 == example2
+      end
+
+      def conflict_label
+        labels = conflict_symbols.map { |symbol| Counterexamples.symbol_name(symbol) }
+        "#{labels.size == 1 ? "token" : "tokens"} #{labels.join(", ")}"
+      end
+
+      def conflict_description
+        "#{type.to_s.tr("_", "/")} conflict on #{conflict_label}"
+      end
+
+      def each_line(& : String ->)
+        shared = same_example?
+        shift = type == :shift_reduce
+        yield "#{shared ? "Example" : "First example"}: #{example1}"
+        yield shift ? "Shift derivation" : "First Reduce derivation"
+        derivations1.render_strings_for_report.each { |line| yield "  #{line}" }
+        yield "Second example: #{example2}" unless shared
+        yield shift ? "Reduce derivation" : "Second Reduce derivation"
+        derivations2.render_strings_for_report.each { |line| yield "  #{line}" }
+      end
+
+      def merge_key
+        token = conflict_symbol if derivations1.expands_lookahead? || derivations2.expands_lookahead?
+        {path1, path2, token}
+      end
+
+      private def example_strings : Tuple(String, String)
+        @example_strings ||= build_example_strings
+      end
+
+      private def build_example_strings : Tuple(String, String)
+        candidates = Set(Tuple(Grammar::Symbol, Array(String))).new
+        first = derivations1.render_symbols_for_example do |lhs, symbols|
+          candidates << {lhs, symbols}
+          nil
+        end
+        shared = nil.as(Array(String)?)
+        second = derivations2.render_symbols_for_example do |lhs, symbols|
+          shared = symbols if candidates.includes?({lhs, symbols})
+          nil
+        end
+        if common = shared
+          text = common.join(" ")
+          {text, text}
+        else
+          {first.join(" "), second.join(" ")}
+        end
       end
 
       # ameba:disable Metrics/CyclomaticComplexity

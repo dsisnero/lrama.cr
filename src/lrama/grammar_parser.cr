@@ -842,7 +842,10 @@ module Lrama
     end
 
     private def handle_parameterized_rhs_empty(builder : Array(Grammar::Node::Base), token : Lexer::TokenValue)
-      return true if builder.empty?
+      if builder.empty?
+        builder << Grammar::Node::RuleRhs::Empty.new(location: token[1].as(Lexer::Token::Base).location!)
+        return true
+      end
       on_action_error("%empty on non-empty rule", token[1].as(Lexer::Token::Base))
     end
 

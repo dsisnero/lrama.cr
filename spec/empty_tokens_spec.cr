@@ -47,8 +47,9 @@ describe "Locationless empty-production tokens" do
     builder.lhs = original.lhs
     builder.lhs_location = original.lhs_location
     builder.add_rhs(Lrama::Lexer::Token::Empty.new(site))
-    builder.rhs.first.should be_a(Lrama::Grammar::Node::RuleRhs::Empty)
-    builder.rhs.first.location.same?(site).should be_true
+    builder.rhs.should be_empty
+    builder.explicit_empty?.should be_true
+    builder.line.should eq(site.first_line)
     builder.complete_input
     grammar.rule_builders = [builder]
     grammar.prepare
@@ -60,7 +61,9 @@ describe "Locationless empty-production tokens" do
   it "keeps explicit empty syntax located and the prepared start nullable" do
     file = Lrama::Lexer::GrammarFile.new("empty.y", "%%\nstart: %empty;\n")
     grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(file)).parse
-    node = grammar.rule_builders.first.rhs.first
+    grammar.rule_builders.first.rhs.should be_empty
+    grammar.rule_builders.first.explicit_empty?.should be_true
+    node = grammar.nodes.select(Lrama::Grammar::Node::Rule).first.rhs.first
     node.should be_a(Lrama::Grammar::Node::RuleRhs::Empty)
     node.location.first_line.should eq(2)
     node.location.first_column.should eq(7)

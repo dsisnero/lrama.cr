@@ -44,7 +44,7 @@ describe "CLI expected-conflict validation" do
   it "routes token-based conflict warnings to the supplied error stream without %expect" do
     status, errors, output, _ = conflict_cli("%%\nstart: first 'b' | first 'c' | second 'b' | second 'c';\nfirst: 'a';\nsecond: 'a';\n", warnings: true)
     status.should eq(0)
-    errors.should eq("warning: reduce/reduce conflicts: 2 found\n")
+    errors.should eq("warning: reduce/reduce conflicts: 2 found\nnote: rerun with option '-Wcounterexamples' to generate conflict counterexamples\n")
     output.should_not eq("existing output\n")
   end
 end

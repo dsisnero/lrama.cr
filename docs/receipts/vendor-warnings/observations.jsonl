@@ -1,0 +1,109 @@
+{"name":"explicit empty control","value":""}
+{"name":"implicit empty control","value":"warning: warning.y:2:0: empty rule for start without %empty\n   2 | start: ;\n     | ^~~~~\n"}
+{"name":"explicit provenance","value":{"builders":[[true,0]],"parameterized":[]}}
+{"name":"implicit provenance","value":{"builders":[[false,0]],"parameterized":[]}}
+{"name":"parameterized provenance","value":{"builders":[[false,1]],"parameterized":[[true,false]]}}
+{"name":"shift conflict","value":"warning: shift/reduce conflicts: 1 found\nnote: rerun with option '-Wcounterexamples' to generate conflict counterexamples\n"}
+{"name":"conflict disabled","value":""}
+{"name":"no conflict","value":""}
+{"name":"options []","value":{"warnings":false,"options":{}}}
+{"name":"options ['-W']","value":{"warnings":true,"options":{}}}
+{"name":"options ['--warnings']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wnone']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wcex']","value":{"warnings":false,"options":{"counterexamples":true}}}
+{"name":"options ['--warnings=counterexamples']","value":{"warnings":false,"options":{"counterexamples":true}}}
+{"name":"options ['-Wall,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wnone,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wcex,no-cex']","value":{"warnings":false,"options":{}}}
+{"name":"options ['-Wnone', '-Wcex']","value":{"warnings":false,"options":{"none":true,"counterexamples":true}}}
+{"name":"options ['-Wcex', '-Wnone']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wnone,cex,all']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wbad']","value":{"error":"Invalid warning option \"bad\"."}}
+{"name":"options ['-Wall,all,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wall,all,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wall,all,cex']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wall,all,no-cex']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wall,none,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wall,none,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wall,none,cex']","value":{"warnings":false,"options":{"none":true,"counterexamples":true}}}
+{"name":"options ['-Wall,none,no-cex']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wall,cex,all']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wall,cex,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wall,cex,cex']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wall,cex,no-cex']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wall,no-cex,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wall,no-cex,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wall,no-cex,cex']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wall,no-cex,no-cex']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wnone,all,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wnone,all,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wnone,all,cex']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wnone,all,no-cex']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wnone,none,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wnone,none,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wnone,none,cex']","value":{"warnings":false,"options":{"none":true,"counterexamples":true}}}
+{"name":"options ['-Wnone,none,no-cex']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wnone,cex,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wnone,cex,cex']","value":{"warnings":false,"options":{"none":true,"counterexamples":true}}}
+{"name":"options ['-Wnone,cex,no-cex']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wnone,no-cex,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wnone,no-cex,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wnone,no-cex,cex']","value":{"warnings":false,"options":{"none":true,"counterexamples":true}}}
+{"name":"options ['-Wnone,no-cex,no-cex']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wcex,all,all']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wcex,all,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wcex,all,cex']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wcex,all,no-cex']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wcex,none,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wcex,none,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wcex,none,cex']","value":{"warnings":false,"options":{"none":true,"counterexamples":true}}}
+{"name":"options ['-Wcex,none,no-cex']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wcex,cex,all']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wcex,cex,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wcex,cex,cex']","value":{"warnings":false,"options":{"counterexamples":true}}}
+{"name":"options ['-Wcex,cex,no-cex']","value":{"warnings":false,"options":{}}}
+{"name":"options ['-Wcex,no-cex,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wcex,no-cex,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wcex,no-cex,cex']","value":{"warnings":false,"options":{"counterexamples":true}}}
+{"name":"options ['-Wcex,no-cex,no-cex']","value":{"warnings":false,"options":{}}}
+{"name":"options ['-Wno-cex,all,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wno-cex,all,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wno-cex,all,cex']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wno-cex,all,no-cex']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wno-cex,none,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wno-cex,none,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wno-cex,none,cex']","value":{"warnings":false,"options":{"none":true,"counterexamples":true}}}
+{"name":"options ['-Wno-cex,none,no-cex']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wno-cex,cex,all']","value":{"warnings":true,"options":{"counterexamples":true}}}
+{"name":"options ['-Wno-cex,cex,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wno-cex,cex,cex']","value":{"warnings":false,"options":{"counterexamples":true}}}
+{"name":"options ['-Wno-cex,cex,no-cex']","value":{"warnings":false,"options":{}}}
+{"name":"options ['-Wno-cex,no-cex,all']","value":{"warnings":true,"options":{}}}
+{"name":"options ['-Wno-cex,no-cex,none']","value":{"warnings":false,"options":{"none":true}}}
+{"name":"options ['-Wno-cex,no-cex,cex']","value":{"warnings":false,"options":{"counterexamples":true}}}
+{"name":"options ['-Wno-cex,no-cex,no-cex']","value":{"warnings":false,"options":{}}}
+{"name":"counterexamples shift","value":"warning: shift/reduce conflicts: 1 found\n\nwarning: shift/reduce conflict on token A [-Wcounterexamples]\n  Example: start start • A $end\n  Shift derivation\n    0:  start                      \"end of file\"\n        1: start start\n                 1: start start\n                          2:   • A\n  Reduce derivation\n    0:  start                           \"end of file\"\n        1:  start              start\n            1: start start  •  2:   • A\n"}
+{"name":"counterexamples reduce","value":"warning: reduce/reduce conflicts: 1 found\n\nwarning: reduce/reduce conflict on token $end [-Wcounterexamples]\n  Example: A • $end\n  First Reduce derivation\n    0:  start        \"end of file\"\n        1:  x\n            3: A  •\n  Second Reduce derivation\n    0:  start        \"end of file\"\n        2:  y\n            4: A  •\n"}
+{"name":"counterexamples multiple lookaheads","value":"warning: reduce/reduce conflicts: 2 found\n\nwarning: reduce/reduce conflict on token B [-Wcounterexamples]\n  Example: A • B $end\n  First Reduce derivation\n    0:  start          \"end of file\"\n        1:  x        B\n            5: A  •\n  Second Reduce derivation\n    0:  start          \"end of file\"\n        2:  y        B\n            6: A  •\nwarning: reduce/reduce conflict on token C [-Wcounterexamples]\n  Example: A • C $end\n  First Reduce derivation\n    0:  start          \"end of file\"\n        3:  x        C\n            5: A  •\n  Second Reduce derivation\n    0:  start          \"end of file\"\n        4:  y        C\n            6: A  •\n"}
+{"name":"counterexamples aliases","value":"warning: shift/reduce conflicts: 1 found\n\nwarning: shift/reduce conflict on token \"+\" [-Wcounterexamples]\n  Example: start \"+\" start • \"+\" start\n  Shift derivation\n    0:  start                                            \"end of file\"\n        1:  start                              \"+\" start\n            1: start \"+\" start\n                         1: start  • \"+\" start\n  Reduce derivation\n    0:  start                                \"end of file\"\n        1:  start                  \"+\" start\n            1: start \"+\" start  •\n"}
+{"name":"redeclaration warnings=True none=True","value":""}
+{"name":"redeclaration warnings=True none=False","value":"warning: warning.y:2:7: symbol A redeclared\n   2 | %token A\n     |        ^\n\nwarning.y:1:7: previous declaration\n   1 | %token A\n     |        ^\n\n"}
+{"name":"redeclaration warnings=False none=True","value":""}
+{"name":"redeclaration warnings=False none=False","value":"warning: warning.y:2:7: symbol A redeclared\n   2 | %token A\n     |        ^\n\nwarning.y:1:7: previous declaration\n   1 | %token A\n     |        ^\n\n"}
+{"name":"inline handlers enabled=True","value":"warning: warning.y:3:16: %destructor for inline rule 'in' is ignored because it has no parser symbol\n   3 | %destructor { } in\n     |                 ^~\n\nwarning: warning.y:4:13: %printer for inline rule 'in' is ignored because it has no parser symbol\n   4 | %printer { } in\n     |              ^~\n\n"}
+{"name":"inline handlers enabled=False","value":""}
+{"name":"inline type enabled=True","value":"warning: warning.y:3:10: %type <j> for inline rule 'in' is ignored because the rule declares <i>\n   3 | %type <j> in\n     |           ^~\n\n"}
+{"name":"inline type enabled=False","value":""}
+{"name":"inline midrule enabled=True","value":"warning: warning.y:4:7: inline rule 'in' uses an additional reduction to provide a value or location to a midrule action\n   4 | start: in { $$ = $1; } A;\n     |        ^~\n"}
+{"name":"inline midrule enabled=False","value":""}
+{"name":"explicit empty zero reference","value":""}
+{"name":"explicit empty negative reference","value":""}
+{"name":"edge options ['-W=']","value":{"error":"Invalid warning option \"=\"."}}
+{"name":"edge options ['--warnings=']","value":{"warnings":false,"options":{}}}
+{"name":"edge options ['-W,cex']","value":{"error":"Invalid warning option \"\"."}}
+{"name":"edge options ['-Wall,,cex']","value":{"error":"Invalid warning option \"\"."}}
+{"name":"edge options ['-Wall,']","value":{"warnings":true,"options":{}}}
+{"name":"edge options ['-W all']","value":{"error":"Invalid warning option \" all\"."}}
+{"name":"edge options ['-Wall, cex']","value":{"error":"Invalid warning option \" cex\"."}}
+{"name":"edge options ['-Wno-counterexamples']","value":{"warnings":false,"options":{}}}
+{"name":"edge options ['--warnings=all,cex,no-counterexamples']","value":{"warnings":true,"options":{}}}

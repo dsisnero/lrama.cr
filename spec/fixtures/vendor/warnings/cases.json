@@ -1,0 +1,757 @@
+[
+  {
+    "name": "explicit empty control",
+    "kind": "empty",
+    "text": "%%\nstart: %empty;\n",
+    "enabled": true
+  },
+  {
+    "name": "implicit empty control",
+    "kind": "empty",
+    "text": "%%\nstart: ;\n",
+    "enabled": true
+  },
+  {
+    "name": "explicit provenance",
+    "kind": "provenance",
+    "text": "%%\nstart: %empty;\n",
+    "enabled": true
+  },
+  {
+    "name": "implicit provenance",
+    "kind": "provenance",
+    "text": "%%\nstart: ;\n",
+    "enabled": true
+  },
+  {
+    "name": "parameterized provenance",
+    "kind": "provenance",
+    "text": "%token A\n%rule maybe(X): %empty | X;\n%%\nstart: maybe(A);\n",
+    "enabled": true
+  },
+  {
+    "name": "shift conflict",
+    "kind": "conflicts",
+    "text": "%token A\n%%\nstart: start start | A;\n",
+    "enabled": true
+  },
+  {
+    "name": "conflict disabled",
+    "kind": "conflicts",
+    "text": "%token A\n%%\nstart: start start | A;\n",
+    "enabled": false
+  },
+  {
+    "name": "no conflict",
+    "kind": "conflicts",
+    "text": "%token A\n%%\nstart: A;\n",
+    "enabled": true
+  },
+  {
+    "name": "options []",
+    "kind": "options",
+    "args": []
+  },
+  {
+    "name": "options ['-W']",
+    "kind": "options",
+    "args": [
+      "-W"
+    ]
+  },
+  {
+    "name": "options ['--warnings']",
+    "kind": "options",
+    "args": [
+      "--warnings"
+    ]
+  },
+  {
+    "name": "options ['-Wnone']",
+    "kind": "options",
+    "args": [
+      "-Wnone"
+    ]
+  },
+  {
+    "name": "options ['-Wcex']",
+    "kind": "options",
+    "args": [
+      "-Wcex"
+    ]
+  },
+  {
+    "name": "options ['--warnings=counterexamples']",
+    "kind": "options",
+    "args": [
+      "--warnings=counterexamples"
+    ]
+  },
+  {
+    "name": "options ['-Wall,none']",
+    "kind": "options",
+    "args": [
+      "-Wall,none"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,all']",
+    "kind": "options",
+    "args": [
+      "-Wnone,all"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wcex,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wnone', '-Wcex']",
+    "kind": "options",
+    "args": [
+      "-Wnone",
+      "-Wcex"
+    ]
+  },
+  {
+    "name": "options ['-Wcex', '-Wnone']",
+    "kind": "options",
+    "args": [
+      "-Wcex",
+      "-Wnone"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,cex,all']",
+    "kind": "options",
+    "args": [
+      "-Wnone,cex,all"
+    ]
+  },
+  {
+    "name": "options ['-Wbad']",
+    "kind": "options",
+    "args": [
+      "-Wbad"
+    ]
+  },
+  {
+    "name": "options ['-Wall,all,all']",
+    "kind": "options",
+    "args": [
+      "-Wall,all,all"
+    ]
+  },
+  {
+    "name": "options ['-Wall,all,none']",
+    "kind": "options",
+    "args": [
+      "-Wall,all,none"
+    ]
+  },
+  {
+    "name": "options ['-Wall,all,cex']",
+    "kind": "options",
+    "args": [
+      "-Wall,all,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wall,all,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wall,all,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wall,none,all']",
+    "kind": "options",
+    "args": [
+      "-Wall,none,all"
+    ]
+  },
+  {
+    "name": "options ['-Wall,none,none']",
+    "kind": "options",
+    "args": [
+      "-Wall,none,none"
+    ]
+  },
+  {
+    "name": "options ['-Wall,none,cex']",
+    "kind": "options",
+    "args": [
+      "-Wall,none,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wall,none,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wall,none,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wall,cex,all']",
+    "kind": "options",
+    "args": [
+      "-Wall,cex,all"
+    ]
+  },
+  {
+    "name": "options ['-Wall,cex,none']",
+    "kind": "options",
+    "args": [
+      "-Wall,cex,none"
+    ]
+  },
+  {
+    "name": "options ['-Wall,cex,cex']",
+    "kind": "options",
+    "args": [
+      "-Wall,cex,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wall,cex,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wall,cex,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wall,no-cex,all']",
+    "kind": "options",
+    "args": [
+      "-Wall,no-cex,all"
+    ]
+  },
+  {
+    "name": "options ['-Wall,no-cex,none']",
+    "kind": "options",
+    "args": [
+      "-Wall,no-cex,none"
+    ]
+  },
+  {
+    "name": "options ['-Wall,no-cex,cex']",
+    "kind": "options",
+    "args": [
+      "-Wall,no-cex,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wall,no-cex,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wall,no-cex,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,all,all']",
+    "kind": "options",
+    "args": [
+      "-Wnone,all,all"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,all,none']",
+    "kind": "options",
+    "args": [
+      "-Wnone,all,none"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,all,cex']",
+    "kind": "options",
+    "args": [
+      "-Wnone,all,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,all,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wnone,all,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,none,all']",
+    "kind": "options",
+    "args": [
+      "-Wnone,none,all"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,none,none']",
+    "kind": "options",
+    "args": [
+      "-Wnone,none,none"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,none,cex']",
+    "kind": "options",
+    "args": [
+      "-Wnone,none,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,none,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wnone,none,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,cex,none']",
+    "kind": "options",
+    "args": [
+      "-Wnone,cex,none"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,cex,cex']",
+    "kind": "options",
+    "args": [
+      "-Wnone,cex,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,cex,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wnone,cex,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,no-cex,all']",
+    "kind": "options",
+    "args": [
+      "-Wnone,no-cex,all"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,no-cex,none']",
+    "kind": "options",
+    "args": [
+      "-Wnone,no-cex,none"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,no-cex,cex']",
+    "kind": "options",
+    "args": [
+      "-Wnone,no-cex,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wnone,no-cex,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wnone,no-cex,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,all,all']",
+    "kind": "options",
+    "args": [
+      "-Wcex,all,all"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,all,none']",
+    "kind": "options",
+    "args": [
+      "-Wcex,all,none"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,all,cex']",
+    "kind": "options",
+    "args": [
+      "-Wcex,all,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,all,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wcex,all,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,none,all']",
+    "kind": "options",
+    "args": [
+      "-Wcex,none,all"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,none,none']",
+    "kind": "options",
+    "args": [
+      "-Wcex,none,none"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,none,cex']",
+    "kind": "options",
+    "args": [
+      "-Wcex,none,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,none,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wcex,none,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,cex,all']",
+    "kind": "options",
+    "args": [
+      "-Wcex,cex,all"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,cex,none']",
+    "kind": "options",
+    "args": [
+      "-Wcex,cex,none"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,cex,cex']",
+    "kind": "options",
+    "args": [
+      "-Wcex,cex,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,cex,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wcex,cex,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,no-cex,all']",
+    "kind": "options",
+    "args": [
+      "-Wcex,no-cex,all"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,no-cex,none']",
+    "kind": "options",
+    "args": [
+      "-Wcex,no-cex,none"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,no-cex,cex']",
+    "kind": "options",
+    "args": [
+      "-Wcex,no-cex,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wcex,no-cex,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wcex,no-cex,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,all,all']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,all,all"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,all,none']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,all,none"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,all,cex']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,all,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,all,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,all,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,none,all']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,none,all"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,none,none']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,none,none"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,none,cex']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,none,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,none,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,none,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,cex,all']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,cex,all"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,cex,none']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,cex,none"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,cex,cex']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,cex,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,cex,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,cex,no-cex"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,no-cex,all']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,no-cex,all"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,no-cex,none']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,no-cex,none"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,no-cex,cex']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,no-cex,cex"
+    ]
+  },
+  {
+    "name": "options ['-Wno-cex,no-cex,no-cex']",
+    "kind": "options",
+    "args": [
+      "-Wno-cex,no-cex,no-cex"
+    ]
+  },
+  {
+    "name": "counterexamples shift",
+    "kind": "conflicts",
+    "text": "%token A\n%%\nstart: start start | A;\n",
+    "enabled": true,
+    "counterexamples": true
+  },
+  {
+    "name": "counterexamples reduce",
+    "kind": "conflicts",
+    "text": "%token A\n%%\nstart: x | y; x: A; y: A;\n",
+    "enabled": true,
+    "counterexamples": true
+  },
+  {
+    "name": "counterexamples multiple lookaheads",
+    "kind": "conflicts",
+    "text": "%token A B C\n%%\nstart: x B | y B | x C | y C; x: A; y: A;\n",
+    "enabled": true,
+    "counterexamples": true
+  },
+  {
+    "name": "counterexamples aliases",
+    "kind": "conflicts",
+    "text": "%token NUM \"number\" PLUS \"+\"\n%%\nstart: start PLUS start | NUM;\n",
+    "enabled": true,
+    "counterexamples": true
+  },
+  {
+    "name": "redeclaration warnings=True none=True",
+    "kind": "all",
+    "text": "%token A\n%token A\n%%\nstart: A;\n",
+    "enabled": true,
+    "options": {
+      "none": true
+    }
+  },
+  {
+    "name": "redeclaration warnings=True none=False",
+    "kind": "all",
+    "text": "%token A\n%token A\n%%\nstart: A;\n",
+    "enabled": true,
+    "options": {
+      "none": false
+    }
+  },
+  {
+    "name": "redeclaration warnings=False none=True",
+    "kind": "all",
+    "text": "%token A\n%token A\n%%\nstart: A;\n",
+    "enabled": false,
+    "options": {
+      "none": true
+    }
+  },
+  {
+    "name": "redeclaration warnings=False none=False",
+    "kind": "all",
+    "text": "%token A\n%token A\n%%\nstart: A;\n",
+    "enabled": false,
+    "options": {
+      "none": false
+    }
+  },
+  {
+    "name": "inline handlers enabled=True",
+    "kind": "all",
+    "text": "%token A\n%rule %inline in: A;\n%destructor { } in\n%printer { } in\n%%\nstart: in;\n",
+    "enabled": true
+  },
+  {
+    "name": "inline handlers enabled=False",
+    "kind": "all",
+    "text": "%token A\n%rule %inline in: A;\n%destructor { } in\n%printer { } in\n%%\nstart: in;\n",
+    "enabled": false
+  },
+  {
+    "name": "inline type enabled=True",
+    "kind": "all",
+    "text": "%token <i> A\n%rule %inline in <i>: A;\n%type <j> in\n%%\nstart: in;\n",
+    "enabled": true
+  },
+  {
+    "name": "inline type enabled=False",
+    "kind": "all",
+    "text": "%token <i> A\n%rule %inline in <i>: A;\n%type <j> in\n%%\nstart: in;\n",
+    "enabled": false
+  },
+  {
+    "name": "inline midrule enabled=True",
+    "kind": "all",
+    "text": "%token <i> A\n%rule %inline in <i>: A { $$ = $1 + 1; };\n%%\nstart: in { $$ = $1; } A;\n",
+    "enabled": true
+  },
+  {
+    "name": "inline midrule enabled=False",
+    "kind": "all",
+    "text": "%token <i> A\n%rule %inline in <i>: A { $$ = $1 + 1; };\n%%\nstart: in { $$ = $1; } A;\n",
+    "enabled": false
+  },
+  {
+    "name": "explicit empty zero reference",
+    "kind": "empty",
+    "text": "%%\nstart: %empty { $$ = $0; };\n",
+    "enabled": true
+  },
+  {
+    "name": "explicit empty negative reference",
+    "kind": "empty",
+    "text": "%%\nstart: %empty { $$ = $-1; };\n",
+    "enabled": true
+  },
+  {
+    "name": "edge options ['-W=']",
+    "kind": "options",
+    "args": [
+      "-W="
+    ]
+  },
+  {
+    "name": "edge options ['--warnings=']",
+    "kind": "options",
+    "args": [
+      "--warnings="
+    ]
+  },
+  {
+    "name": "edge options ['-W,cex']",
+    "kind": "options",
+    "args": [
+      "-W,cex"
+    ]
+  },
+  {
+    "name": "edge options ['-Wall,,cex']",
+    "kind": "options",
+    "args": [
+      "-Wall,,cex"
+    ]
+  },
+  {
+    "name": "edge options ['-Wall,']",
+    "kind": "options",
+    "args": [
+      "-Wall,"
+    ]
+  },
+  {
+    "name": "edge options ['-W all']",
+    "kind": "options",
+    "args": [
+      "-W all"
+    ]
+  },
+  {
+    "name": "edge options ['-Wall, cex']",
+    "kind": "options",
+    "args": [
+      "-Wall, cex"
+    ]
+  },
+  {
+    "name": "edge options ['-Wno-counterexamples']",
+    "kind": "options",
+    "args": [
+      "-Wno-counterexamples"
+    ]
+  },
+  {
+    "name": "edge options ['--warnings=all,cex,no-counterexamples']",
+    "kind": "options",
+    "args": [
+      "--warnings=all,cex,no-counterexamples"
+    ]
+  }
+]

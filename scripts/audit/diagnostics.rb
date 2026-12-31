@@ -1,6 +1,7 @@
 require 'json'
 require 'stringio'
-require_relative '../../lrama/lib/lrama'
+source = ARGV[0] ? File.expand_path(ARGV[0]) : File.expand_path('../../lrama', __dir__)
+require File.join(source, 'lib/lrama')
 
 class RecordingLogger < Lrama::Logger
   attr_reader :messages
@@ -18,7 +19,7 @@ def build(source)
   grammar = Lrama::Parser.new(source, 'diagnostics.y').parse
   grammar.prepare
   grammar.validate!
-  states = Lrama::States.new(grammar, Lrama::Tracer.new(Lrama::Logger.new))
+  states = Lrama::States.new(grammar, Lrama::Tracer.new(StringIO.new))
   states.compute
   [grammar, states]
 end

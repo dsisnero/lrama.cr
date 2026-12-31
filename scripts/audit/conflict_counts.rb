@@ -1,6 +1,7 @@
 require "json"
 require "stringio"
-require_relative "../../lrama/lib/lrama"
+source = ARGV[0] ? File.expand_path(ARGV[0]) : File.expand_path("../../lrama", __dir__)
+require File.join(source, "lib/lrama")
 
 fixture = JSON.parse(File.read("spec/fixtures/conflict_counts/cases.json"))
 %w[lalr ielr].each do |mode|
@@ -9,7 +10,7 @@ fixture = JSON.parse(File.read("spec/fixtures/conflict_counts/cases.json"))
       grammar = Lrama::Parser.new("%define lr.type #{mode}\n#{entry['text']}", "conflict_counts.y").parse
       grammar.prepare
       grammar.validate!
-      states = Lrama::States.new(grammar, Lrama::Tracer.new(Lrama::Logger.new))
+      states = Lrama::States.new(grammar, Lrama::Tracer.new(StringIO.new))
       states.compute
       states.compute_ielr if mode == "ielr"
       report = StringIO.new

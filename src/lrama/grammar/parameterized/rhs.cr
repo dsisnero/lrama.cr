@@ -2,6 +2,7 @@ module Lrama
   class Grammar
     module Parameterized
       class Rhs
+        property? explicit_empty : Bool = false
         property symbols : Array(Node::RuleRhs::Value)
         property action : Node::RuleRhs::Action?
         property precedence_sym : Grammar::Symbol?

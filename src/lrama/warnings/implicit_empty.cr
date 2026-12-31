@@ -8,7 +8,7 @@ module Lrama
         return unless @warnings
 
         grammar.rule_builders.each do |builder|
-          next unless builder.rhs.empty?
+          next if !builder.rhs.empty? || builder.explicit_empty?
           lhs = builder.lhs || raise "Missing empty rule LHS"
           location = builder.lhs_location || raise "Missing empty rule LHS location"
           @logger.warn(location.generate_error_message("empty rule for #{lhs.name} without %empty").chomp)

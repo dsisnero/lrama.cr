@@ -1,0 +1,2 @@
+bash spec/integration/cli_lifecycle.sh
+55 option/lifecycle observations and 15 boundaries match both frontends; 17 CLI outcomes and 10 CLI boundaries match; four define modes execute in source C and sixteen native frontend/backend parsers with LALR/IELR distinction; stdin stays open.
