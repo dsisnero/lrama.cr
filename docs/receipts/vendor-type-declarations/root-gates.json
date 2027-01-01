@@ -1,0 +1,26 @@
+[
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.56,
+    "log": "root-gates/root-0.txt"
+  },
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 90.82,
+    "log": "root-gates/root-1.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 33.88,
+    "log": "root-gates/root-2.txt"
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 72.28,
+    "log": "root-gates/root-3.txt"
+  }
+]

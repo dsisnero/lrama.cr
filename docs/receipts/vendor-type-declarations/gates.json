@@ -1,0 +1,212 @@
+[
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 11.88,
+    "log": "types-gate-00.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 45.58,
+    "log": "types-gate-01.txt"
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 89.0,
+    "log": "types-gate-02.txt"
+  },
+  {
+    "command": "make spec-vendor-types",
+    "exit": 0,
+    "seconds": 49.3,
+    "log": "types-gate-03.txt"
+  },
+  {
+    "command": "make spec-vendor-current",
+    "exit": 0,
+    "seconds": 90.03,
+    "log": "types-gate-04.txt"
+  },
+  {
+    "command": "make spec-vendor-warnings",
+    "exit": 0,
+    "seconds": 102.47,
+    "log": "types-gate-05.txt"
+  },
+  {
+    "command": "make spec-vendor-parameter-errors",
+    "exit": 0,
+    "seconds": 55.89,
+    "log": "types-gate-06.txt"
+  },
+  {
+    "command": "make spec-vendor-inline-recursion",
+    "exit": 0,
+    "seconds": 54.24,
+    "log": "types-gate-07.txt"
+  },
+  {
+    "command": "make spec-parameterized-contracts",
+    "exit": 0,
+    "seconds": 114.46,
+    "log": "types-gate-08.txt"
+  },
+  {
+    "command": "make spec-parameterized-registry",
+    "exit": 0,
+    "seconds": 125.56,
+    "log": "types-gate-09.txt"
+  },
+  {
+    "command": "make spec-diagnostics",
+    "exit": 0,
+    "seconds": 173.16,
+    "log": "types-gate-10.txt"
+  },
+  {
+    "command": "make spec-empty-warnings",
+    "exit": 0,
+    "seconds": 126.1,
+    "log": "types-gate-11.txt"
+  },
+  {
+    "command": "bash spec/integration/conflict_counts.sh",
+    "exit": 0,
+    "seconds": 37.36,
+    "log": "types-gate-12.txt"
+  },
+  {
+    "command": "make spec-analysis-reports",
+    "exit": 0,
+    "seconds": 277.61,
+    "log": "types-gate-13.txt"
+  },
+  {
+    "command": "make spec-cli-report",
+    "exit": 0,
+    "seconds": 70.28,
+    "log": "types-gate-14.txt"
+  },
+  {
+    "command": "make spec-type-registry",
+    "exit": 0,
+    "seconds": 125.02,
+    "log": "types-gate-15.txt"
+  },
+  {
+    "command": "make spec-rule-values",
+    "exit": 0,
+    "seconds": 29.09,
+    "log": "types-gate-16.txt"
+  },
+  {
+    "command": "make spec-rule-code-projections",
+    "exit": 0,
+    "seconds": 166.59,
+    "log": "types-gate-17.txt"
+  },
+  {
+    "command": "make spec-params",
+    "exit": 0,
+    "seconds": 185.68,
+    "log": "types-gate-18.txt"
+  },
+  {
+    "command": "make spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 295.38,
+    "log": "types-gate-19.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 177.99,
+    "log": "types-gate-20.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-semantic-values",
+    "exit": 0,
+    "seconds": 268.02,
+    "log": "types-gate-21.txt"
+  },
+  {
+    "command": "make spec-vendor-intake",
+    "exit": 0,
+    "seconds": 10.87,
+    "log": "types-gate-22.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-vendor-inline",
+    "exit": 0,
+    "seconds": 384.73,
+    "log": "types-gate-23.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-rules",
+    "exit": 0,
+    "seconds": 197.98,
+    "log": "types-gate-24.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-cli",
+    "exit": 0,
+    "seconds": 95.81,
+    "log": "types-gate-25.txt"
+  },
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.45,
+    "log": "types-gate-26.txt"
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 23.23,
+    "log": "types-gate-27.txt"
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 24.32,
+    "log": "types-gate-28.txt"
+  },
+  {
+    "command": "make spec-token-warnings",
+    "exit": 0,
+    "seconds": 31.96,
+    "log": "types-gate-29.txt"
+  },
+  {
+    "command": "make spec-mixed-warnings",
+    "exit": 0,
+    "seconds": 143.37,
+    "log": "types-gate-30.txt"
+  },
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 16.43,
+    "log": "types-gate-31.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 32.76,
+    "log": "types-gate-32.txt"
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 96.92,
+    "log": "types-gate-33.txt"
+  },
+  {
+    "command": "make spec-type-registry",
+    "exit": 0,
+    "seconds": 125.82,
+    "log": "types-gate-34.txt"
+  }
+]

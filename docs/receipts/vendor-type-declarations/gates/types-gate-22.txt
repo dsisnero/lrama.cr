@@ -1,0 +1,5 @@
+CRYSTAL_CACHE_DIR=/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/.crystal-cache crystal spec spec/deferred/vendor_typed_stdlib.cr
+......
+
+Finished in 60.42 milliseconds
+6 examples, 0 failures, 0 errors, 0 pending

@@ -1,0 +1,1335 @@
+FFFFFFFFFFF..FF..FFFFF...FF.FFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFF..FFFF
+
+Failures:
+
+  1) rejects a repeated tagged type at both actual source declaration sites
+     Failure/Error: error = expect_raises(::ParseError) { current_types_parse(initial["duplicate"].as_s) }
+
+       Expected ParseError but nothing was raised
+
+     # spec/vendor_types_spec.cr:10
+
+  2) retains the first tagged type across an untyped declaration
+     Failure/Error: grammar.types.map { |type| type.tag.try(&.s_value) }.should eq(initial["tags"].as_a.map(&.as_s))
+
+       Expected: ["<first>"]
+            got: ["<first>", nil]
+
+     # spec/vendor_types_spec.cr:17
+
+  3) preserves the complete source type registry observation for type-type-first
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-type-first",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:2:14: %type redeclaration for start\n" +
+          "   2 | %type <first> start\n" +
+          "     |               ^~~~~\n" +
+          "\n" +
+          "types.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n"]}
+            got: {"name" => "type-type-first",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<first>", [2, 6, 2, 13]], [2, 14, 2, 19]]],
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<first>", [2, 6, 2, 13]], [2, 14, 2, 19]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<first>", [2, 6, 2, 13]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+  4) preserves the complete source type registry observation for type-type-second
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-type-second",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:2:15: %type redeclaration for start\n" +
+          "   2 | %type <second> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "types.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n"]}
+            got: {"name" => "type-type-second",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<second>", [2, 6, 2, 14]], [2, 15, 2, 20]]],
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<second>", [2, 6, 2, 14]], [2, 15, 2, 20]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<second>", [2, 6, 2, 14]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+  5) preserves the complete source type registry observation for nterm-type-first
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-type-first",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:2:14: %type redeclaration for start\n" +
+          "   2 | %type <first> start\n" +
+          "     |               ^~~~~\n" +
+          "\n" +
+          "types.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n"]}
+            got: {"name" => "nterm-type-first",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 7, 1, 14]], [1, 15, 1, 20]],
+           ["start", "ident", ["<first>", [2, 6, 2, 13]], [2, 14, 2, 19]]],
+          [["start", "ident", ["<first>", [1, 7, 1, 14]], [1, 15, 1, 20]],
+           ["start", "ident", ["<first>", [2, 6, 2, 13]], [2, 14, 2, 19]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<first>", [2, 6, 2, 13]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+  6) preserves the complete source type registry observation for nterm-type-second
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-type-second",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:2:15: %type redeclaration for start\n" +
+          "   2 | %type <second> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "types.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n"]}
+            got: {"name" => "nterm-type-second",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 7, 1, 14]], [1, 15, 1, 20]],
+           ["start", "ident", ["<second>", [2, 6, 2, 14]], [2, 15, 2, 20]]],
+          [["start", "ident", ["<first>", [1, 7, 1, 14]], [1, 15, 1, 20]],
+           ["start", "ident", ["<second>", [2, 6, 2, 14]], [2, 15, 2, 20]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<second>", [2, 6, 2, 14]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+  7) preserves the complete source type registry observation for type-nterm-first
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-nterm-first",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:2:15: %type redeclaration for start\n" +
+          "   2 | %nterm <first> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "types.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n"]}
+            got: {"name" => "type-nterm-first",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<first>", [2, 7, 2, 14]], [2, 15, 2, 20]]],
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<first>", [2, 7, 2, 14]], [2, 15, 2, 20]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<first>", [2, 7, 2, 14]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+  8) preserves the complete source type registry observation for type-nterm-second
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-nterm-second",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:2:16: %type redeclaration for start\n" +
+          "   2 | %nterm <second> start\n" +
+          "     |                 ^~~~~\n" +
+          "\n" +
+          "types.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n"]}
+            got: {"name" => "type-nterm-second",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<second>", [2, 7, 2, 15]], [2, 16, 2, 21]]],
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<second>", [2, 7, 2, 15]], [2, 16, 2, 21]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<second>", [2, 7, 2, 15]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+  9) preserves the complete source type registry observation for nterm-nterm-first
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-nterm-first",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:2:15: %type redeclaration for start\n" +
+          "   2 | %nterm <first> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "types.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n"]}
+            got: {"name" => "nterm-nterm-first",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 7, 1, 14]], [1, 15, 1, 20]],
+           ["start", "ident", ["<first>", [2, 7, 2, 14]], [2, 15, 2, 20]]],
+          [["start", "ident", ["<first>", [1, 7, 1, 14]], [1, 15, 1, 20]],
+           ["start", "ident", ["<first>", [2, 7, 2, 14]], [2, 15, 2, 20]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<first>", [2, 7, 2, 14]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 10) preserves the complete source type registry observation for nterm-nterm-second
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-nterm-second",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:2:16: %type redeclaration for start\n" +
+          "   2 | %nterm <second> start\n" +
+          "     |                 ^~~~~\n" +
+          "\n" +
+          "types.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n"]}
+            got: {"name" => "nterm-nterm-second",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 7, 1, 14]], [1, 15, 1, 20]],
+           ["start", "ident", ["<second>", [2, 7, 2, 15]], [2, 16, 2, 21]]],
+          [["start", "ident", ["<first>", [1, 7, 1, 14]], [1, 15, 1, 20]],
+           ["start", "ident", ["<second>", [2, 7, 2, 15]], [2, 16, 2, 21]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<second>", [2, 7, 2, 15]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 11) preserves the complete source type registry observation for declarations-8
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "declarations-8",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]]],
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<first>", [1, 6, 1, 13]]]]]}
+            got: {"name" => "declarations-8",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", nil, [2, 7, 2, 12]]],
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", nil, [2, 7, 2, 12]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, nil]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 12) preserves the complete source type registry observation for declarations-11
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "declarations-11",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:1:20: %type redeclaration for start\n" +
+          "   1 | %type <first> start start\n" +
+          "     |                     ^~~~~\n" +
+          "\n" +
+          "types.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start start\n" +
+          "     |               ^~~~~\n"]}
+            got: {"name" => "declarations-11",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 20, 1, 25]]],
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 20, 1, 25]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<first>", [1, 6, 1, 13]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 13) preserves the complete source type registry observation for declarations-12
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "declarations-12",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:3:15: %type redeclaration for start\n" +
+          "   3 | %type <second> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "types.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n"]}
+            got: {"name" => "declarations-12",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 7, 1, 14]], [1, 15, 1, 20]],
+           ["start", "ident", nil, [2, 7, 2, 12]],
+           ["start", "ident", ["<second>", [3, 6, 3, 14]], [3, 15, 3, 20]]],
+          [["start", "ident", ["<first>", [1, 7, 1, 14]], [1, 15, 1, 20]],
+           ["start", "ident", nil, [2, 7, 2, 12]],
+           ["start", "ident", ["<second>", [3, 6, 3, 14]], [3, 15, 3, 20]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<second>", [3, 6, 3, 14]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 14) preserves the complete source type registry observation for declarations-15
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "declarations-15",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:4:2: %type redeclaration for start\n" +
+          "   4 |   start\n" +
+          "     |   ^~~~~\n" +
+          "\n" +
+          "types.y:2:2: previous declaration\n" +
+          "   2 |   start\n" +
+          "     |   ^~~~~\n"]}
+            got: {"name" => "declarations-15",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [2, 2, 2, 7]],
+           ["start", "ident", ["<second>", [3, 6, 3, 14]], [4, 2, 4, 7]]],
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [2, 2, 2, 7]],
+           ["start", "ident", ["<second>", [3, 6, 3, 14]], [4, 2, 4, 7]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<second>", [3, 6, 3, 14]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 15) preserves the complete source type registry observation for declarations-16
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "declarations-16",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:2:15: %type redeclaration for start\n" +
+          "   2 | %type <second> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "types.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\r\n" +
+          "     |               ^~~~~\n"]}
+            got: {"name" => "declarations-16",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<second>", [2, 6, 2, 14]], [2, 15, 2, 20]]],
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<second>", [2, 6, 2, 14]], [2, 15, 2, 20]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<second>", [2, 6, 2, 14]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 16) preserves the complete source type registry observation for declarations-17
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "declarations-17",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:1:34: %type redeclaration for start\n" +
+          "   1 | %type <first> start /* comment */ start\n" +
+          "     |                                   ^~~~~\n" +
+          "\n" +
+          "types.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start /* comment */ start\n" +
+          "     |               ^~~~~\n"]}
+            got: {"name" => "declarations-17",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 34, 1, 39]]],
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 34, 1, 39]]],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, ["<first>", [1, 6, 1, 13]]]]]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 17) preserves the complete source type registry observation for terminal-18
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-18",
+        "value" =>
+         ["error",
+          "other",
+          "types.y:2:15: %type redeclaration for A\n" +
+          "   2 | %type <second> A\n" +
+          "     |                ^\n" +
+          "\n" +
+          "types.y:1:7: previous declaration\n" +
+          "   1 | %token <first> A\n" +
+          "     |        ^~~~~~~\n"]}
+            got: {"name" => "terminal-18",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10ab15ee0>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 18) preserves the complete source type registry observation for terminal-19
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-19",
+        "value" =>
+         ["error",
+          "other",
+          "types.y:2:7: %type redeclaration for A\n" +
+          "   2 | %token <first> A\n" +
+          "     |        ^~~~~~~\n" +
+          "\n" +
+          "types.y:1:15: previous declaration\n" +
+          "   1 | %type <second> A\n" +
+          "     |                ^\n"]}
+            got: {"name" => "terminal-19",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10ab18380>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 19) preserves the complete source type registry observation for terminal-23
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-23",
+        "value" =>
+         ["ok",
+          [],
+          [],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["A", true, nil, 258, ["<first>", [2, 6, 2, 13]]],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, nil]]]}
+            got: {"name" => "terminal-23",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10ab2b060>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 20) preserves the complete source type registry observation for terminal-24
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-24",
+        "value" =>
+         ["ok",
+          [],
+          [],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["A", true, nil, 258, ["<first>", [1, 6, 1, 13]]],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, nil]]]}
+            got: {"name" => "terminal-24",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10ab3b520>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 21) preserves the complete source type registry observation for terminal-26
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-26",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:1:7: symbol A redeclared as a nonterminal\n" +
+          "   1 | %nterm A\n" +
+          "     |        ^\n"]}
+            got: {"name" => "terminal-26",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10aaa4e80>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 22) preserves the complete source type registry observation for terminal-27
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-27",
+        "value" =>
+         ["ok",
+          [],
+          [],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["A", true, "\"a\"", 258, ["<first>", [2, 6, 2, 13]]],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, nil]]]}
+            got: {"name" => "terminal-27",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10aaa8200>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 23) preserves the complete source type registry observation for terminal-28
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-28",
+        "value" =>
+         ["ok",
+          [],
+          [],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 257, nil],
+           ["A", true, "\"a\"", 258, ["<first>", [2, 6, 2, 13]]],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, nil]]]}
+            got: {"name" => "terminal-28",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10aacc4e0>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 24) preserves the complete source type registry observation for terminal-29
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-29",
+        "value" =>
+         ["error",
+          "other",
+          "types.y:2:15: %type redeclaration for \"a\"\n" +
+          "   2 | %type <second> \"a\"\n" +
+          "     |                ^~~\n" +
+          "\n" +
+          "types.y:1:7: previous declaration\n" +
+          "   1 | %token <first> A \"a\"\n" +
+          "     |        ^~~~~~~\n"]}
+            got: {"name" => "terminal-29",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10aae87e0>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 25) preserves the complete source type registry observation for terminal-30
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-30",
+        "value" =>
+         ["ok",
+          [],
+          [],
+          [["YYEOF", true, "\"end of file\"", 0, nil],
+           ["YYerror", true, "error", 256, nil],
+           ["YYUNDEF", true, "\"invalid token\"", 301, nil],
+           ["A", true, "\"a\"", 300, ["<first>", [1, 6, 1, 13]]],
+           ["$accept", false, nil, 0, nil],
+           ["start", false, nil, 1, nil]]]}
+            got: {"name" => "terminal-30",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10ab0daa0>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 26) preserves the complete source type registry observation for terminal-31
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-31",
+        "value" =>
+         ["error",
+          "other",
+          "types.y:1:14: symbol missing is used, but is not defined as a token and has no rules\n" +
+          "   1 | %type <first> missing\n" +
+          "     |               ^~~~~~~\n"]}
+            got: {"name" => "terminal-31",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10ab3be40>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 27) preserves the complete source type registry observation for terminal-32
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-32",
+        "value" =>
+         ["error",
+          "other",
+          "types.y:1:7: symbol missing is used, but is not defined as a token and has no rules\n" +
+          "   1 | %nterm missing\n" +
+          "     |        ^~~~~~~\n"]}
+            got: {"name" => "terminal-32",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10ab00f20>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 28) preserves the complete source type registry observation for terminal-33
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-33",
+        "value" =>
+         ["error",
+          "other",
+          "types.y:1:15: symbol missing is used, but is not defined as a token and has no rules\n" +
+          "   1 | %nterm <first> missing\n" +
+          "     |                ^~~~~~~\n"]}
+            got: {"name" => "terminal-33",
+        "value" =>
+         ["error",
+          "other",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10aa76be0>"]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 29) preserves the complete source type registry observation for api-untyped
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "api-untyped",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]]],
+          true,
+          true,
+          true,
+          true]}
+            got: {"name" => "api-untyped",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", nil, [3, 0, 3, 5]]],
+          true,
+          true,
+          true,
+          true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 30) preserves the complete source type registry observation for api-tagged
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "api-tagged",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:3:0: %type redeclaration for start\n" +
+          "   3 | start: %empty;\n" +
+          "     | ^~~~~\n" +
+          "\n" +
+          "types.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]]],
+          true]}
+            got: {"name" => "api-tagged",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [1, 14, 1, 19]],
+           ["start", "ident", ["<first>", [1, 6, 1, 13]], [3, 0, 3, 5]]],
+          true,
+          true,
+          true,
+          true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 31) preserves the complete source type registry observation for api-clear-untyped
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "api-clear-untyped", "value" => ["ok", [], true, true, true, nil]}
+            got: {"name" => "api-clear-untyped",
+        "value" =>
+         ["ok", [["start", "ident", nil, [3, 0, 3, 5]]], true, true, true, nil]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 32) preserves the complete source type registry observation for api-clear-tagged
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "api-clear-tagged",
+        "value" =>
+         ["error",
+          "parse",
+          "types.y:3:0: %type redeclaration for start\n" +
+          "   3 | start: %empty;\n" +
+          "     | ^~~~~\n" +
+          "\n" +
+          "types.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n",
+          [],
+          true]}
+            got: {"name" => "api-clear-tagged",
+        "value" =>
+         ["ok",
+          [["start", "ident", ["<first>", [1, 6, 1, 13]], [3, 0, 3, 5]]],
+          true,
+          true,
+          true,
+          true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 33) preserves the complete source type registry observation for type-type-first/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-type-first/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:14: %type redeclaration for start\n" +
+          "   2 | %type <first> start\n" +
+          "     |               ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "type-type-first/lalr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 34) preserves the complete source type registry observation for type-type-first/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-type-first/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:14: %type redeclaration for start\n" +
+          "   2 | %type <first> start\n" +
+          "     |               ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "type-type-first/ielr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 35) preserves the complete source type registry observation for type-type-second/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-type-second/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:15: %type redeclaration for start\n" +
+          "   2 | %type <second> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "type-type-second/lalr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 36) preserves the complete source type registry observation for type-type-second/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-type-second/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:15: %type redeclaration for start\n" +
+          "   2 | %type <second> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "type-type-second/ielr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 37) preserves the complete source type registry observation for nterm-type-first/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-type-first/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:14: %type redeclaration for start\n" +
+          "   2 | %type <first> start\n" +
+          "     |               ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "nterm-type-first/lalr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 38) preserves the complete source type registry observation for nterm-type-first/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-type-first/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:14: %type redeclaration for start\n" +
+          "   2 | %type <first> start\n" +
+          "     |               ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "nterm-type-first/ielr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 39) preserves the complete source type registry observation for nterm-type-second/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-type-second/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:15: %type redeclaration for start\n" +
+          "   2 | %type <second> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "nterm-type-second/lalr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 40) preserves the complete source type registry observation for nterm-type-second/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-type-second/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:15: %type redeclaration for start\n" +
+          "   2 | %type <second> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "nterm-type-second/ielr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 41) preserves the complete source type registry observation for type-nterm-first/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-nterm-first/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:15: %type redeclaration for start\n" +
+          "   2 | %nterm <first> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "type-nterm-first/lalr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 42) preserves the complete source type registry observation for type-nterm-first/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-nterm-first/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:15: %type redeclaration for start\n" +
+          "   2 | %nterm <first> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "type-nterm-first/ielr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 43) preserves the complete source type registry observation for type-nterm-second/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-nterm-second/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:16: %type redeclaration for start\n" +
+          "   2 | %nterm <second> start\n" +
+          "     |                 ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "type-nterm-second/lalr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 44) preserves the complete source type registry observation for type-nterm-second/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "type-nterm-second/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:16: %type redeclaration for start\n" +
+          "   2 | %nterm <second> start\n" +
+          "     |                 ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:14: previous declaration\n" +
+          "   1 | %type <first> start\n" +
+          "     |               ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "type-nterm-second/ielr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 45) preserves the complete source type registry observation for nterm-nterm-first/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-nterm-first/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:15: %type redeclaration for start\n" +
+          "   2 | %nterm <first> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "nterm-nterm-first/lalr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 46) preserves the complete source type registry observation for nterm-nterm-first/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-nterm-first/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:15: %type redeclaration for start\n" +
+          "   2 | %nterm <first> start\n" +
+          "     |                ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "nterm-nterm-first/ielr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 47) preserves the complete source type registry observation for nterm-nterm-second/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-nterm-second/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:16: %type redeclaration for start\n" +
+          "   2 | %nterm <second> start\n" +
+          "     |                 ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "nterm-nterm-second/lalr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 48) preserves the complete source type registry observation for nterm-nterm-second/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "nterm-nterm-second/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:16: %type redeclaration for start\n" +
+          "   2 | %nterm <second> start\n" +
+          "     |                 ^~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:15: previous declaration\n" +
+          "   1 | %nterm <first> start\n" +
+          "     |                ^~~~~\n",
+          false,
+          false]}
+            got: {"name" => "nterm-nterm-second/ielr", "value" => [0, "", "", true, true]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 49) preserves the complete source type registry observation for terminal-18/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-18/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:15: %type redeclaration for A\n" +
+          "   2 | %type <second> A\n" +
+          "     |                ^\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:7: previous declaration\n" +
+          "   1 | %token <first> A\n" +
+          "     |        ^~~~~~~\n",
+          false,
+          false]}
+            got: {"name" => "terminal-18/lalr",
+        "value" =>
+         [1,
+          "",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10aaea1a0>\n",
+          false,
+          false]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 50) preserves the complete source type registry observation for terminal-18/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-18/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:15: %type redeclaration for A\n" +
+          "   2 | %type <second> A\n" +
+          "     |                ^\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:7: previous declaration\n" +
+          "   1 | %token <first> A\n" +
+          "     |        ^~~~~~~\n",
+          false,
+          false]}
+            got: {"name" => "terminal-18/ielr",
+        "value" =>
+         [1,
+          "",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10aaadb20>\n",
+          false,
+          false]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 51) preserves the complete source type registry observation for terminal-19/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-19/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:7: %type redeclaration for A\n" +
+          "   2 | %token <first> A\n" +
+          "     |        ^~~~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:15: previous declaration\n" +
+          "   1 | %type <second> A\n" +
+          "     |                ^\n",
+          false,
+          false]}
+            got: {"name" => "terminal-19/lalr",
+        "value" =>
+         [1,
+          "",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10aae5760>\n",
+          false,
+          false]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 52) preserves the complete source type registry observation for terminal-19/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-19/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:2:7: %type redeclaration for A\n" +
+          "   2 | %token <first> A\n" +
+          "     |        ^~~~~~~\n" +
+          "\n" +
+          "temp/vendor-types/input.y:1:15: previous declaration\n" +
+          "   1 | %type <second> A\n" +
+          "     |                ^\n",
+          false,
+          false]}
+            got: {"name" => "terminal-19/ielr",
+        "value" =>
+         [1,
+          "",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10ab23a40>\n",
+          false,
+          false]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 53) preserves the complete source type registry observation for terminal-31/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-31/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:1:14: symbol missing is used, but is not defined as a token and has no rules\n" +
+          "   1 | %type <first> missing\n" +
+          "     |               ^~~~~~~\n",
+          false,
+          false]}
+            got: {"name" => "terminal-31/lalr",
+        "value" =>
+         [1,
+          "",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10b4a3020>\n",
+          false,
+          false]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 54) preserves the complete source type registry observation for terminal-31/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-31/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:1:14: symbol missing is used, but is not defined as a token and has no rules\n" +
+          "   1 | %type <first> missing\n" +
+          "     |               ^~~~~~~\n",
+          false,
+          false]}
+            got: {"name" => "terminal-31/ielr",
+        "value" =>
+         [1,
+          "",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10aaa80c0>\n",
+          false,
+          false]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 55) preserves the complete source type registry observation for terminal-32/lalr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-32/lalr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:1:7: symbol missing is used, but is not defined as a token and has no rules\n" +
+          "   1 | %nterm missing\n" +
+          "     |        ^~~~~~~\n",
+          false,
+          false]}
+            got: {"name" => "terminal-32/lalr",
+        "value" =>
+         [1,
+          "",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10aae8200>\n",
+          false,
+          false]}
+
+     # spec/vendor_types_spec.cr:27
+
+ 56) preserves the complete source type registry observation for terminal-32/ielr
+     Failure/Error: VendorTypesObservation.observe(entry).should eq(expected)
+
+       Expected: {"name" => "terminal-32/ielr",
+        "value" =>
+         [1,
+          "",
+          "temp/vendor-types/input.y:1:7: symbol missing is used, but is not defined as a token and has no rules\n" +
+          "   1 | %nterm missing\n" +
+          "     |        ^~~~~~~\n",
+          false,
+          false]}
+            got: {"name" => "terminal-32/ielr",
+        "value" =>
+         [1,
+          "",
+          "Symbol not found. #<Lrama::Grammar::Symbol::Id:0x10ab18440>\n",
+          false,
+          false]}
+
+     # spec/vendor_types_spec.cr:27
+
+Finished in 509.91 milliseconds
+67 examples, 56 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_types_spec.cr:9 # rejects a repeated tagged type at both actual source declaration sites
+crystal spec spec/vendor_types_spec.cr:14 # retains the first tagged type across an untyped declaration
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-type-first
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-type-second
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-type-first
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-type-second
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-nterm-first
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-nterm-second
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-nterm-first
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-nterm-second
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for declarations-8
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for declarations-11
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for declarations-12
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for declarations-15
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for declarations-16
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for declarations-17
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-18
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-19
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-23
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-24
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-26
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-27
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-28
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-29
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-30
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-31
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-32
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-33
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for api-untyped
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for api-tagged
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for api-clear-untyped
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for api-clear-tagged
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-type-first/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-type-first/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-type-second/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-type-second/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-type-first/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-type-first/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-type-second/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-type-second/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-nterm-first/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-nterm-first/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-nterm-second/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for type-nterm-second/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-nterm-first/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-nterm-first/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-nterm-second/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for nterm-nterm-second/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-18/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-18/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-19/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-19/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-31/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-31/ielr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-32/lalr
+crystal spec spec/vendor_types_spec.cr:25 # preserves the complete source type registry observation for terminal-32/ielr

@@ -1,0 +1,25 @@
+{
+  "source_revision": "15a5a018d11f59d04503b7591ce716d35f2bb565",
+  "normal_examples": 69,
+  "observations": 65,
+  "preparation": 34,
+  "api": 5,
+  "cli": 26,
+  "cli_modes": [
+    "lalr",
+    "ielr"
+  ],
+  "owned_input_failures": 2,
+  "frontends": [
+    "default",
+    "logos"
+  ],
+  "retained_registry": {
+    "shared": 37,
+    "raw_tag_boundaries": 2,
+    "reference_location_snapshots": 2,
+    "source_C_parses": 4,
+    "native_parses": 16
+  },
+  "scope": "Located-token type registry and integrated native behavior; no whole-class completion or canonical migration."
+}

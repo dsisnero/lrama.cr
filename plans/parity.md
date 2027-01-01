@@ -2,25 +2,26 @@
 
 ## Where we are
 
-- **Current focus — U0 vendor update preflight:** qualify the update on main
-  before adding E2. [Active packet](../docs/handoff/vendor/U0.md) and
-  [comparison/toolchain gate](../docs/receipts/vendor-update-preflight/README.md).
-  The isolated update branch qualifies typed stdlib, state/table/unit policy, raw capture and inline/type/trace/warning/selection contracts.
-  Seven bounded rehearsal contracts are certified; 330 pending stale claims and migration remain open; E2 stays paused.
-- **Latest gates:** lint 283; default/actual Logos 1,930 each; generated lexer and build pass.
-  Root inventory now passes 1,982 rows/17 known warnings using the configured
-  branch ledger. [Isolation evidence](../docs/receipts/inventory-store-isolation/README.md)
-  preserves the old shared project/receipt stores and stash unchanged.
-- **Retained C6 qualification:** 144 current cells/eight main controls/12 fallback
-  controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
-  (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
+- **Current focus — U0 source/native assessment:** the isolated main-based update passes
+  the bounded type-registry checkpoint; E2 stays paused. [Active packet](../docs/handoff/vendor/ASSESSMENT.md)
+  and [U0 migration gates](../docs/handoff/vendor/U0.md) own the remaining review.
+  [Type evidence](../docs/receipts/vendor-type-declarations/README.md): 65 paired records/26 CLI workflows,
+  37 retained shared registry controls and two explicit native raw-tag boundaries.
+  Eight bounded rehearsal contracts are certified; 329 stale claims remain pending.
+- **Latest gates:** root lint 283/default 1,930 and configured inventory 1,982/17 warnings;
+  isolated lint 254/default+actual Logos 2,381 and all 35 acceptance/refreshed-fixture commands pass.
+  Full U0 unchanged-source RSpec is blocked on approval for missing temporary test dependencies.
+  [Store isolation](../docs/receipts/inventory-store-isolation/README.md) preserves prior stores and stash.
+- **Retained C6 qualification:** 144 cells/eight main/12 fallback/24 rejection controls;
+  both actual oracles pass 61 requirements + 13 grammars (Logos 30 extra seeds).
+  [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
 - **Next up — U0 (active; migration gated):**
-  1. Qualify [type declaration registry](../docs/handoff/vendor/TYPE_DECLARATIONS.md), then remaining contracts.
-     `chore/vendor-main-update` (`04fecb9`) passes [inline validation](../docs/receipts/vendor-inline-recursion/README.md).
-  2. Finish full source/native assessment and 330 pending stale claims, then apply the reviewed migration
-     and complete main acceptance; merge main → core → ergonomics with gates.
-  3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md)
-     only after U0 exits. Keep conveniences here and the root store/stash intact.
+  1. Assess pending `Context#compute_yydefact`: frozen-source defaults/shared rows versus
+     native TableBuilder raw/runtime exports; follow the active packet and retain unit policy.
+  2. Finish full source/native assessment and 329 pending stale claims, then apply the reviewed migration
+     and qualify main (including unchanged-source tests); merge main → core → ergonomics with gates.
+  3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md) only after U0 exits.
+     Keep conveniences on ergonomics and preserve prior stores, receipts and stash.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
@@ -89,30 +90,16 @@
     Original regex ledgers (1,294 declarations / 453 tests) and provenance remain
     frozen history; reviewed occurrence identities are now live.
 - **Latest phase:** [E1 parse-result ergonomics](../docs/handoff/generator/E1.md), complete.
-- **Next phase:** finish U0 analysis/identity review, vendor migration/qualification and forward integration; E2 paused.
+- **Next phase:** U0 source/native assessment, gated migration and forward integration; E2 paused.
 - **Last checkpoints:** `4e43127` sparse rules; `be42ee6` semantic values; `a73e20a` projections.
   [Earlier checkpoint history](parity/feature-phases.md#checkpoint-history).
   [The upgrade plan](parity/upstream-upgrade.md#ordered-subsequent-areas) owns the
   completed state-analysis scope; the feature-phase plan owns remaining order. The resolver re-audit guide
   is deferred at user request; existing evidence is retained without new claims.
-- **Latest repair gates (2026-12-22 UTC):** lint (223 files), default/Logos tests
-  (1,620 examples each), generated lexer contracts, CLI lifecycle (55 shared /
-  15 boundary records, 17 CLI workflows, 16 generated parsers), CLI report (70 shared /
-  five boundaries), preflight/inventory and typed reconciliation pass at their
-  documented boundaries. Fresh primary OptionParser verification/check passes all
-  165 observations; two partial rows gain evidence at revision 2081, counts unchanged.
-  [Receipts](receipts/cli-argument-regressions/README.md). Known 17 provider warnings persist.
-- **Prior full acceptance gates (2026-12-22 UTC):** `make lint` (223 files), `make test`
-  (1,611 examples), `make spec-logos`, `make spec-alys`, `make build-examples`,
-  `make samples-all`, all integration scripts, full upstream RSpec (803 examples,
-  isolated git config), `make porting-worklist`, `make inventory` (1,982 rows) and
-  clean-checkout install/build/sample checks pass. Closeout review maps all rows at
-  revision 2079 with missing 0 in [residual API boundaries](parity/residual-api-boundaries.md);
-  fixed stale tracked SQL example output, nullable-location audit probes and EOF-repair
-  declaration fixture from source C evidence. [Full receipts](receipts/full-acceptance/README.md),
-  [CLI lifecycle receipts](receipts/cli-lifecycle/README.md) and
-  [CLI report receipts](receipts/cli-report/README.md) retain complete evidence; the
-  17 source discovery provider warnings remain the known baseline.
+- **Historical repairs:** [CLI argument/lifecycle evidence](receipts/cli-argument-regressions/README.md)
+  retains prior bounded results; current U0 gates are recorded above.
+- **Historical full acceptance:** [receipts](receipts/full-acceptance/README.md),
+  [lifecycle](receipts/cli-lifecycle/README.md) and [report](receipts/cli-report/README.md) retain old-pin scope.
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and other native root record projections. Generated params preserve

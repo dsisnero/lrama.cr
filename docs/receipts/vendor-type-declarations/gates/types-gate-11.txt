@@ -1,0 +1,2 @@
+bash spec/integration/implicit_empty.sh
+80 complete implicit-empty builder/diagnostic and dispatcher observations match Ruby in both frontends; four generated executions pass
