@@ -1,23 +1,23 @@
 [
   {
     "mode": "reverse",
-    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> spare\n%%\nstart: A { $$ = $1; };\n"
   },
   {
     "mode": "clear",
-    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> spare\n%%\nstart: A { $$ = $1; };\n"
   },
   {
     "mode": "record",
-    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> spare\n%%\nstart: A { $$ = $1; };\n"
   },
   {
     "mode": "append",
-    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> spare\n%%\nstart: A { $$ = $1; };\n"
   },
   {
     "mode": "accept",
-    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> spare\n%%\nstart: A { $$ = $1; };\n"
   },
   {
     "mode": "parameterized",
@@ -33,10 +33,10 @@
   },
   {
     "mode": "missing",
-    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> spare\n%%\nstart: A { $$ = $1; };\n"
   },
   {
     "mode": "terminal",
-    "grammar": "%token <tok> A\n%type <first> start\n%type <second> start\n%%\nstart: A { $$ = $1; };\n"
+    "grammar": "%token <tok> A\n%type <first> start\n%type <second> spare\n%%\nstart: A { $$ = $1; };\n"
   }
 ]

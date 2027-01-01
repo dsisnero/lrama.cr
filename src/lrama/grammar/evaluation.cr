@@ -1,9 +1,30 @@
 module Lrama
   class Grammar
     def evaluate_nodes
+      type_declarations = [] of Node::TypeDecl | Node::NtermDecl
       nodes.each do |node|
         validate_node_literals(node)
-        evaluate_node(node)
+        case node
+        when Node::TypeDecl, Node::NtermDecl then type_declarations << node
+        else                                      evaluate_node(node)
+        end
+      end
+      # Types may precede the token declaration that determines their kind.
+      type_declarations.each do |node|
+        case node
+        when Node::TypeDecl, Node::NtermDecl
+          node.symbols.each do |symbol|
+            id = Symbol::Id.from_token(symbol.id)
+            if id.char? || symbols_resolver.find_symbol_by_id(id).try(&.term?)
+              if node.is_a?(Node::NtermDecl)
+                raise ParseError.new(symbol.id.location!.generate_error_message("symbol #{id.name} redeclared as a nonterminal"))
+              end
+              add_term(id, tag: symbol.tag, location: symbol.id.location)
+            else
+              add_type(symbol.id, symbol.tag)
+            end
+          end
+        end
       end
     end
 
@@ -123,13 +144,6 @@ module Lrama
       case node
       when Node::TokenDecl
         node.tokens.each { |token| add_term(Symbol::Id.from_token(token.id), token.alias_name, token.tag, token.token_id, true, location: token.id.location) }
-      when Node::TypeDecl, Node::NtermDecl
-        node.symbols.each do |symbol|
-          if node.is_a?(Node::NtermDecl) && find_term_by_s_value(symbol.id.text_value)
-            raise ParseError.new(symbol.id.location!.generate_error_message("symbol #{symbol.id.s_value} redeclared as a nonterminal"))
-          end
-          add_type(symbol.id, symbol.tag)
-        end
       when Node::StartDecl then set_start_nterm(node.id)
       when Node::PrecedenceDecl
         evaluate_precedence_node(node)

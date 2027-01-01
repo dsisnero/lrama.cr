@@ -2,18 +2,23 @@
 
 ## Where we are
 
+- **Current focus — U0 source/native assessment:** the bounded type-registry checkpoint
+  passes. [Active assessment packet](../docs/handoff/vendor/ASSESSMENT.md),
+  [U0 migration gates](../docs/handoff/vendor/U0.md),
+  [type registry evidence](../docs/receipts/vendor-type-declarations/README.md).
+- **Latest isolated gates:** lint 254, default/actual Logos 2,381 each; all 35
+  acceptance/refreshed-fixture commands pass. New corpus: 65 paired records/26 CLI workflows;
+  retained registry controls: 37 shared + two explicit native raw-tag boundaries.
+  Eight bounded rehearsal contracts are certified; 329 stale claims remain pending.
+  Canonical inventory remains 1,982/17 warnings; rehearsal audit 4,052.
+- **Next up — U0 remains active; migration gated:**
+  1. Assess pending `Context#compute_yydefact` against frozen source/default/shared rows
+     and native TableBuilder raw/runtime exports, per the active packet; keep unit policy intact.
+  2. Finish full source/native assessment and 329 stale claims before applying the
+     reviewed migration. Resolve the unchanged-source RSpec dependency approval for
+     full main acceptance; then merge main → core → ergonomics with separate gates.
+  3. Resume E2 only after U0 exits; preserve root stores, receipts, stash and native boundaries.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
-- **Current focus:** U0 vendor update preflight, before new ergonomics. Main's
-  accepted old-pin scope is not whole-port completion; 1,449 partial rows remain.
-  [Active packet](../docs/handoff/vendor/U0.md), [evidence](../docs/receipts/vendor-update-preflight/README.md).
-- **Next up — unblock the reviewed migration:**
-  1. Qualify [type declaration registry](../docs/handoff/vendor/TYPE_DECLARATIONS.md); then remaining contracts.
-     Inline validation, selection/errors and warning/trace/type contracts have seven bounded receipts; 330 stale claims remain.
-  2. Apply the reviewed migration to `15a5a018` through real Porting, reverify affected claims
-     and qualify main before merging into core, then ergonomics; use Reds for remaining behavior.
-  [Inline validation](../docs/receipts/vendor-inline-recursion/README.md): 125 paired records/58 CLI workflows; lint 252/default+Logos 2,312.
-  Canonical inventory remains 1,982; rehearsal audit 4,052. Migration/merges remain queued.
-  E2/residual/resolver work stays paused; preserve root store and original stash.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at
   revision 2079. Independent review found two CLI regressions in that closeout; missing 0
@@ -97,24 +102,10 @@
   generated parses, IO/lifecycle/report and 17 source Command specs pass. Preflight
   and isolated inventory pass (1,982 rows; 17 known warnings). Porting verifies 396
   observations; two rows stay partial at revision 5. [Receipts](receipts/command-class-names/README.md).
-- **Latest repair gates (2026-12-22 UTC):** lint (223 files), default/Logos tests
-  (1,620 examples each), generated lexer contracts, CLI lifecycle (55 shared /
-  15 boundary records, 17 CLI workflows, 16 generated parsers), CLI report (70 shared /
-  five boundaries), preflight/inventory and typed reconciliation pass at their
-  documented boundaries. Fresh primary OptionParser verification/check passes all
-  165 observations; two partial rows gain evidence at revision 2081, counts unchanged.
-  [Receipts](receipts/cli-argument-regressions/README.md). Known 17 provider warnings persist.
-- **Prior full acceptance gates (2026-12-22 UTC):** `make lint` (223 files), `make test`
-  (1,611 examples), `make spec-logos`, `make spec-alys`, `make build-examples`,
-  `make samples-all`, all integration scripts, full upstream RSpec (803 examples,
-  isolated git config), `make porting-worklist`, `make inventory` (1,982 rows) and
-  clean-checkout install/build/sample checks pass. Closeout review maps all rows at
-  revision 2079 with missing 0 in [residual API boundaries](parity/residual-api-boundaries.md);
-  fixed stale tracked SQL example output, nullable-location audit probes and EOF-repair
-  declaration fixture from source C evidence. [Full receipts](receipts/full-acceptance/README.md),
-  [CLI lifecycle receipts](receipts/cli-lifecycle/README.md) and
-  [CLI report receipts](receipts/cli-report/README.md) retain complete evidence; the
-  17 source discovery provider warnings remain the known baseline.
+- **Historical repairs:** [CLI argument/lifecycle evidence](receipts/cli-argument-regressions/README.md)
+  retains prior bounded results; current U0 gates are recorded above.
+- **Historical full acceptance:** [receipts](receipts/full-acceptance/README.md),
+  [lifecycle](receipts/cli-lifecycle/README.md) and [report](receipts/cli-report/README.md) retain old-pin scope.
 - **Known differences:** automatic token codes beyond Int32 raise a checked
   OverflowError; Ruby supports larger codes. Declaration/evaluator rows remain partial for native
   numeric domains and other native root record projections. Generated params preserve

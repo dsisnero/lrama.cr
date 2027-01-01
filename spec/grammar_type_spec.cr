@@ -88,15 +88,15 @@ describe Lrama::Grammar::Type do
     first.should_not eq(grammar_type)
   end
 
-  it "retains untagged parsed declarations and clears an earlier tag during resolution" do
+  it "ignores untagged parsed declarations after a tagged declaration" do
     ["type", "nterm"].each do |directive|
       text = "%#{directive} <i> expr\n%#{directive} expr\n%%\nexpr: ;\n%%\n"
       file = Lrama::Lexer::GrammarFile.new("nullable.y", text)
       grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(file)).parse
-      grammar.types.size.should eq(2)
-      grammar.types.last.tag.should be_nil
+      grammar.types.size.should eq(1)
+      grammar.types.last.tag.try(&.s_value).should eq("<i>")
       grammar.prepare
-      grammar.find_symbol_by_s_value!("expr").tag.should be_nil
+      grammar.find_symbol_by_s_value!("expr").tag.try(&.s_value).should eq("<i>")
     end
   end
 end

@@ -1,0 +1,358 @@
+[
+  {
+    "name": "type-type-first",
+    "kind": "prepare",
+    "text": "%type <first> start\n%type <first> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "type-type-second",
+    "kind": "prepare",
+    "text": "%type <first> start\n%type <second> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "nterm-type-first",
+    "kind": "prepare",
+    "text": "%nterm <first> start\n%type <first> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "nterm-type-second",
+    "kind": "prepare",
+    "text": "%nterm <first> start\n%type <second> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "type-nterm-first",
+    "kind": "prepare",
+    "text": "%type <first> start\n%nterm <first> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "type-nterm-second",
+    "kind": "prepare",
+    "text": "%type <first> start\n%nterm <second> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "nterm-nterm-first",
+    "kind": "prepare",
+    "text": "%nterm <first> start\n%nterm <first> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "nterm-nterm-second",
+    "kind": "prepare",
+    "text": "%nterm <first> start\n%nterm <second> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "declarations-8",
+    "kind": "prepare",
+    "text": "%type <first> start\n%nterm start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "declarations-9",
+    "kind": "prepare",
+    "text": "%nterm start\n%type <first> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "declarations-10",
+    "kind": "prepare",
+    "text": "%nterm start start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "declarations-11",
+    "kind": "prepare",
+    "text": "%type <first> start start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "declarations-12",
+    "kind": "prepare",
+    "text": "%nterm <first> start\n%nterm start\n%type <second> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "declarations-13",
+    "kind": "prepare",
+    "text": "%type <first> start\n%type <second> other\n%%\nstart: other;\nother: %empty;\n"
+  },
+  {
+    "name": "declarations-14",
+    "kind": "prepare",
+    "text": "%type <first> start\n%type <first> other\n%%\nstart: other;\nother: %empty;\n"
+  },
+  {
+    "name": "declarations-15",
+    "kind": "prepare",
+    "text": "%type <first>\n  start\n%type <second>\n  start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "declarations-16",
+    "kind": "prepare",
+    "text": "%type <first> start\r\n%type <second> start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "declarations-17",
+    "kind": "prepare",
+    "text": "%type <first> start /* comment */ start\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "terminal-18",
+    "kind": "prepare",
+    "text": "%token <first> A\n%type <second> A\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-19",
+    "kind": "prepare",
+    "text": "%type <second> A\n%token <first> A\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-20",
+    "kind": "prepare",
+    "text": "%token <first> A\n%token <first> A\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-21",
+    "kind": "prepare",
+    "text": "%left <first> A\n%token <second> A\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-22",
+    "kind": "prepare",
+    "text": "%token <first> A\n%left <second> A\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-23",
+    "kind": "prepare",
+    "text": "%token A\n%type <first> A\n%left A\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-24",
+    "kind": "prepare",
+    "text": "%type <first> A\n%token A\n%left A\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-25",
+    "kind": "prepare",
+    "text": "%token <first> A\n%nterm A\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-26",
+    "kind": "prepare",
+    "text": "%nterm A\n%token <first> A\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-27",
+    "kind": "prepare",
+    "text": "%token A \"a\"\n%type <first> A\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-28",
+    "kind": "prepare",
+    "text": "%token A \"a\"\n%type <first> \"a\"\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-29",
+    "kind": "prepare",
+    "text": "%token <first> A \"a\"\n%type <second> \"a\"\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-30",
+    "kind": "prepare",
+    "text": "%type <first> A\n%token A 300 \"a\"\n%token A 300\n%%\nstart: A;\n"
+  },
+  {
+    "name": "terminal-31",
+    "kind": "prepare",
+    "text": "%type <first> missing\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "terminal-32",
+    "kind": "prepare",
+    "text": "%nterm missing\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "terminal-33",
+    "kind": "prepare",
+    "text": "%nterm <first> missing\n%%\nstart: %empty;\n"
+  },
+  {
+    "name": "api-untyped",
+    "kind": "api",
+    "text": "%type <first> start\n%%\nstart: %empty;\n",
+    "operation": "untyped"
+  },
+  {
+    "name": "api-tagged",
+    "kind": "api",
+    "text": "%type <first> start\n%%\nstart: %empty;\n",
+    "operation": "tagged"
+  },
+  {
+    "name": "api-clear-untyped",
+    "kind": "api",
+    "text": "%type <first> start\n%%\nstart: %empty;\n",
+    "operation": "clear-untyped"
+  },
+  {
+    "name": "api-clear-tagged",
+    "kind": "api",
+    "text": "%type <first> start\n%%\nstart: %empty;\n",
+    "operation": "clear-tagged"
+  },
+  {
+    "name": "api-new-name",
+    "kind": "api",
+    "text": "%type <first> start\n%%\nstart: %empty;\n",
+    "operation": "new-name"
+  },
+  {
+    "name": "type-type-first/lalr",
+    "kind": "cli",
+    "text": "%type <first> start\n%type <first> start\n%%\nstart: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "type-type-first/ielr",
+    "kind": "cli",
+    "text": "%type <first> start\n%type <first> start\n%%\nstart: %empty;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "type-type-second/lalr",
+    "kind": "cli",
+    "text": "%type <first> start\n%type <second> start\n%%\nstart: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "type-type-second/ielr",
+    "kind": "cli",
+    "text": "%type <first> start\n%type <second> start\n%%\nstart: %empty;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "nterm-type-first/lalr",
+    "kind": "cli",
+    "text": "%nterm <first> start\n%type <first> start\n%%\nstart: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "nterm-type-first/ielr",
+    "kind": "cli",
+    "text": "%nterm <first> start\n%type <first> start\n%%\nstart: %empty;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "nterm-type-second/lalr",
+    "kind": "cli",
+    "text": "%nterm <first> start\n%type <second> start\n%%\nstart: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "nterm-type-second/ielr",
+    "kind": "cli",
+    "text": "%nterm <first> start\n%type <second> start\n%%\nstart: %empty;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "type-nterm-first/lalr",
+    "kind": "cli",
+    "text": "%type <first> start\n%nterm <first> start\n%%\nstart: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "type-nterm-first/ielr",
+    "kind": "cli",
+    "text": "%type <first> start\n%nterm <first> start\n%%\nstart: %empty;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "type-nterm-second/lalr",
+    "kind": "cli",
+    "text": "%type <first> start\n%nterm <second> start\n%%\nstart: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "type-nterm-second/ielr",
+    "kind": "cli",
+    "text": "%type <first> start\n%nterm <second> start\n%%\nstart: %empty;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "nterm-nterm-first/lalr",
+    "kind": "cli",
+    "text": "%nterm <first> start\n%nterm <first> start\n%%\nstart: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "nterm-nterm-first/ielr",
+    "kind": "cli",
+    "text": "%nterm <first> start\n%nterm <first> start\n%%\nstart: %empty;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "nterm-nterm-second/lalr",
+    "kind": "cli",
+    "text": "%nterm <first> start\n%nterm <second> start\n%%\nstart: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "nterm-nterm-second/ielr",
+    "kind": "cli",
+    "text": "%nterm <first> start\n%nterm <second> start\n%%\nstart: %empty;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "terminal-18/lalr",
+    "kind": "cli",
+    "text": "%token <first> A\n%type <second> A\n%%\nstart: A;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "terminal-18/ielr",
+    "kind": "cli",
+    "text": "%token <first> A\n%type <second> A\n%%\nstart: A;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "terminal-19/lalr",
+    "kind": "cli",
+    "text": "%type <second> A\n%token <first> A\n%%\nstart: A;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "terminal-19/ielr",
+    "kind": "cli",
+    "text": "%type <second> A\n%token <first> A\n%%\nstart: A;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "terminal-25/lalr",
+    "kind": "cli",
+    "text": "%token <first> A\n%nterm A\n%%\nstart: A;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "terminal-25/ielr",
+    "kind": "cli",
+    "text": "%token <first> A\n%nterm A\n%%\nstart: A;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "terminal-31/lalr",
+    "kind": "cli",
+    "text": "%type <first> missing\n%%\nstart: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "terminal-31/ielr",
+    "kind": "cli",
+    "text": "%type <first> missing\n%%\nstart: %empty;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "terminal-32/lalr",
+    "kind": "cli",
+    "text": "%nterm missing\n%%\nstart: %empty;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "terminal-32/ielr",
+    "kind": "cli",
+    "text": "%nterm missing\n%%\nstart: %empty;\n",
+    "mode": "ielr"
+  }
+]

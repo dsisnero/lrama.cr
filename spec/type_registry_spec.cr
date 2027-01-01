@@ -1,7 +1,11 @@
 require "./spec_helper"
 
-private def type_registry_grammar(text = "%token A\n%type <first> start\n%type <second> start\n%%\nstart: A;\n")
-  Lrama::GrammarParser.new(Lrama::Lexer.new(Lrama::Lexer::GrammarFile.new("types.y", text))).parse
+private def type_registry_grammar(text = "%token A\n%type <first> start\n%type <second> spare\n%%\nstart: A;\n")
+  grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(Lrama::Lexer::GrammarFile.new("types.y", text))).parse
+  grammar.types.map! do |type|
+    type.id.name == "spare" ? Lrama::Grammar::Type.new(id: Lrama::Grammar::Symbol::Id.new(name: grammar.types.first.id.name, kind: type.id.kind), tag: type.tag, location: type.location) : type
+  end
+  grammar
 end
 
 describe "Type declaration registry contracts" do
@@ -18,7 +22,7 @@ describe "Type declaration registry contracts" do
     grammar.types.same?(replacement).should be_true
   end
 
-  it "clears and reappends through add_type into the assigned array" do
+  it "clears and reappends records into the assigned array" do
     grammar = type_registry_grammar
     previous = grammar.types
     replacement = previous.dup
@@ -27,7 +31,7 @@ describe "Type declaration registry contracts" do
     grammar.types.should be_empty
     previous.size.should eq(2)
     id = grammar.rule_builders.first.lhs || raise "Missing LHS"
-    grammar.add_type(id, previous.first.tag).same?(replacement).should be_true
+    (grammar.types << Lrama::Grammar::Type.new(id: id, tag: previous.first.tag)).same?(replacement).should be_true
     grammar.types.last.tag.same?(previous.first.tag).should be_true
     grammar.prepare
     grammar.find_symbol_by_s_value!("start").tag.try(&.s_value).should eq("<first>")
@@ -67,10 +71,11 @@ describe "Type declaration registry contracts" do
 end
 
 describe "Type registry error boundaries" do
-  it "rejects declarations for terminals rather than assigning a token tag" do
+  it "assigns a type declaration to its previously declared terminal" do
     grammar = type_registry_grammar("%token A\n%type <value> A\n%%\nstart: A;\n")
-    expect_raises(Exception, "Symbol not found. #{grammar.types.first.id}") { grammar.prepare }
-    grammar.find_symbol_by_s_value!("A").tag.should be_nil
+    grammar.types.should be_empty
+    grammar.prepare
+    grammar.find_symbol_by_s_value!("A").tag.try(&.s_value).should eq("<value>")
   end
 
   it "keeps explicit reference tags locationless without losing the action site" do

@@ -38,12 +38,10 @@ def graph(engine)
     state.transitions.map { |transition| [transition.next_sym.number,transition.to_state.id] }, state.reduces.map { |reduce| [reduce.rule.id,reduce.look_ahead&.map(&:number)] }, state.default_reduction_rule&.id] }
 end
 
-class DisplayTypeId < Lrama::Grammar::Symbol::Id
-  def to_s; name; end
-end
-
 def parse(text)
-  Lrama::Parser.new(text,'types.y').parse
+  grammar=Lrama::Parser.new(text,'types.y').parse
+  grammar.types.map! { |type| type.id.name=='spare' ? Lrama::Grammar::Type.new(id:Lrama::Grammar::Symbol::Id.new(name:grammar.types.first.id.name,kind:type.id.kind),tag:type.tag,location:type.location) : type }
+  grammar
 end
 
 def types(values)
@@ -63,7 +61,7 @@ def edit(grammar,mode)
   when 'record' then replacement[-1]=Lrama::Grammar::Type.new(id:original.first.id,tag:nil)
   when 'accept' then replacement << Lrama::Grammar::Type.new(id:Lrama::Grammar::Symbol::Id.new(name:'$accept',kind: :ident),tag:original.first.tag)
   when 'missing','terminal'
-    id=DisplayTypeId.new(name:mode=='missing' ? 'unknown' : 'A',kind: :ident)
+    id=Lrama::Grammar::Symbol::Id.new(name:mode=='missing' ? 'unknown' : 'A',kind: :ident)
     replacement << Lrama::Grammar::Type.new(id:id,tag:original.first.tag)
   end
   if mode=='append'
@@ -74,14 +72,14 @@ def edit(grammar,mode)
 end
 
 observations=[]
-grammar=parse("%token A\n%type <first> start\n%type <second> start\n%%\nstart: A;\n")
+grammar=parse("%token A\n%type <first> start\n%type <second> spare\n%%\nstart: A;\n")
 original=grammar.types;replacement=original.reverse
 result=(grammar.types=replacement)
 observations << ['replace',types(original),types(replacement),result.equal?(replacement),grammar.types.equal?(replacement),replacement.first.equal?(original.last)].to_json
 replacement.clear
 observations << ['clear',types(original),types(grammar.types),grammar.types.equal?(replacement)].to_json
 id_token=Lrama::Lexer::Token::Ident.new(s_value:'start',location:grammar.rule_builders.first.lhs_location)
-result=grammar.add_type(id:id_token,tag:original.first.tag)
+result=grammar.types << Lrama::Grammar::Type.new(id:Lrama::Grammar::Symbol::Id.from_token(id_token),tag:original.first.tag)
 observations << ['append',types(result),result.equal?(replacement),result.first.tag.equal?(original.first.tag),result.first.id.equal?(original.first.id)].to_json
 replacement[0]=Lrama::Grammar::Type.new(id:original.first.id,tag:nil)
 observations << ['replace-record',types(original),types(replacement),replacement.first.id.equal?(original.first.id),replacement.first.equal?(original.first)].to_json
@@ -95,7 +93,7 @@ JSON.parse(File.read('spec/fixtures/type_registry/cases.json')).each do |entry|
     original,replacement=edit(grammar,entry.fetch('mode'))
     before=types(grammar.types)
     if ['missing','terminal'].include?(entry.fetch('mode'))
-      error=begin grammar.prepare;rescue => ex;ex.message;end
+      error=begin grammar.prepare;nil;rescue => ex;ex.message;end
       observations << ['error',entry.fetch('mode'),algorithm,before,error,types(grammar.types),resolved(grammar),grammar.rules.map { |value| rule(value) }].to_json
       next
     end

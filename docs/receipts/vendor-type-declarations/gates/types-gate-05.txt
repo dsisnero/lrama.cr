@@ -1,0 +1,3 @@
+bash spec/integration/vendor_warnings.sh
+default: complete warning observations and 98 real CLI workflows match frozen source.
+logos: complete warning observations and 98 real CLI workflows match frozen source.

@@ -1,0 +1,7 @@
+Pending explicit user approval: install SimpleCov 1.3.2 only into temp/vendor-rspec-gems,
+with GEM_SPEC_CACHE also under temp, to run unchanged frozen-source RSpec.
+Automatic approval review rejected the download/install because it introduces
+third-party code and contradicted the earlier local-dependencies-only check.
+No workaround installation was attempted after the rejection. Source collectors
+and C consumers execute the actual frozen implementation without this dependency.
+Full U0 main acceptance still requires the unchanged upstream suite.

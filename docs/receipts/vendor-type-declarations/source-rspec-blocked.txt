@@ -1,0 +1,30 @@
+Ignoring debug-1.11.2 because its extensions are not built. Try: gem pristine debug --version 1.11.2
+Ignoring erb-6.1.0 because its extensions are not built. Try: gem pristine erb --version 6.1.0
+Ignoring io-console-0.9.6 because its extensions are not built. Try: gem pristine io-console --version 0.9.6
+Ignoring json-2.18.0 because its extensions are not built. Try: gem pristine json --version 2.18.0
+Ignoring prism-1.9.0 because its extensions are not built. Try: gem pristine prism --version 1.9.0
+Ignoring prism-1.7.0 because its extensions are not built. Try: gem pristine prism --version 1.7.0
+Ignoring rbs-4.3.0 because its extensions are not built. Try: gem pristine rbs --version 4.3.0
+Ignoring debug-1.11.2 because its extensions are not built. Try: gem pristine debug --version 1.11.2
+Ignoring erb-6.1.0 because its extensions are not built. Try: gem pristine erb --version 6.1.0
+Ignoring io-console-0.9.6 because its extensions are not built. Try: gem pristine io-console --version 0.9.6
+Ignoring json-2.18.0 because its extensions are not built. Try: gem pristine json --version 2.18.0
+Ignoring prism-1.9.0 because its extensions are not built. Try: gem pristine prism --version 1.9.0
+Ignoring prism-1.7.0 because its extensions are not built. Try: gem pristine prism --version 1.7.0
+Ignoring rbs-4.3.0 because its extensions are not built. Try: gem pristine rbs --version 4.3.0
+
+An error occurred while loading spec_helper. - Did you mean?
+                    rspec ./spec/spec_helper.rb
+
+Failure/Error: require "simplecov"
+
+LoadError:
+  cannot load such file -- simplecov
+# ./spec/spec_helper.rb:9:in 'Kernel#require'
+# ./spec/spec_helper.rb:9:in '<top (required)>'
+# -e:1:in '<main>'
+No examples found.
+
+
+Finished in 0.0006 seconds (files took 0.47597 seconds to load)
+0 examples, 0 failures, 1 error occurred outside of examples

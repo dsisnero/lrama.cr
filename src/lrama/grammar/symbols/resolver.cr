@@ -84,9 +84,7 @@ module Lrama
 
         private def merge_term(sym, id, alias_name, tag, token_id, location)
           if tag && (previous_tag = sym.tag)
-            message = terminal_error("%type redeclaration for #{id.name}", location)
-            message += "\n" + previous_tag.location!.generate_error_message("previous declaration")
-            raise message
+            raise_type_redeclaration(id, previous_tag.location, location)
           end
           if token_id && sym.token_id && sym.token_id != token_id
             raise terminal_error("redefining code of token #{id.name}", location)
@@ -98,6 +96,15 @@ module Lrama
           sym.tag ||= tag
           sym.token_id = token_id if token_id
           sym
+        end
+
+        private def raise_type_redeclaration(id, previous, location)
+          if previous && location && {previous.first_line, previous.first_column} > {location.first_line, location.first_column}
+            previous, location = location, previous
+          end
+          message = terminal_error("%type redeclaration for #{id.name}", location)
+          message += "\n" + previous.generate_error_message("previous declaration") if previous
+          raise message
         end
 
         private def terminal_error(message : String, location : Lexer::Location?)
@@ -183,8 +190,11 @@ module Lrama
         end
 
         def fill_nterm_type(types : Array(Grammar::Type))
+          return if types.empty?
+          index = {} of {::Symbol, String} => Grammar::Symbol
+          @nterms.each { |symbol| index[{symbol.id.kind, symbol.id.name}] ||= symbol }
           types.each do |type|
-            nterm = find_nterm_by_id!(type.id)
+            nterm = index[{type.id.kind, type.id.name}]? || find_symbol_by_id!(type.id, location: type.location)
             nterm.tag = type.tag
           end
         end

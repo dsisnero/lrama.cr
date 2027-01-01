@@ -69,6 +69,7 @@ module Lrama
       @no_stdlib = false
       @locations = false
       @types = [] of Type
+      @type_locations = {} of String => Lexer::Location
       @precedences = [] of Precedence
       @start_nterm = nil
       @initial_action = nil
@@ -211,6 +212,14 @@ module Lrama
     def add_type(id : Grammar::Symbol::Id | Lexer::Token::Base, tag : Lexer::Token::Tag?)
       location = id.is_a?(Grammar::Symbol::Id) ? nil : id.location
       id = id.is_a?(Grammar::Symbol::Id) ? id : Grammar::Symbol::Id.from_token(id)
+      if previous = @type_locations[id.name]?
+        return @types unless tag
+
+        message = "%type redeclaration for #{id.name}"
+        message = location.generate_error_message(message) if location
+        raise ParseError.new(message + "\n" + previous.generate_error_message("previous declaration"))
+      end
+      @type_locations[id.name] = location if tag && location
       @types << Type.new(id: id, tag: tag, location: location)
     end
 

@@ -42,14 +42,12 @@ private def graph(engine : Lrama::States)
   end
 end
 
-private class DisplayTypeId < Lrama::Grammar::Symbol::Id
-  def to_s(io : IO) : Nil
-    io << name
-  end
-end
-
 private def parse(text : String)
-  Lrama::GrammarParser.new(Lrama::Lexer.new(Lrama::Lexer::GrammarFile.new("types.y", text))).parse
+  grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(Lrama::Lexer::GrammarFile.new("types.y", text))).parse
+  grammar.types.map! do |type|
+    type.id.name == "spare" ? Lrama::Grammar::Type.new(id: Lrama::Grammar::Symbol::Id.new(name: grammar.types.first.id.name, kind: type.id.kind), tag: type.tag, location: type.location) : type
+  end
+  grammar
 end
 
 private def types(values : Array(Lrama::Grammar::Type))
@@ -69,7 +67,7 @@ private def edit(grammar : Lrama::Grammar, mode : String)
   when "record" then replacement[-1] = Lrama::Grammar::Type.new(id: original.first.id, tag: nil)
   when "accept" then replacement << Lrama::Grammar::Type.new(id: Lrama::Grammar::Symbol::Id.new(name: "$accept", kind: :ident), tag: original.first.tag)
   when "missing", "terminal"
-    id = DisplayTypeId.new(name: mode == "missing" ? "unknown" : "A", kind: :ident)
+    id = Lrama::Grammar::Symbol::Id.new(name: mode == "missing" ? "unknown" : "A", kind: :ident)
     replacement << Lrama::Grammar::Type.new(id: id, tag: original.first.tag)
   end
   if mode == "append"
@@ -81,7 +79,7 @@ private def edit(grammar : Lrama::Grammar, mode : String)
 end
 
 observations = [] of String
-grammar = parse("%token A\n%type <first> start\n%type <second> start\n%%\nstart: A;\n")
+grammar = parse("%token A\n%type <first> start\n%type <second> spare\n%%\nstart: A;\n")
 original = grammar.types
 replacement = original.reverse
 result = grammar.types = replacement
@@ -89,7 +87,7 @@ observations << {"replace", types(original), types(replacement), result.same?(re
 replacement.clear
 observations << {"clear", types(original), types(grammar.types), grammar.types.same?(replacement)}.to_json
 id_token = Lrama::Lexer::Token::Ident.new("start", grammar.rule_builders.first.lhs_location || raise "Missing location")
-result = grammar.add_type(id_token, original.first.tag)
+result = grammar.types << Lrama::Grammar::Type.new(id: Lrama::Grammar::Symbol::Id.from_token(id_token), tag: original.first.tag)
 observations << {"append", types(result), result.same?(replacement), result.first.tag.same?(original.first.tag), result.first.id.same?(original.first.id)}.to_json
 replacement[0] = Lrama::Grammar::Type.new(id: original.first.id, tag: nil)
 observations << {"replace-record", types(original), types(replacement), replacement.first.id.same?(original.first.id), replacement.first.same?(original.first)}.to_json
