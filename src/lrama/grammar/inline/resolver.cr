@@ -68,7 +68,7 @@ module Lrama
             if idx == index
               call = token.is_a?(Node::RuleRhs::InstantiateRule) ? token.expression : token.as(Node::RuleRhs::Symbol).name
               if token.as(Node::RuleRhs::ValueNode).inline_ancestors.includes?(call)
-                raise token.location.generate_error_message("Recursive inline definition detected: #{call}.")
+                raise Validator::RecursiveInlineError.new(token.location.generate_error_message("Recursive inline definition detected: #{call}."))
               end
               args = token.is_a?(Node::RuleRhs::InstantiateRule) ? token.args : [] of Node::RuleRhs::Value
               bindings = @rule_builder.parameterized_resolver.bind(rule, args)

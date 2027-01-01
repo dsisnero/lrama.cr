@@ -561,3 +561,7 @@ spec-vendor-warnings:
 .PHONY: spec-vendor-parameter-errors
 spec-vendor-parameter-errors:
 	bash spec/integration/vendor_parameter_errors.sh
+
+.PHONY: spec-vendor-inline-recursion
+spec-vendor-inline-recursion:
+	bash spec/integration/vendor_inline_recursion.sh

@@ -1,4 +1,5 @@
 require "./spec_helper"
+require "json"
 
 private def registry_rule(name : String, inline = false)
   Lrama::Grammar::Parameterized::Rule.new(name, [] of Lrama::Lexer::Token::Base, [] of Lrama::Grammar::Parameterized::Rhs, is_inline: inline)
@@ -97,7 +98,9 @@ describe "Replaced registry inline validation" do
     grammar = Lrama::GrammarParser.new(Lrama::Lexer.new(Lrama::Lexer::GrammarFile.new("target.y", target))).parse
     definitions = Lrama::GrammarParser.new(Lrama::Lexer.new(Lrama::Lexer::GrammarFile.new("donor.y", donor))).parse.parameterized_rules
     grammar.parameterized_resolver.rules = definitions
-    expect_raises(Exception, "Recursive inline rule: spin") { grammar.registry_inline_validation_probe }
-    expect_raises(Exception, "Recursive inline rule: spin") { grammar.prepare }
+    source = File.read_lines("spec/fixtures/vendor/recursion/oracle.jsonl").map { |line| JSON.parse(line) }.find { |row| row["name"].as_s == "injected donor" } || raise "Missing source observation"
+    expected = source["value"][2].as_s
+    expect_raises(Lrama::Grammar::Inline::Validator::RecursiveInlineError) { grammar.registry_inline_validation_probe }.message.should eq(expected)
+    expect_raises(Lrama::Grammar::Inline::Validator::RecursiveInlineError) { grammar.prepare }.message.should eq(expected)
   end
 end

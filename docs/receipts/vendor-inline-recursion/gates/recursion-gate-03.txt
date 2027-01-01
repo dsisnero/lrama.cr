@@ -1,0 +1,4 @@
+bash spec/integration/vendor_current.sh
+default: 121 complete metadata/trace observations and 24 native CLI traces match frozen-source API output (documented alias adapter).
+logos: 121 complete metadata/trace observations and 24 native CLI traces match frozen-source API output (documented alias adapter).
+39 report/Rule-gate explicit traces are revalidated against actual frozen source.

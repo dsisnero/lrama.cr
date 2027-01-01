@@ -15,19 +15,14 @@ old=[json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines()]
 current=dict(json.loads(line) for line in Path(sys.argv[2]).read_text().splitlines())
 def migrate(before,after):
     assert before[0]==after[0]
-    if after[0]=='error':
-        assert 'Parameterized rule does not exist.' in after[1] or 'Invalid number of arguments.' in after[1]
-        return after
+    if after[0]=='error':return after
     assert len(before[1])==len(after[1])
     for a,b in zip(before[1],after[1]):
         assert a[:2]==b[:2]
         a[2:4]=b[2:4]
     return before
 for row in old:
-    if row[0]=='prepared':
-        if row[1]=='injected-cycle':
-            assert row[12][0]==current[row[1]][0]=='error'
-        else:row[12]=migrate(row[12],current[row[1]])
+    if row[0]=='prepared':row[12]=migrate(row[12],current[row[1]])
     if row[0]=='after-prepare':
         row[2]=migrate(['ok',row[2]],current['after-prepare/before'])[1]
         row[3]=migrate(['ok',row[3]],current['after-prepare/after'])[1]

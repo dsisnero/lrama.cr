@@ -1,0 +1,722 @@
+[
+  {
+    "name": "direct/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%%\nstart: spin(A);\n"
+  },
+  {
+    "name": "direct/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%%\nstart: spin(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "direct/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%%\nstart: spin(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "bare direct/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline spin: spin;\n%%\nstart: spin;\n"
+  },
+  {
+    "name": "bare direct/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin: spin;\n%%\nstart: spin;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "bare direct/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin: spin;\n%%\nstart: spin;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "unused direct/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%%\nstart: A;\n"
+  },
+  {
+    "name": "unused direct/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%%\nstart: A;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "unused direct/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%%\nstart: A;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "mutual/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline first(X): second(X);\n%rule %inline second(X): first(X);\n%%\nstart: first(A);\n"
+  },
+  {
+    "name": "mutual/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline first(X): second(X);\n%rule %inline second(X): first(X);\n%%\nstart: first(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "mutual/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline first(X): second(X);\n%rule %inline second(X): first(X);\n%%\nstart: first(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "prefix path/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline outer(X): first(X);\n%rule %inline first(X): second(X);\n%rule %inline second(X): first(X);\n%%\nstart: outer(A);\n"
+  },
+  {
+    "name": "prefix path/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline outer(X): first(X);\n%rule %inline first(X): second(X);\n%rule %inline second(X): first(X);\n%%\nstart: outer(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "prefix path/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline outer(X): first(X);\n%rule %inline first(X): second(X);\n%rule %inline second(X): first(X);\n%%\nstart: outer(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "used argument/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline bar: A | identity(bar);\n%%\nstart: bar;\n"
+  },
+  {
+    "name": "used argument/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline bar: A | identity(bar);\n%%\nstart: bar;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "used argument/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline bar: A | identity(bar);\n%%\nstart: bar;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "growing inline/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline grow(X): identity(grow(identity(X)));\n%%\nstart: grow(A);\n"
+  },
+  {
+    "name": "growing inline/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline grow(X): identity(grow(identity(X)));\n%%\nstart: grow(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "growing inline/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline grow(X): identity(grow(identity(X)));\n%%\nstart: grow(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "applied overload/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline apply(F,X): F(X);\n%rule %inline loop(X,Y): X Y;\n%rule %inline loop(X): apply(loop,X);\n%%\nstart: loop(A);\n"
+  },
+  {
+    "name": "applied overload/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline apply(F,X): F(X);\n%rule %inline loop(X,Y): X Y;\n%rule %inline loop(X): apply(loop,X);\n%%\nstart: loop(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "applied overload/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline apply(F,X): F(X);\n%rule %inline loop(X,Y): X Y;\n%rule %inline loop(X): apply(loop,X);\n%%\nstart: loop(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "apply self/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline apply(F): F(F);\n%%\nstart: apply(apply);\n"
+  },
+  {
+    "name": "apply self/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline apply(F): F(F);\n%%\nstart: apply(apply);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "apply self/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline apply(F): F(F);\n%%\nstart: apply(apply);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "higher order a X/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline a: apply(w);\n%rule %inline apply(F): F(A);\n%rule %inline w(X): a X;\n%%\nstart: a;\n"
+  },
+  {
+    "name": "higher order a X/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline a: apply(w);\n%rule %inline apply(F): F(A);\n%rule %inline w(X): a X;\n%%\nstart: a;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "higher order a X/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline a: apply(w);\n%rule %inline apply(F): F(A);\n%rule %inline w(X): a X;\n%%\nstart: a;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "higher order X | a/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline a: apply(w);\n%rule %inline apply(F): F(A);\n%rule %inline w(X): X | a;\n%%\nstart: a;\n"
+  },
+  {
+    "name": "higher order X | a/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline a: apply(w);\n%rule %inline apply(F): F(A);\n%rule %inline w(X): X | a;\n%%\nstart: a;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "higher order X | a/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline a: apply(w);\n%rule %inline apply(F): F(A);\n%rule %inline w(X): X | a;\n%%\nstart: a;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "discarded cycle/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline discard(X): A;\n%rule %inline bar: discard(bar);\n%%\nstart: bar;\n"
+  },
+  {
+    "name": "discarded cycle/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline discard(X): A;\n%rule %inline bar: discard(bar);\n%%\nstart: bar;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "discarded cycle/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline discard(X): A;\n%rule %inline bar: discard(bar);\n%%\nstart: bar;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "nested same rule/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline twice: identity(identity(A));\n%%\nstart: twice;\n"
+  },
+  {
+    "name": "nested same rule/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline twice: identity(identity(A));\n%%\nstart: twice;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "nested same rule/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline twice: identity(identity(A));\n%%\nstart: twice;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "parameter shadows global/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline hold(hold): hold;\n%%\nstart: hold(A);\n"
+  },
+  {
+    "name": "parameter shadows global/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline hold(hold): hold;\n%%\nstart: hold(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "parameter shadows global/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline hold(hold): hold;\n%%\nstart: hold(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "applied parameter shadows global/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline f(f): f(A);\n%rule %inline identity(X): X;\n%%\nstart: f(identity);\n"
+  },
+  {
+    "name": "applied parameter shadows global/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline f(f): f(A);\n%rule %inline identity(X): X;\n%%\nstart: f(identity);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "applied parameter shadows global/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline f(f): f(A);\n%rule %inline identity(X): X;\n%%\nstart: f(identity);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "unused second argument/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline take(X,Y): X;\n%rule %inline bar: take(A,bar);\n%%\nstart: bar;\n"
+  },
+  {
+    "name": "unused second argument/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline take(X,Y): X;\n%rule %inline bar: take(A,bar);\n%%\nstart: bar;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "unused second argument/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline take(X,Y): X;\n%rule %inline bar: take(A,bar);\n%%\nstart: bar;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "used second argument/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline take(X,Y): Y;\n%rule %inline bar: take(A,bar);\n%%\nstart: bar;\n"
+  },
+  {
+    "name": "used second argument/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline take(X,Y): Y;\n%rule %inline bar: take(A,bar);\n%%\nstart: bar;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "used second argument/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline take(X,Y): Y;\n%rule %inline bar: take(A,bar);\n%%\nstart: bar;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "suffix argument/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline bar: identity(bar)?;\n%%\nstart: bar;\n"
+  },
+  {
+    "name": "suffix argument/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline bar: identity(bar)?;\n%%\nstart: bar;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "suffix argument/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline bar: identity(bar)?;\n%%\nstart: bar;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "ordinary opaque/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule loop(X): X | loop(X) X;\n%rule %inline top(X): loop(X);\n%%\nstart: top(A);\n"
+  },
+  {
+    "name": "ordinary opaque/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule loop(X): X | loop(X) X;\n%rule %inline top(X): loop(X);\n%%\nstart: top(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "ordinary opaque/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule loop(X): X | loop(X) X;\n%rule %inline top(X): loop(X);\n%%\nstart: top(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "later ordinary shadows/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%rule spin(X): X;\n%%\nstart: spin(A);\n"
+  },
+  {
+    "name": "later ordinary shadows/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%rule spin(X): X;\n%%\nstart: spin(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "later ordinary shadows/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%rule spin(X): X;\n%%\nstart: spin(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "later inline shadows/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule spin(X): X;\n%rule %inline spin(X): spin(X);\n%%\nstart: spin(A);\n"
+  },
+  {
+    "name": "later inline shadows/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule spin(X): X;\n%rule %inline spin(X): spin(X);\n%%\nstart: spin(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "later inline shadows/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule spin(X): X;\n%rule %inline spin(X): spin(X);\n%%\nstart: spin(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "overloaded noncycle/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline one(X): X;\n%rule %inline one(X,Y): one(X) Y;\n%%\nstart: one(A,B);\n"
+  },
+  {
+    "name": "overloaded noncycle/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline one(X): X;\n%rule %inline one(X,Y): one(X) Y;\n%%\nstart: one(A,B);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "overloaded noncycle/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline one(X): X;\n%rule %inline one(X,Y): one(X) Y;\n%%\nstart: one(A,B);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "inline start/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%start inlined\n%rule %inline inlined: A;\n%%\nfallback: A;\n"
+  },
+  {
+    "name": "inline start/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%start inlined\n%rule %inline inlined: A;\n%%\nfallback: A;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "inline start/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%start inlined\n%rule %inline inlined: A;\n%%\nfallback: A;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "ordinary start same arity name/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%start start\n%rule %inline start(X): X;\n%%\nstart: A;\n"
+  },
+  {
+    "name": "ordinary start same arity name/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%start start\n%rule %inline start(X): X;\n%%\nstart: A;\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "ordinary start same arity name/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%start start\n%rule %inline start(X): X;\n%%\nstart: A;\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "after section/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%%\nstart: bar;\n%rule %inline identity(X): X;\n%rule %inline bar: A | identity(bar);\n"
+  },
+  {
+    "name": "after section/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%%\nstart: bar;\n%rule %inline identity(X): X;\n%rule %inline bar: A | identity(bar);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "after section/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%%\nstart: bar;\n%rule %inline identity(X): X;\n%rule %inline bar: A | identity(bar);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "CRLF direct/prepare",
+    "kind": "prepare",
+    "text": "%token A B\r\n%rule %inline spin(X): spin(X);\r\n%%\r\nstart: spin(A);\r\n"
+  },
+  {
+    "name": "CRLF direct/lalr",
+    "kind": "cli",
+    "text": "%token A B\r\n%rule %inline spin(X): spin(X);\r\n%%\r\nstart: spin(A);\r\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "CRLF direct/ielr",
+    "kind": "cli",
+    "text": "%token A B\r\n%rule %inline spin(X): spin(X);\r\n%%\r\nstart: spin(A);\r\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "multiline/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline spin(X):\n spin(\n X\n );\n%%\nstart: spin(A);\n"
+  },
+  {
+    "name": "multiline/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X):\n spin(\n X\n );\n%%\nstart: spin(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "multiline/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X):\n spin(\n X\n );\n%%\nstart: spin(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "repeated alternatives/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline spin(X): A | spin(X) | spin(X);\n%%\nstart: spin(A);\n"
+  },
+  {
+    "name": "repeated alternatives/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X): A | spin(X) | spin(X);\n%%\nstart: spin(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "repeated alternatives/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X): A | spin(X) | spin(X);\n%%\nstart: spin(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "tagged alias/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline spin(X)<i>: spin(X)[part]<i>;\n%%\nstart: spin(A);\n"
+  },
+  {
+    "name": "tagged alias/lalr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X)<i>: spin(X)[part]<i>;\n%%\nstart: spin(A);\n",
+    "mode": "lalr"
+  },
+  {
+    "name": "tagged alias/ielr",
+    "kind": "cli",
+    "text": "%token A B\n%rule %inline spin(X)<i>: spin(X)[part]<i>;\n%%\nstart: spin(A);\n",
+    "mode": "ielr"
+  },
+  {
+    "name": "growing ordinary limit/prepare",
+    "kind": "prepare",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule nest(X): nest(identity(X));\n%%\nstart: nest(A);\n"
+  },
+  {
+    "name": "direct/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%%\nstart: spin(A);\n",
+    "no_inline": false
+  },
+  {
+    "name": "direct/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%%\nstart: spin(A);\n",
+    "no_inline": true
+  },
+  {
+    "name": "bare direct/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline spin: spin;\n%%\nstart: spin;\n",
+    "no_inline": false
+  },
+  {
+    "name": "bare direct/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline spin: spin;\n%%\nstart: spin;\n",
+    "no_inline": true
+  },
+  {
+    "name": "unused direct/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%%\nstart: A;\n",
+    "no_inline": false
+  },
+  {
+    "name": "unused direct/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline spin(X): spin(X);\n%%\nstart: A;\n",
+    "no_inline": true
+  },
+  {
+    "name": "mutual/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline first(X): second(X);\n%rule %inline second(X): first(X);\n%%\nstart: first(A);\n",
+    "no_inline": false
+  },
+  {
+    "name": "mutual/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline first(X): second(X);\n%rule %inline second(X): first(X);\n%%\nstart: first(A);\n",
+    "no_inline": true
+  },
+  {
+    "name": "prefix path/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline outer(X): first(X);\n%rule %inline first(X): second(X);\n%rule %inline second(X): first(X);\n%%\nstart: outer(A);\n",
+    "no_inline": false
+  },
+  {
+    "name": "prefix path/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline outer(X): first(X);\n%rule %inline first(X): second(X);\n%rule %inline second(X): first(X);\n%%\nstart: outer(A);\n",
+    "no_inline": true
+  },
+  {
+    "name": "used argument/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline bar: A | identity(bar);\n%%\nstart: bar;\n",
+    "no_inline": false
+  },
+  {
+    "name": "used argument/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline bar: A | identity(bar);\n%%\nstart: bar;\n",
+    "no_inline": true
+  },
+  {
+    "name": "growing inline/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline grow(X): identity(grow(identity(X)));\n%%\nstart: grow(A);\n",
+    "no_inline": false
+  },
+  {
+    "name": "growing inline/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline grow(X): identity(grow(identity(X)));\n%%\nstart: grow(A);\n",
+    "no_inline": true
+  },
+  {
+    "name": "applied overload/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline apply(F,X): F(X);\n%rule %inline loop(X,Y): X Y;\n%rule %inline loop(X): apply(loop,X);\n%%\nstart: loop(A);\n",
+    "no_inline": false
+  },
+  {
+    "name": "applied overload/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline apply(F,X): F(X);\n%rule %inline loop(X,Y): X Y;\n%rule %inline loop(X): apply(loop,X);\n%%\nstart: loop(A);\n",
+    "no_inline": true
+  },
+  {
+    "name": "apply self/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline apply(F): F(F);\n%%\nstart: apply(apply);\n",
+    "no_inline": false
+  },
+  {
+    "name": "apply self/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline apply(F): F(F);\n%%\nstart: apply(apply);\n",
+    "no_inline": true
+  },
+  {
+    "name": "higher order a X/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline a: apply(w);\n%rule %inline apply(F): F(A);\n%rule %inline w(X): a X;\n%%\nstart: a;\n",
+    "no_inline": false
+  },
+  {
+    "name": "higher order a X/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline a: apply(w);\n%rule %inline apply(F): F(A);\n%rule %inline w(X): a X;\n%%\nstart: a;\n",
+    "no_inline": true
+  },
+  {
+    "name": "higher order X | a/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline a: apply(w);\n%rule %inline apply(F): F(A);\n%rule %inline w(X): X | a;\n%%\nstart: a;\n",
+    "no_inline": false
+  },
+  {
+    "name": "higher order X | a/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline a: apply(w);\n%rule %inline apply(F): F(A);\n%rule %inline w(X): X | a;\n%%\nstart: a;\n",
+    "no_inline": true
+  },
+  {
+    "name": "discarded cycle/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline discard(X): A;\n%rule %inline bar: discard(bar);\n%%\nstart: bar;\n",
+    "no_inline": false
+  },
+  {
+    "name": "discarded cycle/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline discard(X): A;\n%rule %inline bar: discard(bar);\n%%\nstart: bar;\n",
+    "no_inline": true
+  },
+  {
+    "name": "nested same rule/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline twice: identity(identity(A));\n%%\nstart: twice;\n",
+    "no_inline": false
+  },
+  {
+    "name": "nested same rule/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline identity(X): X;\n%rule %inline twice: identity(identity(A));\n%%\nstart: twice;\n",
+    "no_inline": true
+  },
+  {
+    "name": "parameter shadows global/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline hold(hold): hold;\n%%\nstart: hold(A);\n",
+    "no_inline": false
+  },
+  {
+    "name": "parameter shadows global/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline hold(hold): hold;\n%%\nstart: hold(A);\n",
+    "no_inline": true
+  },
+  {
+    "name": "applied parameter shadows global/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline f(f): f(A);\n%rule %inline identity(X): X;\n%%\nstart: f(identity);\n",
+    "no_inline": false
+  },
+  {
+    "name": "applied parameter shadows global/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline f(f): f(A);\n%rule %inline identity(X): X;\n%%\nstart: f(identity);\n",
+    "no_inline": true
+  },
+  {
+    "name": "unused second argument/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline take(X,Y): X;\n%rule %inline bar: take(A,bar);\n%%\nstart: bar;\n",
+    "no_inline": false
+  },
+  {
+    "name": "unused second argument/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline take(X,Y): X;\n%rule %inline bar: take(A,bar);\n%%\nstart: bar;\n",
+    "no_inline": true
+  },
+  {
+    "name": "used second argument/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline take(X,Y): Y;\n%rule %inline bar: take(A,bar);\n%%\nstart: bar;\n",
+    "no_inline": false
+  },
+  {
+    "name": "used second argument/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%rule %inline take(X,Y): Y;\n%rule %inline bar: take(A,bar);\n%%\nstart: bar;\n",
+    "no_inline": true
+  },
+  {
+    "name": "start/validator/False",
+    "kind": "validator",
+    "text": "%token A B\n%start inlined\n%rule %inline inlined: A;\n%%\nfallback: A;\n",
+    "no_inline": false
+  },
+  {
+    "name": "start/validator/True",
+    "kind": "validator",
+    "text": "%token A B\n%start inlined\n%rule %inline inlined: A;\n%%\nfallback: A;\n",
+    "no_inline": true
+  },
+  {
+    "name": "injected donor",
+    "kind": "injected",
+    "text": "%token A B\n\n%%\nstart: spin(A);\n",
+    "donor": "%token A B\n%rule %inline spin(X): spin(X);\n%%\ndonor: A;\n"
+  }
+]

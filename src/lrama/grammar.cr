@@ -455,28 +455,7 @@ module Lrama
     end
 
     private def validate_inline_rules!
-      visiting = {} of Parameterized::Rule => Bool
-      visited = {} of Parameterized::Rule => Bool
-      parameterized_rules.select(&.inline?).each do |rule|
-        validate_inline_rule!(rule, visiting, visited)
-      end
-    end
-
-    private def validate_inline_rule!(rule : Parameterized::Rule, visiting : Hash(Parameterized::Rule, Bool), visited : Hash(Parameterized::Rule, Bool))
-      return if visited[rule]?
-      raise "Recursive inline rule: #{rule.name}" if visiting[rule]?
-
-      visiting[rule] = true
-      rule.rhs.each do |rhs|
-        rhs.symbols.each do |symbol|
-          next if rule.parameters.any? { |parameter| parameter.s_value == symbol.name }
-          if inline_rule = @parameterized_resolver.find_inline(symbol)
-            validate_inline_rule!(inline_rule, visiting, visited)
-          end
-        end
-      end
-      visiting.delete(rule)
-      visited[rule] = true
+      Inline::Validator.new(@parameterized_resolver, @start_nterm).validate!
     end
 
     def normalize_rules

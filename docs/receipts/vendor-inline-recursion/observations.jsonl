@@ -1,0 +1,125 @@
+{"name":"direct/prepare","value":["error","recursive","recursion.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n"]}
+{"name":"direct/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n",false,false]}
+{"name":"direct/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n",false,false]}
+{"name":"bare direct/prepare","value":["error","recursive","recursion.y:2:20: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin: spin;\n     |                     ^~~~\n"]}
+{"name":"bare direct/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:2:20: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin: spin;\n     |                     ^~~~\n",false,false]}
+{"name":"bare direct/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:2:20: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin: spin;\n     |                     ^~~~\n",false,false]}
+{"name":"unused direct/prepare","value":["error","recursive","recursion.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n"]}
+{"name":"unused direct/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n",false,false]}
+{"name":"unused direct/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n",false,false]}
+{"name":"mutual/prepare","value":["error","recursive","recursion.y:3:25: Recursive inline definition detected: first -> second -> first.\n   3 | %rule %inline second(X): first(X);\n     |                          ^~~~~~~~\n"]}
+{"name":"mutual/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:3:25: Recursive inline definition detected: first -> second -> first.\n   3 | %rule %inline second(X): first(X);\n     |                          ^~~~~~~~\n",false,false]}
+{"name":"mutual/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:3:25: Recursive inline definition detected: first -> second -> first.\n   3 | %rule %inline second(X): first(X);\n     |                          ^~~~~~~~\n",false,false]}
+{"name":"prefix path/prepare","value":["error","recursive","recursion.y:4:25: Recursive inline definition detected: outer -> first -> second -> first.\n   4 | %rule %inline second(X): first(X);\n     |                          ^~~~~~~~\n"]}
+{"name":"prefix path/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:4:25: Recursive inline definition detected: outer -> first -> second -> first.\n   4 | %rule %inline second(X): first(X);\n     |                          ^~~~~~~~\n",false,false]}
+{"name":"prefix path/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:4:25: Recursive inline definition detected: outer -> first -> second -> first.\n   4 | %rule %inline second(X): first(X);\n     |                          ^~~~~~~~\n",false,false]}
+{"name":"used argument/prepare","value":["error","recursive","recursion.y:3:32: Recursive inline definition detected: bar -> bar.\n   3 | %rule %inline bar: A | identity(bar);\n     |                                 ^~~\n"]}
+{"name":"used argument/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:3:32: Recursive inline definition detected: bar -> bar.\n   3 | %rule %inline bar: A | identity(bar);\n     |                                 ^~~\n",false,false]}
+{"name":"used argument/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:3:32: Recursive inline definition detected: bar -> bar.\n   3 | %rule %inline bar: A | identity(bar);\n     |                                 ^~~\n",false,false]}
+{"name":"growing inline/prepare","value":["error","recursive","recursion.y:3:32: Recursive inline definition detected: grow -> grow.\n   3 | %rule %inline grow(X): identity(grow(identity(X)));\n     |                                 ^~~~~~~~~~~~~~~~~\n"]}
+{"name":"growing inline/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:3:32: Recursive inline definition detected: grow -> grow.\n   3 | %rule %inline grow(X): identity(grow(identity(X)));\n     |                                 ^~~~~~~~~~~~~~~~~\n",false,false]}
+{"name":"growing inline/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:3:32: Recursive inline definition detected: grow -> grow.\n   3 | %rule %inline grow(X): identity(grow(identity(X)));\n     |                                 ^~~~~~~~~~~~~~~~~\n",false,false]}
+{"name":"applied overload/prepare","value":["error","recursive","recursion.y:2:26: Recursive inline definition detected: loop(A).\n   2 | %rule %inline apply(F,X): F(X);\n     |                           ^~~~\n"]}
+{"name":"applied overload/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:2:26: Recursive inline definition detected: loop(A).\n   2 | %rule %inline apply(F,X): F(X);\n     |                           ^~~~\n",false,false]}
+{"name":"applied overload/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:2:26: Recursive inline definition detected: loop(A).\n   2 | %rule %inline apply(F,X): F(X);\n     |                           ^~~~\n",false,false]}
+{"name":"apply self/prepare","value":["error","recursive","recursion.y:2:24: Recursive inline definition detected: apply(apply).\n   2 | %rule %inline apply(F): F(F);\n     |                         ^~~~\n"]}
+{"name":"apply self/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:2:24: Recursive inline definition detected: apply(apply).\n   2 | %rule %inline apply(F): F(F);\n     |                         ^~~~\n",false,false]}
+{"name":"apply self/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:2:24: Recursive inline definition detected: apply(apply).\n   2 | %rule %inline apply(F): F(F);\n     |                         ^~~~\n",false,false]}
+{"name":"higher order a X/prepare","value":["error","recursive","recursion.y:4:20: Recursive inline definition detected: a.\n   4 | %rule %inline w(X): a X;\n     |                     ^\n"]}
+{"name":"higher order a X/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:4:20: Recursive inline definition detected: a.\n   4 | %rule %inline w(X): a X;\n     |                     ^\n",false,false]}
+{"name":"higher order a X/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:4:20: Recursive inline definition detected: a.\n   4 | %rule %inline w(X): a X;\n     |                     ^\n",false,false]}
+{"name":"higher order X | a/prepare","value":["error","recursive","recursion.y:4:24: Recursive inline definition detected: a.\n   4 | %rule %inline w(X): X | a;\n     |                         ^\n"]}
+{"name":"higher order X | a/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:4:24: Recursive inline definition detected: a.\n   4 | %rule %inline w(X): X | a;\n     |                         ^\n",false,false]}
+{"name":"higher order X | a/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:4:24: Recursive inline definition detected: a.\n   4 | %rule %inline w(X): X | a;\n     |                         ^\n",false,false]}
+{"name":"discarded cycle/prepare","value":["ok",[["$accept",["start","YYEOF"]],["start",["A"]]]]}
+{"name":"discarded cycle/lalr","value":[0,"","",true,true]}
+{"name":"discarded cycle/ielr","value":[0,"","",true,true]}
+{"name":"nested same rule/prepare","value":["ok",[["$accept",["start","YYEOF"]],["start",["A"]]]]}
+{"name":"nested same rule/lalr","value":[0,"","",true,true]}
+{"name":"nested same rule/ielr","value":[0,"","",true,true]}
+{"name":"parameter shadows global/prepare","value":["ok",[["$accept",["start","YYEOF"]],["start",["A"]]]]}
+{"name":"parameter shadows global/lalr","value":[0,"","",true,true]}
+{"name":"parameter shadows global/ielr","value":[0,"","",true,true]}
+{"name":"applied parameter shadows global/prepare","value":["ok",[["$accept",["start","YYEOF"]],["start",["A"]]]]}
+{"name":"applied parameter shadows global/lalr","value":[0,"","",true,true]}
+{"name":"applied parameter shadows global/ielr","value":[0,"","",true,true]}
+{"name":"unused second argument/prepare","value":["ok",[["$accept",["start","YYEOF"]],["start",["A"]]]]}
+{"name":"unused second argument/lalr","value":[0,"","",true,true]}
+{"name":"unused second argument/ielr","value":[0,"","",true,true]}
+{"name":"used second argument/prepare","value":["error","recursive","recursion.y:3:26: Recursive inline definition detected: bar -> bar.\n   3 | %rule %inline bar: take(A,bar);\n     |                           ^~~\n"]}
+{"name":"used second argument/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:3:26: Recursive inline definition detected: bar -> bar.\n   3 | %rule %inline bar: take(A,bar);\n     |                           ^~~\n",false,false]}
+{"name":"used second argument/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:3:26: Recursive inline definition detected: bar -> bar.\n   3 | %rule %inline bar: take(A,bar);\n     |                           ^~~\n",false,false]}
+{"name":"suffix argument/prepare","value":["error","other","recursion.y:3:19: Parameterized rule does not exist. `option`\n   3 | %rule %inline bar: identity(bar)?;\n     |                    ^~~~~~~~~~~~~~\n"]}
+{"name":"suffix argument/lalr","value":[0,"","",true,true]}
+{"name":"suffix argument/ielr","value":[0,"","",true,true]}
+{"name":"ordinary opaque/prepare","value":["ok",[["$accept",["start","YYEOF"]],["loop_A",["A"]],["loop_A",["loop_A","A"]],["start",["loop_A"]]]]}
+{"name":"ordinary opaque/lalr","value":[0,"","",true,true]}
+{"name":"ordinary opaque/ielr","value":[0,"","",true,true]}
+{"name":"later ordinary shadows/prepare","value":["ok",[["$accept",["start","YYEOF"]],["spin_A",["A"]],["start",["spin_A"]]]]}
+{"name":"later ordinary shadows/lalr","value":[0,"","",true,true]}
+{"name":"later ordinary shadows/ielr","value":[0,"","",true,true]}
+{"name":"later inline shadows/prepare","value":["error","recursive","recursion.y:3:23: Recursive inline definition detected: spin -> spin.\n   3 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n"]}
+{"name":"later inline shadows/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:3:23: Recursive inline definition detected: spin -> spin.\n   3 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n",false,false]}
+{"name":"later inline shadows/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:3:23: Recursive inline definition detected: spin -> spin.\n   3 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n",false,false]}
+{"name":"overloaded noncycle/prepare","value":["ok",[["$accept",["start","YYEOF"]],["start",["A","B"]]]]}
+{"name":"overloaded noncycle/lalr","value":[0,"","",true,true]}
+{"name":"overloaded noncycle/ielr","value":[0,"","",true,true]}
+{"name":"inline start/prepare","value":["error","start","recursion.y:2:7: Start symbol 'inlined' cannot be declared as inline.\n   2 | %start inlined\n     |        ^~~~~~~\n"]}
+{"name":"inline start/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:2:7: Start symbol 'inlined' cannot be declared as inline.\n   2 | %start inlined\n     |        ^~~~~~~\n",false,false]}
+{"name":"inline start/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:2:7: Start symbol 'inlined' cannot be declared as inline.\n   2 | %start inlined\n     |        ^~~~~~~\n",false,false]}
+{"name":"ordinary start same arity name/prepare","value":["ok",[["$accept",["start","YYEOF"]],["start",["A"]]]]}
+{"name":"ordinary start same arity name/lalr","value":[0,"","",true,true]}
+{"name":"ordinary start same arity name/ielr","value":[0,"","",true,true]}
+{"name":"after section/prepare","value":["error","recursive","recursion.y:5:32: Recursive inline definition detected: bar -> bar.\n   5 | %rule %inline bar: A | identity(bar);\n     |                                 ^~~\n"]}
+{"name":"after section/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:5:32: Recursive inline definition detected: bar -> bar.\n   5 | %rule %inline bar: A | identity(bar);\n     |                                 ^~~\n",false,false]}
+{"name":"after section/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:5:32: Recursive inline definition detected: bar -> bar.\n   5 | %rule %inline bar: A | identity(bar);\n     |                                 ^~~\n",false,false]}
+{"name":"CRLF direct/prepare","value":["error","recursive","recursion.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\r\n     |                        ^~~~~~~\n"]}
+{"name":"CRLF direct/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\r\n     |                        ^~~~~~~\n",false,false]}
+{"name":"CRLF direct/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\r\n     |                        ^~~~~~~\n",false,false]}
+{"name":"multiline/prepare","value":["error","recursive","recursion.y:3:1: Recursive inline definition detected: spin -> spin.\n   3 |  spin(\n X\n );\n     |  ^\n"]}
+{"name":"multiline/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:3:1: Recursive inline definition detected: spin -> spin.\n   3 |  spin(\n X\n );\n     |  ^\n",false,false]}
+{"name":"multiline/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:3:1: Recursive inline definition detected: spin -> spin.\n   3 |  spin(\n X\n );\n     |  ^\n",false,false]}
+{"name":"repeated alternatives/prepare","value":["error","recursive","recursion.y:2:27: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): A | spin(X) | spin(X);\n     |                            ^~~~~~~\n"]}
+{"name":"repeated alternatives/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:2:27: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): A | spin(X) | spin(X);\n     |                            ^~~~~~~\n",false,false]}
+{"name":"repeated alternatives/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:2:27: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): A | spin(X) | spin(X);\n     |                            ^~~~~~~\n",false,false]}
+{"name":"tagged alias/prepare","value":["error","recursive","recursion.y:2:26: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X)<i>: spin(X)[part]<i>;\n     |                           ^~~~~~~~~~~~~~~~\n"]}
+{"name":"tagged alias/lalr","value":[1,"","temp/vendor-inline-recursion/input.y:2:26: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X)<i>: spin(X)[part]<i>;\n     |                           ^~~~~~~~~~~~~~~~\n",false,false]}
+{"name":"tagged alias/ielr","value":[1,"","temp/vendor-inline-recursion/input.y:2:26: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X)<i>: spin(X)[part]<i>;\n     |                           ^~~~~~~~~~~~~~~~\n",false,false]}
+{"name":"growing ordinary limit/prepare","value":["error","other","recursion.y:3:15: Expansion of parameterized rule `nest` exceeds 200 symbols\n   3 | %rule nest(X): nest(identity(X));\n     |                ^~~~~~~~~~~~~~~~~\n"]}
+{"name":"direct/validator/False","value":[["error","recursive","recursion.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n"],["error","recursive","recursion.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n"]]}
+{"name":"direct/validator/True","value":[["ok"],["ok"]]}
+{"name":"bare direct/validator/False","value":[["error","recursive","recursion.y:2:20: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin: spin;\n     |                     ^~~~\n"],["error","recursive","recursion.y:2:20: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin: spin;\n     |                     ^~~~\n"]]}
+{"name":"bare direct/validator/True","value":[["ok"],["ok"]]}
+{"name":"unused direct/validator/False","value":[["error","recursive","recursion.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n"],["error","recursive","recursion.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n"]]}
+{"name":"unused direct/validator/True","value":[["ok"],["ok"]]}
+{"name":"mutual/validator/False","value":[["error","recursive","recursion.y:3:25: Recursive inline definition detected: first -> second -> first.\n   3 | %rule %inline second(X): first(X);\n     |                          ^~~~~~~~\n"],["error","recursive","recursion.y:3:25: Recursive inline definition detected: first -> second -> first.\n   3 | %rule %inline second(X): first(X);\n     |                          ^~~~~~~~\n"]]}
+{"name":"mutual/validator/True","value":[["ok"],["ok"]]}
+{"name":"prefix path/validator/False","value":[["error","recursive","recursion.y:4:25: Recursive inline definition detected: outer -> first -> second -> first.\n   4 | %rule %inline second(X): first(X);\n     |                          ^~~~~~~~\n"],["error","recursive","recursion.y:4:25: Recursive inline definition detected: outer -> first -> second -> first.\n   4 | %rule %inline second(X): first(X);\n     |                          ^~~~~~~~\n"]]}
+{"name":"prefix path/validator/True","value":[["ok"],["ok"]]}
+{"name":"used argument/validator/False","value":[["error","recursive","recursion.y:3:32: Recursive inline definition detected: bar -> bar.\n   3 | %rule %inline bar: A | identity(bar);\n     |                                 ^~~\n"],["error","recursive","recursion.y:3:32: Recursive inline definition detected: bar -> bar.\n   3 | %rule %inline bar: A | identity(bar);\n     |                                 ^~~\n"]]}
+{"name":"used argument/validator/True","value":[["ok"],["ok"]]}
+{"name":"growing inline/validator/False","value":[["error","recursive","recursion.y:3:32: Recursive inline definition detected: grow -> grow.\n   3 | %rule %inline grow(X): identity(grow(identity(X)));\n     |                                 ^~~~~~~~~~~~~~~~~\n"],["error","recursive","recursion.y:3:32: Recursive inline definition detected: grow -> grow.\n   3 | %rule %inline grow(X): identity(grow(identity(X)));\n     |                                 ^~~~~~~~~~~~~~~~~\n"]]}
+{"name":"growing inline/validator/True","value":[["ok"],["ok"]]}
+{"name":"applied overload/validator/False","value":[["ok"],["ok"]]}
+{"name":"applied overload/validator/True","value":[["ok"],["ok"]]}
+{"name":"apply self/validator/False","value":[["ok"],["ok"]]}
+{"name":"apply self/validator/True","value":[["ok"],["ok"]]}
+{"name":"higher order a X/validator/False","value":[["ok"],["ok"]]}
+{"name":"higher order a X/validator/True","value":[["ok"],["ok"]]}
+{"name":"higher order X | a/validator/False","value":[["ok"],["ok"]]}
+{"name":"higher order X | a/validator/True","value":[["ok"],["ok"]]}
+{"name":"discarded cycle/validator/False","value":[["ok"],["ok"]]}
+{"name":"discarded cycle/validator/True","value":[["ok"],["ok"]]}
+{"name":"nested same rule/validator/False","value":[["ok"],["ok"]]}
+{"name":"nested same rule/validator/True","value":[["ok"],["ok"]]}
+{"name":"parameter shadows global/validator/False","value":[["ok"],["ok"]]}
+{"name":"parameter shadows global/validator/True","value":[["ok"],["ok"]]}
+{"name":"applied parameter shadows global/validator/False","value":[["ok"],["ok"]]}
+{"name":"applied parameter shadows global/validator/True","value":[["ok"],["ok"]]}
+{"name":"unused second argument/validator/False","value":[["ok"],["ok"]]}
+{"name":"unused second argument/validator/True","value":[["ok"],["ok"]]}
+{"name":"used second argument/validator/False","value":[["error","recursive","recursion.y:3:26: Recursive inline definition detected: bar -> bar.\n   3 | %rule %inline bar: take(A,bar);\n     |                           ^~~\n"],["error","recursive","recursion.y:3:26: Recursive inline definition detected: bar -> bar.\n   3 | %rule %inline bar: take(A,bar);\n     |                           ^~~\n"]]}
+{"name":"used second argument/validator/True","value":[["ok"],["ok"]]}
+{"name":"start/validator/False","value":[["error","start","recursion.y:2:7: Start symbol 'inlined' cannot be declared as inline.\n   2 | %start inlined\n     |        ^~~~~~~\n"],["error","start","recursion.y:2:7: Start symbol 'inlined' cannot be declared as inline.\n   2 | %start inlined\n     |        ^~~~~~~\n"]]}
+{"name":"start/validator/True","value":[["error","start","recursion.y:2:7: Start symbol 'inlined' cannot be declared as inline.\n   2 | %start inlined\n     |        ^~~~~~~\n"],["error","start","recursion.y:2:7: Start symbol 'inlined' cannot be declared as inline.\n   2 | %start inlined\n     |        ^~~~~~~\n"]]}
+{"name":"injected donor","value":["error","recursive","donor.y:2:23: Recursive inline definition detected: spin -> spin.\n   2 | %rule %inline spin(X): spin(X);\n     |                        ^~~~~~~\n"]}

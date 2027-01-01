@@ -1,0 +1,3 @@
+bash spec/integration/vendor_inline_recursion.sh
+default: 125 complete recursion/start/limit observations, including 58 CLI workflows, match frozen source.
+logos: 125 complete recursion/start/limit observations, including 58 CLI workflows, match frozen source.
