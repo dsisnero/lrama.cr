@@ -14,12 +14,18 @@ The unchanged frozen `15a5a018` parser, grammar and symbol-resolver specs pass:
 This supplements the accepted bounded native type-registry checkpoint; source-only
 RSpec success does not certify additional native behavior or stale claims.
 
-The [full unchanged suite](full-load-error.txt) is blocked during loading by
-`require "railroad_diagrams"` at `spec/lrama/diagram_spec.rb:4`. No examples execute;
-this is one environment load error, excluded from behavioral Red/Green and passing
-counts. Version 1.1.0 is pinned in the retained root `lrama/Gemfile.lock`. A separate
-user approval is pending for installing that package into the same temporary home;
-only SimpleCov has been authorized and downloaded in this step.
+After the user asked to continue, the pending temporary `railroad_diagrams` 1.1.0
+installation succeeds ([install log](railroad-install.txt)); global gems and project
+lockfiles remain unchanged. [Complete loaded environment](environment-complete.json)
+records both approved temporary packages and retained RSpec libraries.
+
+The [full unchanged frozen-source suite](full.txt) passes with **1,673 examples,
+zero failures, one pending**. The pending upstream guard requires Bison 3.8+ for
+its grammar-printer compatibility check; the [host version](bison-version.txt) is `/usr/bin/bison` 2.3 and
+no installed Homebrew Bison. This case did not execute and is not claimed passing.
+No Bison download or dependency update was performed. The earlier
+[missing-dependency load error](full-load-error.txt) remains historical evidence;
+its zero executed examples are not a passing run.
 
 An initial invocation without explicit `spec` discovered zero examples and is not
 counted as a passing full suite. The retained commands always name the focused files
@@ -37,4 +43,9 @@ specs and real configured inventory. Isolated lint/default: 254/2,381; ergonomic
 No implementation, policy, vendor, lockfile or ledger/export status changed.
 
 The isolated qualification evidence is committed on `chore/vendor-main-update`
-at `4f9bc836ebcd03dbce335e3e6d0575cad79b7674`. Ergonomics mirrors documentation only.
+at `8f6bff779360e1453d86b8dbaa68b6d21945eaf9`. Ergonomics mirrors documentation only.
+
+After recording the full-suite result, both [isolated](final-candidate-inventory.txt)
+and [ergonomics](final-root-inventory.txt) inventory gates pass again. Native code,
+locked dependencies, canonical exports and reviewed Porting policies are unchanged;
+the preceding eight native/documentation gates remain applicable.

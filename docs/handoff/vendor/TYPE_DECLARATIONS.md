@@ -21,9 +21,9 @@ canonical vendor/export remain `6e5d75d`. Root stores, receipts and stash are pr
   and native unit execution controls remain intact. Numeric/coordinate/locationless-ID
   and unrestricted subclass/mutation boundaries remain explicit.
 - Approved temporary SimpleCov 1.3.2 enables 311 unchanged parser/grammar/resolver
-  specs to pass. The full suite stops loading at missing `railroad_diagrams`;
-  a separate temporary-install approval is pending. [Environment evidence](../../receipts/vendor-upstream-rspec/README.md)
-  preserves actual commands and complete output. Full U0 still needs the full suite.
+  specs to pass. With temporary `railroad_diagrams` 1.1.0, the full suite passes
+  1,673 examples / zero failures / one Bison 3.8+ case pending on host Bison 2.3. [Environment evidence](../../receipts/vendor-upstream-rspec/README.md)
+  preserves actual commands and complete output. This source gate does not close U0.
 
 Next is the [source/native assessment packet](ASSESSMENT.md), not E2. Canonical
 migration stays gated on the full 418/257/2,327 occurrence assessment and pending

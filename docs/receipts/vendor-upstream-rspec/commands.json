@@ -43,10 +43,35 @@
     "arguments": [
       "spec"
     ],
+    "exit": 0,
+    "examples": 1673,
+    "failures": 0,
+    "pending": 1,
+    "pending_reason": "Bison 3.8 or newer required by grammar_printer_roundtrip_spec.rb:64; host /usr/bin/bison is 2.3, no Homebrew Bison installed.",
+    "source_unchanged": true
+  },
+  "bounds": "Source-only upstream evidence; no new native verification, ledger status, migration or whole-port claim.",
+  "previous_full_attempt": {
+    "arguments": [
+      "spec"
+    ],
     "exit": 1,
     "examples_executed": 0,
     "load_errors": 1,
     "blocker": "Missing railroad_diagrams; spec/lrama/diagram_spec.rb:4. Version 1.1.0 from retained root Gemfile.lock requested for separate temporary-install approval."
   },
-  "bounds": "Source-only upstream evidence; no new native verification, ledger status, migration or whole-port claim."
+  "railroad_install": {
+    "command": [
+      "gem",
+      "install",
+      "railroad_diagrams",
+      "--version",
+      "1.1.0",
+      "--install-dir",
+      "temp/vendor-rspec-gems",
+      "--no-document"
+    ],
+    "authorization": "User asked to continue following the temporary railroad_diagrams installation question; approved tool execution succeeded.",
+    "exit": 0
+  }
 }

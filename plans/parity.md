@@ -10,7 +10,7 @@
   Eight bounded rehearsal contracts are certified; 329 stale claims remain pending.
 - **Latest gates:** root lint 283/default 1,930 and configured inventory 1,982/17 warnings;
   isolated lint 254/default+actual Logos 2,381 and all 35 acceptance/refreshed-fixture commands pass.
-  Unchanged source focused specs pass 311; full RSpec awaits temporary `railroad_diagrams` approval.
+  Unchanged source RSpec: 311 focused; full 1,673 / zero failures / one Bison 3.8+ pending.
   [Store isolation](../docs/receipts/inventory-store-isolation/README.md) preserves prior stores and stash.
 - **Retained C6 qualification:** 144 cells/eight main/12 fallback/24 rejection controls;
   both actual oracles pass 61 requirements + 13 grammars (Logos 30 extra seeds).

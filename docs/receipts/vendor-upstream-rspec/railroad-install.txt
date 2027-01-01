@@ -1,0 +1,2 @@
+Successfully installed railroad_diagrams-1.1.0
+1 gem installed
