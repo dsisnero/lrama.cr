@@ -43,6 +43,29 @@ def lowered(grammar)
   end
 end
 
+if ARGV.include?('--outcomes')
+  JSON.parse(File.read('spec/fixtures/parameterized_registry/cases.json')).each do |entry|
+    grammar = parse(entry.fetch('target'))
+    supplied = parse(entry.fetch('donor')).parameterized_rules
+    case entry.fetch('mode')
+    when 'replace' then grammar.parameterized_resolver.rules = supplied
+    when 'append' then grammar.add_parameterized_rule(supplied.first)
+    when 'prepend' then grammar.prepend_parameterized_rules(supplied)
+    when 'clear' then grammar.parameterized_resolver.rules = []
+    else raise 'Unknown mode'
+    end
+    outcome = begin grammar.prepare; ['ok',lowered(grammar)]; rescue => error; raise if error.is_a?(NoMethodError); ['error',error.message]; end
+    puts [entry.fetch('name'),outcome].to_json
+  end
+  grammar = parse("%token A\n%rule wrap(X): X { old(); };\n%%\nstart: wrap(A);\n")
+  grammar.prepare
+  puts ['after-prepare/before',['ok',lowered(grammar)]].to_json
+  grammar.parameterized_resolver.rules = parse("%token A\n%rule wrap(X): X { new(); };\n%%\nstart: A;\n").parameterized_rules
+  grammar.prepend_parameterized_rules([])
+  puts ['after-prepare/after',['ok',lowered(grammar)]].to_json
+  exit
+end
+
 observations = []
 seed = parse("%token A\n%rule one(X): X;\n%rule %inline two(X): X;\n%%\nseed: A;\n").parameterized_rules
 first, second = seed

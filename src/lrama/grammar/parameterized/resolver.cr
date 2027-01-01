@@ -141,21 +141,15 @@ module Lrama
         end
 
         private def select_rules(rules : Array(Rule), token : Node::RuleRhs::InstantiateRule)
-          rules = reject_inline_rules(rules)
-          rules = select_rules_by_name(rules, token.name)
-          rules = rules.select { |rule| rule.required_parameters_count == token.args.size }
-          raise "Invalid number of arguments. `#{token.name}`" if rules.empty?
-          rules
-        end
+          name = token.name
+          candidates = rules.select { |rule| rule.name == name && !rule.parameters.empty? }
+          if candidates.empty?
+            raise token.location.generate_error_message("Parameterized rule does not exist. `#{name}`")
+          end
+          matched = candidates.select { |rule| !rule.inline? && rule.required_parameters_count == token.args.size }
+          return matched unless matched.empty?
 
-        private def reject_inline_rules(rules : Array(Rule))
-          rules.reject(&.inline?)
-        end
-
-        private def select_rules_by_name(rules : Array(Rule), rule_name : String)
-          rules = rules.select { |rule| rule.name == rule_name }
-          raise "Parameterized rule does not exist. `#{rule_name}`" if rules.empty?
-          rules
+          raise token.location.generate_error_message("Invalid number of arguments. #{arity_message(name, token.args.size)}")
         end
       end
     end

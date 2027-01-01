@@ -557,3 +557,7 @@ spec-vendor-current:
 .PHONY: spec-vendor-warnings
 spec-vendor-warnings:
 	bash spec/integration/vendor_warnings.sh
+
+.PHONY: spec-vendor-parameter-errors
+spec-vendor-parameter-errors:
+	bash spec/integration/vendor_parameter_errors.sh

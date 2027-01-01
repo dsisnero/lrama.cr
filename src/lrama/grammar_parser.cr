@@ -944,7 +944,7 @@ module Lrama
 
     private def handle_rhs_instantiate(builder : Array(Grammar::Node::Base), ident : Lexer::Token::Ident)
       on_action_error("intermediate %prec in a rule", ident) if @trailing_prec_seen
-      call = parse_parameterized_call(ident, legacy_rhs_location: true)
+      call = parse_parameterized_call(ident)
       named_ref = parse_named_ref
       tag = parse_optional_tag
       builder.push(Grammar::Node::RuleRhs::InstantiateRule.new(
@@ -1046,7 +1046,7 @@ module Lrama
       )
     end
 
-    private def parse_parameterized_call(ident : Lexer::Token::Ident, legacy_rhs_location : Bool = false)
+    private def parse_parameterized_call(ident : Lexer::Token::Ident)
       expect_token("(")
       args = parse_parameterized_args
       closing = expect_token(")")[1].as(Lexer::Token::Base)
@@ -1056,14 +1056,7 @@ module Lrama
         args: args
       )
       suffix = parse_parameterized_suffix
-      unless suffix
-        # Keep the currently pinned source's unsuffixed ordinary-RHS extent.
-        # Latest-source extent migration is reviewed with the vendor baseline.
-        return call unless legacy_rhs_location
-        return Grammar::Node::RuleRhs::InstantiateRule.new(
-          name: call.name, args: call.args, location: ident.location!
-        )
-      end
+      return call unless suffix
 
       Grammar::Node::RuleRhs::InstantiateRule.new(
         name: suffix[0],

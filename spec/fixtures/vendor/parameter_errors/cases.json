@@ -1,0 +1,556 @@
+[
+  {
+    "name": "missing direct/lalr",
+    "text": "%token A B\n%%\nstart: absent(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "missing direct/ielr",
+    "text": "%token A B\n%%\nstart: absent(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "wrong direct/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(A,A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "wrong direct/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(A,A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "option(absent(A))/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: option(absent(A));\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "option(absent(A))/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: option(absent(A));\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "option(absent(A)+)/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: option(absent(A)+);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "option(absent(A)+)/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: option(absent(A)+);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "absent(A)?/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: absent(A)?;\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "absent(A)?/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: absent(A)?;\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "absent(A)+/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: absent(A)+;\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "absent(A)+/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: absent(A)+;\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "absent(A)*/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: absent(A)*;\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "absent(A)*/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: absent(A)*;\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "option(one(A,A))/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: option(one(A,A));\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "option(one(A,A))/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: option(one(A,A));\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "one(A,A)?/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(A,A)?;\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "one(A,A)?/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(A,A)?;\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "one(A,A)+/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(A,A)+;\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "one(A,A)+/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(A,A)+;\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "one(A,A)*/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(A,A)*;\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "one(A,A)*/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(A,A)*;\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "source grammar spec list(A, one)/lalr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: list(A, one);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "source grammar spec list(A, one)/ielr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: list(A, one);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "source grammar spec separated_list(A,A,A)/lalr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: separated_list(A,A,A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "source grammar spec separated_list(A,A,A)/ielr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: separated_list(A,A,A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "source grammar spec preceded(A)/lalr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: preceded(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "source grammar spec preceded(A)/ielr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: preceded(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "source grammar spec nonempty_list(A,one,one)/lalr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: nonempty_list(A,one,one);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "source grammar spec nonempty_list(A,one,one)/ielr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: nonempty_list(A,one,one);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "source grammar spec unknown(A)/lalr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: unknown(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "source grammar spec unknown(A)/ielr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: unknown(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "definition missing /lalr",
+    "text": "%token A B\n%rule wrap(X): absent(X);\n%%\nstart: wrap(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "definition missing /ielr",
+    "text": "%token A B\n%rule wrap(X): absent(X);\n%%\nstart: wrap(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "definition arity /lalr",
+    "text": "%token A B\n%rule one(X): X;\n%rule wrap(X): one(X,X);\n%%\nstart: wrap(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "definition arity /ielr",
+    "text": "%token A B\n%rule one(X): X;\n%rule wrap(X): one(X,X);\n%%\nstart: wrap(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "definition missing %inline /lalr",
+    "text": "%token A B\n%rule %inline wrap(X): absent(X);\n%%\nstart: wrap(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "definition missing %inline /ielr",
+    "text": "%token A B\n%rule %inline wrap(X): absent(X);\n%%\nstart: wrap(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "definition arity %inline /lalr",
+    "text": "%token A B\n%rule one(X): X;\n%rule %inline wrap(X): one(X,X);\n%%\nstart: wrap(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "definition arity %inline /ielr",
+    "text": "%token A B\n%rule one(X): X;\n%rule %inline wrap(X): one(X,X);\n%%\nstart: wrap(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "overload sorted/lalr",
+    "text": "%token A B\n%rule many(X,Y,Z): X Y Z;\n%rule many(X): X;\n%rule many(X): B X;\n%%\nstart: many(A,B);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "overload sorted/ielr",
+    "text": "%token A B\n%rule many(X,Y,Z): X Y Z;\n%rule many(X): X;\n%rule many(X): B X;\n%%\nstart: many(A,B);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "inline only arity/lalr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: one(A,B);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "inline only arity/ielr",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: one(A,B);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "zero ordinary syntax/lalr",
+    "text": "%token A B\n%rule zero: A;\n%%\nstart: zero(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "zero ordinary syntax/ielr",
+    "text": "%token A B\n%rule zero: A;\n%%\nstart: zero(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "call zero syntax/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one();\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "call zero syntax/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one();\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "aliased typed missing/lalr",
+    "text": "%token A B\n%%\nstart: absent(A)[value]<i>;\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "aliased typed missing/ielr",
+    "text": "%token A B\n%%\nstart: absent(A)[value]<i>;\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "aliased typed arity/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(A,B)[value]<i>;\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "aliased typed arity/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(A,B)[value]<i>;\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "multiline missing/lalr",
+    "text": "%token A B\n%%\nstart:\n  absent(\n    A\n  );\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "multiline missing/ielr",
+    "text": "%token A B\n%%\nstart:\n  absent(\n    A\n  );\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "multiline arity/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(\n A,\n B);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "multiline arity/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%%\nstart: one(\n A,\n B);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "CRLF missing/lalr",
+    "text": "%token A B\r\n%%\r\nstart: absent(A);\r\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "CRLF missing/ielr",
+    "text": "%token A B\r\n%%\r\nstart: absent(A);\r\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "repeated missing/lalr",
+    "text": "%token A B\n%%\nstart: absent(A) absent(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "repeated missing/ielr",
+    "text": "%token A B\n%%\nstart: absent(A) absent(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "binding nonrule/lalr",
+    "text": "%token A B\n%rule apply(F): F(A);\n%%\nstart: apply(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "binding nonrule/ielr",
+    "text": "%token A B\n%rule apply(F): F(A);\n%%\nstart: apply(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "binding wrong arity/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%rule apply(F): F(A,B);\n%%\nstart: apply(one);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "binding wrong arity/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%rule apply(F): F(A,B);\n%%\nstart: apply(one);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "valid one(A)/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%rule many(X,Y): X Y;\n%%\nstart: one(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "valid one(A)/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%rule many(X,Y): X Y;\n%%\nstart: one(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "valid many(A,B)/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%rule many(X,Y): X Y;\n%%\nstart: many(A,B);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "valid many(A,B)/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%rule many(X,Y): X Y;\n%%\nstart: many(A,B);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "valid option(A)/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%rule many(X,Y): X Y;\n%%\nstart: option(A);\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "valid option(A)/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%rule many(X,Y): X Y;\n%%\nstart: option(A);\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "valid A?/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%rule many(X,Y): X Y;\n%%\nstart: A?;\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "valid A?/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%rule many(X,Y): X Y;\n%%\nstart: A?;\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "valid one(A)+/lalr",
+    "text": "%token A B\n%rule one(X): X;\n%rule many(X,Y): X Y;\n%%\nstart: one(A)+;\n",
+    "mode": "lalr",
+    "kind": "cli"
+  },
+  {
+    "name": "valid one(A)+/ielr",
+    "text": "%token A B\n%rule one(X): X;\n%rule many(X,Y): X Y;\n%%\nstart: one(A)+;\n",
+    "mode": "ielr",
+    "kind": "cli"
+  },
+  {
+    "name": "API unknown",
+    "kind": "resolver",
+    "text": "%token A B\n\n%%\nstart: A;\n",
+    "call": "absent",
+    "args": [
+      "A"
+    ]
+  },
+  {
+    "name": "API zero unknown",
+    "kind": "resolver",
+    "text": "%token A B\n\n%%\nstart: A;\n",
+    "call": "absent",
+    "args": []
+  },
+  {
+    "name": "API arity 0",
+    "kind": "resolver",
+    "text": "%token A B\n%rule many(X,Y,Z): X Y Z;\n%rule many(X): X;\n%%\nstart: A;\n",
+    "call": "many",
+    "args": []
+  },
+  {
+    "name": "API arity 1",
+    "kind": "resolver",
+    "text": "%token A B\n%rule many(X,Y,Z): X Y Z;\n%rule many(X): X;\n%%\nstart: A;\n",
+    "call": "many",
+    "args": [
+      "A"
+    ]
+  },
+  {
+    "name": "API arity 2",
+    "kind": "resolver",
+    "text": "%token A B\n%rule many(X,Y,Z): X Y Z;\n%rule many(X): X;\n%%\nstart: A;\n",
+    "call": "many",
+    "args": [
+      "A",
+      "A"
+    ]
+  },
+  {
+    "name": "API arity 3",
+    "kind": "resolver",
+    "text": "%token A B\n%rule many(X,Y,Z): X Y Z;\n%rule many(X): X;\n%%\nstart: A;\n",
+    "call": "many",
+    "args": [
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  {
+    "name": "API arity 4",
+    "kind": "resolver",
+    "text": "%token A B\n%rule many(X,Y,Z): X Y Z;\n%rule many(X): X;\n%%\nstart: A;\n",
+    "call": "many",
+    "args": [
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  {
+    "name": "API zero definition",
+    "kind": "resolver",
+    "text": "%token A B\n%rule %inline zero: A;\n%%\nstart: A;\n",
+    "call": "zero",
+    "args": []
+  },
+  {
+    "name": "API zero excluded",
+    "kind": "resolver",
+    "text": "%token A B\n%rule %inline zero: A;\n%%\nstart: A;\n",
+    "call": "zero",
+    "args": [
+      "A"
+    ]
+  },
+  {
+    "name": "API inline only",
+    "kind": "resolver",
+    "text": "%token A B\n%rule %inline one(X): X;\n%%\nstart: A;\n",
+    "call": "one",
+    "args": [
+      "A"
+    ]
+  },
+  {
+    "name": "API inline overload",
+    "kind": "resolver",
+    "text": "%token A B\n%rule %inline many(X,Y): X Y;\n%rule many(X): X;\n%%\nstart: A;\n",
+    "call": "many",
+    "args": [
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  {
+    "name": "API last ordinary",
+    "kind": "resolver",
+    "text": "%token A B\n%rule one(X): X;\n%rule one(X): B;\n%rule %inline one(X): A;\n%%\nstart: A;\n",
+    "call": "one",
+    "args": [
+      "A"
+    ]
+  }
+]

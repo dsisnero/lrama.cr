@@ -1,0 +1,2 @@
+bash spec/integration/cli_report_contracts.sh
+70 reporter/tracer/logger/duration/command observations and five explicit boundaries match source in both frontends

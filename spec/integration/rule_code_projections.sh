@@ -7,6 +7,22 @@ mkdir -p "$scratch"
 source_flags=(-I "$PWD/temp/linked-diagrams/reference-gems/railroad_diagrams/lib" -I "$PWD/temp/linked-diagrams/reference-gems/rexml/lib")
 "${RUBY:-ruby}" "${source_flags[@]}" scripts/audit/rule_code_projections.rb > "$scratch/ruby.jsonl"
 diff -u spec/fixtures/rule_code_projections/oracle.jsonl "$scratch/ruby.jsonl"
+"${RUBY:-ruby}" -EUTF-8 scripts/audit/vendor_parameter_sites.rb "${VENDOR_INTAKE_SOURCE:?set VENDOR_INTAKE_SOURCE to the frozen source checkout}" > "$scratch/sites.jsonl"
+diff -u spec/fixtures/vendor/parameter_errors/consumer-sites.jsonl "$scratch/sites.jsonl"
+python3 - "$scratch/ruby.jsonl" "$scratch/sites.jsonl" "$scratch/expected.jsonl" <<'PYTHON'
+import json,sys
+from pathlib import Path
+old=[json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines()]
+sites=next(row[2] for row in (json.loads(line) for line in Path(sys.argv[2]).read_text().splitlines()) if row[:2]==['projections','parameterized'])
+for row in old:
+    if row[:2]!=['rules','parameterized']:continue
+    assert len(row[3])==len(sites)
+    for query,site in zip(row[3],sites):
+        rule=query[0]
+        assert [rule[0],rule[1],rule[3]]==site[:3]
+        rule[2],rule[4]=site[3:]
+Path(sys.argv[3]).write_text(''.join(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n' for row in old))
+PYTHON
 for boundary in exceptions backend; do
   "${RUBY:-ruby}" "${source_flags[@]}" scripts/audit/rule_code_projections.rb lrama "--$boundary" > "$scratch/source-$boundary.jsonl"
   diff -u "spec/fixtures/rule_code_projections/source-$boundary.jsonl" "$scratch/source-$boundary.jsonl"
@@ -30,7 +46,7 @@ for frontend in default logos; do
   if [[ "$frontend" == logos ]]; then flags=(-Duse_logos_lexer); fi
   crystal build ${flags[@]+"${flags[@]}"} scripts/audit/rule_code_projections.cr -o "$scratch/probe-$frontend"
   "$scratch/probe-$frontend" > "$scratch/$frontend.jsonl"
-  diff -u "$scratch/ruby.jsonl" "$scratch/$frontend.jsonl"
+  diff -u "$scratch/expected.jsonl" "$scratch/$frontend.jsonl"
   for boundary in exceptions backend; do
     "$scratch/probe-$frontend" "--$boundary" > "$scratch/$frontend-$boundary.jsonl"
     diff -u "spec/fixtures/rule_code_projections/native-$boundary.jsonl" "$scratch/$frontend-$boundary.jsonl"

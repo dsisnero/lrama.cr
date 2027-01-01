@@ -1,0 +1,2 @@
+bash spec/integration/diagnostics.sh
+106 complete warning observations and 34 CLI workflows match Ruby in both frontends; four generated programs pass for empty and numeric input

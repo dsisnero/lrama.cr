@@ -1,0 +1,86 @@
+{"name":"missing direct/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:3:7: Parameterized rule does not exist. `absent`\n   3 | start: absent(A);\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"missing direct/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:3:7: Parameterized rule does not exist. `absent`\n   3 | start: absent(A);\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"wrong direct/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,A);\n     |        ^~~~~~~~\n",false,false]}
+{"name":"wrong direct/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,A);\n     |        ^~~~~~~~\n",false,false]}
+{"name":"option(absent(A))/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:14: Parameterized rule does not exist. `absent`\n   4 | start: option(absent(A));\n     |               ^~~~~~~~~\n",false,false]}
+{"name":"option(absent(A))/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:14: Parameterized rule does not exist. `absent`\n   4 | start: option(absent(A));\n     |               ^~~~~~~~~\n",false,false]}
+{"name":"option(absent(A)+)/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:14: Parameterized rule does not exist. `absent`\n   4 | start: option(absent(A)+);\n     |               ^~~~~~~~~\n",false,false]}
+{"name":"option(absent(A)+)/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:14: Parameterized rule does not exist. `absent`\n   4 | start: option(absent(A)+);\n     |               ^~~~~~~~~\n",false,false]}
+{"name":"absent(A)?/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Parameterized rule does not exist. `absent`\n   4 | start: absent(A)?;\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"absent(A)?/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Parameterized rule does not exist. `absent`\n   4 | start: absent(A)?;\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"absent(A)+/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Parameterized rule does not exist. `absent`\n   4 | start: absent(A)+;\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"absent(A)+/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Parameterized rule does not exist. `absent`\n   4 | start: absent(A)+;\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"absent(A)*/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Parameterized rule does not exist. `absent`\n   4 | start: absent(A)*;\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"absent(A)*/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Parameterized rule does not exist. `absent`\n   4 | start: absent(A)*;\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"option(one(A,A))/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:14: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: option(one(A,A));\n     |               ^~~~~~~~\n",false,false]}
+{"name":"option(one(A,A))/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:14: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: option(one(A,A));\n     |               ^~~~~~~~\n",false,false]}
+{"name":"one(A,A)?/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,A)?;\n     |        ^~~~~~~~\n",false,false]}
+{"name":"one(A,A)?/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,A)?;\n     |        ^~~~~~~~\n",false,false]}
+{"name":"one(A,A)+/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,A)+;\n     |        ^~~~~~~~\n",false,false]}
+{"name":"one(A,A)+/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,A)+;\n     |        ^~~~~~~~\n",false,false]}
+{"name":"one(A,A)*/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,A)*;\n     |        ^~~~~~~~\n",false,false]}
+{"name":"one(A,A)*/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,A)*;\n     |        ^~~~~~~~\n",false,false]}
+{"name":"source grammar spec list(A, one)/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `list` takes 1 or 3 arguments, but 2 are given\n   4 | start: list(A, one);\n     |        ^~~~~~~~~~~~\n",false,false]}
+{"name":"source grammar spec list(A, one)/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `list` takes 1 or 3 arguments, but 2 are given\n   4 | start: list(A, one);\n     |        ^~~~~~~~~~~~\n",false,false]}
+{"name":"source grammar spec separated_list(A,A,A)/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `separated_list` takes 2 or 5 arguments, but 3 are given\n   4 | start: separated_list(A,A,A);\n     |        ^~~~~~~~~~~~~~~~~~~~~\n",false,false]}
+{"name":"source grammar spec separated_list(A,A,A)/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `separated_list` takes 2 or 5 arguments, but 3 are given\n   4 | start: separated_list(A,A,A);\n     |        ^~~~~~~~~~~~~~~~~~~~~\n",false,false]}
+{"name":"source grammar spec preceded(A)/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `preceded` takes 2 arguments, but 1 is given\n   4 | start: preceded(A);\n     |        ^~~~~~~~~~~\n",false,false]}
+{"name":"source grammar spec preceded(A)/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `preceded` takes 2 arguments, but 1 is given\n   4 | start: preceded(A);\n     |        ^~~~~~~~~~~\n",false,false]}
+{"name":"source grammar spec nonempty_list(A,one,one)/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:27: The argument for 'append' is called with 2 arguments. `one` takes 1 argument, but 2 are given\n   4 | start: nonempty_list(A,one,one);\n     |                            ^~~\n",false,false]}
+{"name":"source grammar spec nonempty_list(A,one,one)/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:27: The argument for 'append' is called with 2 arguments. `one` takes 1 argument, but 2 are given\n   4 | start: nonempty_list(A,one,one);\n     |                            ^~~\n",false,false]}
+{"name":"source grammar spec unknown(A)/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Parameterized rule does not exist. `unknown`\n   4 | start: unknown(A);\n     |        ^~~~~~~~~~\n",false,false]}
+{"name":"source grammar spec unknown(A)/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Parameterized rule does not exist. `unknown`\n   4 | start: unknown(A);\n     |        ^~~~~~~~~~\n",false,false]}
+{"name":"definition missing /lalr","value":[1,"","temp/vendor-parameter-errors/input.y:2:15: Parameterized rule does not exist. `absent`\n   2 | %rule wrap(X): absent(X);\n     |                ^~~~~~~~~\n",false,false]}
+{"name":"definition missing /ielr","value":[1,"","temp/vendor-parameter-errors/input.y:2:15: Parameterized rule does not exist. `absent`\n   2 | %rule wrap(X): absent(X);\n     |                ^~~~~~~~~\n",false,false]}
+{"name":"definition arity /lalr","value":[1,"","temp/vendor-parameter-errors/input.y:3:15: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   3 | %rule wrap(X): one(X,X);\n     |                ^~~~~~~~\n",false,false]}
+{"name":"definition arity /ielr","value":[1,"","temp/vendor-parameter-errors/input.y:3:15: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   3 | %rule wrap(X): one(X,X);\n     |                ^~~~~~~~\n",false,false]}
+{"name":"definition missing %inline /lalr","value":[1,"","temp/vendor-parameter-errors/input.y:2:23: Parameterized rule does not exist. `absent`\n   2 | %rule %inline wrap(X): absent(X);\n     |                        ^~~~~~~~~\n",false,false]}
+{"name":"definition missing %inline /ielr","value":[1,"","temp/vendor-parameter-errors/input.y:2:23: Parameterized rule does not exist. `absent`\n   2 | %rule %inline wrap(X): absent(X);\n     |                        ^~~~~~~~~\n",false,false]}
+{"name":"definition arity %inline /lalr","value":[1,"","temp/vendor-parameter-errors/input.y:3:23: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   3 | %rule %inline wrap(X): one(X,X);\n     |                        ^~~~~~~~\n",false,false]}
+{"name":"definition arity %inline /ielr","value":[1,"","temp/vendor-parameter-errors/input.y:3:23: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   3 | %rule %inline wrap(X): one(X,X);\n     |                        ^~~~~~~~\n",false,false]}
+{"name":"overload sorted/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:6:7: Invalid number of arguments. `many` takes 1 or 3 arguments, but 2 are given\n   6 | start: many(A,B);\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"overload sorted/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:6:7: Invalid number of arguments. `many` takes 1 or 3 arguments, but 2 are given\n   6 | start: many(A,B);\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"inline only arity/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,B);\n     |        ^~~~~~~~\n",false,false]}
+{"name":"inline only arity/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,B);\n     |        ^~~~~~~~\n",false,false]}
+{"name":"zero ordinary syntax/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:2:6: parse error on value 'zero' (IDENT_COLON)\n   2 | %rule zero: A;\n     |       ^~~~\n",false,false]}
+{"name":"zero ordinary syntax/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:2:6: parse error on value 'zero' (IDENT_COLON)\n   2 | %rule zero: A;\n     |       ^~~~\n",false,false]}
+{"name":"call zero syntax/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:11: parse error on value \")\" (\")\")\n   4 | start: one();\n     |            ^\n",false,false]}
+{"name":"call zero syntax/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:11: parse error on value \")\" (\")\")\n   4 | start: one();\n     |            ^\n",false,false]}
+{"name":"aliased typed missing/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:3:7: Parameterized rule does not exist. `absent`\n   3 | start: absent(A)[value]<i>;\n     |        ^~~~~~~~~~~~~~~~~~~\n",false,false]}
+{"name":"aliased typed missing/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:3:7: Parameterized rule does not exist. `absent`\n   3 | start: absent(A)[value]<i>;\n     |        ^~~~~~~~~~~~~~~~~~~\n",false,false]}
+{"name":"aliased typed arity/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,B)[value]<i>;\n     |        ^~~~~~~~~~~~~~~~~~\n",false,false]}
+{"name":"aliased typed arity/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(A,B)[value]<i>;\n     |        ^~~~~~~~~~~~~~~~~~\n",false,false]}
+{"name":"multiline missing/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:2: Parameterized rule does not exist. `absent`\n   4 |   absent(\n    A\n  );\n     |   ^\n",false,false]}
+{"name":"multiline missing/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:2: Parameterized rule does not exist. `absent`\n   4 |   absent(\n    A\n  );\n     |   ^\n",false,false]}
+{"name":"multiline arity/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(\n A,\n B);\n     |        ^\n",false,false]}
+{"name":"multiline arity/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:7: Invalid number of arguments. `one` takes 1 argument, but 2 are given\n   4 | start: one(\n A,\n B);\n     |        ^\n",false,false]}
+{"name":"CRLF missing/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:3:7: Parameterized rule does not exist. `absent`\n   3 | start: absent(A);\r\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"CRLF missing/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:3:7: Parameterized rule does not exist. `absent`\n   3 | start: absent(A);\r\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"repeated missing/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:3:7: Parameterized rule does not exist. `absent`\n   3 | start: absent(A) absent(A);\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"repeated missing/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:3:7: Parameterized rule does not exist. `absent`\n   3 | start: absent(A) absent(A);\n     |        ^~~~~~~~~\n",false,false]}
+{"name":"binding nonrule/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:4:13: The argument for 'F' must be the name of a parameterized rule.\n   4 | start: apply(A);\n     |              ^\n",false,false]}
+{"name":"binding nonrule/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:4:13: The argument for 'F' must be the name of a parameterized rule.\n   4 | start: apply(A);\n     |              ^\n",false,false]}
+{"name":"binding wrong arity/lalr","value":[1,"","temp/vendor-parameter-errors/input.y:5:13: The argument for 'F' is called with 2 arguments. `one` takes 1 argument, but 2 are given\n   5 | start: apply(one);\n     |              ^~~\n",false,false]}
+{"name":"binding wrong arity/ielr","value":[1,"","temp/vendor-parameter-errors/input.y:5:13: The argument for 'F' is called with 2 arguments. `one` takes 1 argument, but 2 are given\n   5 | start: apply(one);\n     |              ^~~\n",false,false]}
+{"name":"valid one(A)/lalr","value":[0,"","",true,true]}
+{"name":"valid one(A)/ielr","value":[0,"","",true,true]}
+{"name":"valid many(A,B)/lalr","value":[0,"","",true,true]}
+{"name":"valid many(A,B)/ielr","value":[0,"","",true,true]}
+{"name":"valid option(A)/lalr","value":[0,"","",true,true]}
+{"name":"valid option(A)/ielr","value":[0,"","",true,true]}
+{"name":"valid A?/lalr","value":[0,"","",true,true]}
+{"name":"valid A?/ielr","value":[0,"","",true,true]}
+{"name":"valid one(A)+/lalr","value":[0,"","",true,true]}
+{"name":"valid one(A)+/ielr","value":[0,"","",true,true]}
+{"name":"API unknown","value":{"error":"resolver-query.y:1:0: Parameterized rule does not exist. `absent`\n   1 | absent(A)\n     | ^~~~~~~~~\n"}}
+{"name":"API zero unknown","value":{"error":"resolver-query.y:1:0: Parameterized rule does not exist. `absent`\n   1 | absent()\n     | ^~~~~~~~\n"}}
+{"name":"API arity 0","value":{"error":"resolver-query.y:1:0: Invalid number of arguments. `many` takes 1 or 3 arguments, but 0 are given\n   1 | many()\n     | ^~~~~~\n"}}
+{"name":"API arity 1","value":{"selected":1}}
+{"name":"API arity 2","value":{"error":"resolver-query.y:1:0: Invalid number of arguments. `many` takes 1 or 3 arguments, but 2 are given\n   1 | many(A,A)\n     | ^~~~~~~~~\n"}}
+{"name":"API arity 3","value":{"selected":0}}
+{"name":"API arity 4","value":{"error":"resolver-query.y:1:0: Invalid number of arguments. `many` takes 1 or 3 arguments, but 4 are given\n   1 | many(A,A,A,A)\n     | ^~~~~~~~~~~~~\n"}}
+{"name":"API zero definition","value":{"error":"resolver-query.y:1:0: Parameterized rule does not exist. `zero`\n   1 | zero()\n     | ^~~~~~\n"}}
+{"name":"API zero excluded","value":{"error":"resolver-query.y:1:0: Parameterized rule does not exist. `zero`\n   1 | zero(A)\n     | ^~~~~~~\n"}}
+{"name":"API inline only","value":{"error":"resolver-query.y:1:0: Invalid number of arguments. `one` takes 1 argument, but 1 is given\n   1 | one(A)\n     | ^~~~~~\n"}}
+{"name":"API inline overload","value":{"error":"resolver-query.y:1:0: Invalid number of arguments. `many` takes 1 or 2 arguments, but 3 are given\n   1 | many(A,A,A)\n     | ^~~~~~~~~~~\n"}}
+{"name":"API last ordinary","value":{"selected":1}}

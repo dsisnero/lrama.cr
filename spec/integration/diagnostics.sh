@@ -15,20 +15,8 @@ diff_source="${VENDOR_INTAKE_SOURCE:?set VENDOR_INTAKE_SOURCE to the frozen sour
 diff -u spec/fixtures/vendor/warnings/diagnostics.jsonl "$scratch/ruby.jsonl"
 "$ruby_command" -EUTF-8 scripts/audit/diagnostics_cli.rb "$diff_source" > "$scratch/cli-current.jsonl"
 diff -u spec/fixtures/vendor/warnings/diagnostics-cli.jsonl "$scratch/cli-current.jsonl"
-"$ruby_command" scripts/audit/diagnostics_cli.rb > "$scratch/cli-old.jsonl"
-python3 - "$scratch/cli-old.jsonl" "$scratch/cli-current.jsonl" "$scratch/cli-ruby.jsonl" <<'PYTHON'
-import json, sys
-from pathlib import Path
-old = [json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines()]
-current = [json.loads(line) for line in Path(sys.argv[2]).read_text().splitlines()]
-assert len(old) == len(current) == 34
-assert [row[0] for row in old] == [row[0] for row in current]
-# Two non-warning parameterized-error contracts remain pinned and pending.
-retained = {'undefined-parameterized', 'wrong-arity'}
-assert retained <= {row[0] for row in old}
-rows = [before if before[0] in retained else after for before, after in zip(old, current)]
-Path(sys.argv[3]).write_text(''.join(json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n' for row in rows))
-PYTHON
+cp "$scratch/cli-current.jsonl" "$scratch/cli-ruby.jsonl"
+
 for frontend in default logos; do
   flags=(--error-trace)
   if [[ "$frontend" == logos ]]; then flags+=("-Duse_logos_lexer"); fi

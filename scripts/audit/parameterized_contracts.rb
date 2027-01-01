@@ -44,6 +44,7 @@ def lowered(grammar)
 end
 
 observations = []
+unless ARGV.include?('--parsed')
 location = Lrama::Lexer::Location.new(grammar_file:Lrama::Lexer::GrammarFile.new('manual.y','X'),first_line:1,first_column:0,last_line:1,last_column:1)
 [0,1,2].each do |count|
   [false,true].each do |inline|
@@ -74,6 +75,7 @@ value.symbols = []
 value.action = nil
 value.precedence_sym = nil
 observations << ['rhs-clear',rhs(value)].to_json
+end
 JSON.parse(File.read('spec/fixtures/parameterized_contracts/cases.json')).each do |entry|
   grammar = parse(entry.fetch('source'))
   records = grammar.parameterized_rules
