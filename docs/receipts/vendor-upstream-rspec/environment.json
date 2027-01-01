@@ -1,0 +1,115 @@
+{
+  "ruby": "ruby 4.1.0 (2026-12-25 revision 149c31e378) +PRISM [arm64-darwin27]",
+  "gems": [
+    {
+      "name": "json",
+      "version": "3.3.2",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/json-3.3.2"
+    },
+    {
+      "name": "simplecov",
+      "version": "1.3.2",
+      "path": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-rspec-gems/gems/simplecov-1.3.2"
+    },
+    {
+      "name": "forwardable",
+      "version": "1.4.0",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/forwardable-1.4.0"
+    },
+    {
+      "name": "fileutils",
+      "version": "1.8.2",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/fileutils-1.8.2"
+    },
+    {
+      "name": "digest",
+      "version": "3.3.1",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/digest-3.3.1"
+    },
+    {
+      "name": "date",
+      "version": "3.7.1",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/date-3.7.1"
+    },
+    {
+      "name": "time",
+      "version": "0.5.0",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/time-0.5.0"
+    },
+    {
+      "name": "tempfile",
+      "version": "0.3.2",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/tempfile-0.3.2"
+    },
+    {
+      "name": "delegate",
+      "version": "0.7.0",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/delegate-0.7.0"
+    },
+    {
+      "name": "tmpdir",
+      "version": "0.3.2",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/tmpdir-0.3.2"
+    },
+    {
+      "name": "open3",
+      "version": "0.3.1",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/open3-0.3.1"
+    },
+    {
+      "name": "yaml",
+      "version": "0.4.0",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/yaml-0.4.0"
+    },
+    {
+      "name": "stringio",
+      "version": "3.2.3",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/stringio-3.2.3"
+    },
+    {
+      "name": "psych",
+      "version": "5.5.4",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/psych-5.5.4"
+    },
+    {
+      "name": "securerandom",
+      "version": "0.4.1",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/securerandom-0.4.1"
+    },
+    {
+      "name": "english",
+      "version": "0.8.1",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/english-0.8.1"
+    },
+    {
+      "name": "rspec-support",
+      "version": "3.13.6",
+      "path": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-rspec-gems/gems/rspec-support-3.13.6"
+    },
+    {
+      "name": "rspec-core",
+      "version": "3.13.6",
+      "path": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-rspec-gems/gems/rspec-core-3.13.6"
+    },
+    {
+      "name": "shellwords",
+      "version": "0.3.0",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/shellwords-0.3.0"
+    },
+    {
+      "name": "optparse",
+      "version": "0.8.1",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/optparse-0.8.1"
+    },
+    {
+      "name": "erb",
+      "version": "6.1.0",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/erb-6.1.0"
+    },
+    {
+      "name": "strscan",
+      "version": "3.2.1",
+      "path": "/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0/gems/strscan-3.2.1"
+    }
+  ]
+}

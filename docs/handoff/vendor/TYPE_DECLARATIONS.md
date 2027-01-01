@@ -20,10 +20,10 @@ canonical vendor/export remain `6e5d75d`. Root stores, receipts and stash are pr
   versus source effective `<first>`); identity/mutation, parameter/inline actions
   and native unit execution controls remain intact. Numeric/coordinate/locationless-ID
   and unrestricted subclass/mutation boundaries remain explicit.
-- The unchanged upstream RSpec environment lacks SimpleCov. Its temporary download
-  was rejected by automatic approval review; explicit user approval is pending.
-  Actual frozen source is executed by the paired collectors and C consumers above.
-  Full U0 main acceptance still requires the unchanged upstream suite.
+- Approved temporary SimpleCov 1.3.2 enables 311 unchanged parser/grammar/resolver
+  specs to pass. The full suite stops loading at missing `railroad_diagrams`;
+  a separate temporary-install approval is pending. [Environment evidence](../../receipts/vendor-upstream-rspec/README.md)
+  preserves actual commands and complete output. Full U0 still needs the full suite.
 
 Next is the [source/native assessment packet](ASSESSMENT.md), not E2. Canonical
 migration stays gated on the full 418/257/2,327 occurrence assessment and pending

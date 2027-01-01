@@ -89,14 +89,12 @@ reports; these reports are not executed behavioral tests. The real export has
 [Stale review](policy/stale.json) retains five certified original claims and 329
 pending, with eight bounded policies configured. Canonical migration remains gated.
 
-The full U0 unchanged-source RSpec gate currently cannot start: the host moved to Ruby
-4.1 without RSpec/SimpleCov in its active gem path. Locally retained RSpec from
-4.0 loads with an explicit GEM_PATH, but SimpleCov is absent. No source specs were
-edited. A pinned temporary SimpleCov download was rejected by automatic approval
-review; permission is pending. This environment failure remains a full main-acceptance
-blocker, excluded from Red
-and behavioral test counts. The source collectors above execute the unchanged
-frozen implementation directly.
+The [earlier SimpleCov setup blocker](approval-blocker.txt) is historical: the user approved its
+installation, and 311 unchanged source parser/grammar/resolver specs now pass.
+The full suite has a separate missing `railroad_diagrams` load dependency awaiting
+approval. [Current source-suite evidence](../vendor-upstream-rspec/README.md) records
+installation, isolated gem environment, commands and complete outputs. No source
+specs were edited and no additional native claims follow from this source-only gate.
 
 The completed checkpoint is bounded to the located-token registry contract and
 its integrated native consumers. The active next packet is

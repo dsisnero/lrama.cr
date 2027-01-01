@@ -1,0 +1,37 @@
+[
+  {
+    "name": "diff-lcs-1.6.2",
+    "source": "/opt/homebrew/lib/ruby/gems/4.0.0/gems/diff-lcs-1.6.2",
+    "mode": "read-only reuse through workspace symlink"
+  },
+  {
+    "name": "rspec-3.13.2",
+    "source": "/opt/homebrew/lib/ruby/gems/4.0.0/gems/rspec-3.13.2",
+    "mode": "read-only reuse through workspace symlink"
+  },
+  {
+    "name": "rspec-core-3.13.6",
+    "source": "/opt/homebrew/lib/ruby/gems/4.0.0/gems/rspec-core-3.13.6",
+    "mode": "read-only reuse through workspace symlink"
+  },
+  {
+    "name": "rspec-expectations-3.13.5",
+    "source": "/opt/homebrew/lib/ruby/gems/4.0.0/gems/rspec-expectations-3.13.5",
+    "mode": "read-only reuse through workspace symlink"
+  },
+  {
+    "name": "rspec-its-2.0.0",
+    "source": "/opt/homebrew/lib/ruby/gems/4.0.0/gems/rspec-its-2.0.0",
+    "mode": "read-only reuse through workspace symlink"
+  },
+  {
+    "name": "rspec-mocks-3.13.7",
+    "source": "/opt/homebrew/lib/ruby/gems/4.0.0/gems/rspec-mocks-3.13.7",
+    "mode": "read-only reuse through workspace symlink"
+  },
+  {
+    "name": "rspec-support-3.13.6",
+    "source": "/opt/homebrew/lib/ruby/gems/4.0.0/gems/rspec-support-3.13.6",
+    "mode": "read-only reuse through workspace symlink"
+  }
+]
