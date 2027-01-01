@@ -1,0 +1,33 @@
+...................................................................................................................................................................................................................................error: shift/reduce conflicts: 0 found, 1 expected
+..............................note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+..................................................................................................................................grammar.errors:7: warning: reduction pattern matches no possible reduction
+............................................................................................................................................................................................................................................................*............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.............................note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+.................note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+..
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+
+  1) preprocessed grammar round trips produces a grammar Bison 3.8 can read
+     # Bison 3.8 or newer is required
+     # ./spec/lrama/grammar_printer_roundtrip_spec.rb:64
+
+Finished in 4 minutes 1.7 seconds (files took 3.64 seconds to load)
+1673 examples, 0 failures, 1 pending
+
+Coverage report generated for RSpec to coverage/index.html
+Line coverage: 11319 / 12057 (93.87%)
+Branch coverage: 3525 / 4139 (85.16%)

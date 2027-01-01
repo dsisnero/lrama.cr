@@ -11,12 +11,12 @@
   retained registry controls: 37 shared + two explicit native raw-tag boundaries.
   Eight bounded rehearsal contracts are certified; 329 stale claims remain pending.
   Canonical inventory remains 1,982/17 warnings; rehearsal audit 4,052.
-  Source focused specs pass 311; full RSpec awaits temporary `railroad_diagrams` approval.
+  Source RSpec: 311 focused; full 1,673 / zero failures / one Bison 3.8+ pending.
 - **Next up — U0 remains active; migration gated:**
   1. Assess pending `Context#compute_yydefact` against frozen source/default/shared rows
      and native TableBuilder raw/runtime exports, per the active packet; keep unit policy intact.
   2. Finish full source/native assessment and 329 stale claims before applying the
-     reviewed migration. Resolve the unchanged-source RSpec dependency approval for
+     reviewed migration. Retain the source suite’s Bison 3.8+ pending boundary for
      full main acceptance; then merge main → core → ergonomics with separate gates.
   3. Resume E2 only after U0 exits; preserve root stores, receipts, stash and native boundaries.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.

@@ -91,8 +91,8 @@ pending, with eight bounded policies configured. Canonical migration remains gat
 
 The [earlier SimpleCov setup blocker](approval-blocker.txt) is historical: the user approved its
 installation, and 311 unchanged source parser/grammar/resolver specs now pass.
-The full suite has a separate missing `railroad_diagrams` load dependency awaiting
-approval. [Current source-suite evidence](../vendor-upstream-rspec/README.md) records
+Temporary `railroad_diagrams` 1.1.0 enables the full suite: 1,673 examples,
+zero failures, one Bison 3.8+ compatibility case pending on host Bison 2.3. [Current source-suite evidence](../vendor-upstream-rspec/README.md) records
 installation, isolated gem environment, commands and complete outputs. No source
 specs were edited and no additional native claims follow from this source-only gate.
 

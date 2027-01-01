@@ -31,10 +31,10 @@ Eight bounded contracts are current in the existing isolated rehearsal; its
 4. Full main acceptance needs normal/default/Logos, unchanged upstream, source/native
    generated, CLI/report/params/typed values and clean-clone build/inventory gates.
    Approved SimpleCov 1.3.2 is installed in `temp/vendor-rspec-gems`; 311 unchanged
-   parser/grammar/resolver specs pass. Full RSpec is blocked on missing
-   `railroad_diagrams` 1.1.0; its separate temporary-install approval is pending.
-   No lockfile or global gems are changed. [Environment evidence](../../receipts/vendor-upstream-rspec/README.md).
-   Keep this load error out of behavioral test counts.
+   parser/grammar/resolver specs pass. Temporary `railroad_diagrams` 1.1.0 enables
+   the full suite: 1,673 examples, zero failures, one Bison 3.8+ compatibility case
+   pending on host Bison 2.3. No lockfile or global gems are changed. [Environment evidence](../../receipts/vendor-upstream-rspec/README.md).
+   Retain the Bison prerequisite honestly; the skipped case is not certified passing.
 5. Apply only the fully reviewed migration through real Porting after all assessments
    and authorization gates. Reverify affected claims; review/commit/rebase/push main
    qualification before forward integration, then gate core and ergonomics separately.
