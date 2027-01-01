@@ -5,8 +5,8 @@
 - **Current focus — U0 vendor update preflight:** qualify the update on main
   before adding E2. [Active packet](../docs/handoff/vendor/U0.md) and
   [comparison/toolchain gate](../docs/receipts/vendor-update-preflight/README.md).
-  The isolated update branch qualifies typed stdlib, state/table/unit policy, raw capture and Type/trace/warning contracts.
-  Five bounded rehearsal contracts are certified; 331 pending stale claims and migration remain open; E2 stays paused.
+  The isolated update branch qualifies typed stdlib, state/table/unit policy, raw capture and Type/trace/warning/selection contracts.
+  Six bounded rehearsal contracts are certified; 330 pending stale claims and migration remain open; E2 stays paused.
 - **Latest gates:** lint 283; default/actual Logos 1,930 each; full serial CRG,
   typed consumers, generated features, params and CLI lifecycle pass. Fresh committed
   clone inventory passes 1,982 rows/17 known warnings. Root inventory retains the
@@ -15,9 +15,9 @@
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
 - **Next up — U0 (active; migration gated):**
-  1. Qualify [located parameterized errors](../docs/handoff/vendor/PARAMETER_ERRORS.md), then remaining contracts.
-     `chore/vendor-main-update` (`9401168`) passes [warning qualification](../docs/receipts/vendor-warnings/README.md).
-  2. Finish full source/native assessment and 331 pending stale claims, then apply the reviewed migration
+  1. Qualify [located inline-recursion diagnostics](../docs/handoff/vendor/RECURSION_ERRORS.md), then remaining contracts.
+     `chore/vendor-main-update` (`0d0bf4f`) passes [selection/error qualification](../docs/receipts/vendor-parameter-errors/README.md).
+  2. Finish full source/native assessment and 330 pending stale claims, then apply the reviewed migration
      and complete main acceptance; merge main → core → ergonomics with gates.
   3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md)
      only after U0 exits. Keep conveniences here and the root store/stash intact.

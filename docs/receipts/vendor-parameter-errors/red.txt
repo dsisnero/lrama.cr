@@ -1,0 +1,43 @@
+FF
+
+Failures:
+
+  1) reports the complete frozen-source undefined-parameterized CLI failure
+     Failure/Error: actual.should eq(expected)
+
+       Expected: ["undefined-parameterized",
+        1,
+        "",
+        "temp/diagnostics-cli/paired/input.y:3:7: Parameterized rule does not exist. `absent`\n" +
+        "   3 | start: absent(NUM);\n" +
+        "     |        ^~~~~~~~~~~\n",
+        false]
+            got: ["undefined-parameterized",
+        1,
+        "",
+        "Parameterized rule does not exist. `absent`\n",
+        false]
+
+     # spec/vendor_parameter_errors_spec.cr:20
+
+  2) reports the complete frozen-source wrong-arity CLI failure
+     Failure/Error: actual.should eq(expected)
+
+       Expected: ["wrong-arity",
+        1,
+        "",
+        "temp/diagnostics-cli/paired/input.y:4:7: Invalid number of arguments. `custom` takes 1 argument, but 2 are given\n" +
+        "   4 | start: custom(NUM,NUM);\n" +
+        "     |        ^~~~~~~~~~~~~~~\n",
+        false]
+            got: ["wrong-arity", 1, "", "Invalid number of arguments. `custom`\n", false]
+
+     # spec/vendor_parameter_errors_spec.cr:20
+
+Finished in 31.45 milliseconds
+2 examples, 2 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_parameter_errors_spec.cr:7 # reports the complete frozen-source undefined-parameterized CLI failure
+crystal spec spec/vendor_parameter_errors_spec.cr:7 # reports the complete frozen-source wrong-arity CLI failure

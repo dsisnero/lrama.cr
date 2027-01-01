@@ -1,0 +1,2 @@
+bash spec/integration/semantic_values.sh
+Eight semantic scenarios / nine parses match sixteen source C programs across LALR/IELR; 72 typed Crystal parses plus four real CLI AST parses pass across both lexer modes.

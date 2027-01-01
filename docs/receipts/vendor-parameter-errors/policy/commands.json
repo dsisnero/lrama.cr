@@ -1,0 +1,389 @@
+[
+  {
+    "name": "refs-inventory-0",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "refs-inventory-1",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "refs-inventory-2",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "refs-inventory-3",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "refs-inventory-4",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "refs-inventory-5",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "update-refs-5",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "update",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/update-refs-5.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "inventory-0",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "verify-0",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "verify",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/verify-0.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-0-preview",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-0-preview.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-0",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-0.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "inventory-1",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "verify-1",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "verify",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/verify-1.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-1-preview",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-1-preview.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-1",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-1.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "inventory-2",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "verify-2",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "verify",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/verify-2.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-2-preview",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-2-preview.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-2",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-2.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "inventory-3",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "verify-3",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "verify",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/verify-3.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-3-preview",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-3-preview.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-3",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-3.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "inventory-4",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "verify-4",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "verify",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/verify-4.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-4-preview",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-4-preview.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-4",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-4.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "inventory-5",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "inventory",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "verify-5",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "verify",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/verify-5.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-5-preview",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-5-preview.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "complete-5",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "complete",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--request",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/complete-5.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "export",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "export",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--out",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/export.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "audit",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "audit",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--language",
+      "ruby",
+      "--include-tests"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "stale",
+    "command": [
+      "/Users/dominic/.cache/porting/local-lrama-5cdcfd034ff1/darwin-aarch64/porting",
+      "stale",
+      "--config",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-current-policy/config.json",
+      "--file",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/identity-review/full-refresh/stale-completion.json",
+      "--limit",
+      "10000"
+    ],
+    "exit": 0
+  }
+]

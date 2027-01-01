@@ -5,6 +5,8 @@ Implementation: isolated `chore/vendor-main-update`. Normative source is
 root shared store and original stash remain unchanged at this checkpoint.
 This component does not close U0 or authorize the unapplied full migration.
 
+The earlier warning receipts are refreshed by [located parameterized errors](../vendor-parameter-errors/README.md), which records current rehearsal counts.
+
 ## Contract and evidence
 
 [Fresh baseline](baseline.json): root preflight/lint 283/default 1,930 pass;

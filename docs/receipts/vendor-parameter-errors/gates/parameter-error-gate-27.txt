@@ -1,0 +1,2 @@
+bash spec/integration/token_redeclarations.sh
+17 complete token warning/span/history and dispatcher observations match Ruby in both frontends

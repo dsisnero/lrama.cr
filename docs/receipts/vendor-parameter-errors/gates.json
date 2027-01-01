@@ -1,0 +1,176 @@
+[
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 2.01,
+    "log": "gates/parameter-error-gate-00.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 16.22,
+    "log": "gates/parameter-error-gate-01.txt"
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 44.66,
+    "log": "gates/parameter-error-gate-02.txt"
+  },
+  {
+    "command": "make spec-vendor-current",
+    "exit": 0,
+    "seconds": 49.65,
+    "log": "gates/parameter-error-gate-03.txt"
+  },
+  {
+    "command": "make spec-vendor-warnings",
+    "exit": 0,
+    "seconds": 56.48,
+    "log": "gates/parameter-error-gate-04.txt"
+  },
+  {
+    "command": "make spec-vendor-parameter-errors",
+    "exit": 0,
+    "seconds": 30.69,
+    "log": "gates/parameter-error-gate-05.txt"
+  },
+  {
+    "command": "make spec-parameterized-contracts",
+    "exit": 0,
+    "seconds": 58.79,
+    "log": "gates/parameter-error-gate-06.txt"
+  },
+  {
+    "command": "make spec-parameterized-registry",
+    "exit": 0,
+    "seconds": 41.2,
+    "log": "gates/parameter-error-gate-07.txt"
+  },
+  {
+    "command": "make spec-diagnostics",
+    "exit": 0,
+    "seconds": 62.1,
+    "log": "gates/parameter-error-gate-08.txt"
+  },
+  {
+    "command": "make spec-empty-warnings",
+    "exit": 0,
+    "seconds": 42.26,
+    "log": "gates/parameter-error-gate-09.txt"
+  },
+  {
+    "command": "bash spec/integration/conflict_counts.sh",
+    "exit": 0,
+    "seconds": 11.55,
+    "log": "gates/parameter-error-gate-10.txt"
+  },
+  {
+    "command": "make spec-analysis-reports",
+    "exit": 0,
+    "seconds": 97.97,
+    "log": "gates/parameter-error-gate-11.txt"
+  },
+  {
+    "command": "make spec-cli-report",
+    "exit": 0,
+    "seconds": 23.51,
+    "log": "gates/parameter-error-gate-12.txt"
+  },
+  {
+    "command": "make spec-type-registry",
+    "exit": 0,
+    "seconds": 41.02,
+    "log": "gates/parameter-error-gate-13.txt"
+  },
+  {
+    "command": "make spec-rule-values",
+    "exit": 0,
+    "seconds": 9.33,
+    "log": "gates/parameter-error-gate-14.txt"
+  },
+  {
+    "command": "make spec-rule-code-projections",
+    "exit": 0,
+    "seconds": 58.7,
+    "log": "gates/parameter-error-gate-15.txt"
+  },
+  {
+    "command": "make spec-params",
+    "exit": 0,
+    "seconds": 73.42,
+    "log": "gates/parameter-error-gate-16.txt"
+  },
+  {
+    "command": "make spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 101.01,
+    "log": "gates/parameter-error-gate-17.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 62.84,
+    "log": "gates/parameter-error-gate-18.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-semantic-values",
+    "exit": 0,
+    "seconds": 95.32,
+    "log": "gates/parameter-error-gate-19.txt"
+  },
+  {
+    "command": "make spec-vendor-intake",
+    "exit": 0,
+    "seconds": 4.99,
+    "log": "gates/parameter-error-gate-20.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-vendor-inline",
+    "exit": 0,
+    "seconds": 148.61,
+    "log": "gates/parameter-error-gate-21.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-rules",
+    "exit": 0,
+    "seconds": 72.63,
+    "log": "gates/parameter-error-gate-22.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-cli",
+    "exit": 0,
+    "seconds": 34.33,
+    "log": "gates/parameter-error-gate-23.txt"
+  },
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.19,
+    "log": "gates/parameter-error-gate-24.txt"
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 4.25,
+    "log": "gates/parameter-error-gate-25.txt"
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 9.46,
+    "log": "gates/parameter-error-gate-26.txt"
+  },
+  {
+    "command": "make spec-token-warnings",
+    "exit": 0,
+    "seconds": 11.7,
+    "log": "gates/parameter-error-gate-27.txt"
+  },
+  {
+    "command": "make spec-mixed-warnings",
+    "exit": 0,
+    "seconds": 45.07,
+    "log": "gates/parameter-error-gate-28.txt"
+  }
+]
