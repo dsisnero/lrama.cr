@@ -4,6 +4,8 @@ Implementation is isolated on `chore/vendor-main-update`. Source is frozen at
 `15a5a018d11f59d04503b7591ce716d35f2bb565`; canonical vendor/export stay at
 `6e5d75d9679195e0973e87b7d0736da0dfb6549c`. U0/full migration remain open.
 
+The earlier receipts are refreshed by [inline validation](../vendor-inline-recursion/README.md), which records current rehearsal counts.
+
 ## Behavior and source evidence
 
 Fresh root and isolated preflight/lint/default/inventory baselines match the

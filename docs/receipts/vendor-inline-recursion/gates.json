@@ -1,0 +1,182 @@
+[
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 2.4,
+    "log": "recursion-gate-00.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 8.43,
+    "log": "recursion-gate-01.txt"
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 37.89,
+    "log": "recursion-gate-02.txt"
+  },
+  {
+    "command": "make spec-vendor-current",
+    "exit": 0,
+    "seconds": 29.43,
+    "log": "recursion-gate-03.txt"
+  },
+  {
+    "command": "make spec-vendor-warnings",
+    "exit": 0,
+    "seconds": 41.82,
+    "log": "recursion-gate-04.txt"
+  },
+  {
+    "command": "make spec-vendor-parameter-errors",
+    "exit": 0,
+    "seconds": 20.21,
+    "log": "recursion-gate-05.txt"
+  },
+  {
+    "command": "make spec-vendor-inline-recursion",
+    "exit": 0,
+    "seconds": 19.34,
+    "log": "recursion-gate-06.txt"
+  },
+  {
+    "command": "make spec-parameterized-contracts",
+    "exit": 0,
+    "seconds": 38.25,
+    "log": "recursion-gate-07.txt"
+  },
+  {
+    "command": "make spec-parameterized-registry",
+    "exit": 0,
+    "seconds": 42.5,
+    "log": "recursion-gate-08.txt"
+  },
+  {
+    "command": "make spec-diagnostics",
+    "exit": 0,
+    "seconds": 69.35,
+    "log": "recursion-gate-09.txt"
+  },
+  {
+    "command": "make spec-empty-warnings",
+    "exit": 0,
+    "seconds": 50.0,
+    "log": "recursion-gate-10.txt"
+  },
+  {
+    "command": "bash spec/integration/conflict_counts.sh",
+    "exit": 0,
+    "seconds": 14.66,
+    "log": "recursion-gate-11.txt"
+  },
+  {
+    "command": "make spec-analysis-reports",
+    "exit": 0,
+    "seconds": 119.03,
+    "log": "recursion-gate-12.txt"
+  },
+  {
+    "command": "make spec-cli-report",
+    "exit": 0,
+    "seconds": 29.24,
+    "log": "recursion-gate-13.txt"
+  },
+  {
+    "command": "make spec-type-registry",
+    "exit": 0,
+    "seconds": 53.73,
+    "log": "recursion-gate-14.txt"
+  },
+  {
+    "command": "make spec-rule-values",
+    "exit": 0,
+    "seconds": 12.86,
+    "log": "recursion-gate-15.txt"
+  },
+  {
+    "command": "make spec-rule-code-projections",
+    "exit": 0,
+    "seconds": 74.64,
+    "log": "recursion-gate-16.txt"
+  },
+  {
+    "command": "make spec-params",
+    "exit": 0,
+    "seconds": 95.82,
+    "log": "recursion-gate-17.txt"
+  },
+  {
+    "command": "make spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 125.21,
+    "log": "recursion-gate-18.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 81.28,
+    "log": "recursion-gate-19.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-semantic-values",
+    "exit": 0,
+    "seconds": 117.68,
+    "log": "recursion-gate-20.txt"
+  },
+  {
+    "command": "make spec-vendor-intake",
+    "exit": 0,
+    "seconds": 6.44,
+    "log": "recursion-gate-21.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-vendor-inline",
+    "exit": 0,
+    "seconds": 161.47,
+    "log": "recursion-gate-22.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-rules",
+    "exit": 0,
+    "seconds": 89.19,
+    "log": "recursion-gate-23.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-cli",
+    "exit": 0,
+    "seconds": 40.77,
+    "log": "recursion-gate-24.txt"
+  },
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.18,
+    "log": "recursion-gate-25.txt"
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 4.97,
+    "log": "recursion-gate-26.txt"
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 11.52,
+    "log": "recursion-gate-27.txt"
+  },
+  {
+    "command": "make spec-token-warnings",
+    "exit": 0,
+    "seconds": 14.67,
+    "log": "recursion-gate-28.txt"
+  },
+  {
+    "command": "make spec-mixed-warnings",
+    "exit": 0,
+    "seconds": 56.05,
+    "log": "recursion-gate-29.txt"
+  }
+]

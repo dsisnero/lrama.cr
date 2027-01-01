@@ -1,0 +1,3 @@
+bash spec/integration/vendor_unit_cli.sh
+default: disabled/enabled/bare CLI output is identical; invalid flag rejected; typed AST executes with both lexer backends.
+logos: disabled/enabled/bare CLI output is identical; invalid flag rejected; typed AST executes with both lexer backends.

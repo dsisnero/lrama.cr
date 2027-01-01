@@ -1,0 +1,20 @@
+F
+
+Failures:
+
+  1) reports the exact current-source injected inline cycle at its definition
+     Failure/Error: error.message.should eq(expected[1][1].as_s)
+
+       Expected: "parameter.y:2:23: Recursive inline definition detected: spin -> spin.\n" +
+       "   2 | %rule %inline spin(X): spin(X);\n" +
+       "     |                        ^~~~~~~\n"
+            got: "Recursive inline rule: spin"
+
+     # spec/vendor_inline_recursion_spec.cr:11
+
+Finished in 3.67 milliseconds
+1 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/vendor_inline_recursion_spec.cr:4 # reports the exact current-source injected inline cycle at its definition

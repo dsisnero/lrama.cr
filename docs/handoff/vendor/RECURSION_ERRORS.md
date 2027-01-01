@@ -1,31 +1,20 @@
-# Queued U0: located inline-recursion diagnostics
+# Complete bounded U0 component: inline validation diagnostics
 
-Work in `temp/vendor-main-update` on `chore/vendor-main-update`, relative to the
-root ergonomics checkout. Normative source remains frozen at `15a5a018`; canonical
-vendor/export remain at `6e5d75d`. Root mirrors documentation only; preserve its
-shared store/export mismatch and original stash.
+Implementation is in `temp/vendor-main-update` on `chore/vendor-main-update`;
+root ergonomics mirrors documentation only. Source stays frozen at `15a5a018`;
+canonical vendor/export remain `6e5d75d`, root store/stash preserved.
+[Red/Green, integration and real Porting evidence](../../receipts/vendor-inline-recursion/README.md).
 
-1. Establish fresh baselines per AGENTS. First actionable Red: port the exact
-   `injected-cycle` observation in
-   `spec/fixtures/vendor/parameter_errors/registry-current.jsonl` to a normal
-   diagnostic/CLI spec. Native currently rejects with `Recursive inline rule: spin`;
-   current source reports `Recursive inline definition detected: spin -> spin.`
-   with the definition's full call-site caret. Regenerate the source observation
-   with `scripts/audit/parameterized_registry.rb SOURCE --outcomes` first.
-2. Read current `grammar.rb` inline validation, `grammar/inline/resolver.rb` and
-   their nearest tests, then the native validation/expansion callers. Preserve
-   rejection and runtime behavior while carrying the actual location and cycle
-   path; do not substitute a guessed call site or weaken the retained control.
-3. Expand direct/indirect, nested, higher-order and shadowed-definition cycles,
-   plus nonrecursive controls, both frontends and exact CLI/file/IO lifecycle.
-   Keep the existing 200-symbol growing-instantiation limit and supported native
-   domains explicit. Budget/limit rejection does not prove an expansion unreachable.
-4. After Green remove only the named `injected-cycle` expectation adapter, retaining
-   all old registry identity/mutation/cache and native action/unit controls. Run
-   normal/default/Logos, warning/error/metadata, generated/runtime, parameter/
-   lifecycle and typed inline/stdlib/unit gates; real isolated inventory must pass.
-5. Reverify the six bounded rehearsal contracts as global inputs change. Add real
-   policies only for reviewed behavior; use real Porting revision-checked mutations,
-   export and audit. Review/commit/rebase/push and verify clean synchronization.
-   Remaining U0 assessment, canonical migration and main→core→ergonomics merges
-   still precede E2. Do not reset or migrate the root shared ledger.
+Ordered cycle paths and actual reference sites now match source. Validation tracks
+used parameters in caller scope, preserves discarded/nested noncycles and supports
+the source start-symbol rejection and error categories. Dynamic substitution guards
+retain exact call sites. The 200-symbol limit is unchanged; no unreachability or
+global witness-minimality claim follows from a limit. Standalone validator flags
+do not implement compiler-wide no-inline mode; other native boundaries remain.
+
+One exact injected-cycle Red turns Green, followed by 125 complete paired records
+(including 58 CLI workflows), normal/default/Logos and full generated/runtime
+acceptance. The named registry adapter is removed and its complete assertion retained.
+Seven bounded rehearsal contracts are current; 330 stale claims remain pending.
+Next: [type declaration registry](TYPE_DECLARATIONS.md). U0/full assessment, canonical
+migration and main→core→ergonomics acceptance remain open; E2 stays paused.

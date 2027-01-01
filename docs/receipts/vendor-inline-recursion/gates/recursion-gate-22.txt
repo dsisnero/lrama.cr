@@ -1,0 +1,5 @@
+bash spec/integration/vendor_inline.sh spec/fixtures/vendor/inline_execution.json spec/fixtures/vendor/inline_saved_execution.json spec/fixtures/vendor/inline_locations_execution.json spec/fixtures/vendor/inline_shared_locations_execution.json spec/fixtures/vendor/parameterized_binding_execution.json spec/fixtures/vendor/instance_identity_execution.json spec/fixtures/vendor/inline_forwarding_execution.json spec/fixtures/vendor/default_conversion_execution.json spec/fixtures/vendor/inline_nominal_execution.json spec/fixtures/vendor/stdlib_execution.json spec/fixtures/vendor/inline_index_execution.json
+default: 82 generated parsers match source C with both generated lexer backends.
+logos: 82 generated parsers match source C with both generated lexer backends.
+82 source C controls, 164 C action projections and 328 native parser configurations pass.
+Six source/default/Logos C diagnostics retain the helper and caller source lines.

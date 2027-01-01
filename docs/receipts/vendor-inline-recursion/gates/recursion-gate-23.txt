@@ -1,0 +1,6 @@
+bash spec/integration/vendor_unit_rules.sh
+164 complete native renders are identical with unit elimination requested or disabled.
+default: 352 complete source/metadata/export configurations, 164 identical native renders and 40 parser cases pass.
+164 complete native renders are identical with unit elimination requested or disabled.
+logos: 352 complete source/metadata/export configurations, 164 identical native renders and 40 parser cases pass.
+40 source C parsers and 160 preserved native configurations pass with unit flags disabled/enabled and parser reuse.
