@@ -1,0 +1,22 @@
+
+An error occurred while loading ./spec/lrama/diagram_spec.rb. - Did you mean?
+                    rspec ./spec/lrama/digraph_spec.rb
+                    rspec ./spec/lrama/grammar_spec.rb
+                    rspec ./spec/lrama/bitmap_spec.rb
+
+Failure/Error: require "railroad_diagrams"
+
+LoadError:
+  cannot load such file -- railroad_diagrams
+# ./spec/lrama/diagram_spec.rb:4:in 'Kernel#require'
+# ./spec/lrama/diagram_spec.rb:4:in '<top (required)>'
+# -e:1:in '<main>'
+
+
+Finished in 0.00006 seconds (files took 2.97 seconds to load)
+0 examples, 0 failures, 1 error occurred outside of examples
+
+Coverage report generated for RSpec to coverage/index.html
+Line coverage: 2918 / 12056 (24.20%)
+Branch coverage: 12 / 4139 (0.28%)
+Stopped processing SimpleCov as a previous error not related to SimpleCov has been detected

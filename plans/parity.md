@@ -11,6 +11,7 @@
   retained registry controls: 37 shared + two explicit native raw-tag boundaries.
   Eight bounded rehearsal contracts are certified; 329 stale claims remain pending.
   Canonical inventory remains 1,982/17 warnings; rehearsal audit 4,052.
+  Source focused specs pass 311; full RSpec awaits temporary `railroad_diagrams` approval.
 - **Next up — U0 remains active; migration gated:**
   1. Assess pending `Context#compute_yydefact` against frozen source/default/shared rows
      and native TableBuilder raw/runtime exports, per the active packet; keep unit policy intact.

@@ -1,0 +1,52 @@
+{
+  "source_revision": "15a5a018d11f59d04503b7591ce716d35f2bb565",
+  "source_root": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-oracle-15a",
+  "install": {
+    "command": [
+      "gem",
+      "install",
+      "simplecov",
+      "--version",
+      "1.3.2",
+      "--install-dir",
+      "temp/vendor-rspec-gems",
+      "--no-document"
+    ],
+    "approval": "User explicitly approved SimpleCov installation in conversation.",
+    "exit": 0
+  },
+  "environment": {
+    "GEM_HOME": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-rspec-gems",
+    "GEM_PATH": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-rspec-gems:/opt/homebrew/lib/ruby/gems/4.1.0:/opt/homebrew/Cellar/ruby/4.1.0/lib/ruby/gems/4.1.0",
+    "RUBYLIB": "lib:spec",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1"
+  },
+  "runner": [
+    "ruby",
+    "-rrspec/core",
+    "-e",
+    "exit RSpec::Core::Runner.run(ARGV)",
+    "--"
+  ],
+  "focused": {
+    "arguments": [
+      "spec/lrama/parser_spec.rb",
+      "spec/lrama/grammar_spec.rb",
+      "spec/lrama/grammar/symbols/resolver_spec.rb"
+    ],
+    "exit": 0,
+    "examples": 311,
+    "failures": 0
+  },
+  "full": {
+    "arguments": [
+      "spec"
+    ],
+    "exit": 1,
+    "examples_executed": 0,
+    "load_errors": 1,
+    "blocker": "Missing railroad_diagrams; spec/lrama/diagram_spec.rb:4. Version 1.1.0 from retained root Gemfile.lock requested for separate temporary-install approval."
+  },
+  "bounds": "Source-only upstream evidence; no new native verification, ledger status, migration or whole-port claim."
+}

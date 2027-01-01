@@ -30,10 +30,11 @@ Eight bounded contracts are current in the existing isolated rehearsal; its
    hand-edit status exports or apply the limited proposal to the canonical ledger.
 4. Full main acceptance needs normal/default/Logos, unchanged upstream, source/native
    generated, CLI/report/params/typed values and clean-clone build/inventory gates.
-   The current Ruby 4.1 environment lacks SimpleCov. A temporary SimpleCov 1.3.2
-   download into `temp/vendor-rspec-gems` needs the pending explicit user approval
-   after automatic review rejected third-party installation. No lockfile or global
-   gem update is required. Keep this environment failure out of behavioral counts.
+   Approved SimpleCov 1.3.2 is installed in `temp/vendor-rspec-gems`; 311 unchanged
+   parser/grammar/resolver specs pass. Full RSpec is blocked on missing
+   `railroad_diagrams` 1.1.0; its separate temporary-install approval is pending.
+   No lockfile or global gems are changed. [Environment evidence](../../receipts/vendor-upstream-rspec/README.md).
+   Keep this load error out of behavioral test counts.
 5. Apply only the fully reviewed migration through real Porting after all assessments
    and authorization gates. Reverify affected claims; review/commit/rebase/push main
    qualification before forward integration, then gate core and ergonomics separately.
