@@ -31,7 +31,7 @@ separates new convenience work rather than retroactively removing old interfaces
    must pass those checks plus its own public API consumers.
 4. Keep vendor pins and parity counts independent of native conveniences. Use
    real Porting for any ledger mutation. Preserve the shared root store/stash;
-   its known export mismatch requires the documented fresh-clone audit workflow.
+   use the configured branch ledger and the documented fresh-clone audit workflow.
 
 `feat/crystal-idiomatic-generator` preserves the earlier published integration
 history through `a51cb13`; it is not the ongoing core or ergonomics work queue.

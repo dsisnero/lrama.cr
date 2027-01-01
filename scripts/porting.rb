@@ -4,13 +4,15 @@ root = File.expand_path('..', __dir__)
 Dir.chdir(root)
 binary = PortingWorkflow.binary(root)
 operation = ARGV.shift || 'inventory'
-directory = File.join(root, 'plans')
 FileUtils.mkdir_p(File.join(root, 'temp/porting'))
 stage = File.join('/private/tmp', "lrama-porting-#{Process.uid}-#{Digest::SHA256.hexdigest(File.realpath(root))[0, 16]}")
 FileUtils.mkdir_p(stage, mode: 0o700)
 raise 'Unsafe verification staging directory' unless File.directory?(stage) && !File.symlink?(stage) && File.stat(stage).uid == Process.uid
 config = File.join(root, 'temp/porting/config.json')
-File.write(config, JSON.pretty_generate(PortingWorkflow.configuration(root, directory, stage)) + "\n")
+configuration = PortingWorkflow.configuration(root, nil, stage)
+project = configuration.fetch('inventory').fetch('path')
+receipts = configuration.fetch('workflow').fetch('verification').fetch('receipts')
+File.write(config, JSON.pretty_generate(configuration) + "\n")
 seed = File.join(root, 'plans/inventory/ruby_baseline.json')
 run = lambda do |command, *args|
   arguments = command == 'capabilities' ? [] : ['--config', config]
@@ -33,11 +35,11 @@ if operation == 'preflight'
 elsif operation == 'inventory'
   plan = File.read(File.join(root, 'plans/parity.md'))
   raise 'Parity roadmap exceeds 200 lines / 16000 bytes' unless plan.lines.size <= 200 && plan.bytesize <= 16_000
-  unless File.directory?(File.join(directory, 'project'))
+  unless File.directory?(project)
     File.write(request, JSON.generate(version: 1, store: 'project', seed: seed, completion: true))
     run.call('initialize', '--request', request)
   end
-  unless File.directory?(File.join(directory, 'receipts-local'))
+  unless File.directory?(receipts)
     File.write(request, JSON.generate(version: 1, store: 'receipts'))
     run.call('initialize', '--request', request)
   end

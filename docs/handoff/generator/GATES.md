@@ -23,16 +23,19 @@ already requires C1's sixteen-configuration matrix; do not detach that regressio
 ## Inventory: preserve the old store/stash
 
 The shared ignored `plans/project` store belongs to preserved/stashed main work.
-After main synchronization it differs from the committed export; the earlier
-missing-reference failure is historical. Do not delete, reset or overwrite it to
-make inventory green. [Current evidence](../../receipts/main-feature-sync/README.md)
-records the synchronized root result and fresh isolated validation.
+After main synchronization it differs from the committed export; that mismatch
+and the earlier missing-reference failure are preserved historical state. Do not
+delete, reset or overwrite it. This branch now selects its own ignored
+`plans/ergonomics/project` in `porting.json`, with adjacent receipts; root
+`make inventory` checks that active ledger and passes. [Repair evidence](../../receipts/inventory-store-isolation/README.md)
+records configured bootstrap, drift rejection and preservation of the old stores.
 
-After committing, validate a fresh local branch clone with its own SQLite store:
+For independent validation after committing, use a fresh local branch clone
+with its own SQLite store:
 
 ```sh
 # Use a fresh destination if this one already exists.
-git clone --shared --no-hardlinks --branch feat/crystal-idiomatic-generator . temp/correctness-clean
+git clone --shared --no-hardlinks --branch "$(git branch --show-current)" . temp/correctness-clean
 git clone --shared --no-hardlinks lrama temp/correctness-clean/lrama
 git clone --shared --no-hardlinks racc temp/correctness-clean/racc
 export PORTING_BIN=/Users/dominic/.codex/worktrees/ruby-discovery/porting/bin/porting

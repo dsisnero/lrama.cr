@@ -15,6 +15,7 @@ main.dwarf
 
 /plans/project/
 /plans/receipts-local/
+/plans/ergonomics/
 
 # Python audit runners import shared helpers.
 /scripts/audit/__pycache__/

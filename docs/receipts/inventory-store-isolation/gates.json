@@ -1,0 +1,38 @@
+[
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.19,
+    "log": "gate-inventory-preflight.txt"
+  },
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 39.64,
+    "log": "gate-lint.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 16.58,
+    "log": "gate-test.txt"
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 34.79,
+    "log": "gate-spec-logos.txt"
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 13.06,
+    "log": "gate-inventory.txt"
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 2.9,
+    "log": "gate-build.txt"
+  }
+]

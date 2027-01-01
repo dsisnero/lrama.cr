@@ -25,10 +25,11 @@ module PortingWorkflow
   def self.configuration(root, directory, stage)
     configuration = JSON.parse(File.read(File.join(root, 'porting.json')))
     %w[source_root target_root].each { |key| configuration[key] = File.expand_path(configuration.fetch(key), root) }
-    configuration.fetch('inventory')['path'] = File.join(directory, 'project')
+    project = directory ? File.join(directory, 'project') : File.expand_path(configuration.fetch('inventory').fetch('path'), root)
+    configuration.fetch('inventory')['path'] = project
     workflow = JSON.parse(File.read(File.expand_path(ENV.fetch('PORTING_WORKFLOW', 'plans/porting-workflow.json'), root)))
     verification = workflow.fetch('verification')
-    verification['receipts'] = File.join(directory, 'receipts-local')
+    verification['receipts'] = File.join(File.dirname(project), 'receipts-local')
     verification['work_directory'] = stage
     verification.fetch('profile').fetch('checks').each do |check|
       tool = check.fetch('tool')

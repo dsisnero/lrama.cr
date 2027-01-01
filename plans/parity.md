@@ -7,10 +7,10 @@
   [comparison/toolchain gate](../docs/receipts/vendor-update-preflight/README.md).
   The isolated update branch qualifies typed stdlib, state/table/unit policy, raw capture and inline/type/trace/warning/selection contracts.
   Seven bounded rehearsal contracts are certified; 330 pending stale claims and migration remain open; E2 stays paused.
-- **Latest gates:** lint 283; default/actual Logos 1,930 each; full serial CRG,
-  typed consumers, generated features, params and CLI lifecycle pass. Fresh committed
-  clone inventory passes 1,982 rows/17 known warnings. Root inventory retains the
-  preserved shared store/export mismatch; keep that store and the stash untouched.
+- **Latest gates:** lint 283; default/actual Logos 1,930 each; generated lexer and build pass.
+  Root inventory now passes 1,982 rows/17 known warnings using the configured
+  branch ledger. [Isolation evidence](../docs/receipts/inventory-store-isolation/README.md)
+  preserves the old shared project/receipt stores and stash unchanged.
 - **Retained C6 qualification:** 144 current cells/eight main controls/12 fallback
   controls/24 rejections; both actual oracles pass 61 requirements + 13 grammars
   (Logos 30 extra seeds). [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).

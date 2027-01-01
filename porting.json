@@ -4,6 +4,6 @@
   "target_root": ".",
   "inventory": {
     "format": "sqlite",
-    "path": "plans/project"
+    "path": "plans/ergonomics/project"
   }
 }

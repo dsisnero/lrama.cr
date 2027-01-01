@@ -1,0 +1,8 @@
+{
+  "scripts/porting.rb": "558bcbee605a11d15d7a2aea29da6d60018da61ca7dd1aad5fc940604bc691f0",
+  "scripts/porting_workflow.rb": "b317a657529e24d1821735f0a3d6c80faa77f2b67f7439cb00fc526da411b26b",
+  "scripts/audit/porting_store_paths.rb": "f802025de12707bcf387477cb11373d81a6542bbb7502e891211a3eff4ae160c",
+  "scripts/audit/porting_store_isolation.rb": "dab665b03c5ae27ea5c8850541b0e02b98b72dd3de538b59f024809a8ce528ed",
+  "Makefile": "c09fcb67cfb386ca2a5fe8693ec96a861da629cc7d6f926c18a8f1126030a944",
+  "porting.json": "254f929fc9cb787b95eff9ff450ca93ad36388ce848696c16d32fb7206cfb2f2"
+}

@@ -56,8 +56,9 @@ Do not run update targets just to resume work.
 
 The canonical skill is `${HOME}/.agents/skills/porting-parity`.
 Porting owns discovery, SQLite state, audit, reconciliation and completion.
-`plans/project/` is the ignored live ledger; `plans/inventory/ruby_baseline.json`
-is its committed seed/export. `make inventory` bootstraps only absent stores and
+The ignored live ledger is selected by `porting.json` (this branch:
+`plans/ergonomics/project/`); preserve the older `plans/project/` store and stash.
+`plans/inventory/ruby_baseline.json` is its committed seed/export. `make inventory` bootstraps only absent stores and
 checks full discovery, clean pinned vendor files, references and export equality.
 
 Configure the tested binary/grammar environment from [docs/porting.md](docs/porting.md),

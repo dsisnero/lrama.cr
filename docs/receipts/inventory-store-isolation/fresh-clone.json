@@ -1,0 +1,45 @@
+[
+  {
+    "command": [
+      "git",
+      "clone",
+      "--shared",
+      "--no-hardlinks",
+      "--branch",
+      "feat/crystal-generator-ergonomics",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/inventory-store-repair/clean-clone"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "git",
+      "clone",
+      "--shared",
+      "--no-hardlinks",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/lrama",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/inventory-store-repair/clean-clone/lrama"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "git",
+      "clone",
+      "--shared",
+      "--no-hardlinks",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/racc",
+      "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/inventory-store-repair/clean-clone/racc"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "make",
+      "inventory"
+    ],
+    "exit": 0,
+    "seconds": 14.22
+  }
+]

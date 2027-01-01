@@ -305,10 +305,15 @@ spec-rule-values:
 	bash spec/integration/rule_values.sh
 
 inventory-preflight:
+	ruby scripts/audit/porting_store_paths.rb
 	ruby scripts/porting.rb preflight
 
+.PHONY: spec-porting-store
+spec-porting-store:
+	ruby scripts/audit/porting_store_isolation.rb
+
 # Bootstrap a missing local SQLite store; check discovery, references and committed export.
-inventory: inventory-preflight
+inventory: inventory-preflight spec-porting-store
 	ruby scripts/porting.rb inventory
 
 # Frozen migration provenance; never regenerate over the original decisions.

@@ -1,0 +1,1 @@
+Real SQLite isolation passes: 1982 rows bootstrap in the configured store; adjacent receipts; existing drift rejects without reset; preserved stores untouched.

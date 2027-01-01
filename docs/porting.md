@@ -1,6 +1,9 @@
 # SQLite parity workflow
 
-`plans/project/` is the local canonical Porting ledger. The committed
+The inventory path in `porting.json` selects the local canonical Porting ledger.
+This branch uses ignored `plans/ergonomics/project/`, with its own adjacent
+`plans/ergonomics/receipts-local/`. The preserved `plans/project/` and
+`plans/receipts-local/` belong to earlier main/stashed work and are untouched. The committed
 [JSON export](../plans/inventory/ruby_baseline.json) seeds a missing store and
 makes changes reviewable. Original regex TSVs and their decision provenance are
 frozen migration history. They are not parallel working ledgers.
@@ -25,7 +28,8 @@ native/SQLite/process capabilities. A different release requires an explicit
 identity/toolchain review. There is no automatic dependency or reference update.
 The current verified grammar hashes are for macOS ARM64.
 
-`make inventory` initializes only absent local stores, audits all 1,982 source
+`make inventory` tests configured-path isolation and rejection of existing drift,
+initializes only absent configured stores, audits all 1,982 source
 occurrences and implementation/test/documentation paths, requires clean tracked
 vendor files, checks the source pin and discovery baseline, and compares the
 entire SQLite export with the committed seed. Existing store changes are never
@@ -42,7 +46,10 @@ Crystal executables and versions, and writes the effective configuration to
 `temp/porting/config.json`. Porting fingerprints the executables, declared input
 files, profile, checks, outputs and collected/executed test counts. The stable,
 private staging directory lives outside both roots under `/private/tmp/`.
-The wrapper adapts paths; Porting owns all ledger and evidence operations.
+The wrapper honors `porting.json` for every operation, including initialization
+and export. Explicit directory overrides used by isolated adoption checks remain
+independent of the configured daily store. The wrapper adapts paths; Porting owns
+all ledger and evidence operations.
 Direct completion commands must use that effective configuration.
 
 ## Historical claims and new completion
@@ -60,7 +67,8 @@ remain visible and lexical examples are not runtime test counts.
 The committed [receipt archive](../plans/receipts/counter/README.md) preserves the
 original project identity and proof. Fresh initialization creates a different
 project identity; archived receipts cannot certify it automatically. Reverify
-in that checkout. Local receipt databases live in ignored `plans/receipts-local/`.
+in that checkout. Local receipt databases live in ignored `receipts-local/` beside the selected
+project store (on this branch, `plans/ergonomics/receipts-local/`).
 
 For an exact ID with a reviewed policy, use the CLI request schemas through the
 wrapper. Read the CLI ledger and current revision directly after running the

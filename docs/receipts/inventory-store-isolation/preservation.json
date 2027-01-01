@@ -1,0 +1,19 @@
+{
+  "preserved_store_sha256_before_and_after": {
+    "plans/project": {
+      "plans/project/ledger.sqlite3": "44f3a9736bf98947155a129ba250c8b9d51b3a531dbe4c2ef4e7ef44556627f6"
+    },
+    "plans/receipts-local": {
+      "plans/receipts-local/verification.sqlite3": "2bb1af373a9e0ea68d2e93a4d99d71a588f7f73d301197ed49cae4956eceb12d"
+    }
+  },
+  "stash_before_and_after": "e58ba9aab4b0e1339d9ae5e648244c8065c24fcf",
+  "active_export_equals_committed": true,
+  "rows": 1982,
+  "status_counts": {
+    "ported": 244,
+    "partial": 1449,
+    "intentional_divergence": 248,
+    "skipped": 41
+  }
+}
