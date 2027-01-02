@@ -1,0 +1,27 @@
+FF......
+
+Failures:
+
+  1) Lrama::Digraph(TNode, TSet) keeps equal nodes distinct when the input uses identity keys
+     Failure/Error: result.size.should eq(2)
+
+       Expected: 2
+            got: 1
+
+     # spec/digraph_spec.cr:16
+
+  2) Lrama::Digraph(TNode, TSet) closes a whole identity-key component even when every node compares equal
+     Failure/Error: result.size.should eq(3)
+
+       Expected: 3
+            got: 1
+
+     # spec/digraph_spec.cr:32
+
+Finished in 1.26 seconds
+8 examples, 2 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/digraph_spec.cr:5 # Lrama::Digraph(TNode, TSet) keeps equal nodes distinct when the input uses identity keys
+crystal spec spec/digraph_spec.cr:22 # Lrama::Digraph(TNode, TSet) closes a whole identity-key component even when every node compares equal

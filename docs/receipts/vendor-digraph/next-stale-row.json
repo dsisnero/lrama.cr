@@ -1,0 +1,46 @@
+{
+  "id": "lib/lrama/grammar/binding.rb::method::Lrama::Grammar::Binding#create_instantiate_rule",
+  "kind": "method",
+  "priority": 0,
+  "state": "pending",
+  "in_ledger": true,
+  "recorded_status": "ported",
+  "old_signature": "",
+  "new_signature": "",
+  "old_content_sha256": "c249648fe56b31106cd8984a3d99da642b5d06d77a1d7d6c98d4a572ba97c5f8",
+  "new_content_sha256": "68a7f6d04728bbbefa916d4391b186bbfa4843e928f472cb77127749555d44bf",
+  "old_id": null,
+  "reasons": [
+    "content changed"
+  ],
+  "references": [
+    {
+      "role": "implementation",
+      "locator": "src/lrama/grammar/binding.cr",
+      "scheme": "path"
+    },
+    {
+      "role": "implementation",
+      "locator": "spec/grammar_binding_spec.cr",
+      "scheme": "path"
+    },
+    {
+      "role": "implementation",
+      "locator": "spec/grammar_action_spec.cr",
+      "scheme": "path"
+    },
+    {
+      "role": "implementation",
+      "locator": "scripts/audit/action_contracts.cr",
+      "scheme": "path"
+    }
+  ],
+  "verification_configured": true,
+  "policy_configured": false,
+  "certified": false,
+  "evidence_sha256": null,
+  "actions": [
+    "port-and-reverify",
+    "configure-policy"
+  ]
+}

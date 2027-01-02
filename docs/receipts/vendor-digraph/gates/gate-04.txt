@@ -1,0 +1,4 @@
+bash spec/integration/vendor_analysis.sh
+default: four exact reports/relation maps and 8 generated parser cases match frozen source with both lexer backends.
+logos: four exact reports/relation maps and 8 generated parser cases match frozen source with both lexer backends.
+8 source C parsers and 32 native parser configurations pass (both keep-unreachable policies, parser reuse).

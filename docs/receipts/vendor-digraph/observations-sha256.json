@@ -1,0 +1,7 @@
+{
+  "spec/fixtures/vendor/digraph/cases.json": "5bac9b2327d1b702843c52a205e23d11de1953209d626a66386bfa18d843be67",
+  "spec/fixtures/vendor/digraph/oracle.jsonl": "1928609a9ecf2898d0c9abcbe27d454d10b133dcd5ae9d5efb7b87f3d5e8f80f",
+  "source.jsonl": "1928609a9ecf2898d0c9abcbe27d454d10b133dcd5ae9d5efb7b87f3d5e8f80f",
+  "default.jsonl": "1928609a9ecf2898d0c9abcbe27d454d10b133dcd5ae9d5efb7b87f3d5e8f80f",
+  "logos.jsonl": "1928609a9ecf2898d0c9abcbe27d454d10b133dcd5ae9d5efb7b87f3d5e8f80f"
+}

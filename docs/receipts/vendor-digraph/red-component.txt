@@ -1,0 +1,18 @@
+.F......
+
+Failures:
+
+  1) Lrama::Digraph(TNode, TSet) closes a whole identity-key component even when every node compares equal
+     Failure/Error: result.values.should eq([7, 7, 7])
+
+       Expected: [7, 7, 7]
+            got: [7, 7, 5]
+
+     # spec/digraph_spec.cr:33
+
+Finished in 997.59 milliseconds
+8 examples, 1 failures, 0 errors, 0 pending
+
+Failed examples:
+
+crystal spec spec/digraph_spec.cr:22 # Lrama::Digraph(TNode, TSet) closes a whole identity-key component even when every node compares equal

@@ -1,0 +1,94 @@
+{
+  "rows": [
+    {
+      "id": "lib/lrama/digraph.rb::constant::Lrama::Digraph::Bitmaps::INFINITY",
+      "subject": {
+        "kind": "constant",
+        "name": "Lrama::Digraph::Bitmaps::INFINITY"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      }
+    },
+    {
+      "id": "lib/lrama/digraph.rb::method::Lrama::Digraph.compute_bitmaps",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Digraph.compute_bitmaps"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      }
+    },
+    {
+      "id": "lib/lrama/digraph.rb::method::Lrama::Digraph::Bitmaps#add",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Digraph::Bitmaps#add"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      }
+    },
+    {
+      "id": "lib/lrama/digraph.rb::method::Lrama::Digraph::Bitmaps#close_component",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Digraph::Bitmaps#close_component"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      }
+    },
+    {
+      "id": "lib/lrama/digraph.rb::method::Lrama::Digraph::Bitmaps#initialize",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Digraph::Bitmaps#initialize"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      }
+    },
+    {
+      "id": "lib/lrama/digraph.rb::method::Lrama::Digraph::Bitmaps#solve",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Digraph::Bitmaps#solve"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      }
+    },
+    {
+      "id": "lib/lrama/digraph.rb::method::Lrama::Digraph::Bitmaps#solved?",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Digraph::Bitmaps#solved?"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      }
+    },
+    {
+      "id": "lib/lrama/digraph.rb::method::Lrama::Digraph::Bitmaps#traverse",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Digraph::Bitmaps#traverse"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      }
+    },
+    {
+      "id": "lib/lrama/digraph.rb::type::Lrama::Digraph::Bitmaps",
+      "subject": {
+        "kind": "type",
+        "name": "Lrama::Digraph::Bitmaps"
+      },
+      "decision": {
+        "recorded_status": "missing"
+      }
+    }
+  ]
+}

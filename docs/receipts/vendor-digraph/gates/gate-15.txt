@@ -1,0 +1,2 @@
+bash spec/integration/generator_params.sh
+All parameter blocks match Ruby; zero/single/plural/common/empty generated APIs execute in both lexer backends
