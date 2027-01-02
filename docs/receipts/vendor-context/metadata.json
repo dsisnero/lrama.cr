@@ -1,0 +1,21 @@
+{
+  "canonical_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "frozen_source": "15a5a018d11f59d04503b7591ce716d35f2bb565",
+  "workspace": "temp/vendor-main-update",
+  "branch": "chore/vendor-main-update",
+  "baseline_commands": [
+    "make inventory-preflight",
+    "make lint",
+    "make test",
+    "make inventory"
+  ],
+  "focused_red": "crystal spec spec/vendor_context_spec.cr (initial 416 observations: eight intended failures)",
+  "focused_green": "crystal spec spec/vendor_context_spec.cr (417 specs, including 1,024 exact dominance selections)",
+  "environment": {
+    "CRYSTAL_CACHE_DIR": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/.crystal-cache",
+    "TMPDIR": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-update-logs/tmp",
+    "VENDOR_INTAKE_SOURCE": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-oracle-15a"
+  },
+  "runtime_boundary": "Four n+ parse results per frontend/backend: source C rejects (1), native insertion recovery accepts (0). No Runtime behavior change.",
+  "isolated_implementation_commit": "6a17b92cfb14f4389fb2ba973d7b6bf39b70c53d"
+}

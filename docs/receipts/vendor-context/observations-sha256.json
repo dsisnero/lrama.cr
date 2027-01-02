@@ -1,0 +1,12 @@
+{
+  "spec/fixtures/vendor/context/cases.json": "2363f000e1e6665ab92a38170a12ee10f1fc634e4520eb63ab801e2098f22092",
+  "spec/fixtures/vendor/context/dominance.y": "8945e4da65862a3250e0a968288d4ecafbfb0be2577b8d14cd4547ca8690ccef",
+  "spec/fixtures/vendor/context/oracle.jsonl": "6566d48e462dbd5fa692690ff9457ad51b35b18d6610efb0a7fc017f4223c56e",
+  "spec/fixtures/vendor/context/dominance.jsonl": "da559a0acc00c1690b7ae78d57f82ec64c15811d5b718cea35e8dff54e1ee27e",
+  "actual/source.jsonl": "6566d48e462dbd5fa692690ff9457ad51b35b18d6610efb0a7fc017f4223c56e",
+  "actual/default.jsonl": "6566d48e462dbd5fa692690ff9457ad51b35b18d6610efb0a7fc017f4223c56e",
+  "actual/logos.jsonl": "6566d48e462dbd5fa692690ff9457ad51b35b18d6610efb0a7fc017f4223c56e",
+  "actual/dominance-source.jsonl": "da559a0acc00c1690b7ae78d57f82ec64c15811d5b718cea35e8dff54e1ee27e",
+  "actual/dominance-default.jsonl": "da559a0acc00c1690b7ae78d57f82ec64c15811d5b718cea35e8dff54e1ee27e",
+  "actual/dominance-logos.jsonl": "da559a0acc00c1690b7ae78d57f82ec64c15811d5b718cea35e8dff54e1ee27e"
+}

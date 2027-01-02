@@ -1,0 +1,218 @@
+[
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 9.73,
+    "log": "gate-lint.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 33.94,
+    "log": "gate-test.txt"
+  },
+  {
+    "command": "make spec-vendor-context",
+    "exit": 0,
+    "seconds": 174.71,
+    "log": "gate-spec-vendor-context.txt"
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 114.66,
+    "log": "gate-spec-logos.txt"
+  },
+  {
+    "command": "make spec-vendor-analysis",
+    "exit": 0,
+    "seconds": 141.69,
+    "log": "gate-spec-vendor-analysis.txt"
+  },
+  {
+    "command": "make spec-vendor-tables",
+    "exit": 0,
+    "seconds": 204.39,
+    "log": "gate-spec-vendor-tables.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-rules",
+    "exit": 0,
+    "seconds": 190.89,
+    "log": "gate-spec-vendor-unit-rules.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-cli",
+    "exit": 0,
+    "seconds": 80.23,
+    "log": "gate-spec-vendor-unit-cli.txt"
+  },
+  {
+    "command": "make spec-annotations",
+    "exit": 0,
+    "seconds": 35.65,
+    "log": "gate-spec-annotations.txt"
+  },
+  {
+    "command": "make spec-conflicts",
+    "exit": 0,
+    "seconds": 31.59,
+    "log": "gate-spec-conflicts.txt"
+  },
+  {
+    "command": "make spec-analysis-reports",
+    "exit": 0,
+    "seconds": 299.02,
+    "log": "gate-spec-analysis-reports.txt"
+  },
+  {
+    "command": "make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 184.21,
+    "log": "gate-spec-runtime-execution.txt"
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 23.6,
+    "log": "gate-inventory.txt"
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 25.17,
+    "log": "gate-build.txt"
+  },
+  {
+    "command": "make spec-vendor-types",
+    "exit": 0,
+    "seconds": 46.61,
+    "log": "additional-00.txt"
+  },
+  {
+    "command": "make spec-vendor-current",
+    "exit": 0,
+    "seconds": 96.34,
+    "log": "additional-01.txt"
+  },
+  {
+    "command": "make spec-vendor-warnings",
+    "exit": 0,
+    "seconds": 119.23,
+    "log": "additional-02.txt"
+  },
+  {
+    "command": "make spec-vendor-parameter-errors",
+    "exit": 0,
+    "seconds": 56.64,
+    "log": "additional-03.txt"
+  },
+  {
+    "command": "make spec-vendor-inline-recursion",
+    "exit": 0,
+    "seconds": 59.31,
+    "log": "additional-04.txt"
+  },
+  {
+    "command": "make spec-parameterized-contracts",
+    "exit": 0,
+    "seconds": 104.92,
+    "log": "additional-05.txt"
+  },
+  {
+    "command": "make spec-parameterized-registry",
+    "exit": 0,
+    "seconds": 115.02,
+    "log": "additional-06.txt"
+  },
+  {
+    "command": "make spec-diagnostics",
+    "exit": 0,
+    "seconds": 171.76,
+    "log": "additional-07.txt"
+  },
+  {
+    "command": "make spec-empty-warnings",
+    "exit": 0,
+    "seconds": 120.94,
+    "log": "additional-08.txt"
+  },
+  {
+    "command": "make spec-cli-report",
+    "exit": 0,
+    "seconds": 61.81,
+    "log": "additional-09.txt"
+  },
+  {
+    "command": "make spec-type-registry",
+    "exit": 0,
+    "seconds": 133.54,
+    "log": "additional-10.txt"
+  },
+  {
+    "command": "make spec-rule-values",
+    "exit": 0,
+    "seconds": 33.46,
+    "log": "additional-11.txt"
+  },
+  {
+    "command": "make spec-rule-code-projections",
+    "exit": 0,
+    "seconds": 177.52,
+    "log": "additional-12.txt"
+  },
+  {
+    "command": "make spec-params",
+    "exit": 0,
+    "seconds": 199.15,
+    "log": "additional-13.txt"
+  },
+  {
+    "command": "make spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 311.43,
+    "log": "additional-14.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 211.6,
+    "log": "additional-15.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-semantic-values",
+    "exit": 0,
+    "seconds": 288.02,
+    "log": "additional-16.txt"
+  },
+  {
+    "command": "make spec-vendor-intake",
+    "exit": 0,
+    "seconds": 12.51,
+    "log": "additional-17.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-vendor-inline",
+    "exit": 0,
+    "seconds": 407.35,
+    "log": "additional-18.txt"
+  },
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.43,
+    "log": "additional-19.txt"
+  },
+  {
+    "command": "make spec-token-warnings",
+    "exit": 0,
+    "seconds": 29.53,
+    "log": "additional-20.txt"
+  },
+  {
+    "command": "make spec-mixed-warnings",
+    "exit": 0,
+    "seconds": 122.21,
+    "log": "additional-21.txt"
+  }
+]

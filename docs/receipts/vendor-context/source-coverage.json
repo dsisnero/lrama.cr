@@ -1,0 +1,4538 @@
+[
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "selected",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-empty-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "rr-direct-first",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 3,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-terminal",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "duplicate-empty",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 3,
+    "disabled_shifts": 1,
+    "nonassoc_default": 1,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "default",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        0,
+        4
+      ]
+    ],
+    "default_count": 2,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 5,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        2,
+        4
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        2,
+        4
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        2,
+        4
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        2,
+        4
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        2,
+        4
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        2,
+        4
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 6,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "disabled-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        11,
+        12
+      ]
+    ],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        11,
+        12
+      ]
+    ],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        11,
+        12
+      ]
+    ],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        11,
+        12
+      ]
+    ],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        11,
+        12
+      ]
+    ],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        11,
+        12
+      ]
+    ],
+    "default_count": 9,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        5,
+        15,
+        16
+      ]
+    ],
+    "default_count": 12,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        5,
+        15,
+        16
+      ]
+    ],
+    "default_count": 12,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        5,
+        15,
+        16
+      ]
+    ],
+    "default_count": 12,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        5,
+        15,
+        16
+      ]
+    ],
+    "default_count": 12,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        5,
+        15,
+        16
+      ]
+    ],
+    "default_count": 12,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        5,
+        15,
+        16
+      ]
+    ],
+    "default_count": 12,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 11,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 11,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 11,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 11,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 11,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 11,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 15,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 15,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 15,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 15,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 15,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "omitted-core",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 15,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "metadata",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 8,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "shared-pure",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "default_count": 7,
+    "disabled_shifts": 0,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 0
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "lalr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": false,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": false,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": false,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": false,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "mode": "ielr",
+    "keep": true,
+    "shuffled": true,
+    "unit": true,
+    "preserve": true,
+    "shared_rows": [],
+    "default_count": 4,
+    "disabled_shifts": 1,
+    "nonassoc_default": 0,
+    "nonassoc_no_default": 1
+  }
+]

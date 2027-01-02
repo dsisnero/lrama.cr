@@ -1,0 +1,282 @@
+[
+  {
+    "name": "shared-pure/lalr/unit=False",
+    "source": "%define lr.type lalr\n%define lr.eliminate-unit-rules false\n%%\nstart: 'p' item 'x' | 'q' item 'y' | 'r' item 'z';\nitem: 'a' | 'b' | 'c';\n",
+    "native": "%token TOK_97 TOK_98 TOK_99 TOK_112 TOK_113 TOK_114 TOK_120 TOK_121 TOK_122\n%define lr.type lalr\n%define lr.eliminate-unit-rules false\n%lexer {\n token TOK_97 /a/\n token TOK_98 /b/\n token TOK_99 /c/\n token TOK_112 /p/\n token TOK_113 /q/\n token TOK_114 /r/\n token TOK_120 /x/\n token TOK_121 /y/\n token TOK_122 /z/\n}\n%%\nstart: TOK_112 item TOK_120 | TOK_113 item TOK_121 | TOK_114 item TOK_122;\nitem: TOK_97 | TOK_98 | TOK_99;\n",
+    "named": false,
+    "shuffled": false,
+    "recovery": true,
+    "inputs": [
+      "pax",
+      "qby",
+      "rcz",
+      "pay",
+      "",
+      "pax"
+    ],
+    "source_statuses": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "native_statuses": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "boundaries": []
+  },
+  {
+    "name": "shared-pure/lalr/unit=True",
+    "source": "%define lr.type lalr\n%define lr.eliminate-unit-rules true\n%%\nstart: 'p' item 'x' | 'q' item 'y' | 'r' item 'z';\nitem: 'a' | 'b' | 'c';\n",
+    "native": "%token TOK_97 TOK_98 TOK_99 TOK_112 TOK_113 TOK_114 TOK_120 TOK_121 TOK_122\n%define lr.type lalr\n%define lr.eliminate-unit-rules true\n%lexer {\n token TOK_97 /a/\n token TOK_98 /b/\n token TOK_99 /c/\n token TOK_112 /p/\n token TOK_113 /q/\n token TOK_114 /r/\n token TOK_120 /x/\n token TOK_121 /y/\n token TOK_122 /z/\n}\n%%\nstart: TOK_112 item TOK_120 | TOK_113 item TOK_121 | TOK_114 item TOK_122;\nitem: TOK_97 | TOK_98 | TOK_99;\n",
+    "named": false,
+    "shuffled": false,
+    "recovery": true,
+    "inputs": [
+      "pax",
+      "qby",
+      "rcz",
+      "pay",
+      "",
+      "pax"
+    ],
+    "source_statuses": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "native_statuses": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "boundaries": []
+  },
+  {
+    "name": "shared-pure/ielr/unit=False",
+    "source": "%define lr.type ielr\n%define lr.eliminate-unit-rules false\n%%\nstart: 'p' item 'x' | 'q' item 'y' | 'r' item 'z';\nitem: 'a' | 'b' | 'c';\n",
+    "native": "%token TOK_97 TOK_98 TOK_99 TOK_112 TOK_113 TOK_114 TOK_120 TOK_121 TOK_122\n%define lr.type ielr\n%define lr.eliminate-unit-rules false\n%lexer {\n token TOK_97 /a/\n token TOK_98 /b/\n token TOK_99 /c/\n token TOK_112 /p/\n token TOK_113 /q/\n token TOK_114 /r/\n token TOK_120 /x/\n token TOK_121 /y/\n token TOK_122 /z/\n}\n%%\nstart: TOK_112 item TOK_120 | TOK_113 item TOK_121 | TOK_114 item TOK_122;\nitem: TOK_97 | TOK_98 | TOK_99;\n",
+    "named": false,
+    "shuffled": false,
+    "recovery": true,
+    "inputs": [
+      "pax",
+      "qby",
+      "rcz",
+      "pay",
+      "",
+      "pax"
+    ],
+    "source_statuses": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "native_statuses": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "boundaries": []
+  },
+  {
+    "name": "shared-pure/ielr/unit=True",
+    "source": "%define lr.type ielr\n%define lr.eliminate-unit-rules true\n%%\nstart: 'p' item 'x' | 'q' item 'y' | 'r' item 'z';\nitem: 'a' | 'b' | 'c';\n",
+    "native": "%token TOK_97 TOK_98 TOK_99 TOK_112 TOK_113 TOK_114 TOK_120 TOK_121 TOK_122\n%define lr.type ielr\n%define lr.eliminate-unit-rules true\n%lexer {\n token TOK_97 /a/\n token TOK_98 /b/\n token TOK_99 /c/\n token TOK_112 /p/\n token TOK_113 /q/\n token TOK_114 /r/\n token TOK_120 /x/\n token TOK_121 /y/\n token TOK_122 /z/\n}\n%%\nstart: TOK_112 item TOK_120 | TOK_113 item TOK_121 | TOK_114 item TOK_122;\nitem: TOK_97 | TOK_98 | TOK_99;\n",
+    "named": false,
+    "shuffled": false,
+    "recovery": true,
+    "inputs": [
+      "pax",
+      "qby",
+      "rcz",
+      "pay",
+      "",
+      "pax"
+    ],
+    "source_statuses": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "native_statuses": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "boundaries": []
+  },
+  {
+    "name": "nonassoc-error-shift/lalr/unit=False",
+    "source": "%nonassoc '+'\n%define lr.type lalr\n%define lr.eliminate-unit-rules false\n%%\nstart: expr;\nexpr: expr '+' expr | expr '+' expr error | 'n';\n",
+    "native": "%token TOK_43 TOK_110\n%nonassoc TOK_43\n%define lr.type lalr\n%define lr.eliminate-unit-rules false\n%lexer {\n token TOK_43 /\\+/\n token TOK_110 /n/\n}\n%%\nstart: expr;\nexpr: expr TOK_43 expr | expr TOK_43 expr error | TOK_110;\n",
+    "named": false,
+    "shuffled": false,
+    "recovery": true,
+    "inputs": [
+      "n",
+      "n+n",
+      "n+n+n",
+      "n+",
+      "n"
+    ],
+    "source_statuses": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "native_statuses": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "boundaries": [
+      {
+        "input": "n+",
+        "source": 1,
+        "native": 0,
+        "reason": "Native recovery inserts a missing term; source C panic recovery rejects EOF. Existing Runtime insertion/synchronization boundary remains explicit."
+      }
+    ]
+  },
+  {
+    "name": "nonassoc-error-shift/lalr/unit=True",
+    "source": "%nonassoc '+'\n%define lr.type lalr\n%define lr.eliminate-unit-rules true\n%%\nstart: expr;\nexpr: expr '+' expr | expr '+' expr error | 'n';\n",
+    "native": "%token TOK_43 TOK_110\n%nonassoc TOK_43\n%define lr.type lalr\n%define lr.eliminate-unit-rules true\n%lexer {\n token TOK_43 /\\+/\n token TOK_110 /n/\n}\n%%\nstart: expr;\nexpr: expr TOK_43 expr | expr TOK_43 expr error | TOK_110;\n",
+    "named": false,
+    "shuffled": false,
+    "recovery": true,
+    "inputs": [
+      "n",
+      "n+n",
+      "n+n+n",
+      "n+",
+      "n"
+    ],
+    "source_statuses": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "native_statuses": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "boundaries": [
+      {
+        "input": "n+",
+        "source": 1,
+        "native": 0,
+        "reason": "Native recovery inserts a missing term; source C panic recovery rejects EOF. Existing Runtime insertion/synchronization boundary remains explicit."
+      }
+    ]
+  },
+  {
+    "name": "nonassoc-error-shift/ielr/unit=False",
+    "source": "%nonassoc '+'\n%define lr.type ielr\n%define lr.eliminate-unit-rules false\n%%\nstart: expr;\nexpr: expr '+' expr | expr '+' expr error | 'n';\n",
+    "native": "%token TOK_43 TOK_110\n%nonassoc TOK_43\n%define lr.type ielr\n%define lr.eliminate-unit-rules false\n%lexer {\n token TOK_43 /\\+/\n token TOK_110 /n/\n}\n%%\nstart: expr;\nexpr: expr TOK_43 expr | expr TOK_43 expr error | TOK_110;\n",
+    "named": false,
+    "shuffled": false,
+    "recovery": true,
+    "inputs": [
+      "n",
+      "n+n",
+      "n+n+n",
+      "n+",
+      "n"
+    ],
+    "source_statuses": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "native_statuses": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "boundaries": [
+      {
+        "input": "n+",
+        "source": 1,
+        "native": 0,
+        "reason": "Native recovery inserts a missing term; source C panic recovery rejects EOF. Existing Runtime insertion/synchronization boundary remains explicit."
+      }
+    ]
+  },
+  {
+    "name": "nonassoc-error-shift/ielr/unit=True",
+    "source": "%nonassoc '+'\n%define lr.type ielr\n%define lr.eliminate-unit-rules true\n%%\nstart: expr;\nexpr: expr '+' expr | expr '+' expr error | 'n';\n",
+    "native": "%token TOK_43 TOK_110\n%nonassoc TOK_43\n%define lr.type ielr\n%define lr.eliminate-unit-rules true\n%lexer {\n token TOK_43 /\\+/\n token TOK_110 /n/\n}\n%%\nstart: expr;\nexpr: expr TOK_43 expr | expr TOK_43 expr error | TOK_110;\n",
+    "named": false,
+    "shuffled": false,
+    "recovery": true,
+    "inputs": [
+      "n",
+      "n+n",
+      "n+n+n",
+      "n+",
+      "n"
+    ],
+    "source_statuses": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "native_statuses": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "boundaries": [
+      {
+        "input": "n+",
+        "source": 1,
+        "native": 0,
+        "reason": "Native recovery inserts a missing term; source C panic recovery rejects EOF. Existing Runtime insertion/synchronization boundary remains explicit."
+      }
+    ]
+  }
+]

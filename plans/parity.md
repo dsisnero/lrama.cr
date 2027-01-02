@@ -2,26 +2,26 @@
 
 ## Where we are
 
-- **Current focus — U0 source/native assessment:** the isolated main-based update passes
-  the bounded type-registry checkpoint; E2 stays paused. [Active packet](../docs/handoff/vendor/ASSESSMENT.md)
-  and [U0 migration gates](../docs/handoff/vendor/U0.md) own the remaining review.
-  [Type evidence](../docs/receipts/vendor-type-declarations/README.md): 65 paired records/26 CLI workflows,
-  37 retained shared registry controls and two explicit native raw-tag boundaries.
-  Eight bounded rehearsal contracts are certified; 329 stale claims remain pending.
-- **Latest gates:** root lint 283/default 1,930 and configured inventory 1,982/17 warnings;
-  isolated lint 254/default+actual Logos 2,381 and all 35 acceptance/refreshed-fixture commands pass.
-  Unchanged source RSpec: 311 focused; full 1,673 / zero failures / one Bison 3.8+ pending.
-  [Store isolation](../docs/receipts/inventory-store-isolation/README.md) preserves prior stores and stash.
+- **Current focus — U0 source/native assessment:** the isolated Context default-action
+  checkpoint passes. [Active packet](../docs/handoff/vendor/ASSESSMENT.md) and
+  [U0 migration gates](../docs/handoff/vendor/U0.md) own the remaining review.
+  [Context evidence](../docs/receipts/vendor-context/README.md): 416 complete tables +
+  1,024 source-derived winners; eight C/32 native configurations retain four exact
+  insertion-recovery differences per frontend/backend. [Type checkpoint](../docs/receipts/vendor-type-declarations/README.md).
+- **Latest isolated gates:** all 36 acceptance commands pass; lint 256/default+actual
+  Logos 2,798 each; canonical inventory 1,982/17 warnings; rehearsal audit 4,052.
+  Nine bounded rehearsal contracts are certified; 328 stale claims remain pending.
+  Source RSpec: full 1,673 / zero failures / one Bison 3.8+ pending.
+  Root lint 283/default 1,930 and configured inventory 1,982/17 warnings pass.
 - **Retained C6 qualification:** 144 cells/eight main/12 fallback/24 rejection controls;
   both actual oracles pass 61 requirements + 13 grammars (Logos 30 extra seeds).
   [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
-- **Next up — U0 (active; migration gated):**
-  1. Assess pending `Context#compute_yydefact`: frozen-source defaults/shared rows versus
-     native TableBuilder raw/runtime exports; follow the active packet and retain unit policy.
-  2. Finish full source/native assessment and 329 pending stale claims, then apply the reviewed migration
-     and qualify main (including unchanged-source tests); merge main → core → ergonomics with gates.
-  3. Resume [E2 typed action/converter failures](../docs/handoff/generator/E2.md) only after U0 exits.
-     Keep conveniences on ergonomics and preserve prior stores, receipts and stash.
+- **Next up — U0 remains active; migration gated:**
+  1. Assess frozen `Digraph#initialize` then `#traverse` against native graph/SCC behavior;
+     characterize cycles/deep chains before fixes, retain bitmap bounds, and gate/reverify.
+  2. Finish full source/native assessment and 328 pending stale claims before applying
+     the reviewed migration and qualifying main; then gate main → core → ergonomics separately.
+  3. Resume E2 only after U0 exits; preserve prior stores, receipts, stash and native boundaries.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.
 - **Acceptance scope:** prior [full acceptance](parity/full-acceptance-closeout.md)
   records historical scoped gates and classification of all 1,982 occurrences at

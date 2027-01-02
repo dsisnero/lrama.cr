@@ -1,0 +1,2 @@
+bash spec/integration/annotation_paths.sh
+26 complete annotation/cache/propagation and IELR graph observations match Ruby in both frontends
