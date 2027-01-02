@@ -5,25 +5,27 @@ mirrors documentation. Frozen review source is `15a5a018`; canonical vendor/expo
 stay `6e5d75d`. No canonical migration or forward merge is authorized by a passing
 bounded receipt. Preserve old stores, receipt stores and original stash.
 
-The [type registry](TYPE_DECLARATIONS.md), [Context](../../receipts/vendor-context/README.md)
-and [generic Digraph](../../receipts/vendor-digraph/README.md) checkpoints pass
-integrated acceptance. Thirteen bounded contracts are current in the existing
-isolated rehearsal; its 4,052-row audit is structural. Eight original stale claims
-are certified and 326 remain pending. Full comparison: 418 changed, 257 retired,
-2,327 added occurrences. Preserve native recovery, Set/value domains and generic
-class boundaries; the new indexed Digraph Bitmaps API remains unqualified.
+The type registry, Context, generic Digraph and
+[Binding method checkpoint](../../receipts/vendor-binding/README.md) pass integrated
+acceptance. Twenty-three bounded contracts are current in the existing isolated
+rehearsal; its 4,052-row audit is structural. Eleven original claims are certified,
+323 remain pending. Full comparison remains 418 changed, 257 retired and 2,327 added
+occurrences. Native recovery/Set/value, source-class and indexed Bitmaps bounds remain.
 
-1. First actionable assessment: priority-0 historical ported
-   `lib/lrama/grammar/binding.rb::method::Lrama::Grammar::Binding#create_instantiate_rule`,
-   selected by the current real stale review. Read frozen `lib/lrama/grammar/binding.rb`
-   and nearest binding/parameterized/inline specs, then native binding/rule builders
-   and existing current-source parameterized/inline execution collectors. Characterize
-   complete argument binding, generated rule/action and declaration-order results
-   against actual source before changing supported behavior. Preserve native typed
-   actions, instance identities, locations, inline/stdlib and unit-preserving consumers.
-   Record an intended behavioral Red for a real gap; do not invent one for a
-   representation-only/API boundary assessment. Complete integrated consumers and
-   real revision-checked evidence before certifying another stale claim.
+1. First actionable assessment: priority-0 broad imported claims in
+   `lib/lrama/grammar/binding.rb`: `namespace::Lrama`, `type::Lrama::Grammar`,
+   `type::Lrama::Grammar::Binding`, in real stale order. Ten supported method
+   projections are now current; these broad rows deliberately remain pending with
+   historical statuses. Review their discovery occurrence/body scope and source/native
+   declaration/API mapping. Decide precisely whether a declaration-occurrence
+   contract can be certified or a broader class/domain claim needs continued partial
+   assessment/reviewed migration classification. Native resolver-less constructor/name
+   formatting is a retained extension; Ruby reflective/private calls, arbitrary token/
+   hash/subclass and coordinate/numeric domains are not method-certified. Do not treat
+   presence/discovery or passing methods as whole-class equivalence, hand-edit statuses,
+   manufacture a Red or apply the full canonical proposal to resolve this assessment.
+   Complete appropriate source/native evidence, real revision-checked decisions/export,
+   applicable gates and scoped commit/sync before advancing the worklist.
 2. Record an explicit source/native API and contract assessment with existing
    implementation/test/documentation references. Use a focused Red before changing
    supported behavior; do not manufacture a behavioral Red for a documentation-only

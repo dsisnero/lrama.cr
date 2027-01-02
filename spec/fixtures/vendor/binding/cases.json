@@ -1,0 +1,7050 @@
+[
+  {
+    "name": "actual=0/fallback=False/alias=None/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=None/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=None/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=None/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=None/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=None/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=None/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=None/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=formal/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=formal/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=formal/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=formal/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=formal/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=formal/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=formal/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=False/alias=formal/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=None/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=None/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=None/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=None/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=None/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=None/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=None/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=None/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=formal/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=formal/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=formal/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=formal/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=formal/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=formal/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=formal/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=0/fallback=True/alias=formal/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=None/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=None/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=None/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=None/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=None/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=None/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=None/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=None/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=formal/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=formal/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=formal/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=formal/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=formal/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=formal/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=formal/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=False/alias=formal/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=None/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=None/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=None/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=None/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=None/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=None/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=None/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=None/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=formal/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=formal/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=formal/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=formal/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=formal/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=formal/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=formal/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=1/fallback=True/alias=formal/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=None/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=None/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=None/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=None/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=None/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=None/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=None/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=None/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=formal/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=formal/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=formal/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=formal/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=formal/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=formal/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=formal/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=False/alias=formal/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=None/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=None/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=None/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=None/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=None/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=None/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=None/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=None/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=formal/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=formal/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=formal/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=formal/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=formal/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=formal/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=formal/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=2/fallback=True/alias=formal/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=None/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=None/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=None/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=None/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=None/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=None/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=None/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=None/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=formal/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=formal/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=formal/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=formal/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=formal/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=formal/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=formal/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=False/alias=formal/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=None/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=None/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=None/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=None/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=None/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=None/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=None/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=None/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=formal/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=formal/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=formal/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=formal/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=formal/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=formal/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=formal/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=3/fallback=True/alias=formal/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "'x'",
+        "site": 10,
+        "alias": "actual",
+        "char": true
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=None/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=None/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=None/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=None/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=None/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=None/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=None/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=None/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=formal/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=formal/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=formal/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=formal/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=formal/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=formal/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=formal/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=False/alias=formal/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=None/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=None/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": null,
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=None/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=None/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=None/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=None/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=None/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=None/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=formal/query=0",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=formal/query=1",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "unmapped",
+      "site": 30,
+      "alias": "formal",
+      "char": false
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=formal/query=2",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=formal/query=3",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=formal/query=4",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=formal/query=5",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=formal/query=6",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "actual=4/fallback=True/alias=formal/query=7",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 36,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": true,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=160",
+    "params": [],
+    "actuals": [],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "actual",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=161",
+    "params": [],
+    "actuals": [],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=162",
+    "params": [],
+    "actuals": [],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=163",
+    "params": [
+      "X"
+    ],
+    "actuals": [],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "actual",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=164",
+    "params": [
+      "X"
+    ],
+    "actuals": [],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=165",
+    "params": [
+      "X"
+    ],
+    "actuals": [],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=166",
+    "params": [
+      "X",
+      "Y"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "actual",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=167",
+    "params": [
+      "X",
+      "Y"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=168",
+    "params": [
+      "X",
+      "Y"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=169",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      },
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "actual",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=170",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      },
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=171",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      },
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=172",
+    "params": [
+      "X",
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      },
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "actual",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=173",
+    "params": [
+      "X",
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      },
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "mapping=174",
+    "params": [
+      "X",
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      },
+      {
+        "kind": "symbol",
+        "name": "three",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "outer",
+      "args": [
+        {
+          "kind": "call",
+          "name": "middle",
+          "args": [
+            {
+              "kind": "call",
+              "name": "leaf",
+              "args": [
+                {
+                  "kind": "symbol",
+                  "name": "X",
+                  "site": 38,
+                  "alias": "actual",
+                  "char": false
+                }
+              ],
+              "site": 36,
+              "alias": "call",
+              "tag": "<outer>"
+            }
+          ],
+          "site": 34,
+          "alias": "call",
+          "tag": "<outer>"
+        },
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 40,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "replace-actual-array",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "replace-actual-array"
+  },
+  {
+    "name": "append-parameter",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": null,
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "Y",
+          "site": 34,
+          "alias": null,
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "formal",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "append-parameter"
+  },
+  {
+    "name": "change-resolver",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "one",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "X",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "change-resolver"
+  },
+  {
+    "name": "shared-actual-node",
+    "params": [
+      "X",
+      "Y"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      },
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "Y",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": "call",
+      "tag": "<outer>"
+    },
+    "fallback": false,
+    "edit": "none",
+    "shared": true
+  },
+  {
+    "name": "mutated-shared-argument-array",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "actual",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "append-nested-arg"
+  },
+  {
+    "name": "untagged-actual-empty-formal-alias",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "A",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": null
+      }
+    ],
+    "query": {
+      "kind": "symbol",
+      "name": "X",
+      "site": 30,
+      "alias": "",
+      "char": false
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "untagged-outer",
+    "params": [
+      "X"
+    ],
+    "actuals": [
+      {
+        "kind": "symbol",
+        "name": "A",
+        "site": 10,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": "actual",
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "unmapped",
+          "site": 34,
+          "alias": "actual",
+          "char": false
+        }
+      ],
+      "site": 30,
+      "alias": null,
+      "tag": null
+    },
+    "fallback": false,
+    "edit": "none"
+  },
+  {
+    "name": "caller-template-not-rebound",
+    "params": [
+      "X",
+      "Y"
+    ],
+    "actuals": [
+      {
+        "kind": "call",
+        "name": "one",
+        "args": [
+          {
+            "kind": "symbol",
+            "name": "Y",
+            "site": 12,
+            "alias": "actual",
+            "char": false
+          }
+        ],
+        "site": 10,
+        "alias": "actual-call",
+        "tag": "<actual>"
+      },
+      {
+        "kind": "symbol",
+        "name": "B",
+        "site": 15,
+        "alias": "actual",
+        "char": false
+      }
+    ],
+    "query": {
+      "kind": "call",
+      "name": "pair",
+      "site": 30,
+      "alias": "formal",
+      "tag": null,
+      "args": [
+        {
+          "kind": "symbol",
+          "name": "X",
+          "site": 32,
+          "alias": null,
+          "char": false
+        },
+        {
+          "kind": "symbol",
+          "name": "Y",
+          "site": 34,
+          "alias": null,
+          "char": false
+        }
+      ]
+    },
+    "fallback": false,
+    "edit": "none"
+  }
+]

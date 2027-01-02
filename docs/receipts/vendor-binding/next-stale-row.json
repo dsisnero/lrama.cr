@@ -1,0 +1,51 @@
+{
+  "id": "lib/lrama/grammar/binding.rb::namespace::Lrama",
+  "kind": "namespace",
+  "priority": 0,
+  "state": "pending",
+  "in_ledger": true,
+  "recorded_status": "ported",
+  "old_signature": "",
+  "new_signature": "",
+  "old_content_sha256": "f836697978d857b55400e3fb5928ccbcd9ad7593b2d8320d57354fc30e073e72",
+  "new_content_sha256": "49d7da1b39ed2846cbb3d8e2aa25933ba26312e16d95250512c5363ec27bf863",
+  "old_id": null,
+  "reasons": [
+    "content changed"
+  ],
+  "references": [
+    {
+      "role": "implementation",
+      "locator": "src/lrama/grammar/binding.cr",
+      "scheme": "path"
+    },
+    {
+      "role": "test",
+      "locator": "spec/grammar_binding_spec.cr",
+      "scheme": "path"
+    },
+    {
+      "role": "test",
+      "locator": "spec/grammar_action_spec.cr",
+      "scheme": "path"
+    },
+    {
+      "role": "test",
+      "locator": "scripts/audit/action_contracts.cr",
+      "scheme": "path"
+    },
+    {
+      "role": "documentation",
+      "locator": "docs/receipts/vendor-binding/README.md",
+      "scheme": "path"
+    }
+  ],
+  "verification_configured": true,
+  "policy_configured": false,
+  "certified": false,
+  "evidence_sha256": null,
+  "actions": [
+    "port-and-reverify",
+    "configure-policy"
+  ]
+}
