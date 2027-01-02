@@ -573,3 +573,7 @@ spec-vendor-types:
 .PHONY: spec-vendor-context
 spec-vendor-context:
 	bash spec/integration/vendor_context.sh
+
+.PHONY: spec-vendor-digraph
+spec-vendor-digraph:
+	bash spec/integration/vendor_digraph.sh

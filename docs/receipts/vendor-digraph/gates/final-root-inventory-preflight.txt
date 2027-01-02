@@ -1,0 +1,4 @@
+ruby scripts/audit/porting_store_paths.rb
+8 configured/default/absolute/isolated project and receipt path assertions pass.
+ruby scripts/porting.rb preflight
+Porting native/SQLite/process backends and pinned binary/grammars verified.

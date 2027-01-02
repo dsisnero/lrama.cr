@@ -1,0 +1,128 @@
+[
+  {
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 14.66,
+    "log": "gate-00.txt"
+  },
+  {
+    "command": "make test",
+    "exit": 0,
+    "seconds": 32.85,
+    "log": "gate-01.txt"
+  },
+  {
+    "command": "make spec-vendor-digraph",
+    "exit": 0,
+    "seconds": 20.79,
+    "log": "gate-02.txt"
+  },
+  {
+    "command": "make spec-logos",
+    "exit": 0,
+    "seconds": 103.25,
+    "log": "gate-03.txt"
+  },
+  {
+    "command": "make spec-vendor-analysis",
+    "exit": 0,
+    "seconds": 123.8,
+    "log": "gate-04.txt"
+  },
+  {
+    "command": "make spec-vendor-context",
+    "exit": 0,
+    "seconds": 170.99,
+    "log": "gate-05.txt"
+  },
+  {
+    "command": "make spec-vendor-tables",
+    "exit": 0,
+    "seconds": 210.51,
+    "log": "gate-06.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-rules",
+    "exit": 0,
+    "seconds": 204.01,
+    "log": "gate-07.txt"
+  },
+  {
+    "command": "make spec-vendor-unit-cli",
+    "exit": 0,
+    "seconds": 97.62,
+    "log": "gate-08.txt"
+  },
+  {
+    "command": "make spec-annotations",
+    "exit": 0,
+    "seconds": 38.45,
+    "log": "gate-09.txt"
+  },
+  {
+    "command": "make spec-transitions",
+    "exit": 0,
+    "seconds": 42.12,
+    "log": "gate-10.txt"
+  },
+  {
+    "command": "make spec-conflicts",
+    "exit": 0,
+    "seconds": 44.19,
+    "log": "gate-11.txt"
+  },
+  {
+    "command": "make spec-analysis-reports",
+    "exit": 0,
+    "seconds": 324.28,
+    "log": "gate-12.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-runtime-execution",
+    "exit": 0,
+    "seconds": 210.98,
+    "log": "gate-13.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-semantic-values",
+    "exit": 0,
+    "seconds": 291.53,
+    "log": "gate-14.txt"
+  },
+  {
+    "command": "make spec-params",
+    "exit": 0,
+    "seconds": 203.12,
+    "log": "gate-15.txt"
+  },
+  {
+    "command": "make spec-cli-lifecycle",
+    "exit": 0,
+    "seconds": 198.88,
+    "log": "gate-16.txt"
+  },
+  {
+    "command": "VENDOR_UNIT_RULES=true make spec-vendor-inline",
+    "exit": 0,
+    "seconds": 291.5,
+    "log": "gate-17.txt"
+  },
+  {
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.25,
+    "log": "gate-18.txt"
+  },
+  {
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 9.33,
+    "log": "gate-19.txt"
+  },
+  {
+    "command": "make build",
+    "exit": 0,
+    "seconds": 18.99,
+    "log": "gate-20.txt"
+  }
+]

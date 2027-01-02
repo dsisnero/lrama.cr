@@ -2,6 +2,38 @@ require "./spec_helper"
 
 # Ported from current ruby/lrama spec/lrama/digraph_spec.rb.
 describe Lrama::Digraph do
+  it "keeps equal nodes distinct when the input uses identity keys" do
+    a = [] of Int32
+    b = [] of Int32
+    base = Hash(Array(Int32), Int32).new.compare_by_identity
+    base[a] = 1
+    base[b] = 2
+    edges = Hash(Array(Int32), Array(Array(Int32))).new.compare_by_identity
+    edges[a] = [b]
+    edges[b] = [a]
+
+    result = Lrama::Digraph(Array(Int32), Int32).new([a, b], edges, base).compute
+    result.size.should eq(2)
+    result.values.should eq([3, 3])
+    result.compare_by_identity?.should be_true
+  end
+
+  # Inferred from the frozen source's equal? SCC termination contract.
+  it "closes a whole identity-key component even when every node compares equal" do
+    nodes = Array.new(3) { [] of Int32 }
+    base = Hash(Array(Int32), Int32).new.compare_by_identity
+    edges = Hash(Array(Int32), Array(Array(Int32))).new.compare_by_identity
+    nodes.each_with_index do |node, index|
+      base[node] = 1 << index
+      edges[node] = [nodes[(index + 1) % nodes.size]]
+    end
+    digraph = Lrama::Digraph(Array(Int32), Int32).new(nodes, edges, base)
+    result = digraph.compute
+    result.size.should eq(3)
+    result.values.should eq([7, 7, 7])
+    digraph.compute.same?(result).should be_true
+  end
+
   it "handles an empty graph" do
     Lrama::Digraph(Int32, Int32).new([] of Int32, {} of Int32 => Array(Int32), {} of Int32 => Int32).compute.should be_empty
   end

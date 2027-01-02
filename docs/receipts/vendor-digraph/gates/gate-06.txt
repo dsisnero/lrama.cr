@@ -1,0 +1,4 @@
+bash spec/integration/vendor_tables.sh
+default: 80 complete matrices/layouts/metadata and parser cases match frozen source with both lexer backends.
+logos: 80 complete matrices/layouts/metadata and parser cases match frozen source with both lexer backends.
+80 source C parsers and 320 native configurations pass (LALR/IELR, retention, shuffled reductions, parser reuse).

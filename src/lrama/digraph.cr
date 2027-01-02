@@ -4,6 +4,10 @@ module Lrama
       @stack = [] of TNode
       @index = Hash(TNode, Int32).new(0)
       @result = {} of TNode => TSet
+      if @base.compare_by_identity?
+        @index.compare_by_identity
+        @result.compare_by_identity
+      end
     end
 
     def compute
@@ -44,12 +48,21 @@ module Lrama
       end
     end
 
+    # Match Hash identity semantics for reference keys and native immediate values.
+    private def same_node?(left : TNode, right : TNode) : Bool
+      if left.responds_to?(:object_id)
+        right.responds_to?(:object_id) && left.object_id == right.object_id
+      else
+        !right.responds_to?(:object_id) && left == right
+      end
+    end
+
     private def finish_component(node : TNode, depth : Int32)
       return unless @index[node] == depth
 
       while item = @stack.pop?
         @index[item] = Int32::MAX
-        break if item == node
+        break if same_node?(item, node)
         @result[item] = @result[node]
       end
     end

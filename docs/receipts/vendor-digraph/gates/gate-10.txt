@@ -1,0 +1,2 @@
+bash spec/integration/state_transitions.sh
+14 complete transition/cache and graph/relation observations match Ruby in both frontends

@@ -1,0 +1,2 @@
+bash spec/integration/analysis_reports.sh
+258 old-pin observations plus 36 frozen-current explicit traces and 50 old-pin CLI workflows match Ruby per frontend; eight generated programs tie report state IDs to 40 parse outcomes
