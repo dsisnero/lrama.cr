@@ -1,0 +1,3 @@
+bash spec/integration/vendor_binding.sh
+default: 183 complete Binding reconstruction, metadata, identity, formatting and resolver observations match frozen source.
+logos: 183 complete Binding reconstruction, metadata, identity, formatting and resolver observations match frozen source.

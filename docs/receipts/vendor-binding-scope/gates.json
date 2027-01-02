@@ -1,0 +1,44 @@
+[
+  {
+    "workspace": "candidate",
+    "command": [
+      "crystal",
+      "spec",
+      "spec/grammar_binding_spec.cr",
+      "spec/vendor_binding_spec.cr"
+    ],
+    "exit": 0,
+    "seconds": 3.75,
+    "log": "gate-0.txt"
+  },
+  {
+    "workspace": "candidate",
+    "command": [
+      "make",
+      "spec-vendor-binding"
+    ],
+    "exit": 0,
+    "seconds": 4.75,
+    "log": "gate-1.txt"
+  },
+  {
+    "workspace": "candidate",
+    "command": [
+      "make",
+      "inventory"
+    ],
+    "exit": 0,
+    "seconds": 4.22,
+    "log": "gate-2.txt"
+  },
+  {
+    "workspace": "root",
+    "command": [
+      "make",
+      "inventory"
+    ],
+    "exit": 0,
+    "seconds": 13.26,
+    "log": "gate-3.txt"
+  }
+]

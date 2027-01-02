@@ -1,0 +1,66 @@
+{
+  "6e5d75d9679195e0973e87b7d0736da0dfb6549c": {
+    "snapshot_sha256": "b2468a0b9ffd59b88de9f293ae2cc9495bc0a5dde5bbef107a7b49587a7dda07",
+    "entities": [
+      {
+        "id": "lib/lrama/grammar/binding.rb::namespace::Lrama",
+        "name": "Lrama",
+        "kind": "namespace",
+        "file": "lib/lrama/grammar/binding.rb",
+        "qualified_name": null,
+        "signature": null,
+        "content_sha256": "f836697978d857b55400e3fb5928ccbcd9ad7593b2d8320d57354fc30e073e72"
+      },
+      {
+        "id": "lib/lrama/grammar/binding.rb::type::Lrama::Grammar",
+        "name": "Lrama::Grammar",
+        "kind": "type",
+        "file": "lib/lrama/grammar/binding.rb",
+        "qualified_name": null,
+        "signature": null,
+        "content_sha256": "8dfc773a573ae722707e230bf7f2c3d846041d5d205d4efdd4eb6419d980e653"
+      },
+      {
+        "id": "lib/lrama/grammar/binding.rb::type::Lrama::Grammar::Binding",
+        "name": "Lrama::Grammar::Binding",
+        "kind": "type",
+        "file": "lib/lrama/grammar/binding.rb",
+        "qualified_name": null,
+        "signature": null,
+        "content_sha256": "1770a27bc990da01e8f0b0aa9fa31323cee63f7aa497ae27ae297aacef5ff8db"
+      }
+    ]
+  },
+  "15a5a018d11f59d04503b7591ce716d35f2bb565": {
+    "snapshot_sha256": "ca6d1e2570d2a24642d0f113989b806f7cd99bdc2c8e9469362127014a36deef",
+    "entities": [
+      {
+        "id": "lib/lrama/grammar/binding.rb::namespace::Lrama",
+        "name": "Lrama",
+        "kind": "namespace",
+        "file": "lib/lrama/grammar/binding.rb",
+        "qualified_name": null,
+        "signature": null,
+        "content_sha256": "49d7da1b39ed2846cbb3d8e2aa25933ba26312e16d95250512c5363ec27bf863"
+      },
+      {
+        "id": "lib/lrama/grammar/binding.rb::type::Lrama::Grammar",
+        "name": "Lrama::Grammar",
+        "kind": "type",
+        "file": "lib/lrama/grammar/binding.rb",
+        "qualified_name": null,
+        "signature": null,
+        "content_sha256": "55390a140fdb83aec751f0fc403ed6ff381c0d3fb4ad6f0916d88877d2e3b60f"
+      },
+      {
+        "id": "lib/lrama/grammar/binding.rb::type::Lrama::Grammar::Binding",
+        "name": "Lrama::Grammar::Binding",
+        "kind": "type",
+        "file": "lib/lrama/grammar/binding.rb",
+        "qualified_name": null,
+        "signature": null,
+        "content_sha256": "f30ed93bcc1e710a531fc1b63c2094db99411f63af3955e0f7a3a813e16b00f1"
+      }
+    ]
+  }
+}
