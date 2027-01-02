@@ -1,0 +1,2 @@
+bash spec/integration/mixed_references.sh
+61 complete mixed warning/reference/grouping and dispatcher observations match Ruby in both frontends; four generated executions pass

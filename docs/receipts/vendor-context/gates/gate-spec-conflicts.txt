@@ -1,0 +1,2 @@
+bash spec/integration/conflict_counts.sh
+42 complete LALR/IELR conflict, selection, report, warning and expectation observations match Ruby in both frontends

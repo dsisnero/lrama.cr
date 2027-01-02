@@ -1,0 +1,1240 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "source_revision": "15a5a018d11f59d04503b7591ce716d35f2bb565",
+    "source_manifest_sha256": "626cdd62e8bb3454ab58e817d189bc337424a82c2706a38f0a93f1073cfd3608",
+    "parser_mode": "tree-sitter",
+    "parser_version": "15",
+    "tool": "porting",
+    "tool_version": "1",
+    "refresh_manifest_sha256": "5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215"
+  },
+  "scope": {
+    "include_paths": [
+      "."
+    ],
+    "exclude_patterns": []
+  },
+  "kinds": [
+    "constant",
+    "constructor",
+    "function",
+    "interface",
+    "macro",
+    "method",
+    "namespace",
+    "test",
+    "type"
+  ],
+  "aliases": [
+    {
+      "legacy_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:1192]",
+      "target_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:2711]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:1276]",
+      "target_id": "lib/lrama/output.rb::method::Lrama::Output.erb [ruby:2795]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/ielr/differential_spec.rb::test::detects a change in #{artifact} [rspec:1953]",
+      "target_id": "spec/ielr/differential_spec.rb::test::detects a change in #{artifact} [rspec:1958]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/ielr/grammar_spec.rb::test::builds parser tables for seed #{seed} [rspec:3352]",
+      "target_id": "spec/ielr/grammar_spec.rb::test::builds parser tables for seed #{seed} [rspec:3359]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:1686]",
+      "target_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:12818]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:257]",
+      "target_id": "spec/lrama/command_spec.rb::test::ends successfully [rspec:1309]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after discarding #{lr_type} reduction lookaheads [rspec:5455]",
+      "target_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after discarding #{lr_type} reduction lookaheads [rspec:16587]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after resolving a previously recorded #{lr_type} shift conflict [rspec:4998]",
+      "target_id": "spec/lrama/command_spec.rb::test::honors %expect 0 after resolving a previously recorded #{lr_type} shift conflict [rspec:16130]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/context_spec.rb::test::builds #{lr_type} tables for duplicate alternatives #{alternatives.inspect} [rspec:12360]",
+      "target_id": "spec/lrama/context_spec.rb::test::builds #{lr_type} tables for duplicate alternatives #{alternatives.inspect} [rspec:13014]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/context_spec.rb::test::omits #{lr_type} reductions already discarded by precedence [rspec:10068]",
+      "target_id": "spec/lrama/context_spec.rb::test::omits #{lr_type} reductions already discarded by precedence [rspec:10722]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/context_spec.rb::test::resolves #{lr_type} R/R conflicts by rule order with #{rules.lines.first.strip} first [rspec:11361]",
+      "target_id": "spec/lrama/context_spec.rb::test::resolves #{lr_type} R/R conflicts by rule order with #{rules.lines.first.strip} first [rspec:12015]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:11632]",
+      "target_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:12879]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:14388]",
+      "target_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of R/R conflicts [rspec:15635]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:17203]",
+      "target_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:18450]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:2052]",
+      "target_id": "spec/lrama/counterexamples_spec.rb::test::build counterexamples of S/R conflicts [rspec:3299]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/counterexamples_spec.rb::test::finds both derivations for duplicate alternatives #{alternatives.inspect} [rspec:243]",
+      "target_id": "spec/lrama/counterexamples_spec.rb::test::finds both derivations for duplicate alternatives #{alternatives.inspect} [rspec:1490]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::preserves multibyte text when translating references with suffix #{suffix.inspect} [rspec:8852]",
+      "target_id": "spec/lrama/grammar/code_spec.rb::test::preserves multibyte text when translating references with suffix #{suffix.inspect} [rspec:9855]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10045]",
+      "target_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:11048]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:14335]",
+      "target_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:16148]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:9412]",
+      "target_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10415]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:9620]",
+      "target_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10623]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:9810]",
+      "target_id": "spec/lrama/grammar/code_spec.rb::test::translates  [rspec:10813]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/code_spec.rb::test::uses the default semantic value type [rspec:13548]",
+      "target_id": "spec/lrama/grammar/code_spec.rb::test::uses the default semantic value type [rspec:15329]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:12021]",
+      "target_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:13315]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:14245]",
+      "target_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:18046]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:15431]",
+      "target_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:19232]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:16325]",
+      "target_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:20126]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:17202]",
+      "target_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:21003]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:18100]",
+      "target_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:21901]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:6497]",
+      "target_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:7791]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:9550]",
+      "target_id": "spec/lrama/grammar/rule_builder_spec.rb::test::raises error [rspec:10844]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by id [rspec:4836]",
+      "target_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::finds symbol by id [rspec:4847]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::prefers symbol destructors over tag destructors with tag_first=#{tag_first} [rspec:7797]",
+      "target_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::prefers symbol destructors over tag destructors with tag_first=#{tag_first} [rspec:7808]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:4993]",
+      "target_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:5004]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:6319]",
+      "target_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::raises error if symbol not found [rspec:6330]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::returns nil if symbol not found [rspec:5978]",
+      "target_id": "spec/lrama/grammar/symbols/resolver_spec.rb::test::returns nil if symbol not found [rspec:5989]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:1703]",
+      "target_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:3306]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:5772]",
+      "target_id": "spec/lrama/grammar_spec.rb::test::does not raise error [rspec:6941]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar_spec.rb::test::raises error with all messages joined [rspec:3132]",
+      "target_id": "spec/lrama/grammar_spec.rb::test::raises error with all messages joined",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/grammar_spec.rb::test::raises error with message [rspec:2213]",
+      "target_id": "spec/lrama/grammar_spec.rb::test::raises error with message [rspec:3816]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::does not create errors from discarded shifts in #{lr_type} parsers [rspec:3220]",
+      "target_id": "spec/lrama/integration_spec.rb::test::does not create errors from discarded shifts in #{lr_type} parsers [rspec:6135]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::honors discarded reduction lookaheads in #{lr_type} parsers [rspec:3884]",
+      "target_id": "spec/lrama/integration_spec.rb::test::honors discarded reduction lookaheads in #{lr_type} parsers [rspec:6799]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::prefers the earlier empty rule in #{lr_type} R/R conflicts [rspec:4552]",
+      "target_id": "spec/lrama/integration_spec.rb::test::prefers the earlier empty rule in #{lr_type} R/R conflicts [rspec:8094]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::preserves nonassociative errors after removing obsolete #{lr_type} S/R conflicts [rspec:2532]",
+      "target_id": "spec/lrama/integration_spec.rb::test::preserves nonassociative errors after removing obsolete #{lr_type} S/R conflicts [rspec:5447]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:8742]",
+      "target_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:14221]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:9284]",
+      "target_id": "spec/lrama/integration_spec.rb::test::returns 9 for  [rspec:14763]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/integration_spec.rb::test::works without errors [rspec:14238]",
+      "target_id": "spec/lrama/integration_spec.rb::test::works without errors",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer/token/user_code_spec.rb::test::ignores references in a continued line comment with #{newline.inspect} [rspec:4493]",
+      "target_id": "spec/lrama/lexer/token/user_code_spec.rb::test::ignores references in a continued line comment with #{newline.inspect} [rspec:4715]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::(anonymous it) [rspec:40895]",
+      "target_id": "spec/lrama/lexer_spec.rb::test::(anonymous it) [rspec:41637]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::finds the action terminator after #{code.inspect} [rspec:36447]",
+      "target_id": "spec/lrama/lexer_spec.rb::test::finds the action terminator after #{code.inspect} [rspec:36486]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::lexes an action containing an escaped C string in #{code.inspect} [rspec:38754]",
+      "target_id": "spec/lrama/lexer_spec.rb::test::lexes an action containing an escaped C string in #{code.inspect} [rspec:38836]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::lexes the escaped string alias #{literal.inspect} [rspec:39710]",
+      "target_id": "spec/lrama/lexer_spec.rb::test::lexes the escaped string alias #{literal.inspect} [rspec:39792]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::preserves C operators and comments in #{code.inspect} [rspec:42717]",
+      "target_id": "spec/lrama/lexer_spec.rb::test::preserves C operators and comments in #{code.inspect} [rspec:43459]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/lexer_spec.rb::test::rejects an unterminated C comment #{code.inspect} before #{end_symbol.inspect} [rspec:42026]",
+      "target_id": "spec/lrama/lexer_spec.rb::test::rejects an unterminated C comment #{code.inspect} before #{end_symbol.inspect} [rspec:42768]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:10049]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:13054]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:9689]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::@grammar_file is file name [rspec:12694]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:6830]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:9835]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:8343]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:11348]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:9246]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns empty option hash [rspec:12251]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:15353]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:19587]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:15742]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:19976]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:16135]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns hash of define options [rspec:20369]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:5297]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:8302]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:7225]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:10230]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:8643]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:11648]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:9458]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns option hash [rspec:12463]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:5790]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:8795]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:8941]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns option hash all flags enabled [rspec:11946]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:7429]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:10434]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:8013]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns option hash states flag enabled [rspec:11018]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:14262]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:17267]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:14600]",
+      "target_id": "spec/lrama/option_parser_spec.rb::test::returns true [rspec:17605]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::doesn [rspec:11172]",
+      "target_id": "spec/lrama/output_spec.rb::test::doesn [rspec:15830]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::doesn [rspec:11793]",
+      "target_id": "spec/lrama/output_spec.rb::test::doesn [rspec:16451]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:5083]",
+      "target_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:8012]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:6252]",
+      "target_id": "spec/lrama/output_spec.rb::test::returns blank [rspec:9181]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:8645]",
+      "target_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:11574]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:8926]",
+      "target_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:11855]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:9205]",
+      "target_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:12134]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:9471]",
+      "target_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:12400]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:9728]",
+      "target_id": "spec/lrama/output_spec.rb::test::returns the file name [rspec:12657]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:10739]",
+      "target_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:13668]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:9967]",
+      "target_id": "spec/lrama/output_spec.rb::test::returns the path as specified [rspec:12896]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:173060]",
+      "target_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:194134]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:173675]",
+      "target_id": "spec/lrama/parser_spec.rb::test::(anonymous it) [rspec:194749]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::allows one %prec per alternative and resets the state between rules [rspec:172469]",
+      "target_id": "spec/lrama/parser_spec.rb::test::allows one %prec per alternative and resets the state between rules [rspec:193543]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::assigns unused token codes like Bison for #{declarations.inspect} [rspec:200316]",
+      "target_id": "spec/lrama/parser_spec.rb::test::assigns unused token codes like Bison for #{declarations.inspect} [rspec:221657]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::attaches an additional literal to a later named token: #{declaration.inspect} [rspec:40618]",
+      "target_id": "spec/lrama/parser_spec.rb::test::attaches an additional literal to a later named token: #{declaration.inspect} [rspec:42455]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:195138]",
+      "target_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:216212]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:195814]",
+      "target_id": "spec/lrama/parser_spec.rb::test::contains line number and column [rspec:216888]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands inlining rules [rspec:146811]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands inlining rules [rspec:159949]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:100473]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:103251]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:102821]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:105599]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:105294]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:108072]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:113827]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:116626]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:117316]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:120115]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:121958]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:124757]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:124854]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:137486]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:128012]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:140644]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:132467]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:145099]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:74690]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:78092]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:78753]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:82155]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:82512]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:85914]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:96484]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands parameterized rules [rspec:99262]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::expands suffixes in every argument position and in rule definitions [rspec:50403]",
+      "target_id": "spec/lrama/parser_spec.rb::test::expands suffixes in every argument position and in rule definitions [rspec:54566]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:174289]",
+      "target_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:195363]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:180453]",
+      "target_id": "spec/lrama/parser_spec.rb::test::is not duplicated [rspec:201527]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::preserves each suffixed argument [rspec:50867]",
+      "target_id": "spec/lrama/parser_spec.rb::test::preserves each suffixed argument [rspec:55030]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::preserves metadata when repeating a numbered token: #{declaration.inspect} [rspec:38064]",
+      "target_id": "spec/lrama/parser_spec.rb::test::preserves metadata when repeating a numbered token: #{declaration.inspect} [rspec:39901]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::preserves the EOF symbol when naming token zero#{alias_name} [rspec:40123]",
+      "target_id": "spec/lrama/parser_spec.rb::test::preserves the EOF symbol when naming token zero#{alias_name} [rspec:41960]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::preserves token metadata across declarations: #{declarations.inspect} [rspec:36524]",
+      "target_id": "spec/lrama/parser_spec.rb::test::preserves token metadata across declarations: #{declarations.inspect} [rspec:38279]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:135204]",
+      "target_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:147836]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:135460]",
+      "target_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:148092]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:191853]",
+      "target_id": "spec/lrama/parser_spec.rb::test::raise an error [rspec:212927]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:197147]",
+      "target_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:218488]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:197791]",
+      "target_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:219132]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:198379]",
+      "target_id": "spec/lrama/parser_spec.rb::test::raises an error [rspec:219720]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects #{description} [rspec:193732]",
+      "target_id": "spec/lrama/parser_spec.rb::test::rejects #{description} [rspec:214806]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:172101]",
+      "target_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:193175]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:199204]",
+      "target_id": "spec/lrama/parser_spec.rb::test::rejects #{rhs} [rspec:220545]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects a duplicate token code when the rule uses #{rhs.inspect} [rspec:39094]",
+      "target_id": "spec/lrama/parser_spec.rb::test::rejects a duplicate token code when the rule uses #{rhs.inspect} [rspec:40931]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects a redeclared token type: #{declarations.inspect} [rspec:37624]",
+      "target_id": "spec/lrama/parser_spec.rb::test::rejects a redeclared token type: #{declarations.inspect} [rspec:39461]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects an out-of-range character code in #{literal.inspect} [rspec:7820]",
+      "target_id": "spec/lrama/parser_spec.rb::test::rejects an out-of-range character code in #{literal.inspect} [rspec:7922]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/parser_spec.rb::test::rejects assigning an occupied code to an existing token: #{declaration} [rspec:39456]",
+      "target_id": "spec/lrama/parser_spec.rb::test::rejects assigning an occupied code to an existing token: #{declaration} [rspec:41293]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/state_spec.rb::test::keeps unconditional, empty and conditional contributions distinct with reverse order #{reverse} [rspec:29800]",
+      "target_id": "spec/lrama/state_spec.rb::test::keeps unconditional, empty and conditional contributions distinct with reverse order #{reverse} [rspec:20267]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:19707]",
+      "target_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:22924]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:27395]",
+      "target_id": "spec/lrama/states_spec.rb::test::(anonymous it) [rspec:30702]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:32517]",
+      "target_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:35824]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:33882]",
+      "target_id": "spec/lrama/states_spec.rb::test::does not set look_ahead_sets [rspec:37189]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:70406]",
+      "target_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:68858]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:74294]",
+      "target_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:72746]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:76535]",
+      "target_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:74987]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:80915]",
+      "target_id": "spec/lrama/states_spec.rb::test::recompute states [rspec:79367]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::reports #{shared_token ?  [rspec:38927]",
+      "target_id": "spec/lrama/states_spec.rb::test::reports #{shared_token ?  [rspec:42505]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::reports only remaining #{lr_type} S/R conflicts after #{description} [rspec:35989]",
+      "target_id": "spec/lrama/states_spec.rb::test::reports only remaining #{lr_type} S/R conflicts after #{description} [rspec:39296]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::repropagates changed and new annotations to every predecessor when contributions become #{contributions.inspect} [rspec:57782]",
+      "target_id": "spec/lrama/states_spec.rb::test::repropagates changed and new annotations to every predecessor when contributions become #{contributions.inspect} [rspec:62357]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::resolved as  [rspec:43267]",
+      "target_id": "spec/lrama/states_spec.rb::test::resolved as  [rspec:46845]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::reuses lookahead sets without changing transitions or tables for #{description} when no states split [rspec:67166]",
+      "target_id": "spec/lrama/states_spec.rb::test::reuses lookahead sets without changing transitions or tables for #{description} when no states split [rspec:65618]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::splits nested reductions with the shared tail #{rhs} without conflicts [rspec:9851]",
+      "target_id": "spec/lrama/states_spec.rb::test::splits nested reductions with the shared tail #{rhs} without conflicts [rspec:13068]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/states_spec.rb::test::splits reductions with the shared RHS #{rhs} without conflicts [rspec:8221]",
+      "target_id": "spec/lrama/states_spec.rb::test::splits reductions with the shared RHS #{rhs} without conflicts [rspec:11532]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:2049]",
+      "target_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:2792]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    },
+    {
+      "legacy_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:2288]",
+      "target_id": "spec/lrama/trace/only_explicit_rules_spec.rb::test::does not print anything [rspec:3031]",
+      "provenance": "{\"reviewer\":\"Codex\",\"basis\":\"Identity-only review: 140 partial test decisions and two ERB divergences; exact body fingerprints, bijective IDs and reviewed duplicate contexts. No behavior completion. Other retirements carry no automatic correspondence.\",\"operation_id\":\"u0-reviewed-identities-142\",\"old_manifest_sha256\":\"a7f813a89af574dbec2b8c9ee36c8ce5df66f219bd22fa7b6c8483b761a2b7de\",\"new_manifest_sha256\":\"5f30edcf34b121d8f2d9665111d427d067932b778fa575df6a40c690b0e80215\",\"proposal_sha256\":\"22be7e4199bb97285cde577900a5bc43142d358dbad6673dd92845d2e1a45ec7\"}"
+    }
+  ],
+  "rows": [
+    {
+      "id": "lib/lrama/context.rb::method::Lrama::Context#compute_yydefact",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Context#compute_yydefact"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Current frozen 15a5a018 default-action table contract: 416 exact complete raw/default/decoded/runtime observations cover thirteen grammars, LALR/IELR, both reachability policies, reversed reductions and unit elimination/preservation. Default encodings and shared-closure source paths are independently checked; native private row storage is value-based, without a Ruby identity/performance equivalence claim. Native IELR dominance now follows source rule-order/precedence winners without mutating inputs; 1,024 actual source winner observations and integrated graphs exercise that dependency. Generated C/native consumers retain exact statuses including four documented native insertion-recovery differences per frontend/backend. Runtime export preserves all reductions. This bounded method/table projection does not complete the C Context class, arbitrary graphs/invalid multi-shift actions, Ruby mutation/subclasses, unbounded numeric domains or source C recovery. See docs/receipts/vendor-context/README.md. Canonical vendor/store migration remains gated."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/table_builder.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/table_actions_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/support/table_actions.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/table_actions.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/table_actions.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/vendor_context.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state/inadequacy_annotation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/vendor_context_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/receipts/vendor-context/README.md",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "lib/lrama/grammar.rb::method::Lrama::Grammar#add_type",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Grammar#add_type"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Current-source located-token registry contract against frozen 15a5a018: first tagged nonterminal location persists across replacement/clear; tagged duplicates reject with both sites; later untyped declarations return the current array unchanged. Distinct names and pre-tag untyped entries retain ordered Type identities and tags. Sixty-five complete paired source/native observations include directives, terminals, aliases, locations, API replacement and CLI failures; both actual frontends and separate runtime integration pass. Native positional Id/token convenience signatures, locationless Ids, arbitrary numeric/coordinate domains and unrestricted mutation/subclass behavior remain explicit boundaries. This bounded contract supersedes old-pin parsed last-wins/nil-clear and clear-then-tagged-add expectations; direct array record mutations remain covered. No whole Grammar/evaluator/resolver completion is claimed. See docs/receipts/vendor-type-declarations/README.md."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/grammar_type_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/type_registry_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/type_registry.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/type_registry.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/type_execution.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/type_execution.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/type_registry.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/type-declaration-registry.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/residual-api-boundaries.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/full-acceptance-closeout.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/receipts/full-acceptance/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/vendor_types.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/evaluation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/symbols/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/receipts/vendor-type-declarations/README.md",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "lib/lrama/grammar/parameterized/resolver.rb::method::Lrama::Grammar::Parameterized::Resolver#select_rules",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Grammar::Parameterized::Resolver#select_rules"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/parameterized/resolver.rb::method::select_rules; original notes: auto-generated Final acceptance review: native implementation/evidence exists and is referenced; supported behavior is covered by existing phase suites; residual source-specific/typed/native boundary remains partial. Full isolated upstream RSpec passes 803 examples."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/parameterized/resolver.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/residual-api-boundaries.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/full-acceptance-closeout.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/receipts/full-acceptance/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/vendor_parameter_errors.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "lib/lrama/grammar/type.rb::method::Lrama::Grammar::Type#initialize",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Grammar::Type#initialize"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Legacy declaration decision: lib/lrama/grammar/type.rb::method::Type.initialize; original notes: Current Id domain and nullable tag; required keywords, retained object identity, exact-class/id/tag equality, nil/unrelated values, and parser/resolver clearing match Ruby characterization. See plans/parity/symbol-id-type.md."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/type.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/grammar_type_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/symbol_identity.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/vendor_current.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "lib/lrama/state/inadequacy_annotation.rb::method::Lrama::State::InadequacyAnnotation#resolve_conflict",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::State::InadequacyAnnotation#resolve_conflict"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Current frozen 15a5a018 supported internal dominance is integrated: default shifts, source-order R/R selection, earlier unresolved reductions, left/right/precedence-only and nonassoc errors match 1,024 actual source selections without caller-array mutation. The Context witness additionally proves eight spurious IELR/keep-unreachable table failures are resolved; complete graphs, reports, unit-preserving runtime and generated consumers pass. This row remains partial: unrestricted malformed/mutable graph/action APIs, subclassing and arbitrary numeric domains are not signed off. No whole annotation class completion is claimed. See docs/receipts/vendor-context/README.md."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state/inadequacy_annotation.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/state.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/state_annotation_paths_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/support/annotation_paths.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/annotation_paths.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/residual-api-boundaries.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/full-acceptance-closeout.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/receipts/full-acceptance/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/vendor_context_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/vendor_context.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/receipts/vendor-context/README.md",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "lib/lrama/tracer/only_explicit_rules.rb::method::Lrama::Tracer::OnlyExplicitRules#trace",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Tracer::OnlyExplicitRules#trace"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Legacy declaration decision: lib/lrama/tracer/only_explicit_rules.rb::method::Tracer.trace; original notes: Phase 3 complete text/annotation/trace matrix: 294 observations per frontend over nine LALR/IELR grammars, repeat rendering and complete table invariance. Prepared native graph domain; see plans/parity/analysis-reports.md. Nested source trace components map to monolithic native tracer. Source library only_explicit and native only_explicit_rules alias both work; nondeterministic timing and mutable malformed state APIs are not signed off. CLI/report API phase: 70 complete paired source/native/Logos observations now cover Logger output/IO returns, Reporter option routing/ordering/return values, Tracer keyword/Hash routing and all five public tracer subclasses, duration-disabled behavior and Command workflow order across file/STDIN inputs; five explicit boundaries preserve the CLI-only tracer alias, optional profile-gem modules, Command conflict class and header/C-Crystal/TTY/profile surfaces. Native Command now mirrors the source workflow and CLI delegates to it; C template output, header support, profile gems and TTY error styling remain explicit boundaries. See plans/parity/cli-report-api-contracts.md."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/tracer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/analysis_reports_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/analysis_reports.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/tracer/only_explicit_rules.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/cli_report_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/command_contracts_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_report_contracts.rb",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/cli_report_contracts.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/cases.json",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/oracle.jsonl",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/source-boundaries.jsonl",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fixtures/cli_report_contracts/native-boundaries.jsonl",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/integration/cli_report_contracts.sh",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/parity/cli-report-api-contracts.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "plans/receipts/cli-report/README.md",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/development.md",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/vendor_current.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "lib/lrama/warnings/implicit_empty.rb::method::Lrama::Warnings::ImplicitEmpty#warn",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Warnings::ImplicitEmpty#warn"
+      },
+      "decision": {
+        "recorded_status": "ported",
+        "notes": "Legacy declaration decision: lib/lrama/warnings/implicit_empty.rb::method::Warnings.warn; original notes: Original builder RHS selection, LHS/location highlights and exact chomped logger messages match source before/after preparation. 45 native cases, 80 complete paired observations and four generated executions cover flags, ordering, ownership and CLI output. Regex Warnings.warn ID maps to ImplicitEmpty#warn. Invalid manual builder metadata remains outside scope; see plans/parity/implicit-empty-warnings.md."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/lrama/warnings/implicit_empty.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/implicit_empty_warnings_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/warnings_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "spec/support/implicit_empty.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "scripts/audit/implicit_empty.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "scripts/audit/vendor_warnings.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "lib/lrama/grammar/inline/validator.rb::method::Lrama::Grammar::Inline::Validator#validate!",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Grammar::Inline::Validator#validate!"
+      },
+      "decision": {
+        "recorded_status": "ported"
+      },
+      "references": [
+        {
+          "role": "test",
+          "locator": "scripts/audit/vendor_inline_recursion.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/grammar/inline/validator.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "lib/lrama/logger.rb::method::Lrama::Logger#note",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::Logger#note"
+      },
+      "decision": {
+        "recorded_status": "ported"
+      },
+      "references": [
+        {
+          "role": "test",
+          "locator": "scripts/audit/vendor_warnings.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/logger.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "lib/lrama/option_parser.rb::method::Lrama::OptionParser#validate_warning",
+      "subject": {
+        "kind": "method",
+        "name": "Lrama::OptionParser#validate_warning"
+      },
+      "decision": {
+        "recorded_status": "ported"
+      },
+      "references": [
+        {
+          "role": "test",
+          "locator": "scripts/audit/vendor_warnings.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/lrama/option_parser.cr",
+          "scheme": "path"
+        }
+      ]
+    }
+  ]
+}

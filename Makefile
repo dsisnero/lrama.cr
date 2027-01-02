@@ -569,3 +569,7 @@ spec-vendor-inline-recursion:
 .PHONY: spec-vendor-types
 spec-vendor-types:
 	bash spec/integration/vendor_types.sh
+
+.PHONY: spec-vendor-context
+spec-vendor-context:
+	bash spec/integration/vendor_context.sh

@@ -1,0 +1,29 @@
+bash spec/integration/vendor_context.sh
+--- /Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-context/source.txt	2027-01-01 16:39:52
++++ /Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-main-update/temp/vendor-context/default-default.txt	2027-01-01 16:40:30
+@@ -25,20 +25,20 @@
+ 0
+ 0
+ 0
+-1
+ 0
+ 0
+ 0
+ 0
+-1
+ 0
+ 0
+ 0
+ 0
+-1
+ 0
+ 0
+ 0
+ 0
+-1
+ 0
++0
++0
++0
++0
+make: *** [spec-vendor-context] Error 1

@@ -1,0 +1,4 @@
+bash spec/integration/vendor_context.sh
+default: 416 complete context table/default/decoded/runtime observations plus 1,024 dominance observations match frozen source; generated statuses match exact source/native expectations.
+logos: 416 complete context table/default/decoded/runtime observations plus 1,024 dominance observations match frozen source; generated statuses match exact source/native expectations.
+Eight source C and 32 native generated configurations: 40 common parse results and four explicit native insertion-recovery boundaries per frontend/backend, including parser reuse.

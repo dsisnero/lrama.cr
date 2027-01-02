@@ -1,0 +1,2 @@
+bash spec/integration/rule_code_projections.sh
+104 rule/code/diagram/state observations match both frontends; 31 exception and eleven renderer records retain complete backend boundaries; seven source and fourteen native C action projections plus four source C and sixteen Crystal parses execute default/zero/empty/index semantics.

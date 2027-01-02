@@ -51,42 +51,47 @@ module Lrama
         resolve_conflict(actions)
       end
 
-      def resolve_conflict(actions : Array(Action))
-        shifts = actions.select(State::Action::Shift)
+      def resolve_conflict(actions : Array(Action)) : Array(Action)
+        return actions if actions.size < 2
+
+        shift = actions.find { |action| action.is_a?(State::Action::Shift) }.as?(State::Action::Shift)
         reduces = actions.select(State::Action::Reduce)
+        return [reduces.min_by { |reduce| reduce.rule.id || raise "Missing rule id" }] of Action unless shift
 
-        shifts.each do |shift|
-          reduces.each do |reduce|
-            sym = shift.next_sym
-            shift_prec = sym.precedence
-            reduce_prec = reduce.item.rule.precedence
+        shift_prec = shift.next_sym.precedence
+        return [shift] of Action unless shift_prec
 
-            next unless shift_prec && reduce_prec
+        resolve_shift_precedence(shift, shift_prec, reduces)
+      end
 
-            case
-            when shift_prec < reduce_prec
-              actions.delete(shift)
-            when shift_prec > reduce_prec
-              actions.delete(reduce)
-            else
-              case sym.precedence.try(&.type)
-              when :precedence
-                # unresolved
-              when :right
-                actions.delete(reduce)
-              when :left
-                actions.delete(shift)
-              when :nonassoc
-                actions.delete(shift)
-                actions.delete(reduce)
-              else
-                raise "Unknown precedence type. #{sym}"
-              end
-            end
+      private def resolve_shift_precedence(shift : State::Action::Shift, shift_prec : Grammar::Precedence, reduces : Array(State::Action::Reduce)) : Array(Action)
+        # Resolve reductions in table order; a later winner cannot skip an earlier unresolved rule.
+        reduces.sort_by! { |reduce| reduce.rule.id || raise "Missing rule id" }
+        first_unresolved : State::Action::Reduce? = nil
+        reduces.each do |reduce|
+          reduce_prec = reduce.rule.precedence
+          unless reduce_prec
+            first_unresolved ||= reduce
+            next
+          end
+
+          return [first_unresolved || reduce] of Action if shift_prec < reduce_prec
+          next if shift_prec > reduce_prec
+
+          case shift_prec.type
+          when :precedence
+            first_unresolved ||= reduce
+          when :right
+            next
+          when :left
+            return [first_unresolved || reduce] of Action
+          when :nonassoc
+            return [] of Action
+          else
+            raise "Unknown precedence type. #{shift_prec.type}"
           end
         end
-
-        actions
+        [shift] of Action
       end
     end
   end

@@ -1,0 +1,229 @@
+[
+  {
+    "name": "selected",
+    "text": "%precedence LOW\n%precedence 'b'\n%precedence HIGH\n%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y' | 'a' 'b' 'z' | 'a' empty 'c';\nempty: %empty %prec LOW;\ndirect: 'a' %prec HIGH;\n",
+    "inputs": [
+      [
+        "aby",
+        true
+      ],
+      [
+        "ac",
+        true
+      ],
+      [
+        "abx",
+        false
+      ],
+      [
+        "abz",
+        false
+      ],
+      [
+        "a",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "rr-empty-first",
+    "text": "%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y';\nempty: %empty;\ndirect: 'a';\n",
+    "inputs": [
+      [
+        "abx",
+        true
+      ],
+      [
+        "aby",
+        false
+      ],
+      [
+        "ab",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "rr-direct-first",
+    "text": "%%\nstart: 'a' empty 'b' 'x' | direct 'b' 'y';\ndirect: 'a';\nempty: %empty;\n",
+    "inputs": [
+      [
+        "aby",
+        true
+      ],
+      [
+        "abx",
+        false
+      ],
+      [
+        "ab",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "duplicate-terminal",
+    "text": "%%\nstart: item;\nitem: 'a' | 'a';\n",
+    "inputs": [
+      [
+        "a",
+        true
+      ],
+      [
+        "",
+        false
+      ],
+      [
+        "aa",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "duplicate-empty",
+    "text": "%%\nstart: item;\nitem: |;\n",
+    "inputs": [
+      [
+        "",
+        true
+      ],
+      [
+        "a",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "nonassoc",
+    "text": "%nonassoc '+'\n%%\nexpr: expr '+' expr | 'n';\n",
+    "inputs": [
+      [
+        "n",
+        true
+      ],
+      [
+        "n+n",
+        true
+      ],
+      [
+        "n+n+n",
+        false
+      ],
+      [
+        "+n",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "default",
+    "text": "%%\nstart: 'a';\n",
+    "inputs": [
+      [
+        "a",
+        true
+      ],
+      [
+        "",
+        false
+      ],
+      [
+        "aa",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "shift",
+    "text": "%%\nexpr: expr '+' expr | 'n';\n",
+    "inputs": [
+      [
+        "n",
+        true
+      ],
+      [
+        "n+n",
+        true
+      ],
+      [
+        "n+n+n",
+        true
+      ],
+      [
+        "+n",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "disabled-shift",
+    "text": "%left 'x'\n%%\ns: 'p' t 'x' | 'p' 'x' u 'd' | 'p' 'x' v 'e' | 'q' u 'e' | 'q' v 'd';\nt: %empty %prec 'x';\nu: 'b';\nv: 'b';\n",
+    "inputs": []
+  },
+  {
+    "name": "omitted-core",
+    "text": "%left 'x'\n%%\ns: 'p' t 'x' | 'p' 'x' u 'd' | 'p' 'x' v 'e' | 'p' 'x' w 'f' | 'q' 'r' 's' u 'e' | 'q' 'r' 's' v 'f' | 'q' 'r' 's' w 'd' | 'r' 'r' 's' u 'f' | 'r' 'r' 's' v 'd' | 'r' 'r' 's' w 'e';\nt: %empty %prec 'x';\nu: 'b';\nv: 'b';\nw: 'b';\n",
+    "inputs": []
+  },
+  {
+    "name": "metadata",
+    "text": "%union {\n  int i;\n}\n%token <i> tNUMBER\n%type <i> program expr term factor\n%%\nprogram: expr;\nexpr: term\n    | expr '+' term { $$ = $1 + $3; };\nterm: factor\n    | term '*' factor { $$ = $1 * $3; };\nfactor: tNUMBER\n      | '(' expr ')' { $$ = $2; };\n%%\n",
+    "inputs": []
+  },
+  {
+    "name": "shared-pure",
+    "text": "%%\nstart: 'p' item 'x' | 'q' item 'y' | 'r' item 'z';\nitem: 'a' | 'b' | 'c';\n",
+    "inputs": [
+      [
+        "pax",
+        true
+      ],
+      [
+        "qby",
+        true
+      ],
+      [
+        "rcz",
+        true
+      ],
+      [
+        "pay",
+        false
+      ],
+      [
+        "",
+        false
+      ]
+    ]
+  },
+  {
+    "name": "nonassoc-error-shift",
+    "text": "%nonassoc '+'\n%%\nstart: expr;\nexpr: expr '+' expr | expr '+' expr error | 'n';\n",
+    "inputs": [
+      [
+        "n",
+        true
+      ],
+      [
+        "n+n",
+        true
+      ],
+      [
+        "n+n+n",
+        true
+      ],
+      [
+        "n+",
+        false
+      ]
+    ],
+    "native_recovery_boundary": [
+      {
+        "input": "n+",
+        "source": 1,
+        "native": 0,
+        "reason": "Native recovery inserts a missing term; source C panic recovery rejects EOF. Existing Runtime insertion/synchronization boundary remains explicit."
+      }
+    ]
+  }
+]

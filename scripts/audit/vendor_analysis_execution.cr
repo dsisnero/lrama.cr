@@ -15,7 +15,7 @@ File.open(ARGV[0], "w") do |output|
     name = "VendorAnalysisParser#{index}"
     output.puts "module VendorAnalysisCase#{index}"
     generated = IO::Memory.new
-    Lrama::Generator::Crystal.new(grammar, Lrama::TableBuilder.new(states, grammar).to_tables, name).render(generated)
+    Lrama::Generator::Crystal.new(grammar, Lrama::TableBuilder.new(states, grammar).to_tables, name, error_recovery: entry["recovery"]?.try(&.as_bool) || false).render(generated)
     generated.to_s.each_line do |line|
       next if line.strip == "require \"logos\""
       output.puts line

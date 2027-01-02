@@ -5,19 +5,25 @@ mirrors documentation. Frozen review source is `15a5a018`; canonical vendor/expo
 stay `6e5d75d`. No canonical migration or forward merge is authorized by a passing
 bounded receipt. Preserve old stores, receipt stores and original stash.
 
-The [type-registry checkpoint](TYPE_DECLARATIONS.md) passes 35 integrated checks.
-Eight bounded contracts are current in the existing isolated rehearsal; its
-4,052-row audit is structural, and five original stale claims are certified while
-329 remain pending. Full comparison: 418 changed, 257 retired, 2,327 added occurrences.
+The [type-registry checkpoint](TYPE_DECLARATIONS.md) and
+[Context default-action checkpoint](../../receipts/vendor-context/README.md) pass
+complete integrated acceptance. Nine bounded contracts are current in the existing
+isolated rehearsal; its 4,052-row audit is structural. Six original stale claims
+are certified and 328 remain pending. Full comparison: 418 changed, 257 retired,
+2,327 added occurrences. Preserve the exact native insertion-recovery boundary;
+matching tables do not imply universal C recovery equivalence.
 
 1. First actionable assessment: priority-0 historical ported
-   `lib/lrama/context.rb::method::Lrama::Context#compute_yydefact`, the first row in
-   `temp/identity-review/full-refresh/stale-completion.json`. Read frozen
-   `lib/lrama/context.rb` (method starts at 307) and nearest `spec/lrama/context_spec.rb`,
-   then native `src/lrama/table_builder.cr` and existing table-action consumers.
-   Source defaults are rule-id-plus-one (zero without a default); its current
-   packing also shares closure-shift rows by identity. Compare complete raw tables
-   and runtime-export behavior, retaining native reduction-preserving unit policy.
+   `lib/lrama/digraph.rb::method::Lrama::Digraph#initialize`, followed by `#traverse`,
+   as selected by the current real stale review. Read frozen `lib/lrama/digraph.rb`
+   and nearest `spec/lrama/digraph_spec.rb`, then native `src/lrama/digraph.cr` and
+   `spec/digraph_spec.cr`. Characterize constructor graph retention and observable
+   SCC/reachability results against actual source, including cycles and a deep chain.
+   Establish an intended behavioral Red before any supported behavior fix; if the
+   source change is only representation/optimization, document that assessment
+   without inventing a Red. Preserve native Set bitmap/integer boundaries, source
+   evidence and existing bounded receipts; complete integrated gates and real proof
+   before certifying another stale claim.
 2. Record an explicit source/native API and contract assessment with existing
    implementation/test/documentation references. Use a focused Red before changing
    supported behavior; do not manufacture a behavioral Red for a documentation-only
