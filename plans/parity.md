@@ -2,19 +2,20 @@
 
 ## Where we are
 
-- **Current focus — U0 source/native assessment:** the isolated Binding method
-  checkpoint passes without production changes or a manufactured behavioral Red.
-  [Active packet](../docs/handoff/vendor/ASSESSMENT.md), [migration gates](../docs/handoff/vendor/U0.md),
-  [Binding evidence](../docs/receipts/vendor-binding/README.md): 183 complete paired
-  observations and ten bounded method contracts; broad namespace/type claims stay pending.
+- **Current focus — U0 source/native assessment:** [Binding method qualification](../docs/receipts/vendor-binding/README.md)
+  retains 183 paired observations/ten method contracts. The [broad declaration review](../docs/receipts/vendor-binding-scope/README.md)
+  preserves all three unresolved claims as pending for full migration classification.
+  [Active packet](../docs/handoff/vendor/ASSESSMENT.md) and [migration gates](../docs/handoff/vendor/U0.md)
+  own the remaining review; declaration presence is not whole-class equivalence.
 - **Latest isolated gates:** all 16 applicable commands pass; lint 260/default+actual
   Logos 2,802 each; canonical inventory 1,982/17 warnings; rehearsal audit 4,052.
   Twenty-three bounded contracts are current; eleven original claims certified, 323 pending.
   Source RSpec remains 1,673 / zero failures / one Bison 3.8+ pending.
 - **Next up — U0 remains active; migration gated:**
-  1. Review Binding file's broad Lrama/Grammar/Binding namespace/type imported claims:
-     distinguish declaration-occurrence mapping from whole-class API/behavior, retain native
-     resolver-less/reflection/domain bounds and use real reviewed decisions without inventing Red.
+  1. Characterize InstantiateRule/Symbol constructors against frozen source: metadata,
+     caller-owned argument arrays, size/expression snapshots and ancestry. First unreviewed
+     stale row is InstantiateRule#initialize; add focused Red only for a supported mismatch.
+     Gate both frontends and parameterized/inline/generated consumers; retain reviewed broad claims.
   2. Finish full source/native assessment and 323 pending stale claims before applying
      the reviewed migration and qualifying main; then gate main → core → ergonomics separately.
   3. Resume E2 only after U0 exits; preserve prior stores, receipts, stash and native boundaries.

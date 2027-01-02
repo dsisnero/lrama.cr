@@ -1,0 +1,12 @@
+{
+  "canonical_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "frozen_source": "15a5a018d11f59d04503b7591ce716d35f2bb565",
+  "baseline_implementation": "853743119871592ad6a18633e89a9cfcb8b663ec",
+  "baseline_documentation": "97979eecec4d78561ed104c12741249fa0a6f7fa",
+  "environment": {
+    "CRYSTAL_CACHE_DIR": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/.crystal-cache",
+    "TMPDIR": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-update-logs/tmp",
+    "VENDOR_INTAKE_SOURCE": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-oracle-15a"
+  },
+  "expected_native_reflection_exit": 1
+}

@@ -1,0 +1,7 @@
+Showing last frame. Use --error-trace for full trace.
+
+In temp/binding-scope/probes/native-reflection.cr:3:9
+
+ 3 | binding.send(:build_param_to_arg, [] of Lrama::Lexer::Token::Base, [] of Lrama::Grammar::Node::RuleRhs::Value)
+             ^---
+Error: undefined method 'send' for Lrama::Grammar::Binding

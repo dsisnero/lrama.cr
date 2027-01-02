@@ -1,0 +1,41 @@
+{
+  "declaration_kinds": [
+    "Module",
+    "Class",
+    "Class"
+  ],
+  "constructor_parameters": [
+    [
+      "req",
+      "params"
+    ],
+    [
+      "req",
+      "actual_args"
+    ],
+    [
+      "req",
+      "resolver"
+    ]
+  ],
+  "public_methods": [
+    "concatenated_args_str",
+    "resolve_symbol"
+  ],
+  "private_methods": [
+    "build_param_to_arg",
+    "create_instantiate_rule",
+    "find_arg_for_param",
+    "format_args",
+    "initialize",
+    "instantiate_rule_arg_names",
+    "resolve_args",
+    "resolve_rule_name"
+  ],
+  "two_argument_constructor": {
+    "class": "ArgumentError",
+    "message": "wrong number of arguments (given 2, expected 3)"
+  },
+  "private_send": "available",
+  "native_extension_source_semantics_query": false
+}

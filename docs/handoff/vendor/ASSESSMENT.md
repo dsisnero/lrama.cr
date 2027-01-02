@@ -12,20 +12,25 @@ rehearsal; its 4,052-row audit is structural. Eleven original claims are certifi
 323 remain pending. Full comparison remains 418 changed, 257 retired and 2,327 added
 occurrences. Native recovery/Set/value, source-class and indexed Bitmaps bounds remain.
 
-1. First actionable assessment: priority-0 broad imported claims in
-   `lib/lrama/grammar/binding.rb`: `namespace::Lrama`, `type::Lrama::Grammar`,
-   `type::Lrama::Grammar::Binding`, in real stale order. Ten supported method
-   projections are now current; these broad rows deliberately remain pending with
-   historical statuses. Review their discovery occurrence/body scope and source/native
-   declaration/API mapping. Decide precisely whether a declaration-occurrence
-   contract can be certified or a broader class/domain claim needs continued partial
-   assessment/reviewed migration classification. Native resolver-less constructor/name
-   formatting is a retained extension; Ruby reflective/private calls, arbitrary token/
-   hash/subclass and coordinate/numeric domains are not method-certified. Do not treat
-   presence/discovery or passing methods as whole-class equivalence, hand-edit statuses,
-   manufacture a Red or apply the full canonical proposal to resolve this assessment.
-   Complete appropriate source/native evidence, real revision-checked decisions/export,
-   applicable gates and scoped commit/sync before advancing the worklist.
+The [Binding declaration review](../../receipts/vendor-binding-scope/README.md) resolves
+the assessment disposition of its three broad rows: retain historical markers and
+pending stale states until full reviewed migration classification. Actual source/native
+probes establish optional-resolver and reflection/helper API boundaries. All three
+remain visible at the front of the real stale list; none is newly certified.
+
+1. First **unreviewed** priority-0 behavior:
+   `lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb::method::Lrama::Grammar::Node::RuleRhs::InstantiateRule#initialize`,
+   then Symbol construction and their enclosing declarations. Read the frozen node
+   implementations, nearest parameterized/inline/parser specs, native `grammar/node.cr`
+   and existing Binding observations. Characterize complete metadata/defaults,
+   caller-owned argument/token/location/tag identity, size/expression snapshots,
+   ancestry and supported mutations. Add focused Red before changing supported
+   behavior; no synthetic Red for an API/domain boundary. Preserve native typed
+   actions, locations, inline/stdlib and unit-preserving generated consumers.
+   Finish both frontend/parser-consumer gates and real revision-checked
+   evidence/export/audit/stale before new completion. Track already-reviewed unresolved
+   broad claims separately in the assessment narrative; never hide them from the store
+   or decrement pending counts without actual qualification or reviewed migration.
 2. Record an explicit source/native API and contract assessment with existing
    implementation/test/documentation references. Use a focused Red before changing
    supported behavior; do not manufacture a behavioral Red for a documentation-only

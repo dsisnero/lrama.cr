@@ -1,0 +1,41 @@
+{
+  "id": "lib/lrama/grammar/node/rule_rhs/instantiate_rule.rb::method::Lrama::Grammar::Node::RuleRhs::InstantiateRule#initialize",
+  "kind": "method",
+  "priority": 0,
+  "state": "pending",
+  "in_ledger": true,
+  "recorded_status": "ported",
+  "old_signature": "",
+  "new_signature": "",
+  "old_content_sha256": "bb98ff8eeb694f9185e56acd7bdc660d612095d5db259efe09ad260017362b1e",
+  "new_content_sha256": "e2e65838204544da32af8edc2e92e317fb2f9adeaf8799dfab871dfd9d718662",
+  "old_id": null,
+  "reasons": [
+    "content changed"
+  ],
+  "references": [
+    {
+      "role": "implementation",
+      "locator": "src/lrama/grammar/node.cr",
+      "scheme": "path"
+    },
+    {
+      "role": "implementation",
+      "locator": "spec/grammar_action_spec.cr",
+      "scheme": "path"
+    },
+    {
+      "role": "implementation",
+      "locator": "scripts/audit/action_contracts.cr",
+      "scheme": "path"
+    }
+  ],
+  "verification_configured": true,
+  "policy_configured": false,
+  "certified": false,
+  "evidence_sha256": null,
+  "actions": [
+    "port-and-reverify",
+    "configure-policy"
+  ]
+}
