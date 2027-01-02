@@ -1,0 +1,37 @@
+[
+  {
+    "workspace": "candidate",
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 4.19,
+    "log": "final-candidate-inventory.txt"
+  },
+  {
+    "workspace": "root",
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.14,
+    "log": "final-root-inventory-preflight.txt"
+  },
+  {
+    "workspace": "root",
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 43.25,
+    "log": "final-root-lint.txt"
+  },
+  {
+    "workspace": "root",
+    "command": "make test",
+    "exit": 0,
+    "seconds": 16.37,
+    "log": "final-root-test.txt"
+  },
+  {
+    "workspace": "root",
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 13.8,
+    "log": "final-root-inventory.txt"
+  }
+]

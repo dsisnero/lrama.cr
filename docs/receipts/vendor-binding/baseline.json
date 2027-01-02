@@ -1,0 +1,58 @@
+[
+  {
+    "workspace": "root",
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.27,
+    "log": "baseline-root-inventory-preflight.txt"
+  },
+  {
+    "workspace": "root",
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 39.48,
+    "log": "baseline-root-lint.txt"
+  },
+  {
+    "workspace": "root",
+    "command": "make test",
+    "exit": 0,
+    "seconds": 10.64,
+    "log": "baseline-root-test.txt"
+  },
+  {
+    "workspace": "root",
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 14.05,
+    "log": "baseline-root-inventory.txt"
+  },
+  {
+    "workspace": "candidate",
+    "command": "make inventory-preflight",
+    "exit": 0,
+    "seconds": 0.12,
+    "log": "baseline-candidate-inventory-preflight.txt"
+  },
+  {
+    "workspace": "candidate",
+    "command": "make lint",
+    "exit": 0,
+    "seconds": 2.71,
+    "log": "baseline-candidate-lint.txt"
+  },
+  {
+    "workspace": "candidate",
+    "command": "make test",
+    "exit": 0,
+    "seconds": 17.9,
+    "log": "baseline-candidate-test.txt"
+  },
+  {
+    "workspace": "candidate",
+    "command": "make inventory",
+    "exit": 0,
+    "seconds": 4.43,
+    "log": "baseline-candidate-inventory.txt"
+  }
+]

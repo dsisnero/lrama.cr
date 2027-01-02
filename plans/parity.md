@@ -2,25 +2,24 @@
 
 ## Where we are
 
-- **Current focus — U0 source/native assessment:** the isolated generic Digraph
-  identity/SCC checkpoint passes. [Active packet](../docs/handoff/vendor/ASSESSMENT.md)
-  and [U0 migration gates](../docs/handoff/vendor/U0.md) own the remaining review.
-  [Digraph evidence](../docs/receipts/vendor-digraph/README.md): 12,778 paired observations,
-  four generic method contracts; indexed Bitmaps APIs and whole-class domains stay unqualified.
-  [Context checkpoint](../docs/receipts/vendor-context/README.md) retains its native recovery bounds.
-- **Latest isolated gates:** all 21 applicable commands pass; lint 258/default+actual
-  Logos 2,801 each; canonical inventory 1,982/17 warnings; rehearsal audit 4,052.
-  Thirteen bounded contracts are current; eight original claims certified, 326 pending.
+- **Current focus — U0 source/native assessment:** the isolated Binding method
+  checkpoint passes without production changes or a manufactured behavioral Red.
+  [Active packet](../docs/handoff/vendor/ASSESSMENT.md), [migration gates](../docs/handoff/vendor/U0.md),
+  [Binding evidence](../docs/receipts/vendor-binding/README.md): 183 complete paired
+  observations and ten bounded method contracts; broad namespace/type claims stay pending.
+- **Latest isolated gates:** all 16 applicable commands pass; lint 260/default+actual
+  Logos 2,802 each; canonical inventory 1,982/17 warnings; rehearsal audit 4,052.
+  Twenty-three bounded contracts are current; eleven original claims certified, 323 pending.
   Source RSpec remains 1,673 / zero failures / one Bison 3.8+ pending.
   Root lint 283/default 1,930 and configured inventory 1,982/17 warnings pass.
 - **Retained C6 qualification:** 144 cells/eight main/12 fallback/24 rejection controls;
   both actual oracles pass 61 requirements + 13 grammars (Logos 30 extra seeds).
   [Prior sync evidence](../docs/receipts/main-feature-sync/README.md).
 - **Next up — U0 remains active; migration gated:**
-  1. Assess frozen `Grammar::Binding#create_instantiate_rule` against native instantiation:
-     characterize argument bindings, generated rules/actions and declaration ordering before fixes;
-     follow the active packet, preserve native domains, complete integrated gates and real proof.
-  2. Finish full source/native assessment and 326 pending stale claims before applying
+  1. Review Binding file's broad Lrama/Grammar/Binding namespace/type imported claims:
+     distinguish declaration-occurrence mapping from whole-class API/behavior, retain native
+     resolver-less/reflection/domain bounds and use real reviewed decisions without inventing Red.
+  2. Finish full source/native assessment and 323 pending stale claims before applying
      the reviewed migration and qualifying main; then gate main → core → ergonomics separately.
   3. Resume E2 only after U0 exits; preserve prior stores, receipts, stash and native boundaries.
 - **Goal:** [complete the port](parity/port-completion.md), with gates and commit/sync after each phase.

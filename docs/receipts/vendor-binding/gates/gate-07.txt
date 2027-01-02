@@ -1,0 +1,2 @@
+bash spec/integration/parameterized_registry.sh
+21 scoped registry/lifecycle observations match both frontends; twelve native and three source C parses exercise replacement, injection and prepending.

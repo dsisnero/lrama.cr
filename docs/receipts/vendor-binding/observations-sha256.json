@@ -1,0 +1,7 @@
+{
+  "spec/fixtures/vendor/binding/cases.json": "b8c412cb35d1411cc8c0967c89724b4932b4b7ff318f90665a11ec808ea308a5",
+  "spec/fixtures/vendor/binding/oracle.jsonl": "f7c048386fd2e8d93b9e53db3ec0431ffb9f3b37de297198de1c5bdae55cb3ad",
+  "source.jsonl": "f7c048386fd2e8d93b9e53db3ec0431ffb9f3b37de297198de1c5bdae55cb3ad",
+  "default.jsonl": "f7c048386fd2e8d93b9e53db3ec0431ffb9f3b37de297198de1c5bdae55cb3ad",
+  "logos.jsonl": "f7c048386fd2e8d93b9e53db3ec0431ffb9f3b37de297198de1c5bdae55cb3ad"
+}

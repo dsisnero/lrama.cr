@@ -1,0 +1,14 @@
+{
+  "canonical_pin": "6e5d75d9679195e0973e87b7d0736da0dfb6549c",
+  "frozen_source": "15a5a018d11f59d04503b7591ce716d35f2bb565",
+  "baseline_implementation": "9a34dc8e947fed6b8f62962b8b64b00238f9f821",
+  "baseline_documentation": "f147095922c68a3a5dda837dc0f82c94ba271538",
+  "baseline_evidence": "baseline.json and baseline/",
+  "focused_command": "crystal spec spec/grammar_binding_spec.cr spec/vendor_binding_spec.cr",
+  "environment": {
+    "CRYSTAL_CACHE_DIR": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/.crystal-cache",
+    "TMPDIR": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-update-logs/tmp",
+    "VENDOR_INTAKE_SOURCE": "/Volumes/extreme_ssd/repos/github.com/dsisnero/lrama.cr/temp/vendor-oracle-15a"
+  },
+  "isolated_implementation_commit": "853743119871592ad6a18633e89a9cfcb8b663ec"
+}
